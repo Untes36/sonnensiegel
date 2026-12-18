@@ -203,7 +203,7 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 <section class="help">
 <div><h2>Steuerung</h2><p><kbd>Pfeile</kbd> oder <kbd>WASD</kbd> laufen, <kbd>Leertaste</kbd>/<kbd>Enter</kbd> sprechen und bestätigen, <kbd>Esc</kbd>/<kbd>X</kbd> zurück und Menü. Auf dem Handy: Daumen aufs runde Steuerkreuz legen und in die Richtung gleiten lassen, A bestätigt, B geht zurück. Gedrückt halten scrollt durch Menüs.</p></div>
 <div><h2>Die Geschichte</h2><p>Du bist Kael, Ritter des Sonnenordens. Der Hohepriester schickt dich in die Grenzlande, wo eine Schattenseuche die Menschen in Dämonen verwandelt hat. Das Sonnensiegel auf deiner Brust zeigt dir ihr wahres Gesicht.</p></div>
-<div><h2>Kämpfe</h2><p>Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel. Kael kann im Kampf das <b>Siegel lüften</b>: Es brennt, zeigt aber für einen Moment, wen er wirklich vor sich hat. Wer verschont, bekommt Erfahrung statt Sold – und manchmal ein Geschenk.</p></div>
+<div><h2>Kämpfe</h2><p>Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel. Sieh dir deine <b>Erinnerungsstücke</b> genau an und hör hin, was man dir sagt: Jeder Zweifel hinterlässt einen <b>Riss im Siegel</b>.</p></div>
 </section>
 <script>
 {
@@ -1327,7 +1327,15 @@ function svItems(withAuto){
 }
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0}}return s}
-function fixState(st){st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
+const RISS_N=6;
+function riss(){return(S.riss||[]).length}
+async function addRiss(k){
+  S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;S.riss.push(k);
+  GL=now+700;sfx('heal');
+  await Nar(riss()>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
+  toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);save();
+}
+function fixState(st){st.riss=st.riss||[];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const m={id,n:BASE[id].n,lv,xp:0,eq:{...DEF_EQ[id]}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
 function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
@@ -1778,14 +1786,12 @@ async function pickAlly(dead){
 async function chooseCmd(m){
   B.msgEl.style.visibility='hidden';
   while(true){
-    const canLift=m.id==='kael'&&S.seal&&!B.rev&&aliveEn().some(e=>!e.d.human);
     const lbOk=(m.lb||0)>=100&&LB[m.id];
-    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(canLift)its.push({l:'Siegel lüften',k:'lift'});its.push({l:'Flucht',k:4,dis:!!B.boss});
+    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});its.push({l:'Flucht',k:4,dis:!!B.boss});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
     if(r==='lb')return{type:'lb'};
-    if(r==='lift'){const x=await liftSeal(m);if(x)return x;continue}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1){
       const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);
@@ -1806,22 +1812,6 @@ async function chooseCmd(m){
     if(r===3)return{type:'def'};
     if(r===4)return{type:'flee'};
   }
-}
-async function liftSeal(m){
-  const s=stats(m),cost=Math.max(1,Math.round(s.mhp*.12));
-  await bmsg('Kael schiebt die Finger unter das Sonnensiegel...',1000);
-  m.hp=Math.max(1,m.hp-cost);m.hurtT=T0()+340;const[x,y]=pC(m);fx(x,y-12,'-'+cost,'#ffb060');sfx('hit');updPanel();
-  await bmsg('Es brennt sich in seine Haut.',900);
-  B.rev=1;B.flashAll=T0()+160;sfx('heal');aliveEn().forEach(e=>bes(e.id).tr=1);updPanel();
-  S.flags.doubt=(S.flags.doubt||0)+1;
-  await sleep(500);
-  for(const e of aliveEn().slice(0,3))await bmsg(`${e.d.tn}: »${pick(e.d.lines)}«`,1700);
-  if(B.boss){await bmsg('Kael: »...Nein. Das ist ihr Zauber.«',1400);B.rev=0;updPanel();await bmsg('Das Siegel schließt sich wieder.',900);return null}
-  B.msgEl.style.visibility='hidden';
-  const r=await menu([{l:'Verschonen'},{l:'Eine Täuschung!'}],{cls:'cmd',title:'Kael',cancel:false});
-  if(r===0)return{type:'spare'};
-  B.rev=0;updPanel();await bmsg('Kael: »Eine Täuschung der Schatten. Weiter!«',1200);
-  return null;
 }
 function retarget(t){return t&&t.hp>0?t:pick(aliveEn())}
 async function meleeP(u,t,hit,o={}){
@@ -2071,28 +2061,16 @@ async function battle(ids,o={}){
   await bmsg(o.intro||(S.seal?'Die Schatten greifen an!':'Sie stellen sich euch in den Weg.'),900);
   let res=null;
   while(!res){
-    const cmds=[];const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false,spared=false;
+    const cmds=[];const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false;
     while(j<order.length){
       B.act=order[j];updPanel();
       const c=await chooseCmd(B.pa[order[j]]);
       if(c==='back'){if(j>0){j--;cmds.pop()}continue}
       if(c.type==='flee'){fled=true;break}
-      if(c.type==='spare'){spared=true;break}
       cmds.push({u:B.pa[order[j]],c});j++;
     }
     B.act=-1;updPanel();
     for(const m of B.pa)m.guard=0;
-    if(spared){
-      await bmsg('Kael senkt die Klinge.',1000);
-      const es=aliveEn();es.forEach(e=>e.x0=e.x);
-      await anim(900,k=>es.forEach(e=>{e.x=e.x0-170*k}),EASE.i);
-      es.forEach(e=>e.gone=1);
-      S.flags.mercy=(S.flags.mercy||0)+1;es.forEach(e=>{const b=bes(e.id);b.v=(b.v||0)+1});
-      await bmsg('Sie fliehen in die Felder.',1100);
-      if(has('brann'))await bmsg(`Brann: »${pick(['Mitleid zahlt keinen Sold, Kleiner.','Hm. Wie du meinst.','Der Hohepriester wird das nicht hören wollen.'])}«`,1500);
-      if(has('lyra'))await bmsg(`Lyra: »${pick(['...Danke, Kael.','Du hast es auch gesehen, oder?','Gut. Gut so.'])}«`,1500);
-      await spareRewards(es);res='spare';break;
-    }
     if(fled){
       if(Math.random()<.7){note('Ihr zieht euch zurück.');await Promise.all(alivePa().map((m,i)=>anim(520+i*60,k=>{m.ox=150*k;m.run=1;m.back=1},EASE.i)));res='flee';break}
       await bmsg('Die Flucht misslingt!',800);cmds.length=0;
@@ -2116,7 +2094,6 @@ async function battle(ids,o={}){
   for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','back','cast','hurtT','tr','sts'])delete m[k]}
   await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
-  if(res==='spare')await mercyGift();
   if(res==='win'&&!o.boss&&Math.random()<.09){
     const worn=k=>S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
     const pool=Object.keys(EQ).filter(k=>EQ[k].drop&&EQ[k].drop<=S.chap&&!S.gear[k]&&!worn(k)&&EQ[k].who.some(id=>has(id)));
@@ -2145,26 +2122,6 @@ async function giveXP(xp){
       const nw=LEARN[m.id].find(([k,l])=>l===m.lv);if(nw)await bmsg(`${m.n} lernt ${SK[nw[0]].n}!`,1100);
     }
   }
-}
-async function spareRewards(es){
-  const xp=Math.round(es.reduce((a,e)=>a+e.d.xp,0)*1.2);
-  await bmsg(`Kein Sold. Doch was Kael gesehen hat, lehrt ihn mehr: ${xp} EP.`,1500);
-  await giveXP(xp);
-  if(Math.random()<.45){
-    const k=Math.random()<.12?'feder':pick(['trank','trank','tee','aether']);
-    S.items[k]=(S.items[k]||0)+1;sfx('heal');
-    await bmsg(`${pick(['Ein Junge','Eine alte Frau','Ein Bauer','Ein Mädchen'])} dreht sich um und lässt etwas zurück: ${IT[k].n}.`,1600);
-  }
-}
-async function mercyGift(){
-  const mc=S.flags.mercy||0,steps=[3,6,10];
-  if(!steps.includes(mc)||S.flags['mg'+mc])return;S.flags['mg'+mc]=1;
-  await Nar('Am Wegrand liegt ein Bündel, sorgfältig verschnürt. Daneben, in Kohle auf ein Brett geschrieben: »Für den Ritter, der die Klinge senkte.«');
-  const worn=k=>S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
-  const pool=Object.keys(EQ).filter(k=>EQ[k].drop&&!S.gear[k]&&!worn(k)&&EQ[k].who.some(id=>has(id)));
-  if(pool.length){await gainGear(pick(pool),'Geschenk')}
-  else{S.items.feder=(S.items.feder||0)+2;await Nar('Darin: 2× Phönixfeder.')}
-  if(mc===3)await Nar('Wer verschont, wird nicht vergessen.');
 }
 async function fightFoe(e){
   if(await battle(e.foe)==='win')S.flags[e.flag]=1;
@@ -2235,12 +2192,12 @@ async function talkSiedlerin(){
   if(S.flags.hirte&&S.seal)await K('Die Gärten... sind sehr gepflegt.');
 }
 async function talkGefangener(){
-  if(S.seal){await say('Gefangener',garble('Herr Kael... Ihr kennt mich. Ich habe Euch Brot verkauft. Bitte...',GP()));await K('Ein Schatten, der mit meinem Namen lockt. Widerlich.');return}
+  if(S.seal){await say('Gefangener',garble('Herr Kael... Ihr kennt mich. Ich habe Euch Brot verkauft. Bitte...',GP()));await K('Ein Schatten, der mit meinem Namen lockt. Widerlich.');await Nar('Und doch... Kael kennt diese Stimme. Der Geruch von frischem Brot, irgendwo auf dem Markt.');await addRiss('gerd');return}
   await say('Gefangener','Herr Kael? Ihr seht mich an. Ihr seht mich wirklich an.');
   await say('Gefangener','Ich bin Gerd, der Bäcker aus Weidenau. Sie haben mich geholt, weil ich nicht gehen wollte.');
 }
 async function talkHeilerin(){
-  if(S.seal){await say('Gefangene',garble('Leise... die Wärter hören alles. Ihr seid krank, Ritter. Eure Augen sind krank.',GP()));if(has('lyra'))await Ly('Was hat sie gesagt, Kael?');await K('Nur Zischen. Weiter.');return}
+  if(S.seal){await say('Gefangene',garble('Leise... die Wärter hören alles. Ihr seid krank, Ritter. Eure Augen sind krank.',GP()));if(has('lyra'))await Ly('Was hat sie gesagt, Kael?');await K('Nur Zischen. Weiter.');await Nar('Krank. Das Wort bleibt hängen, so klar, als hätte sie es ohne Zischen gesagt.');await addRiss('heilerin');return}
   await say('Gefangene','Das Siegel ist ab. Gut. Dann seht Ihr jetzt, was Euer Orden ist.');
 }
 async function bossKoloss(){
@@ -2417,7 +2374,14 @@ async function finale(){
   await battle(['lyra'],{boss:1,intro:'Lyra stellt sich schützend vor die Kinder!'});
   await Nar('Lyra sinkt auf die Knie.');
   await Ly('Kael... nimm es ab. Sieh sie an. Nur einmal.');
-  const r=await ask('Das Siegel glüht warm auf Kaels Brust.',['Das Siegel abnehmen','Das Licht irrt nicht']);
+  if(riss()<RISS_N){
+    await Nar('Kaels Hand hebt sich zum Siegel.');
+    await Nar('Es ist heil und warm. Es flüstert ihm zu, wie immer: Das Licht irrt nicht.');
+    await Nar('Er hat nie genau genug hingesehen, um daran zu zweifeln.');
+    return endingA();
+  }
+  await Nar('Das Siegel glüht auf Kaels Brust. Durch die Risse sickert kaltes, klares Licht.');
+  const r=await ask('Kael kann es jetzt abnehmen.',['Das Siegel abnehmen','Das Licht irrt nicht']);
   if(r===0)await endingB();else await endingA();
 }
 async function endingA(){
@@ -2435,10 +2399,10 @@ async function endingA(){
   await K('...Was?');
   await Br('Nichts. Feier schön.');
   await K('Das Licht hat gesiegt.');
-  const mc=S.flags.mercy||0;
-  if(mc>=3)await Nar('In den Wäldern erzählt man sich leise von einem Ritter, der manchmal die Klinge senkte. Niemand weiß, warum er es nicht öfter tat.');
-  else if(mc>0)await Nar('Ein paar Mal hatte er gezögert. Er sprach nie darüber.');
-  await endCard('Ende · Das Licht','Man sang noch lange Lieder über Kael den Reinen.\nÜber Weidenau sang niemand.','Es gibt ein anderes Ende.');
+  const rc=riss();
+  if(rc>=RISS_N)await Nar('Das Siegel war voller Risse. Er hätte es abnehmen können. Er wollte es nicht.');
+  else if(rc>0)await Nar('Ein paar Mal hatte er genauer hingesehen. Er sprach nie darüber.');
+  await endCard('Ende · Das Licht','Man sang noch lange Lieder über Kael den Reinen.\nÜber Weidenau sang niemand.','Es gibt ein anderes Ende. Sieh genauer hin, was du unterwegs findest.');
 }
 async function endingB(){
   await Nar('Kael löst das Sonnensiegel von seiner Brust.');
@@ -2453,11 +2417,9 @@ async function endingB(){
   await Br('Du hast nie gefragt, Kleiner. Sold ist Sold.');
   S.party=S.party.filter(m=>m.id!=='brann');
   await Nar('Brann zuckt die Schultern und geht.');
-  {const mc=S.flags.mercy||0,dz=S.flags.doubt||0;
-   if(mc>=3)await Ly('Du hast sie verschont. Schon vorher, immer wieder. Ein Teil von dir hat es die ganze Zeit gewusst.');
-   else if(mc>0)await Ly('Ein paar hast du gehen lassen. Ich habe es gesehen. Das war der Kael, den ich kenne.');
-   else if(dz>0)await Ly('Du hast hingesehen, Kael. Mehr als einmal. Und hast trotzdem weitergemacht.');
-   else await Ly('Nicht ein einziges Mal hast du gezögert. Nicht ein einziges Mal.');}
+  {const rc=riss();
+   if(rc>=9)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
+   else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
   await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
   save();
@@ -2507,22 +2469,22 @@ async function mainMenu(){
   }
 }
 function besHTML(id){
-  const d=EN[id],b=bes(id),tr=!S.seal||b.tr,L=LORE[id]||['',''];
+  const d=EN[id],b=bes(id),tr=!S.seal||b.tr||riss()>=RISS_N,L=LORE[id]||['',''];
   return `<div class="besg"><canvas class="bes" width="120" height="96"></canvas><div><h3>${esc(tr?d.tn:d.n)}</h3>`+
-   (S.seal&&b.tr?`<p class="hint">Kael hat ihr wahres Gesicht gesehen.</p>`:'')+
+   (S.seal&&tr?`<p class="hint">Durch die Risse im Siegel sieht Kael ihr wahres Gesicht.</p>`:'')+
    `<p>${esc(tr?L[1]:L[0])}</p></div></div>`+
    `<p>Schwäche: <b style="color:${d.wk&&b.wk?ELC[d.wk]:'#c9c0e6'}">${d.wk?(b.wk?ELN[d.wk]:'???'):'keine'}</b>`+(d.rs&&b.rs?` · Widerstand: <b>${ELN[d.rs]}</b>`:'')+`</p>`+
-   `<p>Besiegt: ${b.k||0}${b.v?` · Verschont: ${b.v}`:''}</p>`;
+   `<p>Besiegt: ${b.k||0}</p>`;
 }
 async function besMenu(){
   const ids=Object.keys(EN).filter(id=>S.bes&&S.bes[id]&&S.bes[id].s);
   if(!ids.length){await info('<h3>Bestiarium</h3><p>Noch keine Einträge.</p>');return}
   let st=0;
   while(true){
-    const r=await menu(ids.map(id=>{const b=bes(id),tr=!S.seal||b.tr;return{l:tr?EN[id].tn:EN[id].n,r:(b.wk?'◆ ':'')+(b.k||0)+'×'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:`Bestiarium · ${ids.length} Einträge`,start:st});
+    const r=await menu(ids.map(id=>{const b=bes(id),tr=!S.seal||b.tr||riss()>=RISS_N;return{l:tr?EN[id].tn:EN[id].n,r:(b.wk?'◆ ':'')+(b.k||0)+'×'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:`Bestiarium · ${ids.length} Einträge`,start:st});
     if(r<0||r===ids.length)return;st=r;
     const id=ids[r],pr=info(besHTML(id));
-    const c=UI.querySelector('canvas.bes');if(c){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const sh=S.seal&&!bes(id).tr&&!EN[id].human;
+    const c=UI.querySelector('canvas.bes');if(c){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const sh=S.seal&&!bes(id).tr&&riss()<RISS_N&&!EN[id].human;
       const lk=id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[EN[id].look];fig({...lk,pose:'idle',eye:'open'},EN[id].boss?24:36,0,3,{ctx:x,hd:1,shadow:sh})}
     await pr;
   }
@@ -2587,7 +2549,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.flags.doubt?` · Gezögert: ${S.flags.doubt}×`:''}${S.flags.mercy?` · Verschont: ${S.flags.mercy}×`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h'].map(k=>esc(EQ[m.eq[k]]?EQ[m.eq[k]].n:'—')).join(' · ')}</p><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h'].map(k=>esc(EQ[m.eq[k]]?EQ[m.eq[k]].n:'—')).join(' · ')}</p><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){
@@ -2604,10 +2566,16 @@ async function itemMenu(){
 }
 async function memoMenu(){
   if(!S.memo.length)return say('','Noch keine Erinnerungsstücke.');
+  let st=0;
   while(true){
-    const r=await menu(S.memo.map(k=>({l:MEMO[k].n})),{cls:'side',title:'Erinnerungen'});
-    if(r<0)return;const m=MEMO[S.memo[r]];
+    const r=await menu(S.memo.map(k=>({l:MEMO[k].n,r:S.seal&&(S.riss||[]).includes(k)?'✦':''})),{cls:'side',title:S.seal?`Erinnerungen · Risse ${Math.min(riss(),RISS_N)}/${RISS_N}`:'Erinnerungen',start:st});
+    if(r<0)return;st=r;const m=MEMO[S.memo[r]];
+    const key=S.memo[r];
     await info(`<h3>${esc(m.n)}</h3><p>${esc(S.seal?m.a:m.b)}</p>`);
+    if(S.seal&&!(S.riss||[]).includes(key)){
+      const look=await ask('Kael hält es in der Hand. Etwas daran lässt ihn nicht los.',['Genauer hinsehen','Weglegen']);
+      if(look===0){GL=now+400;await info(`<h3>${esc(m.n)}</h3><p class="hint">Für einen Herzschlag verschwimmt das Licht des Siegels:</p><p><i>${esc(m.b)}</i></p>`);await addRiss(key)}
+    }
   }
 }
 async function title_(){
@@ -2627,7 +2595,7 @@ async function title_(){
 
 /* ---------- Zeichnen ---------- */
 function flick(id){
-  const p=[0,.0006,.0018,.0035,.007][S.chap]||0;
+  const p=([0,.0006,.0018,.0035,.007][S.chap]||0)*(1+Math.min(riss(),RISS_N)*.35);
   if(Math.random()<p)FL[id]=now+110;
   return FL[id]>now;
 }
