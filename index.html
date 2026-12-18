@@ -82,6 +82,9 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 .bp .pr.on{background:linear-gradient(90deg,#e8bf5a44,#e8bf5a08);box-shadow:inset .14em 0 0 var(--gold)}
 .bp .pr.ko{opacity:.45}
 .bp .low{color:#ff6a5a}
+.ends{display:flex;gap:.5em;justify-content:center;flex-wrap:wrap;margin:.3em 0;font-size:.85em}.ends span{padding:.1em .6em;border-radius:2em;background:#0004;opacity:.55}.ends span.got{opacity:1;color:#ffe07a;box-shadow:0 0 0 .06em #ffe07a66}
+.autob{left:50%;top:13%;transform:translateX(-50%);padding:.15em .9em;border-radius:2em;font-size:.78em;letter-spacing:.06em;color:#ffe07a;animation:ap 1.4s ease-in-out infinite}
+@keyframes ap{50%{opacity:.55}}
 .bm{left:8%;right:8%;top:2%;text-align:center;padding:.2em .8em;font-size:.92em;border-radius:2em}
 .card{left:50%;top:50%;transform:translate(-50%,-50%);width:86%;text-align:center;padding:1em 1.2em}
 .card{padding:1.2em 1.4em}
@@ -215,12 +218,12 @@ const cv=document.getElementById('cv'),g=cv.getContext('2d');
 const UI=document.getElementById('ui');
 const W=320,H=240,T=16;
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
-const sleep=ms=>new Promise(r=>setTimeout(r,typeof fastB==='function'&&fastB()?ms*.55:ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,typeof spdF==='function'?ms*spdF():ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let now=0,S=null,mode='title',busy=false,pending=null,fade=0,B=null,GL=0,muted=false;
 const OPT={mus:3,sfx:4,txt:1,fast:0,vib:1};
 try{Object.assign(OPT,JSON.parse(localStorage.getItem('sonnensiegel-opt')||'{}'))}catch(e){}
-const VOL=[0,.25,.5,.75,1],musVol=()=>muted?0:VOL[OPT.mus]*.96,fastB=()=>mode==='battle'&&OPT.fast;
+const VOL=[0,.25,.5,.75,1],musVol=()=>muted?0:VOL[OPT.mus]*.96,fastB=()=>mode==='battle'&&OPT.fast,spdF=()=>mode==='battle'?[1,.55,.33][OPT.fast]||1:1;
 function saveOpt(){try{localStorage.setItem('sonnensiegel-opt',JSON.stringify(OPT))}catch(e){}if(MB&&AC)MB.gain.setTargetAtTime(musVol(),AC.currentTime,.05)}
 const FL={};
 
@@ -1514,9 +1517,9 @@ async function addRiss(k){
   await Nar(riss()>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
   toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);save();
 }
-function fixState(st){st.riss=st.riss||[];for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
+function fixState(st){st.riss=st.riss||[];for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
 const nextXp=l=>10*l*l+10;
-function mkMember(id,lv=1){const m={id,n:BASE[id].n,lv,xp:0,eq:{...DEF_EQ[id]}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
+function mkMember(id,lv=1){const ng=S&&S.ngLv;if(ng&&ng[id])lv=Math.max(lv,ng[id]);const m={id,n:BASE[id].n,lv,xp:0,eq:{...((S&&S.ngEq&&S.ngEq[id])||DEF_EQ[id])}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
 function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
 const has=id=>S.party.some(m=>m.id===id);
 const addMemo=k=>{if(!S.memo.includes(k))S.memo.push(k)};
@@ -1788,7 +1791,7 @@ const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis']]};
 async function stepBack(){placePlayer(P.fx,P.fy)}
 async function go(map,x,y){
   await fadeTo(1,220);
-  S.map=map;placePlayer(x,y);S.steps=0;mode='walk';
+  S.map=map;placePlayer(x,y);S.steps=0;mode='walk';S.vis=S.vis||[];if(!S.vis.includes(map))S.vis.push(map);
   await fadeTo(0,220);
   toast(MAPS[map].name);
   await onEnter();
@@ -1802,7 +1805,8 @@ const eName=e=>S.seal&&!e.d.human&&!unveil()?e.d.n:e.d.tn;
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.boss?[[30,12]]:n===1?[[60,30]]:n===2?[[26,24],[104,52]]:[[12,14],[104,26],[52,72]];
-  return{id,d,hp:d.hp,mhp:d.hp,st:{atk:d.atk,def:d.def,mag:d.mag,spd:d.spd},x:pos[i][0],y:pos[i][1],s:d.boss?3:2,heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
+  const q=S&&S.ng?Math.min(S.ng,3):0,hp=Math.round(d.hp*(1+q*.9)),sc=v=>Math.round(v*(1+q*.45));
+  return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.boss?3:2,heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 function pPos(i){const n=B.pa.length;return[234+i*12,(n===1?70:n===2?56:48)+i*(n===2?40:32)]}
 function bmsg(t,ms=1000){t=gT(t);
@@ -1810,7 +1814,7 @@ function bmsg(t,ms=1000){t=gT(t);
   B.msgEl.textContent=t;B.msgEl.style.visibility='visible';
   return new Promise(res=>{
     let ok=false;const h={on(a){if(a==='ok'&&!ok){ok=true;fin()}}};
-    const to=setTimeout(fin,fastB()?ms*.55:ms);stack.push(h);
+    const to=setTimeout(fin,ms*spdF());stack.push(h);
     function fin(){clearTimeout(to);const k=stack.indexOf(h);if(k>=0)stack.splice(k,1);res()}
   });
 }
@@ -1824,7 +1828,7 @@ function updPanel(){
 /* ---------- Kampfanimation ---------- */
 const ANIMS=[];
 const EASE={o:k=>1-(1-k)*(1-k),io:k=>k<.5?2*k*k:1-((-2*k+2)**2)/2,l:k=>k,i:k=>k*k};
-function anim(ms,fn,e=EASE.io){if(fastB())ms*=.6;return new Promise(r=>ANIMS.push({t0:performance.now(),ms,fn,e,r}))}
+function anim(ms,fn,e=EASE.io){if(fastB())ms*=[1,.6,.4][OPT.fast]||1;return new Promise(r=>ANIMS.push({t0:performance.now(),ms,fn,e,r}))}
 function runAnims(){
   for(let i=ANIMS.length-1;i>=0;i--){
     const a=ANIMS[i],k=Math.max(0,Math.min(1,(performance.now()-a.t0)/a.ms));
@@ -2004,15 +2008,35 @@ async function pickAlly(dead){
   const r=await menu(B.pa.map(m=>{const s=stats(m);return{l:m.n,r:`${m.hp}/${s.mhp}`,dis:dead?m.hp>0:m.hp<=0}}),{cls:'tgt',move:i=>{B.hlp=i}});
   B.hlp=-1;return r<0?null:B.pa[r];
 }
+// Auto-Kampf: Heiler heilen bei Not, sonst Spezialangriff oder Angriff auf den schwächsten Gegner
+function autoOn(){if(!B)return;B.auto=1;B.autoT=performance.now()+450;if(!B.autoEl)B.autoEl=el('autob','⟳ AUTO · Tippen zum Stoppen')}
+function autoOff(){if(!B||!B.auto)return;B.auto=0;if(B.autoEl){B.autoEl.remove();B.autoEl=null}toast('Auto-Kampf aus')}
+addEventListener('pointerdown',()=>{if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
+addEventListener('keydown',()=>{if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
+function autoCmd(m){
+  const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);
+  const dead=B.pa.find(x=>x.hp<=0);
+  if(dead&&ks.includes('auferst')&&m.mp>=SK.auferst.mp)return{type:'sk',k:'auferst',t:dead};
+  const low=alivePa().filter(x=>x.hp<x.st.mhp*.4).sort((a,b)=>a.hp/a.st.mhp-b.hp/b.st.mhp)[0];
+  if(low){
+    if(ks.includes('segen')&&SK.segen&&m.mp>=SK.segen.mp&&alivePa().filter(x=>x.hp<x.st.mhp*.55).length>1)return{type:'sk',k:'segen'};
+    if(ks.includes('heil')&&m.mp>=SK.heil.mp)return{type:'sk',k:'heil',t:low};
+    if(low===m&&S.items.trank>0&&!ks.includes('heil'))return{type:'it',k:'trank',t:m};
+  }
+  if((m.lb||0)>=100&&LB[m.id])return{type:'lb'};
+  const t=aliveEn().sort((a,b)=>a.hp-b.hp)[0];
+  return{type:'atk',t};
+}
 async function chooseCmd(m){
   B.msgEl.style.visibility='hidden';
   while(true){
     const lbOk=(m.lb||0)>=100&&LB[m.id];
-    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});its.push({l:'Flucht',k:4,dis:!!B.boss});
+    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});its.push({l:'Flucht',k:4,dis:!!B.boss},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
     if(r==='lb')return{type:'lb'};
+    if(r==='auto'){autoOn();return autoCmd(m)}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1){
       const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);
@@ -2325,7 +2349,7 @@ async function battle(ids,o={}){
     const cmds=[];const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false;
     while(j<order.length){
       B.act=order[j];updPanel();
-      const c=await chooseCmd(B.pa[order[j]]);
+      const c=B.auto?autoCmd(B.pa[order[j]]):await chooseCmd(B.pa[order[j]]);
       if(c==='back'){if(j>0){j--;cmds.pop()}continue}
       if(c.type==='flee'){fled=true;break}
       cmds.push({u:B.pa[order[j]],c});j++;
@@ -2362,12 +2386,12 @@ async function battle(ids,o={}){
   }
   return res;
 }
-function endBattleUI(){if(!B)return;B.enEl.parentNode.remove();B.msgEl.remove();B=null}
+function endBattleUI(){if(!B)return;if(B.autoEl)B.autoEl.remove();B.enEl.parentNode.remove();B.msgEl.remove();B=null}
 async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
   const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
-  const xp=B.en.reduce((a,e)=>a+e.d.xp,0),gold=B.en.reduce((a,e)=>a+e.d.g,0);
+  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp,0)*ngm),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm);
   if(xp||gold){S.gold+=gold;await bmsg(`Sieg! ${xp} EP und ${gold} Gold.`,1300)}
   await giveXP(xp);
   if(!o.boss&&!S.memo.includes('vogel')&&S.map==='feld'&&Math.random()<.35){addMemo('vogel');await bmsg(S.seal?'Im Staub liegt ein seltsames Schnitzwerk. Kael zertritt einen Flügel.':'Ein Holzvogel liegt im Gras.',1500)}
@@ -2800,7 +2824,7 @@ async function endingC(){
   if(has('sigrun'))await Nar('Sigrun nahm ihren Sold nie an.');
   await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
-  await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.');
+  await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.','urteil');
 }
 function goalHTML(){
   const f=S.flags,side=[];let main;
@@ -2879,7 +2903,7 @@ async function endingA(){
   const rc=riss();
   if(rc>=RISS_N)await Nar('Das Siegel war voller Risse. {Er|Sie} hätte es abnehmen können. {Er|Sie} wollte es nicht.');
   else if(rc>0)await Nar('Ein paar Mal hatte {er|sie} genauer hingesehen. {Er|Sie} sprach nie darüber.');
-  await endCard('Ende · Das Licht','Man sang noch lange Lieder über Kael {den Reinen|die Reine}.\nÜber Weidenau sang niemand.','Es gibt ein anderes Ende. Sieh genauer hin, was du unterwegs findest.');
+  await endCard('Ende · Das Licht','Man sang noch lange Lieder über Kael {den Reinen|die Reine}.\nÜber Weidenau sang niemand.','Es gibt ein anderes Ende. Sieh genauer hin, was du unterwegs findest.','licht');
 }
 async function endingB(){
   await Nar('Kael löst das Sonnensiegel von {seiner|ihrer} Brust.');
@@ -2916,15 +2940,31 @@ async function endingB2(){
   await Nar('{Er|Sie} brachte Mara einen Brief und blieb, bis sie ihn zu Ende gelesen hatte.');
   await Nar('Man sagt, in den Bergen lebe {ein Mann|eine Frau}, {der|die} Gräber pflegt und Kindern Holzvögel schnitzt.');
   await Nar('{Er|Sie} trägt kein Siegel mehr.');
-  await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.');
+  await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.','wahrheit');
 }
-async function endCard(title,text,foot){title=gT(title);text=gT(text);foot=gT(foot);
+// Enden-Galerie und Neues Spiel+ (geräteweit gespeichert)
+const ENDS=[['licht','Das Licht'],['wahrheit','Die Wahrheit'],['urteil','Das Urteil']];
+const METAKEY='sunseal-meta';
+function meta(){try{return JSON.parse(localStorage.getItem(METAKEY)||'{}')}catch(e){return{}}}
+function saveMeta(M){try{localStorage.setItem(METAKEY,JSON.stringify(M))}catch(e){}}
+function endsHTML(M){const e=M.ends||[];return `<div class="ends">${ENDS.map(([k,n])=>`<span class="${e.includes(k)?'got':''}">${e.includes(k)?'◆ '+n:'◇ ???'}</span>`).join('')}</div>`}
+function mkCarry(){
+  const lv={},eq={};for(const m of [...S.party,S.lyraM,S.brannM].filter(Boolean)){if(!lv[m.id]||m.lv>lv[m.id]){lv[m.id]=m.lv;eq[m.id]={...m.eq}}}
+  return{ng:(S.ng||0)+1,lv,eq,gear:{...S.gear},gold:S.gold,fem:S.fem?1:0,bes:S.bes||{}};
+}
+async function startNG(c,fem){
+  S=newState();S.ng=c.ng;S.ngLv=c.lv;S.ngEq=c.eq;S.gear={...c.gear};S.gold=Math.max(60,c.gold);S.bes=JSON.parse(JSON.stringify(c.bes||{}));
+  if(fem){S.fem=1}S.party=[mkMember('kael')];if(S.fem)S.party[0].n='Kaela';
+  await fadeTo(1,300);await fadeTo(0,10);toast('Neues Spiel+ · Durchgang '+(c.ng+1));await intro();
+}
+async function endCard(title,text,foot,id){title=gT(title);text=gT(text);foot=gT(foot);
   mode='end';
-  const d=el('card',`<h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,'<br>')}</p><p style="opacity:.7">${esc(foot)}</p>`);
-  await menu([{l:'Zum Titel'}],{host:d,cancel:false});
+  const M=meta();M.ends=M.ends||[];const fresh=id&&!M.ends.includes(id);if(fresh)M.ends.push(id);M.carry=mkCarry();saveMeta(M);
+  const d=el('card',`<h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,'<br>')}</p><p style="opacity:.7">${esc(foot)}</p><h3>Enden ${M.ends.length}/${ENDS.length}${fresh?' · neu!':''}</h3>${endsHTML(M)}<p style="opacity:.7;font-size:.85em">Neues Spiel+: Stufen, Ausrüstung und Gold bleiben, die Gegner werden stärker.</p>`);
+  const r=await menu([{l:'Neues Spiel+ beginnen'},{l:'Zum Titel'}],{host:d,cancel:false});
   d.remove();
   try{localStorage.removeItem(SAVEKEY)}catch(e){}
-  pending=title_;
+  const c=M.carry;pending=r===0?()=>startNG(c,c.fem):title_;
 }
 async function gameOver(){
   mode='over';
@@ -2935,10 +2975,20 @@ async function gameOver(){
   if(r===0&&sv){pending=async()=>{S=fixState(sv);await fadeTo(1,10);mode='walk';placePlayer(S.x,S.y);await fadeTo(0,400)}}
   else pending=title_;
 }
+// Schnellreise zu bereits besuchten Orten
+const TRAVEL=[['burg',24,8],['stadt',26,8],['dorf',1,8],['bucht',1,8],['kloster',10,14]];
+const NO_TRAVEL={hoehle:'In der Höhle gibt es keinen schnellen Weg hinaus.',kerker:'Aus dem Kerker führt nur die Treppe hinaus.',dom:'Hier gibt es kein Zurück mehr.',wald:'Der Nebel verschluckt jeden Weg. Erst raus aus dem Wald.'};
+async function travelMenu(){
+  if(NO_TRAVEL[S.map]){await info(`<h3>Reisen</h3><p>${esc(NO_TRAVEL[S.map])}</p>`);return false}
+  const vis=S.vis||[];const opts=TRAVEL.filter(t=>vis.includes(t[0]));
+  const r=await menu(opts.map(t=>({l:MAPS[t[0]].name,r:t[0]===S.map?'hier':'',dis:t[0]===S.map})).concat([{l:'Abbrechen'}]),{cls:'center shopm',title:'Reisen · besuchte Orte'});
+  if(r<0||r>=opts.length)return false;
+  const [m,x,y]=opts[r];sfx('ok');await go(m,x,y);return true;
+}
 async function mainMenu(){
   while(true){
-    const r=await menu([{l:'Ziele'},{l:'Status'},{l:'Aufstellung'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Bestiarium'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
-    if(r<0||r===10)return;
+    const r=await menu([{l:'Ziele'},{l:'Status'},{l:'Aufstellung'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Bestiarium'},{l:'Reisen'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    if(r<0||r===11)return;
     if(r===0)await info(goalHTML());
     if(r===1)await info(statusHTML());
     if(r===2)await formMenu();
@@ -2946,9 +2996,10 @@ async function mainMenu(){
     if(r===4)await itemMenu();
     if(r===5)await memoMenu();
     if(r===6)await besMenu();
-    if(r===7)await saveMenu();
-    if(r===8&&await loadMenu(true))return;
-    if(r===9)await optMenu();
+    if(r===7&&await travelMenu())return;
+    if(r===8)await saveMenu();
+    if(r===9&&await loadMenu(true))return;
+    if(r===10)await optMenu();
   }
 }
 function besHTML(id){
@@ -2973,7 +3024,7 @@ async function besMenu(){
   }
 }
 async function optMenu(){
-  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell'],vib:['Aus','An']};
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An']};
   const keys=['mus','sfx','txt','fast','vib'],names=['Musik','Effekte','Textgeschwindigkeit','Kampftempo','Vibration'];
   const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][OPT[k]]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Fertig'}]);
   while(true){
@@ -3107,9 +3158,12 @@ async function pickHero(){
 async function title_(){
   mode='title';B=null;BGM=null;
   const sv=loadSave();let fem=0;
-  const d=el('card','<h2>Sunseal</h2><p>Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>');
+  const M=meta(),ng=M.carry;
+  const d=el('card','<h2>Sunseal</h2><p>Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>'+((M.ends||[]).length?endsHTML(M):''));
   while(true){
-    const r=await menu([{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv},{l:'Einstellungen'}],{host:d,cancel:false});
+    const its=[{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv},{l:'Einstellungen'}];if(ng)its.push({l:'Neues Spiel+',r:'Durchgang '+(ng.ng+1)});
+    const r=await menu(its,{host:d,cancel:false});
+    if(r===4){d.style.visibility='hidden';fem=await pickHero();d.style.visibility='';if(fem<0)continue;d.remove();await startNG(ng,fem===1);return}
     if(r===3){d.style.visibility='hidden';await optMenu();d.style.visibility='';continue}
     if(r===1&&sv){d.remove();await resume(sv);return}
     if(r===2){d.style.visibility='hidden';const ok=await loadMenu(false);d.style.visibility='';if(ok){d.remove();return}continue}
