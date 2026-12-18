@@ -1142,10 +1142,13 @@ const DEF_EQ={ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordenssc
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf'};
 function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
 const LEARN={ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['frost',9]],sigrun:[['sturm',1],['giftklinge',3],['wirbel',7]],kael:[['licht',1],['urteil',5]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6]],brann:[['wucht',1],['glut',3],['wirbel',4]]};
+const BOND={lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
+function skillsOf(m){const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);if(BOND[m.id]&&S.bond&&S.bond[m.id]>=3)ks.push(BOND[m.id]);return ks}
 const SK={
  licht:{n:'Lichthieb',mp:4,t:'en',el:'licht'},urteil:{n:'Urteil der Sonne',mp:10,t:'all',el:'licht'},
  heil:{n:'Heilung',mp:4,t:'ally'},laeut:{n:'Läuterung',mp:5,t:'en',el:'licht'},frost:{n:'Frostsiegel',mp:6,t:'en',el:'eis'},segen:{n:'Segen',mp:10,t:'party'},schlummer:{n:'Schlummerlied',mp:5,t:'all'},
  auferst:{n:'Auferstehung',mp:14,t:'dead'},sturm:{n:'Sturmhieb',mp:5,t:'en'},giftklinge:{n:'Giftklinge',mp:6,t:'en'},
+ hoffnung:{n:'Lied der Hoffnung',mp:16,t:'party',bond:1},schulter:{n:'Schulter an Schulter',mp:10,t:'en',bond:1},schwur:{n:'Söldnerschwur',mp:10,t:'en',bond:1},sternlicht:{n:'Sternlicht',mp:14,t:'all',el:'licht',bond:1},
  wucht:{n:'Wuchtschlag',mp:4,t:'en'},glut:{n:'Glutschlag',mp:6,t:'en',el:'feuer'},wirbel:{n:'Klingenwirbel',mp:8,t:'all'}
 };
 const IT={trank:{n:'Heiltrank',p:20,d:'Heilt 60 LP.'},tee:{n:'Kräutertee',p:15,d:'Heilt Gift, Schlaf und Blindheit.'},feuerfl:{n:'Feuerflasche',p:30,d:'Feuerschaden an einem Gegner.',en:1,el:'feuer',city:1},eissp:{n:'Eissplitter',p:30,d:'Eisschaden an einem Gegner.',en:1,el:'eis',city:1},aether:{n:'Äther',p:45,d:'Stellt 25 MP her.'},feder:{n:'Phönixfeder',p:80,d:'Weckt einen Gefallenen mit halben LP.'}};
@@ -1695,6 +1698,7 @@ function ents(){
       !f.c2&&{id:'c2',x:21,y:13,chest:1,talk:()=>chestGear('c2','kriegshammer')},
       !f.c4&&{id:'c4',x:20,y:5,chest:1,talk:()=>chest('c4','feder',2)},
       !f.c3&&{id:'c3',x:3,y:5,chest:1,talk:()=>chestGear('c3','schuppen')},
+      {id:'feuer',x:21,y:17,fire:1,talk:campfire},
       !f.hexe&&{id:'hexe',x:12,y:2,look:'hexe',shadow:sl&&now>GL,talk:bossHexe}].filter(Boolean);
     case 'hoehle':return[
       !f.endB&&{id:'feuer',x:7,y:4,fire:1,talk:campfire},
@@ -1714,6 +1718,7 @@ function ents(){
       {id:'s1',x:7,y:9,look:'siedler',talk:talkSiedler},
       {id:'s2',x:20,y:10,look:'siedlerin',talk:talkSiedlerin},
       {id:'skind',x:16,y:11,look:'kind',talk:()=>say('Junge','Mama sagt, in Weidenau bekomme ich ein eigenes Zimmer! Mit einem Fenster und einem Holzpferd, das schon da ist!')},
+      {id:'brett',x:15,y:7,board:1,talk:questBoard},
       {id:'sw',x:26,y:7,look:'wache',talk:()=>say('Wache','Willkommen in Aurenhall, {Herr Ritter|Frau Ritterin}. Die Stadt betet jeden Abend für Euren Feldzug.')},
       !f.sc1&&{id:'sc1',x:1,y:16,chest:1,talk:()=>chest('sc1','tee',3)}].filter(Boolean);
     case 'kerker':return[
@@ -1736,6 +1741,7 @@ function ents(){
       !f.pc2&&{id:'pc2',x:23,y:13,chest:1,talk:()=>chest('pc2','feder',2)},
       !f.pf1&&{id:'pf1',x:6,y:11,look:'fluechtling',shadow:sl,foe:['schnee','schnee'],flag:'pf1'},
       !f.pf2&&{id:'pf2',x:20,y:8,look:'wolf',shadow:sl,foe:['frostwolf','frostwolf','schnee'],flag:'pf2'},
+      {id:'feuer',x:21,y:17,fire:1,talk:campfire},
       !f.gunnar&&{id:'gunnar',x:12,y:2,look:'bergfuehrer',shadow:sl,talk:bossGunnar}].filter(Boolean);
     case 'kloster':return[
       {id:'oda',x:11,y:4,look:'oda',talk:talkOda},
@@ -1749,6 +1755,7 @@ function ents(){
       !f.mc2&&{id:'mc2',x:2,y:15,chest:1,talk:()=>chest('mc2','tee',3)},
       !f.mf1&&{id:'mf1',x:14,y:7,look:'torf',shadow:sl,foe:['moorleiche','sumpfhexe'],flag:'mf1'},
       !f.mf2&&{id:'mf2',x:22,y:14,look:'korb',shadow:sl,foe:['sumpfhexe','irrlicht2'],flag:'mf2'},
+      {id:'feuer',x:22,y:8,fire:1,talk:campfire},
       !f.bertold&&{id:'bertold',x:5,y:3,look:'einsiedler',shadow:sl,talk:bossBertold}].filter(Boolean);
     case 'dom':return[
       !f.dch1&&{id:'dch1',x:1,y:1,chest:1,talk:()=>chest('dch1','feder',3)},
@@ -2014,7 +2021,7 @@ function autoOff(){if(!B||!B.auto)return;B.auto=0;if(B.autoEl){B.autoEl.remove()
 addEventListener('pointerdown',()=>{if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
 addEventListener('keydown',()=>{if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
 function autoCmd(m){
-  const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);
+  const ks=skillsOf(m);
   const dead=B.pa.find(x=>x.hp<=0);
   if(dead&&ks.includes('auferst')&&m.mp>=SK.auferst.mp)return{type:'sk',k:'auferst',t:dead};
   const low=alivePa().filter(x=>x.hp<x.st.mhp*.4).sort((a,b)=>a.hp/a.st.mhp-b.hp/b.st.mhp)[0];
@@ -2039,7 +2046,7 @@ async function chooseCmd(m){
     if(r==='auto'){autoOn();return autoCmd(m)}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1){
-      const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);
+      const ks=skillsOf(m);
       const s=await menu(ks.map(k=>({l:SK[k].n,r:SK[k].mp+' MP',dis:m.mp<SK[k].mp})),{cls:'sub',title:'Technik'});
       if(s<0)continue;const k=ks[s],tt=SK[k].t;
       if(tt==='en'){const t=await pickEnemy();if(!t)continue;return{type:'sk',k,t}}
@@ -2186,6 +2193,22 @@ async function doCmd(u,c){
     if(k==='auferst'){const t=c.t;await castP(u,'#fff0c0');const[x,y]=pC(t);fxPillar(x,y+10,'#fff0c0',16);
       if(t.hp>0){await bmsg('Keine Wirkung.',600)}else{const s=stats(t);t.hp=Math.ceil(s.mhp*.4);t.koMsg=0;burst(x,y+10,24,['#ffffff','#ffe07a','#fff6c0'],{w:10,vy:-60,g:-20,stag:15});anim(400,q=>t.koR=1-q);healFx(t,t.hp)}
       await sleep(500);await uncastP(u);quiet()}
+    if(k==='hoffnung'){await castP(u,'#ffc0e8');fxRays('#ffe0f0');await sleep(250);
+      for(const t of B.pa){const s=stats(t),[x,y]=pC(t);if(t.hp<=0){t.hp=Math.ceil(s.mhp*.3);t.koMsg=0;anim(400,q=>t.koR=1-q);burst(x,y+10,20,['#ffc0e8','#ffffff'],{w:10,vy:-60,g:-20,stag:15});healFx(t,t.hp);continue}
+        const v=Math.min(Math.round(u.st.mag*2+20),s.mhp-t.hp);fxHeal(x,y,'#ffc0e8');t.hp+=v;delete t.sts;healFx(t,v)}
+      updPanel();await sleep(650);await uncastP(u);quiet()}
+    if(k==='schulter'){const t=retarget(c.t);if(t){const kael=B.pa.find(x=>x.id==='kael'&&x.hp>0);
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);fxImpact(x,y,'#ffd080',true);shake(5,260);hurt(t,phys(u,t,1.7).d,1,{heavy:1});
+        if(kael&&t.hp>0){await sleep(160);kael.pose='strike';fxSlash(x,y-4,'#ffe07a',true);fxArc(x,y,'#ffe07a',true);zoom(x,y,.15,420);hurt(t,phys(kael,t,1.6).d,1,{heavy:1,el:'licht'});await sleep(200);kael.pose=null}},{jump:1});
+      quiet();await afterHit(t)}}
+    if(k==='schwur'){const t=retarget(c.t);if(t){
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);for(let i=0;i<3;i++){if(t.hp<=0)break;fxSlash(x,y-6+i*6,i===2?'#ffffff':'#cfe8ff',true);if(i===2){zoom(x,y,.14,380);shake(5,240)}hurt(t,phys(u,t,.8+i*.25).d,1,{heavy:i===2});await sleep(170)}});
+      quiet();await afterHit(t)}}
+    if(k==='sternlicht'){await castP(u,'#cfe0ff');fxRays('#e8f0ff');await sleep(200);
+      for(const t of aliveEn()){const[x,y]=eC(t);fxStar(x,y,1,'#e8f0ff');fxPillar(x,eF(t)[1]-8,'#cfe0ff',12);await sleep(100)}
+      B.flashAll=T0()+120;for(const t of aliveEn())hurt(t,magi(u,t,1.4),1,{el:'licht'});
+      for(const t of alivePa()){const s=stats(t),v=Math.min(Math.round(u.st.mag*.6+8),s.mhp-t.hp);if(v>0){const[x,y]=pC(t);fxHeal(x,y,'#cfe0ff');t.hp+=v;healFx(t,v)}}
+      await sleep(450);await uncastP(u);quiet()}
     if(k==='segen'){await castP(u,'#ffe07a');for(const t of alivePa()){const s=stats(t),v=Math.min(Math.round(u.st.mag*1.5+10),s.mhp-t.hp);const[x,y]=pC(t);fxHeal(x,y,'#ffe07a');t.hp+=v;delete t.sts;healFx(t,v)}await sleep(600);await uncastP(u);quiet()}
   }
   B.stepI=-1;
@@ -2392,6 +2415,8 @@ async function winBattle(o){
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
   const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
   const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp,0)*ngm),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm);
+  S.kills=S.kills||{};for(const e of B.en)S.kills[e.id]=(S.kills[e.id]||0)+1;
+  await questDrop(o);
   if(xp||gold){S.gold+=gold;await bmsg(`Sieg! ${xp} EP und ${gold} Gold.`,1300)}
   await giveXP(xp);
   if(!o.boss&&!S.memo.includes('vogel')&&S.map==='feld'&&Math.random()<.35){addMemo('vogel');await bmsg(S.seal?'Im Staub liegt ein seltsames Schnitzwerk. Kael zertritt einen Flügel.':'Ein Holzvogel liegt im Gras.',1500)}
@@ -2543,12 +2568,105 @@ async function inn(){
   S.gold-=10;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
   await say('Wirt','Gut geschlafen? Alle Kräfte sind zurück. (Spielstand gespeichert.)');
   if(S.flags.hehler&&has('brann')&&!S.flags.brannstory)await brannStory();
+  else await campTalk();
+}
+const TALKS={
+ lyra:[async()=>{await Ly('Kannst du auch nicht schlafen?');await K('Ich denke an morgen. An den Feldzug.');
+   await Ly('Weißt du, dass ich ein Findelkind bin? Mutter Oda hat mich vor der Klosterpforte gefunden. In einem Korb, mit einem Lied auf einem Zettel.');
+   await K('Aurelian hat mich auch aufgelesen. Auf einem Schlachtfeld. Er sagt, das Licht hat mich ihm gezeigt.');
+   await Ly('Dann sind wir beide Kinder von jemand anderem. Seltsam, oder?')},
+  async()=>{await Nar('Lyra summt leise. Eine einfache Melodie, drei Töne, immer wieder.');await K('Das Lied von deinem Zettel?');
+   await Ly(S.seal?'Ja. In Weidenau habe ich es wieder gehört. Eine Frau hat es gesungen, bevor... bevor wir kamen.':'Ja. In Weidenau haben es die Mütter gesungen. Ich glaube, ich komme von dort, Kael.');
+   await K(S.seal?'Dämonen singen keine Wiegenlieder, Lyra.':'Dann haben wir... dein Dorf...');
+   await Ly(S.seal?'Nein. Das tun sie nicht.':'Sag es nicht. Bitte. Noch nicht.')},
+  async()=>{await Ly('Kael, versprich mir etwas. Wenn ich einmal nicht mehr neben dir stehe: Sieh trotzdem hin. Auch wenn es weh tut.');
+   await K('Du redest, als würdest du gehen.');await Ly('Ich rede, als wärst du mir wichtig. Das ist ein Unterschied.');
+   await Nar('Lyra singt das Lied jetzt laut. Kael merkt sich jeden Ton.')}],
+ brann:[async()=>{await Br('Siehst du die Narbe? Kessel, vor zwölf Jahren.');await K('Eine Schlacht?');
+   await Br('Eine „Säuberung“. Der Orden kam in den Süden. Danach gab es mein Haus nicht mehr. Und meine Frau auch nicht.');
+   await K('Und trotzdem reitest du für den Orden?');await Br('Ich reite für Sold, {Kleiner|Kleine}. Hass macht nicht satt.')},
+  async()=>{await Nar('Brann wirft drei Würfel in den Staub.');await Br('Zwei Sechsen und eine Eins. Selbst das Glück hat schlechte Tage.');
+   await K('Du spielst um Geld?');await Br('Ich spiel um Zeit. Wenn ich nachts die Würfel zähle, zähl ich nicht die Gesichter.');await K('Welche Gesichter?');
+   await Br(S.seal?'Vergiss es. Das Feuer macht mich alt.':'Die von Weidenau. Du zählst sie jetzt auch, oder?')},
+  async()=>{await Br('Weißt du, warum ich bei dir bleibe? Nicht wegen dem Sold.');await K('Warum dann?');
+   await Br('Weil du fragst. Die anderen Ritter fragen nie. Das ist gefährlich. Für dich und für die da oben.');
+   await Br('Wenn’s hart auf hart kommt, steh ich neben dir. Schulter an Schulter.')}],
+ sigrun:[async()=>{await say('Sigrun','Im Norden zünden wir an solchen Abenden ein zweites Feuer an. Für die, die nicht mehr am ersten sitzen.');
+   await K('Für wen würdest du es anzünden?');await say('Sigrun','Für meine Einheit. Zwölf Leute. Unser Fürst kannte uns nach dem Krieg nicht mehr.');
+   await say('Sigrun','Seitdem trage ich kein Wappen. Und kein Siegel.')},
+  async()=>{await K('Was machst du mit dem ganzen Gold?');await say('Sigrun','Meine Schwester hat drei Kinder. Ihr Mann ist im Krieg geblieben. Ich schicke ihnen jeden Sold.');
+   await say('Sigrun','Lach nicht. Eine Söldnerin mit Herz ist schlecht fürs Geschäft.');await K('Ich lache nicht.');await say('Sigrun','Gut. Sonst hätte ich dich in den Schnee geworfen.')},
+  async()=>{await say('Sigrun','Im Norden gibt es einen Schwur, den man nur einmal im Leben spricht.');
+   await say('Sigrun','„Meine Klinge an deiner Seite, bis einer von uns fällt. Und dann noch drei Hiebe länger.“');await K('Du schwörst ihn mir?');
+   await say('Sigrun','Ich schwöre ihn {dem|der}, die du gerade wirst. {Den Ritter|Die Ritterin} von vorher mochte ich nicht besonders.')}],
+ ivette:[async()=>{await say('Ivette','Ich habe noch nie draußen geschlafen. In der Kathedrale gibt es keinen Himmel, nur gemalte Sterne.');
+   await K('Und? Gefallen dir die echten?');await say('Ivette','Sie sind unordentlich. Und schöner.')},
+  async()=>{await say('Ivette','Der Hohepriester hat mir aufgetragen, über Euch zu berichten. Jeden Abend ein Brief.');await K('Und was schreibst du?');
+   await say('Ivette',S.seal?'Dass Ihr tapfer seid. Und dass Ihr im Schlaf redet. Den zweiten Teil lasse ich weg.':'Nichts mehr. Den letzten Brief habe ich verbrannt.')},
+  async()=>{await say('Ivette','In der Kathedrale lehrt man, Heilung sei ein Geschenk des Lichts. Nur für die Würdigen.');
+   await say('Ivette','Aber das Licht fragt nicht, wen es wärmt. Das habe ich hier draußen gelernt.');await K('Dann heil, wen du willst, Ivette.');
+   await say('Ivette','Das werde ich. Unter echten Sternen.')}]
+};
+async function campTalk(){
+  S.bond=S.bond||{};
+  const c=S.party.filter(m=>TALKS[m.id]&&(S.bond[m.id]||0)<3).sort((a,b)=>(S.bond[a.id]||0)-(S.bond[b.id]||0));
+  if(!c.length)return;
+  const m=c[0],i=S.bond[m.id]||0;
+  await Nar(`${m.n} setzt sich zu Kael ans Feuer.`);
+  await TALKS[m.id][i]();
+  S.bond[m.id]=i+1;
+  if(i+1>=3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ganz. Neue Technik: ${SK[BOND[m.id]].n}!`)}
+  else toast(`Vertrauen · ${m.n} ${i+1}/3`);
+  save();
+}
+// Anschlagbrett in Aurenhall: Aufträge des Ordens
+const QUESTS=[
+ {id:'hunde',t:'Plage am Grenzweg',d:'Schattenhunde reißen das Vieh. Kopfgeld für 6 erlegte Schattenhunde.',kill:'hund',n:6,gold:120,it:{trank:3}},
+ {id:'kraut',t:'Mondkraut gesucht',d:'Die Apothekerin zahlt für 3 Bündel Mondkraut. Es wächst im Irrmoor und am Bergpass.',herb:1,n:3,gold:150,it:{aether:2},need:'hirte'},
+ {id:'frost',t:'Weiße Wölfe',d:'Frostwölfe bedrohen den Bergpass. Erlegt 4 von ihnen.',kill:'frostwolf',n:4,gold:200,it:{feuerfl:2},need:'hirte'},
+ {id:'moor',t:'Was im Moor geht',d:'Moorleichen ziehen Wanderer in den Sumpf. Erlegt 4 von ihnen.',kill:'moorleiche',n:4,gold:220,it:{feder:2},need:'hirte'},
+ {id:'gelehrt',t:'Für die Bibliothek',d:'Ein Gelehrter zahlt für Wissen: 20 Gegnerarten im Bestiarium.',bes:1,n:20,gold:300,it:{feder:2,aether:2}}
+];
+const qAvail=q=>!q.need||S.flags[q.need];
+function qProg(q){const st=(S.quest||{})[q.id];if(!st)return 0;
+  if(q.kill)return Math.min(q.n,((S.kills||{})[q.kill]||0)-st.base);
+  if(q.herb)return Math.min(q.n,S.herb||0);
+  if(q.bes)return Math.min(q.n,Object.keys(S.bes||{}).filter(k=>S.bes[k].s).length);return 0}
+function qReady(){return QUESTS.filter(q=>{const st=(S.quest||{})[q.id];return st&&!st.done&&qProg(q)>=q.n})}
+async function questDrop(o){
+  const st=(S.quest||{}).kraut;if(!st||st.done||o.boss||(S.herb||0)>=3||!['moor','pass'].includes(S.map)||Math.random()>.45)return;
+  S.herb=(S.herb||0)+1;await bmsg(`Gefunden: Mondkraut (${S.herb}/3)`,1000);
+}
+async function questBoard(){
+  if(!S.seal){
+    if(!S.flags.brettR){S.flags.brettR=1;await Nar('Das Anschlagbrett des Ordens. Ohne Siegel liest Kael, was wirklich darunter steht.');
+      await Nar('„Kopfgeld: Hofhunde aus Weidenau.“ „Kopfgeld: Torfstecher im Moor.“ „Zahlung pro Kopf.“');await K('Pro Kopf...');await Nar('Kael reißt die Aushänge ab, einen nach dem anderen.')}
+    else await Nar('Das Brett ist leer. Nur die Nägel stecken noch im Holz.');return}
+  S.quest=S.quest||{};
+  if(!S.flags.brett){S.flags.brett=1;await Nar('Ein Anschlagbrett des Ordens, voller Aushänge. Kopfgelder, Gesuche, Belohnungen.')}
+  while(true){
+    const qs=QUESTS.filter(qAvail);
+    const items=qs.map(q=>{const st=S.quest[q.id],p=qProg(q);return{l:(st&&st.done?'✓ ':'')+q.t,r:st?(st.done?'erledigt':p>=q.n?'Abgeben!':`${p}/${q.n}`):'neu'}}).concat([{l:'Zurück'}]);
+    const r=await menu(items,{cls:'center shopm',title:'Anschlagbrett · Aufträge'});
+    if(r<0||r>=qs.length)return;
+    const q=qs[r],st=S.quest[q.id],rew=`${q.gold} Gold`+Object.entries(q.it).map(([k,n])=>`, ${IT[k].n} ×${n}`).join('');
+    if(!st){const a=await ask(`${q.d} Belohnung: ${rew}.`,['Annehmen','Später'],q.t);
+      if(a===0){S.quest[q.id]={base:q.kill?((S.kills||{})[q.kill]||0):0};sfx('ok');toast('Auftrag angenommen');if(q.herb)S.herb=0}continue}
+    if(st.done){await info(`<h3>${esc(q.t)}</h3><p>Erledigt.</p>`);continue}
+    if(qProg(q)<q.n){await info(`<h3>${esc(q.t)}</h3><p>${esc(q.d)}</p><p>Fortschritt: ${qProg(q)}/${q.n}<br>Belohnung: ${esc(rew)}</p>`);continue}
+    st.done=1;S.gold+=q.gold;for(const[k,n] of Object.entries(q.it))S.items[k]=(S.items[k]||0)+n;if(q.herb)S.herb=0;
+    sfx('lvl');await Nar(`Auftrag erledigt! Belohnung: ${rew}.`);
+    if(q.id==='hunde'){await Nar('Auf der Quittung des Ordens steht nicht „Schattenhunde“. Dort steht: „Hofhunde, Weidenau, 6 Stück.“');await addRiss('quittung')}
+    if(q.id==='moor'){await Nar('Auf der Quittung steht: „Torfstecher, Irrmoor, 4 Köpfe.“ Kael liest es zweimal.');await addRiss('torf')}
+    save();
+  }
 }
 async function campfire(){
-  const r=await ask('Brann hat ein kleines Feuer entfacht. Rasten?',['Rasten und speichern','Weitergehen']);
+  const r=await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',['Rasten und speichern','Weitergehen']);
   if(r!==0)return;
   await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
   await Nar('Die Gruppe ist erholt. Spielstand gespeichert.');
+  await campTalk();
 }
 async function chest(id,k,n){S.flags[id]=1;S.items[k]=(S.items[k]||0)+n;sfx('ok');await Nar(`Gefunden: ${IT[k].n} ×${n}`)}
 function bonusTxt(it){return[['atk','Angriff'],['def','Abwehr'],['mag','Magie'],['spd','Tempo']].filter(([k])=>it[k]).map(([k,n])=>`${n} ${it[k]>0?'+':''}${it[k]}`).join(', ')}
@@ -2844,6 +2962,7 @@ function goalHTML(){
       if(!f.oda)side.push('Bergpass, westlich von Aurenhall: Kloster Morgenstein'+(has('lyra')?' – Lyras Heimat.':'.'));
       if(!f.bertold)side.push('Irrmoor, im Westen des Grenzwegs: Ein Licht im Sumpf.');
     }
+    if(f.stadt){const rd=qReady().length;if(rd)side.push(`Anschlagbrett in Aurenhall: ${rd} Auftrag${rd>1?'e':''} abgabebereit.`);else if(!f.brett)side.push('Am Anschlagbrett in Aurenhall hängen Aufträge.')}
     if(S.seal)side.push(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
   }else if(f.route){
     if(S.memo.includes('brief')&&!f.maraBrief)side.push('Bring Mara in der Sonnenburg den Brief ihres Sohnes.');
@@ -3202,6 +3321,7 @@ function drawWalk(){
     const sx=e.x*T-ox,sy=e.y*T-oy;
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
     if(e.item){const k=Math.floor(now/250)%2;g.fillStyle='#f4e8c0';g.fillRect(sx+6,sy+9,4,4);g.fillStyle='#fff';g.fillRect(sx+(k?3:11),sy+(k?5:4),1,1);g.fillRect(sx+(k?12:4),sy+(k?3:11),1,1);continue}
+    if(e.board){g.fillStyle='#3a2414';g.fillRect(sx+3,sy+9,2,7);g.fillRect(sx+11,sy+9,2,7);g.fillStyle='#1a1020';g.fillRect(sx,sy,16,11);g.fillStyle='#8a5a2a';g.fillRect(sx+1,sy+1,14,9);g.fillStyle='#5b3a22';g.fillRect(sx+1,sy+1,14,1);g.fillStyle='#f4e8c0';g.fillRect(sx+2,sy+3,5,5);g.fillRect(sx+9,sy+2,4,4);g.fillStyle='#e0cfa0';g.fillRect(sx+8,sy+7,6,2);g.fillStyle='#c03030';g.fillRect(sx+4,sy+3,1,1);g.fillRect(sx+11,sy+2,1,1);continue}
     if(e.chest){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+5,12,10);g.fillStyle='#8a5a2a';g.fillRect(sx+3,sy+6,10,8);g.fillStyle='#e0a92c';g.fillRect(sx+3,sy+9,10,1);g.fillRect(sx+7,sy+8,2,3);continue}
     if(e.fire){const k=Math.floor(now/120)%3;g.fillStyle='#5b3a22';g.fillRect(sx+3,sy+12,10,2);g.fillStyle='#ff8a2a';g.fillRect(sx+5,sy+6+k,6,6-k);g.fillStyle='#ffe07a';g.fillRect(sx+7,sy+9,2,3);continue}
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];
