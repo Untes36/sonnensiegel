@@ -12,7 +12,11 @@ Du bist Kael, Ritter des Sonnenordens. Mit Lyra und Brann ziehst du gegen die Sc
 - **Android:** in Chrome im Menü „App installieren“ wählen.
 - **Computer:** in Chrome oder Edge auf das Installieren-Symbol in der Adressleiste klicken.
 
-Nach dem ersten Start läuft das Spiel auch ohne Internet. Spielstände werden lokal auf dem Gerät gespeichert.
+Nach dem ersten Start läuft das Spiel auch ohne Internet.
+
+## Speichern
+
+Das Spiel speichert automatisch, sobald du wieder frei laufen kannst. Zusätzlich gibt es drei feste Speicherplätze: Menü → „Speichern“. Geladen wird im Titelbild über „Fortsetzen“ (neuester Stand) oder „Spielstand laden“, unterwegs über Menü → „Laden“. Spielstände bleiben auf dem jeweiligen Gerät.
 
 ## Steuerung
 

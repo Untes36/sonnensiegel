@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Das Sonnensiegel</title>
-<meta name="claude:search" content="Ein rundenbasiertes Pixel-Rollenspiel im Stil klassischer japanischer RPGs, gespielt im Browser. Man führt den Ritter Kael und seine Gefährten durch Stadt, Felder, Dorf, Wald und Höhle, kämpft mit Menüs aus Angriff, Technik, Gegenstand und Abwehr und erlebt eine Geschichte in vier Kapiteln mit zwei Enden. Dunkles Gehäuse in Pflaume und Gold mit Steuerkreuz und Tasten.">
+<meta name="claude:search" content="Ein rundenbasiertes Pixel-Rollenspiel im Stil klassischer japanischer RPGs, gespielt im Browser. Man führt den Ritter Kael und seine Gefährten durch Stadt, Felder, Dorf, Wald und Höhle, kämpft mit Menüs aus Angriff, Technik, Gegenstand und Abwehr und erlebt eine Geschichte in vier Kapiteln mit zwei Enden. Fortschritt wird automatisch und in drei Speicherplätzen gesichert. Dunkles Gehäuse in Pflaume und Gold mit Steuerkreuz und Tasten.">
 <link href="fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#120c1f;--ink:#f3ead6;--gold:#e8bf5a;--gold2:#a8802a;--plum:#2a1c3f;--plum2:#3b2958;--deep:#0b0714;--red:#ff4a6a}
@@ -49,6 +49,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 .side{right:2.5%;top:3%}
 .choice{right:3%;bottom:33%}
 .center{left:50%;top:50%;transform:translate(-50%,-50%)}
+.saves{width:86%}.saves button{flex-wrap:wrap;gap:0 1em}.saves button em{font-size:.85em;margin-left:auto}
 .panel{left:4%;right:4%;top:4%;bottom:4%;overflow:auto;cursor:pointer}
 .panel h3{margin:0 0 .3em;color:#ffe890;font-size:1.05em}
 .panel .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.1em .9em;margin-bottom:.7em}
@@ -686,12 +687,26 @@ const MAPS={
 const BBG={feld:['#6f9fd8','#cfe3ee','#4c8a3c','#3d7531'],dorf:['#5a4a62','#b98a74','#5a4c44','#3c322c'],wald:['#1f3a32','#4a6a52','#2c5a2e','#1f4d26'],hoehle:['#120f18','#2c2733','#3b3445','#2c2733'],burg:['#6f9fd8','#e8e0f0','#9f9a8c','#8a8576']};
 
 /* ---------- Spielstand ---------- */
-const SAVEKEY='sonnensiegel-v1';
-function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify(S));return true}catch(e){return false}}
-function loadSave(){try{const s=localStorage.getItem(SAVEKEY);return s?JSON.parse(s):null}catch(e){return null}}
+// Autospeicher (alter Schlüssel bleibt gültig) und drei feste Plätze
+const SAVEKEY='sonnensiegel-v1',SVK=i=>i?'sonnensiegel-s'+i:SAVEKEY,NSLOT=3;
+function wrSave(k){if(!S)return false;try{S.at=Date.now();localStorage.setItem(k,JSON.stringify(S));return true}catch(e){return false}}
+function rdSave(k){try{const s=localStorage.getItem(k);const st=s?JSON.parse(s):null;return st&&st.party?st:null}catch(e){return null}}
+function save(){return wrSave(SAVEKEY)}
+function saveSlot(i){const ok=wrSave(SVK(i));save();return ok}
+function allSaves(){const a=[];for(let i=0;i<=NSLOT;i++){const st=rdSave(SVK(i));if(st)a.push({i,st})}return a}
+function loadSave(){let b=null;for(const x of allSaves())if(!b||(x.st.at||0)>(b.st.at||0))b=x;return b?b.st:null}
+function fmtPT(ms){const m=Math.floor((ms||0)/60000);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' h'}
+function fmtAt(t){if(!t)return'';const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${p(d.getDate())}.${p(d.getMonth()+1)}. ${p(d.getHours())}:${p(d.getMinutes())}`}
+function svDesc(st){return`Kap. ${st.chap} · ${MAPS[st.map]?MAPS[st.map].name:''} · Stufe ${st.party[0].lv}`}
+function svItems(withAuto){
+  const it=[];
+  for(let i=withAuto?0:1;i<=NSLOT;i++){const st=rdSave(SVK(i)),nm=i?'Platz '+i:'Automatisch';
+    it.push(st?{l:`${nm} · ${svDesc(st)}`,r:`${fmtPT(st.pt)} · ${fmtAt(st.at)}`,st}:{l:`${nm} · leer`,r:'',dis:!!withAuto})}
+  return it;
+}
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0}}return s}
-function fixState(st){st.gear=st.gear||{};for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
+function fixState(st){st.gear=st.gear||{};st.pt=st.pt||0;for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const m={id,n:BASE[id].n,lv,xp:0,eq:{...DEF_EQ[id]}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
 function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
@@ -731,7 +746,7 @@ function act(a){
 async function run(fn){
   if(busy)return;busy=true;
   try{await fn()}catch(e){if(!e||!e.go)console.error(e)}
-  finally{busy=false;if(pending){const p=pending;pending=null;setTimeout(()=>run(p),0)}}
+  finally{busy=false;if(mode==='walk'&&S&&!pending)save();if(pending){const p=pending;pending=null;setTimeout(()=>run(p),0)}}
 }
 
 /* ---------- Oberfläche ---------- */
@@ -855,7 +870,6 @@ async function stepBack(){placePlayer(P.fx,P.fy)}
 async function go(map,x,y){
   await fadeTo(1,220);
   S.map=map;placePlayer(x,y);S.steps=0;mode='walk';
-  save();
   await fadeTo(0,220);
   toast(MAPS[map].name);
   await onEnter();
@@ -1482,14 +1496,30 @@ async function gameOver(){
 }
 async function mainMenu(){
   while(true){
-    const r=await menu([{l:'Status'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Speichern'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold`});
-    if(r<0||r===5)return;
+    const r=await menu([{l:'Status'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Speichern'},{l:'Laden'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    if(r<0||r===6)return;
     if(r===0)await info(statusHTML());
     if(r===1)await equipMenu();
     if(r===2)await itemMenu();
     if(r===3)await memoMenu();
-    if(r===4)await say('',save()?'Spielstand gespeichert.':'Speichern ist in diesem Browser nicht möglich.');
+    if(r===4)await saveMenu();
+    if(r===5&&await loadMenu(true))return;
   }
+}
+async function saveMenu(){
+  const it=svItems(false),r=await menu(it,{cls:'center saves',title:'Speichern – welcher Platz?'});
+  if(r<0)return;
+  if(it[r].st&&await ask(`Platz ${r+1} überschreiben?`,['Überschreiben','Abbrechen'])!==0)return;
+  await say('',saveSlot(r+1)?`In Platz ${r+1} gespeichert.`:'Speichern ist in diesem Browser nicht möglich.');
+}
+async function loadMenu(inGame){
+  const it=svItems(true),r=await menu(it,{cls:'center saves',title:'Spielstand laden'});
+  if(r<0||!it[r].st)return false;
+  if(inGame&&await ask('Diesen Spielstand laden? Nicht gespeicherter Fortschritt geht verloren.',['Laden','Abbrechen'])!==0)return false;
+  await resume(it[r].st);return true;
+}
+async function resume(st){
+  await fadeTo(1,200);S=fixState(st);mode='walk';placePlayer(S.x,S.y);await fadeTo(0,300);toast(MAPS[S.map].name);
 }
 async function equipMenu(){
   while(true){
@@ -1557,9 +1587,13 @@ async function title_(){
   mode='title';B=null;
   const sv=loadSave();
   const d=el('card','<h2>Das Sonnensiegel</h2><p>Ein Ritter. Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>');
-  const r=await menu([{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv}],{host:d,cancel:false});
+  while(true){
+    const r=await menu([{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv}],{host:d,cancel:false});
+    if(r===1&&sv){d.remove();await resume(sv);return}
+    if(r===2){d.style.visibility='hidden';const ok=await loadMenu(false);d.style.visibility='';if(ok){d.remove();return}continue}
+    break;
+  }
   d.remove();
-  if(r===1&&sv){S=fixState(sv);await fadeTo(1,200);mode='walk';placePlayer(S.x,S.y);await fadeTo(0,300);toast(MAPS[S.map].name);return}
   S=newState();await fadeTo(1,300);await fadeTo(0,10);await intro();
 }
 
@@ -1737,6 +1771,7 @@ function draw(){
 }
 let last=performance.now();
 function update(dt){
+  if(S&&(mode==='walk'||mode==='battle'))S.pt=(S.pt||0)+dt;
   if(mode!=='walk'||!S)return;
   if(P.moving){
     const sp=88*dt/1000,tx=P.tx*T,ty=P.ty*T;
