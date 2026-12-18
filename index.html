@@ -203,7 +203,7 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 <section class="help">
 <div><h2>Steuerung</h2><p><kbd>Pfeile</kbd> oder <kbd>WASD</kbd> laufen, <kbd>Leertaste</kbd>/<kbd>Enter</kbd> sprechen und bestätigen, <kbd>Esc</kbd>/<kbd>X</kbd> zurück und Menü. Auf dem Handy: Daumen aufs runde Steuerkreuz legen und in die Richtung gleiten lassen, A bestätigt, B geht zurück. Gedrückt halten scrollt durch Menüs.</p></div>
 <div><h2>Die Geschichte</h2><p>Du bist Kael, Ritter des Sonnenordens. Der Hohepriester schickt dich in die Grenzlande, wo eine Schattenseuche die Menschen in Dämonen verwandelt hat. Das Sonnensiegel auf deiner Brust zeigt dir ihr wahres Gesicht.</p></div>
-<div><h2>Kämpfe</h2><p>Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel. Kael kann im Kampf das <b>Siegel lüften</b>: Es brennt, zeigt aber für einen Moment, wen er wirklich vor sich hat.</p></div>
+<div><h2>Kämpfe</h2><p>Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel. Kael kann im Kampf das <b>Siegel lüften</b>: Es brennt, zeigt aber für einen Moment, wen er wirklich vor sich hat. Wer verschont, bekommt Erfahrung statt Sold – und manchmal ein Geschenk.</p></div>
 </section>
 <script>
 {
@@ -2088,10 +2088,10 @@ async function battle(ids,o={}){
       await anim(900,k=>es.forEach(e=>{e.x=e.x0-170*k}),EASE.i);
       es.forEach(e=>e.gone=1);
       S.flags.mercy=(S.flags.mercy||0)+1;es.forEach(e=>{const b=bes(e.id);b.v=(b.v||0)+1});
-      await bmsg('Sie fliehen in die Felder. Kein Sold, keine Beute.',1400);
+      await bmsg('Sie fliehen in die Felder.',1100);
       if(has('brann'))await bmsg(`Brann: »${pick(['Mitleid zahlt keinen Sold, Kleiner.','Hm. Wie du meinst.','Der Hohepriester wird das nicht hören wollen.'])}«`,1500);
       if(has('lyra'))await bmsg(`Lyra: »${pick(['...Danke, Kael.','Du hast es auch gesehen, oder?','Gut. Gut so.'])}«`,1500);
-      res='spare';break;
+      await spareRewards(es);res='spare';break;
     }
     if(fled){
       if(Math.random()<.7){note('Ihr zieht euch zurück.');await Promise.all(alivePa().map((m,i)=>anim(520+i*60,k=>{m.ox=150*k;m.run=1;m.back=1},EASE.i)));res='flee';break}
@@ -2116,6 +2116,7 @@ async function battle(ids,o={}){
   for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','back','cast','hurtT','tr','sts'])delete m[k]}
   await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
+  if(res==='spare')await mercyGift();
   if(res==='win'&&!o.boss&&Math.random()<.09){
     const worn=k=>S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
     const pool=Object.keys(EQ).filter(k=>EQ[k].drop&&EQ[k].drop<=S.chap&&!S.gear[k]&&!worn(k)&&EQ[k].who.some(id=>has(id)));
@@ -2130,6 +2131,11 @@ async function winBattle(o){
   const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
   const xp=B.en.reduce((a,e)=>a+e.d.xp,0),gold=B.en.reduce((a,e)=>a+e.d.g,0);
   if(xp||gold){S.gold+=gold;await bmsg(`Sieg! ${xp} EP und ${gold} Gold.`,1300)}
+  await giveXP(xp);
+  if(!o.boss&&!S.memo.includes('vogel')&&S.map==='feld'&&Math.random()<.35){addMemo('vogel');await bmsg(S.seal?'Im Staub liegt ein seltsames Schnitzwerk. Kael zertritt einen Flügel.':'Ein Holzvogel liegt im Gras.',1500)}
+  if(!o.boss&&S.seal&&has('brann')&&Math.random()<.18)await bmsg(`Brann: »${pick(['Der da hatte gute Stiefel.','Die rennen wie Bauern, was?','Hm. Kaum Gold. Arme Dämonen.','Nicht hinsehen, Kleiner. Einfach weiter.'])}«`,1600);
+}
+async function giveXP(xp){
   for(const m of S.party){
     if(m.hp<=0||!xp)continue;m.xp+=xp;
     while(m.xp>=nextXp(m.lv)){
@@ -2139,8 +2145,26 @@ async function winBattle(o){
       const nw=LEARN[m.id].find(([k,l])=>l===m.lv);if(nw)await bmsg(`${m.n} lernt ${SK[nw[0]].n}!`,1100);
     }
   }
-  if(!o.boss&&!S.memo.includes('vogel')&&S.map==='feld'&&Math.random()<.35){addMemo('vogel');await bmsg(S.seal?'Im Staub liegt ein seltsames Schnitzwerk. Kael zertritt einen Flügel.':'Ein Holzvogel liegt im Gras.',1500)}
-  if(!o.boss&&S.seal&&has('brann')&&Math.random()<.18)await bmsg(`Brann: »${pick(['Der da hatte gute Stiefel.','Die rennen wie Bauern, was?','Hm. Kaum Gold. Arme Dämonen.','Nicht hinsehen, Kleiner. Einfach weiter.'])}«`,1600);
+}
+async function spareRewards(es){
+  const xp=Math.round(es.reduce((a,e)=>a+e.d.xp,0)*1.2);
+  await bmsg(`Kein Sold. Doch was Kael gesehen hat, lehrt ihn mehr: ${xp} EP.`,1500);
+  await giveXP(xp);
+  if(Math.random()<.45){
+    const k=Math.random()<.12?'feder':pick(['trank','trank','tee','aether']);
+    S.items[k]=(S.items[k]||0)+1;sfx('heal');
+    await bmsg(`${pick(['Ein Junge','Eine alte Frau','Ein Bauer','Ein Mädchen'])} dreht sich um und lässt etwas zurück: ${IT[k].n}.`,1600);
+  }
+}
+async function mercyGift(){
+  const mc=S.flags.mercy||0,steps=[3,6,10];
+  if(!steps.includes(mc)||S.flags['mg'+mc])return;S.flags['mg'+mc]=1;
+  await Nar('Am Wegrand liegt ein Bündel, sorgfältig verschnürt. Daneben, in Kohle auf ein Brett geschrieben: »Für den Ritter, der die Klinge senkte.«');
+  const worn=k=>S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
+  const pool=Object.keys(EQ).filter(k=>EQ[k].drop&&!S.gear[k]&&!worn(k)&&EQ[k].who.some(id=>has(id)));
+  if(pool.length){await gainGear(pick(pool),'Geschenk')}
+  else{S.items.feder=(S.items.feder||0)+2;await Nar('Darin: 2× Phönixfeder.')}
+  if(mc===3)await Nar('Wer verschont, wird nicht vergessen.');
 }
 async function fightFoe(e){
   if(await battle(e.foe)==='win')S.flags[e.flag]=1;
