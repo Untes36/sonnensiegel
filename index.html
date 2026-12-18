@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Pixelify Sans",system
 header{text-align:center;padding:22px 16px 10px}
 h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0;color:var(--gold);font-weight:700;text-shadow:0 3px 0 #5a3a10}
 header p{margin:6px 0 0;opacity:.8;font-size:16px}
-.shell{max-width:760px;margin:10px auto 0;background:linear-gradient(#36244f,#241838);border-radius:26px 26px 60px 26px;padding:16px 16px 20px;box-shadow:0 0 0 3px #4a3468 inset,0 18px 50px #0008}
+.shell{max-width:760px;margin:10px auto 0;background:radial-gradient(120% 60% at 50% 0,#3d2b5c,#0000 70%),linear-gradient(170deg,#2d2046,#1b1330);border-radius:28px;padding:16px 16px 18px;box-shadow:inset 0 1px 0 #ffffff1f,0 0 0 1px #ffffff12,0 20px 60px #000a}
 .screen{position:relative;aspect-ratio:4/3;background:#000;border:4px solid var(--deep);border-radius:10px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 2px var(--gold2)}
 canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #ui{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,3cqw,22px);line-height:1.35}
@@ -97,24 +97,43 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 .toast{left:50%;top:3%;transform:translateX(-50%);padding:.25em 1.1em;white-space:nowrap;border-radius:2em;letter-spacing:.04em}
 .shell,.shell *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .shell{touch-action:manipulation}
-.pad{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 6px 2px;user-select:none;-webkit-user-select:none}
-.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
-.pad button{font:inherit;border:0;color:var(--ink);background:#170f26;box-shadow:0 4px 0 #07040c;cursor:pointer;touch-action:none}
-.pad button:active,.pad button.down{transform:translateY(3px);box-shadow:0 1px 0 #07040c}
-.pad button:focus-visible{outline:3px solid var(--gold)}
-.dpad button{font-size:20px}
-.dpad .u{grid-area:1/2;border-radius:8px 8px 0 0}.dpad .l{grid-area:2/1;border-radius:8px 0 0 8px}.dpad .r{grid-area:2/3;border-radius:0 8px 8px 0}.dpad .d{grid-area:3/2;border-radius:0 0 8px 8px}.dpad .c{grid-area:2/2;border-radius:0;pointer-events:none}
+.pad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:22px 4px 8px;user-select:none;-webkit-user-select:none}
+.pad button{font:inherit;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.pad button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.dpad{position:relative;width:150px;height:150px;flex:none;border-radius:50%;touch-action:none;cursor:pointer;
+ background:radial-gradient(circle at 50% 30%,#33264f,#1a1230 62%,#130d22);box-shadow:inset 0 2px 0 #ffffff17,inset 0 -8px 18px #0009,0 10px 24px #0008,0 0 0 1px #ffffff12,0 0 0 6px #ffffff06}
+.dpad::before{content:"";position:absolute;inset:6px;border-radius:50%;opacity:0;transition:opacity .12s;
+ background:conic-gradient(from -45deg,#e8bf5a55 0 90deg,#0000 0);-webkit-mask:radial-gradient(circle,#0000 34%,#000 35%);mask:radial-gradient(circle,#0000 34%,#000 35%)}
+.dpad[data-dir]::before{opacity:1}
+.dpad[data-dir=right]::before{rotate:90deg}.dpad[data-dir=down]::before{rotate:180deg}.dpad[data-dir=left]::before{rotate:270deg}
+.dpad button{position:absolute;width:30%;height:30%;padding:0;border:0;background:none;color:#ffffff59;display:grid;place-items:center;pointer-events:none;transition:color .1s,filter .1s}
+.dpad button svg{width:44%;height:44%}
+.dpad .u{left:35%;top:3%}.dpad .d{left:35%;bottom:3%}.dpad .l{left:3%;top:35%}.dpad .r{right:3%;top:35%}
+.dpad[data-dir=up] .u,.dpad[data-dir=down] .d,.dpad[data-dir=left] .l,.dpad[data-dir=right] .r{color:#ffe7a6;filter:drop-shadow(0 0 5px #e8bf5a)}
+.knob{position:absolute;left:31%;top:31%;width:38%;height:38%;border-radius:50%;pointer-events:none;transition:translate .09s ease-out;
+ background:radial-gradient(circle at 40% 30%,#5b4884,#2c2045 70%);box-shadow:0 5px 12px #000a,inset 0 1px 0 #ffffff38,inset 0 -3px 6px #0006}
+.knob::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,#ffffff1c,#0000 70%);box-shadow:inset 0 1px 2px #0007}
+.dpad[data-dir=up] .knob{translate:0 -32%}.dpad[data-dir=down] .knob{translate:0 32%}.dpad[data-dir=left] .knob{translate:-32% 0}.dpad[data-dir=right] .knob{translate:32% 0}
 .mid{display:flex;flex-direction:column;gap:10px;align-items:center}
-.mid button{border-radius:20px;padding:6px 16px;font-size:14px;min-height:36px;background:#1c1330}
-.ab{display:flex;gap:14px;align-items:flex-end}
-.ab button{width:64px;height:64px;border-radius:50%;font-size:22px;font-weight:700}
-.ab .a{background:var(--gold);color:#3a2408;box-shadow:0 4px 0 #6a4a10;margin-bottom:22px}
-.ab .b{background:#5a3f82}
+.mid button{display:flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px 7px 11px;font-size:13px;min-height:36px;color:var(--ink);
+ background:linear-gradient(#ffffff14,#ffffff06);border:1px solid #ffffff1c;box-shadow:0 4px 10px #0006,inset 0 1px 0 #ffffff1a;transition:transform .08s,background .12s}
+.mid button svg{width:16px;height:16px;flex:none}
+.mid button.down{transform:scale(.94);background:#ffffff22}
+.mid #mute.off{color:#ffffff80}
+.ab{display:flex;gap:16px;align-items:flex-end;padding-bottom:16px}
+.ab button{position:relative;width:66px;height:66px;border-radius:50%;border:0;font-size:24px;font-weight:700;transition:transform .07s,box-shadow .07s}
+.ab button::after{content:attr(data-cap);position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;font-size:11px;font-weight:600;letter-spacing:.06em;color:#f3ead680;white-space:nowrap}
+.ab .a{margin-bottom:26px;color:#3a2408;background:radial-gradient(circle at 38% 28%,#fff2c2,#efc860 45%,#b07e22);box-shadow:0 5px 0 #7a5414,0 10px 22px #000a,inset 0 -3px 6px #7a541466,0 0 22px #e8bf5a33}
+.ab .b{color:#f3ead6;background:radial-gradient(circle at 38% 28%,#a48ad6,#6a4c98 45%,#3c2a5e);box-shadow:0 5px 0 #24183a,0 10px 22px #000a,inset 0 -3px 6px #0005}
+.ab button.down{transform:translateY(4px) scale(.97)}
+.ab .a.down{box-shadow:0 1px 0 #7a5414,0 4px 10px #0009,inset 0 -3px 6px #7a541466,0 0 0 5px #e8bf5a3a,0 0 28px #e8bf5a88}
+.ab .b.down{box-shadow:0 1px 0 #24183a,0 4px 10px #0009,inset 0 -3px 6px #0005,0 0 0 5px #a48ad63a}
 .help{max-width:760px;margin:22px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .help h2{font-size:20px;margin:0 0 4px;color:var(--gold)}
 .help p{margin:0;opacity:.88}
 kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;font:inherit;font-size:14px}
-@media(max-width:480px){.dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px)}.ab button{width:56px;height:56px}.shell{border-radius:18px 18px 40px 18px;padding:10px 10px 14px}}
+@media(max-width:480px){.dpad{width:132px;height:132px}.ab{gap:12px}.ab button{width:58px;height:58px;font-size:21px}.ab .a{margin-bottom:22px}.mid button{padding:6px 11px 6px 9px;font-size:12px}.shell{border-radius:20px;padding:10px 10px 12px}}
+@media(max-width:360px){.dpad{width:118px;height:118px}.ab button{width:52px;height:52px}.mid button span{display:none}.mid button{padding:8px}}
 @media(prefers-reduced-motion:reduce){.dlg i,.menu,.card,.panel,.toast,.eqp,.choice,.menu button.on::before{animation:none}}
 </style>
 </head>
@@ -129,25 +148,25 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 <div id="ui"></div>
 </div>
 <div class="pad">
-<div class="dpad">
-<button class="u" data-k="up" aria-label="Hoch">▲</button>
-<button class="l" data-k="left" aria-label="Links">◀</button>
-<button class="c" tabindex="-1" aria-hidden="true"></button>
-<button class="r" data-k="right" aria-label="Rechts">▶</button>
-<button class="d" data-k="down" aria-label="Runter">▼</button>
+<div class="dpad" role="group" aria-label="Richtung">
+<button class="u" data-k="up" aria-label="Hoch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 21 16H3z" fill="currentColor"/></svg></button>
+<button class="l" data-k="left" aria-label="Links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 16 3v18z" fill="currentColor"/></svg></button>
+<button class="r" data-k="right" aria-label="Rechts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12 8 21V3z" fill="currentColor"/></svg></button>
+<button class="d" data-k="down" aria-label="Runter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19 3 8h18z" fill="currentColor"/></svg></button>
+<div class="knob"></div>
 </div>
 <div class="mid">
-<button data-k="menu">Menü</button>
-<button id="mute">Ton: an</button>
+<button data-k="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Menü</span></button>
+<button id="mute" aria-label="Ton an/aus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"/></svg><span>Ton an</span></button>
 </div>
 <div class="ab">
-<button class="b" data-k="cancel" aria-label="Zurück">B</button>
-<button class="a" data-k="ok" aria-label="Bestätigen">A</button>
+<button class="b" data-k="cancel" data-cap="ZURÜCK" aria-label="Zurück">B</button>
+<button class="a" data-k="ok" data-cap="OK" aria-label="Bestätigen">A</button>
 </div>
 </div>
 </main>
 <section class="help">
-<div><h2>Steuerung</h2><p><kbd>Pfeile</kbd> oder <kbd>WASD</kbd> laufen, <kbd>Leertaste</kbd>/<kbd>Enter</kbd> sprechen und bestätigen, <kbd>Esc</kbd>/<kbd>X</kbd> zurück und Menü. Auf dem Handy die Tasten am Gehäuse.</p></div>
+<div><h2>Steuerung</h2><p><kbd>Pfeile</kbd> oder <kbd>WASD</kbd> laufen, <kbd>Leertaste</kbd>/<kbd>Enter</kbd> sprechen und bestätigen, <kbd>Esc</kbd>/<kbd>X</kbd> zurück und Menü. Auf dem Handy: Daumen aufs runde Steuerkreuz legen und in die Richtung gleiten lassen, A bestätigt, B geht zurück. Gedrückt halten scrollt durch Menüs.</p></div>
 <div><h2>Die Geschichte</h2><p>Du bist Kael, Ritter des Sonnenordens. Der Hohepriester schickt dich in die Grenzlande, wo eine Schattenseuche die Menschen in Dämonen verwandelt hat. Das Sonnensiegel auf deiner Brust zeigt dir ihr wahres Gesicht.</p></div>
 <div><h2>Kämpfe</h2><p>Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel.</p></div>
 </section>
@@ -1000,9 +1019,24 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{const a=KEYS[e.code];const i=held.indexOf(a);if(i>=0)held.splice(i,1)});
 addEventListener('blur',()=>held.length=0);
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+// Rundes Steuerkreuz: Daumen kann zwischen den Richtungen gleiten, in Menüs wiederholt Halten die Bewegung
+{const dp=document.querySelector('.dpad');let pd=null,pid=null,rt=null;
+ const setDir=d=>{if(d===pd)return;clearTimeout(rt);clearInterval(rt);
+  if(pd){const i=held.indexOf(pd);if(i>=0)held.splice(i,1)}
+  pd=d;if(d){dp.dataset.dir=d;if(!held.includes(d))held.push(d);buzz();act(d);
+   rt=setTimeout(()=>{rt=setInterval(()=>{if(pd&&stack.length)act(pd)},115)},380)}
+  else delete dp.dataset.dir};
+ const dirAt=e=>{const r=dp.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  if(Math.hypot(x,y)<r.width*.13)return pd;return Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up')};
+ dp.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;try{dp.setPointerCapture(pid)}catch(_){}setDir(dirAt(e))});
+ dp.addEventListener('pointermove',e=>{if(e.pointerId===pid)setDir(dirAt(e))});
+ const end=e=>{if(e.pointerId===pid){pid=null;setDir(null)}};
+ for(const t of ['pointerup','pointercancel','lostpointercapture'])dp.addEventListener(t,end);
+ dp.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});}
 for(const b of document.querySelectorAll('.pad [data-k]')){
   const a=b.dataset.k,dir=['up','down','left','right'].includes(a);
-  b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('down');if(dir&&!held.includes(a))held.push(a);act(a)});
+  b.addEventListener('pointerdown',e=>{if(dir)return;e.preventDefault();b.classList.add('down');buzz();act(a)});
   const up=()=>{b.classList.remove('down');const i=held.indexOf(a);if(i>=0)held.splice(i,1)};
   b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
   b.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space')e.stopPropagation()});
@@ -1013,7 +1047,9 @@ for(const b of document.querySelectorAll('.pad [data-k]')){
  for(const t of ['selectstart','contextmenu','dragstart'])sh.addEventListener(t,e=>e.preventDefault());
  for(const b of document.querySelectorAll('.pad button'))b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
  sh.addEventListener('pointerdown',()=>{const s=getSelection();if(s&&s.rangeCount)s.removeAllRanges()});}
-document.getElementById('mute').addEventListener('click',e=>{muted=!muted;e.currentTarget.textContent='Ton: '+(muted?'aus':'an')});
+{const mb=document.getElementById('mute');
+ mb.addEventListener('pointerdown',()=>mb.classList.add('down'));for(const t of ['pointerup','pointerleave','pointercancel'])mb.addEventListener(t,()=>mb.classList.remove('down'));
+ mb.addEventListener('click',()=>{muted=!muted;mb.classList.toggle('off',muted);mb.querySelector('span').textContent=muted?'Ton aus':'Ton an';mb.querySelector('.wv').style.display=muted?'none':'';mb.querySelector('.x').style.display=muted?'':'none'});}
 const stack=[];
 function act(a){
   if(stack.length){stack[stack.length-1].on(a);return}
