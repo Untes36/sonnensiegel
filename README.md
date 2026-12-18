@@ -1,8 +1,8 @@
-# Das Sonnensiegel
+# Sunseal
 
 Ein rundenbasiertes Pixel-Rollenspiel in vier Kapiteln mit zwei Enden.
 
-Du bist Kael, Ritter des Sonnenordens. Mit Lyra und Brann ziehst du gegen die Schattenwesen in Weidenau, im Nebelwald und in der Höhle. Doch was das Sonnensiegel dir zeigt, ist nicht die ganze Wahrheit.
+Du bist Kael oder Kaela, Ritter des Sonnenordens. Mit Lyra und Brann ziehst du gegen die Schattenwesen in Weidenau, im Nebelwald und in der Höhle. Doch was das Sonnensiegel dir zeigt, ist nicht die ganze Wahrheit.
 
 ## Spielen
 
