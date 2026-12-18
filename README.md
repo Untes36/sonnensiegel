@@ -1,0 +1,19 @@
+# Das Sonnensiegel
+
+Ein rundenbasiertes Pixel-Rollenspiel in vier Kapiteln mit zwei Enden.
+
+Du bist Kael, Ritter des Sonnenordens. Mit Lyra und Brann ziehst du gegen die Schattenwesen in Weidenau, im Nebelwald und in der Höhle. Doch was das Sonnensiegel dir zeigt, ist nicht die ganze Wahrheit.
+
+## Spielen
+
+Öffne die GitHub-Pages-Adresse dieses Projekts im Browser.
+
+- **iPhone/iPad:** in Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen.
+- **Android:** in Chrome im Menü „App installieren“ wählen.
+- **Computer:** in Chrome oder Edge auf das Installieren-Symbol in der Adressleiste klicken.
+
+Nach dem ersten Start läuft das Spiel auch ohne Internet. Spielstände werden lokal auf dem Gerät gespeichert.
+
+## Steuerung
+
+Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, Escape für das Menü. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
