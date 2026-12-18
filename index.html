@@ -164,6 +164,8 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 .lbcut .por{width:3.6em;image-rendering:pixelated;border-radius:.5em;border:.1em solid #e8bf5a;background:radial-gradient(circle at 50% 35%,#ffd070,#7a3a10 75%)}
 .lbcut small{display:block;color:#f3ead6aa;letter-spacing:.2em;font-size:.75em}
 .herok canvas.herop{display:block;width:7em;height:7em;margin:.2em auto 0;image-rendering:pixelated}.herok .ht{margin:.1em 0 .4em;opacity:.8}
+.svp .svc{display:block;width:100%;height:7em;box-sizing:border-box;margin:.5em 0;font:600 .7em/1.3 monospace;color:#f6f1e4;background:#0e0b18;border:.1em solid #5a4a8a;border-radius:.4em;padding:.5em;resize:none;-webkit-user-select:text;user-select:text;word-break:break-all}
+.svp .svb{display:flex;gap:.5em;flex-wrap:wrap}.svp .svb button{font:inherit;font-weight:700;color:#f6f1e4;background:#3a2e5a;border:.1em solid #8a7ac8;border-radius:.5em;padding:.35em .9em;cursor:pointer}
 .lbcut b{display:block;font-size:1.9em;line-height:1;background:linear-gradient(#fff6d6,#e8bf5a 55%,#c06a1a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 .06em 0 #3a1a04)}
 .lbcut.out{opacity:0;translate:20% 0}
 @keyframes cutin{from{translate:-40% 0;opacity:0}}
@@ -253,7 +255,7 @@ function bassV(cs,pat,oct=2){const P=pat.trim().split(/\s+/).map(s=>{const[a,b]=
   for(const c of cs){let t=0,i=0;while(t<c.d){const p=P[i++%P.length],d=Math.min(p.d,c.d-t);if(p.o!=null)ev.push({t:c.t+t,d,n:[c.r+p.o+(oct+1)*12]});t+=d}}
   return{ev,len:cs.reduce((a,c)=>a+c.d,0)}}
 function arpV(cs,idx,oct=4,st=1){const I=idx.trim().split(/\s+/).map(Number),ev=[];
-  for(const c of cs){const tones=[...c.tn,...c.tn.map(x=>x+12),...c.tn.map(x=>x+24)];let k=0;for(let t=0;t<c.d-1e-6;t+=st)ev.push({t:c.t+t,d:st,n:[c.r+tones[I[k++%I.length]]+(oct+1)*12]})}
+  for(const c of cs){const tones=[...c.tn,...c.tn.map(x=>x+12),...c.tn.map(x=>x+24)];let k=0;for(let t=0;t<c.d-1e-6;t+=st){const j=I[k++%I.length];if(!isNaN(j))ev.push({t:c.t+t,d:st,n:[c.r+tones[j]+(oct+1)*12]})}}
   return{ev,len:cs.reduce((a,c)=>a+c.d,0)}}
 function drV(p){const ev=[];for(let i=0;i<p.length;i++)if(p[i]!=='.')ev.push({t:i/2,d:.5,k:p[i]});return{ev,len:p.length/2}}
 const V=(type,o,s)=>({type,...o,...s});
@@ -329,6 +331,36 @@ function mkTracks(){
     V('lead',{w:'square',vol:.035,fx:1,vib:1,cut:2200},sq('A4:2 D5:1 D5:2 E5:1 E5:2 D5:1 C5:3 A4:2 D5:1 F5:2 E5:1 E5:3 A4:3 F5:2 G5:1 A5:2 F5:1 G5:2 F5:1 E5:2 C5:1 D5:2 E5:1 F5:2 E5:1 C#5:3 A4:3')),
     V('pad',{vol:.014,cut:900,fx:1},padV(c)),V('bass',{w:'triangle',vol:.15},bassV(c,'0:3 7:3')),
     V('arp',{w:'triangle',vol:.04,fx:1},arpV(c,'0 1 2 1 2 1',4)),V('drum',{vol:.6},drV('w.......................'))]};
+  // Bergpass: kalt und weit, E-Moll
+  c=chs('Em:8 C:8 D:8 Bm:8 Em:8 C:8 Am:8 B:8');
+  T.pass={bpm:72,loop:1,v:[
+    V('lead',{w:'triangle',vol:.12,fx:1,vib:1},sq('B4:4 E5:2 F#5:2 G5:6 F#5:2 E5:4 D5:4 F#5:6 .:2 B4:4 C5:2 D5:2 E5:6 G5:2 F#5:4 E5:2 D#5:2 E5:6 .:2')),
+    V('pad',{vol:.016,cut:1400,fx:1,slow:1},padV(c)),V('bass',{w:'triangle',vol:.13},bassV(c,'0:8')),
+    V('arp',{w:'triangle',vol:.035,fx:1},arpV(c,'0 2 1 2 0 2 1 2',5,2))]};
+  // Kloster: ruhiger Choral, F-Dur
+  c=chs('F:8 C:8 Dm:8 Bb:8 F:8 Gm:8 C:8 F:8');
+  T.kloster={bpm:60,loop:1,v:[
+    V('lead',{w:'sine',vol:.13,fx:1},sq('A4:4 C5:4 D5:4 C5:4 Bb4:4 A4:4 G4:8 A4:4 Bb4:4 C5:4 D5:4 C5:4 Bb4:2 A4:2 F4:8')),
+    V('pad',{vol:.02,cut:900,fx:1,slow:1},padV(c)),V('bass',{w:'sine',vol:.14},bassV(c,'0:8')),
+    V('drum',{vol:.4},drV('C...............................................................'))]};
+  // Irrmoor: unheimlich, C-Moll
+  c=chs('Cm:8 Ab:8 Fm:8 G:8 Cm:8 Db:8 Fm:8 G:8');
+  T.moor={bpm:64,loop:1,v:[
+    V('lead',{w:'triangle',vol:.11,fx:1,vib:1},sq('G4:6 Ab4:2 G4:4 Eb4:4 F4:6 Eb4:2 D4:8 G4:6 Ab4:2 Bb4:4 Ab4:4 F4:4 Eb4:4 D4:8')),
+    V('pad',{vol:.016,cut:520,fx:1,slow:1},padV(c,3)),V('bass',{w:'triangle',vol:.15},bassV(c,'0:4 .:2 0:2')),
+    V('arp',{w:'sine',vol:.03,fx:1},arpV(c,'0 . 2 . 1 . . .',5,2)),V('drum',{vol:.45},drV('w.......................k.......'))]};
+  // Kathedrale: dunkle Orgel, D-Moll
+  c=chs('Dm:8 Gm:8 A:8 Dm:8 Bb:8 Gm:8 E:8 A:8');
+  T.dom={bpm:70,loop:1,v:[
+    V('lead',{w:'square',vol:.035,fx:1,cut:1600},sq('D5:4 F5:4 A5:4 G5:2 F5:2 E5:4 C#5:4 D5:8 F5:4 G5:4 A5:4 Bb5:4 G#5:4 B5:4 A5:8')),
+    V('pad',{vol:.022,cut:1300,fx:1},padV(c)),V('bass',{w:'square',vol:.06,cut:500},bassV(c,'0:4 0:4')),
+    V('drum',{vol:.5},drV('k...............k.......k.......'))]};
+  // Endkampf: Aurelian
+  c=chs('Dm:8 Bb:8 C:8 A:8 Dm:8 Gm:8 A:8 A:8');
+  T.final={bpm:152,loop:1,v:[
+    V('lead',{w:'square',vol:.045,fx:1,vib:1},sq('D5:2 A5:2 F5:1 E5:1 D5:2 Bb5:2 A5:1 G5:1 F5:2 E5:2 G5:2 C#5:2 E5:2 A5:4 F5:2 E5:1 D5:1 Bb4:2 D5:2 G5:4 A5:2 G5:1 F5:1 E5:2 C#5:2 A4:2 E5:2 A5:4 .:10')),
+    V('brass',{vol:.03,fx:1},padV(c,4)),V('bass',{w:'triangle',vol:.17},bassV(c,'0:1 0:1 7:1 0:1')),
+    V('arp',{w:'square',vol:.02,fx:1},arpV(c,'0 1 2 3',4)),V('drum',{vol:.85},drV('k.h.s.h.k.k.s.h.k.h.s.h.k.kks.sC'))]};
   // Sieg-Fanfare
   T.win={bpm:150,v:[
     V('lead',{w:'square',vol:.05,fx:1,vib:1},sq('G4:1 C5:1 E5:1 G5:2 .:1 E5:1 F5:1 G5:1 A5:1 B5:1 C6:7')),
@@ -409,6 +441,22 @@ const LK={
  kael:{hair:'#f2c84b',hs:'spiky',skin:'#f1c9a0',cape:'#2b49b8',legs:'#5a5e78',boots:'#4a3020',hero:1,scarf:'#c8342c'},
  kaela:{hair:'#f2c84b',hs:'long',fem:1,skin:'#f3d0ae',cape:'#2b49b8',legs:'#5a5e78',boots:'#4a3020',hero:1,scarf:'#c8342c'},
  lyra:{hair:'#c8452f',hs:'long',fem:1,skin:'#f3d0ae',legs:'#e8e2d0',boots:'#7a5a3a'},
+ ivette:{hair:'#2a1e1a',hs:'long',fem:1,skin:'#f3d6b8',legs:'#f0ece0',boots:'#8a7a5a'},
+ sigrun:{hair:'#e8e0c8',hs:'long',fem:1,skin:'#e0b088',cape:'#6a3a2a',legs:'#4a3a30',boots:'#2a1e16'},
+ oda:{hair:'#d8d8d8',hs:'long',fem:1,skin:'#ecc8a8',a:{t:'robe',c:'#f0ece0',trim:'#6a8ac8',sash:'#6a8ac8'},h:{t:'kapuze',c:'#e8e4d8'},w:{t:'stock'}},
+ nonne:{hair:'#6a4a2a',hs:'long',fem:1,skin:'#f3d0ae',a:{t:'robe',c:'#d8d0c0',trim:'#6a8ac8'},h:{t:'kapuze',c:'#c8c0b0'}},
+ bergfuehrer:{hair:'#6a5a4a',hs:'short',beard:'#9a8a7a',skin:'#d9a37a',a:{t:'leder',c:'#7a5a3a'},cape:'#5a6a7a',h:{t:'hut',c:'#5a4a3a'},legs:'#4a4038',w:{t:'stock'}},
+ fluechtling:{hair:'#5a4a3a',hs:'short',skin:'#e0b090',a:{t:'tunic',c:'#6a7a8a'},cape:'#4a4a5a',legs:'#4a4038'},
+ fluechtlingin:{hair:'#8a6a4a',hs:'long',fem:1,skin:'#f0c8a0',a:{t:'robe',c:'#7a6a8a',trim:'#a09ab0'},cape:'#5a5a6a'},
+ holzfaeller:{hair:'#7a3a1a',hs:'short',beard:'#7a3a1a',skin:'#d9a37a',a:{t:'tunic',c:'#9a3a2a'},legs:'#3a3a4a',w:{t:'axt',c:'#a8aab4'}},
+ wolf:{dog:1,body:'#9a9aa6',dark:'#5a5a66'},
+ hehler:{hair:'#3a3a3a',hs:'short',skin:'#e0b898',a:{t:'tunic',c:'#3a3a4a'},cape:'#2a2a3a',h:{t:'kapuze',c:'#2a2a34'},legs:'#2a2a30'},
+ einsiedler:{hair:'#a0a0a0',hs:'long',beard:'#a0a0a0',skin:'#d8b090',a:{t:'robe',c:'#5a5a3a',trim:'#7a7a4a'},w:{t:'stock'}},
+ torf:{hair:'#4a3a2a',hs:'short',skin:'#d8a880',a:{t:'tunic',c:'#5a4a3a',bare:1},legs:'#3a2a1a',w:{t:'gabel'}},
+ korb:{hair:'#6a5a3a',hs:'long',fem:1,skin:'#e8c0a0',a:{t:'robe',c:'#7a6a4a',trim:'#a09060'},w:{t:'korb'}},
+ ritter:{hair:'#8a6a4a',hs:'short',skin:'#f0c8a0',a:{t:'platte',c:'#c8ccd8',tab:'#2b49b8',trim:'#e0a92c'},h:{t:'helm',c:'#b8bcc8'},w:{t:'schwert',c:'#cfd6e0'},cape:'#2b49b8',legs:'#5a5e78'},
+ inquis:{hair:'#2a2a2a',hs:'short',skin:'#e8c0a0',a:{t:'robe',c:'#8a1a1a',trim:'#e0a92c',sash:'#e0a92c'},h:{t:'kapuze',c:'#6a1010'},w:{t:'stab',c:'#5a3a1a',o:'#ff6a4a'}},
+ waechter:{hair:'#e0c060',hs:'short',skin:'#f0c8a0',a:{t:'platte',c:'#e0c060',tab:'#f6f0dc',trim:'#ffffff'},h:{t:'helm',c:'#e0a92c'},w:{t:'speer'},cape:'#f6f0dc',legs:'#8a7a5a'},
  brann:{hair:'#5b3a22',hs:'bald',beard:'#5b3a22',skin:'#d9a37a',legs:'#3f3a36',boots:'#2c2018'},
  aurel:{hair:'#e8e8e8',hs:'short',beard:'#e8e8e8',skin:'#efc9a4',a:{t:'robe',c:'#f6f0dc',trim:'#e0a92c',sash:'#e0a92c'},h:{t:'mitra',c:'#e0a92c'},w:{t:'stab',c:'#e0a92c',o:'#fff4c0',wing:1}},
  haendlerin:{hair:'#7a3a2a',hs:'long',fem:1,skin:'#f0c8a0',a:{t:'robe',c:'#3a7a6a',trim:'#e0c080'}},
@@ -977,7 +1025,7 @@ function fig(o,x,y,s,opt={}){
 }
 
 /* ---------- Kacheln ---------- */
-const SOLID=new Set('#TR~HDECrWKIwbNMP');
+const SOLID=new Set('#TR~HDECrWKIwbNMPYGZOA');
 const tileCache={};
 function tileImg(ch,v){
   const k=ch+v;if(tileCache[k])return tileCache[k];
@@ -1017,6 +1065,16 @@ function paint(t,ch,v){
     case 'N':R(0,0,16,16,'#e0c890');R(2,2,1,13,'#6a4a2a');R(13,2,1,13,'#6a4a2a');R(2,2,12,1,'#6a4a2a');for(let y=3;y<12;y+=2)for(let x=3;x<13;x+=2)R(x,y,1,1,'#8a7a5a');R(3,12,10,1,'#4a6a8a');break;
     case 'M':R(0,0,16,16,'#9f9a8c');R(1,6,14,9,'#7a5a3a');R(1,6,14,2,'#9a7a4a');for(let x=0;x<16;x+=4)R(x,1,2,5,'#c8342c');for(let x=2;x<16;x+=4)R(x,1,2,5,'#f0e8d8');R(0,5,16,1,'#8a2a20');R(3,9,3,2,['#e0a92c','#6ab352','#c8342c'][v]);R(9,9,3,2,'#e8c060');break;
     case 'P':R(0,0,16,16,'#9f9a8c');R(4,0,8,16,'#ece5d2');R(4,0,8,2,'#e0a92c');R(4,14,8,2,'#cfc5ab');R(6,2,1,12,'#cfc5ab');R(9,2,1,12,'#cfc5ab');break;
+    case 'n':R(0,0,16,16,'#e8eef6');sp(12,['#d0dcea','#ffffff','#c8d4e2']);if(v===1){R(4,9,3,1,'#b8c4d4');R(10,4,2,1,'#b8c4d4')}break;
+    case 'v':R(0,0,16,16,'#d4dce6');sp(14,['#b8c2d0','#c8d2de','#a8b2c0']);break;
+    case 'Y':R(0,0,16,16,'#e8eef6');R(7,12,2,3,'#4a3020');t.fillStyle='#2a4a3a';t.beginPath();t.moveTo(8,0);t.lineTo(14,12);t.lineTo(2,12);t.fill();R(5,4,6,1,'#ffffff');R(3,8,10,1,'#ffffff');R(7,1,2,1,'#ffffff');R(4,12,8,1,'#1a3a2a');break;
+    case 'G':R(0,0,16,16,'#6a7080');R(0,0,16,3,'#f0f4f8');R(2,5,5,4,'#7a8090');R(9,9,5,4,'#5a6070');R(1,13,14,1,'#4a5060');R(10,5,3,1,'#8a90a0');break;
+    case 'q':R(0,0,16,16,'#4a4a32');sp(16,['#3a3a26','#5a5a3c','#2e3a22']);R(r()*10|0,r()*12|0,4,1,'#6a7a4a');break;
+    case 'Z':R(0,0,16,16,'#4a4a32');sp(6,['#3a3a26']);R(7,4,2,11,'#3a2e22');R(4,5,4,1,'#3a2e22');R(9,2,1,4,'#3a2e22');R(10,7,4,1,'#3a2e22');R(3,4,1,2,'#3a2e22');R(13,6,1,2,'#3a2e22');break;
+    case 'o':R(0,0,16,16,(v%2)?'#d8d0c0':'#c8bca8');R(0,0,16,1,'#b8ac98');R(0,0,1,16,'#b8ac98');sp(4,['#e8e0d0']);break;
+    case 'L':R(0,0,16,16,'#8a1a2a');R(1,0,1,16,'#e0a92c');R(14,0,1,16,'#e0a92c');sp(8,['#9a2a3a','#7a1020']);break;
+    case 'O':R(0,0,16,16,'#c8bca8');R(3,0,10,16,'#ece5d2');R(3,0,10,2,'#e0a92c');R(3,14,10,2,'#b8ac98');R(5,2,1,12,'#d8d0bc');R(9,2,1,12,'#d8d0bc');R(12,2,1,12,'#c8bca8');break;
+    case 'A':R(0,0,16,16,'#c8bca8');R(1,4,14,11,'#f6f0dc');R(1,4,14,2,'#e0a92c');R(1,13,14,2,'#b8a070');R(6,0,4,5,'#e0a92c');R(7,1,2,3,'#fff4c0');break;
     default:R(0,0,16,16,'#000');
   }
 }
@@ -1025,9 +1083,14 @@ function paint(t,ch,v){
 const BASE={
  kael:{n:'Kael',hp:62,mp:12,atk:10,def:4,mag:7,spd:7,gr:[11,3,2.2,1.3,1.2,.6]},
  lyra:{n:'Lyra',hp:44,mp:24,atk:7,def:3,mag:10,spd:8,gr:[7,5,1,1,2.2,.7]},
- brann:{n:'Brann',hp:76,mp:8,atk:11,def:4,mag:2,spd:5,gr:[13,1.5,2.6,1.4,.3,.5]}
+ brann:{n:'Brann',hp:76,mp:8,atk:11,def:4,mag:2,spd:5,gr:[13,1.5,2.6,1.4,.3,.5]},
+ ivette:{n:'Ivette',hp:46,mp:26,atk:6,def:3,mag:11,spd:7,gr:[7.5,5,1,1.1,2.3,.6]},
+ sigrun:{n:'Sigrun',hp:60,mp:10,atk:12,def:3,mag:3,spd:10,gr:[10,2,2.4,1.1,.5,.9]}
 };
 const EQ={
+ nordklinge:{n:'Nordklinge',s:'w',who:['kael'],atk:19,spd:1,drop:9,v:{t:'lang',c:'#cfe8ff'}},
+ morgenstern:{n:'Morgensternstab',s:'w',who:['lyra'],atk:3,mag:15,drop:9,v:{t:'stab',c:'#e8e0c8',o:'#ffe07a',wing:1}},
+ runenpanzer:{n:'Runenpanzer',s:'a',who:['kael','brann'],def:13,mag:2,drop:9,v:{t:'platte',c:'#8a9ab8',trim:'#bfe8ff'}},
  ordensschwert:{n:'Ordensschwert',s:'w',who:['kael'],atk:4,v:{t:'schwert',c:'#cfd6e0'}},
  langschwert:{n:'Stahl-Langschwert',s:'w',who:['kael'],atk:9,p:150,v:{t:'lang',c:'#dfe6ee'}},
  sonnenklinge:{n:'Sonnenklinge',s:'w',who:['kael'],atk:15,mag:4,v:{t:'sonne'}},
@@ -1071,13 +1134,15 @@ const EQ={
  eisenhelm:{n:'Eisenhelm',s:'h',who:['kael','brann'],def:4,p:90,v:{t:'helm',c:'#9a9ca8'}},
  sonnenhelm:{n:'Sonnenhelm',s:'h',who:['kael'],def:7,v:{t:'helm',c:'#f0ead8',wings:'#e0a92c'}}
 };
-const DEF_EQ={kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
+for(const k in EQ){const w=EQ[k].who;if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette')}
+const DEF_EQ={ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf'};
 function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
-const LEARN={kael:[['licht',1],['urteil',5]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6]],brann:[['wucht',1],['glut',3],['wirbel',4]]};
+const LEARN={ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['frost',9]],sigrun:[['sturm',1],['giftklinge',3],['wirbel',7]],kael:[['licht',1],['urteil',5]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6]],brann:[['wucht',1],['glut',3],['wirbel',4]]};
 const SK={
  licht:{n:'Lichthieb',mp:4,t:'en',el:'licht'},urteil:{n:'Urteil der Sonne',mp:10,t:'all',el:'licht'},
  heil:{n:'Heilung',mp:4,t:'ally'},laeut:{n:'Läuterung',mp:5,t:'en',el:'licht'},frost:{n:'Frostsiegel',mp:6,t:'en',el:'eis'},segen:{n:'Segen',mp:10,t:'party'},schlummer:{n:'Schlummerlied',mp:5,t:'all'},
+ auferst:{n:'Auferstehung',mp:14,t:'dead'},sturm:{n:'Sturmhieb',mp:5,t:'en'},giftklinge:{n:'Giftklinge',mp:6,t:'en'},
  wucht:{n:'Wuchtschlag',mp:4,t:'en'},glut:{n:'Glutschlag',mp:6,t:'en',el:'feuer'},wirbel:{n:'Klingenwirbel',mp:8,t:'all'}
 };
 const IT={trank:{n:'Heiltrank',p:20,d:'Heilt 60 LP.'},tee:{n:'Kräutertee',p:15,d:'Heilt Gift, Schlaf und Blindheit.'},feuerfl:{n:'Feuerflasche',p:30,d:'Feuerschaden an einem Gegner.',en:1,el:'feuer',city:1},eissp:{n:'Eissplitter',p:30,d:'Eisschaden an einem Gegner.',en:1,el:'eis',city:1},aether:{n:'Äther',p:45,d:'Stellt 25 MP her.'},feder:{n:'Phönixfeder',p:80,d:'Weckt einen Gefallenen mit halben LP.'}};
@@ -1101,6 +1166,19 @@ const EN={
  hauke:{boss:1,n:'Gezeitenfürst',tn:'Hauke, der Hafenmeister',look:'kapitaen',hp:340,atk:18,def:9,mag:12,spd:8,xp:150,g:160,sk:'anker',wk:'feuer',rs:'eis',lines:['Das letzte Boot legt gleich ab! Ich halte euch auf!','Ich habe euch Ordensrittern Fisch verkauft. Zwanzig Jahre lang!','Fahrt los! Wartet nicht auf mich!']},
  pilz:{n:'Moderschatten',tn:'Pilzsammler',look:'pilz',hp:48,atk:12,def:5,mag:10,spd:7,xp:14,g:9,sk:'gift',wk:'feuer',lines:['Nicht die Pilze essen, die sind giftig!','Ich wollte nur Abendessen für die Kinder...','Bitte, ich habe nur einen Korb!']},
  kerze:{n:'Irrlicht',tn:'Mutter mit Kerze',look:'kerze',hp:58,atk:12,def:6,mag:14,spd:8,xp:20,g:12,sk:'blind',wk:'eis',lines:['Weg vom Eingang! Hier schlafen Kinder!','Mach die Augen zu, Kleines. Nicht hinsehen.','Habt ihr keine Mütter?']},
+
+ schnee:{n:'Schneegeist',tn:'Flüchtling am Pass',look:'fluechtling',hp:70,atk:15,def:6,mag:8,spd:8,xp:24,g:14,sk:'blind',wk:'feuer',rs:'eis',lines:['Lasst uns über den Pass! Bitte!','Die Kinder erfrieren hier oben!','Wir wollten doch nur weg!']},
+ frostwolf:{n:'Frostwolf',tn:'Hütehund',look:'wolf',hp:56,atk:16,def:5,mag:0,spd:12,xp:20,g:6,sk:'biss',wk:'feuer',lines:['*bellt heiser*','*stellt sich vor die Flüchtenden*','*knurrt*']},
+ frosttroll:{n:'Frosttroll',tn:'Holzfäller',look:'holzfaeller',hp:110,atk:20,def:9,mag:2,spd:5,xp:32,g:18,sk:'stoss',wk:'feuer',rs:'eis',lines:['Ich hab das Holz für eure Burg geschlagen!','Zurück! Hier oben gibt es nichts zu holen!','Lauft weiter, ich halte sie auf!']},
+ gunnar:{boss:1,n:'Eisriese',tn:'Gunnar, der Bergführer',look:'bergfuehrer',hp:440,atk:20,def:10,mag:16,spd:8,xp:190,g:160,sk:'lawine',wk:'feuer',rs:'eis',lines:['Zwanzig Familien hab ich schon rübergebracht! Zwanzig!','Hinter mir ist nur Schnee. Und Kinder.','Kehrt um, solange ihr noch könnt!']},
+ moorleiche:{n:'Moorleiche',tn:'Torfstecher',look:'torf',hp:88,atk:17,def:8,mag:4,spd:6,xp:26,g:14,sk:'stoss',wk:'feuer',lines:['Das ist unser Moor! Hier stecht ihr keinen Torf!','Wir haben uns im Schlamm versteckt. Tagelang.','Geht weg! Geht einfach weg!']},
+ sumpfhexe:{n:'Sumpfweib',tn:'Korbflechterin',look:'korb',hp:66,atk:12,def:6,mag:17,spd:8,xp:24,g:12,sk:'gift',wk:'feuer',rs:'eis',lines:['Schilf und Weiden, mehr haben wir nicht!','Mein Mann liegt da hinten. Tot. Euretwegen.','Ich flechte keine Körbe mehr für den Orden!']},
+ irrlicht2:{n:'Moorlicht',tn:'Laternenträgerin',look:'kerze',hp:62,atk:12,def:6,mag:16,spd:10,xp:24,g:12,sk:'schlaf',wk:'eis',lines:['Hier entlang! Schnell, ihr anderen!','Folgt dem Licht! Nicht den Rittern!','Leise... sie dürfen uns nicht hören.']},
+ bertold:{boss:1,n:'Moorwächter',tn:'Bertold, der Einsiedler',look:'einsiedler',hp:460,atk:17,def:9,mag:22,spd:7,xp:200,g:180,sk:'moor',wk:'feuer',rs:'eis',lines:['Jede Nacht stell ich meine Laterne ins Fenster. Jede Nacht!','Dreißig Jahre allein im Moor. Und jetzt kommt der Orden.','Sie sind durch. Alle. Ihr kommt zu spät.']},
+ ritter:{human:1,n:'Ordensritter',tn:'Ordensritter',look:'ritter',hp:150,atk:26,def:13,mag:4,spd:8,xp:70,g:40,sk:'stoss',lines:['Ketzer! Im Namen des Lichts!','Du warst einer von uns!','Das Siegel hat dich verlassen. Jetzt sieh, was du bist!']},
+ inquis:{human:1,n:'Inquisitor',tn:'Inquisitor',look:'inquis',hp:120,atk:14,def:9,mag:28,spd:9,xp:70,g:50,sk:'fluch',wk:'licht',lines:['Wer am Licht zweifelt, brennt!','Der Hohepriester hat dich geliebt wie einen Sohn.','Ein abtrünniger Ritter ist schlimmer als jeder Dämon.']},
+ waechter:{human:1,n:'Siegelwächter',tn:'Siegelwächter',look:'waechter',hp:180,atk:24,def:15,mag:18,spd:7,xp:85,g:60,sk:'blind',rs:'licht',lines:['Schau ins Siegel. Schau hinein!','Kein Schatten kommt am Altar vorbei.','Wir sehen, was wir sehen sollen.']},
+ aurelian:{boss:1,human:1,n:'Aurelian',tn:'Aurelian, der Hohepriester',look:'aurel',hp:1250,atk:30,def:13,mag:32,spd:11,xp:0,g:0,sk:'aurel',rs:'licht',lines:['Ich habe dir ein Werkzeug gegeben, kein Gewissen.','Dreihundert Familien, Kael. Dreihundert!','Das Licht braucht Land. Land braucht Leere.']}
 };
 // Schwächen/Widerstände der alten Gegner und Bestiarium-Texte (a: Lehre des Ordens, b: Wahrheit)
 Object.assign(EN.hund,{wk:'feuer'});Object.assign(EN.laeufer,{wk:'eis'});Object.assign(EN.laeuferin,{wk:'feuer'});Object.assign(EN.grau,{wk:'licht',rs:'eis'});
@@ -1124,10 +1202,22 @@ const LORE={
  salz:['Ein alter Schatten, der giftige Quallen beschwört.','Ein alter Bootsbauer. Er hat jedes Boot in der Bucht gebaut.'],
  hauke:['Der Fürst der Gezeiten, Herr über die Schatten der Küste.','Hauke, der Hafenmeister. Er blieb am Steg, damit das letzte Boot ablegen konnte.'],
  pilz:['Ein modriger Schatten, der giftige Sporen verstreut.','Ein Pilzsammler. Er wollte nur Abendessen holen.'],
- kerze:['Ein Irrlicht, das Wanderer mit grellem Schein blendet.','Eine Mutter, die mit einer Kerze den Eingang der Höhle bewacht.']
+ kerze:['Ein Irrlicht, das Wanderer mit grellem Schein blendet.','Eine Mutter, die mit einer Kerze den Eingang der Höhle bewacht.'],
+ schnee:['Ein Geist aus Schnee, der Reisende in die Kälte lockt.','Flüchtlinge aus Weidenau, auf dem Weg über den Pass zum Kloster.'],
+ frostwolf:['Ein Wolf aus Eis, der den Pass bewacht.','Ein alter Hütehund. Er führt die Flüchtenden durch den Schnee.'],
+ frosttroll:['Ein Troll der Berge, stark wie eine Lawine.','Ein Holzfäller. Er hat Jahre lang Holz für die Sonnenburg geschlagen.'],
+ gunnar:['Ein Riese aus Eis, Herr über den Bergpass.','Gunnar, der Bergführer. Er brachte zwanzig Familien sicher über den Pass.'],
+ moorleiche:['Eine Leiche aus dem Moor, vom Schatten wiederbelebt.','Torfstecher aus dem Irrmoor. Sie haben Flüchtende im Schlamm versteckt.'],
+ sumpfhexe:['Ein Weib aus Schlick und Gift.','Korbflechterinnen. Sie lebten vom Schilf am Rand des Moores.'],
+ irrlicht2:['Ein Moorlicht, das Wanderer in den Sumpf lockt.','Eine Frau mit Laterne. Sie zeigt den Flüchtenden den sicheren Weg.'],
+ bertold:['Der Wächter des Moores, uralt und böse.','Bertold, ein Einsiedler. Seine Laterne hat hundert Menschen durch das Moor geführt.'],
+ ritter:['Ein Ritter des Sonnenordens.','Ein Ritter des Sonnenordens. Er trägt ein Siegel, wie du einst.'],
+ inquis:['Ein Inquisitor der Kathedrale.','Ein Inquisitor. Er entscheidet, wer ein Dämon ist.'],
+ waechter:['Ein Wächter des heiligen Altars.','Ein Wächter des Altars. Sein Siegel ist größer als alle anderen.'],
+ aurelian:['Aurelian, Hohepriester des Sonnenordens.','Aurelian. Er gab dir das Siegel und nannte dich Sohn.']
 };
 const ELN={feuer:'Feuer',eis:'Eis',licht:'Licht'},ELC={feuer:'#ff8a40',eis:'#8ad8ff',licht:'#ffe07a'};
-const LB={kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'}};
+const LB={kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
 const STN={gift:'Gift',schlaf:'Schlaf',blind:'Blind'};
 function bes(id){S.bes=S.bes||{};return S.bes[id]=S.bes[id]||{}}
 const MEMO={
@@ -1138,6 +1228,10 @@ const MEMO={
  buch:{n:'Kräuterbuch',a:'Ein Buch dunkler Hexenrezepte.',b:'Rezepte gegen Fieber, Husten und Zahnweh. Am Rand, in Kinderschrift: „Kamille ist für Mama.“'},
  kette:{n:'Kettenglied',a:'Ein Glied der Bannkette, gesegnet vom Hohepriester.',b:'Ein Kettenglied mit Schmiedezeichen. Ansgar hat es selbst geschmiedet. Daneben das Siegel des Ordens.'},
  muschel:{n:'Muschelkette',a:'Ein Amulett der Gezeitenschatten. Kalt und feucht.',b:'Eine Kette aus Muscheln, mühsam aufgefädelt. Auf dem Anhänger steht: „Für Papa, damit du heimfindest.“'},
+ karte:{n:'Gunnars Karte',a:'Eine Karte voller Dämonenzeichen. Sie zeigt ihre Schlupfwinkel.',b:'Eine Karte der Fluchtwege über den Pass. Neben jedem Lager steht, wie viele Kinder dort schlafen.'},
+ gebet:{n:'Gebetskette',a:'Eine Kette aus Holzperlen. Klostertand.',b:'Lyras Gebetskette. Eine Perle für jedes kranke Kind, das sie im Kloster gepflegt hat.'},
+ amulett:{n:'Branns Amulett',a:'Ein grobes Schnitzwerk aus dem Süden.',b:'Ein Holzamulett. Eingeritzt ist ein Name: „Mira“. Branns Schwester.'},
+ laterne:{n:'Bertolds Laterne',a:'Eine Laterne, mit der Irrlichter Wanderer in den Sumpf locken.',b:'Bertolds Laterne. Er stellte sie jede Nacht ins Fenster, damit Flüchtende den Weg durchs Moor finden.'},
  urkunde:{n:'Siedlungsurkunde',a:'Ein Erlass zur Reinigung der Grenzlande. Heilige Pflicht.',b:'„Landzuteilung Weidenau: 300 Siedler des Ordens. Die bisherigen Bewohner sind zu entfernen. Gez. Aurelian, Hohepriester.“'}
 };
 const CHAP=['','Kapitel 1 · Der Feldzug','Kapitel 2 · Weidenau','Kapitel 3 · Der Nebelwald','Kapitel 4 · Die Zuflucht'];
@@ -1177,13 +1271,13 @@ const MAPS={
   "T..TT.................,..rr..T",
   "T..TT.......~~~~......,......T",
   "T...........~~~~......,......T",
-  "T.....................,...F..T",
+  ",,,,,,,...............,...F..T",
   "T..F..................,......T",
   "T....TTT..............,....TTT",
   "T.....................,......T",
   "TTTTTT................,rrrrrrT",
   "TTTTTTTTTTTTTTTTTTTTTT,rrrrrrT"],
-  exits:[{x:0,y:8,to:'burg',tx:24,ty:8},{x:29,y:8,to:'dorf',tx:1,ty:8},{x:15,y:0,to:'wald',tx:13,ty:18},{x:22,y:19,to:'hoehle',tx:11,ty:1}],
+  exits:[{x:0,y:8,to:'burg',tx:24,ty:8},{x:29,y:8,to:'dorf',tx:1,ty:8},{x:15,y:0,to:'wald',tx:13,ty:18},{x:22,y:19,to:'hoehle',tx:11,ty:1},{x:0,y:14,to:'moor',tx:24,ty:10,deny:async()=>{if(S.flags.hirte)return false;if(has('brann'))await Br('Das Irrmoor? Erst die Arbeit, {Kleiner|Kleine}. Weidenau liegt im Osten.');else await Nar('Der Weg ins Moor ist überflutet.');await stepBack();return true}}],
   enc:[['hund'],['laeufer'],['hund','hund'],['laeufer','laeuferin'],['laeufer','hund']]},
  dorf:{name:'Weidenau',bg:'dorf',rows:[
   "TTTTTTTTTTTTTTTTTTTTTTTT",
@@ -1257,7 +1351,7 @@ const MAPS={
   "#fffffffffff,,,,ffffffffff##",
   "#ffMfMffffff,,ffffffffMfMff#",
   "#fffffffffff,,fffffffffffff#",
-  "#,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "#fffFffffff,,,,,ffffffFffff#",
   "#ffffffffff,~~~,fffffffffff#",
   "#fFffffffff,~~~,ffffffffFff#",
@@ -1267,7 +1361,7 @@ const MAPS={
   "#ffffffffFfff,,fffFfffffff##",
   "#FFfffffffffffffffffffffFF##",
   "############################"],
-  exits:[{x:27,y:8,to:'burg',tx:1,ty:8}]},
+  exits:[{x:27,y:8,to:'burg',tx:1,ty:8},{x:0,y:8,to:'pass',tx:24,ty:17,deny:async()=>{if(S.flags.hirte||S.flags.route)return false;await say('Wache','Der Bergpass ist gesperrt, bis Weidenau gesäubert ist. Befehl des Hohepriesters.');await stepBack();return true}},{x:13,y:5,to:'dom',tx:10,ty:18,deny:async()=>{if(S.flags.route)return false;await stepBack();return true}}]},
  kerker:{name:'Kerker der Sonnenburg',bg:'kerker',rows:["KKKKKKKKKKKKKKKKKKKKKKKK",
   "KKKKKKKKKKKKSKKKKKKKKKKK",
   "KkkkKkkkKKKkkkKKkkkKkkkK",
@@ -1305,9 +1399,92 @@ const MAPS={
   "TT..F.....F....ssssswwwwww",
   "TTTTTTTTTTTTTTTsssswwwwwww"],
   exits:[{x:0,y:8,to:'dorf',tx:22,ty:8}],
-  enc:[['netz'],['gischt','netz'],['salz','gischt'],['netz','salz'],['gischt','gischt','salz']]}
+  enc:[['netz'],['gischt','netz'],['salz','gischt'],['netz','salz'],['gischt','gischt','salz']]},
+ pass:{name:'Bergpass',bg:'pass',rows:["GGGGGGGGGGGGvGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGvGGGGGGGGGGGGG",
+  "GGGYnnnnnnnnvnnnnnYGGGGGGG",
+  "GGYnnnYnnnnnvnnnnnnnYGGGGG",
+  "GGnnnnnnnnnnvvvvvnnnnnGGGG",
+  "GGnnGGGnnnnnnnnnvnnnYnGGGG",
+  "GYnnGGGnnYnnnnnnvnnnnnnGGG",
+  "GnnnnnnnnnnnnnnnvvvvvnnnGG",
+  "GnnYnnnnnnnnnnnnnnnnvnnnGG",
+  "GnnnnnvvvvvvvvvvvvvvvnnnGG",
+  "GGnnnnvnnnnnGGGnnnnnnnYnGG",
+  "GGnYnnvnnnnnGGGnnnnnnnnnGG",
+  "GGnnnnvvvvvvvvvvvvvnnnnnGG",
+  "GGGnnnnnnnnnnnnnnnvnnnYnnG",
+  "GGGnnYnnnnnnYnnnnnvnnnnnnG",
+  "GGGGnnnnnnnnnnnnnnvvvvvvnG",
+  "GGGGGnnnYnnnnnnnnnnnnnnvnG",
+  "GGGGGGGnnnnnnnnnnnnnnnnvvv",
+  "GGGGGGGGGnnnnnnnnnYnnnnnnG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGG"],
+  exits:[{x:25,y:17,to:'stadt',tx:1,ty:8},{x:12,y:0,to:'kloster',tx:10,ty:14}],
+  enc:[['schnee'],['frostwolf','frostwolf'],['schnee','frostwolf'],['frosttroll'],['schnee','schnee','frostwolf'],['frosttroll','schnee']]},
+ kloster:{name:'Kloster Morgenstein',rows:["######################",
+  "#fffffffCCCCCCffffffF#",
+  "#fRRRRffCCCCCCffRRRRf#",
+  "#fHHHHffCCCECCffHHHHf#",
+  "#fHDHHffffffffffHHDHf#",
+  "#ffffffffff,fffffffff#",
+  "#fFffMfffff,fffffFfff#",
+  "#ffffffffff,ffffffff##",
+  "#fffff~~~ff,fffffffff#",
+  "#fffff~~~f,,,ffffffff#",
+  "#ffffffffff,ffffFffff#",
+  "#fRRRffffff,fffffRRRf#",
+  "#fHDHffffff,fffffHDHf#",
+  "#ffffffffff,ffffffFff#",
+  "#Ffffffffff,ffffffffF#",
+  "##########,###########"],
+  exits:[{x:10,y:15,to:'pass',tx:12,ty:1}]},
+ moor:{name:'Irrmoor',bg:'moor',rows:["TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT..RRRR..qqqZqq..TTTTTTTT",
+  "T...HDHH..qq~~~q......ZTTT",
+  "T....,....qq~~~qq.......TT",
+  "TZ...,,,,,,qqqq..Z..qq..TT",
+  "T..qq...q.,.qq.....qq~q..T",
+  "T.q~~q..Z.,...qqq.q~~~q..T",
+  "T.q~~~q...,,,,,,,,,q~~qq.T",
+  "T..q~q..qq.....q..,.qq...T",
+  "TT.....q~~q..Z....,.....ZT",
+  "T...Z..q~~qq......,,,,,,,,",
+  "T..qq...qq...qq.......Z..T",
+  "T.q~~q......q~~q..qqq....T",
+  "T.q~~~q.Z...q~~~q.q~q..Z.T",
+  "T..qqq.......qqq...q.....T",
+  "TT....Z..qq........Z..qq.T",
+  "T...qq..q~~q...qq....q~q.T",
+  "T..q~~q..qq...q~~q....q..T",
+  "TT..qq.......Z.qq...Z...TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT"],
+  exits:[{x:25,y:10,to:'feld',tx:1,ty:14}],
+  enc:[['moorleiche'],['sumpfhexe','irrlicht2'],['moorleiche','sumpfhexe'],['irrlicht2','irrlicht2'],['moorleiche','irrlicht2','sumpfhexe']]},
+ dom:{name:'Kathedrale des Lichts',bg:'dom',rows:["CCCCCCCCCCCCCCCCCCCCCC",
+  "CoooooooooAAoooooooooC",
+  "CoOooooooLLLLooooooOoC",
+  "CoooooooooLLoooooooooC",
+  "CoOoooooooLLooooooOooC",
+  "CoooooooooLLoooooooooC",
+  "CCCCoOooooLLooooOoCCCC",
+  "CoooooooooLLoooooooooC",
+  "CoOoooooooLLooooooOooC",
+  "CoooooooooLLoooooooooC",
+  "CoooooOoooLLoooOoooooC",
+  "CoOoooooooLLooooooOooC",
+  "CoooooooooLLoooooooooC",
+  "CoooooooooLLoooooooooC",
+  "CoOoooooooLLooooooOooC",
+  "CoooooOoooLLoooOoooooC",
+  "CoooooooooLLoooooooooC",
+  "CoOoooooooLLooooooOooC",
+  "CoooooooooLLoooooooooC",
+  "CCCCCCCCCCLLCCCCCCCCCC"],
+  exits:[{x:10,y:19,to:'stadt',tx:13,ty:7},{x:11,y:19,to:'stadt',tx:13,ty:7}],
+  enc:[['ritter'],['inquis','ritter'],['waechter'],['ritter','ritter'],['inquis','waechter']]}
 };
-const BBG={kerker:['#16131a','#3a3542','#4a4450','#2a2630'],bucht:['#7aa8d8','#e0c890','#c8a870','#1e4a8a'],feld:['#6f9fd8','#cfe3ee','#4c8a3c','#3d7531'],dorf:['#5a4a62','#b98a74','#5a4c44','#3c322c'],wald:['#1f3a32','#4a6a52','#2c5a2e','#1f4d26'],hoehle:['#120f18','#2c2733','#3b3445','#2c2733'],burg:['#6f9fd8','#e8e0f0','#9f9a8c','#8a8576']};
+const BBG={pass:['#a8c0e0','#e8f0f8','#d0dce8','#8aa0b8'],moor:['#3a4a3a','#6a7a5a','#3a4a2a','#2a3a22'],dom:['#2a2238','#e0c060','#5a4a6a','#3a2e48'],kerker:['#16131a','#3a3542','#4a4450','#2a2630'],bucht:['#7aa8d8','#e0c890','#c8a870','#1e4a8a'],feld:['#6f9fd8','#cfe3ee','#4c8a3c','#3d7531'],dorf:['#5a4a62','#b98a74','#5a4c44','#3c322c'],wald:['#1f3a32','#4a6a52','#2c5a2e','#1f4d26'],hoehle:['#120f18','#2c2733','#3b3445','#2c2733'],burg:['#6f9fd8','#e8e0f0','#9f9a8c','#8a8576']};
 
 /* ---------- Spielstand ---------- */
 // Autospeicher (alter Schlüssel bleibt gültig) und drei feste Plätze
@@ -1408,7 +1585,7 @@ async function run(fn){
 
 /* ---------- Oberfläche ---------- */
 function el(cls,html){const d=document.createElement('div');d.className='box '+cls;if(html!=null)d.innerHTML=html;UI.appendChild(d);return d}
-const PORT={Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={'Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -1484,6 +1661,11 @@ function ents(){
   const f=S.flags,sl=S.seal;
   switch(S.map){
     case 'burg':
+      if(f.route)return[
+        {id:'shop',x:3,y:5,look:'haendlerin',talk:()=>shop('Händlerin','Ich... ich verkaufe an jeden. Gold ist Gold.')},
+        {id:'wirt',x:22,y:5,look:'wirt',talk:inn},
+        {id:'mara',x:4,y:14,look:'mara',talk:talkMaraRoute},
+        {id:'wache',x:24,y:7,look:'wache',talk:()=>say('Wache','Ihr tragt das Siegel nicht mehr... Geht. Ich habe Euch nicht gesehen.')}];
       if(f.endA)return[
         {id:'aurel',x:13,y:5,look:'aurel',talk:null},{id:'mara',x:10,y:9,look:'mara'},{id:'b1',x:16,y:9,look:'buerger'},{id:'b2',x:11,y:6,look:'wache'},{id:'b3',x:15,y:6,look:'wache'},{id:'kind',x:12,y:10,look:'kind'},{id:'brann',x:14,y:8,lk:lookOf(S.party.find(m=>m.id==='brann')||mkMember('brann'))}];
       return[
@@ -1513,12 +1695,16 @@ function ents(){
       !f.hexe&&{id:'hexe',x:12,y:2,look:'hexe',shadow:sl&&now>GL,talk:bossHexe}].filter(Boolean);
     case 'hoehle':return[
       !f.endB&&{id:'feuer',x:7,y:4,fire:1,talk:campfire},
-      (f.ch3)&&{id:'lyra',x:11,y:13,lk:lookOf(S.lyraM||mkMember('lyra')),talk:f.endB?talkLyraEnd:null},
+      (f.ch3&&!f.route)&&{id:'lyra',x:11,y:13,lk:lookOf(S.lyraM||mkMember('lyra')),talk:f.endB?talkLyraEnd:null},
       f.ch3&&{id:'mila',x:9,y:15,look:'mila',shadow:sl,talk:f.endB?()=>say('Mila','Bist du jetzt wieder {ein guter Ritter|eine gute Ritterin}? Lyra sagt, man kann es wieder werden. Stimmt das?'):null},
       f.ch3&&{id:'tomek',x:11,y:15,look:'tomek',shadow:sl,talk:f.endB?()=>say('Tomek','Du hast meinen Papa mit der Mistgabel... ich will nicht mit dir reden.'):null},
       f.ch3&&{id:'hanne',x:13,y:15,look:'hanne',shadow:sl,talk:f.endB?()=>say('Hanne','Hast du meinen Holzvogel gesehen? Er hat einen kaputten Flügel.'):null}].filter(Boolean);
     case 'stadt':return[
-      {id:'bischof',x:13,y:5,look:'bischof',talk:talkBischof},
+      !f.route&&{id:'bischof',x:13,y:5,look:'bischof',talk:talkBischof},
+      !has('sigrun')&&!f.sigrunGone&&{id:'sigrun',x:17,y:9,lk:lookOf(mkMember('sigrun')),talk:talkSigrun},
+      {id:'hehler',x:5,y:10,look:'hehler',talk:talkHehler},
+      f.route&&!f.rf1&&{id:'rf1',x:12,y:6,look:'ritter',foe:['ritter','inquis'],flag:'rf1'},
+      f.route&&!f.rf2&&{id:'rf2',x:13,y:6,look:'ritter',foe:['ritter','ritter'],flag:'rf2'},
       {id:'schreiber',x:18,y:5,look:'schreiber',talk:talkSchreiber},
       {id:'schmiedin',x:4,y:15,look:'schmiedin',talk:()=>shop('Schmiedin','Klingen und Rüstungen aus Aurenhall. Hier gibt es alles, was der Orden je geschmiedet hat.',{cats:[0,1],wide:1})},
       {id:'apo',x:23,y:15,look:'apothekerin',talk:()=>shop('Apothekerin','Tees, Tränke und Flaschen voller Feuer. Für die Feinde des Lichts.',{cats:[2],city:1})},
@@ -1542,6 +1728,33 @@ function ents(){
       !f.bf2&&{id:'bf2',x:13,y:12,look:'bootsbauer',shadow:sl,foe:['salz','netz'],flag:'bf2'},
       !f.bf3&&{id:'bf3',x:4,y:4,look:'fischerin',shadow:sl,foe:['gischt','gischt'],flag:'bf3'},
       !f.hauke&&{id:'hauke',x:24,y:8,look:'kapitaen',shadow:sl,talk:bossHauke}].filter(Boolean);
+    case 'pass':return[
+      !f.pc1&&{id:'pc1',x:1,y:8,chest:1,talk:()=>chestGear('pc1','runenpanzer')},
+      !f.pc2&&{id:'pc2',x:23,y:13,chest:1,talk:()=>chest('pc2','feder',2)},
+      !f.pf1&&{id:'pf1',x:6,y:11,look:'fluechtling',shadow:sl,foe:['schnee','schnee'],flag:'pf1'},
+      !f.pf2&&{id:'pf2',x:20,y:8,look:'wolf',shadow:sl,foe:['frostwolf','frostwolf','schnee'],flag:'pf2'},
+      !f.gunnar&&{id:'gunnar',x:12,y:2,look:'bergfuehrer',shadow:sl,talk:bossGunnar}].filter(Boolean);
+    case 'kloster':return[
+      {id:'oda',x:11,y:4,look:'oda',talk:talkOda},
+      {id:'agnes',x:4,y:7,look:'nonne',talk:()=>shop('Schwester Agnes','Kräuter, Tränke und Federn. Wir teilen, was wir haben.',{cats:[2],city:1})},
+      {id:'fl1',x:16,y:8,look:'fluechtling',shadow:sl,talk:()=>talkFluecht(0)},
+      {id:'fl2',x:18,y:9,look:'fluechtlingin',shadow:sl,talk:()=>talkFluecht(1)},
+      {id:'fl3',x:7,y:10,look:'kind',shadow:sl,talk:()=>talkFluecht(2)},
+      !f.klc1&&{id:'klc1',x:19,y:13,chest:1,talk:()=>chest('klc1','aether',3)}].filter(Boolean);
+    case 'moor':return[
+      !f.mc1&&{id:'mc1',x:17,y:1,chest:1,talk:()=>chestGear('mc1','nordklinge')},
+      !f.mc2&&{id:'mc2',x:2,y:15,chest:1,talk:()=>chest('mc2','tee',3)},
+      !f.mf1&&{id:'mf1',x:14,y:7,look:'torf',shadow:sl,foe:['moorleiche','sumpfhexe'],flag:'mf1'},
+      !f.mf2&&{id:'mf2',x:22,y:14,look:'korb',shadow:sl,foe:['sumpfhexe','irrlicht2'],flag:'mf2'},
+      !f.bertold&&{id:'bertold',x:5,y:3,look:'einsiedler',shadow:sl,talk:bossBertold}].filter(Boolean);
+    case 'dom':return[
+      !f.dch1&&{id:'dch1',x:1,y:1,chest:1,talk:()=>chest('dch1','feder',3)},
+      !f.dch2&&{id:'dch2',x:20,y:1,chest:1,talk:()=>chest('dch2','aether',3)},
+      !f.df1&&{id:'df1',x:5,y:12,look:'ritter',foe:['ritter','inquis'],flag:'df1'},
+      !f.df2&&{id:'df2',x:16,y:12,look:'waechter',foe:['waechter','ritter'],flag:'df2'},
+      !f.df3&&{id:'df3',x:10,y:9,look:'inquis',foe:['inquis','ritter','inquis'],flag:'df3'},
+      !f.df4&&{id:'df4',x:11,y:9,look:'waechter',foe:['waechter','inquis'],flag:'df4'},
+      !f.aurelBoss&&{id:'aurel',x:10,y:2,look:'aurel',talk:bossAurelian}].filter(Boolean);
   }
   return[];
 }
@@ -1564,12 +1777,14 @@ async function interact(){
 }
 async function onStep(){
   const m=MAPS[S.map];
-  if(S.flags.endB&&S.map==='hoehle'&&S.y===0)return endingB2();
+  if(S.flags.endB&&!S.flags.route&&S.map==='hoehle'&&S.y===0)return hoehleExit();
   const ex=m.exits.find(e=>e.x===S.x&&e.y===S.y);
   if(ex){if(ex.deny&&await ex.deny())return;return go(ex.to,ex.tx,ex.ty)}
   if(await trig(S.x,S.y))return;
-  if(m.enc&&!S.flags.endB){S.steps++;if(S.steps>7&&Math.random()<1/13){S.steps=0;await battle(pick(m.enc))}}
+  const encL=S.flags.endB?(S.flags.route?(S.map==='dom'?m.enc:ROUTE_ENC[S.map]):null):m.enc;
+  if(encL){S.steps++;if(S.steps>7&&Math.random()<1/13){S.steps=0;await battle(pick(encL))}}
 }
+const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis']]};
 async function stepBack(){placePlayer(P.fx,P.fy)}
 async function go(map,x,y){
   await fadeTo(1,220);
@@ -1753,21 +1968,21 @@ async function doLB(u){
     for(const t of aliveEn())hurt(t,Math.round((u.st.atk*1.6+u.st.mag*1.6)*rnd(.95,1.05)),1,{heavy:1,el:'licht',crit:1});
     await uncastP(u);await sleep(600);
   }
-  if(u.id==='lyra'){
-    await castP(u,'#ffc0a0');
+  if(u.id==='lyra'||u.id==='ivette'){
+    await castP(u,u.id==='ivette'?'#c0d8ff':'#ffc0a0');
     B.eff.push({t0:T0(),ms:1700,draw(k){const a=Math.sin(k*Math.PI)*.5;const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,`rgba(255,140,110,${a})`);gr.addColorStop(1,`rgba(255,230,160,${a*.6})`);g.fillStyle=gr;g.fillRect(0,0,W,H)}});
     await sleep(700);
     for(const t of B.pa){const s2=stats(t);const[x,y]=pC(t);if(t.hp<=0){t.hp=Math.ceil(s2.mhp/2);anim(400,q=>t.koR=1-q);t.koMsg=0}else t.hp=s2.mhp;t.mp=Math.min(s2.mmp,t.mp+Math.round(s2.mmp*.3));delete t.sts;burst(x,y+10,26,['#ffb090','#ffe07a','#ffffff'],{w:10,vy:-60,g:-20,stag:15});healFx(t,s2.mhp)}
     await sleep(800);await uncastP(u);
   }
-  if(u.id==='brann'){
+  if(u.id==='brann'||u.id==='sigrun'){
     const i=B.pa.indexOf(u),[px,py]=pPos(i),ens=aliveEn();
     const cx=ens.reduce((a,e)=>a+eF(e)[0],0)/ens.length,cy=ens.reduce((a,e)=>a+eF(e)[1],0)/ens.length,dx=cx+14-(px+12),dy=Math.max(-50,Math.min(50,cy-(py+32)));
     u.run=1;u.pose='wind';
     await anim(420,k=>{u.ox=dx*k;u.oy=dy*k-95*Math.sin(k*Math.PI*.5);u.rot=-.45*k},EASE.o);
     u.pose='strike';await anim(120,k=>{u.oy=dy-95*(1-k);u.rot=-.45+.9*k},EASE.i);
     fxImpact(cx,cy-4,'#ffd080',true);fxRing(cx,cy-6,'#ffb060');burst(cx,cy,44,['#8a6a4a','#5a442e','#c0a080','#ffd080'],{vmin:60,vmax:210,g:320,w:24});shake(13,700);zoom(cx,cy-10,.2,600);B.flashAll=T0()+160;
-    for(const t of ens){hurt(t,Math.max(1,Math.round(u.st.atk*2.5*rnd(.9,1.1)-t.st.def*.5)),1,{heavy:1,crit:1});if(t.hp>0&&Math.random()<.45)addSt(t,'schlaf',1,1)}
+    for(const t of ens){hurt(t,Math.max(1,Math.round(u.st.atk*2.5*rnd(.9,1.1)-t.st.def*.5)),1,{heavy:1,crit:1});if(t.hp>0&&Math.random()<.45)addSt(t,u.id==='sigrun'?'gift':'schlaf',1,1)}
     await sleep(500);u.pose=null;u.back=1;
     await anim(400,k=>{u.ox=dx*(1-k);u.oy=dy*(1-k);u.rot=.45*(1-k)});u.ox=0;u.oy=0;u.rot=0;u.run=0;u.back=0;
   }
@@ -1805,6 +2020,7 @@ async function chooseCmd(m){
       if(s<0)continue;const k=ks[s],tt=SK[k].t;
       if(tt==='en'){const t=await pickEnemy();if(!t)continue;return{type:'sk',k,t}}
       if(tt==='ally'){const t=await pickAlly(false);if(!t)continue;return{type:'sk',k,t}}
+      if(tt==='dead'){if(!B.pa.some(x=>x.hp<=0)){await bmsg('Niemand ist gefallen.',700);continue}const t=await pickAlly(true);if(!t)continue;return{type:'sk',k,t}}
       return{type:'sk',k};
     }
     if(r===2){
@@ -1906,6 +2122,12 @@ async function doCmd(u,c){
     u.mp-=sk.mp;updPanel();B.dimT=1;
     note(`${u.n}: ${sk.n}!`);
     if(k==='licht'){const t=retarget(c.t);if(t){const{d}=phys(u,t,1.7);await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#ffd050',true);fxPillar(x,eF(t)[1]-8,'#ffe07a',14);fxArc(x,y,'#ffd050',true);zoom(x,y,.16,460);B.flashAll=T0()+120;hurt(t,d,1,{heavy:1,el:'licht'})},{hold:300});quiet();await afterHit(t)}}
+    if(k==='sturm'){const t=retarget(c.t);if(t){const{d,c:cr}=phys(u,t,1.9);
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#cfe8ff',true);setTimeout(()=>B&&fxSlash(x,y-6,'#ffffff',true),90);fxArc(x,y,'#cfe8ff',true);zoom(x,y,.14,400);shake(5,260);hurt(t,d,1,{heavy:1,crit:cr})},{jump:1});
+      quiet();await afterHit(t)}}
+    if(k==='giftklinge'){const t=retarget(c.t);if(t){const{d}=phys(u,t,1.25);
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#9aff6a',true);burst(x,y,18,['#7ad04a','#b0ff7a','#3a6a1a'],{vmax:90});hurt(t,d,1);if(t.hp>0&&Math.random()<.8)addSt(t,'gift',1,1)});
+      quiet();await afterHit(t)}}
     if(k==='wucht'){const t=retarget(c.t);if(t){const ok=Math.random()<.82,{d}=phys(u,t,2.1);
       await meleeP(u,t,async()=>{const[x,y]=eF(t);if(ok){fxImpact(x,y-4,'#ffd080',true);zoom(x,y-10,.18,460);shake(7,340);hurt(t,d,1,{heavy:1})}else{fxDust(x,y);note('Daneben!')}},{jump:1,hold:260});
       quiet();if(ok)await afterHit(t)}}
@@ -1937,6 +2159,9 @@ async function doCmd(u,c){
     }
     B.dimT=0;
     if(k==='heil'){const t=c.t;await castP(u,'#9fff9f');if(t.hp<=0){await bmsg('Zu spät für Heilung.',600)}else{const s=stats(t),v=Math.min(Math.round(u.st.mag*2.4+12),s.mhp-t.hp);const[x,y]=pC(t);fxHeal(x,y);t.hp+=v;delete t.sts;healFx(t,v);await sleep(450)}await uncastP(u);quiet()}
+    if(k==='auferst'){const t=c.t;await castP(u,'#fff0c0');const[x,y]=pC(t);fxPillar(x,y+10,'#fff0c0',16);
+      if(t.hp>0){await bmsg('Keine Wirkung.',600)}else{const s=stats(t);t.hp=Math.ceil(s.mhp*.4);t.koMsg=0;burst(x,y+10,24,['#ffffff','#ffe07a','#fff6c0'],{w:10,vy:-60,g:-20,stag:15});anim(400,q=>t.koR=1-q);healFx(t,t.hp)}
+      await sleep(500);await uncastP(u);quiet()}
     if(k==='segen'){await castP(u,'#ffe07a');for(const t of alivePa()){const s=stats(t),v=Math.min(Math.round(u.st.mag*1.5+10),s.mhp-t.hp);const[x,y]=pC(t);fxHeal(x,y,'#ffe07a');t.hp+=v;delete t.sts;healFx(t,v)}await sleep(600);await uncastP(u);quiet()}
   }
   B.stepI=-1;
@@ -1999,6 +2224,36 @@ async function enemyTurn(e){
     quiet();return ko();
   }
   const nm=eName(e),sh=S.seal&&!unveil();
+  if(sk==='lawine'&&r<.35){
+    note(`${nm}: ${sh?'Eislawine!':'tritt eine Schneewehe los!'}`);await castE(e,'#cff0ff');shake(8,600);
+    for(const m of alivePa()){const[x,y]=pC(m);burst(x,y-6,22,['#ffffff','#cff0ff','#8ad8ff'],{vmax:110,g:200});fxImpact(x,y,'#cff0ff')}
+    await sleep(300);for(const m of alivePa()){hurt(m,magi(e,m,1.05),0,{el:'eis'});if(m.hp>0&&Math.random()<.25)addSt(m,'blind',2,0)}await sleep(500);quiet();
+    for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return;
+  }
+  if(sk==='moor'&&e.hp<e.mhp*.4&&e.heals<2&&r<.4){
+    e.heals++;note(`${nm} ${sh?'saugt Kraft aus dem Moor.':'trinkt aus einer Feldflasche.'}`);await castE(e,'#9fff9f');const[x,y]=eC(e);fxHeal(x,y);
+    e.hp=Math.min(e.mhp,e.hp+90);fx(x,y-10,'+90','#9fff9f');sfx('heal');await sleep(700);quiet();return;
+  }
+  if(sk==='moor'&&r<.4){
+    note(`${nm}: ${sh?'Faulgas!':'schwenkt die Laterne – Sumpfgas!'}`);await castE(e,'#9aff6a');
+    for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,16,['#7ad04a','#b0ff7a','#3a6a1a'],{vmax:70,g:-40})}
+    await sleep(300);for(const m of alivePa()){hurt(m,magi(e,m,.75),0);if(m.hp>0&&Math.random()<.5)addSt(m,'gift',1,0)}await sleep(500);quiet();
+    for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return;
+  }
+  if(sk==='aurel'){
+    if(!e.ph&&e.hp<e.mhp*.5){e.ph=1;await bmsg('Aurelian reißt das große Siegel von seiner Brust.',1400);B.flashAll=T0()+500;fxRays('#fff0c0');shake(10,800);sfx('lvl');
+      await bmsg('Aurelian: »Dann seht das Licht, wie ich es sehe!«',1500);e.st.atk=Math.round(e.st.atk*1.25);e.st.mag=Math.round(e.st.mag*1.25);e.st.spd+=3;return}
+    if(e.hp<e.mhp*.3&&e.heals<1&&r<.5){e.heals++;note('Aurelian: Gebet der Sonne!');await castE(e,'#ffe07a');const[x,y]=eC(e);fxHeal(x,y,'#ffe07a');
+      e.hp=Math.min(e.mhp,e.hp+220);fx(x,y-10,'+220','#ffe07a');sfx('heal');await sleep(700);quiet();return}
+    if(r<.32){note('Aurelian: Urteil des Lichts!');await castE(e,'#ffe07a');fxRays('#ffe9a0');await sleep(200);
+      for(const m of alivePa()){const[x,y]=pF(m);fxPillar(x,y-8,'#fff0a0',16)}B.flashAll=T0()+200;shake(7,500);
+      await sleep(250);for(const m of alivePa())hurt(m,magi(e,m,1.05),0,{el:'licht',heavy:1});await sleep(500);quiet();
+      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
+    if(r<.5){note('Aurelian: Blendendes Siegel!');await castE(e,'#ffffff');B.flashAll=T0()+300;
+      for(const m of alivePa()){if(Math.random()<.6)addSt(m,'blind',2,0)}await sleep(500);quiet();return}
+    if(r<.68){note('Aurelian: Sonnenspeer!');await castE(e,'#ffe07a');await fxOrb(eC(e),pC(t),'#fff0a0',380,6);const[x,y]=pC(t);fxImpact(x,y,'#ffe07a',true);burst(x,y,24,['#ffffff','#ffe07a'],{vmax:140});
+      hurt(t,magi(e,t,1.9),0,{heavy:1,el:'licht'});await sleep(450);quiet();return ko()}
+  }
   if(sk==='biss'&&r<.4){
     note(`${nm} beißt ${t.n}.`);const{d}=phys(e,t,1);
     await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#9aff6a');hurt(t,d,0);if(d&&Math.random()<.5)addSt(t,'gift',1,0)},{jump:14});quiet();return ko();
@@ -2047,7 +2302,7 @@ async function enemyTurn(e){
 }
 async function battle(ids,o={}){
   const prev=mode;
-  BGM=o.boss?'boss':'battle';music(BGM);
+  BGM=o.music||(o.boss?'boss':'battle');music(BGM);
   sfx('hit');
   await swirl(620);
   mode='battle';
@@ -2055,7 +2310,7 @@ async function battle(ids,o={}){
   const cnt={};en.forEach(e=>cnt[e.id]=(cnt[e.id]||0)+1);const seen={};
   en.forEach(e=>{if(cnt[e.id]>1){seen[e.id]=(seen[e.id]||0)+1;e.suf=' '+'ABC'[seen[e.id]-1]}});
   for(const e of en)bes(e.id).s=1;
-  B={en,pa:S.party,fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,bg:BBG[MAPS[S.map].bg||'feld']};
+  B={en,pa:S.party.slice(0,3),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,bg:BBG[MAPS[S.map].bg||'feld']};
   for(const m of B.pa){m.st=stats(m);m.guard=0}
   const pan=el('bp','<div class="bx"></div><div class="bx"></div>');B.enEl=pan.children[0];B.paEl=pan.children[1];
   B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';
@@ -2263,6 +2518,7 @@ async function inn(){
   if(S.gold<10)return say('Wirt','Ohne Gold kein Bett. Nicht mal für Helden.');
   S.gold-=10;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
   await say('Wirt','Gut geschlafen? Alle Kräfte sind zurück. (Spielstand gespeichert.)');
+  if(S.flags.hehler&&has('brann')&&!S.flags.brannstory)await brannStory();
 }
 async function campfire(){
   const r=await ask('Brann hat ein kleines Feuer entfacht. Rasten?',['Rasten und speichern','Weitergehen']);
@@ -2313,11 +2569,29 @@ async function onEnter(){
     await Nar('Möwenbucht. Die Netze hängen noch zum Trocknen. Niemand ist hier.');
     if(has('lyra'))await Ly('Sie haben Fisch für die ganze Burg gefangen. Jeden Freitag.');
     await K('Jetzt fängt hier niemand mehr etwas. Die Schatten haben die Küste genommen.');}
+  if(S.map==='pass'&&!f.pass){f.pass=1;
+    await Nar('Der Bergpass. Der Wind schneidet wie Glas.');
+    if(has('lyra'))await Ly('Hinter dem Pass liegt Morgenstein. Mein Kloster. Ich war lange nicht mehr dort.');
+    if(has('sigrun'))await say('Sigrun','Fußspuren. Viele. Alle bergauf.');}
+  if(S.map==='kloster'&&!f.kloster){f.kloster=1;
+    await Nar('Kloster Morgenstein. Aus allen Schornsteinen steigt Rauch.');
+    if(has('lyra'))await Ly('Zuhause... Hier bin ich aufgewachsen.');
+    if(S.seal)await K('Und überall Schatten. Was ist hier geschehen?');}
+  if(S.map==='moor'&&!f.moor){f.moor=1;
+    await Nar('Das Irrmoor. Irgendwo im Nebel brennt ein einzelnes Licht.');
+    if(has('brann'))await Br('Pass auf, wohin du trittst. Das Moor frisst Stiefel.');}
+  if(S.map==='stadt'&&f.route&&!f.stadtR){f.stadtR=1;
+    await Nar('Aurenhall. Die Glocken der Kathedrale läuten Sturm.');
+    await Ly('Sie wissen, dass wir kommen.');}
+  if(S.map==='dom'&&!f.domIn){f.domIn=1;
+    await Nar('Die Kathedrale des Lichts. Hunderte Siegel glänzen an den Wänden.');
+    await K('Jedes davon hat jemandem die Augen verbunden.');}
   if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;S.chap=4;
     await Br('Riecht nach Rauch. Und nach Haferbrei.');
     await K('Dämonenfraß. Bleib wachsam.');}
 }
 async function trig(x,y){
+  if(S.map==='dom'&&y<=5&&!S.flags.brannBack){await brannReturn();return false}
   if(S.map==='feld'){
     if(x===15&&y===1&&!S.flags.hirte){await Br('Erst Weidenau, im Osten. Der Wald läuft nicht weg.');await stepBack();return true}
     if(x===22&&y===17&&!S.flags.ch3){await Nar('Dichter, kalter Nebel versperrt den Weg nach Süden.');await stepBack();return true}
@@ -2366,7 +2640,204 @@ async function bossHexe(){
   await Nar('Lyra verschwindet im Nebel.');
   await Br('Lass sie gehen. Mehr Sold für uns zwei.');
   await Br('Ich hab Spuren gesehen. Viele kleine Füße. Nach Süden, zur alten Höhle am Grenzweg. Der Nebel dort lichtet sich.');
+  await ivetteJoin();
   S.flags.hexe=1;S.flags.ch3=1;S.chap=3;save();
+}
+const joinLv=()=>Math.max(1,S.party[0].lv-1);
+function joinMember(id){const m=(id==='brann'&&S.brannM)||mkMember(id,joinLv());for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.push(m);sfx('lvl');
+  toast(`${m.n} schließt sich an!`);if(S.party.length>3)setTimeout(()=>toast('Im Menü unter „Aufstellung“ wählst du, wer kämpft.'),1700)}
+async function ivetteJoin(){
+  await Nar('Schritte im Nebel. Eine junge Frau in weißer Ordensrobe tritt zwischen den Bäumen hervor.');
+  await say('Ivette','Schwester Ivette, Heilerin der Kathedrale von Aurenhall. Der Hohepriester schickt mich.');
+  await say('Ivette','Er sagte, Eure Heilerin würde Euch heute verlassen. Und dass Ihr Ersatz braucht.');
+  await K('Er wusste es?');
+  await say('Ivette','Der Hohepriester weiß vieles.');
+  await Br('Na wunderbar. Eine Aufpasserin.');
+  joinMember('ivette');
+}
+async function talkSigrun(){
+  const route=!S.seal;
+  if(!S.flags.sigrunMet){S.flags.sigrunMet=1;
+    await say('Sigrun',route?'Du bist der Siegelträger, von dem sie reden. Ohne Siegel. Interessant.':'Du bist der Siegelritter, von dem alle reden? Ich bin Sigrun. Klinge zu vermieten.');}
+  if(route){await say('Sigrun','Du willst zur Kathedrale? Dann komm ich umsonst mit. Den Alten da drin mochte ich nie.');joinMember('sigrun');return}
+  const r=await ask('Hundertfünfzig Gold, und ich kämpfe, bis der Feldzug vorbei ist.',['Anheuern (150 Gold)','Später'],'Sigrun');
+  if(r!==0)return say('Sigrun','Ich bin hier. Noch.');
+  if(S.gold<150)return say('Sigrun','Komm wieder, wenn dein Beutel schwerer ist.');
+  S.gold-=150;joinMember('sigrun');
+  await say('Sigrun','Abgemacht. Eins noch: Ich trag kein Siegel.');
+  await K('Kein Siegel? Wie erkennst du dann die Dämonen?');
+  await say('Sigrun','Ich seh Leute, die rennen. Und Leute, die hinterherrennen. Mehr muss ich nicht wissen.');
+  if(has('brann'))await Br('Kluges Mädchen.');
+  await addRiss('sigrun');
+}
+async function talkHehler(){
+  if(!S.seal)return say('Hehler','Siegel? Will keiner mehr kaufen, seit es heißt, die Dinger lügen. Komisch, oder?');
+  await say('Hehler','Pssst, Ritter. Ein Sonnensiegel gefällig? Kaum getragen. Fünfhundert Gold.');
+  await say('Hehler','Hat mir ein Söldner verkauft. Am ersten Abend des Feldzugs. Glatzkopf, große Axt.');
+  if(has('brann')&&!S.flags.hehler){S.flags.hehler=1;
+    await Br('...Lass gut sein, {Kleiner|Kleine}. Gehen wir.');
+    await K('Brann? Warum verkauft jemand sein Siegel?');
+    await Br('Vielleicht wollte er sehen, wofür er kämpft. Frag nicht weiter. Heute nicht.');
+    await Nar('Brann schweigt den ganzen Weg zurück. Vielleicht redet er, wenn ihr irgendwo übernachtet.');}
+}
+async function brannStory(){
+  S.flags.brannstory=1;
+  await Nar('In der Nacht sitzt Brann allein am Fenster des Gasthauses.');
+  await Br('Kannst auch nicht schlafen? Setz dich.');
+  await Br('Ich komm aus Kessel. Ein Dorf im Süden. Gibt es nicht mehr.');
+  await Br('Ich war acht. Die Ritter kamen mit Siegeln auf der Brust und nannten uns Brut.');
+  await Br('Meine Schwester Mira hat mich in den Brunnen gesteckt. Sie selbst hat es nicht mehr geschafft.');
+  await K('...Im Süden gab es damals Dämonen. Das weiß jeder.');
+  await Br('Ja. Sicher. Das weiß jeder.');
+  await Br('Später hab ich für den Orden gekämpft. Für Sold. Und das Siegel hab ich am ersten Abend verkauft.');
+  await Br('Ich will sehen, wen ich erschlag. Das bin ich Mira schuldig.');
+  await Nar('Brann legt ein kleines Holzamulett auf den Tisch.');
+  await Br('Behalt das. Vielleicht siehst du irgendwann, was draufsteht.');
+  addMemo('amulett');
+  await addRiss('brann');
+}
+async function bossGunnar(){
+  if(!S.seal){await say('Gunnar','Ihr tragt kein Siegel? Dann geht vorbei. Das Kloster liegt oben.');S.flags.gunnar=1;return}
+  await say('Eisriese',garble(gT('Halt! Hinter mir sind nur Familien! Kehrt um, Ritter!'),GP()));
+  await K('Ein Riese aus Eis bewacht den Pass. Er muss fallen.');
+  await battle(['gunnar'],{boss:1,intro:'Der Eisriese stemmt sich gegen den Sturm!'});
+  S.flags.gunnar=1;addMemo('karte');
+  await Nar('Der Riese zerbirst. Zurück bleibt eine zerknitterte Karte.');
+  if(has('lyra'))await Ly('Das ist der Weg zu meinem Kloster, Kael. Warum bewacht ein Dämon den Weg zu einem Kloster?');
+  if(has('sigrun'))await say('Sigrun','Gute Stiefel hatte der. Für einen Dämon.');
+}
+async function bossBertold(){
+  if(!S.seal){await say('Bertold','Kein Siegel? Dann seid Ihr kein Jäger. Ruht Euch aus, wenn Ihr wollt.');S.flags.bertold=1;return}
+  await say('Moorwächter',garble(gT('Noch mehr Ritter. Sie sind durch, alle! Ihr kommt zu spät!'),GP()));
+  await K('Das Licht im Moor. Damit lockt er Wanderer in den Tod.');
+  await battle(['bertold'],{boss:1,intro:'Der Moorwächter schwingt seine Laterne!'});
+  S.flags.bertold=1;addMemo('laterne');
+  await Nar('Die Gestalt versinkt im Schlamm. Die Laterne brennt weiter.');
+  if(has('brann'))await Br('Komisch. Dämonen, die Licht brauchen.');
+}
+async function talkOda(){
+  const f=S.flags;
+  if(f.oda){
+    const r=await ask('Möchtet Ihr Euch ausruhen? Das Kloster teilt, was es hat.',['Ausruhen und speichern','Nein danke'],'Mutter Oda');
+    if(r!==0)return;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);return say('Mutter Oda','Möge Euch der Morgen klarer sehen lassen als der Abend.');}
+  f.oda=1;
+  if(has('lyra')){await say('Mutter Oda','Lyra! Kind... du lebst.');await Ly('Mutter Oda!');await Nar('Lyra fällt der alten Frau in die Arme.');}
+  else if(f.hexe)await say('Mutter Oda','Ihr reist ohne Lyra? Sie war hier, vor ein paar Tagen. Sie hat die ganze Nacht geweint.');
+  if(!S.seal){await say('Mutter Oda','Ihr tragt kein Siegel. Dann seht Ihr meine Gäste jetzt so, wie sie sind.');}
+  else{
+    await say('Mutter Oda','Und Ihr seid Kael. Der Ritter mit dem Siegel. Wisst Ihr, wo die Siegel gemacht werden?');
+    await K('In der Kathedrale von Aurenhall. Gesegnet vom Hohepriester.');
+    await say('Mutter Oda','Geschmiedet, ja. Ich habe dort gedient, bevor ich hierherkam.');
+    await say('Mutter Oda','Ein Siegel zeigt nichts, Ritter. Es verhüllt. Es legt einen Schleier über alles, was der Orden zum Feind erklärt.');
+    await K('Das ist Ketzerei.');
+    await say('Mutter Oda','Vielleicht. Dann seht Euch in meinem Kloster um und sagt mir, wen Ihr seht.');
+    await K('...Schatten. Ihr beherbergt Schatten.');
+    await say('Mutter Oda','Ich beherberge Kranke. Was Ihr seht, sagt mehr über Euer Siegel als über meine Gäste.');
+    if(has('lyra'))await Ly('Kael. Bitte. Nicht hier.');
+  }
+  await say('Mutter Oda',has('lyra')?'Lyra, deine Gebetskette. Du hast sie hier vergessen. Und nimm diesen Stab. Er hat lange genug an der Wand gehangen.':'Lyra hat ihre Gebetskette hiergelassen. Gebt sie ihr, wenn Ihr sie wiederseht. Und nehmt diesen Stab. Ihr werdet eine Heilerin brauchen.');
+  addMemo('gebet');await gainGear('morgenstern','Geschenk');
+  await addRiss('oda');
+}
+async function talkFluecht(i){
+  if(S.seal){await say(['Flüchtling','Flüchtende','Kind'][i],garble(['Nicht schon wieder... Bitte, wir haben nichts getan.','Mutter Oda sagt, hier sind wir sicher. Stimmt das?','Bist du ein Ritter? Mama sagt, Ritter sehen uns nicht richtig.'][i],GP()));return}
+  await say(['Flüchtling','Flüchtende','Kind'][i],['Wir kommen aus Weidenau. Gunnar hat uns über den Pass gebracht.','Ihr tragt kein Siegel mehr? Dann... seht Ihr uns jetzt?','Mila ist meine Freundin! Ist sie bei dir?'][i]);
+}
+async function talkMaraRoute(){
+  if(S.memo.includes('brief')&&!S.flags.maraBrief){S.flags.maraBrief=1;
+    await K('Mara... ich habe einen Brief für Euch. Von Jorin.');
+    await say('Mara','...Das ist seine Schrift.');
+    await Nar('Sie liest. Lange.');
+    await say('Mara','Er hatte eigene Schafe. Er war glücklich dort.');
+    await say('Mara','Geh, Kind. Tu, wofür du gekommen bist. Und dann komm zurück und erzähl mir von ihm.');return}
+  await say('Mara',S.flags.maraBrief?'Ich warte hier. Komm zurück.':'Ihr tragt das Siegel nicht mehr... Habt Ihr meinen Jorin gesehen?');
+  if(!S.flags.maraBrief)await K('...Ja. Ich erzähle Euch alles, wenn es vorbei ist.');
+}
+async function hoehleExit(){
+  const r=await ask('Der Ausgang der Höhle. Wohin jetzt?',['Mit Lyra und den Kindern über die Berge (Ende)','Nach Aurenhall: Aurelian zur Rede stellen','Noch bleiben']);
+  if(r===0)return endingB2();
+  if(r===2){placePlayer(S.x,S.y+1);return}
+  await Ly('Du willst zu ihm? Nach allem?');
+  await K('Er hat mir das Siegel gegeben. Er hat Weidenau gewollt. Ich will, dass er mir in die Augen sieht.');
+  await Ly('Dann komme ich mit. Die Mütter passen auf die Kinder auf.');
+  S.flags.route=1;
+  if(!has('lyra')){const m=S.lyraM||mkMember('lyra',joinLv());S.lyraM=null;for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.splice(1,0,m);toast('Lyra schließt sich an!')}
+  await Nar('Ziel: die Kathedrale des Lichts in Aurenhall. Westlich der Sonnenburg.');
+  save();await go('feld',22,18);
+}
+async function brannReturn(){
+  S.flags.brannBack=1;
+  await Nar('Schritte hinter euch. Eine vertraute Axt schleift über den Marmor.');
+  await Br('Dachte mir, dass du hier auftauchst, {Kleiner|Kleine}.');
+  await K('Brann? Du bist gegangen.');
+  await Br('Sold ist Sold. Aber den Alten da vorne wollte ich schon immer mal verprügeln.');
+  await Br(S.memo.includes('amulett')?'Für Mira.':'Für Kessel. Für alle, die er Brut genannt hat.');
+  if(!has('brann'))joinMember('brann');
+}
+async function bossAurelian(){
+  await say('Aurelian','Kael. {Mein Sohn|Meine Tochter}. Du hast das Siegel abgelegt.');
+  await K('Du hast mir gesagt, es zeigt die Wahrheit.');
+  await say('Aurelian','Es zeigt die Wahrheit, die das Reich braucht. Ein Ritter, der Menschen sieht, zögert. Ein Ritter, der Dämonen sieht, siegt.');
+  await say('Aurelian','Weidenau hatte das beste Land diesseits der Berge. Dreihundert Familien warten auf diese Felder.');
+  if(has('lyra'))await Ly('Und die, die dort gelebt haben?');
+  await say('Aurelian','Wer im Weg steht, ist Schatten. So war es immer. So hält das Licht zusammen.');
+  await K('Dann ist dein Licht nichts wert.');
+  await say('Aurelian','Du enttäuschst mich. Dann richte ich dich selbst.');
+  await battle(['aurelian'],{boss:1,music:'final',intro:'Aurelian erhebt den Sonnenstab!'});
+  S.flags.aurelBoss=1;
+  await endingC();
+}
+async function endingC(){
+  await Nar('Aurelian sinkt vor dem Altar auf die Knie. Das große Siegel liegt zersplittert auf dem Marmor.');
+  await say('Aurelian','Ohne das Siegel... sehe ich nur... alte Männer. Und Kinder.');
+  await K('Jetzt siehst du, was ich gesehen habe.');
+  if(has('ivette'))await say('Ivette','Ich werde dafür sorgen, dass alle es sehen. Jeder Ritter. Jeder Priester.');
+  await fadeTo(1,700);mode='black';await fadeTo(0,10);
+  await Nar('Die Glocken von Aurenhall schwiegen an diesem Tag.');
+  await Nar('Die Siedlerwagen blieben, wo sie waren. Die Überlebenden kehrten nach Weidenau zurück.');
+  if(S.flags.maraBrief)await Nar('Kael hielt Wort und erzählte Mara von Jorin. Den ganzen Abend lang.');
+  if(has('brann'))await Nar('Brann ritt nach Süden. Man sagt, in Kessel stehe wieder ein Haus.');
+  if(has('sigrun'))await Nar('Sigrun nahm ihren Sold nie an.');
+  await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
+  await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
+  await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.');
+}
+function goalHTML(){
+  const f=S.flags,side=[];let main;
+  if(f.route)main='Stelle Aurelian in der Kathedrale des Lichts in Aurenhall zur Rede.';
+  else if(f.endB)main='Sprich mit Lyra und den Kindern. Am Ausgang im Norden entscheidest du, wohin es geht.';
+  else if(f.hexe)main='Folge den Spuren nach Süden zur alten Höhle am Ende des Grenzwegs.';
+  else if(f.hirte)main='Durchsuche den Nebelwald nördlich des Grenzwegs.';
+  else main='Reise über den Grenzweg nach Osten bis Weidenau.';
+  if(!f.endB){
+    if(!f.stadt)side.push('Besuche Aurenhall, die Hauptstadt – durch das Westtor der Sonnenburg.');
+    if(!has('sigrun'))side.push('In Aurenhall wartet eine Söldnerin auf Arbeit.');
+    if(has('brann')&&!f.hehler)side.push('Ein Hehler in Aurenhall handelt mit seltsamer Ware.');
+    if(f.hehler&&has('brann')&&!f.brannstory)side.push('Übernachte im Gasthaus der Sonnenburg. Brann will reden.');
+    if(f.hirte){
+      if(!f.koloss)side.push('Kerker unter der Sonnenburg: Etwas rasselt in der Tiefe.');
+      if(!f.hauke)side.push('Möwenbucht, östlich von Weidenau: Der Fürst der Gezeiten.');
+      if(!f.oda)side.push('Bergpass, westlich von Aurenhall: Kloster Morgenstein'+(has('lyra')?' – Lyras Heimat.':'.'));
+      if(!f.bertold)side.push('Irrmoor, im Westen des Grenzwegs: Ein Licht im Sumpf.');
+    }
+    if(S.seal)side.push(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
+  }else if(f.route){
+    if(S.memo.includes('brief')&&!f.maraBrief)side.push('Bring Mara in der Sonnenburg den Brief ihres Sohnes.');
+    if(!has('sigrun'))side.push('Sigrun wartet vielleicht noch in Aurenhall.');
+  }
+  return `<h3>Hauptziel</h3><p>${esc(gT(main))}</p>`+(side.length?`<h3>Nebenziele</h3>`+side.map(x=>`<p>• ${esc(gT(x))}</p>`).join(''):'');
+}
+async function formMenu(){
+  if(S.party.length<2)return say('','Noch keine Begleiter.');
+  const lab=i=>i===0?'Anführer':i<3?'Kämpft':'Reserve';
+  while(true){
+    const it=S.party.map((m,i)=>({l:`${m.n} · Stufe ${m.lv}`,r:lab(i),dis:i===0}));
+    const a=await menu(it,{cls:'center shopm',title:'Aufstellung – die ersten drei kämpfen'});
+    if(a<0)return;
+    const b=await menu(S.party.map((m,i)=>({l:`${m.n} · Stufe ${m.lv}`,r:lab(i),dis:i===0||i===a})),{cls:'center shopm',title:`${S.party[a].n} tauschen mit …`});
+    if(b<0)continue;
+    [S.party[a],S.party[b]]=[S.party[b],S.party[a]];sfx('ok');
+  }
 }
 async function finale(){
   S.flags.final=1;
@@ -2421,13 +2892,17 @@ async function endingB(){
   await Br('Mein Siegel hab ich am ersten Abend verkauft. Bringt gutes Gold, so ein Ding.');
   await Br('Ich hab jeden einzelnen gesehen. Bauern. Alte. Einen Schäfer. Eine Kräuterfrau.');
   await Br('Du hast nie gefragt, {Kleiner|Kleine}. Sold ist Sold.');
+  S.brannM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='brann')||mkMember('brann',joinLv())));
   S.party=S.party.filter(m=>m.id!=='brann');
   await Nar('Brann zuckt die Schultern und geht.');
+  if(has('ivette')){await say('Ivette','Kinder... Es sind Kinder.');await Nar('Ivette nimmt ihr Siegel ab. Ihre Hände zittern.');await say('Ivette','Der Hohepriester hat mich geschickt, damit ich Euch heile. Nicht damit ich das hier sehe.');await say('Ivette','Ich bleibe. Wohin Ihr auch geht.')}
+  if(has('sigrun'))await say('Sigrun','Na endlich. Ich dachte schon, du merkst es nie.');
   {const rc=riss();
    if(rc>=9)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
    else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
   await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
+  await Nar('Am Ausgang wirst du wählen: über die Berge fliehen – oder nach Aurenhall gehen und Aurelian zur Rede stellen.');
   save();
 }
 async function talkLyraEnd(){
@@ -2439,7 +2914,7 @@ async function endingB2(){
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
   await Nar('Kael kehrte nie in die Sonnenburg zurück.');
   await Nar('{Er|Sie} brachte Mara einen Brief und blieb, bis sie ihn zu Ende gelesen hatte.');
-  await Nar('Man sagt, in den Bergen lebe ein Mann, der Gräber pflegt und Kindern Holzvögel schnitzt.');
+  await Nar('Man sagt, in den Bergen lebe {ein Mann|eine Frau}, {der|die} Gräber pflegt und Kindern Holzvögel schnitzt.');
   await Nar('{Er|Sie} trägt kein Siegel mehr.');
   await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.');
 }
@@ -2462,16 +2937,18 @@ async function gameOver(){
 }
 async function mainMenu(){
   while(true){
-    const r=await menu([{l:'Status'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Bestiarium'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
-    if(r<0||r===8)return;
-    if(r===6)await optMenu();
-    if(r===7)await besMenu();
-    if(r===0)await info(statusHTML());
-    if(r===1)await equipMenu();
-    if(r===2)await itemMenu();
-    if(r===3)await memoMenu();
-    if(r===4)await saveMenu();
-    if(r===5&&await loadMenu(true))return;
+    const r=await menu([{l:'Ziele'},{l:'Status'},{l:'Aufstellung'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Bestiarium'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    if(r<0||r===10)return;
+    if(r===0)await info(goalHTML());
+    if(r===1)await info(statusHTML());
+    if(r===2)await formMenu();
+    if(r===3)await equipMenu();
+    if(r===4)await itemMenu();
+    if(r===5)await memoMenu();
+    if(r===6)await besMenu();
+    if(r===7)await saveMenu();
+    if(r===8&&await loadMenu(true))return;
+    if(r===9)await optMenu();
   }
 }
 function besHTML(id){
@@ -2498,8 +2975,41 @@ async function besMenu(){
 async function optMenu(){
   const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell'],vib:['Aus','An']};
   const keys=['mus','sfx','txt','fast','vib'],names=['Musik','Effekte','Textgeschwindigkeit','Kampftempo','Vibration'];
-  const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][OPT[k]]+' ▸'})).concat([{l:'Fertig'}]);
-  await menu(items,{cls:'center shopm',title:'Einstellungen',lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length;OPT[k]=(OPT[k]+d+n)%n;items[i].r='◂ '+L[k][OPT[k]]+' ▸';saveOpt();if(k==='sfx')sfx('ok');return true}});
+  const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][OPT[k]]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Fertig'}]);
+  while(true){
+  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length;OPT[k]=(OPT[k]+d+n)%n;items[i].r='◂ '+L[k][OPT[k]]+' ▸';saveOpt();if(k==='sfx')sfx('ok');return true}});
+  if(r===keys.length){await exportSave();continue}
+  if(r===keys.length+1){await importSave();continue}
+  break}
+}
+function svPanel(html,acts){
+  return new Promise(res=>{
+    const d=el('panel svp',html);
+    const h={on(a){if(a==='cancel'){fin(null)}}};
+    function fin(v){stack.splice(stack.indexOf(h),1);d.remove();res(v)}
+    d.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;if(a==='close')return fin(null);const v=await acts[a](d);if(v!==undefined)fin(v)});
+    stack.push(h);
+  });
+}
+async function exportSave(){
+  const st=S||loadSave();if(!st)return say('','Es gibt noch keinen Spielstand zum Exportieren.');
+  if(S){S.at=Date.now()}
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+  await svPanel(`<h3>Spielstand exportieren</h3><p>Kopiere den Code oder speichere ihn als Datei. Mit „Spielstand importieren“ holst du ihn auf jedem Gerät zurück.</p><textarea class="svc" readonly>${code}</textarea><div class="svb"><button data-a="copy">Kopieren</button><button data-a="file">Als Datei</button><button data-a="close">Schließen</button></div>`,{
+    async copy(d){const ta=d.querySelector('textarea');try{await navigator.clipboard.writeText(code);toast('Code kopiert')}catch(e){ta.select();try{document.execCommand('copy');toast('Code kopiert')}catch(e2){toast('Bitte manuell kopieren')}}},
+    async file(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='sunseal-spielstand.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Datei gespeichert')}
+  });
+}
+function parseSave(txt){try{const st=JSON.parse(decodeURIComponent(escape(atob(txt.trim()))));return st&&st.party&&st.map&&MAPS[st.map]?st:null}catch(e){return null}}
+async function importSave(){
+  const st=await svPanel(`<h3>Spielstand importieren</h3><p>Füge den exportierten Code ein oder wähle die Datei. Der Spielstand ersetzt den automatischen Speicherplatz.</p><textarea class="svc" placeholder="Code hier einfügen"></textarea><input type="file" accept=".txt,text/plain" class="svf" hidden><div class="svb"><button data-a="pick">Datei wählen</button><button data-a="load">Laden</button><button data-a="close">Abbrechen</button></div>`,{
+    async pick(d){const inp=d.querySelector('.svf');inp.onchange=()=>{const f=inp.files[0];if(!f)return;f.text().then(t=>{d.querySelector('textarea').value=t.trim()})};inp.click()},
+    async load(d){const st=parseSave(d.querySelector('textarea').value);if(!st){toast('Ungültiger Code');sfx('no');return}return st}
+  });
+  if(!st)return;
+  try{localStorage.setItem(SAVEKEY,JSON.stringify(fixState(st)))}catch(e){return say('','Speichern ist in diesem Browser nicht möglich.')}
+  await say('','Spielstand importiert. Das Spiel startet neu.');
+  location.reload();
 }
 async function saveMenu(){
   const it=svItems(false),r=await menu(it,{cls:'center saves',title:'Speichern – welcher Platz?'});
@@ -2648,6 +3158,11 @@ function drawWalk(){
     gshadow(sx,sy);
     fig({...lk,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8+(lk.dog?0:((now+ph)%1400<700?0:0)),1,{shadow:sh,side,back,flip:side&&dx>0});
   }
+  if(S.map==='moor'){// Moornebel: dunkler Schleier und treibende Schwaden
+    g.fillStyle='rgba(18,30,26,.42)';g.fillRect(0,0,W,H);
+    for(let i=0;i<7;i++){const fx=((now/60+i*97)%(W+120))-60,fy=20+i*31+Math.sin(now/1500+i)*6;
+      g.fillStyle='rgba(190,215,200,.07)';g.beginPath();g.ellipse(fx,fy,50,9,0,0,7);g.fill()}
+  }
 }
 function gshadow(x,y){g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x+8,y+15,5,1.6,0,0,7);g.fill()}
 const bgC={};
@@ -2725,6 +3240,33 @@ function battleBG(kind){
       R(0,120,90,6,'#8a6a44');for(let x=0;x<90;x+=10)R(x,120,2,20,'#5a3e24');
       for(let i=0;i<12;i++){const x=r()*320|0,y=96+r()*76|0;R(x,y,3,2,'#f0e8e0');R(x+1,y,1,1,'#c09080')}
       for(let i=0;i<3;i++){const x=40+r()*240,y=100+r()*60;t.strokeStyle='#8a7a5a';t.lineWidth=1;for(let k=0;k<5;k++){t.beginPath();t.moveTo(x+k*4,y);t.lineTo(x+k*4+6,y+10);t.stroke()}}
+      break;
+    case 'pass':
+      grad(0,80,['#8aa8d8','#c8d8ec','#eef4fa']);
+      for(const[b,a,f,ph,col]of[[56,26,.012,1,'#9aa8c0'],[66,18,.02,2.5,'#7a88a2']]){hills(b,a,f,ph,col);for(let x=0;x<320;x++){const h=b-a*(Math.sin(x*f+ph)*.6+Math.sin(x*f*2.3+ph*2)*.4);R(x,h,1,4,'#f4f8fc')}}
+      for(let i=0;i<18;i++){const x=r()*320,h=10+r()*12,y=78;t.fillStyle='#2a4a3a';t.beginPath();t.moveTo(x,y-h);t.lineTo(x+5,y);t.lineTo(x-5,y);t.fill();R(x-2,y-h+3,4,1,'#ffffff')}
+      ground(78,['#e8eef6','#d0dcea','#f4f8fc','#b8c4d4']);
+      t.globalAlpha=.9;ell(170,140,120,18,'#c8d2de');ell(170,140,110,15,'#d4dce6');t.globalAlpha=1;
+      for(let i=0;i<60;i++)R(r()*320|0,r()*180|0,1,1,'#ffffff');
+      break;
+    case 'moor':
+      grad(0,80,['#2a3428','#4a5a44','#7a8a6a']);
+      for(let i=0;i<10;i++){const x=r()*320;R(x,30+r()*20,2,50,'#2a2418');R(x-5,40+r()*10,6,1,'#2a2418');R(x+1,36+r()*10,6,1,'#2a2418')}
+      t.globalAlpha=.3;grad(50,90,['#ffffff00','#c8d0b8','#ffffff00']);t.globalAlpha=1;
+      ground(78,['#4a4a32','#3a3a26','#5a5a3c','#2e3a22']);
+      for(let i=0;i<7;i++){const x=r()*320,y=96+r()*70;ell(x,y,18+r()*20,4+r()*3,'#2a3a3a');ell(x-3,y-1,10,2,'#4a5a5a')}
+      for(let i=0;i<40;i++){const x=r()*320|0,y=84+r()*90|0;R(x,y,1,4,'#6a7a4a');R(x+1,y+1,1,3,'#5a6a3a')}
+      for(let i=0;i<6;i++){t.fillStyle='rgba(200,255,160,.25)';t.beginPath();t.arc(r()*320,60+r()*60,3,0,7);t.fill()}
+      break;
+    case 'dom':
+      R(0,0,320,84,'#3a2e48');
+      for(const wx of [30,110,190,270]){R(wx-14,6,28,60,'#2a2238');t.fillStyle='#2a2238';t.beginPath();t.arc(wx,6,14,Math.PI,0);t.fill();
+        const cols=['#c8342c','#2b49b8','#e0a92c','#4a9a5a'];for(let yy=0;yy<56;yy+=8)for(let xx=-10;xx<10;xx+=7)R(wx+xx,8+yy,6,7,cols[(xx+yy/8+wx)&3]);R(wx-1,4,2,62,'#1a1424');R(wx-12,34,24,2,'#1a1424')}
+      for(const px of [70,150,230]){R(px-6,0,12,84,'#ece5d2');R(px-6,0,2,84,'#fff8e8');R(px+4,0,2,84,'#c8bca8')}
+      t.globalAlpha=.12;t.fillStyle='#fff0c0';for(const wx of [30,110,190,270]){t.beginPath();t.moveTo(wx-10,20);t.lineTo(wx+10,20);t.lineTo(wx+50,180);t.lineTo(wx+10,180);t.fill()}t.globalAlpha=1;
+      R(0,82,320,3,'#1a1424');
+      for(let y=85;y<180;y+=10)for(let x=(y/10%2)*10;x<320;x+=20){R(x,y,10,10,'#d8d0c0');R(x+10,y,10,10,'#a89c88')}
+      R(110,85,100,95,'#8a1a2a');R(112,85,2,95,'#e0a92c');R(206,85,2,95,'#e0a92c');
       break;
   }
   return bgC[key]=c;
