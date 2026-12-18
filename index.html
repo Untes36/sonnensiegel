@@ -1335,7 +1335,7 @@ async function addRiss(k){
   await Nar(riss()>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
   toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);save();
 }
-function fixState(st){st.riss=st.riss||[];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
+function fixState(st){st.riss=st.riss||[];for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const m={id,n:BASE[id].n,lv,xp:0,eq:{...DEF_EQ[id]}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
 function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
@@ -2091,7 +2091,7 @@ async function battle(ids,o={}){
   await sleep(300);
   if(res==='win')await winBattle(o);
   if(res==='lose'){BGM='lose';music('lose');await bmsg('Das Licht erlischt...',1600);endBattleUI();await gameOver();throw{go:1}}
-  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','back','cast','hurtT','tr','sts'])delete m[k]}
+  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','back','cast','hurtT','tr','sts','jit'])delete m[k]}
   await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
   if(res==='win'&&!o.boss&&Math.random()<.09){
