@@ -453,6 +453,13 @@ const LK={
  fluechtlingin:{hair:'#8a6a4a',hs:'long',fem:1,skin:'#f0c8a0',a:{t:'robe',c:'#7a6a8a',trim:'#a09ab0'},cape:'#5a5a6a'},
  holzfaeller:{hair:'#7a3a1a',hs:'short',beard:'#7a3a1a',skin:'#d9a37a',a:{t:'tunic',c:'#9a3a2a'},legs:'#3a3a4a',w:{t:'axt',c:'#a8aab4'}},
  wolf:{dog:1,body:'#9a9aa6',dark:'#5a5a66'},
+ bandit:{hair:'#3a2a1a',hs:'short',beard:'#3a2a1a',skin:'#d9a37a',a:{t:'leder',c:'#5a4030'},h:{t:'kapuze',c:'#3a3028'},w:{t:'krumm',c:'#b8bcc4'},cape:'#4a2a22',legs:'#2a2420'},
+ banditin:{hair:'#8a2a1a',hs:'long',fem:1,skin:'#f0c8a0',a:{t:'leder',c:'#4a3a2a'},w:{t:'speer',c:'#a8aab4'},cape:'#5a2020',legs:'#3a2a22'},
+ raeuber:{hair:'#1a1a1a',hs:'short',beard:'#1a1a1a',skin:'#c99070',a:{t:'kette',c:'#6a6a72'},h:{t:'hut',c:'#2a1a14'},w:{t:'axt',c:'#c0c4cc'},cape:'#6a1a1a',legs:'#2a2420'},
+ jost:{hair:'#1a1a1a',hs:'short',beard:'#5a5a5a',skin:'#c99070',a:{t:'leder',c:'#2a2a2a',trim:'#a08030'},h:{t:'hut',c:'#1a1a1a'},w:{t:'krumm',c:'#e0e4ec'},cape:'#2a1a3a',legs:'#1a1a20'},
+ schleim:{mon:'schleim',dog:1,body:'#5ac85a',dark:'#2a7a3a'},schlick:{mon:'schleim',dog:1,body:'#6a7a3a',dark:'#3a4220'},
+ spinne:{mon:'spinne',dog:1,body:'#3a2a2a',dark:'#1a1212'},flatter:{mon:'flatter',dog:1,body:'#4a3a5a',dark:'#2a1a34'},
+ krabbe:{mon:'krabbe',dog:1,body:'#c84a2a',dark:'#7a2a1a'},wyrm:{mon:'wyrm',dog:1,body:'#7a8a9a',dark:'#4a5868'},
  hehler:{hair:'#3a3a3a',hs:'short',skin:'#e0b898',a:{t:'tunic',c:'#3a3a4a'},cape:'#2a2a3a',h:{t:'kapuze',c:'#2a2a34'},legs:'#2a2a30'},
  einsiedler:{hair:'#a0a0a0',hs:'long',beard:'#a0a0a0',skin:'#d8b090',a:{t:'robe',c:'#5a5a3a',trim:'#7a7a4a'},w:{t:'stock'}},
  torf:{hair:'#4a3a2a',hs:'short',skin:'#d8a880',a:{t:'tunic',c:'#5a4a3a',bare:1},legs:'#3a2a1a',w:{t:'gabel'}},
@@ -808,9 +815,49 @@ function hdEyes(A,x,y,st,sk){
   if(st==='hurt'){A(x,y+1,2,1,'#3a2028');A(x+1,y,1,1,'#3a2028');A(x+1,y+2,1,1,'#3a2028');return}
   A(x,y,2,3,'EYE');A(x,y,1,1,'HL');
 }
+// Echte Monster (sehen mit und ohne Siegel gleich aus)
+function monMake(o,P,pose,fr,sw){
+  let ox=0,oy=0;const A=(x,y,w,h,c,s)=>P.push([x+ox,y+oy,w,h,c,s]);
+  const b=o.body,d=o.dark,l=adj(b,1.3),st=pose==='strike',hu=o.eye==='hurt'||pose==='hurt',bl=o.eye==='blink';
+  if(o.mon==='schleim'){const q=sw?1:0;if(st)ox=2;
+    A(7,17+q,10,2,b);A(5,19+q,14,2,b);A(3,21+q,18,4,b,1);A(2,25,20,4,b,1);A(3,29,18,2,d);
+    A(6,19+q,3,2,l);A(4,22+q,2,2,l);A(8,25,2,2,l);A(11,27,1,1,l);A(6,27,1,1,l);
+    if(hu){A(13,22+q,3,1,'#1a1a1a');A(17,22+q,3,1,'#1a1a1a')}else if(bl){A(13,23+q,3,1,'#1a1a1a');A(17,23+q,3,1,'#1a1a1a')}
+    else{A(13,21+q,3,3,'#ffffff');A(17,21+q,3,3,'#ffffff');A(14,22+q,2,2,'#1a1a1a');A(18,22+q,2,2,'#1a1a1a')}
+    A(15,26,4,1,d);if(st){A(15,26,5,2,'#3a1a1a')}return P}
+  if(o.mon==='spinne'){const lg=adj(d,1.2),red='#d03030';
+    for(let i=0;i<4;i++){const kx=2+i*4+(fr&&i%2?1:0);A(kx,13,2,1,lg);A(kx+2,14,1,6,lg);A(kx,14,1,9,lg);A(kx-1,23,1,8,lg);A(kx-2,30,2,1,lg)}
+    if(st)ox=2;
+    A(2,16,10,9,b,1);A(3,15,8,1,b);A(4,25,6,1,b);A(5,18,4,1,red);A(6,20,2,3,red);A(4,17,2,1,l);
+    A(12,18,7,6,b,1);A(13,17,5,1,b);A(19,21,1,4,'#e8e0d0');A(17,22,1,3,'#e8e0d0');
+    if(!bl){A(15,19,1,1,'#ff3030');A(17,19,1,1,'#ff3030');A(16,20,1,1,'#ff6060');A(18,20,1,1,'#ff6060')}return P}
+  if(o.mon==='flatter'){const q=sw?-2:0,m='#6a4a7a',up=fr===1;if(st)ox=2;
+    if(up){A(1,3+q,3,2,d);A(3,5+q,4,2,m);A(5,7+q,5,4,m);A(2,5+q,2,3,m);A(4,8+q,2,3,m)}
+    else{A(0,17+q,4,2,d);A(2,15+q,7,3,m);A(1,19+q,3,2,m);A(5,18+q,4,2,m)}
+    A(9,12+q,7,9,b,1);A(15,9+q,6,6,b,1);A(16,6+q,2,3,b);A(19,6+q,2,3,b);A(10,14+q,3,4,l);
+    if(!bl&&!hu){A(17,11+q,1,1,'#ff4040');A(19,11+q,1,1,'#ff4040')}else{A(17,11+q,3,1,'#1a1a1a')}
+    A(18,14+q,1,2,'#ffffff');A(20,14+q,1,2,'#ffffff');A(11,21+q,1,2,d);A(13,21+q,1,2,d);return P}
+  if(o.mon==='krabbe'){
+    for(let i=0;i<3;i++){const x=4+i*4+(fr&&i!==1?1:0);A(x,26,1,3,d);A(x-1,29,1,2,d)}
+    A(3,20,16,6,b,1);A(5,18,12,2,b);A(2,24,18,2,b);A(7,20,2,1,l);A(12,19,3,1,l);A(6,23,10,1,d);
+    A(15,14,1,4,d);A(18,14,1,4,d);
+    if(!bl){A(14,12,3,3,'#1a1a1a');A(17,12,3,3,'#1a1a1a');A(14,12,1,1,'#ffffff');A(17,12,1,1,'#ffffff')}else{A(14,13,3,1,'#1a1a1a');A(17,13,3,1,'#1a1a1a')}
+    A(0,19,3,4,b,1);A(17,20,3,2,b);
+    if(st){oy=-4;ox=1;A(20,11,4,4,b,1);A(20,17,4,4,b,1);A(22,15,2,2,'#3a1a1a')}else{A(20,14,4,7,b,1);A(21,17,3,1,d)}
+    return P}
+  if(o.mon==='wyrm'){const m=adj(d,1.15),be='#c8b890',q=sw?1:0;
+    A(6,8+q,6,10,m);A(4,10+q,2,6,m);A(8,6+q,3,2,m);
+    A(0,22,3,2,b);A(2,20,3,3,b);A(4,18,11,8,b,1);A(6,23,8,3,be);A(5,26,3,5,d);A(12,26,3,5,d);A(5,30,4,1,'#e8e0d0');A(12,30,4,1,'#e8e0d0');
+    if(st){ox=2;oy=1}
+    A(13,12,4,8,b,1);A(15,8,8,6,b,1);A(21,10,3,4,b);A(15,5,2,3,adj(b,1.4));A(17,6,1,2,adj(b,1.4));
+    if(!bl){A(19,9,2,2,'#ffb020')}else A(19,10,2,1,'#1a1a1a');
+    A(21,13,1,1,'#ffffff');A(23,13,1,1,'#ffffff');if(st){A(20,13,4,2,'#5a1a1a');A(24,12,1,1,'#ff8a40')}return P}
+  return P;
+}
 function hdMake(o){
   const P=[];let ox=0,oy=0;const A=(x,y,w,h,c,s)=>P.push([x+ox,y+oy,w,h,c,s]);
   const pose=o.pose||'idle',fr=o.fr||0,sw=o.sw||0;
+  if(o.mon)return monMake(o,P,pose,fr,sw);
   if(o.dog){const b=o.body,d=o.dark,l=adj(b,1.25),run=pose==='run'||pose==='strike',f=run?fr:0;
     A(0,13+sw,2,2,b);A(1,15,3,2,b);
     A(4-(run?f*2:0),24,3,7,d,1);A(13+(run?f*2:0),24,3,7,d,1);
@@ -1181,6 +1228,16 @@ const EN={
  sumpfhexe:{n:'Sumpfweib',tn:'Korbflechterin',look:'korb',hp:66,atk:12,def:6,mag:17,spd:8,xp:24,g:12,sk:'gift',wk:'feuer',rs:'eis',lines:['Schilf und Weiden, mehr haben wir nicht!','Mein Mann liegt da hinten. Tot. Euretwegen.','Ich flechte keine Körbe mehr für den Orden!']},
  irrlicht2:{n:'Moorlicht',tn:'Laternenträgerin',look:'kerze',hp:62,atk:12,def:6,mag:16,spd:10,xp:24,g:12,sk:'schlaf',wk:'eis',lines:['Hier entlang! Schnell, ihr anderen!','Folgt dem Licht! Nicht den Rittern!','Leise... sie dürfen uns nicht hören.']},
  bertold:{boss:1,n:'Moorwächter',tn:'Bertold, der Einsiedler',look:'einsiedler',hp:460,atk:17,def:9,mag:22,spd:7,xp:200,g:180,sk:'moor',wk:'feuer',rs:'eis',lines:['Jede Nacht stell ich meine Laterne ins Fenster. Jede Nacht!','Dreißig Jahre allein im Moor. Und jetzt kommt der Orden.','Sie sind durch. Alle. Ihr kommt zu spät.']},
+ bandit:{human:1,n:'Wegelagerer',tn:'Wegelagerer',look:'bandit',hp:46,atk:13,def:5,mag:0,spd:8,xp:14,g:24,lines:['Gold her, oder Blut!','Ein Ritter? Der hat bestimmt volle Taschen!','Keiner kommt hier durch, ohne zu zahlen!']},
+ banditin:{human:1,n:'Räuberin',tn:'Räuberin',look:'banditin',hp:40,atk:14,def:4,mag:0,spd:11,xp:14,g:22,sk:'blind',lines:['Sand in die Augen, Blechkopf!','Hübsche Rüstung. Die nehm ich.','Lauf ruhig. Wir finden dich.']},
+ raeuber:{human:1,n:'Raubritter',tn:'Raubritter',look:'raeuber',hp:96,atk:17,def:8,mag:0,spd:8,xp:34,g:55,sk:'stoss',lines:['Ich war auch mal Ritter. Bis ich gemerkt hab, dass Rauben besser zahlt.','Deine Rüstung bringt zweihundert Gold!','Niemand vermisst einen toten Ritter.']},
+ jost:{human:1,n:'Schwarzer Jost',tn:'Schwarzer Jost',look:'jost',hp:150,atk:16,def:7,mag:0,spd:10,xp:70,g:150,sk:'blind',lines:['Der Grenzweg gehört mir! Wer durch will, zahlt!','Ihr Ordensleute jagt Bauern. Ich jage Ordensleute.','Meine Leute haben Hunger, Ritter!']},
+ schleim:{real:1,n:'Grünschleim',tn:'Grünschleim',look:'schleim',hp:34,atk:9,def:7,mag:4,spd:4,xp:9,g:4,sk:'gift',wk:'feuer',lines:['*Blubb*','*Schlürf*','*Blubb blubb*']},
+ schlick:{real:1,n:'Moorschlick',tn:'Moorschlick',look:'schlick',hp:92,atk:16,def:9,mag:12,spd:5,xp:30,g:10,sk:'gift',wk:'feuer',rs:'eis',lines:['*Gluck*','*Schmatz*','*Blubb*']},
+ spinne:{real:1,n:'Waldspinne',tn:'Waldspinne',look:'spinne',hp:50,atk:13,def:5,mag:0,spd:11,xp:15,g:6,sk:'gift',wk:'feuer',lines:['*Klick klick*','*Zisch*','*Schabende Beine*']},
+ flatter:{real:1,n:'Höhlenflatterer',tn:'Höhlenflatterer',look:'flatter',hp:42,atk:14,def:4,mag:0,spd:15,xp:15,g:5,sk:'biss',wk:'licht',lines:['*Kreisch*','*Flatter flatter*','*Fiep!*']},
+ krabbe:{real:1,n:'Panzerkrabbe',tn:'Panzerkrabbe',look:'krabbe',hp:80,atk:15,def:13,mag:0,spd:5,xp:22,g:14,sk:'stoss',wk:'eis',lines:['*Klack klack*','*Zwick!*','*Blubbernde Blasen*']},
+ wyrm:{real:1,n:'Felswyrm',tn:'Felswyrm',look:'wyrm',hp:125,atk:19,def:9,mag:10,spd:9,xp:42,g:20,sk:'biss',wk:'eis',rs:'feuer',lines:['*Grollen*','*Fauchen*','*Steine knirschen*']},
  ritter:{human:1,n:'Ordensritter',tn:'Ordensritter',look:'ritter',hp:150,atk:26,def:13,mag:4,spd:8,xp:70,g:40,sk:'stoss',lines:['Ketzer! Im Namen des Lichts!','Du warst einer von uns!','Das Siegel hat dich verlassen. Jetzt sieh, was du bist!']},
  inquis:{human:1,n:'Inquisitor',tn:'Inquisitor',look:'inquis',hp:120,atk:14,def:9,mag:28,spd:9,xp:70,g:50,sk:'fluch',wk:'licht',lines:['Wer am Licht zweifelt, brennt!','Der Hohepriester hat dich geliebt wie einen Sohn.','Ein abtrünniger Ritter ist schlimmer als jeder Dämon.']},
  waechter:{human:1,n:'Siegelwächter',tn:'Siegelwächter',look:'waechter',hp:180,atk:24,def:15,mag:18,spd:7,xp:85,g:60,sk:'blind',rs:'licht',lines:['Schau ins Siegel. Schau hinein!','Kein Schatten kommt am Altar vorbei.','Wir sehen, was wir sehen sollen.']},
@@ -1190,6 +1247,16 @@ const EN={
 Object.assign(EN.hund,{wk:'feuer'});Object.assign(EN.laeufer,{wk:'eis'});Object.assign(EN.laeuferin,{wk:'feuer'});Object.assign(EN.grau,{wk:'licht',rs:'eis'});
 Object.assign(EN.dorn,{wk:'feuer',rs:'eis'});Object.assign(EN.horn,{wk:'eis',rs:'feuer'});Object.assign(EN.hirte,{wk:'feuer'});Object.assign(EN.hexe,{wk:'eis',rs:'feuer'});Object.assign(EN.lyra,{rs:'licht'});
 const LORE={
+ bandit:['Wegelagerer. Sie leben vom Grenzweg und von denen, die ihn benutzen.','Wegelagerer. Sie leben vom Grenzweg und von denen, die ihn benutzen.'],
+ banditin:['Eine Räuberin mit Speer und einer Handvoll Sand für die Augen.','Eine Räuberin mit Speer und einer Handvoll Sand für die Augen.'],
+ raeuber:['Ein ehemaliger Ritter, der lieber raubt als dient.','Ein ehemaliger Ritter, der lieber raubt als dient.'],
+ jost:['Der Schwarze Jost, Anführer der Räuber am Grenzweg. Auf seinen Kopf steht ein Preis.','Der Schwarze Jost, Anführer der Räuber am Grenzweg. Auf seinen Kopf steht ein Preis.'],
+ schleim:['Ein Schleimwesen aus den Tümpeln. Frisst alles, was nicht wegläuft.','Ein Schleimwesen aus den Tümpeln. Frisst alles, was nicht wegläuft. Auch ohne Siegel ein Monster.'],
+ schlick:['Ein uralter Schleim aus dem Irrmoor, schwer von Torf und Gift.','Ein uralter Schleim aus dem Irrmoor. Ihn gibt es wirklich.'],
+ spinne:['Eine Spinne so groß wie ein Hund. Ihr Gift lähmt.','Eine Spinne so groß wie ein Hund. Sie ist genau das, wonach sie aussieht.'],
+ flatter:['Riesige Fledermäuse, die in Höhlen und Kerkern nisten.','Riesige Fledermäuse, die in Höhlen und Kerkern nisten.'],
+ krabbe:['Eine Krabbe mit einem Panzer wie Stahl.','Eine Krabbe mit einem Panzer wie Stahl. Fischer fürchten sie mehr als Stürme.'],
+ wyrm:['Ein flügelloser Drache aus dem Gebirge. Sein Biss zerbricht Schilde.','Ein Felswyrm. Seit Jahrhunderten jagen sie im Gebirge. Echt, alt und hungrig.'],
  hund:['Ein Dämon in Hundsgestalt. Er wittert das Licht und flieht nicht.','Ein Hofhund aus Weidenau. Er bleibt bei seinen Leuten, bis zuletzt.'],
  laeufer:['Niedere Schatten, die in Rudeln umherstreifen und Felder verderben.','Bauern aus Weidenau auf der Flucht. Sie tragen, was sie tragen können.'],
  laeuferin:['Ein weiblicher Schatten. Sein Kreischen lähmt den Willen schwacher Männer.','Bäuerinnen, die ihre Familien in Sicherheit bringen wollten.'],
@@ -1284,7 +1351,7 @@ const MAPS={
   "TTTTTT................,rrrrrrT",
   "TTTTTTTTTTTTTTTTTTTTTT,rrrrrrT"],
   exits:[{x:0,y:8,to:'burg',tx:24,ty:8},{x:29,y:8,to:'dorf',tx:1,ty:8},{x:15,y:0,to:'wald',tx:13,ty:18},{x:22,y:19,to:'hoehle',tx:11,ty:1},{x:0,y:14,to:'moor',tx:24,ty:10,deny:async()=>{if(S.flags.hirte)return false;if(has('brann'))await Br('Das Irrmoor? Erst die Arbeit, {Kleiner|Kleine}. Weidenau liegt im Osten.');else await Nar('Der Weg ins Moor ist überflutet.');await stepBack();return true}}],
-  enc:[['hund'],['laeufer'],['hund','hund'],['laeufer','laeuferin'],['laeufer','hund']]},
+  enc:[['hund'],['laeufer'],['hund','hund'],['laeufer','laeuferin'],['laeufer','hund'],['schleim'],['schleim','schleim'],['bandit'],['bandit','banditin']]},
  dorf:{name:'Weidenau',bg:'dorf',rows:[
   "TTTTTTTTTTTTTTTTTTTTTTTT",
   "T..RRRR.......RRRR.....T",
@@ -1327,7 +1394,7 @@ const MAPS={
   "TTTTTTTTTTTTT,TTTTTTTTTTTT",
   "TTTTTTTTTTTTT,TTTTTTTTTTTT"],
   exits:[{x:13,y:19,to:'feld',tx:15,ty:1}],
-  enc:[['dorn'],['dorn','hund'],['laeufer','laeuferin','grau'],['grau','dorn'],['hund','hund','grau'],['pilz'],['pilz','dorn']]},
+  enc:[['dorn'],['dorn','hund'],['laeufer','laeuferin','grau'],['grau','dorn'],['hund','hund','grau'],['pilz'],['pilz','dorn'],['spinne'],['spinne','spinne'],['bandit','banditin','bandit'],['spinne','dorn']]},
  hoehle:{name:'Alte Höhle',bg:'hoehle',rows:[
   "WWWWWWWWWWWcWWWWWWWWWW",
   "WWWWWWWWWWWcWWWWWWWWWW",
@@ -1348,7 +1415,7 @@ const MAPS={
   "WWWWccccccccccccccccWW",
   "WWWWWWWWWWWWWWWWWWWWWW"],
   exits:[{x:11,y:0,to:'feld',tx:22,ty:18}],
-  enc:[['horn'],['horn','grau'],['dorn','horn'],['laeufer','horn'],['kerze','horn'],['kerze','grau']]},
+  enc:[['horn'],['horn','grau'],['dorn','horn'],['laeufer','horn'],['kerze','horn'],['kerze','grau'],['flatter','flatter'],['flatter','horn']]},
  stadt:{name:'Aurenhall',rows:["############################",
   "#fRRRRfffCCCCCCCCCCfffRRRRf#",
   "#fHHHHfffCCCCCCCCCCfffHHHHf#",
@@ -1385,7 +1452,7 @@ const MAPS={
   "KKKKKKKKkkkkkkkkKKKKKKKK",
   "KKKKKKKKKKKKKKKKKKKKKKKK"],
   exits:[{x:12,y:1,to:'burg',tx:13,ty:13}],
-  enc:[['ratte','ratte'],['gefangen'],['fluester','ratte'],['gefangen','fluester'],['ratte','gefangen','ratte']]},
+  enc:[['ratte','ratte'],['gefangen'],['fluester','ratte'],['gefangen','fluester'],['ratte','gefangen','ratte'],['flatter'],['flatter','flatter','flatter']]},
  bucht:{name:'Möwenbucht',bg:'bucht',rows:["TTTTTTTTTTTTTTTTTTwwwwwwww",
   "T.....RRRR....sssswwwwwwww",
   "T..F..HHHH....ssssswwwwwww",
@@ -1405,7 +1472,7 @@ const MAPS={
   "TT..F.....F....ssssswwwwww",
   "TTTTTTTTTTTTTTTsssswwwwwww"],
   exits:[{x:0,y:8,to:'dorf',tx:22,ty:8}],
-  enc:[['netz'],['gischt','netz'],['salz','gischt'],['netz','salz'],['gischt','gischt','salz']]},
+  enc:[['netz'],['gischt','netz'],['salz','gischt'],['netz','salz'],['gischt','gischt','salz'],['krabbe'],['krabbe','krabbe'],['raeuber','banditin']]},
  pass:{name:'Bergpass',bg:'pass',rows:["GGGGGGGGGGGGvGGGGGGGGGGGGG",
   "GGGGGGGGGGGGvGGGGGGGGGGGGG",
   "GGGYnnnnnnnnvnnnnnYGGGGGGG",
@@ -1427,7 +1494,7 @@ const MAPS={
   "GGGGGGGGGnnnnnnnnnYnnnnnnG",
   "GGGGGGGGGGGGGGGGGGGGGGGGGG"],
   exits:[{x:25,y:17,to:'stadt',tx:1,ty:8},{x:12,y:0,to:'kloster',tx:10,ty:14}],
-  enc:[['schnee'],['frostwolf','frostwolf'],['schnee','frostwolf'],['frosttroll'],['schnee','schnee','frostwolf'],['frosttroll','schnee']]},
+  enc:[['schnee'],['frostwolf','frostwolf'],['schnee','frostwolf'],['frosttroll'],['schnee','schnee','frostwolf'],['frosttroll','schnee'],['wyrm'],['raeuber','bandit'],['raeuber','banditin','bandit']]},
  kloster:{name:'Kloster Morgenstein',rows:["######################",
   "#fffffffCCCCCCffffffF#",
   "#fRRRRffCCCCCCffRRRRf#",
@@ -1466,7 +1533,7 @@ const MAPS={
   "TT..qq.......Z.qq...Z...TT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTT"],
   exits:[{x:25,y:10,to:'feld',tx:1,ty:14}],
-  enc:[['moorleiche'],['sumpfhexe','irrlicht2'],['moorleiche','sumpfhexe'],['irrlicht2','irrlicht2'],['moorleiche','irrlicht2','sumpfhexe']]},
+  enc:[['moorleiche'],['sumpfhexe','irrlicht2'],['moorleiche','sumpfhexe'],['irrlicht2','irrlicht2'],['moorleiche','irrlicht2','sumpfhexe'],['schlick'],['schlick','schlick']]},
  dom:{name:'Kathedrale des Lichts',bg:'dom',rows:["CCCCCCCCCCCCCCCCCCCCCC",
   "CoooooooooAAoooooooooC",
   "CoOooooooLLLLooooooOoC",
@@ -1684,7 +1751,10 @@ function ents(){
         {id:'wache',x:24,y:7,look:'wache',talk:()=>say('Wache',S.chap<3?'Gute Jagd, {Herr|Herrin} Kael. Möge das Licht Eure Klinge führen.':'Man hört, Ihr habt den Nebelwald gesäubert. Die Siedler packen schon ihre Wagen.')}];
     case 'feld':return[{id:'haendler',x:3,y:7,look:'haendler',talk:()=>shop('Wanderhändler','Ordenswaren, frisch aus der Sonnenburg! Bald wächst hier Ordensweizen, sagt man.')},
       !f.fc1&&{id:'fc1',x:27,y:2,chest:1,talk:()=>chestGear('fc1','beschlagen')},
-      !f.fc2&&{id:'fc2',x:2,y:17,chest:1,talk:()=>chestGear('fc2','kapuze')}].filter(Boolean);
+      !f.fc2&&{id:'fc2',x:2,y:17,chest:1,talk:()=>chestGear('fc2','kapuze')},
+      {id:'feuer',x:6,y:6,fire:1,talk:campfire},
+      f.jost?{id:'feuer2',x:23,y:3,fire:1,talk:campfire}:{id:'jost',x:24,y:4,look:'jost',talk:bossJost},
+      !f.jost&&{id:'jb',x:22,y:3,look:'bandit',talk:()=>say('Wegelagerer','Red mit dem Boss, Blechkopf.')}].filter(Boolean);
     case 'dorf':return[
       !f.puppe&&{id:'puppe',x:4,y:4,item:1,talk:pickPuppe},
       !f.seite&&{id:'seite',x:16,y:4,item:1,talk:pickSeite},
@@ -1692,6 +1762,7 @@ function ents(){
       !f.f1&&{id:'f1',x:7,y:5,look:'bauer',shadow:sl,foe:['laeufer','laeuferin'],flag:'f1'},
       !f.f2&&{id:'f2',x:18,y:9,look:'hund',shadow:sl,foe:['hund','laeufer'],flag:'f2'},
       !f.f3&&{id:'f3',x:8,y:15,look:'alter',shadow:sl,foe:['grau','laeufer'],flag:'f3'},
+      {id:'feuer',x:21,y:10,fire:1,talk:campfire},
       !f.hirte&&{id:'hirte',x:12,y:10,look:'hirte',shadow:sl,talk:bossHirte}].filter(Boolean);
     case 'wald':return[
       !f.c1&&{id:'c1',x:5,y:13,chest:1,talk:()=>chest('c1','aether',2)},
@@ -1728,6 +1799,7 @@ function ents(){
       {id:'p2',x:22,y:8,look:'heilerin',shadow:sl,talk:talkHeilerin},
       !f.kf1&&{id:'kf1',x:17,y:3,look:'gefangener',shadow:sl,foe:['gefangen','ratte'],flag:'kf1'},
       !f.kf2&&{id:'kf2',x:6,y:3,look:'ratte',shadow:sl,foe:['ratte','ratte','fluester'],flag:'kf2'},
+      {id:'feuer',x:9,y:11,fire:1,talk:campfire},
       !f.koloss&&{id:'koloss',x:12,y:12,look:'schmied',shadow:sl,talk:bossKoloss}].filter(Boolean);
     case 'bucht':return[
       !f.bc1&&{id:'bc1',x:2,y:15,chest:1,talk:()=>chest('bc1','eissp',3)},
@@ -1735,6 +1807,7 @@ function ents(){
       !f.bf1&&{id:'bf1',x:12,y:5,look:'fischer',shadow:sl,foe:['netz','gischt'],flag:'bf1'},
       !f.bf2&&{id:'bf2',x:13,y:12,look:'bootsbauer',shadow:sl,foe:['salz','netz'],flag:'bf2'},
       !f.bf3&&{id:'bf3',x:4,y:4,look:'fischerin',shadow:sl,foe:['gischt','gischt'],flag:'bf3'},
+      {id:'feuer',x:8,y:15,fire:1,talk:campfire},
       !f.hauke&&{id:'hauke',x:24,y:8,look:'kapitaen',shadow:sl,talk:bossHauke}].filter(Boolean);
     case 'pass':return[
       !f.pc1&&{id:'pc1',x:1,y:8,chest:1,talk:()=>chestGear('pc1','runenpanzer')},
@@ -1794,7 +1867,7 @@ async function onStep(){
   const encL=S.flags.endB?(S.flags.route?(S.map==='dom'?m.enc:ROUTE_ENC[S.map]):null):m.enc;
   if(encL){S.steps++;if(S.steps>7&&Math.random()<1/13){S.steps=0;await battle(pick(encL))}}
 }
-const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis']]};
+const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']]};
 async function stepBack(){placePlayer(P.fx,P.fy)}
 async function go(map,x,y){
   await fadeTo(1,220);
@@ -1808,7 +1881,8 @@ async function go(map,x,y){
 const unveil=()=>!!(B&&B.rev);
 const GP=()=>S.seal&&!unveil()?[0,.78,.5,.26,.05][S.chap]:0;
 const garble=(s,p)=>p<=0?s:s.replace(/[a-zäöüß]/gi,c=>Math.random()<p?pick(['r','h','g','k','z','x','rr']):c);
-const eName=e=>S.seal&&!e.d.human&&!unveil()?e.d.n:e.d.tn;
+const trueF=d=>!!(d&&(d.human||d.real));
+const eName=e=>S.seal&&!trueF(e.d)&&!unveil()?e.d.n:e.d.tn;
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.boss?[[30,12]]:n===1?[[60,30]]:n===2?[[26,24],[104,52]]:[[12,14],[104,26],[52,72]];
@@ -1903,7 +1977,7 @@ function fxRays(col){
 }
 function fxDust(x,y){burst(x,y,8,['#cbb89a','#a08a6a'],{ang:0,spread:Math.PI,vmin:20,vmax:50,g:-20,vy:-10,lmin:300,lmax:500})}
 function fxAsh(e){
-  const sh=S.seal&&!e.d.human&&!unveil(),cols=sh?['#4b206b','#26103b','#ff3a5c','#170823']:['#bdb4a6','#8a8072','#e0d8c8'];
+  const sh=S.seal&&!trueF(e.d)&&!unveil(),cols=sh?['#4b206b','#26103b','#ff3a5c','#170823']:['#bdb4a6','#8a8072','#e0d8c8'];
   burst(e.x+e.s*12,e.y+e.s*17,46,cols,{w:e.s*8,h:e.s*13,vmin:4,vmax:20,vy:sh?-40:-8,g:sh?-25:40,stag:8,lmin:500,lmax:1100,sz:e.s>2?3:2});
 }
 function fxStar(x,y,big,col='#ffffff'){
@@ -1931,7 +2005,7 @@ function hurt(t,dmg,isEnemy,o={}){
   if(o.crit){shake(5,280);B.flashAll=T0()+90}
   if(isEnemy){
     const[x,y]=eC(t);fx(x,y-t.s*4,dmg,o.crit?'#ffe07a':'#ffffff',o.crit);knock(t,-(o.heavy?14:8));fxStar(x+t.s*3,y-t.s*2,o.crit||o.heavy);
-    if(t.hp<=0&&t.dying===undefined){t.dying=T0()+120;const hu=t.d.human||!S.seal;{const b=bes(t.id);b.k=(b.k||0)+1}if(t.sts)delete t.sts;
+    if(t.hp<=0&&t.dying===undefined){t.dying=T0()+120;const hu=trueF(t.d)||!S.seal;{const b=bes(t.id);b.k=(b.k||0)+1}if(t.sts)delete t.sts;
       setTimeout(()=>{if(!B)return;if(hu){const[fx_,fy]=eF(t);fxDust(fx_-t.s*8,fy);sfx('back')}else{fxAsh(t);fxRing(x,y,'#d070ff');B.flashAll=T0()+70}},hu?300:120)}
   }else{
     const[x,y]=pC(t);fx(x,y-12,dmg,'#ffb0b0',o.crit);knock(t,o.heavy?12:7);fxStar(x-4,y,o.crit||o.heavy,'#ffc0c0');
@@ -2186,7 +2260,7 @@ async function doCmd(u,c){
       u.pose=null;u.back=1;
       await anim(320,k2=>{u.ox=cx*(1-k2);u.oy=cy*(1-k2);u.rot=(u.rot||0)*(1-k2)});
       u.ox=0;u.oy=0;u.rot=0;u.run=0;u.back=0;await sleep(250);quiet();
-      for(const t of ts)if(t.hp<=0){await bmsg(S.seal&&!t.d.human?`${eName(t)} zerfällt zu Asche.`:`${eName(t)} bricht zusammen.`,650)}
+      for(const t of ts)if(t.hp<=0){await bmsg(S.seal&&!trueF(t.d)?`${eName(t)} zerfällt zu Asche.`:`${eName(t)} bricht zusammen.`,650)}
     }
     B.dimT=0;
     if(k==='heil'){const t=c.t;await castP(u,'#9fff9f');if(t.hp<=0){await bmsg('Zu spät für Heilung.',600)}else{const s=stats(t),v=Math.min(Math.round(u.st.mag*2.4+12),s.mhp-t.hp);const[x,y]=pC(t);fxHeal(x,y);t.hp+=v;delete t.sts;healFx(t,v);await sleep(450)}await uncastP(u);quiet()}
@@ -2214,8 +2288,8 @@ async function doCmd(u,c){
   B.stepI=-1;
 }
 async function afterHit(t){
-  if(t.hp<=0){await bmsg(S.seal&&!t.d.human?`${eName(t)} zerfällt zu Asche.`:`${eName(t)} bricht zusammen.`,750);return}
-  if(Math.random()<.33){const l=pick(t.d.lines);await bmsg(`${eName(t)}: »${t.d.human||(t.lk&&t.lk.dog)?l:garble(l,GP())}«`,1500)}
+  if(t.hp<=0){await bmsg(S.seal&&!trueF(t.d)?`${eName(t)} zerfällt zu Asche.`:`${eName(t)} bricht zusammen.`,750);return}
+  if(Math.random()<.33){const l=pick(t.d.lines);await bmsg(`${eName(t)}: »${trueF(t.d)||(t.lk&&t.lk.dog)?l:garble(l,GP())}«`,1500)}
 }
 async function lungeE(e,t,hit,o={}){
   const[tx,ty]=pF(t),[fx_,fy]=eF(e);
@@ -2266,11 +2340,11 @@ async function enemyTurn(e){
     hurt(t,magi(e,t,1.3),0);await sleep(450);quiet();return ko();
   }
   if((sk==='stab'||sk==='stoss')&&r<.3){
-    note(`${eName(e)}: ${sk==='stab'?'Hirtenstab-Hieb':'Mistgabelstoß'}!`);const{d}=phys(e,t,1.6);
+    note(`${eName(e)}: ${sk==='stab'?'Hirtenstab-Hieb':e.id==='krabbe'?'Scherenzwick':trueF(e.d)?'Wuchtiger Hieb':'Mistgabelstoß'}!`);const{d}=phys(e,t,1.6);
     await lungeE(e,t,async()=>{const[x,y]=pC(t);if(sk==='stab'){fxImpact(x,y+10,'#e0c080',true);shake(6,300)}else{fxSlash(x,y,'#ff8080',true);shake(3,200)}hurt(t,d,0,{heavy:1})},{jump:10});
     quiet();return ko();
   }
-  const nm=eName(e),sh=S.seal&&!unveil();
+  const nm=eName(e),sh=S.seal&&!unveil()&&!trueF(e.d);
   if(sk==='lawine'&&r<.35){
     note(`${nm}: ${sh?'Eislawine!':'tritt eine Schneewehe los!'}`);await castE(e,'#cff0ff');shake(8,600);
     for(const m of alivePa()){const[x,y]=pC(m);burst(x,y-6,22,['#ffffff','#cff0ff','#8ad8ff'],{vmax:110,g:200});fxImpact(x,y,'#cff0ff')}
@@ -2306,7 +2380,7 @@ async function enemyTurn(e){
     await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#9aff6a');hurt(t,d,0);if(d&&Math.random()<.5)addSt(t,'gift',1,0)},{jump:14});quiet();return ko();
   }
   if(sk==='gift'&&r<.35){
-    note(`${nm}: ${sh?'Faulender Hauch!':'wirft etwas Giftiges!'}`);await castE(e,'#7ad04a');await fxOrb(eC(e),pC(t),'#9aff6a',420,4);
+    note(`${nm}: ${e.d.real?'spuckt Gift!':sh?'Faulender Hauch!':'wirft etwas Giftiges!'}`);await castE(e,'#7ad04a');await fxOrb(eC(e),pC(t),'#9aff6a',420,4);
     const[x,y]=pC(t);burst(x,y,18,['#7ad04a','#b0ff7a','#3a6a1a'],{vmax:80});hurt(t,magi(e,t,.8),0);addSt(t,'gift',1,0);await sleep(450);quiet();return ko();
   }
   if(sk==='schlaf'&&r<.35){
@@ -2315,7 +2389,7 @@ async function enemyTurn(e){
     await sleep(400);quiet();return;
   }
   if(sk==='blind'&&r<.35){
-    note(`${nm}: ${sh?'Gleißender Schein!':e.id==='gischt'?'wirft eine Handvoll Salz!':'hält die Kerze hoch!'}`);await castE(e,'#ffffff');
+    note(`${nm}: ${sh?'Gleißender Schein!':e.id==='gischt'?'wirft eine Handvoll Salz!':trueF(e.d)?'wirft Sand in die Augen!':'hält die Kerze hoch!'}`);await castE(e,'#ffffff');
     const[x,y]=pC(t);B.flashAll=T0()+120;burst(x,y-6,20,['#ffffff','#fff6c0','#d0d0e0'],{vmax:90});hurt(t,magi(e,t,.6),0);addSt(t,'blind',3,0);await sleep(450);quiet();return ko();
   }
   if(sk==='netz'&&r<.3){
@@ -2400,8 +2474,9 @@ async function battle(ids,o={}){
   if(res==='win')await winBattle(o);
   if(res==='lose'){BGM='lose';music('lose');await bmsg('Das Licht erlischt...',1600);endBattleUI();await gameOver();throw{go:1}}
   for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','back','cast','hurtT','tr','sts','jit'])delete m[k]}
-  await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
+  const B0=B;await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
+  else if(res==='win'&&!o.boss)await realTalk(B0.en);
   if(res==='win'&&!o.boss&&Math.random()<.09){
     const worn=k=>S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
     const pool=Object.keys(EQ).filter(k=>EQ[k].drop&&EQ[k].drop<=S.chap&&!S.gear[k]&&!worn(k)&&EQ[k].who.some(id=>has(id)));
@@ -2659,6 +2734,33 @@ async function questBoard(){
     if(q.id==='hunde'){await Nar('Auf der Quittung des Ordens steht nicht „Schattenhunde“. Dort steht: „Hofhunde, Weidenau, 6 Stück.“');await addRiss('quittung')}
     if(q.id==='moor'){await Nar('Auf der Quittung steht: „Torfstecher, Irrmoor, 4 Köpfe.“ Kael liest es zweimal.');await addRiss('torf')}
     save();
+  }
+}
+async function bossJost(){
+  await say('Schwarzer Jost','Na sieh mal an. Ein Ordensritter, ganz allein auf meinem Weg.');
+  if(S.seal)await K('Das Siegel zeigt ihn als Menschen. Keinen Schatten. Nur einen Räuber.');
+  await say('Schwarzer Jost','Die Rüstung, das Gold und das hübsche Amulett. Dann darfst du gehen.');
+  if(has('brann'))await Br('Jost! Du schuldest mir noch zwanzig Gold von damals in Kessel.');
+  await say('Schwarzer Jost','Holt sie euch!');
+  const r=await battle(['bandit','jost','banditin'],{intro:'Die Räuber vom Grenzweg greifen an!'});
+  if(r!=='win')return;
+  S.flags.jost=1;S.gold+=100;S.items.trank=(S.items.trank||0)+2;
+  await Nar('Jost liegt geschlagen im Staub. Im Lager finden sich 100 Gold und 2 Heiltränke.');
+  if(has('lyra'))await Ly('Sie haben Händler überfallen. Ich bin froh, dass es vorbei ist.');
+  await Nar('Am Lagerfeuer der Räuber kann die Gruppe jetzt rasten.');
+}
+async function realTalk(ens){
+  const f=S.flags,band=ens.some(e=>e.d.human&&['bandit','banditin','raeuber','jost'].includes(e.id)),mon=ens.some(e=>e.d.real);
+  if(mon&&!f.monTalk){f.monTalk=1;
+    await K('Das war anders. Kein Flimmern, kein Schatten. Nur ein Ungeheuer.');
+    if(has('lyra'))await Ly('Diesmal habe ich es auch gesehen, Kael. Ein echtes Monster.');
+    else if(has('ivette'))await say('Ivette','Das war wirklich ein Monster. Ich habe es mit eigenen Augen gesehen.');
+    if(has('brann'))await Br('Ha. Die gibt’s also wirklich. Um die ist es nicht schade.');
+  }else if(band&&!f.bandTalk){f.bandTalk=1;
+    if(S.seal)await K('Seltsam. Bei denen bleibt das Siegel ruhig. Es zeigt sie, wie sie sind: Räuber.');
+    else await K('Räuber. Diesmal waren wir die, die überfallen wurden.');
+    if(has('brann'))await Br('Wegelagerer. Die hätten uns die Kehle durchgeschnitten, {Kleiner|Kleine}.');
+    if(has('lyra'))await Ly('Sie haben zuerst angegriffen. Das hier war Notwehr.');
   }
 }
 async function campfire(){
@@ -3137,7 +3239,7 @@ async function besMenu(){
     const r=await menu(ids.map(id=>{const b=bes(id),tr=!S.seal||b.tr||riss()>=RISS_N;return{l:tr?EN[id].tn:EN[id].n,r:(b.wk?'◆ ':'')+(b.k||0)+'×'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:`Bestiarium · ${ids.length} Einträge`,start:st});
     if(r<0||r===ids.length)return;st=r;
     const id=ids[r],pr=info(besHTML(id));
-    const c=UI.querySelector('canvas.bes');if(c){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const sh=S.seal&&!bes(id).tr&&riss()<RISS_N&&!EN[id].human;
+    const c=UI.querySelector('canvas.bes');if(c){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const sh=S.seal&&!bes(id).tr&&riss()<RISS_N&&!trueF(EN[id]);
       const lk=id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[EN[id].look];fig({...lk,pose:'idle',eye:'open'},EN[id].boss?24:36,0,3,{ctx:x,hd:1,shadow:sh})}
     await pr;
   }
@@ -3473,8 +3575,8 @@ function drawBattle(){
   const ens=B.en.slice().sort((a,b)=>a.y-b.y);
   for(const e of ens){
     let a=1,sink=0;
-    if(e.dying!==undefined&&now>e.dying){const k=(now-e.dying)/(e.d.human||!S.seal?1100:700);if(k>=1)continue;a=e.d.human||!S.seal?Math.min(1,2-2*k):1-k;sink=e.d.human||!S.seal?0:k*e.s*3}
-    const human=e.d.human||!S.seal||unveil()||flick('b'+e.x+e.y);
+    if(e.dying!==undefined&&now>e.dying){const k=(now-e.dying)/(trueF(e.d)||!S.seal?1100:700);if(k>=1)continue;a=trueF(e.d)||!S.seal?Math.min(1,2-2*k):1-k;sink=trueF(e.d)||!S.seal?0:k*e.s*3}
+    const human=trueF(e.d)||!S.seal||unveil()||flick('b'+e.x+e.y);
     const breath=e.hp>0&&!e.ox?(human||e.lk.dog?(Math.floor(now/1000+e.x*.1)%2):Math.round(Math.sin(now/420+e.x)*2.2)-2):0;
     const jit=e.jit>now?Math.round(rnd(-2,2))*e.s/2:0;
     const x=e.x+(e.ox||0)+(e.kx||0)+jit,y=e.y+(e.oy||0)+breath+sink;
