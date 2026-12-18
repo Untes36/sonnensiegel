@@ -134,6 +134,23 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;font:inherit;font-size:14px}
 @media(max-width:480px){.dpad{width:132px;height:132px}.ab{gap:12px}.ab button{width:58px;height:58px;font-size:21px}.ab .a{margin-bottom:22px}.mid button{padding:6px 11px 6px 9px;font-size:12px}.shell{border-radius:20px;padding:10px 10px 12px}}
 @media(max-width:360px){.dpad{width:118px;height:118px}.ab button{width:52px;height:52px}.mid button span{display:none}.mid button{padding:8px}}
+.dlg.pt{padding-left:5.2em;min-height:30%}
+.dlg .por{position:absolute;left:.65em;top:.75em;width:4em;height:auto;image-rendering:pixelated;border-radius:.5em;border:.1em solid #e8bf5a88;background:radial-gradient(circle at 50% 35%,#4a3a7a,#17112e 75%);box-shadow:inset 0 0 .5em #000a,0 .15em .4em #0008}
+.dlg.pt b{left:5.2em}
+/* Querformat am Handy: Steuerung links und rechts neben dem Bild */
+@media (orientation:landscape) and (max-height:560px){
+ header,.help{display:none}
+ body{min-height:0}
+ .shell{max-width:none;height:100dvh;margin:0;border-radius:0;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));
+  display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;grid-template-areas:"dp sc ab" "md sc ab";align-items:center;justify-items:center;gap:0 12px;box-shadow:none}
+ .screen{grid-area:sc;width:min(calc((100dvh - 16px)*4/3),calc(100vw - 320px));height:auto;aspect-ratio:4/3}
+ .pad{display:contents}
+ .dpad{grid-area:dp;width:min(150px,22vw);height:min(150px,22vw)}
+ .ab{grid-area:ab;flex-direction:column-reverse;align-items:center;gap:22px;padding:0}
+ .ab .a{margin:0 0 0 34px}.ab .b{margin:0 34px 0 0}
+ .mid{grid-area:md;flex-direction:row;gap:8px;padding-bottom:4px}
+ .mid button{padding:9px}.mid button span{display:none}
+}
 @media(prefers-reduced-motion:reduce){.dlg i,.menu,.card,.panel,.toast,.eqp,.choice,.menu button.on::before{animation:none}}
 </style>
 </head>
@@ -168,7 +185,7 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 <section class="help">
 <div><h2>Steuerung</h2><p><kbd>Pfeile</kbd> oder <kbd>WASD</kbd> laufen, <kbd>Leertaste</kbd>/<kbd>Enter</kbd> sprechen und bestätigen, <kbd>Esc</kbd>/<kbd>X</kbd> zurück und Menü. Auf dem Handy: Daumen aufs runde Steuerkreuz legen und in die Richtung gleiten lassen, A bestätigt, B geht zurück. Gedrückt halten scrollt durch Menüs.</p></div>
 <div><h2>Die Geschichte</h2><p>Du bist Kael, Ritter des Sonnenordens. Der Hohepriester schickt dich in die Grenzlande, wo eine Schattenseuche die Menschen in Dämonen verwandelt hat. Das Sonnensiegel auf deiner Brust zeigt dir ihr wahres Gesicht.</p></div>
-<div><h2>Kämpfe</h2><p>Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel.</p></div>
+<div><h2>Kämpfe</h2><p>Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel. Kael kann im Kampf das <b>Siegel lüften</b>: Es brennt, zeigt aber für einen Moment, wen er wirklich vor sich hat.</p></div>
 </section>
 <script>
 {
@@ -177,15 +194,19 @@ const cv=document.getElementById('cv'),g=cv.getContext('2d');
 const UI=document.getElementById('ui');
 const W=320,H=240,T=16;
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,typeof fastB==='function'&&fastB()?ms*.55:ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let now=0,S=null,mode='title',busy=false,pending=null,fade=0,B=null,GL=0,muted=false;
+const OPT={mus:3,sfx:4,txt:1,fast:0,vib:1};
+try{Object.assign(OPT,JSON.parse(localStorage.getItem('sonnensiegel-opt')||'{}'))}catch(e){}
+const VOL=[0,.25,.5,.75,1],musVol=()=>muted?0:VOL[OPT.mus]*.96,fastB=()=>mode==='battle'&&OPT.fast;
+function saveOpt(){try{localStorage.setItem('sonnensiegel-opt',JSON.stringify(OPT))}catch(e){}if(MB&&AC)MB.gain.setTargetAtTime(musVol(),AC.currentTime,.05)}
 const FL={};
 
 /* ---------- Klang ---------- */
 let AC=null;
 function sfx(t){
-  if(muted)return;
+  if(muted||!OPT.sfx)return;
   try{
     if(!audio())return;
     const o=AC.createOscillator(),v=AC.createGain(),c=AC.currentTime;
@@ -194,7 +215,7 @@ function sfx(t){
     o.frequency.setValueAtTime(f,c);
     if(t==='hit')o.frequency.exponentialRampToValueAtTime(50,c+.16);
     if(t==='heal'||t==='lvl')o.frequency.exponentialRampToValueAtTime(f*1.6,c+.2);
-    v.gain.setValueAtTime(t==='blip'?.06:.12,c);
+    v.gain.setValueAtTime((t==='blip'?.06:.12)*VOL[OPT.sfx],c);
     v.gain.exponentialRampToValueAtTime(.0001,c+.22);
     o.connect(v).connect(AC.destination);o.start(c);o.stop(c+.24);
   }catch(e){}
@@ -288,7 +309,7 @@ let TR=null,MU=null,MB=null,ECHO=null,NZ=null,BGM=null;
 function audio(){
   if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
   if(!MB){const comp=AC.createDynamicsCompressor();comp.connect(AC.destination);
-    MB=AC.createGain();MB.gain.value=muted?0:.72;MB.connect(comp);
+    MB=AC.createGain();MB.gain.value=musVol();MB.connect(comp);
     const d=AC.createDelay(1);d.delayTime.value=.32;const fb=AC.createGain();fb.gain.value=.28;const w=AC.createGain();w.gain.value=.22;
     d.connect(fb).connect(d);d.connect(w).connect(MB);ECHO=d;
     NZ=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NZ.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
@@ -1163,7 +1184,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{const a=KEYS[e.code];const i=held.indexOf(a);if(i>=0)held.splice(i,1)});
 addEventListener('blur',()=>held.length=0);
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const buzz=()=>{if(!OPT.vib)return;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 // Rundes Steuerkreuz: Daumen kann zwischen den Richtungen gleiten, in Menüs wiederholt Halten die Bewegung
 {const dp=document.querySelector('.dpad');let pd=null,pid=null,rt=null;
  const setDir=d=>{if(d===pd)return;clearTimeout(rt);clearInterval(rt);
@@ -1194,7 +1215,7 @@ for(const b of document.querySelectorAll('.pad [data-k]')){
 {const mb=document.getElementById('mute');
  mb.addEventListener('pointerdown',()=>mb.classList.add('down'));for(const t of ['pointerup','pointerleave','pointercancel'])mb.addEventListener(t,()=>mb.classList.remove('down'));
  const setM=v=>{muted=v;mb.classList.toggle('off',muted);mb.querySelector('span').textContent=muted?'Ton aus':'Ton an';mb.querySelector('.wv').style.display=muted?'none':'';mb.querySelector('.x').style.display=muted?'':'none';
-  if(MB)MB.gain.setTargetAtTime(muted?0:.72,AC.currentTime,.05);try{localStorage.setItem('sonnensiegel-mute',muted?'1':'')}catch(e){}};
+  if(MB)MB.gain.setTargetAtTime(musVol(),AC.currentTime,.05);try{localStorage.setItem('sonnensiegel-mute',muted?'1':'')}catch(e){}};
  mb.addEventListener('click',()=>setM(!muted));
  try{if(localStorage.getItem('sonnensiegel-mute'))setM(true)}catch(e){}}
 const stack=[];
@@ -1213,14 +1234,31 @@ async function run(fn){
 
 /* ---------- Oberfläche ---------- */
 function el(cls,html){const d=document.createElement('div');d.className='box '+cls;if(html!=null)d.innerHTML=html;UI.appendChild(d);return d}
+const PORT={Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+function portraitLook(name){
+  if(!name||!S)return null;
+  const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
+  if(name==='Lyra'&&S.lyraM)return{o:lookOf(S.lyraM)};
+  if(BASE[name.toLowerCase()])return{o:lookOf(mkMember(name.toLowerCase()))};
+  const k=PORT[name];if(!k||!LK[k])return null;
+  return{o:LK[k],sh:(k==='hirte'||k==='hexe')&&S.seal};
+}
+function drawPortrait(c,pl,blink){
+  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
+  const o={...pl.o,w:null,eye:blink?'blink':pl.o.eye};
+  fig(o,0,o.child?-22:3,4,{ctx:x,shadow:pl.sh});
+}
 function say(name,text,o={}){
   return new Promise(res=>{
-    const d=el('dlg'+(o.narr?' narr':'')+' typing',(name?`<b>${esc(name)}</b>`:'')+'<p></p><i>▼</i>');
-    const p=d.querySelector('p');let i=0,done=false;
-    const tick=setInterval(()=>{i+=2;p.textContent=text.slice(0,i);if(i>=text.length)finish()},22);
+    const pl=!o.narr&&portraitLook(name);
+    const d=el('dlg'+(o.narr?' narr':'')+(pl?' pt':'')+' typing',(name?`<b>${esc(name)}</b>`:'')+(pl?'<canvas class="por" width="64" height="60"></canvas>':'')+'<p></p><i>▼</i>');
+    const p=d.querySelector('p');let i=0,done=false,bl=null;
+    if(pl){const c=d.querySelector('.por');drawPortrait(c,pl,0);let k=0;bl=setInterval(()=>{k++;const b=k%14===0||k%37===0;drawPortrait(c,pl,b)},150)}
+    const sp=[[1,34],[2,22],[4,16],[999,1]][OPT.txt]||[2,22];
+    const tick=setInterval(()=>{i+=sp[0];p.textContent=text.slice(0,i);if(i>=text.length)finish()},sp[1]);
     function finish(){clearInterval(tick);p.textContent=text;done=true;d.classList.remove('typing')}
     const h={on(a){if(a!=='ok'&&a!=='cancel')return;if(!done){finish();return}close()}};
-    function close(){stack.splice(stack.indexOf(h),1);d.remove();sfx('blip');res()}
+    function close(){clearInterval(bl);stack.splice(stack.indexOf(h),1);d.remove();sfx('blip');res()}
     d.addEventListener('click',()=>h.on('ok'));
     stack.push(h);
   });
@@ -1229,15 +1267,16 @@ function menu(items,o={}){
   const cls=o.cls||'center',cancel=o.cancel!==false;
   return new Promise(res=>{
     const d=o.host?(()=>{const x=document.createElement('div');x.className='box menu';o.host.appendChild(x);return x})():el('menu '+cls);
-    let i=Math.max(0,items.findIndex(x=>!x.dis));
+    let i=o.start!=null?o.start:Math.max(0,items.findIndex(x=>!x.dis));
     const draw=()=>{const st=d.scrollTop;d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+items.map((x,j)=>`<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}"><span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;const on=d.querySelector('button.on');if(on&&d.scrollHeight>d.clientHeight){const t=on.offsetTop,b=t+on.offsetHeight;if(t<d.scrollTop)d.scrollTop=t-4;else if(b>d.scrollTop+d.clientHeight)d.scrollTop=b-d.clientHeight+4}o.move&&o.move(i)};
     draw();
     const h={on(a){
       if(a==='up'||a==='down'){const n=items.length;let k=i;for(let s=0;s<n;s++){k=(k+(a==='up'?-1:1)+n)%n;if(!items[k].dis||o.allowDis)break}i=k;draw();sfx('blip')}
-      else if(a==='ok'){if(items[i].dis&&!o.allowDis){sfx('no');return}done(i)}
+      else if((a==='left'||a==='right')&&o.lr){if(o.lr(i,a==='right'?1:-1)!==false){draw();sfx('blip')}}
+      else if(a==='ok'){if(items[i].dis&&!o.allowDis){sfx('no');return}if(o.lr&&o.lr(i,1)!==false){draw();sfx('ok');return}done(i)}
       else if(a==='cancel'&&cancel)done(-1);
     }};
-    d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;if(items[j].dis&&!o.allowDis){sfx('no');return}i=j;done(j)});
+    d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;if(items[j].dis&&!o.allowDis){sfx('no');return}i=j;if(o.lr&&o.lr(j,1)!==false){draw();sfx('ok');return}done(j)});
     d.addEventListener('pointermove',e=>{const b=e.target.closest('button');if(b&&+b.dataset.j!==i){i=+b.dataset.j;draw()}});
     function done(r){stack.splice(stack.indexOf(h),1);d.remove();sfx(r<0?'back':'ok');res(r)}
     stack.push(h);
@@ -1338,9 +1377,10 @@ async function go(map,x,y){
 }
 
 /* ---------- Kampf ---------- */
-const GP=()=>S.seal?[0,.78,.5,.26,.05][S.chap]:0;
+const unveil=()=>!!(B&&B.rev);
+const GP=()=>S.seal&&!unveil()?[0,.78,.5,.26,.05][S.chap]:0;
 const garble=(s,p)=>p<=0?s:s.replace(/[a-zäöüß]/gi,c=>Math.random()<p?pick(['r','h','g','k','z','x','rr']):c);
-const eName=e=>S.seal&&!e.d.human?e.d.n:e.d.tn;
+const eName=e=>S.seal&&!e.d.human&&!unveil()?e.d.n:e.d.tn;
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.boss?[[30,12]]:n===1?[[60,30]]:n===2?[[26,24],[104,52]]:[[12,14],[104,26],[52,72]];
@@ -1352,7 +1392,7 @@ function bmsg(t,ms=1000){
   B.msgEl.textContent=t;B.msgEl.style.visibility='visible';
   return new Promise(res=>{
     let ok=false;const h={on(a){if(a==='ok'&&!ok){ok=true;fin()}}};
-    const to=setTimeout(fin,ms);stack.push(h);
+    const to=setTimeout(fin,fastB()?ms*.55:ms);stack.push(h);
     function fin(){clearTimeout(to);const k=stack.indexOf(h);if(k>=0)stack.splice(k,1);res()}
   });
 }
@@ -1365,7 +1405,7 @@ function updPanel(){
 /* ---------- Kampfanimation ---------- */
 const ANIMS=[];
 const EASE={o:k=>1-(1-k)*(1-k),io:k=>k<.5?2*k*k:1-((-2*k+2)**2)/2,l:k=>k,i:k=>k*k};
-function anim(ms,fn,e=EASE.io){return new Promise(r=>ANIMS.push({t0:performance.now(),ms,fn,e,r}))}
+function anim(ms,fn,e=EASE.io){if(fastB())ms*=.6;return new Promise(r=>ANIMS.push({t0:performance.now(),ms,fn,e,r}))}
 function runAnims(){
   for(let i=ANIMS.length-1;i>=0;i--){
     const a=ANIMS[i],k=Math.max(0,Math.min(1,(performance.now()-a.t0)/a.ms));
@@ -1433,7 +1473,7 @@ function fxRays(col){
 }
 function fxDust(x,y){burst(x,y,8,['#cbb89a','#a08a6a'],{ang:0,spread:Math.PI,vmin:20,vmax:50,g:-20,vy:-10,lmin:300,lmax:500})}
 function fxAsh(e){
-  const sh=S.seal&&!e.d.human,cols=sh?['#4b206b','#26103b','#ff3a5c','#170823']:['#bdb4a6','#8a8072','#e0d8c8'];
+  const sh=S.seal&&!e.d.human&&!unveil(),cols=sh?['#4b206b','#26103b','#ff3a5c','#170823']:['#bdb4a6','#8a8072','#e0d8c8'];
   burst(e.x+e.s*12,e.y+e.s*17,46,cols,{w:e.s*8,h:e.s*13,vmin:4,vmax:20,vy:sh?-40:-8,g:sh?-25:40,stag:8,lmin:500,lmax:1100,sz:e.s>2?3:2});
 }
 function fxStar(x,y,big,col='#ffffff'){
@@ -1482,8 +1522,11 @@ async function pickAlly(dead){
 async function chooseCmd(m){
   B.msgEl.style.visibility='hidden';
   while(true){
-    const r=await menu([{l:'Angriff'},{l:'Technik'},{l:'Gegenstand'},{l:'Abwehr'},{l:'Flucht',dis:!!B.boss}],{cls:'cmd',title:m.n});
-    if(r<0)return'back';
+    const canLift=m.id==='kael'&&S.seal&&!B.rev&&aliveEn().some(e=>!e.d.human);
+    const r0=await menu([{l:'Angriff'},{l:'Technik'},{l:'Gegenstand'},{l:'Abwehr'}].concat(canLift?[{l:'Siegel lüften'}]:[],[{l:'Flucht',dis:!!B.boss}]),{cls:'cmd',title:m.n});
+    if(r0<0)return'back';
+    if(canLift&&r0===4){const x=await liftSeal(m);if(x)return x;continue}
+    const r=canLift&&r0===5?4:r0;
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1){
       const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);
@@ -1504,6 +1547,22 @@ async function chooseCmd(m){
     if(r===3)return{type:'def'};
     if(r===4)return{type:'flee'};
   }
+}
+async function liftSeal(m){
+  const s=stats(m),cost=Math.max(1,Math.round(s.mhp*.12));
+  await bmsg('Kael schiebt die Finger unter das Sonnensiegel...',1000);
+  m.hp=Math.max(1,m.hp-cost);m.hurtT=T0()+340;const[x,y]=pC(m);fx(x,y-12,'-'+cost,'#ffb060');sfx('hit');updPanel();
+  await bmsg('Es brennt sich in seine Haut.',900);
+  B.rev=1;B.flashAll=T0()+160;sfx('heal');updPanel();
+  S.flags.doubt=(S.flags.doubt||0)+1;
+  await sleep(500);
+  for(const e of aliveEn().slice(0,3))await bmsg(`${e.d.tn}: »${pick(e.d.lines)}«`,1700);
+  if(B.boss){await bmsg('Kael: »...Nein. Das ist ihr Zauber.«',1400);B.rev=0;updPanel();await bmsg('Das Siegel schließt sich wieder.',900);return null}
+  B.msgEl.style.visibility='hidden';
+  const r=await menu([{l:'Verschonen'},{l:'Eine Täuschung!'}],{cls:'cmd',title:'Kael',cancel:false});
+  if(r===0)return{type:'spare'};
+  B.rev=0;updPanel();await bmsg('Kael: »Eine Täuschung der Schatten. Weiter!«',1200);
+  return null;
 }
 function retarget(t){return t&&t.hp>0?t:pick(aliveEn())}
 async function meleeP(u,t,hit,o={}){
@@ -1701,16 +1760,28 @@ async function battle(ids,o={}){
   await bmsg(o.intro||(S.seal?'Die Schatten greifen an!':'Sie stellen sich euch in den Weg.'),900);
   let res=null;
   while(!res){
-    const cmds=[];const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0);let j=0,fled=false;
+    const cmds=[];const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0);let j=0,fled=false,spared=false;
     while(j<order.length){
       B.act=order[j];updPanel();
       const c=await chooseCmd(B.pa[order[j]]);
       if(c==='back'){if(j>0){j--;cmds.pop()}continue}
       if(c.type==='flee'){fled=true;break}
+      if(c.type==='spare'){spared=true;break}
       cmds.push({u:B.pa[order[j]],c});j++;
     }
     B.act=-1;updPanel();
     for(const m of B.pa)m.guard=0;
+    if(spared){
+      await bmsg('Kael senkt die Klinge.',1000);
+      const es=aliveEn();es.forEach(e=>e.x0=e.x);
+      await anim(900,k=>es.forEach(e=>{e.x=e.x0-170*k}),EASE.i);
+      es.forEach(e=>e.gone=1);
+      S.flags.mercy=(S.flags.mercy||0)+1;
+      await bmsg('Sie fliehen in die Felder. Kein Sold, keine Beute.',1400);
+      if(has('brann'))await bmsg(`Brann: »${pick(['Mitleid zahlt keinen Sold, Kleiner.','Hm. Wie du meinst.','Der Hohepriester wird das nicht hören wollen.'])}«`,1500);
+      if(has('lyra'))await bmsg(`Lyra: »${pick(['...Danke, Kael.','Du hast es auch gesehen, oder?','Gut. Gut so.'])}«`,1500);
+      res='spare';break;
+    }
     if(fled){
       if(Math.random()<.7){note('Ihr zieht euch zurück.');await Promise.all(alivePa().map((m,i)=>anim(520+i*60,k=>{m.ox=150*k;m.run=1;m.back=1},EASE.i)));res='flee';break}
       await bmsg('Die Flucht misslingt!',800);cmds.length=0;
@@ -1953,6 +2024,9 @@ async function endingA(){
   await K('...Was?');
   await Br('Nichts. Feier schön.');
   await K('Das Licht hat gesiegt.');
+  const mc=S.flags.mercy||0;
+  if(mc>=3)await Nar('In den Wäldern erzählt man sich leise von einem Ritter, der manchmal die Klinge senkte. Niemand weiß, warum er es nicht öfter tat.');
+  else if(mc>0)await Nar('Ein paar Mal hatte er gezögert. Er sprach nie darüber.');
   await endCard('Ende · Das Licht','Man sang noch lange Lieder über Kael den Reinen.\nÜber Weidenau sang niemand.','Es gibt ein anderes Ende.');
 }
 async function endingB(){
@@ -1968,6 +2042,11 @@ async function endingB(){
   await Br('Du hast nie gefragt, Kleiner. Sold ist Sold.');
   S.party=S.party.filter(m=>m.id!=='brann');
   await Nar('Brann zuckt die Schultern und geht.');
+  {const mc=S.flags.mercy||0,dz=S.flags.doubt||0;
+   if(mc>=3)await Ly('Du hast sie verschont. Schon vorher, immer wieder. Ein Teil von dir hat es die ganze Zeit gewusst.');
+   else if(mc>0)await Ly('Ein paar hast du gehen lassen. Ich habe es gesehen. Das war der Kael, den ich kenne.');
+   else if(dz>0)await Ly('Du hast hingesehen, Kael. Mehr als einmal. Und hast trotzdem weitergemacht.');
+   else await Ly('Nicht ein einziges Mal hast du gezögert. Nicht ein einziges Mal.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
   await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
   save();
@@ -2004,8 +2083,9 @@ async function gameOver(){
 }
 async function mainMenu(){
   while(true){
-    const r=await menu([{l:'Status'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Speichern'},{l:'Laden'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
-    if(r<0||r===6)return;
+    const r=await menu([{l:'Status'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    if(r<0||r===7)return;
+    if(r===6)await optMenu();
     if(r===0)await info(statusHTML());
     if(r===1)await equipMenu();
     if(r===2)await itemMenu();
@@ -2013,6 +2093,12 @@ async function mainMenu(){
     if(r===4)await saveMenu();
     if(r===5&&await loadMenu(true))return;
   }
+}
+async function optMenu(){
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell'],vib:['Aus','An']};
+  const keys=['mus','sfx','txt','fast','vib'],names=['Musik','Effekte','Textgeschwindigkeit','Kampftempo','Vibration'];
+  const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][OPT[k]]+' ▸'})).concat([{l:'Fertig'}]);
+  await menu(items,{cls:'center shopm',title:'Einstellungen',lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length;OPT[k]=(OPT[k]+d+n)%n;items[i].r='◂ '+L[k][OPT[k]]+' ▸';saveOpt();if(k==='sfx')sfx('ok');return true}});
 }
 async function saveMenu(){
   const it=svItems(false),r=await menu(it,{cls:'center saves',title:'Speichern – welcher Platz?'});
@@ -2068,7 +2154,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}</p>`+S.party.map(m=>{const s=stats(m);return`<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h'].map(k=>esc(EQ[m.eq[k]]?EQ[m.eq[k]].n:'—')).join(' · ')}</p><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.flags.doubt?` · Gezögert: ${S.flags.doubt}×`:''}${S.flags.mercy?` · Verschont: ${S.flags.mercy}×`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h'].map(k=>esc(EQ[m.eq[k]]?EQ[m.eq[k]].n:'—')).join(' · ')}</p><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){
@@ -2096,7 +2182,8 @@ async function title_(){
   const sv=loadSave();
   const d=el('card','<h2>Das Sonnensiegel</h2><p>Ein Ritter. Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>');
   while(true){
-    const r=await menu([{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv}],{host:d,cancel:false});
+    const r=await menu([{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv},{l:'Einstellungen'}],{host:d,cancel:false});
+    if(r===3){d.style.visibility='hidden';await optMenu();d.style.visibility='';continue}
     if(r===1&&sv){d.remove();await resume(sv);return}
     if(r===2){d.style.visibility='hidden';const ok=await loadMenu(false);d.style.visibility='';if(ok){d.remove();return}continue}
     break;
@@ -2230,7 +2317,7 @@ function drawBattle(){
   for(const e of ens){
     let a=1,sink=0;
     if(e.dying!==undefined&&now>e.dying){const k=(now-e.dying)/(e.d.human||!S.seal?1100:700);if(k>=1)continue;a=e.d.human||!S.seal?Math.min(1,2-2*k):1-k;sink=e.d.human||!S.seal?0:k*e.s*3}
-    const human=e.d.human||!S.seal||flick('b'+e.x+e.y);
+    const human=e.d.human||!S.seal||unveil()||flick('b'+e.x+e.y);
     const breath=e.hp>0&&!e.ox?(human||e.lk.dog?(Math.floor(now/520+e.x*.1)%2):Math.round(Math.sin(now/420+e.x)*2.2)-2):0;
     const jit=e.jit>now?Math.round(rnd(-2,2))*e.s/2:0;
     const x=e.x+(e.ox||0)+(e.kx||0)+jit,y=e.y+(e.oy||0)+breath+sink;
@@ -2308,7 +2395,7 @@ function draw(){
   g.imageSmoothingEnabled=false;
   g.fillStyle='#000';g.fillRect(0,0,W,H);
   if(mode==='walk'&&S)drawWalk();
-  else if(mode==='battle'&&B)drawBattle();
+  else if(mode==='battle'&&B){drawBattle();if(B.rev){const gr=g.createRadialGradient(W/2,H/2,40,W/2,H/2,220);gr.addColorStop(0,'rgba(255,236,190,0)');gr.addColorStop(1,'rgba(255,220,150,.22)');g.fillStyle=gr;g.fillRect(0,0,W,H)}}
   else if(mode==='title'||mode==='end'||mode==='over')drawTitle();
   if(mode==='walk'&&S&&S.seal&&S.chap>=3){g.fillStyle='rgba(255,200,90,.05)';g.fillRect(0,0,W,H)}
   if(fade>0){g.fillStyle=`rgba(0,0,0,${fade})`;g.fillRect(0,0,W,H)}
