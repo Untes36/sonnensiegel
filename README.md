@@ -16,4 +16,4 @@ Nach dem ersten Start läuft das Spiel auch ohne Internet. Spielstände werden l
 
 ## Steuerung
 
-Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, Escape für das Menü. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
+Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, M für das Menü, Escape oder X zum Abbrechen. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
