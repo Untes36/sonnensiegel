@@ -1219,13 +1219,17 @@ const EQ={
  kapuze:{n:'Wanderkapuze',s:'h',who:['kael','lyra','brann'],def:2,spd:1,v:{t:'kapuze',c:'#4a5a3a'}},
  silberreif:{n:'Silberreif',s:'h',who:['kael','lyra','brann'],def:1,mag:3,p:60,v:{t:'reif',c:'#d8dce6'}},
  eisenhelm:{n:'Eisenhelm',s:'h',who:['kael','brann'],def:4,p:90,v:{t:'helm',c:'#9a9ca8'}},
- sonnenhelm:{n:'Sonnenhelm',s:'h',who:['kael'],def:7,v:{t:'helm',c:'#f0ead8',wings:'#e0a92c'}}
+ sonnenhelm:{n:'Sonnenhelm',s:'h',who:['kael'],def:7,v:{t:'helm',c:'#f0ead8',wings:'#e0a92c'}},
+ kesselglut:{n:'Kessels Glut',s:'w',who:['brann'],atk:27,spd:1,v:{t:'axt',c:'#e8b890',big:1,fx:'#ff6a3a'}},
+ zwoelfschwur:{n:'Schwur der Zwölf',s:'w',who:['sigrun'],atk:26,spd:2,v:{t:'klinge',L:15,th:3,c:'#e0ecff',g:'#5a6a8a',gs:'wide',rune:'#bfe8ff',fx:'#bfe8ff'}},
+ himmelsstab:{n:'Stab des echten Himmels',s:'w',who:['ivette'],atk:4,mag:24,def:3,v:{t:'stab',c:'#3a4a8a',o:'#fff4a0',h:'stern',fx:'#fff0a0'}},
+ hebammenstab:{n:'Mondstab der Hebamme',s:'w',who:['morla'],atk:3,mag:26,spd:1,v:{t:'stab',c:'#2a1a3a',o:'#d8e8ff',h:'mond',fx:'#c8e0ff'}}
 };
 for(const k in EQ){const w=EQ[k].who;if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla')}
 const DEF_EQ={morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf'};
 function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
-const LEARN={morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['hexenkessel',14]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['frost',9]],sigrun:[['sturm',1],['giftklinge',3],['wirbel',7]],kael:[['licht',1],['urteil',5]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6]],brann:[['wucht',1],['glut',3],['wirbel',4]]};
+const LEARN={morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['frost',9],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['wirbel',7]],kael:[['licht',1],['urteil',5],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4]]};
 const BOND={morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
 function skillsOf(m){const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);if(BOND[m.id]&&S.bond&&S.bond[m.id]>=3)ks.push(BOND[m.id]);return ks}
 const SK={
@@ -1234,7 +1238,7 @@ const SK={
  heil:{n:'Heilung',mp:4,t:'ally'},laeut:{n:'Läuterung',mp:5,t:'en',el:'licht'},frost:{n:'Frostsiegel',mp:6,t:'en',el:'eis'},segen:{n:'Segen',mp:10,t:'party'},schlummer:{n:'Schlummerlied',mp:5,t:'all'},
  auferst:{n:'Auferstehung',mp:14,t:'dead'},sturm:{n:'Sturmhieb',mp:5,t:'en'},giftklinge:{n:'Giftklinge',mp:6,t:'en'},
  hoffnung:{n:'Lied der Hoffnung',mp:16,t:'party',bond:1},schulter:{n:'Schulter an Schulter',mp:10,t:'en',bond:1},schwur:{n:'Söldnerschwur',mp:10,t:'en',bond:1},sternlicht:{n:'Sternlicht',mp:14,t:'all',el:'licht',bond:1},
- wucht:{n:'Wuchtschlag',mp:4,t:'en'},glut:{n:'Glutschlag',mp:6,t:'en',el:'feuer'},wirbel:{n:'Klingenwirbel',mp:8,t:'all'}
+ analyse:{n:'Analyse',mp:2,t:'en'},wucht:{n:'Wuchtschlag',mp:4,t:'en'},glut:{n:'Glutschlag',mp:6,t:'en',el:'feuer'},wirbel:{n:'Klingenwirbel',mp:8,t:'all'}
 };
 const IT={trank:{n:'Heiltrank',p:20,d:'Heilt 60 LP.'},tee:{n:'Kräutertee',p:15,d:'Heilt Gift, Schlaf und Blindheit.'},feuerfl:{n:'Feuerflasche',p:30,d:'Feuerschaden an einem Gegner.',en:1,el:'feuer',city:1},eissp:{n:'Eissplitter',p:30,d:'Eisschaden an einem Gegner.',en:1,el:'eis',city:1},aether:{n:'Äther',p:45,d:'Stellt 25 MP her.'},feder:{n:'Phönixfeder',p:80,d:'Weckt einen Gefallenen mit halben LP.'}};
 const EN={
@@ -1286,6 +1290,10 @@ const EN={
  ritter:{human:1,n:'Ordensritter',tn:'Ordensritter',look:'ritter',hp:150,atk:26,def:13,mag:4,spd:8,xp:70,g:40,sk:'stoss',lines:['Ketzer! Im Namen des Lichts!','Du warst einer von uns!','Das Siegel hat dich verlassen. Jetzt sieh, was du bist!']},
  inquis:{human:1,n:'Inquisitor',tn:'Inquisitor',look:'inquis',hp:120,atk:14,def:9,mag:28,spd:9,xp:70,g:50,sk:'fluch',wk:'licht',lines:['Wer am Licht zweifelt, brennt!','Der Hohepriester hat dich geliebt wie einen Sohn.','Ein abtrünniger Ritter ist schlimmer als jeder Dämon.']},
  waechter:{human:1,n:'Siegelwächter',tn:'Siegelwächter',look:'waechter',hp:180,atk:24,def:15,mag:18,spd:7,xp:85,g:60,sk:'blind',rs:'licht',lines:['Schau ins Siegel. Schau hinein!','Kein Schatten kommt am Altar vorbei.','Wir sehen, was wir sehen sollen.']},
+ veit:{boss:1,human:1,lvS:1,n:'Hauptmann Veit',tn:'Hauptmann Veit',look:'raeuber',hp:900,atk:26,def:12,mag:4,spd:9,xp:320,g:250,sk:'stoss',lines:['Befehl ist Befehl! Das hab ich mein Leben lang gehört!','Kessel... ich weiß nicht mal mehr, wie die Gesichter aussahen.','Ich hab den Orden verlassen! Reicht das denn nicht?']},
+ knochenbanner:{boss:1,real:1,lvS:1,n:'Knochenbannerträger',tn:'Knochenbannerträger',look:'skelett',hp:950,atk:25,def:11,mag:16,spd:8,xp:320,g:180,sk:'fluch',wk:'licht',rs:'eis',lines:['*Ein Banner flattert ohne Wind*','*Zwölf hohle Stimmen klappern im Takt*','*Moorwasser rinnt aus den Rippen*']},
+ kasimir:{boss:1,human:1,lvS:1,n:'Inquisitor Kasimir',tn:'Bruder Kasimir',look:'inquis',hp:820,atk:16,def:11,mag:30,spd:10,xp:320,g:220,sk:'fluch',wk:'eis',rs:'licht',lines:['Ich habe dich lesen gelehrt, Ivette!','Wer Ketzer heilt, teilt ihre Schuld.','Das Feuer reinigt. Das hat es immer getan.']},
+ dornmutter:{boss:1,real:1,lvS:1,n:'Dornenmutter',tn:'Dornenmutter',look:'schrat',hp:1000,atk:24,def:12,mag:20,spd:6,xp:330,g:160,sk:'schlaf',wk:'feuer',rs:'eis',lines:['*Dornen kratzen über Stein*','*Ein Seufzen wie Wind in toten Ästen*','*Die Wurzeln ziehen sich zusammen*']},
  aurelian:{boss:1,human:1,n:'Aurelian',tn:'Aurelian, der Hohepriester',look:'aurel',hp:1250,atk:30,def:13,mag:32,spd:11,xp:0,g:0,sk:'aurel',rs:'licht',lines:['Ich habe dir ein Werkzeug gegeben, kein Gewissen.','Dreihundert Familien, Kael. Dreihundert!','Das Licht braucht Land. Land braucht Leere.']}
 };
 // Schwächen/Widerstände der alten Gegner und Bestiarium-Texte (a: Lehre des Ordens, b: Wahrheit)
@@ -1339,6 +1347,10 @@ const LORE={
  ritter:['Ein Ritter des Sonnenordens.','Ein Ritter des Sonnenordens. Er trägt ein Siegel, wie du einst.'],
  inquis:['Ein Inquisitor der Kathedrale.','Ein Inquisitor. Er entscheidet, wer ein Dämon ist.'],
  waechter:['Ein Wächter des heiligen Altars.','Ein Wächter des Altars. Sein Siegel ist größer als alle anderen.'],
+ veit:['Ein abtrünniger Hauptmann des Ordens.','Veit. Er führte die Säuberung von Kessel und nahm danach das Gold.'],
+ knochenbanner:['Ein Untoter aus dem Irrmoor.','Etwas, das sich die Knochen von Sigruns Einheit genommen hat.'],
+ kasimir:['Ein Inquisitor der Kathedrale.','Bruder Kasimir. Er lehrte Ivette lesen und hassen.'],
+ dornmutter:['Ein uraltes Dornengewächs.','Es wuchs über dem Buch von Morlas Mutter und fraß sich daran satt.'],
  aurelian:['Aurelian, Hohepriester des Sonnenordens.','Aurelian. Er gab dir das Siegel und nannte dich Sohn.']
 };
 const ELN={feuer:'Feuer',eis:'Eis',licht:'Licht'},ELC={feuer:'#ff8a40',eis:'#8ad8ff',licht:'#ffe07a'};
@@ -1633,14 +1645,14 @@ function svItems(withAuto){
   return it;
 }
 const MAT={gel:'Schleimgel',seide:'Spinnenseide',knochen:'Altknochen',hfeder:'Schwungfeder',panzer:'Krabbenpanzer',holz:'Schratholz',splitter:'Golemsplitter',schuppe:'Wyrmschuppe',drachen:'Drachenschuppe'};
-const MATDROP={schleim:'gel',schlick:'gel',kroete:'gel',spinne:'seide',skelett:'knochen',flatter:'hfeder',harpyie:'hfeder',krabbe:'panzer',schrat:'holz',golem:'splitter',wyrm:'schuppe'};
+const MATDROP={knochenbanner:'knochen',dornmutter:'holz',schleim:'gel',schlick:'gel',kroete:'gel',spinne:'seide',skelett:'knochen',flatter:'hfeder',harpyie:'hfeder',krabbe:'panzer',schrat:'holz',golem:'splitter',wyrm:'schuppe'};
 const RECIPE={w:[{g:80,m:{gel:2,knochen:1}},{g:180,m:{splitter:2,hfeder:2}},{g:350,m:{schuppe:2,splitter:2}}],
  a:[{g:80,m:{seide:2,gel:1}},{g:180,m:{panzer:2,holz:2}},{g:350,m:{schuppe:2,panzer:2}}],
  h:[{g:60,m:{knochen:2}},{g:150,m:{hfeder:2,seide:1}},{g:300,m:{schuppe:1,panzer:2}}]};
 const upOf=id=>(S&&S.up&&S.up[id])||0;
 const eqN=id=>EQ[id]?EQ[id].n+(upOf(id)?' +'+upOf(id):''):'—';
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
-  const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}return s}
+  const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}return s}
 const RISS_N=6;
 function riss(){return(S.riss||[]).length}
 async function addRiss(k){
@@ -1649,7 +1661,7 @@ async function addRiss(k){
   await Nar(riss()>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
   toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);save();
 }
-function fixState(st){st.riss=st.riss||[];for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
+function fixState(st){st.riss=st.riss||[];for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.fog){st.fog={};if(st.pt>0||st.chap>1)st.fogOld=1}if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const ng=S&&S.ngLv;if(ng&&ng[id])lv=Math.max(lv,ng[id]);const m={id,n:BASE[id].n,lv,xp:0,eq:{...((S&&S.ngEq&&S.ngEq[id])||DEF_EQ[id])}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
 function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
@@ -1792,7 +1804,7 @@ function fadeTo(v,ms=250){const f0=fade,t0=performance.now();return new Promise(
 const P={px:0,py:0,moving:false,tx:0,ty:0,fx:0,fy:0};
 function placePlayer(x,y){S.x=x;S.y=y;P.px=x*T;P.py=y*T;P.moving=false;P.fx=x;P.fy=y}
 const tileAt=(m,x,y)=>{const r=m.rows[y];return r&&r[x]?r[x]:'#'};
-function ents(){
+function ents0(){
   const f=S.flags,sl=S.seal;
   switch(S.map){
     case 'burg':
@@ -1926,6 +1938,11 @@ function ents(){
   }
   return[];
 }
+function ents(){const a=ents0();
+  if(S.pq)for(const id in PQ){const q=PQ[id];if(q.map!==S.map)continue;
+    if(S.pq[id]===1&&has(id))a.push({id:'pq_'+id,x:q.x,y:q.y,look:q.look,pq:1,talk:()=>pqRun(id)});
+    if(id==='sigrun'&&S.pq[id]===2)a.push({id:'feuerS',x:q.x,y:q.y,fire:1,talk:campfire})}
+  return a}
 const entAt=(x,y)=>ents().find(e=>e.x===x&&e.y===y);
 function solidAt(x,y){const m=MAPS[S.map];if(x<0||y<0||y>=m.rows.length||x>=m.rows[0].length)return true;return SOLID.has(tileAt(m,x,y))||!!entAt(x,y)}
 const DV={up:[0,-1,0],right:[1,0,1],down:[0,1,2],left:[-1,0,3]};
@@ -1971,7 +1988,7 @@ const eName=e=>S.seal&&!trueF(e.d)&&!unveil()?e.d.n:e.d.tn;
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.boss?[[36,22]]:n===1?[[72,64]]:n===2?[[56,46],[96,84]]:n===3?[[44,36],[96,62],[52,96]]:[[30,30],[88,42],[38,86],[100,98]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]),sc=v=>Math.round(v*(1+q*.45)*df[1]);
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1,hp=Math.round(d.hp*(1+q*.9)*df[0]*lk),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk));
   return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.boss?2:1,heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 function pPos(i){const n=B.pa.length;return[234+i*12,(n===1?70:n===2?56:48)+i*(n===2?40:32)]}
@@ -2176,7 +2193,9 @@ function magi(u,t,mult){let d=u.st.mag*mult*rnd(.9,1.1)-t.st.def*.25;if(t.guard)
 const aliveEn=()=>B.en.filter(e=>e.hp>0),alivePa=()=>B.pa.filter(m=>m.hp>0);
 async function pickEnemy(){
   const al=aliveEn();
-  const r=await menu(al.map(e=>({l:eName(e)+(e.suf||'')})),{cls:'tgt',move:i=>{B.hl=al[i]}});
+  const tip=e=>{const b=bes(e.id),t=[e.d.wk&&b.wk?'Schwäche: '+ELN[e.d.wk]:'',e.d.rs&&b.rs?'Widerstand: '+ELN[e.d.rs]:'',e.an?`${e.hp}/${e.mhp} LP`:''].filter(Boolean).join(' · ');if(t)note(eName(e)+' – '+t);else quiet()};
+  tip(al[0]);
+  const r=await menu(al.map(e=>({l:eName(e)+(e.suf||'')})),{cls:'tgt',move:i=>{B.hl=al[i];tip(al[i])}});quiet();
   B.hl=null;return r<0?null:al[r];
 }
 async function pickAlly(dead){
@@ -2321,6 +2340,10 @@ async function doCmd(u,c){
     const k=c.k,sk=SK[k];if(u.mp<sk.mp){await bmsg(`${u.n} hat zu wenig MP.`,700);return}
     u.mp-=sk.mp;updPanel();B.dimT=1;
     note(`${u.n}: ${sk.n}!`);
+    if(k==='analyse'){const t=retarget(c.t);if(t){await castP(u,'#9af0ff');const[x,y]=eC(t);fxRing(x,y,'#9af0ff');burst(x,y,14,['#9af0ff','#ffffff'],{vmax:50,g:-20});
+      t.an=1;const b=bes(t.id);b.an=1;if(t.d.wk)b.wk=1;if(t.d.rs)b.rs=1;sfx('heal');await sleep(300);await uncastP(u);quiet();
+      await bmsg(`${eName(t)}: ${t.hp}/${t.mhp} LP`,1100);
+      await bmsg(`Schwäche: ${t.d.wk?ELN[t.d.wk]:'keine'} · Widerstand: ${t.d.rs?ELN[t.d.rs]:'keine'}`,1700)}}
     if(k==='licht'){const t=retarget(c.t);if(t){const{d}=phys(u,t,1.7);await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#ffd050',true);fxPillar(x,eF(t)[1]-8,'#ffe07a',14);fxArc(x,y,'#ffd050',true);zoom(x,y,.16,460);B.flashAll=T0()+120;hurt(t,d,1,{heavy:1,el:'licht'})},{hold:300});quiet();await afterHit(t)}}
     if(k==='sturm'){const t=retarget(c.t);if(t){const{d,c:cr}=phys(u,t,1.9);
       await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#cfe8ff',true);setTimeout(()=>B&&fxSlash(x,y-6,'#ffffff',true),90);fxArc(x,y,'#cfe8ff',true);zoom(x,y,.14,400);shake(5,260);hurt(t,d,1,{heavy:1,crit:cr})},{jump:1});
@@ -2419,6 +2442,8 @@ const PHASE={hirte:['Der Hirte rammt den Stab in die Erde: »Nicht meine Herde!�
  koloss:['Die letzte Kette zerspringt. Funken sprühen!'],hauke:['Der Anker hebt sich. »Das Meer gehört uns!«'],gunnar:['Eis wächst über seine Arme. Der Sturm brüllt mit ihm.'],
  bertold:['Die Laterne flammt grün auf. Das Moor antwortet.'],lyra:['Lyra: »Ich lasse dich nicht zu ihnen!«'],steinwaechter:['Glühende Risse brechen in seinem Steinleib auf!'],
  urdrache:['Vharn breitet die Flügel aus. Die ganze Klamm glüht rot.','Vharn brüllt. Flüssiges Feuer rinnt aus seinen Schuppen!'],
+ veit:['Veit wirft den zerrissenen Ordensmantel ab. »Dann eben wie damals!«'],knochenbanner:['Das Banner glimmt fahl auf. Die Knochen rücken enger zusammen.'],
+ kasimir:['Kasimir hebt die Hände. Heiliges Feuer umlodert ihn.'],dornmutter:['Schwarze Dornen schießen aus dem Boden!'],
  aurelian:['Aurelian reißt das große Siegel von seiner Brust. »Dann seht das Licht, wie ich es sehe!«','Das Licht der Kathedrale strömt in Aurelian. »Ich bin das Urteil!«']};
 async function phaseCheck(){
   if(!B)return;
@@ -2826,8 +2851,88 @@ const TALKS={
    await say('Ivette','Aber das Licht fragt nicht, wen es wärmt. Das habe ich hier draußen gelernt.');await K('Dann heil, wen du willst, Ivette.');
    await say('Ivette','Das werde ich. Unter echten Sternen.')}]
 };
+// Persönliche Quests der Begleiter
+const PQN={brann:'Brann',sigrun:'Sigrun',ivette:'Ivette',morla:'Morla'};
+const PQ={
+ brann:{t:'Asche von Kessel',map:'pass',x:21,y:4,look:'raeuber',where:'Bergpass, oben im Nordosten',
+  start:async()=>{await Br('Kael. In der letzten Schenke hab ich was gehört. Über den Mann, der Kessel angezündet hat.');await K('Der Hauptmann der Säuberung?');
+   await Br('Veit. Hat den Orden verlassen, mit vollen Taschen. Jetzt hält er mit ein paar Raubrittern den Bergpass. Oben im Nordosten.');
+   await Br('Ich will ihm ins Gesicht sehen. Nur einmal. Kommst du mit?');await K('Natürlich.')},
+  run:async()=>{await Nar('Ein Mann in einem zerschlissenen Ordensmantel wärmt sich an einem Feuerkorb. Neben ihm lehnt ein altes Ordensschwert.');
+   await say('Veit','Ordensleute. Hat Aurelian mich am Ende doch noch gefunden?');await Br('Nicht Aurelian. Kessel.');
+   await say('Veit','Kessel... Das war ein Befehl. Ich hab tausend Befehle befolgt. Ich weiß nicht mal mehr, welches Dorf das war.');
+   await Br('Ich weiß es noch. Jedes einzelne Haus.');await say('Veit','Dann komm und hol dir, weswegen du gekommen bist, Söldner.');
+   if(await battle(['veit'],{boss:1,intro:'Hauptmann Veit zieht sein altes Ordensschwert!'})!=='win')return false;
+   await Nar('Veit liegt im Schnee. Brann hebt die Axt über den Kopf.');
+   const r=await ask('Was sagst du zu Brann?',['„Es ist deine Entscheidung.“','„Er ist es nicht wert.“']);
+   if(r===1)await K('Er ist es nicht wert, Brann. Lass ihn mit dem leben, was er getan hat.');else await K('Es ist deine Entscheidung. Ich stehe hinter dir, egal wie.');
+   await Nar('Lange steht Brann über ihm. Dann lässt er die Axt sinken.');
+   await Br('Wenn ich ihn erschlage, bin ich nur der nächste Veit. Kessel hätte nichts davon.');
+   await Br('Steh auf. Geh. Und erzähl jedem, den du triffst, was in Kessel passiert ist. Jedem.');
+   await Nar('Veit stolpert davon. In seinem Lager liegt eine Axt mit Brandspuren am Griff.');
+   await Br('Die ist aus Kessel. Aus der Schmiede meines Schwiegervaters. Ich dachte, die gibt es nicht mehr.');
+   await gainGear('kesselglut','Erhalten');
+   await Br('Danke, {Kleiner|Kleine}. Dass du mitgekommen bist. Und dass du mich hast entscheiden lassen.')}},
+ sigrun:{t:'Das zweite Feuer',map:'moor',x:3,y:10,look:'skelett',where:'Irrmoor, am Westrand',
+  start:async()=>{await say('Sigrun','Erinnerst du dich an meine Einheit? Die Zwölf?');await K('Die dein Fürst vergessen hat.');
+   await say('Sigrun','Sie liegen im Irrmoor. Unsere letzte Schlacht war dort, bevor es ein Moor wurde. Man sagt, ihre Knochen wandern nachts.');
+   await say('Sigrun','Ich will das zweite Feuer für sie anzünden. Dort, wo sie gefallen sind. Am Westrand. Hilfst du mir?');await K('Zeig mir den Weg.')},
+  run:async()=>{await Nar('Zwischen den Binsen steckt ein zerrissenes Banner im Schlamm. Darum liegen Knochen, sorgfältig im Kreis.');
+   await say('Sigrun','Das ist unser Banner. Der weiße Wolf.');
+   await Nar('Die Knochen beginnen zu klappern. Sie fügen sich zusammen, zu etwas Großem.');
+   await say('Sigrun','Das sind nicht meine Leute. Das ist etwas, das sich ihre Knochen genommen hat. Gib sie her!');
+   if(await battle(['knochenbanner'],{boss:1,intro:'Ein Knochenbannerträger erhebt sich aus dem Moor!'})!=='win')return false;
+   await Nar('Die Knochen fallen still zurück in den Schlamm.');
+   await Nar('Sigrun schichtet Schilf und Treibholz auf und entzündet ein zweites Feuer. Leise spricht sie zwölf Namen.');
+   await say('Sigrun','Jetzt können sie schlafen.');
+   await say('Sigrun','Das Schwert unter dem Banner gehörte unserem Hauptmann. Er hätte gewollt, dass es weiterkämpft. An meiner Seite. An deiner.');
+   await gainGear('zwoelfschwur','Erhalten');
+   await say('Sigrun','Das Feuer brennt weiter. Hier kann man jetzt rasten.')}},
+ ivette:{t:'Gemalte Sterne',map:'kloster',x:14,y:13,look:'inquis',where:'Kloster Morgenstein',
+  start:async()=>{await say('Ivette','Ich habe einen Brief bekommen. Von Schwester Agnes im Kloster Morgenstein.');await K('Was schreibt sie?');
+   await say('Ivette','Bruder Kasimir ist dort. Mein alter Lehrer, ein Inquisitor. Er sucht nach Flüchtlingen.');
+   await say('Ivette','Er hat mir beigebracht, dass Heilung nur den Würdigen gehört. Ich muss ihm sagen, dass er sich irrt. Bevor er jemanden verbrennt.')},
+  run:async()=>{await say('Kasimir','Ivette. Mein Kind. Du hast aufgehört, Briefe zu schreiben.');await say('Ivette','Ich habe angefangen hinzusehen, Bruder Kasimir.');
+   await say('Kasimir','Diese Leute sind Ketzer. Sie verstecken Schatten hinter Klostermauern.');
+   await say('Ivette','Es sind Bauern. Kinder. Ich habe ihre Wunden verbunden.');
+   await say('Kasimir','Dann hat die Dunkelheit dich schon erreicht. Ich werde dich reinigen. So, wie ich es versprochen habe.');
+   await say('Ivette','Kael. Bitte. Hilf mir, sie zu schützen.');
+   if(await battle(['kasimir'],{boss:1,intro:'Bruder Kasimir entfacht heiliges Feuer!'})!=='win')return false;
+   await say('Kasimir','Ein Inquisitor... besiegt von einer Novizin.');
+   await say('Ivette','Von einer Heilerin. Halt still. Ich verbinde deine Wunden. Das Licht fragt nicht, wen es wärmt.');
+   await Nar('Kasimir starrt sie lange an. Dann lässt er sich verbinden, ohne ein Wort.');
+   await say('Schwester Agnes','Ivette, nimm das. Ein Stab aus unserer alten Sternwarte. Unter seinem Licht sieht man den echten Himmel.');
+   await gainGear('himmelsstab','Erhalten');
+   await say('Ivette','Gemalte Sterne brauche ich nicht mehr.')}},
+ morla:{t:'Mutters Buch',map:'wald',x:22,y:12,look:'schrat',where:'Nebelwald, Lichtung im Osten',
+  start:async()=>{await say('Morla','Ritterlein. Ich muss dir was beichten. Mein Kessel ist nicht meiner.');await K('Wessen dann?');
+   await say('Morla','Der meiner Mutter. Aber ihr Buch fehlt. Sie hat es im Nebelwald vergraben, unter der alten Eiche auf der östlichen Lichtung. Kurz bevor der Orden sie holte.');
+   await say('Morla','Ich hab mich nie hingetraut. Dort wächst jetzt etwas. Etwas mit Dornen.');await say('Morla','Mit dir trau ich mich. Ein bisschen.')},
+  run:async()=>{await Nar('Unter einer uralten Eiche wuchert ein Geflecht aus schwarzen Dornen. Es atmet.');
+   await say('Morla','Da drunter liegt es. Mutters Buch. Und das Ding hat sich daran sattgefressen.');await Nar('Die Dornen richten sich auf.');
+   if(await battle(['dornmutter'],{boss:1,intro:'Die Dornenmutter erwacht!'})!=='win')return false;
+   await Nar('Die Dornen verdorren. Zwischen den Wurzeln liegt ein Bündel in Wachstuch.');
+   await say('Morla','Ihre Handschrift. Rezepte gegen Fieber. Gegen Wehen. Gegen Angst.');
+   await say('Morla','Kein einziger Fluch. Nicht ein einziger, Kael. Sie war nie eine Hexe.');await K('Und du?');
+   await say('Morla','Ich bin die Tochter einer Hebamme. Das ist viel gefährlicher.');
+   await Nar('Im Wachstuch steckt auch ein Stab. Am Kopf hängt ein silberner Mond.');
+   await gainGear('hebammenstab','Erhalten')}}
+};
+async function pqStart(){
+  S.pq=S.pq||{};
+  const m=S.party.find(x=>PQ[x.id]&&!S.pq[x.id]&&(S.bond||{})[x.id]>=3);if(!m)return false;
+  await Nar(`${m.n} setzt sich zu Kael ans Feuer. Sie wirkt ernster als sonst.`.replace('Sie wirkt',m.id==='brann'?'Er wirkt':'Sie wirkt'));
+  await PQ[m.id].start();
+  S.pq[m.id]=1;sfx('lvl');await Nar(`Neue Begleiterquest: „${PQ[m.id].t}“ (${PQ[m.id].where}).`);save();return true;
+}
+async function pqRun(id){
+  const q=PQ[id];if(await q.run()===false)return;
+  S.pq[id]=2;sfx('lvl');
+  await Nar(`Begleiterquest abgeschlossen: „${q.t}“. ${PQN[id]} kämpft jetzt entschlossener: +10 % LP, +3 Angriff und Magie.`);save();
+}
 async function campTalk(){
   S.bond=S.bond||{};
+  if(await pqStart())return;
   const c=S.party.filter(m=>TALKS[m.id]&&(S.bond[m.id]||0)<3).sort((a,b)=>(S.bond[a.id]||0)-(S.bond[b.id]||0));
   if(!c.length)return;
   const m=c[0],i=S.bond[m.id]||0;
@@ -3319,6 +3424,7 @@ function goalHTML(){
     if(S.memo.includes('brief')&&!f.maraBrief)side.push('Bring Mara in der Sonnenburg den Brief ihres Sohnes.');
     if(!has('sigrun'))side.push('Sigrun wartet vielleicht noch in Aurenhall.');
   }
+  for(const id in PQ)if(S.pq&&S.pq[id]===1)side.push(`Begleiterquest „${PQ[id].t}“: ${PQ[id].where}.`+(has(id)?'':` ${PQN[id]} muss in der Gruppe sein.`));
   return `<h3>Hauptziel</h3><p>${esc(gT(main))}</p>`+(side.length?`<h3>Nebenziele</h3>`+side.map(x=>`<p>• ${esc(gT(x))}</p>`).join(''):'');
 }
 async function formMenu(){
@@ -3459,21 +3565,64 @@ async function travelMenu(){
   if(r<0||r>=opts.length)return false;
   const [m,x,y]=opts[r];sfx('ok');await go(m,x,y);return true;
 }
+// Karte: erkundete Felder, Truhenzähler
+let fogK='';
+function markFog(){
+  const k=S.map+','+S.x+','+S.y;if(k===fogK)return;fogK=k;
+  const m=MAPS[S.map];if(!m)return;const W=m.rows[0].length,H=m.rows.length;S.fog=S.fog||{};
+  let f=S.fog[S.map];if(!f||f.length!==W*H)f=(S.fogOld?'1':'0').repeat(W*H);
+  const a=f.split('');for(let y=S.y-4;y<=S.y+4;y++)for(let x=S.x-5;x<=S.x+5;x++){if(x<0||y<0||x>=W||y>=H)continue;const dx=x-S.x,dy=y-S.y;if(dx*dx*.7+dy*dy<=19)a[y*W+x]='1'}
+  S.fog[S.map]=a.join('');
+}
+let CHL=null;
+function chestList(){
+  if(CHL)return CHL;CHL={};const src=ents0.toString();
+  for(const part of src.split(/case '/).slice(1)){const mk=part.slice(0,part.indexOf("'"));
+    for(const mm of part.matchAll(/id:'(\w+)',x:\d+,y:\d+,chest:1/g))(CHL[mk]=CHL[mk]||[]).push(mm[1])}
+  return CHL;
+}
+function chestCnt(mk){const l=chestList()[mk]||[];return[l.filter(id=>S.flags[id]).length,l.length]}
+function entsOf(mk){const o=S.map;S.map=mk;try{return ents()}catch(e){return[]}finally{S.map=o}}
+async function mapView(mk){
+  const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=8,f=(S.fog||{})[mk]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
+  const seen=(x,y)=>f[y*W+x]==='1',pct=Math.round(f.split('').filter(c=>c==='1').length/(W*H)*100);
+  const [co,ct]=chestCnt(mk);
+  const dot=(c)=>`<i style="display:inline-block;width:.7em;height:.7em;border-radius:2px;background:${c};margin:0 .25em 0 .7em;vertical-align:-.05em"></i>`;
+  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${dot('#ffd34a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang</p>`+
+    `<canvas class="mmap" width="${W*Z}" height="${H*Z}" style="display:block;width:100%;height:15.5em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas>`);
+  const c=UI.querySelector('canvas.mmap');
+  if(c){const g=c.getContext('2d');g.imageSmoothingEnabled=true;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.drawImage(tileImg(tileAt(m,x,y),(x*7+y*13)%3),x*Z,y*Z,Z,Z);if(!seen(x,y)){g.fillStyle='#0c0a16';g.fillRect(x*Z,y*Z,Z,Z)}}
+    const mark=(x,y,col,r=.32)=>{if(!seen(x,y))return;g.fillStyle='#000';g.fillRect((x+.5-r)*Z-1,(y+.5-r)*Z-1,2*r*Z+2,2*r*Z+2);g.fillStyle=col;g.fillRect((x+.5-r)*Z,(y+.5-r)*Z,2*r*Z,2*r*Z)};
+    for(const e of (m.exits||[]))mark(e.x,e.y,'#ffffff',.26);
+    for(const e of entsOf(mk)){if(e.chest)mark(e.x,e.y,'#ffd34a');else if(e.fire)mark(e.x,e.y,'#ff8a3a');else if(e.pq)mark(e.x,e.y,'#c080ff',.4)}
+    if(mk===S.map){g.fillStyle='#fff';g.fillRect((S.x+.1)*Z-1,(S.y+.1)*Z-1,.8*Z+2,.8*Z+2);g.fillStyle='#ff4a6a';g.fillRect((S.x+.1)*Z,(S.y+.1)*Z,.8*Z,.8*Z)}}
+  await pr;
+}
+async function mapMenu(){
+  markFog();await mapView(S.map);
+  const ks=[...new Set([S.map,...(S.vis||[])])].filter(k=>MAPS[k]);let st=0;
+  while(true){
+    const r=await menu(ks.map(k=>{const[a,b]=chestCnt(k);return{l:MAPS[k].name,r:b?`Truhen ${a}/${b}`:'–'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:'Karte · Gebiete',start:st});
+    if(r<0||r===ks.length)return;st=r;await mapView(ks[r]);
+  }
+}
 async function mainMenu(){
   while(true){
-    const r=await menu([{l:'Ziele'},{l:'Status'},{l:'Aufstellung'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Bestiarium'},{l:'Reisen'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
-    if(r<0||r===11)return;
+    const r=await menu([{l:'Ziele'},{l:'Karte'},{l:'Status'},{l:'Aufstellung'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Bestiarium'},{l:'Reisen'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    if(r<0||r===12)return;
     if(r===0)await info(goalHTML());
-    if(r===1)await info(statusHTML());
-    if(r===2)await formMenu();
-    if(r===3)await equipMenu();
-    if(r===4)await itemMenu();
-    if(r===5)await memoMenu();
-    if(r===6)await besMenu();
-    if(r===7&&await travelMenu())return;
-    if(r===8)await saveMenu();
-    if(r===9&&await loadMenu(true))return;
-    if(r===10)await optMenu();
+    if(r===1)await mapMenu();
+    if(r===2)await info(statusHTML());
+    if(r===3)await formMenu();
+    if(r===4)await equipMenu();
+    if(r===5)await itemMenu();
+    if(r===6)await memoMenu();
+    if(r===7)await besMenu();
+    if(r===8&&await travelMenu())return;
+    if(r===9)await saveMenu();
+    if(r===10&&await loadMenu(true))return;
+    if(r===11)await optMenu();
   }
 }
 function besHTML(id){
@@ -3481,7 +3630,7 @@ function besHTML(id){
   return `<div class="besg"><canvas class="bes" width="120" height="96"></canvas><div><h3>${esc(tr?d.tn:d.n)}</h3>`+
    (S.seal&&tr?`<p class="hint">Durch die Risse im Siegel sieht Kael ihr wahres Gesicht.</p>`:'')+
    `<p>${esc(tr?L[1]:L[0])}</p></div></div>`+
-   `<p>Schwäche: <b style="color:${d.wk&&b.wk?ELC[d.wk]:'#c9c0e6'}">${d.wk?(b.wk?ELN[d.wk]:'???'):'keine'}</b>`+(d.rs&&b.rs?` · Widerstand: <b>${ELN[d.rs]}</b>`:'')+`</p>`+
+   (b.an?`<p>Lebenspunkte: <b>${d.hp}</b>${d.lvS?' (wächst mit der Gruppe)':''}</p>`:'')+`<p>Schwäche: <b style="color:${d.wk&&b.wk?ELC[d.wk]:'#c9c0e6'}">${d.wk?(b.wk?ELN[d.wk]:'???'):'keine'}</b>`+(d.rs&&b.rs?` · Widerstand: <b>${ELN[d.rs]}</b>`:'')+`</p>`+
    `<p>Besiegt: ${b.k||0}</p>`;
 }
 async function besMenu(){
@@ -3662,6 +3811,7 @@ function flick(id){
   return FL[id]>now;
 }
 function drawWalk(){
+  markFog();
   const m=MAPS[S.map],mw=m.rows[0].length,mh=m.rows.length;
   const cxp=Math.max(0,Math.min(mw*T-W,P.px+8-W/2)),cyp=Math.max(0,Math.min(mh*T-H,P.py+8-H/2));
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
