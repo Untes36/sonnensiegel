@@ -1908,11 +1908,17 @@ const PFACE={
  brann:{eye:'small',iris:'#7a4a24',hs:'wild',ey:30,ex:8,jaw:2,scar:1},
  ivette:{eye:'round',iris:'#6a84b0',hs:'bob',ey:28,ex:7,fem:1},
  morla:{eye:'sly',iris:'#9a5ad8',hs:'witch',ey:28,ex:7,fem:1,smirk:1,mole:1},
- sigrun:{eye:'sharp',iris:'#8ab8d0',hs:'nordic',ey:28,ex:7,fem:1,jaw:1,nscar:1}
+ sigrun:{eye:'sharp',iris:'#8ab8d0',hs:'nordic',ey:28,ex:7,fem:1,jaw:1,nscar:1},
+ // Nebenfiguren
+ aurel:{eye:'small',iris:'#8a9ab8',hs:'thin',ey:29,ex:7,jaw:1,old:1},
+ hirte:{eye:'round',iris:'#6a4a2a',hs:'short',ey:28,ex:7,freck:1},
+ wache:{eye:'small',iris:'#5a6a7a',hs:'short',ey:29,ex:8,jaw:2,stub:1},
+ haendlerin:{eye:'lash',iris:'#7a8a3a',hs:'part',ey:28,ex:7,fem:1,ear:1,mole:1},
+ haendler:{eye:'sly',iris:'#3a2a1a',hs:'short',ey:28,ex:7,jaw:1,ear:1}
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
 function portMake(o,ex,talk,blink){
-  const F=PFACE[o.pid],G=Array.from({length:60},()=>Array(64).fill(null)),cx=32;
+  const F=PFACE[o.pid||o.fid],G=Array.from({length:60},()=>Array(64).fill(null)),cx=32;
   const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<64&&y>=0&&y<60)G[y][x]=c};
   const R=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)P(x+i,y+j,c)};
   const E=(ex_,ey_,rx,ry,c,clip)=>{for(let y=Math.floor(ey_-ry);y<=ey_+ry;y++)for(let x=Math.floor(ex_-rx);x<=ex_+rx;x++){const d=((x-ex_)/rx)**2+((y-ey_)/ry)**2;if(d<=1&&(!clip||clip(x,y)))P(x,y,c)}};
@@ -1940,6 +1946,8 @@ function portMake(o,ex,talk,blink){
     else if(style==='part'){E(cx,21,19,15,hb);R(13,22,8,22,hb);R(43,22,8,22,hb);T(13,43,21,43,10,49,hb);T(43,43,51,43,54,49,hb);R(45,26,6,18,hs);T(43,43,51,43,54,49,hs)}
     else if(style==='tail'){E(cx,20,18,14,hb);E(cx+6,26,11,7,hs);R(44,26,6,10,hb);for(let i=0;i<6;i++)E(50+i*.8,34+i*4,3.5-i*.3,3,i%2?hs:hb);R(48,33,5,2,'#c8342c')}
     else if(style==='curl'){E(cx,20,17,14,hb);for(const[x,y,r]of[[16,21,4],[48,21,4],[16,28,4],[48,28,4],[23,8,4],[32,6,4],[41,8,4],[46,13,4],[18,13,4]])E(x,y,r,r,hb);for(const[x,y]of[[48,28],[48,21],[41,8]])E(x+1,y+1,2.5,2.5,hs);E(cx+6,27,10,6,hs)}
+    else if(style==='short'){E(cx,20,18,13,hb);R(14,18,3,9,hb);R(47,18,3,9,hs);E(cx+6,25,9,5,hs)}
+    else if(style==='thin'){R(13,20,5,16,hb);R(46,20,5,16,hs);R(15,34,3,4,hb)}
     else if(style==='back'){E(cx,20,18,14,hb);R(14,18,4,12,hb);R(46,18,4,12,hs);E(cx+6,27,10,6,hs)}
     else if(style==='sweep'){E(cx,22,19,16,hb);R(12,22,10,34,hb);R(42,22,10,34,hb);T(12,55,22,55,14,60,hb);T(42,55,52,55,50,60,hb);
       R(44,28,8,28,hs);R(12,40,3,16,hs)}
@@ -1977,7 +1985,10 @@ function portMake(o,ex,talk,blink){
   if(F.mole)P(40,40,'#6a3a3a');
   if(F.nscar){Ln(29,33,35,35,skDD);P(28,33,skD)}
   if(F.freck){for(const[x,y]of[[21,37],[23,38],[25,37],[39,37],[41,38],[43,37]])P(x,y,adj(sk,.8))}
-  if(fem||ex==='freundlich'){R(20,37,3,1,'#f0a0a0');R(41,37,3,1,'#f0a0a0')}
+  if(F.old){Ln(19,F.ey+5,21,F.ey+7,skD);Ln(45,F.ey+5,43,F.ey+7,skD);P(cx-12,F.ey+1,skD);P(cx+11,F.ey+1,skD);Ln(24,F.ey+9,26,F.ey+9,skD);Ln(38,F.ey+9,40,F.ey+9,skD)}
+  if(F.stub){for(let y=38;y<=46;y++){const row=G[y];for(let x=18;x<46;x++)if(row[x]===sk&&(x+y)%2===0&&(y>40||Math.abs(x-cx)>8))row[x]=adj(sk,.86)}}
+  if(F.ear){E(16,37,1.5,1.5,'#e0a92c');E(47,37,1.5,1.5,'#e0a92c');P(16,36,'#fff4c0')}
+  if((fem||ex==='freundlich')&&!F.old){R(20,37,3,1,'#f0a0a0');R(41,37,3,1,'#f0a0a0')}
   // --- Augen
   const tpl=PEYE[F.eye],seal=o.seal,ir=seal?'#d08a18':F.iris;
   const iC={K:o.pid==='brann'?'#2a1810':'#2a1424',k:skDD,W:'#ffffff',D:adj(ir,.6),I:ir,L:adj(ir,1.35),P:seal?'#5a2a04':'#140c1a',H:'#ffffff'};
@@ -2029,6 +2040,9 @@ function portMake(o,ex,talk,blink){
     else if(style==='tail'){E(cx,13,18,6,hb,(x,y)=>y<=15);R(15,13,34,5,hb);for(let x=16;x<48;x+=4)T(x,17,x+4,17,x+2,20,hb);for(const x of[21,29,37,45])Ln(x,14,x,19,hs);R(15,18,3,10,hb);R(46,18,3,10,hs);Ln(19,9,30,7,hh);Ln(33,7,40,8,hh)}
     else if(style==='back'){E(cx,13,18,5,hb,(x,y)=>y<=15);R(17,13,30,2,hb);R(15,15,3,4,hb);R(46,15,3,4,hs);for(const[x,y]of[[20,12],[27,10],[34,10],[41,12]])Ln(x,y,x+5,y-5,hh);Ln(25,13,31,7,hs);Ln(38,13,43,8,hs);
       T(28,13,32,13,27,22,hb);P(28,15,hh);P(28,16,hh);T(30,13,32,13,29,19,hs)}
+    else if(style==='short'){E(cx,13,18,5,hb,(x,y)=>y<=15);R(16,13,32,3,hb);for(let x=17;x<46;x+=5)T(x,15,x+5,15,x+(x<cx?1:4),19,hb);
+      for(const x of[24,34,41])T(x,15,x+4,15,x+3,18,hs);R(15,15,3,11,hb);R(46,15,3,11,hs);Ln(20,10,27,8,hh);Ln(31,8,37,9,hh);P(18,16,hh);P(18,17,hh)}
+    else if(style==='thin'){R(14,18,3,6,hb);R(47,18,3,6,hs)}
     else if(style==='curl'){for(const[x,y]of[[18,14],[24,12],[30,12],[36,12],[42,13],[47,17],[16,20],[48,23]]){E(x,y,4,3,hb);P(x-1,y-1,hh);P(x+1,y+2,hs);P(x+2,y+1,hs)}}
     else if(style==='sweep'){E(cx,13,18,6,hb,(x,y)=>y<=15);T(14,12,40,12,16,30,hb);T(28,11,48,13,44,24,hb);T(40,12,48,16,47,30,hb);
       R(14,20,5,24,hb);R(45,20,5,22,hb);T(14,43,19,43,15,50,hb);T(45,41,50,41,49,48,hb);T(26,13,40,12,24,24,hs);R(46,22,3,20,hs);
@@ -2058,6 +2072,7 @@ function portMake(o,ex,talk,blink){
     if(style==='part'){T(36,22,46,22,44,29,hb);T(40,22,46,22,45,28,hs);R(13,38,5,8,hb);R(46,38,5,8,hs)}
     if(style==='tail'){R(19,22,26,2,hb);for(const x of[21,29,37])Ln(x,22,x,23,hs);for(let i=0;i<5;i++)E(51+i*.8,36+i*4,3-i*.3,3,i%2?hs:hb)}
     if(style==='back'){R(13,24,4,6,hb);R(47,24,4,6,hs);T(28,22,32,22,27,28,hb)}
+    if(style==='short'){R(14,24,3,6,hb);R(47,24,3,6,hs)}
     if(style==='curl'){for(const[x,y]of[[19,23],[45,23],[14,40],[50,40]]){E(x,y,3,2,hb);P(x-1,y-1,hh)}}
     if(style==='sweep'||style==='braid'){R(18,22,5,6,hb);T(18,27,23,27,19,32,hb);R(41,22,5,6,hs);R(13,38,5,16,hb);R(46,38,5,14,hb)}
     if(style==='wild'){T(18,22,24,22,19,27,hb);T(40,22,46,22,45,26,hs);T(46,30,50,38,55,33,hb);T(14,30,18,38,9,33,hb)}
@@ -2066,6 +2081,11 @@ function portMake(o,ex,talk,blink){
     else if(hv.t==='reif'){Ln(14,16,cx,13,hv.c);Ln(cx,13,50,16,hv.c);E(cx,13,2,2,'#6ad0ff');P(cx-1,12,'#ffffff')}
     else if(hv.t==='hut'&&o.pid==='morla'){const hc=hv.c,hk=adj(hc,.6),hL=adj(hc,1.5);T(17,13,47,13,36,-6,hc);T(34,-4,40,-3,52,4,hc);T(44,1,50,2,56,8,hk);E(cx,13,27,4,hc);E(cx,15,24,2,hk,(x,y)=>y>=15);
       R(18,9,28,2,'#8a6ab0');P(34,9,'#e0c060');P(34,10,'#e0c060');Ln(24,8,30,0,hL);P(10,12,hL);P(11,12,hL)}
+    else if(hv.t==='mitra'){const hc=hv.c,hk=adj(hc,.62),hL=adj(hc,1.35),wt='#f6f0dc';
+      T(17,4,47,4,32,-12,wt);R(17,4,30,11,wt);R(40,2,7,13,'#d8d0bc');T(32,-12,47,4,40,0,'#d8d0bc');
+      R(30,-2,5,16,hc);R(30,-2,1,16,hL);R(34,-2,1,16,hk);R(15,11,34,4,hc);R(15,11,34,1,hL);R(15,14,34,1,hk);
+      E(32,6,3.5,3.5,hc);E(32,6,2,2,'#fff4c0');for(const[dx,dy]of[[0,-5],[0,5],[-5,0],[5,0]])P(32+dx,6+dy,hL);
+      for(const x of[19,24,40,45])P(x,12,'#c8342c')}
     else if(hv.t==='hut'){E(cx,10,26,4,hv.c);E(cx,6,13,9,hv.c,(x,y)=>y<=10);R(cx-13,8,26,2,adj(hv.c,.6))}}
   // --- Umriss
   const out=G.map(r=>r.slice());
@@ -2087,17 +2107,17 @@ function exprOf(t){
   if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
   return'neutral';
 }
-const PORT={'Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={Wanderhändler:'haendler',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
   if(name==='Lyra'&&S.lyraM)return{o:lookOf(S.lyraM)};
   if(BASE[name.toLowerCase()])return{o:lookOf(mkMember(name.toLowerCase()))};
   const k=PORT[name];if(!k||!LK[k])return null;
-  return{o:LK[k],sh:(k==='hirte'||k==='hexe')&&S.seal};
+  return{o:PFACE[k]?{...LK[k],fid:k}:LK[k],sh:(k==='hirte'||k==='hexe')&&S.seal};
 }
 function drawPortrait(c,pl,blink,ex,talk){
-  if(pl.o.pid&&PFACE[pl.o.pid]&&!pl.sh){drawPort(c,pl.o,ex,talk,blink);return}
+  if((pl.o.pid&&PFACE[pl.o.pid]||pl.o.fid)&&!pl.sh){drawPort(c,pl.o,ex,talk,blink);return}
   const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
   const o={...pl.o,w:null,eye:blink?'blink':pl.o.eye};
   fig(o,0,o.child?-22:3,4,{ctx:x,shadow:pl.sh});
