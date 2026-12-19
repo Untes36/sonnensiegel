@@ -1,8 +1,10 @@
 # Sunseal
 
-Ein rundenbasiertes Pixel-Rollenspiel in vier Kapiteln mit zwei Enden.
+Ein rundenbasiertes Pixel-Rollenspiel in vier Kapiteln mit drei Enden.
 
-Du bist Kael oder Kaela, Ritter des Sonnenordens. Mit Lyra und Brann ziehst du gegen die Schattenwesen in Weidenau, im Nebelwald und in der Höhle. Doch was das Sonnensiegel dir zeigt, ist nicht die ganze Wahrheit.
+Du bist Kael oder Kaela, Ritter des Sonnenordens. Mit Lyra, Brann und weiteren Gefährten ziehst du gegen die Schattenwesen, von Weidenau über den Nebelwald und die Dornenklamm bis zum Sternenturm. Doch was das Sonnensiegel dir zeigt, ist nicht die ganze Wahrheit. Wie die Geschichte endet, hängt davon ab, was du über dich selbst herausfindest.
+
+Das Spiel gibt es auf Deutsch und Englisch. Dazu kommen Begleiterquests, Lagerfeuer-Gespräche, ein Schmied, eine Arena, Erfolge, eine Enden-Galerie und Neues Spiel+.
 
 ## Spielen
 
