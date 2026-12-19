@@ -240,7 +240,7 @@ const I18N_X={'Menü':'Menu','ZURÜCK':'BACK','Ein rundenbasiertes Rollenspiel i
 'Gib jedem Gefährten einen Befehl, dann handeln alle nach Tempo. Techniken kosten MP. Im Gasthaus der Sonnenburg und am Lagerfeuer erholst du dich; das Spiel speichert bei jedem Gebietswechsel. Sieh dir deine ':'Give each companion an order, then everyone acts by speed. Skills cost MP. You recover at the Sunkeep inn and at campfires; the game saves whenever you change areas. Look closely at your ',
 'Erinnerungsstücke':'keepsakes',' genau an und hör hin, was man dir sagt: Jeder Zweifel hinterlässt einen ':' and listen to what people tell you: every doubt leaves a ','Riss im Siegel':'crack in the seal',
 'Spielfeld':'Game screen','Richtung':'Direction','Hoch':'Up','Links':'Left','Rechts':'Right','Runter':'Down','Ton an/aus':'Sound on/off','Zurück':'Back','Bestätigen':'Confirm',
-'Sprache':'Language','Sprachausgabe':'Voice output','KRITISCH':'CRITICAL','Weiter mit A':'Continue with A'};
+'Sprache':'Language','Sprachausgabe':'Voice output','Stimmen':'Voices','KRITISCH':'CRITICAL','Weiter mit A':'Continue with A'};
 Object.assign(I18N_D,I18N_X);
 const I18N_FR=Object.keys(I18N_D).filter(k=>/^[a-zäöü]/.test(k)&&k.length>5).sort((a,b)=>b.length-a.length);
 const I18N_RX=I18N_P.map(([de,en])=>{const names=[];const src=de.split(/(\{\d+\})/).map(p=>{const m=/^\{(\d+)\}$/.exec(p);if(m){names.push(m[1]);return '([\\s\\S]+?)'}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('');return{rx:new RegExp('^'+src+'$'),names,en}});
@@ -284,12 +284,7 @@ function trAll(){
 }
 new MutationObserver(ms=>{if(!isEN())return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
-/* ---------- Sprachausgabe (Text-to-Speech) ---------- */
-const TTS=window.speechSynthesis||null;let TTSV=[];
-function ttsLoad(){if(TTS)TTSV=TTS.getVoices()||[]}
-if(TTS){ttsLoad();TTS.addEventListener&&TTS.addEventListener('voiceschanged',ttsLoad)}
-const VF=/female|frau|woman|samantha|victoria|karen|zira|susan|hazel|serena|moira|tessa|fiona|kate|allison|ava|joanna|salli|kimberly|emma|amy|aria|jenny|libby|sonia|natasha|michelle|anna|petra|helena|katja|marlene|vicki|hedda|sabina|amala|conchita|google us english|google uk english female|elsa|zoe|nicky|martha|catherine|shelley|sandy|flo|grandma|ingrid|seraphina|louisa|amala|gisela|clara|leonie/i;
-const VM=/\bmale\b|daniel|alex\b|david|mark|george|fred|arthur|oliver|thomas|markus|yannick|stefan|hans|rishi|aaron|tom\b|ryan|guy|brian|matthew|joey|justin|eric|christopher|conrad|killian|florian|ralf|jonas|reed|eddy|rocko|grandpa|ralph|albert|bruce|junior|lee|james|google uk english male/i;
+/* ---------- Stimmen: Gemurmel statt echter Sprache ---------- */
 const VOX={Kael:['m',.92,1],Kaela:['f',1.08,1],Lyra:['f',1.22,1],Brann:['m',.7,.94],Sigrun:['f',.92,1],Ivette:['f',1.28,1.04],Morla:['f',.78,.94],Aurelian:['m',.6,.88],Bischof:['m',.65,.9],Mara:['f',1.05,1],Mila:['f',1.5,1.08],Tomek:['m',1.5,1.06],Hanne:['f',1.55,1.06],Kind:['m',1.5,1.08],Junge:['m',1.5,1.08],Hexe:['f',.7,.92],Wache:['m',.85,1],Wirt:['m',.8,1],'':['n',1,.96]};
 function voxOf(n){
   if(n==='Kael'&&S&&S.fem)n='Kaela';
@@ -299,21 +294,24 @@ function voxOf(n){
   const big=/drache|koloss|wächter|golem|ungeheuer|könig|wyrm|vharn|bestie|schatten|stimme/i.test(n);
   return f?['f',big?.75:1.02+j,1]:['m',big?.55:.8+j,big?.88:1];
 }
-function pickVoice(sex){
-  const lg=isEN()?'en':'de';let vs=TTSV.filter(v=>(v.lang||'').toLowerCase().startsWith(lg));if(!vs.length)return null;
-  const pref=lg==='en'?/en[-_](gb|us)/i:/de[-_]de/i;vs=[...vs.filter(v=>pref.test(v.lang)),...vs.filter(v=>!pref.test(v.lang))];
-  if(sex==='f')return vs.find(v=>VF.test(v.name)&&!VM.test(v.name))||vs.find(v=>!VM.test(v.name))||vs[0];
-  if(sex==='m')return vs.find(v=>VM.test(v.name)&&!/female/i.test(v.name))||vs.find(v=>!VF.test(v.name))||vs[0];
-  return vs.find(v=>v.localService)||vs[0];
+const FORM={a:[750,1200],e:[480,1900],i:[320,2300],o:[500,900],u:[350,800],ä:[600,1700],ö:[450,1500],ü:[300,1700],y:[320,2200]};
+let MUM=null;
+function mumStart(rawName){MUM=OPT.voice?voxOf(rawName||''):null;if(MUM)MUM.k=0}
+function mumble(ch,next){
+  if(!MUM||muted||!OPT.sfx||!/[a-zäöüß]/i.test(ch))return;
+  if(MUM.k++%2)return;
+  try{if(!audio())return;
+    const[sx,p,r]=MUM,c=AC.currentTime,base=(sx==='f'?235:sx==='m'?120:170)*p;
+    const vw=((next||'')+ch).toLowerCase().match(/[aeiouäöüy]/),fm=FORM[vw?vw[0]:'a'];
+    const o=AC.createOscillator(),f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),g=AC.createGain(),m=AC.createGain();
+    o.type='sawtooth';const fr=base*(1+(Math.random()-.5)*.22);o.frequency.setValueAtTime(fr,c);o.frequency.linearRampToValueAtTime(fr*(Math.random()<.5?.92:1.06),c+.07);
+    f1.type=f2.type='bandpass';f1.frequency.value=fm[0]*(sx==='f'?1.12:1);f2.frequency.value=fm[1]*(sx==='f'?1.12:1);f1.Q.value=6;f2.Q.value=9;
+    const d=.075/r,vol=.16*VOL[OPT.sfx];
+    g.gain.setValueAtTime(.0001,c);g.gain.exponentialRampToValueAtTime(vol,c+.012);g.gain.exponentialRampToValueAtTime(.0001,c+d);
+    o.connect(f1);o.connect(f2);f1.connect(m);f2.connect(m);m.gain.value=1.4;m.connect(g).connect(AC.destination);o.start(c);o.stop(c+d+.02);
+  }catch(e){}
 }
-function speak(rawName,text){
-  if(!TTS||!OPT.voice||muted||!text)return;
-  try{TTS.cancel();if(!TTSV.length)ttsLoad();
-    const[sx,p,r]=voxOf(rawName||'');const u=new SpeechSynthesisUtterance(text.replace(/…|\.\.\./g,', ').replace(/[„“”"*]/g,''));
-    u.lang=isEN()?'en-GB':'de-DE';const v=pickVoice(sx);if(v){u.voice=v;u.lang=v.lang}
-    u.pitch=p;u.rate=r*(OPT.txt>=2?1.08:1);u.volume=Math.max(.2,VOL[OPT.sfx]||.75);TTS.speak(u)}catch(e){}
-}
-function hush(){try{TTS&&TTS.cancel()}catch(e){}}
+function mumBurst(rawName,text){mumStart(rawName);if(!MUM)return;const t=(text||'').replace(/[^a-zäöüß]/gi,'').slice(0,10);let j=0;const iv=setInterval(()=>{if(j>=t.length){clearInterval(iv);return}mumble(t[j],t[j+1]);j++},45)}
 
 /* ---------- Klang ---------- */
 let AC=null;
@@ -1861,13 +1859,14 @@ function say(name,text,o={}){
   return new Promise(res=>{
     const pl=!o.narr&&portraitLook(gn);
     const d=el('dlg'+(o.narr?' narr':'')+(pl?' pt':'')+' typing',(name?`<b>${esc(name)}</b>`:'')+(pl?'<canvas class="por" width="64" height="60"></canvas>':'')+'<p class="nt"></p><i>▼</i>');
-    const p=d.querySelector('p');let i=0,done=false,bl=null;speak(o.narr?'':rn,text);
+    const p=d.querySelector('p');let i=0,done=false,bl=null;if(!o.narr)mumStart(rn);else MUM=null;
     if(pl){const c=d.querySelector('.por');drawPortrait(c,pl,0);let k=0;bl=setInterval(()=>{k++;const b=k%14===0||k%37===0;drawPortrait(c,pl,b)},150)}
     const sp=[[1,34],[2,22],[4,16],[999,1]][OPT.txt]||[2,22];
-    const tick=setInterval(()=>{i+=sp[0];p.textContent=text.slice(0,i);if(i>=text.length)finish()},sp[1]);
+    if(OPT.txt>=3&&!o.narr)mumBurst(rn,text);
+    const tick=setInterval(()=>{const i0=i;i+=sp[0];p.textContent=text.slice(0,i);if(i<=text.length)mumble(text[i-1],text[i]);if(i>=text.length)finish()},sp[1]);
     function finish(){clearInterval(tick);p.textContent=text;done=true;d.classList.remove('typing')}
     const h={on(a){if(a!=='ok'&&a!=='cancel')return;if(!done){finish();return}close()}};
-    function close(){clearInterval(bl);hush();stack.splice(stack.indexOf(h),1);d.remove();sfx('blip');res()}
+    function close(){clearInterval(bl);MUM=null;stack.splice(stack.indexOf(h),1);d.remove();sfx('blip');res()}
     d.addEventListener('click',()=>h.on('ok'));
     stack.push(h);
   });
@@ -1900,7 +1899,7 @@ function info(html){
   });
 }
 async function ask(text,opts,name=''){
-  const rn=name;text=gT(text);name=gT(name);opts=opts.map(gT);speak(rn,text);
+  const rn=name;text=gT(text);name=gT(name);opts=opts.map(gT);mumBurst(rn,text);
   const d=el('dlg',(name?`<b>${esc(name)}</b>`:'')+`<p>${esc(text)}</p>`);
   const r=await menu(opts.map(l=>({l})),{cls:'choice',cancel:false});
   d.remove();return r;
@@ -3933,12 +3932,12 @@ async function besMenu(){
 }
 async function optMenu(){
   const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An']};
-  const keys=['lang','voice','mus','sfx','txt','fast','vib'],names=['Sprache / Language','Sprachausgabe','Musik','Effekte','Textgeschwindigkeit','Kampftempo','Vibration'];
+  const keys=['lang','voice','mus','sfx','txt','fast','vib'],names=['Sprache / Language','Stimmen','Musik','Effekte','Textgeschwindigkeit','Kampftempo','Vibration'];
   if(S&&mode!=='title'){keys.push('diff');names.push('Schwierigkeit');L.diff=DIFF}
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):OPT[k];
   const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Fertig'}]);
   while(true){
-  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='voice'&&v)speak('',tr('Sprachausgabe')+' '+tr('An'));if(k==='voice'&&!v)hush();return true}});
+  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
   if(r===keys.length){await exportSave();continue}
   if(r===keys.length+1){await importSave();continue}
   break}
