@@ -204,7 +204,7 @@ async function menuesOeffnen(page, label, sprache) {
 
 const KERN = "JSON.stringify({map:S.map,x:S.x,y:S.y,chap:S.chap,gold:S.gold,party:S.party.map(m=>[m.id,m.lv,m.xp]),items:S.items,flags:S.flags,memo:S.memo,fem:!!S.fem})";
 async function speichernLaden(page, ctx, label, sprache) {
-  const ok = await warteAuf(page, "mode==='walk'&&!busy&&!stack.length&&!P.moving", 30000);
+  const ok = await warteAuf(page, "mode==='walk'&&!busy&&!stack.length&&!P.moving", 120000);
   if (!ok) { B.speichern.push({ label, ergebnis: 'konnte nicht testen: Spiel wurde nicht frei' }); return page; }
   // Über das echte Menü in Platz 1 speichern
   await taste(page, 'KeyM'); await taste(page, 'ArrowDown', MENUE.indexOf('Speichern')); await taste(page, 'Enter');
@@ -250,7 +250,7 @@ async function lauf(L) {
   await neuesSpiel(page);
   const t0 = Date.now(), rest = () => Math.max(30000, MINUTEN * 60000 - (Date.now() - t0));
   // Teil 1: bis Kapitel 3, dann Menüs und Speichern/Laden mitten im Spiel
-  const r = await botSpielt(page, label, rest(), sprache, st => st.chap >= 3 && st.mode === 'walk');
+  const r = await botSpielt(page, label, rest(), sprache, st => st.chap >= 3 && st.mode === 'walk' && !st.stack && !st.busy);
   B.laeufe.push({ label: label + ' (bis Kapitel 3)', ...r });
   if (!r.ende) {
     await menuesOeffnen(page, label, sprache);
