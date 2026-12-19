@@ -254,6 +254,7 @@ function trRaw(s,d){
   m=/^◂ (.*) ▸$/.exec(s);if(m)return '◂ '+(trRaw(m[1],d+1)??m[1])+' ▸';
   for(const p of I18N_RX){const m=p.rx.exec(s);if(m){const v={};p.names.forEach((n,i)=>{const c=m[i+1];v[n]=(c==='e'||c==='en')?'s':(trRaw(c,d+1)??c)});return p.en.replace(/\{(\d+)\}/g,(_,n)=>v[n]??'')}}
   for(const f of I18N_FR){if(s.length>f.length+1&&s.endsWith(' '+f)){const h=s.slice(0,-f.length-1);return(trRaw(h,d+1)??h)+' '+I18N_D[f]}}
+  m=/^([\s\S]*?[^!?.…])([!?.…]+)$/.exec(s);if(m){const y=trRaw(m[1],d+1);if(y!=null)return y+m[2]}
   m=/^(.+?) ([A-F])$/.exec(s);if(m){const y=trRaw(m[1],d+1);if(y!=null)return y+' '+m[2]}
   m=/^(.+?)(\s*[:×x]?\s*\d+[%.]?)$/.exec(s);if(m&&/[A-Za-zÄÖÜäöü]{3}/.test(m[1])){const y=I18N_D[m[1]];if(y!=null)return y+m[2]}
   m=/^(.+?) \((.*)\)$/.exec(s);if(m){const a=trRaw(m[1],d+1),c=trRaw(m[2],d+1);if(a!=null||c!=null)return(a??m[1])+' ('+(c??m[2])+')'}
@@ -2122,7 +2123,7 @@ const avgLv=()=>S.party.reduce((a,m)=>a+m.lv,0)/S.party.length;
 function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')return .7+.1*(S.tf||1);return 1}
 function mkEnemy(id,i,n){
   const d=EN[id];
-  const pos=d.boss?[[36,22]]:n===1?[[72,64]]:n===2?[[56,46],[96,84]]:n===3?[[44,36],[96,62],[52,96]]:[[30,30],[88,42],[38,86],[100,98]];
+  const pos=d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
   const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es));
   return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.boss?2:1,heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
@@ -2331,7 +2332,7 @@ async function doLB(u){
   B.dimT=0;quiet();
   for(const t of B.en)if(t.hp<=0&&!t.dMsg){t.dMsg=1}
 }
-function note(t){if(B){B.msgEl.textContent=t;B.msgEl.style.visibility='visible'}}
+function note(t){if(B){B.msgEl.textContent=tr(t);B.msgEl.style.visibility='visible'}}
 function quiet(){if(B)B.msgEl.style.visibility='hidden'}
 const crit=()=>Math.random()<.08;
 function phys(u,t,mult){if(u.sts&&u.sts.blind&&Math.random()<.5)return{d:0,c:false};let d=u.st.atk*mult*rnd(.9,1.1)-t.st.def*.5;if(t.guard)d*=.5;let c=crit();if(c)d*=1.5;return{d:Math.max(1,Math.round(d)),c}}
