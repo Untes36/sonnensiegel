@@ -1,0 +1,13 @@
+{
+  "name": "sonnensiegel-spieltest",
+  "private": true,
+  "type": "module",
+  "description": "Automatischer Spieltest für Sunseal",
+  "scripts": {
+    "test": "node spieltest.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.19.2",
+    "playwright": "^1.50.0"
+  }
+}
