@@ -1223,11 +1223,25 @@ const EQ={
  kesselglut:{n:'Kessels Glut',s:'w',who:['brann'],atk:27,spd:1,v:{t:'axt',c:'#e8b890',big:1,fx:'#ff6a3a'}},
  zwoelfschwur:{n:'Schwur der Zwölf',s:'w',who:['sigrun'],atk:26,spd:2,v:{t:'klinge',L:15,th:3,c:'#e0ecff',g:'#5a6a8a',gs:'wide',rune:'#bfe8ff',fx:'#bfe8ff'}},
  himmelsstab:{n:'Stab des echten Himmels',s:'w',who:['ivette'],atk:4,mag:24,def:3,v:{t:'stab',c:'#3a4a8a',o:'#fff4a0',h:'stern',fx:'#fff0a0'}},
- hebammenstab:{n:'Mondstab der Hebamme',s:'w',who:['morla'],atk:3,mag:26,spd:1,v:{t:'stab',c:'#2a1a3a',o:'#d8e8ff',h:'mond',fx:'#c8e0ff'}}
+ hebammenstab:{n:'Mondstab der Hebamme',s:'w',who:['morla'],atk:3,mag:26,spd:1,v:{t:'stab',c:'#2a1a3a',o:'#d8e8ff',h:'mond',fx:'#c8e0ff'}},
+ kraftring:{n:'Kraftring',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:5,p:400},
+ windfeder:{n:'Windfeder',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],spd:3,p:450},
+ giftring:{n:'Reinheitsring',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],def:1,fx:'gift',p:300},
+ wachamulett:{n:'Wachamulett',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],def:2,fx:'wach'},
+ lebensamulett:{n:'Lebensamulett',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],def:2,fx:'lp'},
+ lehrbrosche:{n:'Lehrlingsbrosche',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],fx:'xp'},
+ weisheitsring:{n:'Weisheitsring',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],mag:5,fx:'mp'},
+ quellstein:{n:'Quellstein',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],def:1,fx:'regen'},
+ glueckstaler:{n:'Glückstaler',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],spd:1,fx:'gold'},
+ dornenring:{n:'Dornenring',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:2,fx:'konter'},
+ championsguertel:{n:'Champion-Gürtel',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:6,def:4},
+ sternenherz:{n:'Sternenherz',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:4,def:4,mag:4,spd:4}
 };
+const FXD={gift:'immun gegen Gift',wach:'immun gegen Schlaf und Blindheit',lp:'+15 % LP',xp:'+25 % EP',mp:'+20 % MP',regen:'heilt jede Runde etwas LP',gold:'+30 % Gold',konter:'Gegenangriff möglich'};
+const accFx=(m,f)=>!!(m&&m.eq&&m.eq.r&&EQ[m.eq.r]&&EQ[m.eq.r].fx===f);
 for(const k in EQ){const w=EQ[k].who;if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla')}
 const DEF_EQ={morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
-const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf'};
+const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf',r:'Schmuck'};
 function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
 const LEARN={morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['frost',9],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['wirbel',7]],kael:[['licht',1],['urteil',5],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4]]};
 const BOND={morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
@@ -1294,6 +1308,9 @@ const EN={
  knochenbanner:{boss:1,real:1,lvS:1,n:'Knochenbannerträger',tn:'Knochenbannerträger',look:'skelett',hp:950,atk:25,def:11,mag:16,spd:8,xp:320,g:180,sk:'fluch',wk:'licht',rs:'eis',lines:['*Ein Banner flattert ohne Wind*','*Zwölf hohle Stimmen klappern im Takt*','*Moorwasser rinnt aus den Rippen*']},
  kasimir:{boss:1,human:1,lvS:1,n:'Inquisitor Kasimir',tn:'Bruder Kasimir',look:'inquis',hp:820,atk:16,def:11,mag:30,spd:10,xp:320,g:220,sk:'fluch',wk:'eis',rs:'licht',lines:['Ich habe dich lesen gelehrt, Ivette!','Wer Ketzer heilt, teilt ihre Schuld.','Das Feuer reinigt. Das hat es immer getan.']},
  dornmutter:{boss:1,real:1,lvS:1,n:'Dornenmutter',tn:'Dornenmutter',look:'schrat',hp:1000,atk:24,def:12,mag:20,spd:6,xp:330,g:160,sk:'schlaf',wk:'feuer',rs:'eis',lines:['*Dornen kratzen über Stein*','*Ein Seufzen wie Wind in toten Ästen*','*Die Wurzeln ziehen sich zusammen*']},
+ sternkoloss:{boss:1,real:1,noEsc:1,n:'Sternenkoloss',tn:'Sternenkoloss',look:'golemb',hp:1300,atk:27,def:15,mag:16,spd:6,xp:520,g:300,sk:'stoss',wk:'eis',rs:'feuer',lines:['*Sternenstaub rieselt aus seinen Fugen*','*Ein Summen wie von fernen Glocken*','*Der Turm erzittert*']},
+ sturmkoenigin:{boss:1,real:1,noEsc:1,n:'Sturmkönigin',tn:'Sturmkönigin',look:'harpyie',hp:2600,atk:34,def:14,mag:30,spd:16,xp:1200,g:800,sk:'biss',wk:'eis',lines:['*Ein Schrei, der die Sterne zittern lässt*','*Blitze tanzen über ihre Federn*','*Der Wind reißt an euren Mänteln*']},
+ arenawyrm:{boss:1,real:1,noEsc:1,n:'Kettenwyrm Gorm',tn:'Kettenwyrm Gorm',look:'wyrm',hp:2200,atk:34,def:14,mag:22,spd:11,xp:900,g:600,sk:'biss',wk:'eis',rs:'feuer',lines:['*Ketten klirren an seinem Hals*','*Die Menge tobt*','*Ein Brüllen, lauter als die Zuschauer*']},
  aurelian:{boss:1,human:1,n:'Aurelian',tn:'Aurelian, der Hohepriester',look:'aurel',hp:1250,atk:30,def:13,mag:32,spd:11,xp:0,g:0,sk:'aurel',rs:'licht',lines:['Ich habe dir ein Werkzeug gegeben, kein Gewissen.','Dreihundert Familien, Kael. Dreihundert!','Das Licht braucht Land. Land braucht Leere.']}
 };
 // Schwächen/Widerstände der alten Gegner und Bestiarium-Texte (a: Lehre des Ordens, b: Wahrheit)
@@ -1351,6 +1368,9 @@ const LORE={
  knochenbanner:['Ein Untoter aus dem Irrmoor.','Etwas, das sich die Knochen von Sigruns Einheit genommen hat.'],
  kasimir:['Ein Inquisitor der Kathedrale.','Bruder Kasimir. Er lehrte Ivette lesen und hassen.'],
  dornmutter:['Ein uraltes Dornengewächs.','Es wuchs über dem Buch von Morlas Mutter und fraß sich daran satt.'],
+ sternkoloss:['Ein Wächter des Sternenturms.','Ein Koloss aus Sternenstein. Er bewacht die Mitte des Turms.'],
+ sturmkoenigin:['Die Herrin der Turmspitze.','Die Sturmkönigin. Sie nistet seit Jahrhunderten unter den Sternen.'],
+ arenawyrm:['Der Champion der Arena.','Gorm, ein gefangener Wyrm. Die Arena hält ihn seit Jahren an Ketten.'],
  aurelian:['Aurelian, Hohepriester des Sonnenordens.','Aurelian. Er gab dir das Siegel und nannte dich Sohn.']
 };
 const ELN={feuer:'Feuer',eis:'Eis',licht:'Licht'},ELC={feuer:'#ff8a40',eis:'#8ad8ff',licht:'#ffe07a'};
@@ -1631,7 +1651,7 @@ const BBG={pass:['#a8c0e0','#e8f0f8','#d0dce8','#8aa0b8'],moor:['#3a4a3a','#6a7a
 const SAVEKEY='sonnensiegel-v1',SVK=i=>i?'sonnensiegel-s'+i:SAVEKEY,NSLOT=3;
 function wrSave(k){if(!S)return false;try{S.at=Date.now();localStorage.setItem(k,JSON.stringify(S));return true}catch(e){return false}}
 function rdSave(k){try{const s=localStorage.getItem(k);const st=s?JSON.parse(s):null;return st&&st.party?st:null}catch(e){return null}}
-function save(){return wrSave(SAVEKEY)}
+function save(){try{achCheck()}catch(e){}return wrSave(SAVEKEY)}
 function saveSlot(i){const ok=wrSave(SVK(i));save();return ok}
 function allSaves(){const a=[];for(let i=0;i<=NSLOT;i++){const st=rdSave(SVK(i));if(st)a.push({i,st})}return a}
 function loadSave(){let b=null;for(const x of allSaves())if(!b||(x.st.at||0)>(b.st.at||0))b=x;return b?b.st:null}
@@ -1645,14 +1665,14 @@ function svItems(withAuto){
   return it;
 }
 const MAT={gel:'Schleimgel',seide:'Spinnenseide',knochen:'Altknochen',hfeder:'Schwungfeder',panzer:'Krabbenpanzer',holz:'Schratholz',splitter:'Golemsplitter',schuppe:'Wyrmschuppe',drachen:'Drachenschuppe'};
-const MATDROP={knochenbanner:'knochen',dornmutter:'holz',schleim:'gel',schlick:'gel',kroete:'gel',spinne:'seide',skelett:'knochen',flatter:'hfeder',harpyie:'hfeder',krabbe:'panzer',schrat:'holz',golem:'splitter',wyrm:'schuppe'};
+const MATDROP={sternkoloss:'splitter',sturmkoenigin:'hfeder',arenawyrm:'schuppe',knochenbanner:'knochen',dornmutter:'holz',schleim:'gel',schlick:'gel',kroete:'gel',spinne:'seide',skelett:'knochen',flatter:'hfeder',harpyie:'hfeder',krabbe:'panzer',schrat:'holz',golem:'splitter',wyrm:'schuppe'};
 const RECIPE={w:[{g:80,m:{gel:2,knochen:1}},{g:180,m:{splitter:2,hfeder:2}},{g:350,m:{schuppe:2,splitter:2}}],
  a:[{g:80,m:{seide:2,gel:1}},{g:180,m:{panzer:2,holz:2}},{g:350,m:{schuppe:2,panzer:2}}],
  h:[{g:60,m:{knochen:2}},{g:150,m:{hfeder:2,seide:1}},{g:300,m:{schuppe:1,panzer:2}}]};
 const upOf=id=>(S&&S.up&&S.up[id])||0;
 const eqN=id=>EQ[id]?EQ[id].n+(upOf(id)?' +'+upOf(id):''):'—';
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
-  const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}return s}
+  const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}const ac=EQ[e.r];if(ac&&ac.fx==='lp')s.mhp=Math.round(s.mhp*1.15);if(ac&&ac.fx==='mp')s.mmp=Math.round(s.mmp*1.2);return s}
 const RISS_N=6;
 function riss(){return(S.riss||[]).length}
 async function addRiss(k){
@@ -1942,6 +1962,9 @@ function ents(){const a=ents0();
   if(S.pq)for(const id in PQ){const q=PQ[id];if(q.map!==S.map)continue;
     if(S.pq[id]===1&&has(id))a.push({id:'pq_'+id,x:q.x,y:q.y,look:q.look,pq:1,talk:()=>pqRun(id)});
     if(id==='sigrun'&&S.pq[id]===2)a.push({id:'feuerS',x:q.x,y:q.y,fire:1,talk:campfire})}
+  if(S.map==='stadt')a.push({id:'arena',x:24,y:9,look:'wache',talk:arenaMenu});
+  if(S.map==='pass'&&(S.flags.hirte||S.flags.route))a.push({id:'turmtor',x:4,y:13,rune:1,lit:true,talk:turmEnter});
+  if(S.map==='turm')a.push(...turmEnts());
   return a}
 const entAt=(x,y)=>ents().find(e=>e.x===x&&e.y===y);
 function solidAt(x,y){const m=MAPS[S.map];if(x<0||y<0||y>=m.rows.length||x>=m.rows[0].length)return true;return SOLID.has(tileAt(m,x,y))||!!entAt(x,y)}
@@ -1967,7 +1990,29 @@ async function onStep(){
   if(ex){if(ex.deny&&await ex.deny())return;return go(ex.to,ex.tx,ex.ty)}
   if(await trig(S.x,S.y))return;
   const encL=S.flags.endB?(S.flags.route?(S.map==='dom'?m.enc:ROUTE_ENC[S.map]):null):m.enc;
-  if(encL){S.steps++;if(S.steps>7&&Math.random()<1/13){S.steps=0;await battle(pick(encL))}}
+  const wasN=isNight();S.clk=(S.clk||0)+1;
+  if(OUTDOOR.has(S.map)&&isNight()!==wasN)toast(isNight()?'Die Nacht bricht herein. Andere Kreaturen erwachen.':'Der Morgen graut.');
+  if(encL){S.steps++;if(S.steps>7&&Math.random()<(isNight()&&OUTDOOR.has(S.map)?1/10:1/13)){S.steps=0;
+    if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}}
+    else await battle(pick(encL))}}
+}
+const OUTDOOR=new Set(['feld','dorf','wald','klamm','bucht','pass','moor','stadt','burg','kloster']);
+const DAYN=360;
+function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;const c=(S.clk||0)%DAYN;if(c<230)return 0;if(c<250)return (c-230)/20*.62;if(c<350)return .62;return (DAYN-c)/10*.62}
+const isNight=()=>{if(!S)return false;const c=(S.clk||0)%DAYN;return c>=240&&c<355};
+const NIGHT_ENC=[['skelett','skelett'],['flatter','flatter','flatter'],['skelett','flatter'],['skelett','skelett','flatter'],['flatter','harpyie']];
+const NC=document.createElement('canvas');NC.width=320;NC.height=240;const nc=NC.getContext('2d');
+function drawNight(ox,oy){
+  const a=nightA();if(a<=0)return;
+  nc.globalCompositeOperation='source-over';nc.clearRect(0,0,W,H);nc.fillStyle=`rgba(8,12,42,${a})`;nc.fillRect(0,0,W,H);
+  nc.globalCompositeOperation='destination-out';
+  const hole=(x,y,r,k)=>{const gr=nc.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(0,0,0,${k})`);gr.addColorStop(.6,`rgba(0,0,0,${k*.6})`);gr.addColorStop(1,'rgba(0,0,0,0)');nc.fillStyle=gr;nc.beginPath();nc.arc(x,y,r,0,7);nc.fill()};
+  hole(P.px-ox+8,P.py-oy+6,54,.8);
+  const fires=ents().filter(e=>e.fire||(e.rune&&e.lit));
+  for(const e of fires)hole(e.x*T-ox+8,e.y*T-oy+8,e.fire?62+Math.sin(now/140+e.x)*3:26,e.fire?.95:.6);
+  g.drawImage(NC,0,0);
+  for(const e of fires)if(e.fire){const x=e.x*T-ox+8,y=e.y*T-oy+8,gr=g.createRadialGradient(x,y,0,x,y,50);gr.addColorStop(0,`rgba(255,150,60,${.22*a/.62})`);gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,50,0,7);g.fill()}
+  if(a>.3){g.fillStyle='rgba(255,255,230,.7)';for(let i=0;i<14;i++){const sx=(i*97+13)%W,sy=(i*53+7)%70;if((now/600+i)%5>.6)g.fillRect(sx,sy,1,1)}}
 }
 const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']]};
 async function stepBack(){placePlayer(P.fx,P.fy)}
@@ -1985,10 +2030,13 @@ const GP=()=>S.seal&&!unveil()?[0,.78,.5,.26,.05][S.chap]:0;
 const garble=(s,p)=>p<=0?s:s.replace(/[a-zäöüß]/gi,c=>Math.random()<p?pick(['r','h','g','k','z','x','rr']):c);
 const trueF=d=>!!(d&&(d.human||d.real));
 const eName=e=>S.seal&&!trueF(e.d)&&!unveil()?e.d.n:e.d.tn;
+let ESC=null;
+const avgLv=()=>S.party.reduce((a,m)=>a+m.lv,0)/S.party.length;
+function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')return .7+.1*(S.tf||1);return 1}
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.boss?[[36,22]]:n===1?[[72,64]]:n===2?[[56,46],[96,84]]:n===3?[[44,36],[96,62],[52,96]]:[[30,30],[88,42],[38,86],[100,98]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1,hp=Math.round(d.hp*(1+q*.9)*df[0]*lk),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk));
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es));
   return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.boss?2:1,heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 function pPos(i){const n=B.pa.length;return[234+i*12,(n===1?70:n===2?56:48)+i*(n===2?40:32)]}
@@ -2097,6 +2145,7 @@ function fx(x,y,txt,col,big){B.fx.push({x,y,txt:String(txt),col,t:T0(),big})}
 function knock(t,dist){anim(80,k=>t.kx=dist*k,EASE.o).then(()=>anim(220,k=>t.kx=dist*(1-k)))}
 function hurt(t,dmg,isEnemy,o={}){
   if(!B)return;
+  if(!isEnemy&&dmg>0&&!o.poison)t.hitT=B.tid;
   if(dmg===0&&!o.poison){const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*4:12),'Daneben','#c0c0d0');return}
   let tag=null;
   if(isEnemy&&o.el){const b=bes(t.id);if(t.d.wk===o.el){dmg=Math.round(dmg*1.6);b.wk=1;tag=['Schwäche!',ELC[o.el]]}else if(t.d.rs===o.el){dmg=Math.max(1,Math.round(dmg*.5));b.rs=1;tag=['Widerstand','#b0b0c0']}}
@@ -2118,6 +2167,7 @@ function hurt(t,dmg,isEnemy,o={}){
 function healFx(m,v,mp){const[x,y]=pC(m);fx(x,y-12,(mp?'+'+v+' MP':'+'+v),mp?'#9fd0ff':'#9fff9f');sfx('heal');updPanel()}
 function addSt(t,k,n,isEnemy){
   if(!B||t.hp<=0)return false;
+  if(!isEnemy&&((k==='gift'&&accFx(t,'gift'))||((k==='schlaf'||k==='blind')&&accFx(t,'wach')))){const[x,y]=pC(t);fx(x,y-20,'Immun','#b0b0c0');return false}
   if(k==='schlaf'&&t.d&&t.d.boss){const[x,y]=eC(t);fx(x,y-t.s*10,'Immun','#b0b0c0');return false}
   t.sts=t.sts||{};t.sts[k]=k==='gift'?1:n;
   const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*10:20),STN[k],k==='gift'?'#9aff6a':k==='schlaf'?'#a0c0ff':'#c8b0e0');updPanel();return true;
@@ -2128,7 +2178,16 @@ function stVis(u,cx,ty){
   if(u.sts.gift&&Math.random()<.18)B.parts.push({x:cx+rnd(-6,6),y:ty+rnd(6,22),vx:0,vy:-18,g:0,t0:T0(),life:700,col:pick(['#7ad04a','#b0ff7a','#4a9a2a']),sz:1});
   if(u.sts.blind){g.fillStyle='#4a3a5a';for(let i=0;i<3;i++){const a=tt*4+i*2.1;g.fillRect(Math.round(cx+Math.cos(a)*7),Math.round(ty-2+Math.sin(a)*2),2,2)}}
 }
+async function konter(e){
+  for(const m of alivePa()){
+    if(e.hp<=0||!aliveEn().length)return;
+    if(m.hitT!==B.tid||!accFx(m,'konter')||(m.sts&&m.sts.schlaf)||Math.random()>.4)continue;
+    note(`${m.n}: Gegenangriff!`);const{d}=phys(m,e,.9);
+    await meleeP(m,e,async()=>{weaponFx(m,e,false);hurt(e,d,1)});quiet();await afterHit(e);
+  }
+}
 async function roundEnd(){
+  for(const m of alivePa())if(accFx(m,'regen')&&m.hp<m.st.mhp){const v=Math.min(m.st.mhp-m.hp,Math.max(1,Math.round(m.st.mhp*.06)));m.hp+=v;healFx(m,v)}
   for(const u of [...alivePa(),...aliveEn()]){const st=u.sts;if(!st)continue;const isE=!!u.d;
     if(st.gift){const mh=isE?u.mhp:u.st.mhp,d=Math.max(1,Math.round(mh*.07));const[x,y]=isE?eC(u):pC(u);burst(x,y,8,['#7ad04a','#b0ff7a'],{vmax:40,g:-30});hurt(u,d,isE,{poison:1});await bmsg(`${isE?eName(u):u.n} leidet unter Gift.`,650)}
     if(u.sts&&u.sts.schlaf&&!isE){u.sts.schlaf--;if(!u.sts.schlaf){delete u.sts.schlaf;await bmsg(`${u.n} wacht auf.`,600)}}
@@ -2444,6 +2503,7 @@ const PHASE={hirte:['Der Hirte rammt den Stab in die Erde: »Nicht meine Herde!�
  urdrache:['Vharn breitet die Flügel aus. Die ganze Klamm glüht rot.','Vharn brüllt. Flüssiges Feuer rinnt aus seinen Schuppen!'],
  veit:['Veit wirft den zerrissenen Ordensmantel ab. »Dann eben wie damals!«'],knochenbanner:['Das Banner glimmt fahl auf. Die Knochen rücken enger zusammen.'],
  kasimir:['Kasimir hebt die Hände. Heiliges Feuer umlodert ihn.'],dornmutter:['Schwarze Dornen schießen aus dem Boden!'],
+ sternkoloss:['Die Sterne in seinem Leib beginnen zu glühen!'],sturmkoenigin:['Die Sturmkönigin breitet die Flügel aus. Ein Orkan bricht los!'],arenawyrm:['Gorm zerreißt seine Ketten! Die Menge kreischt.'],
  aurelian:['Aurelian reißt das große Siegel von seiner Brust. »Dann seht das Licht, wie ich es sehe!«','Das Licht der Kathedrale strömt in Aurelian. »Ich bin das Urteil!«']};
 async function phaseCheck(){
   if(!B)return;
@@ -2592,7 +2652,7 @@ async function battle(ids,o={}){
   const cnt={};en.forEach(e=>cnt[e.id]=(cnt[e.id]||0)+1);const seen={};
   en.forEach(e=>{if(cnt[e.id]>1){seen[e.id]=(seen[e.id]||0)+1;e.suf=' '+'ABCD'[seen[e.id]-1]}});
   for(const e of en)bes(e.id).s=1;
-  B={en,pa:S.party.slice(0,3),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,bg:BBG[MAPS[S.map].bg||'feld']};
+  B={night:isNight()&&OUTDOOR.has(S.map),en,pa:S.party.slice(0,3),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,bg:BBG[MAPS[S.map].bg||'feld']};
   for(const m of B.pa){m.st=stats(m);m.guard=0}
   const pan=el('bp','<div class="bx"></div><div class="bx"></div>');B.enEl=pan.children[0];B.paEl=pan.children[1];
   B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';
@@ -2625,7 +2685,7 @@ async function battle(ids,o={}){
     for(const t of turns){
       if(t.w.hp<=0)continue;
       if(!t.p&&t.w.sts&&t.w.sts.schlaf){t.w.sts.schlaf--;if(!t.w.sts.schlaf){delete t.w.sts.schlaf;if(!Object.keys(t.w.sts).length)delete t.w.sts;updPanel();await bmsg(`${eName(t.w)} wacht auf.`,600)}else await bmsg(`${eName(t.w)} schläft.`,500);continue}
-      if(t.p){if(t.c.type!=='def')await doCmd(t.w,t.c)}else await enemyTurn(t.w);
+      if(t.p){if(t.c.type!=='def')await doCmd(t.w,t.c)}else{B.tid=(B.tid||0)+1;await enemyTurn(t.w);await konter(t.w)}
       await phaseCheck();
       if(!aliveEn().length){res='win';break}
       if(!alivePa().length){res='lose';break}
@@ -2634,12 +2694,14 @@ async function battle(ids,o={}){
   }
   await sleep(300);
   if(res==='win')await winBattle(o);
-  if(res==='lose'){BGM='lose';music('lose');await bmsg('Das Licht erlischt...',1600);endBattleUI();await gameOver();throw{go:1}}
+  if(res==='lose'&&o.safe){BGM='lose';music('lose');await bmsg('Besiegt!',1300)}
+  else if(res==='lose'){BGM='lose';music('lose');await bmsg('Das Licht erlischt...',1600);endBattleUI();await gameOver();throw{go:1}}
   for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','back','cast','hurtT','tr','sts','jit'])delete m[k]}
   const B0=B;await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
   else if(res==='win'&&!o.boss)await realTalk(B0.en);
-  if(res==='win'&&!o.boss&&Math.random()<.09){
+  achCheck();
+  if(res==='win'&&!o.boss&&!o.safe&&Math.random()<.09){
     const worn=k=>S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
     const pool=Object.keys(EQ).filter(k=>EQ[k].drop&&EQ[k].drop<=S.chap&&!S.gear[k]&&!worn(k)&&EQ[k].who.some(id=>has(id)));
     if(pool.length){const k=pick(pool);await Nar(S.seal?'Zwischen der Asche glänzt etwas...':'Einer der Fliehenden hat etwas fallen lassen...');await gainGear(k,'Gefunden')}
@@ -2651,7 +2713,8 @@ async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
   const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
-  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp,0)*ngm),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm);
+  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp,0)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1));
+  if(B.night)S.nw=(S.nw||0)+1;
   S.kills=S.kills||{};for(const e of B.en)S.kills[e.id]=(S.kills[e.id]||0)+1;
   await questDrop(o);
   await matDrop(o);
@@ -2662,7 +2725,7 @@ async function winBattle(o){
 }
 async function giveXP(xp){
   for(const m of S.party){
-    if(m.hp<=0||!xp)continue;m.xp+=xp;
+    if(m.hp<=0||!xp)continue;m.xp+=accFx(m,'xp')?Math.round(xp*1.25):xp;
     while(m.xp>=nextXp(m.lv)){
       const a=stats(m);m.xp-=nextXp(m.lv);m.lv++;const b=stats(m);
       m.hp+=b.mhp-a.mhp;m.mp+=b.mmp-a.mmp;m.st=b;sfx('lvl');updPanel();
@@ -2782,14 +2845,14 @@ async function shop(who,greet,o={}){
   const tier=k=>(EQ[k].ch||1)<=S.chap&&(o.wide||(EQ[k].ch||1)>=S.chap-1);
   const cats=o.cats||(o.only!=null?[o.only]:[0,1,2]);
   while(true){
-    const CN=['Waffen','Rüstungen und Helme','Gegenstände'];
+    const CN=['Waffen','Rüstungen, Helme, Schmuck','Gegenstände'];
     let c;
     if(cats.length===1){c=cats[0];if(o._once)break;o._once=1}
     else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`});if(c<0||c===cats.length)break;c=cats[c]}
     while(true){
       let list;
       if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:IT[k].p}));
-      else list=Object.keys(EQ).filter(k=>EQ[k].p&&tier(k)&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
+      else list=Object.keys(EQ).filter(k=>EQ[k].p&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
         .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:EQ[k].p,who:EQ[k].who.filter(id=>has(id)).map(id=>BASE[id].n).join('/')}));
       const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm',title:`Gold: ${S.gold}`});
       if(r<0||r===list.length)break;
@@ -3106,14 +3169,16 @@ async function bossStein(){
   if(has('brann'))await Br('Das war mal ein echtes Monster. Fühlt sich gut an, oder?');
 }
 async function campfire(){
-  const r=await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',['Rasten und speichern','Weitergehen']);
-  if(r!==0)return;
+  const out=OUTDOOR.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Weitergehen');
+  const r=await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts);
+  if(r<0||r===opts.length-1)return;
+  if(r===1){const c=(S.clk||0)%DAYN,base=(S.clk||0)-c;S.clk=isNight()?base+DAYN:base+245}
   await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
   await Nar('Die Gruppe ist erholt. Spielstand gespeichert.');
   await campTalk();
 }
 async function chest(id,k,n){S.flags[id]=1;S.items[k]=(S.items[k]||0)+n;sfx('ok');await Nar(`Gefunden: ${IT[k].n} ×${n}`)}
-function bonusTxt(it){return[['atk','Angriff'],['def','Abwehr'],['mag','Magie'],['spd','Tempo']].filter(([k])=>it[k]).map(([k,n])=>`${n} ${it[k]>0?'+':''}${it[k]}`).join(', ')}
+function bonusTxt(it){return[['atk','Angriff'],['def','Abwehr'],['mag','Magie'],['spd','Tempo']].filter(([k])=>it[k]).map(([k,n])=>`${n} ${it[k]>0?'+':''}${it[k]}`).concat(it.fx?[FXD[it.fx]]:[]).join(', ')}
 async function chestGear(id,gid){S.flags[id]=1;await gainGear(gid,'Gefunden')}
 async function gainGear(gid,verb){
   const it=EQ[gid];S.gear[gid]=(S.gear[gid]||0)+1;sfx('lvl');
@@ -3418,6 +3483,8 @@ function goalHTML(){
     if(f.stadt&&!f.smithTip&&Object.keys(S.mat||{}).length)side.push('Die Schmiedin in Aurenhall verbessert Ausrüstung mit Materialien von echten Monstern.');
     if(f.stadt){const rd=qReady().length;if(rd)side.push(`Anschlagbrett in Aurenhall: ${rd} Auftrag${rd>1?'e':''} abgabebereit.`);else if(!f.brett)side.push('Am Anschlagbrett in Aurenhall hängen Aufträge.')}
     if(f.klamm&&!has('morla'))side.push('In der Dornenklamm wohnt eine Hexe. Sie sucht Gesellschaft.');
+    if(f.hirte&&!f.turmTop)side.push(S.tmax?`Sternenturm am Bergpass: Etage ${Math.min(10,S.tmax)} von 10 erreicht.`:'Am Bergpass steht ein alter Sternenturm. Zehn Etagen bis zu den Sternen.');
+    if(f.stadt&&!(S.arena||{})[2])side.push('Die Arena in Aurenhall sucht Herausforderer.');
     if(S.ng>0&&f.hexe&&!f.drache)side.push('Tief in der Dornenklamm, im Osten der oberen Wiese, schläft etwas Uraltes.');
     if(S.seal)side.push(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
   }else if(f.route){
@@ -3540,6 +3607,7 @@ async function startNG(c,fem){
 async function endCard(title,text,foot,id){title=gT(title);text=gT(text);foot=gT(foot);
   mode='end';
   const M=meta();M.ends=M.ends||[];const fresh=id&&!M.ends.includes(id);if(fresh)M.ends.push(id);M.carry=mkCarry();saveMeta(M);
+  if(S.diff===2)S.flags.hardEnd=1;achCheck();
   const d=el('card',`<h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,'<br>')}</p><p style="opacity:.7">${esc(foot)}</p><h3>Enden ${M.ends.length}/${ENDS.length}${fresh?' · neu!':''}</h3>${endsHTML(M)}<p style="opacity:.7;font-size:.85em">Neues Spiel+: Stufen, Ausrüstung und Gold bleiben, die Gegner werden stärker.</p>`);
   const r=await menu([{l:'Neues Spiel+ beginnen'},{l:'Zum Titel'}],{host:d,cancel:false});
   d.remove();
@@ -3568,23 +3636,25 @@ async function travelMenu(){
 // Karte: erkundete Felder, Truhenzähler
 let fogK='';
 function markFog(){
-  const k=S.map+','+S.x+','+S.y;if(k===fogK)return;fogK=k;
+  const fk=fogKey(S.map),k=fk+','+S.x+','+S.y;if(k===fogK)return;fogK=k;
   const m=MAPS[S.map];if(!m)return;const W=m.rows[0].length,H=m.rows.length;S.fog=S.fog||{};
-  let f=S.fog[S.map];if(!f||f.length!==W*H)f=(S.fogOld?'1':'0').repeat(W*H);
+  let f=S.fog[fk];if(!f||f.length!==W*H)f=(S.fogOld&&S.map!=='turm'?'1':'0').repeat(W*H);
   const a=f.split('');for(let y=S.y-4;y<=S.y+4;y++)for(let x=S.x-5;x<=S.x+5;x++){if(x<0||y<0||x>=W||y>=H)continue;const dx=x-S.x,dy=y-S.y;if(dx*dx*.7+dy*dy<=19)a[y*W+x]='1'}
-  S.fog[S.map]=a.join('');
+  S.fog[fk]=a.join('');
 }
+const fogKey=mk=>mk==='turm'?'turm'+tfl():mk;
 let CHL=null;
 function chestList(){
   if(CHL)return CHL;CHL={};const src=ents0.toString();
   for(const part of src.split(/case '/).slice(1)){const mk=part.slice(0,part.indexOf("'"));
     for(const mm of part.matchAll(/id:'(\w+)',x:\d+,y:\d+,chest:1/g))(CHL[mk]=CHL[mk]||[]).push(mm[1])}
+  CHL.turm=Array.from({length:10},(_,i)=>'tc'+(i+1));
   return CHL;
 }
 function chestCnt(mk){const l=chestList()[mk]||[];return[l.filter(id=>S.flags[id]).length,l.length]}
 function entsOf(mk){const o=S.map;S.map=mk;try{return ents()}catch(e){return[]}finally{S.map=o}}
 async function mapView(mk){
-  const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=8,f=(S.fog||{})[mk]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
+  const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=8,f=(S.fog||{})[fogKey(mk)]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
   const seen=(x,y)=>f[y*W+x]==='1',pct=Math.round(f.split('').filter(c=>c==='1').length/(W*H)*100);
   const [co,ct]=chestCnt(mk);
   const dot=(c)=>`<i style="display:inline-block;width:.7em;height:.7em;border-radius:2px;background:${c};margin:0 .25em 0 .7em;vertical-align:-.05em"></i>`;
@@ -3599,9 +3669,132 @@ async function mapView(mk){
     if(mk===S.map){g.fillStyle='#fff';g.fillRect((S.x+.1)*Z-1,(S.y+.1)*Z-1,.8*Z+2,.8*Z+2);g.fillStyle='#ff4a6a';g.fillRect((S.x+.1)*Z,(S.y+.1)*Z,.8*Z,.8*Z)}}
   await pr;
 }
+// Sternenturm: 10 Etagen am Bergpass
+const TL={
+ A:["KKKKKKKKKKKKKKKKKKKK","KKKKKKKKKSKKKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkKkkkkkkkKkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkKkkkkkkkKkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKKKSKKKKKKKKKK","KKKKKKKKKKKKKKKKKKKK"],
+ B:["KKKKKKKKKKKKKKKKKKKK","KKKKKKKKKSKKKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKkkkkkKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkKKKKKKKKKKKkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKKKSKKKKKKKKKK","KKKKKKKKKKKKKKKKKKKK"],
+ C:["KKKKKKKKKKKKKKKKKKKK","KKKKKKKKKSKKKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkKKKKKkkkkkkKK","KkkkkkkKKKKKkkkkkkKK","KkkkkkkKKKKKkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKKKSKKKKKKKKKK","KKKKKKKKKKKKKKKKKKKK"]};
+const TF=[null,
+ {lay:'A',foe:['schleim','spinne','spinne'],ch:['trank',5]},
+ {lay:'B',foe:['harpyie','harpyie','flatter'],gear:'lebensamulett'},
+ {lay:'C',puz:'nswo',hint:'Erst der Norden, dann der Süden. Dann der Westen, zuletzt der Osten.',ch:['aether',3]},
+ {lay:'A',foe:['golem','skelett','skelett'],gear:'wachamulett'},
+ {lay:'C',boss:'sternkoloss',gear:'lehrbrosche'},
+ {lay:'B',puz:'oswn',hint:'Folge der Sonne: Sie erwacht im Osten, steht im Süden am höchsten und sinkt im Westen. Die Nacht gehört dem Norden.',ch:['feder',3]},
+ {lay:'A',foe:['wyrm','schrat','harpyie'],gear:'weisheitsring'},
+ {lay:'B',foe:['skelett','skelett','skelett','flatter'],gear:'quellstein'},
+ {lay:'C',puz:'nsow',hint:'Die Wächter zählen: einer im Norden, zwei im Süden, drei im Osten, vier im Westen. Beginne beim Kleinsten.',ch:['feder',5]},
+ {lay:'A',boss:'sturmkoenigin',gear:'sternenherz'}];
+const TPOS={n:[9,3],s:[9,11],w:[3,7],o:[15,7]};
+const tfl=()=>Math.max(1,Math.min(10,(S&&S.tf)||1));
+MAPS.turm={get name(){return 'Sternenturm · Etage '+tfl()},bg:'kerker',get rows(){return TL[TF[tfl()].lay]},
+ get exits(){const e=[{x:9,y:13,to:'pass',tx:4,ty:14}];if(tfl()<10)e.push({x:9,y:1,to:'turm',tx:9,ty:12,deny:turmUp});return e},
+ get enc(){const f=tfl();return f<=3?[['schleim','spinne'],['harpyie','flatter'],['spinne','spinne']]:f<=6?[['skelett','skelett'],['golem'],['schrat','spinne'],['kroete','harpyie']]:[['wyrm'],['schlick','skelett'],['krabbe','skelett'],['wyrm','harpyie']]}};
+async function turmUp(){
+  const n=tfl();
+  if(!S.flags['tw'+n]){await Nar(TF[n].puz?'Ein Lichtsiegel versperrt die Treppe. Die Kristalle dieser Etage müssen leuchten.':'Ein Lichtsiegel versperrt die Treppe. Besiege den Wächter dieser Etage.');await stepBack();return true}
+  S.tf=n+1;S.tmax=Math.max(S.tmax||1,S.tf);return false;
+}
+function turmEnts(){
+  const n=tfl(),t=TF[n],f=S.flags,a=[];
+  const cid='tc'+n;
+  if(!f[cid])a.push({id:cid,x:17,y:2,chest:1,talk:()=>t.gear?chestGear(cid,t.gear):chest(cid,t.ch[0],t.ch[1])});
+  if(t.foe&&!f['tw'+n])a.push({id:'tf'+n,x:9,y:4,look:EN[t.foe[0]].look,foe:t.foe,flag:'tw'+n});
+  if(t.boss&&!f['tw'+n])a.push({id:'tb'+n,x:9,y:4,look:EN[t.boss].look,talk:()=>turmBoss(n)});
+  if(t.puz){const sq=f['tq'+n]||'';
+    for(const k of 'nswo'){const[x,y]=TPOS[k];a.push({id:'tk'+k,x,y,rune:1,lit:!!f['tw'+n]||sq.includes(k),talk:()=>turmRune(n,k)})}
+    a.push({id:'tsign',x:7,y:2,sign:1,stone:1,talk:()=>Nar('Eine Inschrift: „'+t.hint+'“')})}
+  return a;
+}
+async function turmRune(n,k){
+  const f=S.flags,ord=TF[n].puz;if(f['tw'+n]){await Nar('Der Kristall leuchtet hell.');return}
+  const sq=f['tq'+n]||'';if(sq.includes(k)){await Nar('Dieser Kristall leuchtet bereits.');return}
+  const nx=sq+k;sfx('blip');
+  if(ord.startsWith(nx)){f['tq'+n]=nx;if(nx===ord){f['tw'+n]=1;sfx('lvl');await Nar('Alle vier Kristalle strahlen. Das Lichtsiegel über der Treppe erlischt.');save()}else await Nar('Der Kristall glimmt auf.')}
+  else{f['tq'+n]='';sfx('no');await Nar('Ein scharfes Klirren. Alle Kristalle verlöschen wieder.')}
+}
+async function turmBoss(n){
+  const id=TF[n].boss;
+  if(n===5)await Nar('Ein Koloss aus dunklem Stein, gespickt mit funkelnden Splittern. Sternenlicht pulsiert in seinen Fugen.');
+  else{await Nar('Die Turmspitze. Über euch nur noch der Nachthimmel. Auf einem Horst aus Blitzen thront eine riesige Harpyie.');if(has('morla'))await say('Morla','Die Sturmkönigin. Meine Mutter hat mir Geschichten über sie erzählt. Keine davon ging gut aus.')}
+  if(await ask(`${EN[id].n} herausfordern?`,['Kämpfen','Noch nicht'])!==0)return;
+  if(await battle([id],{boss:1,music:n===10?'final':undefined,intro:`${EN[id].n} erhebt sich!`})!=='win')return;
+  S.flags['tw'+n]=1;
+  if(n===10){S.flags.turmTop=1;await Nar('Der Sturm legt sich. Zum ersten Mal seit Jahrhunderten ist die Turmspitze still.');await Nar('Von hier oben sieht man das ganze Land. Die Burg, die Klamm, das Moor. Und unendlich viele Sterne.')}
+  else await Nar('Der Koloss zerfällt zu glitzerndem Staub. Die Treppe nach oben ist frei.');
+  save();
+}
+async function turmEnter(){
+  await Nar('Ein schmaler Turm aus dunklem Stein ragt aus dem Fels. Über dem Tor leuchtet ein Kristall: „Zehn Stufen bis zu den Sternen.“');
+  const mx=Math.min(10,S.tmax||1);let n=1;
+  if(mx>1){const r=await menu(Array.from({length:mx},(_,i)=>({l:'Etage '+(i+1),r:S.flags['tw'+(i+1)]?'◆':''})).concat([{l:'Nicht hinein'}]),{cls:'center',title:'Kristallkreis: Wohin?',start:mx-1});if(r<0||r===mx)return;n=r+1}
+  else if(await ask('Den Sternenturm betreten?',['Hinein','Später'])!==0)return;
+  S.tf=n;S.tmax=Math.max(S.tmax||1,n);await go('turm',9,12);
+}
+// Arena in Aurenhall
+const ARENA=[
+ {n:'Bronze',lv:10,esc:1,waves:[['schleim','spinne','spinne'],['harpyie','harpyie'],['golem','skelett']],gold:300,gear:'glueckstaler',mat:{gel:2,seide:2}},
+ {n:'Silber',lv:20,esc:1.5,waves:[['schrat','spinne','spinne'],['krabbe','krabbe','harpyie'],['wyrm','skelett','skelett'],['steinwaechter']],gold:700,gear:'dornenring',mat:{holz:2,panzer:2,splitter:2}},
+ {n:'Gold',lv:30,esc:2.1,waves:[['wyrm','wyrm','golem'],['schlick','schrat','kroete'],['skelett','skelett','harpyie','harpyie'],['wyrm','krabbe','golem'],['arenawyrm']],gold:1500,gear:'championsguertel',mat:{schuppe:3,splitter:3}}];
+async function arenaMenu(){
+  S.arena=S.arena||{};
+  if(!S.flags.arenaMet){S.flags.arenaMet=1;
+    await say('Arenameister','Willkommen in der Arena von Aurenhall! Hier kämpfen Mutige gegen eingefangene Bestien. Keine Menschen, keine Schatten. Nur Ungeheuer.');
+    await say('Arenameister','Drei Ränge: Bronze, Silber, Gold. Wer alle Wellen übersteht, bekommt Gold, Ruhm und etwas Glänzendes.')}
+  while(true){
+    const r=await menu(ARENA.map((a,i)=>({l:a.n+'-Rang',r:S.arena[i]?'◆ bezwungen':'ab Stufe '+a.lv})).concat([{l:'Gehen'}]),{cls:'center shopm',title:'Arena von Aurenhall'});
+    if(r<0||r===ARENA.length)return;
+    const A=ARENA[r],N=A.waves.length;
+    if(avgLv()<A.lv&&await ask(`Der ${A.n}-Rang ist erst ab Stufe ${A.lv} zu empfehlen. Trotzdem antreten?`,['Trotzdem','Lieber nicht'],'Arenameister')!==0)continue;
+    if(await ask(`${A.n}-Rang: ${N} Wellen hintereinander, ohne Rast. Gegenstände sind erlaubt. Bereit?`,['Antreten','Noch nicht'],'Arenameister')!==0)continue;
+    let res='win';
+    for(let i=0;i<N&&res==='win';i++){
+      const w=A.waves[i];ESC=A.esc;
+      try{res=await battle(w,{safe:1,boss:w.length===1&&!!EN[w[0]].boss,intro:`${A.n}-Rang · Welle ${i+1} von ${N}!`})}finally{ESC=null}
+    }
+    healAll();
+    if(res!=='win'){await say('Arenameister',res==='flee'?'Aufgegeben? Komm wieder, wenn du bereit bist.':'Die Heiler kümmern sich um euch. Kopf hoch und versucht es noch einmal!');continue}
+    sfx('lvl');
+    if(!S.arena[r]){S.arena[r]=1;S.gold+=A.gold;S.mat=S.mat||{};for(const[k,v] of Object.entries(A.mat))S.mat[k]=(S.mat[k]||0)+v;
+      await say('Arenameister',`Unglaublich! Der ${A.n}-Rang gehört euch! ${A.gold} Gold und Materialien: `+Object.entries(A.mat).map(([k,v])=>`${MAT[k]} ×${v}`).join(', ')+'.');
+      await gainGear(A.gear,'Siegerpreis')}
+    else{const g=Math.round(A.gold*.4),k=pick(Object.keys(A.mat));S.gold+=g;S.mat=S.mat||{};S.mat[k]=(S.mat[k]||0)+2;await say('Arenameister',`Wieder gewonnen! ${g} Gold und ${MAT[k]} ×2.`)}
+    save();
+  }
+}
+// Erfolge
+const ACH=[
+ {id:'sieg',n:'Erster Sieg',d:'Gewinne deinen ersten Kampf.',t:()=>Object.keys(S.kills||{}).length>0},
+ {id:'jost',n:'Wegezoll',d:'Besiege den Schwarzen Jost am Grenzweg.',t:()=>S.flags.jost},
+ {id:'risse',n:'Gesprungenes Siegel',d:'Finde alle Risse im Sonnensiegel.',t:()=>(S.riss||[]).length>=RISS_N},
+ {id:'licht',n:'Das Licht',d:'Erreiche das Ende „Das Licht“.',t:M=>(M.ends||[]).includes('licht')},
+ {id:'wahrheit',n:'Die Wahrheit',d:'Erreiche das Ende „Die Wahrheit“.',t:M=>(M.ends||[]).includes('wahrheit')},
+ {id:'urteil',n:'Das Urteil',d:'Erreiche das Ende „Das Urteil“.',t:M=>(M.ends||[]).includes('urteil')},
+ {id:'schwer',n:'Eiserner Wille',d:'Beende das Spiel auf „Schwer“.',t:()=>S.flags.hardEnd},
+ {id:'ng',n:'Noch einmal',d:'Beginne ein Neues Spiel+.',t:()=>(S.ng||0)>=1},
+ {id:'bes',n:'Gelehrte Feder',d:'Trage 30 Gegnerarten ins Bestiarium ein.',t:()=>Object.values(S.bes||{}).filter(b=>b.s).length>=30},
+ {id:'schmied',n:'Meisterstück',d:'Schmiede ein Ausrüstungsteil auf +3.',t:()=>Object.values(S.up||{}).some(v=>v>=3)},
+ {id:'bond',n:'Am Lagerfeuer',d:'Gewinne das volle Vertrauen von fünf Begleitern.',t:()=>Object.values(S.bond||{}).filter(v=>v>=3).length>=5},
+ {id:'pq',n:'Treue Gefährten',d:'Schließe alle Begleiterquests ab.',t:()=>Object.keys(PQ).every(k=>(S.pq||{})[k]===2)},
+ {id:'arena',n:'Champion',d:'Bezwinge den Gold-Rang der Arena.',t:()=>(S.arena||{})[2]},
+ {id:'turm',n:'Unter den Sternen',d:'Erreiche die Spitze des Sternenturms.',t:()=>S.flags.turmTop},
+ {id:'drache',n:'Drachentöter',d:'Besiege den Urdrachen Vharn.',t:()=>S.flags.drache},
+ {id:'nacht',n:'Nachtwanderer',d:'Gewinne 15 Kämpfe in der Nacht.',t:()=>(S.nw||0)>=15},
+ {id:'truhen',n:'Schatzsucher',d:'Öffne alle Truhen im Land.',t:()=>Object.values(chestList()).flat().every(id=>S.flags[id])},
+ {id:'schmuck',n:'Juwelier',d:'Besitze sechs verschiedene Schmuckstücke.',t:()=>{const o=new Set(Object.keys(S.gear||{}).filter(k=>S.gear[k]>0&&EQ[k]&&EQ[k].s==='r'));for(const m of S.party)if(m.eq.r)o.add(m.eq.r);return o.size>=6}},
+ {id:'gold',n:'Prall gefüllt',d:'Besitze 5000 Gold.',t:()=>S.gold>=5000},
+ {id:'lv',n:'Veteran',d:'Erreiche mit einer Figur Stufe 40.',t:()=>S.party.some(m=>m.lv>=40)}];
+function achCheck(){
+  if(!S||!S.party)return;const M=meta();M.ach=M.ach||[];const nw=[];
+  for(const a of ACH)if(!M.ach.includes(a.id)){let ok=false;try{ok=!!a.t(M)}catch(e){}if(ok){M.ach.push(a.id);nw.push(a)}}
+  if(!nw.length)return;saveMeta(M);
+  nw.forEach((a,i)=>setTimeout(()=>{toast('◆ Erfolg: '+a.n);sfx('lvl')},400+i*1900));
+}
+function achHTML(){const M=meta(),got=M.ach||[];
+  return `<h3>Erfolge · ${got.length}/${ACH.length}</h3>`+ACH.map(a=>{const ok=got.includes(a.id);return `<p style="margin:.15em 0;${ok?'':'opacity:.45'}">${ok?'<b style="color:var(--gold)">◆</b>':'◇'} <b>${esc(a.n)}</b> – ${esc(a.d)}</p>`}).join('')}
 async function mapMenu(){
   markFog();await mapView(S.map);
-  const ks=[...new Set([S.map,...(S.vis||[])])].filter(k=>MAPS[k]);let st=0;
+  const ks=[...new Set([S.map,...(S.vis||[])])].filter(k=>MAPS[k]&&(k!=='turm'||S.map==='turm'));let st=0;
   while(true){
     const r=await menu(ks.map(k=>{const[a,b]=chestCnt(k);return{l:MAPS[k].name,r:b?`Truhen ${a}/${b}`:'–'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:'Karte · Gebiete',start:st});
     if(r<0||r===ks.length)return;st=r;await mapView(ks[r]);
@@ -3609,20 +3802,23 @@ async function mapMenu(){
 }
 async function mainMenu(){
   while(true){
-    const r=await menu([{l:'Ziele'},{l:'Karte'},{l:'Status'},{l:'Aufstellung'},{l:'Ausrüstung'},{l:'Gegenstände'},{l:'Erinnerungen'},{l:'Bestiarium'},{l:'Reisen'},{l:'Speichern'},{l:'Laden'},{l:'Einstellungen'},{l:'Schließen'}],{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
-    if(r<0||r===12)return;
-    if(r===0)await info(goalHTML());
-    if(r===1)await mapMenu();
-    if(r===2)await info(statusHTML());
-    if(r===3)await formMenu();
-    if(r===4)await equipMenu();
-    if(r===5)await itemMenu();
-    if(r===6)await memoMenu();
-    if(r===7)await besMenu();
-    if(r===8&&await travelMenu())return;
-    if(r===9)await saveMenu();
-    if(r===10&&await loadMenu(true))return;
-    if(r===11)await optMenu();
+    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
+    const r=await menu(L.map(l=>({l})),{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    const k=L[r];
+    if(r<0||k==='Schließen')return;
+    if(k==='Ziele')await info(goalHTML());
+    if(k==='Karte')await mapMenu();
+    if(k==='Status')await info(statusHTML());
+    if(k==='Aufstellung')await formMenu();
+    if(k==='Ausrüstung')await equipMenu();
+    if(k==='Gegenstände')await itemMenu();
+    if(k==='Erinnerungen')await memoMenu();
+    if(k==='Bestiarium')await besMenu();
+    if(k==='Erfolge'){achCheck();await info(achHTML())}
+    if(k==='Reisen'&&await travelMenu())return;
+    if(k==='Speichern')await saveMenu();
+    if(k==='Laden'&&await loadMenu(true))return;
+    if(k==='Einstellungen')await optMenu();
   }
 }
 function besHTML(id){
@@ -3723,25 +3919,26 @@ function drawPrev(c,m){
   fig(lookOf(m),4,8,4,{ctx:x});
 }
 async function equipMember(m){
-  const slots=['w','a','h'];
+  const slots=['w','a','h','r'];
   while(true){
     const d=el('panel eqp','<div class="eqg"><canvas width="72" height="108"></canvas><div><h3></h3><div class="est"></div></div></div>');
     const cvs=d.querySelector('canvas'),est=d.querySelector('.est');d.querySelector('h3').textContent=m.n+' · Stufe '+m.lv;
     const show=trial=>{const tm={...m,eq:{...m.eq,...trial}};drawPrev(cvs,tm);est.innerHTML=statRows(stats(m),stats(tm))};
     show({});
     const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k])})).concat([{l:'Fertig'}]),{host:d});
-    if(r<0||r===3){d.remove();return}
+    if(r<0||r===slots.length){d.remove();return}
     const k=slots[r];
     const opts=Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id].s===k&&EQ[id].who.includes(m.id)).map(id=>({l:eqN(id)+(S.gear[id]>1?' ×'+S.gear[id]:''),r:diffTxt(m,{[k]:id}),id}));
-    if(k==='h'&&m.eq.h)opts.push({l:'Ablegen',r:diffTxt(m,{h:null}),id:null});
-    if(!opts.length){d.remove();await say('',`Keine passende ${SLOT[k]==='Kopf'?'Kopfbedeckung':SLOT[k]} im Gepäck.`);continue}
+    if((k==='h'||k==='r')&&m.eq[k])opts.push({l:'Ablegen',r:diffTxt(m,{[k]:null}),id:null});
+    opts.forEach(o=>{if(o.id&&EQ[o.id].fx)o.r=(o.r==='±0'?'':o.r+' ')+'✦'});
+    if(!opts.length){d.remove();await say('',k==='r'?'Kein Schmuck im Gepäck.':`Keine passende ${SLOT[k]==='Kopf'?'Kopfbedeckung':SLOT[k]} im Gepäck.`);continue}
     const c=await menu(opts,{host:d,title:SLOT[k],move:i=>show({[k]:opts[i].id})});
     if(c>=0)equip(m,k,opts[c].id);
     d.remove();
   }
 }
 function statusHTML(){
-  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h'].map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){
@@ -3791,8 +3988,9 @@ async function title_(){
   const M=meta(),ng=M.carry;
   const d=el('card','<h2>Sunseal</h2><p>Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>'+((M.ends||[]).length?endsHTML(M):''));
   while(true){
-    const its=[{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv},{l:'Einstellungen'}];if(ng)its.push({l:'Neues Spiel+',r:'Durchgang '+(ng.ng+1)});
+    const its=[{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv},{l:'Einstellungen'}];if(ng)its.push({l:'Neues Spiel+',r:'Durchgang '+(ng.ng+1)});its.push({l:'Erfolge',r:((M.ach||[]).length)+'/'+ACH.length});
     const r=await menu(its,{host:d,cancel:false});
+    if(its[r]&&its[r].l==='Erfolge'){d.style.visibility='hidden';await info(achHTML());d.style.visibility='';continue}
     if(r===4){d.style.visibility='hidden';fem=await pickHero();d.style.visibility='';if(fem<0)continue;d.remove();await startNG(ng,fem===1);return}
     if(r===3){d.style.visibility='hidden';await optMenu();d.style.visibility='';continue}
     if(r===1&&sv){d.remove();await resume(sv);return}
@@ -3854,6 +4052,7 @@ function drawWalk(){
     for(let i=0;i<7;i++){const fx=((now/60+i*97)%(W+120))-60,fy=20+i*31+Math.sin(now/1500+i)*6;
       g.fillStyle='rgba(190,215,200,.07)';g.beginPath();g.ellipse(fx,fy,50,9,0,0,7);g.fill()}
   }
+  drawNight(ox,oy);
 }
 function gshadow(x,y){g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x+8,y+15,5,1.6,0,0,7);g.fill()}
 const bgC={};
@@ -3984,6 +4183,7 @@ function drawBattle(){
   B.dimV=(B.dimV||0)+((B.dimT||0)-(B.dimV||0))*.12;
   if(B.dimV>.01){g.fillStyle=`rgba(6,3,20,${B.dimV*.55})`;g.fillRect(0,0,W,H)}
   if(S.map==='hoehle'&&S.seal){g.fillStyle='rgba(255,58,92,.08)';g.fillRect(0,0,W,H)}
+  if(B.night){g.fillStyle='rgba(12,16,56,.38)';g.fillRect(0,0,W,H)}
   g.save();
   if(B.shk){const k=(now-B.shk.t0)/B.shk.ms;if(k<1){const m=B.shk.mag*(1-k);g.translate(Math.round(rnd(-m,m)),Math.round(rnd(-m,m)))}else B.shk=null}
   if(B.zm){const z=B.zm,k=(now-z.t0)/z.ms;if(k<1&&k>=0){const q=1+z.z*Math.sin(Math.min(1,k*3)*Math.PI/2)*(1-Math.max(0,k-.5)*2);g.translate(z.x,z.y);g.scale(q,q);g.translate(-z.x,-z.y)}else if(k>=1)B.zm=null}
