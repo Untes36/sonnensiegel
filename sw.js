@@ -1,5 +1,5 @@
 // Offline-Cache für Sunseal
-const C='sonnensiegel-v31';
+const C='sonnensiegel-v32';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','fonts.css','fonts/CHylV-3HFUT7aC4iv1TxGDR9Jn0Eiw.woff2','fonts/CHylV-3HFUT7aC4iv1TxGDR9JnMEi1lR.woff2','fonts/CHylV-3HFUT7aC4iv1TxGDR9JnkEi1lR.woff2','fonts/XRXV3I6Li01BKofINeaB.woff2','fonts/XRXV3I6Li01BKofIO-aBXso.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
