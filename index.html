@@ -3936,7 +3936,7 @@ async function optMenu(){
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):OPT[k];
   const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Fertig'}]);
   while(true){
-  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='voice'&&v)speak('',tr('Sprachausgabe')+' '+tr('An'));if(k==='voice'&&!v)hush();return true}});
+  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='voice'&&v)speak('',tr('Sprachausgabe')+' '+tr('An'));if(k==='voice'&&!v)hush();return true}});
   if(r===keys.length){await exportSave();continue}
   if(r===keys.length+1){await importSave();continue}
   break}
@@ -4071,6 +4071,9 @@ async function pickDiff(){
 }
 async function title_(){
   mode='title';B=null;BGM=null;
+  if(!OPT.lsel){const c=el('card','<h2>Sunseal</h2><p class="nt">Sprache wählen · Choose your language</p>');
+    const r=await menu([{l:'Deutsch'},{l:'English'}],{host:c,cancel:false,start:isEN()?1:0,move(i){const l=LANGS[i];if(l!==OPT.lang){OPT.lang=l;I18N_C.clear();trAll()}}});
+    c.remove();OPT.lang=LANGS[r];OPT.lsel=1;I18N_C.clear();trAll();saveOpt()}
   const sv=loadSave();let fem=0,dif=1;
   const M=meta(),ng=M.carry;
   const d=el('card','<h2>Sunseal</h2><p>Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>'+((M.ends||[]).length?endsHTML(M):''));
