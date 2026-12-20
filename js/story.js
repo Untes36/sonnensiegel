@@ -1921,13 +1921,13 @@ async function besMenu(){
   }
 }
 async function optMenu(){
-  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],guide:['Aus','An']};
-  const keys=['lang','voice','guide','mus','sfx','amb','txt','fast','vib','wx'],names=['Sprache / Language','Stimmen','Zielhilfe','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter'];
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],guide:['Aus','An'],fsm:['Gestochen scharf','Bildschirm füllen']};
+  const keys=['lang','voice','guide','mus','sfx','amb','txt','fast','vib','wx','fsm'],names=['Sprache / Language','Stimmen','Zielhilfe','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Vollbild-Bild'];
   if(S&&mode!=='title'){keys.push('diff');names.push('Schwierigkeit');L.diff=DIFF}
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):OPT[k];
   const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Vollbild',dis:!document.fullscreenEnabled},{l:'Fertig'}]);
   while(true){
-  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
+  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='fsm')fitFS();if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
   if(r===keys.length){await exportSave();continue}
   if(r===keys.length+1){await importSave();continue}
   if(r===keys.length+2){toggleFS();continue}

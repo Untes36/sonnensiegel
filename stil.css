@@ -189,6 +189,9 @@ body.fs header,body.fs .help,body.fs .pad{display:none!important}
 body.fs .shell{max-width:none;margin:0;padding:0;background:#000;border-radius:0;box-shadow:none;height:100vh;display:flex;align-items:center;justify-content:center}
 body.fs .screen{width:min(100vw,calc(100vh*4/3));border:0;border-radius:0;box-shadow:none}
 #fsb[hidden]{display:none}
+body.pcfs #ui{font-size:2.6cqw}body.pcfs #screen .goalc{font-size:2cqw}
+body.fs.ips .shell{display:block}
+body.fs.ips .screen{position:fixed;left:var(--fsx);top:var(--fsy);width:var(--fsw);aspect-ratio:auto;height:calc(var(--fsw)*.75)}
 @media(prefers-reduced-motion:reduce){.dlg i,.menu,.card,.panel,.toast,.eqp,.choice,.menu button.on::before{animation:none}}
 /* Titelbildschirm: Schriftzug frei über dem Bild, Menü als eigenes Fenster */
 .card.ttl{top:4%;transform:translateX(-50%);width:94%;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:ttlin .9s ease-out}

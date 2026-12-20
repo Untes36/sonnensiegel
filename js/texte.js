@@ -76,3 +76,5 @@ function trAll(){
 }
 new MutationObserver(ms=>{if(!isEN())return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
+
+Object.assign(I18N_D,{"Vollbild-Bild":"Fullscreen picture","Gestochen scharf":"Pixel-perfect","Bildschirm füllen":"Fill screen"});
