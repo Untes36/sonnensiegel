@@ -1049,6 +1049,9 @@ async function talkWaescherin(){
     save();return}
   await say('Wäscherin Ute',S.flags.kreisHilfe?'Hedda hat von Euch erzählt. Ein Ritter, der wegsieht. Ihr glaubt nicht, wie selten das ist.':'Im Nebelwald gibt es einen Garten. Mehr sage ich nicht.');
 }
+const PREDIGER_MAX=4;
+const nachtNr=()=>Math.floor((S.clk||0)/DAYN);
+const predigerDa=()=>isNight()&&S.chap>=2&&!S.flags.route&&(S.flags.predigK||0)<PREDIGER_MAX&&S.flags.predigN!==nachtNr();
 async function talkPrediger(){
   const f=S.flags;
   await Nar('In einer dunklen Gasse steht eine Gestalt in schwarz-violetter Kutte. Auf ihrer Brust glimmt ein rotes Auge.');
@@ -1059,13 +1062,21 @@ async function talkPrediger(){
     await say('Ignacius','Der Kreis will Frieden mit ihr. Wir wollen, dass sie die Sonne frisst. Sie hat lange genug gebrannt.');
     if(has('cassian'))await say('Cassian','Kael, das ist der Anführer dieser Kultisten! Wir müssen ihn fassen!')}
   const r=await ask('Ignacius hält Kael eine schwarze Hand hin.',['Zuhören','Ihn angreifen','Gehen']);
+  if(r===2)return;
+  const n=(f.predigK||0)+1,last=n>=PREDIGER_MAX;
   if(r===0){addRuf('kontakt_daemmerung',1);
     await say('Ignacius','Euer Siegel hat Risse. Ich sehe es. Wenn es bricht, kommt zu uns. Wir zeigen Euch, was wirklich in der Dunkelheit wartet.');
-    if(has('lyra'))await Ly('Kael. Das gefällt mir nicht. Gar nicht.');save()}
-  else if(r===1){
-    await say('Ignacius','Wie schade. Kinder der Nacht, zu mir!');
-    const res=await battle(['kultist','kultistin','kultist'],{intro:'Die Letzte Dämmerung greift an!'});
-    if(res==='win'){addRuf('ruf_orden',1);await Nar('Als die Kultisten fallen, ist Ignacius fort. Nur ein Geruch nach verbranntem Glas bleibt.');save()}}
+    if(has('lyra'))await Ly('Kael. Das gefällt mir nicht. Gar nicht.');
+    f.predigK=n;f.predigN=nachtNr();
+    await Nar(last?'Ignacius nickt Kael zu und tritt in die Dunkelheit. Diesmal hört man keine Schritte mehr. Er wird nicht wiederkommen.':'Ignacius tritt zurück in die Dunkelheit. Die Gasse ist leer.');save()}
+  else{
+    await say('Ignacius',n===1?'Wie schade. Kinder der Nacht, zu mir!':last?'Genug. Wenn ich falle, steht die Nacht trotzdem auf. Kinder, ein letztes Mal!':'Schon wieder, Ritter? Die Nacht hat Geduld. Kinder, zu mir!');
+    const foes=['kultist','kultistin','kultist'];if(n>=2)foes.push('schatten');if(last)foes[3]='schattenhund';
+    const res=await battle(foes,{intro:'Die Letzte Dämmerung greift an!'});
+    if(res==='win'){addRuf('ruf_orden',1);f.predigK=n;f.predigN=nachtNr();
+      await Nar(last?'Als die Kultisten fallen, zerspringt Ignacius’ schwarzes Glas am Boden. Er selbst ist fort. Diesmal für immer.':'Als die Kultisten fallen, ist Ignacius fort. Nur ein Geruch nach verbranntem Glas bleibt.');
+      if(last){S.items.aether=(S.items.aether||0)+2;toast('2 Äther gefunden')}
+      save()}}
 }
 async function talkKnappe(){
   if(S.flags.route)return say('Knappe Tobi','Halt! Ich... ich darf Euch nicht durchlassen. Bitte zwingt mich nicht.');

@@ -524,7 +524,7 @@ function ents0(){
       !f.route&&{id:'ausrufer',x:9,y:7,look:'ausrufer',talk:talkAusrufer},{id:'em1',x:11,y:3,emblem:'orden'},{id:'em2',x:16,y:3,emblem:'orden'},
       {id:'clara',x:10,y:5,look:'nonne',talk:talkNovizin},
       {id:'ute',x:7,y:13,look:'baeuerin',talk:talkWaescherin},
-      isNight()&&S.chap>=2&&!f.route&&{id:'praed',x:2,y:9,look:'praediger',talk:talkPrediger},
+      predigerDa()&&{id:'praed',x:2,y:9,look:'praediger',talk:talkPrediger},
       {id:'s1',x:7,y:9,look:'siedler',talk:talkSiedler},
       {id:'s2',x:20,y:10,look:'siedlerin',talk:talkSiedlerin},
       {id:'skind',x:16,y:11,look:'kind',talk:()=>say('Junge','Mama sagt, in Weidenau bekomme ich ein eigenes Zimmer! Mit einem Fenster und einem Holzpferd, das schon da ist!')},
