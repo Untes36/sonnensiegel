@@ -213,7 +213,10 @@ const TALKS={
   async()=>{await say('Cassian','Lyra und Brann sehen Euch manchmal so an. Als würden sie auf etwas warten.');await K('Sie haben nicht gesehen, was ich sehe.');
    await say('Cassian','Dann sehen wir es eben zu zweit. Einer allein kann sich irren. Zwei nicht.')},
   async()=>{await say('Cassian','Mein Vater war Stallmeister. Er hat gesagt, ein Mann ist nur so viel wert wie sein Eid.');await K('Und dein Eid?');
-   await say('Cassian','Gilt dem König. Und dem Licht. Und seit dem Grenzweg auch Euch, Kael. Was auch kommt.')}],
+   await say('Cassian','Gilt dem König. Und dem Licht. Und seit dem Grenzweg auch Euch, Kael. Was auch kommt.')},
+  async()=>{await say('Cassian','Feldherr Magnus hat mich ausgebildet. Er sagte immer: Ein Siegelträger, der zweifelt, ist schon tot.');await K('Und was denkst du?');
+   await say('Cassian','Ich denke, er hat noch nie jemanden gehabt, der neben ihm sitzt, wenn er zweifelt.');
+   await say('Cassian','Wenn Ihr je zweifelt, Kael, dann sagt es mir. Ich laufe nicht weg. Auch nicht, wenn ich Euch nicht verstehe.')}],
  morla:[async()=>{await say('Morla','Weißt du, was das Schönste an einer Hexe ist? Niemand erwartet, dass sie nett ist.');await K('Bist du denn nett?');
    await say('Morla','Ich koche Haferbrei für Leute, die sich vor deinem Orden verstecken. Entscheide selbst.')},
   async()=>{await say('Morla','Meine Mutter war Hebamme. Sie hat den halben Süden auf die Welt geholt. Dann nannte der Orden sie Hexe.');
@@ -339,7 +342,7 @@ const BOND_GAP=4;
 async function campTalk(){
   S.bond=S.bond||{};
   if(await pqStart())return;
-  const c=S.party.filter(m=>TALKS[m.id]&&(S.bond[m.id]||0)<3).sort((a,b)=>(S.bond[a.id]||0)-(S.bond[b.id]||0));
+  const c=S.party.filter(m=>TALKS[m.id]&&(S.bond[m.id]||0)<TALKS[m.id].length).sort((a,b)=>(S.bond[a.id]||0)-(S.bond[b.id]||0));
   if(!c.length)return;
   // Ein neues Gespräch gibt es erst nach ein paar gewonnenen Kämpfen, nicht bei jedem Rasten
   const left=BOND_GAP-((S.bw||0)-(S.bondW??-BOND_GAP));
@@ -348,8 +351,10 @@ async function campTalk(){
   await Nar(`${m.n} setzt sich zu Kael ans Feuer.`);
   await TALKS[m.id][i]();
   S.bond[m.id]=i+1;S.bondW=S.bw||0;
-  if(i+1>=3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ganz. Neue Technik: ${SK[BOND[m.id]].n}!`)}
-  else toast(`Vertrauen · ${m.n} ${i+1}/3`);
+  const mx=TALKS[m.id].length;
+  if(i+1===3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ${mx>3?'tief':'ganz'}. Neue Technik: ${SK[BOND[m.id]].n}!`)}
+  if(i+1===mx&&mx>3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ganz. Was auch kommt, er bleibt.`)}
+  else if(i+1!==3)toast(`Vertrauen · ${m.n} ${i+1}/${mx}`);
   save();
 }
 // Anschlagbrett in Aurenhall: Aufträge des Ordens
@@ -1429,7 +1434,7 @@ async function finale(){
 }
 // Ab so vielen Rissen bleibt Cassian bei Kael, wenn das Siegel fällt
 const CASSIAN_RISSE=7;
-const CASSIAN_VERTRAUEN=3;
+const CASSIAN_VERTRAUEN=4;
 async function cassianEntscheidet(rc){
   if(!has('cassian'))return;
   const risse=rc+ruf('ruf_kreis')*2>=CASSIAN_RISSE,vertrauen=((S.bond&&S.bond.cassian)||0)>=CASSIAN_VERTRAUEN;
