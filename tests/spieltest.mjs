@@ -65,9 +65,21 @@ function haken(html) {
 }
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 let aktuellesHtml = () => haken(fs.readFileSync(path.join(REPO, 'index.html'), 'utf8'));
+// Bei alten Versionen kommen auch js/ und stil.css aus der Git-Geschichte (seit v38 ist das Spiel aufgeteilt)
+let ALT = null; const altCache = new Map();
+function altDatei(p) {
+  const k = ALT + ':' + p; if (altCache.has(k)) return altCache.get(k);
+  let b = null; try { b = execSync(`git show ${ALT}:${p}`, { cwd: REPO, maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { }
+  altCache.set(k, b); return b;
+}
 const server = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]);
   if (p === '/' || p === '/index.html') { r.writeHead(200, { 'content-type': 'text/html' }); r.end(aktuellesHtml()); return; }
+  if (ALT && /^\/(js\/[a-z]+\.js|stil\.css)$/.test(p)) {
+    const b = altDatei(p.slice(1)); if (!b) { r.writeHead(404); r.end(); return; }
+    let t = b.toString(); if (p.startsWith('/js/') && t.includes(EINSTIEG)) t = haken(t);
+    r.writeHead(200, { 'content-type': TYP[path.extname(p)] }); r.end(t); return;
+  }
   const f = path.join(REPO, p);
   if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   if (f.endsWith('.js') && path.dirname(f) === path.join(REPO, 'js')) { const t = fs.readFileSync(f, 'utf8'); if (t.includes(EINSTIEG)) { r.writeHead(200, { 'content-type': TYP['.js'] }); r.end(haken(t)); return; } }
@@ -190,7 +202,7 @@ async function textpruefung() {
 }
 
 // ---------- 2.–4. Durchspielen, Speichern/Laden, Menüs ----------
-const MENUE = ['Ziele', 'Karte', 'Status', 'Aufstellung', 'Ausrüstung', 'Gegenstände', 'Erinnerungen', 'Bestiarium', 'Erfolge', 'Reisen', 'Speichern', 'Laden', 'Einstellungen'];
+const MENUE = ['Ziele', 'Karte', 'Status', 'Aufstellung', 'Ausrüstung', 'Gegenstände', 'Erinnerungen', 'Tagebuch', 'Bestiarium', 'Erfolge', 'Reisen', 'Speichern', 'Laden', 'Einstellungen'];
 async function menuesOeffnen(page, label, sprache) {
   const erg = [];
   for (let i = 0; i < MENUE.length; i++) {
@@ -259,6 +271,7 @@ async function lauf(L) {
   const r = await botSpielt(page, label, rest(), sprache, st => st.chap >= 3 && st.mode === 'walk' && !st.stack && !st.busy);
   B.laeufe.push({ label: label + ' (bis Kapitel 3)', ...r });
   if (!r.ende) {
+    if (!STAND3) { STAND3 = await ev(page, 'JSON.stringify(S)'); log(label, 'Spielstand in Kapitel 3 für die Weichen gemerkt'); }
     await menuesOeffnen(page, label, sprache);
     await speichernLaden(page, ctx, label, sprache);
     if (L.vorgabe) await ev(page, `__R.vorgabe=${JSON.stringify(L.vorgabe)};0`);
@@ -270,8 +283,59 @@ async function lauf(L) {
   await ctx.close();
 }
 
-// ---------- 5. Alte Spielstände ----------
-const ALTE = String(ARG.alt || '0ab3d41,8da7f6f,401c00c,85bdb65,b713c04,81c3c13').split(',');
+// ---------- 5. Weichen: alle Enden, Bünde und Tarek-Wege ----------
+// Ausgangspunkt ist der Spielstand aus Kapitel 3 (aus lauf-de oder aus der Datei tests/stand-kap3.json).
+// Für jede Weiche werden Bund, Ruf, Risse und Tarek-Begegnungen gesetzt, dann spielt der Bot bis zum Ende.
+let STAND3 = null;
+const RISSE12 = ['vogel', 'puppe', 'seite', 'brot', 'logbuch', 'brief', 'urkunde', 'buch', 'kette', 'muschel', 'karte', 'gebet'];
+const TAREK = { freund: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 3, tarekB: 0 }, feind: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 0, tarekB: 3 } };
+const NEUTRAL = [['bietet Kael an|offers Kael a place', 1], ['gehört zum|belongs to the', 1]];
+const WEICHEN = [
+  { name: 'licht-orden', ende: 'licht', bund: 'orden', ruf: { ruf_orden: 3 }, risse: 2, tarek: 'feind', wahl: [] },
+  { name: 'licht-daemmerung', ende: 'licht', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 0, tarek: 'freund', wahl: [] },
+  { name: 'wahrheit-neutral', ende: 'wahrheit', bund: '', ruf: {}, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 0]] },
+  { name: 'urteil-kreis-tarek-hilft', ende: 'urteil', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1], ['gesprungen auf dem Altar|cracked upon the altar', 0]] },
+  { name: 'urteil-daemmerung-tarek-feind', ende: 'urteil', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1]] },
+  { name: 'urteil-orden-tarek-feind', ende: 'urteil', bund: 'orden', ruf: { ruf_orden: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1]] },
+  { name: 'wandel-neutral-tarek-hilft', ende: 'wandel', bund: '', ruf: {}, boot: 2, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
+  { name: 'wandel-kreis-en', sprache: 'en', ende: 'wandel', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
+];
+B.weichen = [];
+async function weiche(W) {
+  const label = 'weiche-' + W.name, sprache = W.sprache || 'de';
+  const st = JSON.parse(STAND3);
+  Object.assign(st.flags, { bund: W.bund, ruf_orden: 0, ruf_kreis: 0, kontakt_daemmerung: 0, ...W.ruf, ...TAREK[W.tarek] });
+  if (W.boot) st.flags.boot = W.boot;
+  st.riss = RISSE12.slice(0, W.risse);
+  const f0 = B.fehler.length;
+  const { page, ctx } = await neueSeite(sprache, label, { 'sonnensiegel-v1': JSON.stringify(st) });
+  await warteAuf(page, "mode==='title'&&stack.length>0");
+  await taste(page, 'ArrowDown'); await taste(page, 'Enter');
+  const ok = await warteAuf(page, "mode==='walk'&&!!S");
+  let erg = { name: W.name, erwartet: W.ende };
+  if (ok) {
+    await ev(page, `__R.vorgabe=${JSON.stringify([...W.wahl, ...NEUTRAL])};run(bundFolgen);0`);
+    const r = await botSpielt(page, label, Math.max(MINUTEN, 12) * 60000, sprache);
+    const end = await ev(page, "JSON.stringify({bund:S.flags.bund||'',magnus:!!S.flags.magnus,tarekHilft:tarekHilft(),cassian:S.flags.cassianTreue,gruppe:S.party.map(m=>m.id)})").catch(() => '{}');
+    erg = { ...erg, ende: r.ende || '—', karten: r.karten.length, niederlagen: r.niederlagen, hilfe: r.hilfe, ...JSON.parse(end), sekunden: r.sekunden };
+  } else erg.ende = 'nicht geladen';
+  erg.ok = erg.ende === W.ende;
+  erg.fehler = B.fehler.length - f0;
+  B.weichen.push(erg);
+  log(label, erg.ok ? 'richtiges Ende' : 'FALSCHES Ende', erg.ende);
+  await ctx.close();
+}
+async function weichenTesten() {
+  if (!STAND3) { const f = path.join(HIER, 'stand-kap3.json'); if (fs.existsSync(f)) STAND3 = fs.readFileSync(f, 'utf8'); }
+  if (!STAND3) { B.ungetestet.push('Weichen (kein Spielstand aus Kapitel 3)'); return; }
+  fs.writeFileSync(path.join(OUT, 'stand-kap3.json'), STAND3);
+  const liste = WEICHEN.filter(W => !ARG.weichen || String(ARG.weichen).split(',').includes(W.name));
+  const n = +(ARG.parallel || 2);
+  for (let i = 0; i < liste.length; i += n) await Promise.all(liste.slice(i, i + n).map(weiche));
+}
+
+// ---------- 6. Alte Spielstände ----------
+const ALTE = String(ARG.alt || '0ab3d41,8da7f6f,401c00c,85bdb65,b713c04,81c3c13,b574f5e,a2abb34').split(',');
 async function alteStaende() {
   for (const c of ALTE) {
     let alt; try { alt = execSync(`git show ${c}:index.html`, { cwd: REPO, maxBuffer: 1 << 26 }).toString(); } catch { B.alt.push({ version: c, ergebnis: 'Version nicht gefunden' }); continue; }
@@ -279,7 +343,7 @@ async function alteStaende() {
     const label = 'alt-' + c;
     log('Alte Version', c, titel);
     // a) in der alten Version spielen
-    aktuellesHtml = () => haken(alt);
+    aktuellesHtml = () => haken(alt); ALT = c;
     const f0 = B.fehler.length;
     const { page, ctx } = await neueSeite('de', label + '-alte-version');
     await sleep(800);
@@ -292,7 +356,7 @@ async function alteStaende() {
     const saves = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /^(sonnensiegel-(v1|s\d)|sunseal-meta)$/.test(k)).map(k => [k, localStorage.getItem(k)])));
     B.fehler.splice(f0); // Fehler der alten Version interessieren nicht
     await ctx.close();
-    aktuellesHtml = () => haken(fs.readFileSync(path.join(REPO, 'index.html'), 'utf8'));
+    aktuellesHtml = () => haken(fs.readFileSync(path.join(REPO, 'index.html'), 'utf8')); ALT = null;
     if (!saves['sonnensiegel-v1']) { B.alt.push({ version: c, titel, ergebnis: 'alte Version hat keinen Spielstand erzeugt' }); continue; }
     // b) in der aktuellen Version laden und weiterspielen
     const f1 = B.fehler.length;
@@ -313,6 +377,7 @@ const start = Date.now();
 try {
   await textpruefung();
   for (const L of LAEUFE) if (SPRACHEN.includes(L.sprache) && (!ARG.laeufe || String(ARG.laeufe).split(',').includes(L.name))) await lauf(L);
+  if (!ARG['ohne-weichen']) await weichenTesten(); else B.ungetestet.push('Weichen (mit --ohne-weichen abgeschaltet)');
   if (!ARG['ohne-alt']) await alteStaende(); else B.ungetestet.push('Alte Spielstände (mit --ohne-alt abgeschaltet)');
 } catch (e) { B.fehler.push({ wo: 'Testablauf', art: 'Test selbst', text: String(e.stack || e).slice(0, 800) }); console.error(e); }
 await browser.close(); server.close();
@@ -331,6 +396,9 @@ for (const s of B.speichern) md.push(`- Speichern/Laden (${s.label}): Platz 1 ${
 for (const a of B.alt) md.push(`- Alter Spielstand ${a.version} (${a.titel || ''}): ${a.ergebnis}${a.fehler ? `, ${a.fehler} Fehler` : ''}`);
 md.push('', '## Wie weit der Bot kam', '');
 for (const l of B.laeufe) md.push(`- **${l.label}**: ${l.sekunden} s, Kapitel ${l.stand?.chap ?? '?'}, Karte ${l.stand?.map ?? '?'}, Ziel „${l.stand?.goal ?? ''}“, Gruppe ${l.stand?.lv ?? ''}${l.ende ? `; **Ende erreicht** (bisher gesehene Enden: ${l.ende})` : ''}; besuchte Karten: ${l.karten.join(', ')}; Niederlagen: ${l.niederlagen}${l.hilfe.length ? '; Hilfe: ' + l.hilfe.join(', ') : ''}`);
+md.push('', '## Weichen: Enden, Bünde, Tarek', '');
+if (!B.weichen.length) md.push('Nicht getestet.');
+for (const w of B.weichen) md.push(`- ${w.ok ? '✓' : '✗'} **${w.name}**: erwartet „${w.erwartet}“, erreicht „${w.ende}“; Bund ${w.bund || 'neutral'}; Tarek ${w.tarekHilft ? 'hilft' : 'nicht auf Kaels Seite'}; Magnus ${w.magnus ? 'besiegt' : '—'}; Gruppe am Ende: ${(w.gruppe || []).join(', ')}; ${w.sekunden || 0} s${w.hilfe && w.hilfe.length ? '; Hilfe: ' + w.hilfe.join(', ') : ''}${w.fehler ? `; **${w.fehler} Fehler**` : ''}`);
 md.push('', '## Menüs', '');
 for (const m of B.menues) md.push(`- ${m.label}: ` + m.erg.map(([a, b]) => `${a} ${b}`).join(' · '));
 md.push('', '## JavaScript-Fehler', '');
@@ -345,4 +413,4 @@ if (B.ungetestet.length) md.push('', '## Nicht getestet', '', ...B.ungetestet.ma
 fs.writeFileSync(path.join(OUT, 'bericht.md'), md.join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, 'bericht.json'), JSON.stringify({ ...B, deutschLaufzeit: [...B.deutschLaufzeit].map(([t, w]) => ({ t, wo: [...w] })) }, null, 1));
 log('Bericht:', path.join(OUT, 'bericht.md'));
-process.exit(fehlerGruppen.size ? 1 : 0);
+process.exit(fehlerGruppen.size || B.weichen.some(w => !w.ok) ? 1 : 0);

@@ -10,6 +10,7 @@ function flick(id){
 /* ---------- Zielhilfe: Hinweiszeile und Pfeil zum nächsten Ziel ---------- */
 function goalTgt(){
   const f=S.flags;
+  if(S.rb)return rbGoal();
   if(f.final&&!f.route)return null;
   if(f.route)return{map:'dom',id:'aurel',t:'Ziel: Aurelian in der Kathedrale von Aurenhall'};
   if(f.endB)return{map:'klamm',t:'Ziel: Mit Lyra sprechen, dann zum Höhlenausgang'};
@@ -83,7 +84,7 @@ function drawWalk(){
     if(e.player){
       const st=P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=P.moving&&st===0?-1:0,px_=Math.round(P.px-ox),py_=Math.round(P.py-oy);
       gshadow(px_,py_);
-      fig({...lookOf(S.party[0]),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1});
+      fig({...(S.rb?rbLook():lookOf(S.party[0])),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1});
       continue;
     }
     const sx=e.x*T-ox,sy=e.y*T-oy;
@@ -115,6 +116,10 @@ function drawWalk(){
     if(e.gate){g.fillStyle='#1a1a20';g.fillRect(sx,sy,16,16);g.fillStyle='#8a8a96';for(let i=1;i<16;i+=4)g.fillRect(sx+i,sy,2,16);g.fillRect(sx,sy+3,16,2);g.fillRect(sx,sy+11,16,2);continue}
     if(e.sign){g.fillStyle='#3a2414';g.fillRect(sx+7,sy+8,2,8);g.fillStyle='#1a1020';g.fillRect(sx+2,sy+2,12,8);g.fillStyle=e.stone?'#8a8a90':'#8a5a2a';g.fillRect(sx+3,sy+3,10,6);g.fillStyle=e.stone?'#5a5a60':'#5b3a22';g.fillRect(sx+5,sy+5,6,1);g.fillRect(sx+5,sy+7,4,1);continue}
     if(e.board){g.fillStyle='#3a2414';g.fillRect(sx+3,sy+9,2,7);g.fillRect(sx+11,sy+9,2,7);g.fillStyle='#1a1020';g.fillRect(sx,sy,16,11);g.fillStyle='#8a5a2a';g.fillRect(sx+1,sy+1,14,9);g.fillStyle='#5b3a22';g.fillRect(sx+1,sy+1,14,1);g.fillStyle='#f4e8c0';g.fillRect(sx+2,sy+3,5,5);g.fillRect(sx+9,sy+2,4,4);g.fillStyle='#e0cfa0';g.fillRect(sx+8,sy+7,6,2);g.fillStyle='#c03030';g.fillRect(sx+4,sy+3,1,1);g.fillRect(sx+11,sy+2,1,1);continue}
+    if(e.dummy){// Strohpuppe für die Rückblende
+      g.fillStyle='#1a1020';g.fillRect(sx+7,sy+2,3,14);g.fillRect(sx+3,sy+4,11,3);g.fillStyle='#6a4a2a';g.fillRect(sx+8,sy+3,1,13);g.fillRect(sx+4,sy+5,9,1);
+      g.fillStyle='#1a1020';g.fillRect(sx+4,sy-6,9,11);g.fillStyle='#d8b860';g.fillRect(sx+5,sy-5,7,9);g.fillStyle='#b89840';g.fillRect(sx+5,sy+1,7,1);g.fillRect(sx+6,sy-3,1,7);
+      g.fillStyle='#2a2020';g.fillRect(sx+6,sy-3,1,1);g.fillRect(sx+9,sy-3,1,1);g.fillRect(sx+7,sy,3,1);continue}
     if(e.chest){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+5,12,10);g.fillStyle='#8a5a2a';g.fillRect(sx+3,sy+6,10,8);g.fillStyle='#e0a92c';g.fillRect(sx+3,sy+9,10,1);g.fillRect(sx+7,sy+8,2,3);continue}
     if(e.fire){const k=Math.floor(now/120)%3;g.fillStyle='#5b3a22';g.fillRect(sx+3,sy+12,10,2);g.fillStyle='#ff8a2a';g.fillRect(sx+5,sy+6+k,6,6-k);g.fillStyle='#ffe07a';g.fillRect(sx+7,sy+9,2,3);continue}
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];

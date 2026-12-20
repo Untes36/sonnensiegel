@@ -229,3 +229,23 @@ body.fs .shell{border:0}body.fs .shell::before,body.fs .shell::after{display:non
 .bp .lv.hi{color:#ff7a6a;opacity:1}
 .bp .pr{grid-template-columns:5.8em 1fr 3em;gap:.5em}
 .sealm small.bund{font-size:.8em;opacity:.85}
+/* Rückblenden: alte, warme Farben; die letzte Nacht dunkler */
+body.rb #cv{filter:sepia(.75) saturate(.8) contrast(1.05) brightness(.96)}
+body.rb.rbn #cv{filter:sepia(.6) saturate(.6) brightness(.78) contrast(1.08) hue-rotate(-12deg)}
+/* Tagebuch */
+.tbm{min-width:42%}
+.tbs .tbk{opacity:.65;font-size:.8em;margin:-.2em 0 .5em}
+.tbs .tbt{line-height:1.45;font-style:italic}
+.tbs .rand{margin:.8em 0 0 1.2em;padding:.35em .6em;border-left:.18em solid #c8a050;color:#f0d890;font-size:.92em;transform:rotate(-1.2deg);background:#ffffff0c}
+.tbs .rand::before{content:'✎ ';opacity:.8}
+/* Speicherstand-Vorschau */
+.svl{display:flex;flex-direction:column;gap:.4em;cursor:default;bottom:auto;max-height:92%}
+.svl .menu{position:static;box-shadow:none;animation:none;width:auto;transform:none;max-height:none;overflow:visible}
+.svl .menu button{flex-wrap:wrap;gap:0 1em}.svl .menu button em{font-size:.85em;margin-left:auto}
+.svv{min-height:6.2em}
+.svv p{margin:0 0 .15em}.svv .svk{color:var(--gold);font-weight:bold}
+.svv .svr{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:.9em;opacity:.9}
+.svp{display:flex;flex-wrap:wrap;gap:.3em .7em;margin-top:.3em}
+.svm{display:flex;flex-direction:column;align-items:center;font-size:.75em;line-height:1.15}
+.svm img{width:3.2em;image-rendering:pixelated;border-radius:.35em;background:radial-gradient(circle at 50% 35%,#4a3a7a,#17112e 75%)}
+.svm small{opacity:.75}

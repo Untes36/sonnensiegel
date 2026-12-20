@@ -333,7 +333,7 @@ const PQ={
 async function pqStart(){
   S.pq=S.pq||{};
   const m=S.party.find(x=>PQ[x.id]&&!S.pq[x.id]&&(S.bond||{})[x.id]>=3);if(!m)return false;
-  await Nar(`${m.n} setzt sich zu Kael ans Feuer. Sie wirkt ernster als sonst.`.replace('Sie wirkt',m.id==='brann'?'Er wirkt':'Sie wirkt'));
+  await Nar(`${m.n} setzt sich zu Kael ans Feuer. Sie wirkt ernster als sonst.`.replace('Sie wirkt',['brann','cassian'].includes(m.id)?'Er wirkt':'Sie wirkt'));
   await PQ[m.id].start();
   S.pq[m.id]=1;sfx('lvl');await Nar(`Neue Begleiterquest: „${PQ[m.id].t}“ (${PQ[m.id].where}).`);save();return true;
 }
@@ -565,6 +565,7 @@ async function campfire(){
   await Nar(ok?'Die Gruppe ist erholt. Spielstand gespeichert.':'Die Gruppe ist erholt. Speichern ist in diesem Browser nicht möglich.');
   if(ok&&await ask('Zusätzlich in einen festen Speicherplatz schreiben?',['Nein, weiter','Platz wählen'])===1)await saveMenu();
   await campTalk();
+  const rb=rbNext();if(rb&&mode==='walk')await rbFrage(rb);
 }
 async function chest(id,k,n){S.flags[id]=1;
   if(S.ng>0&&Math.random()<.35){const g=rzRoll(null);if(g)return rzGive(g)}
@@ -1438,7 +1439,7 @@ async function tarekKessel(){
   f.tarek2=1;
   await tSay('Genug... Ich wollte nur sehen, ob du noch denkst. Oder nur noch gehorchst.');
   const r=await ask('Die Klinge liegt am Boden. Er wehrt sich nicht.',['Verschonen','Zuschlagen']);
-  if(r===0){f.tarekG=(f.tarekG||0)+1;await K('Geh. Bevor ich es mir anders überlege.');await tSay('Danke. Das vergesse ich nicht.')}
+  if(r===0){f.tarekG=(f.tarekG||0)+1;await K('Geh. Bevor ich es mir anders überlege.');await tSay('Danke. Das vergesse ich nicht.');if(!f.tq)await tarekBitte()}
   else{f.tarekB=(f.tarekB||0)+1;await Nar('Kaels Klinge fährt herab. Doch da ist nur Asche. Er ist fort, und an der Mauer klebt Blut.')}
   save();
 }
@@ -1462,6 +1463,7 @@ async function bossMagnus(){
   await K('Wer bist du?');
   await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
   await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
+  if((S.rbSeen||[]).includes(4))await K('...Der rote Mantel. Am Tor der Kathedrale. Das warst du.');
   await say('Feldherr Magnus','Ein Ritter des Königs hat keine Kinder. Nur Erben. Ich habe dich zum Orden gegeben, damit du stark wirst.');
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
   else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');
@@ -1600,6 +1602,7 @@ function goalHTML(){
     if(S.memo.includes('brief')&&!f.maraBrief)side.push('Bring Mara in der Sonnenburg den Brief ihres Sohnes.');
     if(!has('sigrun'))side.push('Sigrun wartet vielleicht noch in Aurenhall.');
   }
+  if(f.tq===1&&!f.endB)side.push('Tareks Bitte: Drei Heiltränke zur Familie am Bootshaus in der Möwenbucht bringen.');
   for(const id in PQ)if(S.pq&&S.pq[id]===1)side.push(`Begleiterquest „${PQ[id].t}“: ${PQ[id].where}.`+(has(id)?'':` ${PQN[id]} muss in der Gruppe sein.`));
   return `<h3>Hauptziel</h3><p>${esc(gT(main))}</p>`+(side.length?`<h3>Nebenziele</h3>`+side.map(x=>`<p>• ${esc(gT(x))}</p>`).join(''):'');
 }
@@ -1829,7 +1832,8 @@ const WMN={kerker:'Kerker',wacht:'Wachturm',garten:'Kräutergarten',archiv:'Arch
 function wmLinks(){const L=[];for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&a<b&&!L.some(([x,y])=>x===a&&y===b))L.push([a,b])}
   for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&b<a&&!L.some(([x,y])=>x===b&&y===a))L.push([b,a])}return L}
 async function worldMap(){
-  const vis=new Set([S.map,...(S.vis||[])]);const here=S.map==='turm'?'pass':S.map;const gt=goalTgt();const goal=gt&&gt.map;
+  if(S.rb)return toast('In einer Erinnerung gibt es keine Karte');
+  const vis=new Set([S.map,...(S.vis||[])]);const here={turm:'pass',thron:'stadt'}[S.map]||S.map;const gt=goalTgt();const goal=gt&&gt.map;
   const pr=info(`<h3>${gT('Weltkarte')}</h3><canvas class="wmap" width="380" height="215" style="display:block;width:100%;height:16em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas><p class="hint" style="margin:.2em 0 0;font-size:.8em">${gT('Rot: hier bist du')} · ${gT('Stern: nächstes Ziel')}</p>`);
   const c=UI.querySelector('canvas.wmap');
   if(c){const x=c.getContext('2d');
@@ -1842,7 +1846,8 @@ async function worldMap(){
     for(const k in WM){if(!known(k)&&!near(k))continue;const [px,py]=WM[k],cur=k===here;
       x.fillStyle='#2a1a10';x.fillRect(px-5,py-5,10,10);x.fillStyle=cur?'#ff4a6a':known(k)?'#f4ecd8':'#a8987a';x.fillRect(px-4,py-4,8,8);
       if(k===goal){x.fillStyle='#e0a92c';x.beginPath();for(let i=0;i<10;i++){const r=i%2?3:8,a=-Math.PI/2+i*Math.PI/5;x.lineTo(px+12+Math.cos(a)*r,py-8+Math.sin(a)*r)}x.closePath();x.fill();x.strokeStyle='#5a3e22';x.lineWidth=1;x.stroke()}
-      const n=known(k)?tr(WMN[k]||MAPS[k].name):'???';x.fillStyle='#2a1a10';x.fillText(n,px,py+15)}
+      // Namen gut lesbar, auch wenn die Karte auf dem Handy klein ist: fette Schrift mit hellem Rand
+      const n=known(k)?tr(WMN[k]||MAPS[k].name):'???';x.font=known(k)?'bold 11px sans-serif':'9px sans-serif';x.lineJoin='round';x.lineWidth=3;x.strokeStyle='#f4ecd8';x.strokeText(n,px,py+17);x.fillStyle=known(k)?'#2a1a10':'#6a5a3a';x.fillText(n,px,py+17)}
   }
   await pr;
 }
@@ -2025,7 +2030,8 @@ function goalBox(){
 }
 async function mainMenu(){
   while(true){
-    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
+    if(S.rb){toast('In einer Erinnerung gibt es kein Menü');return}
+    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
     const gb=goalBox();const sb=sealBox();
     const r=await menu(L.map(l=>({l})),{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
     if(gb)gb.remove();if(sb)sb.remove();
@@ -2038,6 +2044,7 @@ async function mainMenu(){
     if(k==='Ausrüstung')await equipMenu();
     if(k==='Gegenstände')await itemMenu();
     if(k==='Erinnerungen')await memoMenu();
+    if(k==='Tagebuch')await tagebuchMenu();
     if(k==='Bestiarium')await besMenu();
     if(k==='Erfolge'){achCheck();await info(achHTML())}
     if(k==='Reisen'&&await travelMenu())return;
@@ -2110,13 +2117,13 @@ async function importSave(){
   location.reload();
 }
 async function saveMenu(){
-  const it=svItems(false),r=await menu(it,{cls:'center saves',title:'Speichern – welcher Platz?'});
+  const{it,r}=await svMenu(false,'Speichern – welcher Platz?');
   if(r<0)return;
   if(it[r].st&&await ask(`Platz ${r+1} überschreiben?`,['Überschreiben','Abbrechen'])!==0)return;
   await say('',saveSlot(r+1)?`In Platz ${r+1} gespeichert.`:'Speichern ist in diesem Browser nicht möglich.');
 }
 async function loadMenu(inGame){
-  const it=svItems(true),r=await menu(it,{cls:'center saves',title:'Spielstand laden'});
+  const{it,r}=await svMenu(true,'Spielstand laden');
   if(r<0||!it[r].st)return false;
   if(inGame&&await ask('Diesen Spielstand laden? Nicht gespeicherter Fortschritt geht verloren.',['Laden','Abbrechen'])!==0)return false;
   await resume(it[r].st);return true;

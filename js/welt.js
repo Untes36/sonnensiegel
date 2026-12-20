@@ -3,9 +3,12 @@
 /* ---------- Spielstand ---------- */
 // Autospeicher (alter Schlüssel bleibt gültig) und drei feste Plätze
 const SAVEKEY='sonnensiegel-v1',SVK=i=>i?'sonnensiegel-s'+i:SAVEKEY,NSLOT=3;
-function wrSave(k){if(!S)return false;try{S.at=Date.now();localStorage.setItem(k,JSON.stringify(S));return true}catch(e){return false}}
+function wrSave(k){if(!S)return false;try{S.at=Date.now();
+  // Während einer Rückblende wird der Ort am Lagerfeuer gespeichert, nicht der Hof der Erinnerung
+  const o=S.rb&&S.rbRet?{...S,map:S.rbRet.map,x:S.rbRet.x,y:S.rbRet.y,dir:S.rbRet.dir,rb:0,rbF:null,rbRet:null}:S;
+  localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}
 function rdSave(k){try{const s=localStorage.getItem(k);const st=s?JSON.parse(s):null;return st&&st.party?st:null}catch(e){return null}}
-function save(){try{achCheck()}catch(e){}return wrSave(SAVEKEY)}
+function save(){try{achCheck()}catch(e){}try{if(typeof tbCheck==='function')tbCheck()}catch(e){}return wrSave(SAVEKEY)}
 function saveSlot(i){const ok=wrSave(SVK(i));save();return ok}
 function allSaves(){const a=[];for(let i=0;i<=NSLOT;i++){const st=rdSave(SVK(i));if(st)a.push({i,st})}return a}
 function loadSave(){let b=null;for(const x of allSaves())if(!b||(x.st.at||0)>(b.st.at||0))b=x;return b?b.st:null}
@@ -98,7 +101,7 @@ async function sealGlimpse(lk,text){
   if(!red){set(false);await sleep(80);set(true);await sleep(60)}
   set(false);await sleep(380);document.body.classList.remove('truth');d.remove();
 }
-function fixState(st){st.riss=st.riss||[];for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.fog){st.fog={};if(st.pt>0||st.chap>1)st.fogOld=1}if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
+function fixState(st){st.riss=st.riss||[];if(st.map==='rueck'||st.rb){const r=st.rbRet||{map:'burg',x:13,y:7,dir:0};st.map=r.map;st.x=r.x;st.y=r.y;st.dir=r.dir||0;st.rb=0;st.rbF=null;st.rbRet=null}if(typeof document!=='undefined')document.body.classList.remove('rb','rbn');for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.fog){st.fog={};if(st.pt>0||st.chap>1)st.fogOld=1}if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const ng=S&&S.ngLv;if(ng&&ng[id])lv=Math.max(lv,ng[id]);const m={id,n:BASE[id].n,lv,xp:0,eq:{...((S&&S.ngEq&&S.ngEq[id])||DEF_EQ[id])}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
 function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
@@ -708,7 +711,7 @@ function ents0(){
   }
   return[];
 }
-function ents(){const a=ents0();
+function ents(){if(S.map==='rueck')return S.rb?extraEnts():[];const a=ents0();a.push(...extraEnts());
   if(S.pq)for(const id in PQ){const q=PQ[id];if(q.map!==S.map)continue;
     if(S.pq[id]===1&&has(id))a.push({id:'pq_'+id,x:q.x,y:q.y,look:q.look,pq:1,talk:()=>pqRun(id)});
     if(id==='sigrun'&&S.pq[id]===2)a.push({id:'feuerS',x:q.x,y:q.y,fire:1,talk:campfire})}
