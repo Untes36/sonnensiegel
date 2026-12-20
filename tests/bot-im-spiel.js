@@ -110,8 +110,8 @@ window.__bot = () => {
   }
   // Erkunden: erst Runen und noch nie angesprochene Figuren, dann unbetretene Felder.
   // Runen werden wie von einem Menschen durchprobiert: geht die Reihe aus, beim nächsten Mal andere Reihenfolge.
-  const runen = es.filter(e => e.rune && e.talk && !e.lit).sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  const litN = es.filter(e => e.rune && e.lit).length, rk = 'rune:' + S.map;
+  const runen = es.filter(e => (e.rune || e.lever) && e.talk && !e.lit && !e.on).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const litN = es.filter(e => (e.rune && e.lit) || (e.lever && e.on)).length, rk = 'rune:' + S.map;
   if (R[rk + 'n'] != null && litN < R[rk + 'n']) R[rk + 'v'] = (R[rk + 'v'] || 0) + 1;
   R[rk + 'n'] = litN;
   let ziel = null;
