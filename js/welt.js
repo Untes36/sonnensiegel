@@ -27,7 +27,8 @@ const upOf=id=>(S&&S.up&&S.up[id])||0;
 const eqN=id=>EQ[id]?EQ[id].n+(upOf(id)?' +'+upOf(id):''):'—';
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}const ac=EQ[e.r];if(ac&&ac.fx==='lp')s.mhp=Math.round(s.mhp*1.15);if(ac&&ac.fx==='mp')s.mmp=Math.round(s.mmp*1.2);return s}
-const RISS_N=6;
+// So viele Risse braucht das Siegel, bevor Kael es abnehmen kann (vorher 6, war zu schnell erreicht)
+const RISS_N=12;
 function riss(){return(S.riss||[]).length}
 async function addRiss(k){
   S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;S.riss.push(k);sfx('hit');
@@ -734,7 +735,7 @@ const CHT=[null,null,'rgba(255,168,96,.045)','rgba(70,86,150,.07)','rgba(120,130
 function drawGrade(){
   const c=S&&CHT[S.chap];if(c){g.fillStyle=c;g.fillRect(0,0,W,H)}
   // Je mehr Risse im Siegel, desto kühler und blasser wirkt die Welt
-  if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)*.025})`;g.fillRect(0,0,W,H)}
+  if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)/RISS_N*.15})`;g.fillRect(0,0,W,H)}
   g.drawImage(VG,0,0);
 }
 const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']]};

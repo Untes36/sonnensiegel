@@ -403,6 +403,12 @@ async function doCmd(u,c){
     if(k==='giftklinge'){const t=retarget(c.t);if(t){const{d}=phys(u,t,1.25);
       await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#9aff6a',true);burst(x,y,18,['#7ad04a','#b0ff7a','#3a6a1a'],{vmax:90});hurt(t,d,1);if(t.hp>0&&Math.random()<.8)addSt(t,'gift',1,1)});
       quiet();await afterHit(t)}}
+    if(k==='lanze'||k==='sonnenlanze'){const t=retarget(c.t);if(t){const sl=k==='sonnenlanze';let d=Math.round(u.st.atk*(sl?2.4:1.5)*rnd(.9,1.1)-t.st.def*.15);if(t.guard)d=Math.round(d*.5);d=Math.max(1,Math.round(d*bufM(u,t)));
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);if(sl){fxPillar(x,eF(t)[1]-8,'#ffe07a',10);fxStar(x,y,1,'#fff4c0')}fxImpact(x,y,sl?'#ffe07a':'#d8e0f0',true);burst(x,y,20,sl?['#ffe07a','#ffffff']:['#d8e0f0','#ffffff'],{vmax:130});shake(sl?7:4,300);hurt(t,d,1,{heavy:1,el:sl?'licht':undefined})},{jump:1,hold:200});
+      quiet();await afterHit(t)}}
+    if(k==='wacht'){const t=c.t;await castP(u,'#e0c070');if(t.hp>0){const[x,y]=pC(t),s=stats(t),v=Math.min(Math.round(s.mhp*.15),s.mhp-t.hp);fxRing(x,y,'#e0c070');burst(x,y,16,['#e0c070','#ffffff'],{vmax:60});t.buf=t.buf||{};t.buf.def=3;fx(x,y-20,'Abwehr ↑','#e0c070');if(v>0){t.hp+=v;healFx(t,v)}sfx('heal')}await sleep(400);await uncastP(u);quiet()}
+    if(k==='ansturm'){const ts=aliveEn();await castP(u,'#ff9a6a');for(const t of ts){const[x,y]=eC(t);fxSlash(x,y,'#ffd080',true);burst(x,y,14,['#8a6a4a','#ffd080'],{vmax:110,g:200});hurt(t,phys(u,t,.95).d,1,{heavy:1});await sleep(110)}shake(8,420);await uncastP(u);quiet();for(const t of ts)await afterHit(t)}
+    if(k==='banner'){await castP(u,'#c8342c');shake(3,260);for(const t of alivePa()){const[x,y]=pC(t);fxRing(x,y,'#e0a92c');burst(x,y+6,14,['#c8342c','#e0a92c','#ffffff'],{w:10,vy:-40,g:-10});t.buf=t.buf||{};t.buf.atk=3;t.buf.def=3;fx(x,y-20,'Angriff ↑ Abwehr ↑','#e0a92c');await sleep(90)}sfx('heal');await sleep(400);await uncastP(u);quiet()}
     if(k==='wucht'){const t=retarget(c.t);if(t){const ok=Math.random()<.82,{d}=phys(u,t,2.1);
       await meleeP(u,t,async()=>{const[x,y]=eF(t);if(ok){fxImpact(x,y-4,'#ffd080',true);zoom(x,y-10,.18,460);shake(7,340);hurt(t,d,1,{heavy:1})}else{fxDust(x,y);note('Daneben!')}},{jump:1,hold:260});
       quiet();if(ok)await afterHit(t)}}

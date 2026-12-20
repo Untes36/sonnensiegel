@@ -1290,7 +1290,7 @@ async function finale(){
   if(r===0)await endingB();else await endingA();
 }
 // Ab so vielen Rissen bleibt Cassian bei Kael, wenn das Siegel fällt
-const CASSIAN_RISSE=4;
+const CASSIAN_RISSE=7;
 async function cassianEntscheidet(rc){
   if(!has('cassian'))return;
   if(rc>=CASSIAN_RISSE){S.flags.cassianTreue=2;
@@ -1347,7 +1347,7 @@ async function endingB(){
   if(has('sigrun'))await say('Sigrun','Na endlich. Ich dachte schon, du merkst es nie.');
   if(has('morla')){await say('Morla','Na also. Der Haferbrei war nicht umsonst.');await say('Morla','Willkommen auf der anderen Seite, Ritterlein. Hier gibt es kein Siegel. Nur Augen.')}
   {const rc=riss();
-   if(rc>=9)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
+   if(rc>=RISS_N+3)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
    else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
   await cassianEntscheidet(rcC);
@@ -1591,7 +1591,7 @@ function sealIcon(c,n,st){
   for(let i=0;i<12;i++){const a=i/12*Math.PI*2;x.fillStyle=i%2?gold:lite;x.fillRect(Math.round(cx+Math.cos(a)*13)-1,Math.round(cx+Math.sin(a)*13)-1,3,3)}
   x.fillStyle=dark;x.beginPath();x.arc(cx,cx,10,0,7);x.fill();x.fillStyle=gold;x.beginPath();x.arc(cx,cx,9,0,7);x.fill();
   x.fillStyle=lite;x.beginPath();x.arc(cx-2,cx-2,4,0,7);x.fill();
-  const L=[[0,-1],[.9,.4],[-.8,.6],[.3,.95],[-.95,-.3],[.7,-.7]],k=st===2?6:Math.min(n,6);
+  const L=[[0,-1],[.9,.4],[-.8,.6],[.3,.95],[-.95,-.3],[.7,-.7]],k=st===2?6:Math.min(6,Math.ceil(n/RISS_N*6));
   x.strokeStyle='#2a1424';x.lineWidth=1;
   for(let i=0;i<k;i++){const[dx,dy]=L[i];x.beginPath();x.moveTo(cx+.5,cx+.5);x.lineTo(cx+dx*5+(i%2?2:-2)*dy,cx+dy*5+(i%2?-2:2)*dx);x.lineTo(cx+dx*10,cx+dy*10);x.stroke()}
   if(st===2){x.clearRect(cx-1,0,2,W2)}

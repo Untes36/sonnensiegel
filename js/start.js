@@ -2,7 +2,7 @@
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach, die Reihenfolge ist wichtig.
 /* ---------- Zeichnen ---------- */
 function flick(id){
-  const p=([0,.0006,.0018,.0035,.007][S.chap]||0)*(1+Math.min(riss(),RISS_N)*.35);
+  const p=([0,.0006,.0018,.0035,.007][S.chap]||0)*(1+Math.min(riss(),RISS_N)/RISS_N*2.1);
   if(Math.random()<p)FL[id]=now+110;
   return FL[id]>now;
 }
