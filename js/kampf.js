@@ -632,7 +632,7 @@ async function enemyTurn(e){
     hurt(t,magi(e,t,1.3),0);await sleep(450);quiet();return ko();
   }
   if((sk==='stab'||sk==='stoss')&&r<.3){
-    note(`${eName(e)}: ${sk==='stab'?'Hirtenstab-Hieb':e.id==='krabbe'?'Scherenzwick':trueF(e.d)?'Wuchtiger Hieb':'Mistgabelstoß'}!`);const{d}=phys(e,t,1.6);
+    note(`${eName(e)}: ${sk==='stab'?'Hirtenstab-Hieb':e.id==='krabbe'?'Scherenzwick':e.d.person?'Klingenstoß':trueF(e.d)?'Wuchtiger Hieb':'Mistgabelstoß'}!`);const{d}=phys(e,t,1.6);
     await lungeE(e,t,async()=>{const[x,y]=pC(t);if(sk==='stab'){fxImpact(x,y+10,'#e0c080',true);shake(6,300)}else{fxSlash(x,y,'#ff8080',true);shake(3,200)}hurt(t,d,0,{heavy:1})},{jump:10});
     quiet();return ko();
   }

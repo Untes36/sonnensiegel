@@ -183,6 +183,7 @@ for(const[de,en]of I18N_P.slice(-6)){const names=[];const src=de.split(/(\{\d+\}
 
 /* ---------- Englisch ---------- */
 Object.assign(I18N_D,{
+ 'Klingenstoß':'Blade Thrust',
  '*hebt den Kopf und wedelt einmal mit dem Schwanz*':'*raises his head and wags his tail once*','*Grrrrr...*':'*Grrrrr...*','*Grrrrr*':'*Grrrrr*','*winselt leise*':'*whimpers softly*','*schnaubt leise*':'*snorts softly*','*legt den Kopf schief*':'*tilts his head*','*brummt zufrieden*':'*rumbles contentedly*',
  'Mitten in der Nacht knackt ein Ast. Das Feuer ist fast heruntergebrannt.':'In the dead of night, a branch snaps. The fire has nearly burned out.',
  'Eine Gestalt kniet über Kaels Gepäck. Rotes Haar glänzt im Glutschein. Ihre Hand steckt schon im Geldbeutel.':'A figure kneels over Kael\'s pack. Red hair gleams in the glow of the embers. Her hand is already in the coin purse.',
