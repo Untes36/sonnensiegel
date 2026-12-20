@@ -80,7 +80,8 @@ const EQ={
  glueckstaler:{n:'Glückstaler',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],spd:1,fx:'gold'},
  dornenring:{n:'Dornenring',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:2,fx:'konter'},
  championsguertel:{n:'Champion-Gürtel',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:6,def:4},
- sternenherz:{n:'Sternenherz',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:4,def:4,mag:4,spd:4}
+ sternenherz:{n:'Sternenherz',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla'],atk:4,def:4,mag:4,spd:4},
+ ahnenring:{n:'Ahnenring',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla','cassian'],atk:3,def:3,mag:3,fx:'regen'},
 };
 const FXD={gift:'immun gegen Gift',wach:'immun gegen Schlaf und Blindheit',lp:'+15 % LP',xp:'+25 % EP',mp:'+20 % MP',regen:'heilt jede Runde etwas LP',gold:'+30 % Gold',konter:'Gegenangriff möglich'};
 const accFx=(m,f)=>!!(m&&m.eq&&m.eq.r&&EQ[m.eq.r]&&EQ[m.eq.r].fx===f);
@@ -155,6 +156,8 @@ const EN={
  archivar:{boss:1,real:1,n:'Der Archivar',tn:'Der Archivar',look:'archivar',hp:560,atk:18,def:11,mag:24,spd:9,xp:300,g:220,sk:'fluch',wk:'feuer',rs:'licht',lines:['*Eine Feder kratzt über Pergament*','*Seiten rascheln wie Flügel*','*Eine hohle Stimme flüstert Namen*']},
  urdrache:{boss:1,real:1,noNg:1,n:'Urdrache Vharn',tn:'Urdrache Vharn',look:'urdrache',hp:3400,atk:36,def:17,mag:32,spd:13,xp:1500,g:1000,sk:'drache',rs:'feuer',wk:'eis',lines:['*Ein Brüllen, das die Klamm erzittern lässt*','*Glut tropft aus seinem Maul*','*Die Luft flimmert vor Hitze*']},
  steinwaechter:{boss:1,real:1,n:'Uralter Steinwächter',tn:'Uralter Steinwächter',look:'golemb',hp:620,atk:24,def:14,mag:12,spd:5,xp:280,g:220,sk:'stoss',wk:'eis',rs:'feuer',lines:['*Ein Grollen wie ein Erdbeben*','*Moos rieselt von seinen Schultern*','*Die Klamm bebt*']},
+ minenwyrm:{boss:1,real:1,n:'Minenwyrm',tn:'Minenwyrm',look:'wyrm',hp:640,atk:23,def:12,mag:14,spd:9,xp:320,g:300,sk:'biss',wk:'eis',rs:'feuer',lines:['*Ein Grollen tief aus dem Stollen*','*Gesteinsstaub rieselt von der Decke*','*Seine Schuppen kratzen über Fels*']},
+ huegelkoenig:{boss:1,real:1,n:'Hügelkönig',tn:'Hügelkönig',look:'skelett',hp:820,atk:22,def:12,mag:16,spd:10,xp:650,g:500,sk:'blind',wk:'licht',lines:['*Eine Krone aus Rost klirrt*','*Der Wind heult durch die Gräber*','*Knochen richten sich auf*']},
  schleim:{real:1,n:'Grünschleim',tn:'Grünschleim',look:'schleim',hp:34,atk:9,def:7,mag:4,spd:4,xp:9,g:4,sk:'gift',wk:'feuer',lines:['*Blubb*','*Schlürf*','*Blubb blubb*']},
  schlick:{real:1,n:'Moorschlick',tn:'Moorschlick',look:'schlick',hp:92,atk:16,def:9,mag:12,spd:5,xp:30,g:10,sk:'gift',wk:'feuer',rs:'eis',lines:['*Gluck*','*Schmatz*','*Blubb*']},
  spinne:{real:1,n:'Waldspinne',tn:'Waldspinne',look:'spinne',hp:50,atk:13,def:5,mag:0,spd:11,xp:15,g:6,sk:'gift',wk:'feuer',lines:['*Klick klick*','*Zisch*','*Schabende Beine*']},
@@ -201,6 +204,8 @@ const LORE={
  kroete:['Eine Kröte so groß wie ein Kalb. Ihre Haut ist giftig.','Eine Kröte so groß wie ein Kalb. Ihre Haut ist giftig.'],
  urdrache:['Vharn, der Urdrache. Er schlief schon in der Klamm, als es noch keine Menschen gab.','Vharn, der Urdrache. Er schlief schon in der Klamm, als es noch keine Menschen gab.'],
  steinwaechter:['Der Wächter der Dornenklamm. Seit tausend Jahren versperrt er den Weg nach Süden.','Der Wächter der Dornenklamm. Morla sagt, er schützt die Höhle vor allen, die Böses wollen.'],
+ minenwyrm:['Ein alter Wyrm, der sich durch die Stollen der verlassenen Mine frisst.','Ein alter Wyrm. Er war schon in der Mine, bevor der Orden dort Eisen schlagen ließ. Echt, alt und satt.'],
+ huegelkoenig:['Ein Knochenkönig, der in den Hügelgräbern nördlich von Weidenau umgeht.','Ein König aus der Zeit vor dem Orden. Niemand weiß mehr seinen Namen. Er bewacht nur seine Toten.'],
  bandit:['Wegelagerer. Sie leben vom Grenzweg und von denen, die ihn benutzen.','Wegelagerer. Sie leben vom Grenzweg und von denen, die ihn benutzen.'],
  banditin:['Eine Räuberin mit Speer und einer Handvoll Sand für die Augen.','Eine Räuberin mit Speer und einer Handvoll Sand für die Augen.'],
  raeuber:['Ein ehemaliger Ritter, der lieber raubt als dient.','Ein ehemaliger Ritter, der lieber raubt als dient.'],

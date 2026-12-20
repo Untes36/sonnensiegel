@@ -645,6 +645,14 @@ async function onEnter(){
   if(S.map==='archiv'&&!f.archivEnter){f.archivEnter=1;
     await Nar('Das Archiv. Regale bis unter die Decke, und es riecht nach Staub und kalter Tinte.');
     if(has('ivette'))await say('Ivette','So viele Bücher. Und keiner liest sie.')}
+  if(S.map==='mine'&&!f.mineIn){f.mineIn=1;
+    await Nar('Eine verlassene Mine. Hier wurde einmal Eisen für die Schwerter des Ordens geschlagen. Seit die Stollen eingestürzt sind, hausen hier Ungeheuer.');
+    await K('Echte Bestien. Das Siegel bleibt ruhig.');
+    if(has('brann'))await Br('Die sind ein ganzes Stück zäher als die Räuber draußen. Pass auf dich auf, {Kleiner|Kleine}.')}
+  if(S.map==='grab'&&!f.grabIn){f.grabIn=1;
+    await Nar('Alte Hügelgräber nördlich von Weidenau. Sie sind älter als der Orden. Der Wind pfeift zwischen den Grabsteinen.');
+    if(has('lyra'))await Ly('Im Kloster hieß es immer, hier schlafen die Toten nicht.');
+    await K('Dann sorgen wir dafür, dass sie es wieder tun.')}
   if(S.map==='wacht'&&!f.wachtIn){f.wachtIn=1;
     await Nar('Der Wachturm der Grenzwacht. Es riecht nach kaltem Rauch und nach Vögeln.');
     if(has('brann'))await Br('Hörst du das Krächzen? Da oben sitzt was.')}
@@ -681,6 +689,40 @@ async function pickSeite(){S.flags.seite=1;addMemo('seite');await Nar('An der T�
 const C2_REG=[['hauke','bucht','Möwenbucht'],['gunnar','pass','Bergpass'],['bertold','moor','Irrmoor']];
 const c2n=()=>C2_REG.filter(r=>S.flags[r[0]]).length;
 function ch2Open(){const f=S.flags;return !!(f.wald||f.hexe||((f.bericht||f.gift1)&&(f.kessel||!has('brann'))&&c2n()>=2))}
+// Nach Weidenau geht es der Reihe nach: erst Bericht bei Aurelian, dann Kessel (mit Brann), dann die Grenzgebiete.
+// Alte Spielstände, die schon weiter sind, werden nicht gesperrt.
+const c2Late=()=>{const f=S.flags;return !!(f.wald||f.hexe||f.ch3||f.route||f.endB||f.final||c2n()>0)};
+const c2Rep=()=>!!(S.flags.bericht||S.flags.gift1);
+function c2Ready(){return c2Late()||(c2Rep()&&(S.flags.kessel||!has('brann')))}
+async function c2Deny(){if(!S.flags.hirte||c2Ready())return false;await ch2Block();await stepBack();return true}
+async function kesselDeny(){
+  const f=S.flags;
+  if(!f.hirte){if(has('brann'))await Br('Da unten liegt Kessel. ...Nicht jetzt. Weidenau zuerst.');else await Nar('Ein zugewachsener Pfad führt nach Süden.');await stepBack();return true}
+  if(f.kessel||f.kesselIn||c2Late()||c2Rep())return false;
+  if(has('brann'))await Br('Kessel läuft nicht weg, {Kleiner|Kleine}. Erst zur Burg, Aurelian wartet auf deinen Bericht.');else await Nar('Erst Aurelian in der Sonnenburg Bericht erstatten.');
+  await stepBack();return true;
+}
+// Freiwillige Gebiete: kurze Warnung, solange die Gruppe deutlich schwächer ist als die Gegner dort
+async function optDeny(mk){
+  const m=MAPS[mk],al=Math.round(avgLv());if(al>=m.lv-2)return false;
+  const r=await ask(`${m.name}: Die Gegner dort haben etwa Stufe ${m.lv}. Eure Gruppe hat im Schnitt Stufe ${al}. Trotzdem hinein?`,['Hinein','Lieber umkehren']);
+  if(r===0)return false;await stepBack();return true;
+}
+async function bossMinenwyrm(){
+  await Nar('Im hinteren Stollen liegt ein riesiger Wyrm zwischen Erzbrocken. Er hebt den Kopf.');
+  if(has('brann'))await Br('Der ist größer als jedes Pferd. Willst du das wirklich?');
+  if(await ask('Den Minenwyrm herausfordern?',['Angreifen','Noch nicht'])!==0)return;
+  if(await battle(['minenwyrm'],{boss:1,intro:'Der Minenwyrm greift an!'})!=='win')return;
+  S.flags.minenwyrm=1;S.gold+=300;await Nar('Unter dem Wyrm glitzert etwas im Geröll. 300 Gold und ein Ring.');await gainGear('kraftring','Gefunden');save();
+}
+async function bossHuegel(){
+  await Nar('Auf dem größten Grabhügel sitzt ein Gerippe mit einer rostigen Krone. Es dreht langsam den Kopf.');
+  if(has('lyra'))await Ly('Kael, der da ist wirklich ein Toter, oder? Kein Schatten?');
+  await K('Ein Toter, der nicht liegen bleibt. Das reicht mir.');
+  if(await ask('Den Hügelkönig herausfordern?',['Angreifen','Noch nicht'])!==0)return;
+  if(await battle(['huegelkoenig'],{boss:1,intro:'Der Hügelkönig erhebt sich!'})!=='win')return;
+  S.flags.huegelkoenig=1;S.gold+=500;await Nar('Die Krone zerfällt zu Staub. Darunter liegt ein alter Ring. Dazu 500 Gold aus der Grabbeigabe.');await gainGear('ahnenring','Gefunden');save();
+}
 async function ch1Deny(){
   const f=S.flags;if(f.hirte||f.dorf||(f.wacht&&f.jost))return false;
   if(!f.wacht){if(has('brann'))await Br('Halt, {Kleiner|Kleine}. Erst Meldung beim Wachturm, ganz im Südosten vom Grenzweg. So will es Aurelian.');else await Nar('Erst Meldung beim Wachturm im Südosten machen.')}
@@ -1433,12 +1475,45 @@ function chestList(){
 }
 function chestCnt(mk){const l=chestList()[mk]||[];return[l.filter(id=>S.flags[id]).length,l.length]}
 function entsOf(mk){const o=S.map;S.map=mk;try{return ents()}catch(e){return[]}finally{S.map=o}}
+// Wichtige Orte: Händler, Schmiede, Apotheke, Gasthaus, Auftragstafel, Arena.
+// Sie bekommen auf der Karte ein kleines Schild über dem Kopf und sind in der Kartenansicht immer eingezeichnet.
+const SVC_ID={shop:'h',haendler:'h',schmiedin:'s',apo:'a',agnes:'a',wirt:'g',brett:'t',arena:'r'};
+const SVC={h:['Händler','#ffd34a'],s:['Schmiede','#b8c8da'],a:['Apotheke','#5fd08a'],g:['Gasthaus','#ff9a5a'],t:['Anschlagbrett','#f0e0b0'],r:['Arena','#ff6a6a']};
+const svcOf=e=>e&&SVC_ID[e.id];
+// Kleines Bildzeichen, 7×7 Pixel ab (x,y), Größe z pro Pixel
+function svcIcon(g,k,x,y,z=1){
+  const P=(c,a,b,w=1,h=1)=>{g.fillStyle=c;g.fillRect(x+a*z,y+b*z,w*z,h*z)};
+  if(k==='h'){P('#7a4a08',1,0,5,7);P('#7a4a08',0,1,7,5);P('#ffd34a',1,1,5,5);P('#fff0a0',2,1,2,1);P('#b07a10',3,2,1,3)}
+  else if(k==='s'){P('#2a2a34',0,1,7,3);P('#2a2a34',2,3,3,2);P('#2a2a34',1,5,5,2);P('#b8c8da',1,2,5,1);P('#8a98aa',0,1,2,1);P('#b8c8da',2,1,5,1);P('#8a98aa',3,3,1,2);P('#8a98aa',2,5,3,1)}
+  else if(k==='a'){P('#2a2a34',2,0,3,2);P('#1a3a2a',1,2,5,5);P('#1a3a2a',0,3,7,3);P('#e8e8f0',3,0,1,2);P('#5fd08a',1,3,5,3);P('#5fd08a',2,2,3,5);P('#c8ffd8',2,3,1,1)}
+  else if(k==='g'){P('#4a2a10',0,1,5,6);P('#4a2a10',5,2,2,4);P('#c88a3a',1,3,3,3);P('#ffffff',0,0,5,2);P('#ffe8b0',1,1,3,1);P('#c88a3a',5,3,1,2)}
+  else if(k==='t'){P('#5b3a22',0,0,7,6);P('#3a2414',3,6,1,1);P('#f0e0b0',1,1,5,4);P('#8a6a4a',2,2,3,1);P('#8a6a4a',2,3,2,1)}
+  else if(k==='r'){P('#e8e8f0',0,0,2,2);P('#e8e8f0',5,0,2,2);P('#e8e8f0',1,1,2,2);P('#e8e8f0',4,1,2,2);P('#e8e8f0',2,2,3,3);P('#ff6a6a',1,4,2,2);P('#ff6a6a',4,4,2,2);P('#8a5a2a',0,5,2,2);P('#8a5a2a',5,5,2,2)}
+}
+// Schild über einem wichtigen Ort auf der Laufkarte
+function svcBubble(g,k,cx,top){
+  const x=Math.round(cx-6),y=Math.round(top-13+Math.sin(now/420+cx)*1);
+  g.fillStyle='#1a1020';g.fillRect(x,y,13,12);g.fillRect(x+5,y+12,3,1);
+  g.fillStyle='#f8f0dc';g.fillRect(x+1,y+1,11,10);g.fillRect(x+6,y+11,1,1);
+  g.fillStyle=SVC[k][1];g.fillRect(x+1,y+10,11,1);
+  svcIcon(g,k,x+3,y+2);
+}
+function svcList(mk){const out=[];for(const e of entsOf(mk)){const k=svcOf(e);if(k)out.push({...e,k})}return out}
+// Übersicht: wo welcher wichtige Ort liegt (nur besuchte Gebiete)
+async function svcOverview(){
+  const ks=[...new Set([S.map,...(S.vis||[])])].filter(k=>MAPS[k]&&k!=='turm');
+  const by={};for(const mk of ks)for(const e of svcList(mk))(by[e.k]=by[e.k]||[]).includes(MAPS[mk].name)||(by[e.k]=by[e.k]||[]).push(MAPS[mk].name);
+  const rows=Object.keys(SVC).map(k=>`<p style="margin:.25em 0;display:flex;align-items:center;gap:.5em"><canvas class="svci" data-k="${k}" width="9" height="9" style="width:1.3em;height:1.3em;image-rendering:pixelated"></canvas><b>${esc(tr(SVC[k][0]))}</b><span style="opacity:.85">${by[k]?by[k].map(n=>esc(tr(n))).join(', '):esc(tr('noch nicht gefunden'))}</span></p>`).join('');
+  const pr=info(`<h3>${esc(tr('Wichtige Orte'))}</h3>${rows}`);
+  for(const c of UI.querySelectorAll('canvas.svci')){const x=c.getContext('2d');svcIcon(x,c.dataset.k,1,1)}
+  await pr;
+}
 async function mapView(mk){
   const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=8,f=(S.fog||{})[fogKey(mk)]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
   const seen=(x,y)=>f[y*W+x]==='1',pct=Math.round(f.split('').filter(c=>c==='1').length/(W*H)*100);
   const [co,ct]=chestCnt(mk);
   const dot=(c)=>`<i style="display:inline-block;width:.7em;height:.7em;border-radius:2px;background:${c};margin:0 .25em 0 .7em;vertical-align:-.05em"></i>`;
-  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${dot('#ffd34a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang</p>`+
+  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${dot('#ffd34a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang${[...new Set(svcList(mk).map(e=>e.k))].map(k=>dot(SVC[k][1])+SVC[k][0]).join('')}</p>`+
     `<canvas class="mmap" width="${W*Z}" height="${H*Z}" style="display:block;width:100%;height:15.5em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas>`);
   const c=UI.querySelector('canvas.mmap');
   if(c){const g=c.getContext('2d');g.imageSmoothingEnabled=true;
@@ -1446,6 +1521,7 @@ async function mapView(mk){
     const mark=(x,y,col,r=.32)=>{if(!seen(x,y))return;g.fillStyle='#000';g.fillRect((x+.5-r)*Z-1,(y+.5-r)*Z-1,2*r*Z+2,2*r*Z+2);g.fillStyle=col;g.fillRect((x+.5-r)*Z,(y+.5-r)*Z,2*r*Z,2*r*Z)};
     for(const e of (m.exits||[]))mark(e.x,e.y,'#ffffff',.26);
     for(const e of entsOf(mk)){if(e.chest)mark(e.x,e.y,'#ffd34a');else if(e.fire)mark(e.x,e.y,'#ff8a3a');else if(e.pq)mark(e.x,e.y,'#c080ff',.4)}
+    for(const e of svcList(mk)){const x0=(e.x+.5)*Z-6,y0=(e.y+.5)*Z-14;g.fillStyle='#1a1020';g.fillRect(x0-1,y0-1,13,13);g.fillStyle=SVC[e.k][1];g.fillRect(x0,y0,11,11);g.fillStyle='#f8f0dc';g.fillRect(x0+1,y0+1,9,9);svcIcon(g,e.k,x0+2,y0+2);g.fillStyle='#1a1020';g.fillRect((e.x+.5)*Z-1,(e.y+.5)*Z-3,3,4);g.fillStyle=SVC[e.k][1];g.fillRect((e.x+.5)*Z,(e.y+.5)*Z-2,1,2)}
     if(mk===S.map){g.fillStyle='#fff';g.fillRect((S.x+.1)*Z-1,(S.y+.1)*Z-1,.8*Z+2,.8*Z+2);g.fillStyle='#ff4a6a';g.fillRect((S.x+.1)*Z,(S.y+.1)*Z,.8*Z,.8*Z)}}
   await pr;
 }
@@ -1529,8 +1605,8 @@ async function arenaMenu(){
     if(await ask(`${A.n}-Rang: ${N} Wellen hintereinander, ohne Rast. Gegenstände sind erlaubt. Bereit?`,['Antreten','Noch nicht'],'Arenameister')!==0)continue;
     let res='win';
     for(let i=0;i<N&&res==='win';i++){
-      const w=A.waves[i];ESC=A.esc;
-      try{res=await battle(w,{safe:1,boss:w.length===1&&!!EN[w[0]].boss,intro:`${A.n}-Rang · Welle ${i+1} von ${N}!`})}finally{ESC=null}
+      const w=A.waves[i];ESC=A.esc;ARENA_LV=A.lv;
+      try{res=await battle(w,{safe:1,boss:w.length===1&&!!EN[w[0]].boss,intro:`${A.n}-Rang · Welle ${i+1} von ${N}!`})}finally{ESC=null;ARENA_LV=null}
     }
     healAll();
     if(res!=='win'){await say('Arenameister',res==='flee'?'Aufgegeben? Komm wieder, wenn du bereit bist.':'Die Heiler kümmern sich um euch. Kopf hoch und versucht es noch einmal!');continue}
@@ -1578,8 +1654,8 @@ async function mapMenu(){
   markFog();await mapView(S.map);
   const ks=[...new Set([S.map,...(S.vis||[])])].filter(k=>MAPS[k]&&(k!=='turm'||S.map==='turm'));let st=0;
   while(true){
-    const r=await menu(ks.map(k=>{const[a,b]=chestCnt(k);return{l:MAPS[k].name,r:b?`Truhen ${a}/${b}`:'–'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:'Karte · Gebiete',start:st});
-    if(r<0||r===ks.length)return;st=r;await mapView(ks[r]);
+    const r=await menu([{l:'Wichtige Orte',r:'Schmiede, Händler …'}].concat(ks.map(k=>{const[a,b]=chestCnt(k);return{l:MAPS[k].name+(MAPS[k].lv?` (Lv ${MAPS[k].lv})`:''),r:b?`Truhen ${a}/${b}`:'–'}})).concat([{l:'Zurück'}]),{cls:'center shopm',title:'Karte · Gebiete',start:st});
+    if(r<0||r===ks.length+1)return;st=r;if(r===0)await svcOverview();else await mapView(ks[r-1]);
   }
 }
 // Kurzer Hinweis links im Hauptmenü: was als Nächstes zu tun ist (auch bei abgeschalteter Zielhilfe)

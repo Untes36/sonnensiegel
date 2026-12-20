@@ -220,3 +220,8 @@ body.fs .screen{width:min(100vw,calc(100vh*4/3));border:0;border-radius:0;box-sh
 @media (orientation:landscape) and (max-height:560px){.shell{border:0;padding-top:8px}.shell::before,.shell::after,.pad::after{display:none}.ab::before{display:none}.mid{background:none;box-shadow:none;padding:0 0 4px}}
 body.fs .shell{border:0}body.fs .shell::before,body.fs .shell::after{display:none}
 @media(prefers-reduced-motion:reduce){.shell::after,.card.ttl,.card.ttl .menu{animation:none}}
+
+/* Stufe in der Kampfleiste */
+.bp .lv{font-style:normal;font-size:.68em;color:var(--gold);opacity:.9;margin-left:.35em;letter-spacing:.02em;vertical-align:.05em}
+.bp .lv.hi{color:#ff7a6a;opacity:1}
+.bp .pr{grid-template-columns:5.8em 1fr 3em;gap:.5em}
