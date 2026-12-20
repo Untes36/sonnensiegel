@@ -1250,7 +1250,7 @@ async function talkOda(){
   await addRiss('oda');
 }
 async function talkFluecht(i){
-  if(S.seal){await say(['Flüchtling','Flüchtende','Kind'][i],garble(['Nicht schon wieder... Bitte, wir haben nichts getan.','Mutter Oda sagt, hier sind wir sicher. Stimmt das?','Bist du ein Ritter? Mama sagt, Ritter sehen uns nicht richtig.'][i],GP()));return}
+  if(S.seal){await say(['Schatten','Schatten','Schattenkind'][i],garble(['Nicht schon wieder... Bitte, wir haben nichts getan.','Mutter Oda sagt, hier sind wir sicher. Stimmt das?','Bist du ein Ritter? Mama sagt, Ritter sehen uns nicht richtig.'][i],GP()));return}
   await say(['Flüchtling','Flüchtende','Kind'][i],['Wir kommen aus Weidenau. Gunnar hat uns über den Pass gebracht.','Ihr tragt kein Siegel mehr? Dann... seht Ihr uns jetzt?','Mila ist meine Freundin! Ist sie bei dir?'][i]);
 }
 async function talkMaraRoute(){

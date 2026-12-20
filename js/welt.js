@@ -168,7 +168,8 @@ const PFACE={
  kapitaen:{eye:'small',iris:'#4a7ab0',hs:'short',ey:29,ex:7,jaw:1,old:1},
  bergfuehrer:{eye:'small',iris:'#7a8a9a',hs:'short',ey:29,ex:7,jaw:1},
  einsiedler:{eye:'small',iris:'#8a7a5a',hs:'part',ey:29,ex:7,old:1},
- severus:{eye:'sharp',iris:'#5a6a8a',hs:'short',ey:28,ex:7,jaw:1}
+ severus:{eye:'sharp',iris:'#5a6a8a',hs:'short',ey:28,ex:7,jaw:1},
+ oda:{eye:'round',iris:'#6a8ac8',hs:'part',ey:29,ex:7,fem:1,old:1}
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
 function portMake(o,ex,talk,blink){
@@ -362,14 +363,15 @@ function exprOf(t){
   if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
   return'neutral';
 }
-const PORT={Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const SHADOW_NAMES=new Set(['Schatten','Schattenkind']);
+const PORT={Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
   if(name==='Lyra'&&S.lyraM)return{o:lookOf(S.lyraM)};
   if(BASE[name.toLowerCase()])return{o:lookOf(mkMember(name.toLowerCase()))};
   const k=PORT[name];if(!k||!LK[k])return null;
-  return{o:PFACE[k]?{...LK[k],fid:k}:LK[k],sh:(k==='hirte'||k==='hexe')&&S.seal};
+  return{o:PFACE[k]?{...LK[k],fid:k}:LK[k],sh:(k==='hirte'||k==='hexe'||SHADOW_NAMES.has(name))&&S.seal};
 }
 function drawPortrait(c,pl,blink,ex,talk){
   if((pl.o.pid&&PFACE[pl.o.pid]||pl.o.fid)&&!pl.sh){drawPort(c,pl.o,ex,talk,blink);return}
