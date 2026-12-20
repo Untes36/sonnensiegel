@@ -1429,10 +1429,16 @@ async function finale(){
 }
 // Ab so vielen Rissen bleibt Cassian bei Kael, wenn das Siegel fällt
 const CASSIAN_RISSE=7;
+const CASSIAN_VERTRAUEN=3;
 async function cassianEntscheidet(rc){
   if(!has('cassian'))return;
-  if(rc+ruf('ruf_kreis')*2>=CASSIAN_RISSE){S.flags.cassianTreue=2;
-    await say('Cassian','Kael... ich habe auch Risse gesehen. In meinem Siegel. Ich habe sie nie erwähnt.');
+  const risse=rc+ruf('ruf_kreis')*2>=CASSIAN_RISSE,vertrauen=((S.bond&&S.bond.cassian)||0)>=CASSIAN_VERTRAUEN;
+  if(risse||vertrauen){S.flags.cassianTreue=2;
+    if(!risse){await say('Cassian','Ich verstehe es nicht, Kael. Ich sehe nur Schatten, wo Ihr Kinder seht.');
+      await say('Cassian','Aber am Feuer habt Ihr mir die Schulter gehalten, als ich nicht mehr konnte. Ich vertraue Euch mehr als meinem Siegel.');
+      await K('Dann bleib. Und sieh mit mir hin.');
+      await say('Cassian','Ich bleibe. Auch wenn ich es noch nicht sehen kann.');}
+    else await say('Cassian','Kael... ich habe auch Risse gesehen. In meinem Siegel. Ich habe sie nie erwähnt.');
     await say('Cassian','Ich habe gesagt, mein Eid gilt Euch. Dann gilt er auch jetzt.');
     await Nar('Cassian legt sein Siegel neben Kaels in den Staub.')}
   else{S.flags.cassianTreue=0;
