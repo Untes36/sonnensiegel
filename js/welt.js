@@ -30,7 +30,7 @@ function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.h
 const RISS_N=6;
 function riss(){return(S.riss||[]).length}
 async function addRiss(k){
-  S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;S.riss.push(k);
+  S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;S.riss.push(k);sfx('hit');
   await sealGlimpse();GL=now+700;
   await Nar(riss()>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
   toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);save();
@@ -155,7 +155,8 @@ const PFACE={
  schmied:{eye:'small',iris:'#6a4a2a',hs:'thin',ey:29,ex:8,jaw:2},
  kapitaen:{eye:'small',iris:'#4a7ab0',hs:'short',ey:29,ex:7,jaw:1,old:1},
  bergfuehrer:{eye:'small',iris:'#7a8a9a',hs:'short',ey:29,ex:7,jaw:1},
- einsiedler:{eye:'small',iris:'#8a7a5a',hs:'part',ey:29,ex:7,old:1}
+ einsiedler:{eye:'small',iris:'#8a7a5a',hs:'part',ey:29,ex:7,old:1},
+ severus:{eye:'sharp',iris:'#5a6a8a',hs:'short',ey:28,ex:7,jaw:1}
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
 function portMake(o,ex,talk,blink){
@@ -319,6 +320,7 @@ function portMake(o,ex,talk,blink){
     if(style==='wild'){T(18,22,24,22,19,27,hb);T(40,22,46,22,45,26,hs);T(46,30,50,38,55,33,hb);T(14,30,18,38,9,33,hb)}
   }
   if(hv){if(hv.t==='helm')helm();else if(hv.t==='kapuze')hood();
+    else if(hv.t==='krone'){const hc=hv.c,hk=adj(hc,.62),hL=adj(hc,1.35);R(15,10,34,6,hc);R(15,15,34,1,hk);R(15,10,34,1,hL);for(const[x0,h]of[[15,7],[23,9],[30,12],[38,9],[45,7]]){R(x0,10-h,4,h,hc);R(x0,10-h,1,h,hL);P(x0+1,9-h,hL)}E(cx,12,2,2,'#c8342c');E(22,12,1,1,'#6ad0ff');E(42,12,1,1,'#6ad0ff')}
     else if(hv.t==='reif'){Ln(14,16,cx,13,hv.c);Ln(cx,13,50,16,hv.c);E(cx,13,2,2,'#6ad0ff');P(cx-1,12,'#ffffff')}
     else if(hv.t==='hut'&&o.pid==='morla'){const hc=hv.c,hk=adj(hc,.6),hL=adj(hc,1.5);T(17,13,47,13,36,-6,hc);T(34,-4,40,-3,52,4,hc);T(44,1,50,2,56,8,hk);E(cx,13,27,4,hc);E(cx,15,24,2,hk,(x,y)=>y>=15);
       R(18,9,28,2,'#8a6ab0');P(34,9,'#e0c060');P(34,10,'#e0c060');Ln(24,8,30,0,hL);P(10,12,hL);P(11,12,hL)}
@@ -348,7 +350,7 @@ function exprOf(t){
   if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
   return'neutral';
 }
-const PORT={Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={'König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -435,13 +437,15 @@ function ents0(){
       if(f.endA)return[
         {id:'aurel',x:13,y:5,look:'aurel',talk:null},{id:'mara',x:10,y:9,look:'mara'},{id:'b1',x:16,y:9,look:'buerger'},{id:'b2',x:11,y:6,look:'wache'},{id:'b3',x:15,y:6,look:'wache'},{id:'kind',x:12,y:10,look:'kind'},{id:'brann',x:14,y:8,lk:lookOf(S.party.find(m=>m.id==='brann')||mkMember('brann'))}];
       return[
+        !f.koenig&&!f.intro&&{id:'severus',x:15,y:5,look:'severus'},
         {id:'aurel',x:13,y:5,look:'aurel',talk:talkAurel},
         {id:'shop',x:3,y:5,look:'haendlerin',talk:()=>shop('Händlerin','Tränke und Federn für die Helden des Ordens!')},
         {id:'wirt',x:22,y:5,look:'wirt',talk:inn},
         {id:'mara',x:4,y:14,look:'mara',talk:talkMara},
         {id:'kind',x:21,y:14,look:'kind',talk:talkKind},
         {id:'buerger',x:8,y:10,look:'buerger',talk:talkBuerger},
-        {id:'wache',x:24,y:7,look:'wache',talk:()=>say('Wache',S.chap<3?'Gute Jagd, {Herr|Herrin} Kael. Möge das Licht Eure Klinge führen.':'Man hört, Ihr habt den Nebelwald gesäubert. Die Siedler packen schon ihre Wagen.')}];
+        {id:'ausrufer',x:15,y:10,look:'ausrufer',talk:talkAusrufer},
+        {id:'wache',x:24,y:7,look:'wache',talk:()=>say('Wache',S.chap<3?'Gute Jagd, {Herr|Herrin} Kael. Möge das Licht Eure Klinge führen.':'Man hört, Ihr habt den Nebelwald gesäubert. Die Siedler packen schon ihre Wagen.')}].filter(Boolean);
     case 'feld':return[{id:'haendler',x:3,y:7,look:'haendler',talk:()=>shop('Wanderhändler','Ordenswaren, frisch aus der Sonnenburg! Bald wächst hier Ordensweizen, sagt man.')},
       !f.fc1&&{id:'fc1',x:27,y:2,chest:1,talk:()=>chestGear('fc1','beschlagen')},
       !f.fc2&&{id:'fc2',x:2,y:17,chest:1,talk:()=>chestGear('fc2','kapuze')},
@@ -495,6 +499,7 @@ function ents0(){
       {id:'schreiber',x:18,y:5,look:'schreiber',talk:talkSchreiber},
       {id:'schmiedin',x:4,y:15,look:'schmiedin',talk:async()=>{const r=await ask('Klingen, Rüstungen und Verbesserungen. Was darf es sein?',['Waren ansehen','Ausrüstung verbessern','Nichts'],'Schmiedin');if(r===0)await shop('Schmiedin','Hier gibt es alles, was der Orden je geschmiedet hat.',{cats:[0,1],wide:1});if(r===1)await smithMenu()}},
       {id:'apo',x:23,y:15,look:'apothekerin',talk:()=>shop('Apothekerin','Tees, Tränke und Flaschen voller Feuer. Für die Feinde des Lichts.',{cats:[2],city:1})},
+      !f.route&&{id:'ausrufer',x:9,y:7,look:'ausrufer',talk:talkAusrufer},
       {id:'s1',x:7,y:9,look:'siedler',talk:talkSiedler},
       {id:'s2',x:20,y:10,look:'siedlerin',talk:talkSiedlerin},
       {id:'skind',x:16,y:11,look:'kind',talk:()=>say('Junge','Mama sagt, in Weidenau bekomme ich ein eigenes Zimmer! Mit einem Fenster und einem Holzpferd, das schon da ist!')},
@@ -635,14 +640,17 @@ async function onStep(){
   const wasN=isNight();S.clk=(S.clk||0)+1;
   if(OUTDOOR.has(S.map)&&isNight()!==wasN)toast(isNight()?'Die Nacht bricht herein. Andere Kreaturen erwachen.':'Der Morgen graut.');
   if(encL){S.steps++;if(S.steps>7&&Math.random()<(isNight()&&OUTDOOR.has(S.map)?1/10:1/13)){S.steps=0;
-    if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}}
+    if(riderOk()&&Math.random()<.04){await riderAmbush()}
+    else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
     else await battle(pick(encL))}}
 }
 const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','pass','moor','stadt','burg','kloster']);
 const DAYN=360;
 function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;const c=(S.clk||0)%DAYN;if(c<230)return 0;if(c<250)return (c-230)/20*.62;if(c<350)return .62;return (DAYN-c)/10*.62}
 const isNight=()=>{if(!S)return false;const c=(S.clk||0)%DAYN;return c>=240&&c<355};
-const NIGHT_ENC=[['skelett','skelett'],['flatter','flatter','flatter'],['skelett','flatter'],['skelett','skelett','flatter'],['flatter','harpyie']];
+const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
+// Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2
+const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route;
 const NC=document.createElement('canvas');NC.width=320;NC.height=240;const nc=NC.getContext('2d');
 function drawNight(ox,oy){
   const a=nightA();if(a<=0)return;
@@ -721,6 +729,8 @@ const VG=document.createElement('canvas');VG.width=W;VG.height=H;
 const CHT=[null,null,'rgba(255,168,96,.045)','rgba(70,86,150,.07)','rgba(120,130,150,.06)'];
 function drawGrade(){
   const c=S&&CHT[S.chap];if(c){g.fillStyle=c;g.fillRect(0,0,W,H)}
+  // Je mehr Risse im Siegel, desto kühler und blasser wirkt die Welt
+  if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)*.025})`;g.fillRect(0,0,W,H)}
   g.drawImage(VG,0,0);
 }
 const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']]};

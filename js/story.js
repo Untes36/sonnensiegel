@@ -8,6 +8,7 @@ async function intro(){
   await Nar('Der Sonnenorden ruft seine Ritter zum Feldzug.');
   await say('Kael','Ich bin Kael, {Ritter|Ritterin} des Ordens. Ich habe geschworen, das Licht zu schützen. Was immer es kostet.',{narr:1});
   await fadeTo(1,10);mode='walk';placePlayer(13,7);S.dir=0;await fadeTo(0,500);
+  await koenigSzene();
   await say('Aurelian','Kael, {mein Sohn|meine Tochter}. Weidenau, das Dorf jenseits des Grenzwegs, ist gefallen. Seine Bewohner sind zu Schatten geworden.');
   await say('Aurelian','Nimm dieses Sonnensiegel. Es zeigt dir die wahre Gestalt der Verderbnis. Was es dir als Schatten zeigt, ist nicht mehr menschlich.');
   await Nar('Kael legt das Sonnensiegel an. Warmes Licht durchströmt {seine|ihre} Brust.');
@@ -21,6 +22,19 @@ async function intro(){
   S.flags.intro=1;save();
   await say('','Pfeiltasten laufen, Leertaste spricht, Esc öffnet das Menü. Das Stadttor liegt im Osten.',{narr:1});
   if(OPT.guide)await say('','Unten links steht immer dein aktuelles Ziel, und der goldene Pfeil zeigt dir den Weg dorthin. Abschalten kannst du die Zielhilfe in den Einstellungen.',{narr:1});
+}
+// Spielanfang: König Severus segnet den Feldzug, kurz und herablassend
+async function koenigSzene(){
+  await Nar('Der Hof der Sonnenburg. König Severus, der Sonnenkönig, ist selbst gekommen, um den Feldzug zu segnen.');
+  await say('König Severus','Das also ist {der Ritter|die Ritterin}, von {dem|der} mir Aurelian so viel erzählt. Kleiner, als ich dachte.');
+  await K('Majestät. Ich diene dem Licht.');
+  await say('König Severus','Du dienst mir. Das Licht ist nur der Weg, auf dem du gehst.');
+  await say('König Severus','Die Grenzlande verweigern mir seit drei Jahren den Zehnten. Undankbares Land. Es braucht neue Hände. Treuere.');
+  await say('Aurelian','...Majestät. Kael muss bald aufbrechen.');
+  await say('König Severus','Dann soll {er|sie} gehen. Säubere mir das Land, Kael. Um den Rest kümmere ich mich.');
+  await say('König Severus','Und Kael... das Siegel wird dir stehen. Deinem Vater stand es auch.');
+  await Nar('Der König wendet sich ab, bevor Kael antworten kann. Aurelian sieht ihm lange nach.');
+  S.flags.koenig=1;
 }
 async function talkAurel(){
   if(S.chap<=1&&!S.flags.hirte)return say('Aurelian','Das Licht ist mit dir, Kael. Weidenau liegt im Osten, hinter dem Grenzweg.');
@@ -1051,6 +1065,40 @@ async function endingC(){
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
   await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.','urteil');
 }
+/* ---------- Echte Schatten der Nacht ---------- */
+async function firstNight(){
+  S.flags.nacht1=1;
+  await Nar('Die Wesen zerfallen zu Rauch. Kein Gesicht darunter. Kein Name. Nur Kälte, die langsam aus dem Gras weicht.');
+  if(has('lyra')){
+    await Ly('Kael... die sahen ganz anders aus als die in Weidenau.');
+    await K('Weil sie sich nachts nicht verstecken müssen. Bei Tag tragen sie Menschengesichter. Das Siegel sieht durch sie hindurch.');
+    if(has('brann'))await Br('Meine Großmutter hat von denen erzählt. Die kamen schon immer nachts aus dem Wald. Dafür brauchte nie einer einen Orden. Man blieb einfach drinnen und ließ das Feuer brennen.');
+    await K('Der Orden sagt, sie wandeln jetzt auch am Tag. Weidenau ist der Beweis.');
+    await Ly('...Ist es das?');
+  }else{
+    if(has('brann'))await Br('Echte Schatten. Die kamen schon immer nachts aus dem Wald, sagt man im Süden. Bei Tag hat sie nie einer gesehen.');
+    await K('Bis jetzt. Der Orden sagt, sie wandeln nun auch am Tag.');
+  }
+  save();
+}
+async function riderAmbush(){
+  await Nar('Hufschlag in der Dunkelheit. Kein Pferd auf dieser Welt klingt so.');
+  const n=S.chap>=3?3:2;
+  await battle(Array(n).fill('schattenreiter'),{intro:'Schattenreiter greifen an! Es gibt kein Entkommen.',noFlee:1,music:'boss'});
+  if(mode!=='walk')return;
+  if(!S.flags.reiter1){S.flags.reiter1=1;
+    if(has('brann'))await Br('Schattenreiter. Mein Großvater hat geschworen, er hätte mal einen gesehen. Keiner hat ihm geglaubt.');
+    if(has('lyra'))await Ly('Sie sind echt. Alle diese Geschichten sind echt. Aber warum haben wir dann in Weidenau Bauern gesehen?');
+    await K('Weil die Nacht ihnen Kraft gibt. Bei Tag verstecken sie sich besser. Genau davor warnt der Orden.');
+    save()}
+}
+async function talkAusrufer(){
+  if(isNight())await say('Ausrufer','Geht nach Hause, Leute! Die Nacht gehört den Schatten. Und bald auch der Tag, sagt der Orden!');
+  else await say('Ausrufer','Hört, hört! Der Sonnenorden verkündet: Die Schatten wandeln nun auch am Tag! Sie tragen Gesichter wie ihr und ich. Wer einen sieht, meldet ihn den Rittern!');
+  if(S.flags.nacht1&&!S.flags.ausruf1){S.flags.ausruf1=1;
+    if(has('lyra'))await Ly('Die Schatten, die wir nachts gesehen haben, hatten keine Gesichter.');
+    await K('Darum braucht man das Siegel. Ohne es sieht man nur die Maske.')}
+}
 function goalHTML(){
   const f=S.flags,side=[];let main;
   if(f.route)main='Stelle Aurelian in der Kathedrale des Lichts in Aurenhall zur Rede.';
@@ -1379,6 +1427,7 @@ const ACH=[
  {id:'turm',n:'Unter den Sternen',d:'Erreiche die Spitze des Sternenturms.',t:()=>S.flags.turmTop},
  {id:'drache',n:'Drachentöter',d:'Besiege den Urdrachen Vharn.',t:()=>S.flags.drache},
  {id:'nacht',n:'Nachtwanderer',d:'Gewinne 15 Kämpfe in der Nacht.',t:()=>(S.nw||0)>=15},
+ {id:'reiter',n:'Reiterbezwinger',d:'Besiege sechs Schattenreiter.',t:()=>((S.kills||{}).schattenreiter||0)>=6},
  {id:'truhen',n:'Schatzsucher',d:'Öffne alle Truhen im Land.',t:()=>Object.values(chestList()).flat().every(id=>S.flags[id])},
  {id:'schmuck',n:'Juwelier',d:'Besitze sechs verschiedene Schmuckstücke.',t:()=>{const o=new Set(Object.keys(S.gear||{}).filter(k=>S.gear[k]>0&&EQ[k]&&EQ[k].s==='r'));for(const m of S.party)if(m.eq.r)o.add(m.eq.r);return o.size>=6}},
  {id:'gold',n:'Prall gefüllt',d:'Besitze 5000 Gold.',t:()=>S.gold>=5000},
@@ -1400,6 +1449,25 @@ async function mapMenu(){
   }
 }
 // Kurzer Hinweis links im Hauptmenü: was als Nächstes zu tun ist (auch bei abgeschalteter Zielhilfe)
+// Siegel-Anzeige im Menü: unversehrt, gesprungen oder gebrochen
+const SEAL_STATE=()=>!S.seal?2:riss()>0?1:0;
+function sealIcon(c,n,st){
+  const x=c.getContext('2d'),W2=c.width,cx=W2/2;x.clearRect(0,0,W2,W2);x.imageSmoothingEnabled=false;
+  const gold=st===2?'#7a7468':'#e0a92c',lite=st===2?'#a8a294':'#fff0b0',dark=st===2?'#4a463e':'#8a5a10';
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;x.fillStyle=i%2?gold:lite;x.fillRect(Math.round(cx+Math.cos(a)*13)-1,Math.round(cx+Math.sin(a)*13)-1,3,3)}
+  x.fillStyle=dark;x.beginPath();x.arc(cx,cx,10,0,7);x.fill();x.fillStyle=gold;x.beginPath();x.arc(cx,cx,9,0,7);x.fill();
+  x.fillStyle=lite;x.beginPath();x.arc(cx-2,cx-2,4,0,7);x.fill();
+  const L=[[0,-1],[.9,.4],[-.8,.6],[.3,.95],[-.95,-.3],[.7,-.7]],k=st===2?6:Math.min(n,6);
+  x.strokeStyle='#2a1424';x.lineWidth=1;
+  for(let i=0;i<k;i++){const[dx,dy]=L[i];x.beginPath();x.moveTo(cx+.5,cx+.5);x.lineTo(cx+dx*5+(i%2?2:-2)*dy,cx+dy*5+(i%2?-2:2)*dx);x.lineTo(cx+dx*10,cx+dy*10);x.stroke()}
+  if(st===2){x.clearRect(cx-1,0,2,W2)}
+}
+function sealBox(){
+  if(!S)return null;const st=SEAL_STATE(),n=Math.min(riss(),RISS_N);
+  const t=st===2?gT('Gebrochen'):st===1?gT(`Risse ${n}/${RISS_N}`):gT('Unversehrt');
+  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}</span>`);
+  sealIcon(d.querySelector('canvas'),n,st);return d;
+}
 function goalBox(){
   let t;try{const g=goalTgt();t=g&&g.t}catch(e){t=null}
   if(!t)return null;
@@ -1409,9 +1477,9 @@ function goalBox(){
 async function mainMenu(){
   while(true){
     const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
-    const gb=goalBox();
+    const gb=goalBox();const sb=sealBox();
     const r=await menu(L.map(l=>({l})),{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
-    if(gb)gb.remove();
+    if(gb)gb.remove();if(sb)sb.remove();
     const k=L[r];
     if(r<0||k==='Schließen')return;
     if(k==='Ziele')await info(goalHTML());

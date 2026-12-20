@@ -13,9 +13,9 @@ function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')ret
 function chapBoost(d){if(!S||S.chap>2||ESC||S.map==='turm'||d.noEsc)return[1,1];return d.boss?[1.2,1.1]:[1.3,1.15]}
 function mkEnemy(id,i,n){
   const d=EN[id];
-  const pos=d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
+  const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
   const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]);
-  return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.sz||(d.boss?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
+  return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.sz||(d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 function pPos(i){const n=B.pa.length;return[234+i*12,(n===1?70:n===2?56:48)+i*(n===2?40:32)]}
 function bmsg(t,ms=1000){t=gT(t);
@@ -267,7 +267,7 @@ async function chooseCmd(m){
   B.msgEl.style.visibility='hidden';
   while(true){
     const lbOk=(m.lb||0)>=100&&LB[m.id];
-    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});its.push({l:'Flucht',k:4,dis:!!B.boss},{l:'⟳ Auto',k:'auto'});
+    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
@@ -599,6 +599,11 @@ async function enemyTurn(e){
       for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
     if((e.ph||1)>=3&&r<.72){note(`${nm}: Urfeuer!`);await castE(e,'#ffd060');await fxOrb(eC(e),pC(t),'#ffb040',380,8);const[x,y]=pC(t);fxPillar(x,y+10,'#ff8a40',18);shake(9,500);hurt(t,magi(e,t,2.2),0,{el:'feuer',heavy:1});await sleep(450);quiet();return ko()}
   }
+  if(sk==='reiter'){
+    if(r<.3){note(`${nm}: Lanzenansturm!`);const{d}=phys(e,t,1.7);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#d8f4ff',true);shake(7,380);hurt(t,d,0,{heavy:1})},{jump:10});quiet();return ko()}
+    if(r<.48){note(`${nm}: Nachtsturm!`);await castE(e,'#5a4a90');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#1e1830','#5a4a90','#d8f4ff'],{vmax:90});hurt(m,magi(e,m,.75),0);if(Math.random()<.3)addSt(m,'blind',2,0)}await sleep(450);quiet();
+      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
+  }
   if(sk==='sturm'){
     if(r<.3){note(`${nm}: Zepterblitz!`);await castE(e,'#7af0ff');await fxOrb(eC(e),pC(t),'#c8ffff',380,6);const[x,y]=pC(t);fxPillar(x,y+10,'#fff6a0',14);shake(7,400);hurt(t,magi(e,t,1.6),0,{heavy:1});await sleep(450);quiet();return ko()}
     if(r<.5){note(`${nm}: Orkan!`);await castE(e,'#d0d8f0');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#ffffff','#a8b8e0'],{vmax:90});hurt(m,magi(e,m,.7),0);if(Math.random()<.3)addSt(m,'blind',2,0)}await sleep(450);quiet();
@@ -662,7 +667,7 @@ async function battle(ids,o={}){
   const cnt={};en.forEach(e=>cnt[e.id]=(cnt[e.id]||0)+1);const seen={};
   en.forEach(e=>{if(cnt[e.id]>1){seen[e.id]=(seen[e.id]||0)+1;e.suf=' '+'ABCD'[seen[e.id]-1]}});
   for(const e of en)bes(e.id).s=1;
-  B={night:isNight()&&OUTDOOR.has(S.map),en,pa:S.party.slice(0,3),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,bg:BBG[MAPS[S.map].bg||'feld']};
+  B={night:isNight()&&OUTDOOR.has(S.map),en,pa:S.party.slice(0,3),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,noFlee:!!o.noFlee,bg:BBG[MAPS[S.map].bg||'feld']};
   for(const m of B.pa){m.st=stats(m);m.guard=0}
   const pan=el('bp','<div class="bx"></div><div class="bx"></div>');B.enEl=pan.children[0];B.paEl=pan.children[1];
   B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';
@@ -753,6 +758,7 @@ function drawBossBars(){
   g.restore();
 }
 function endBattleUI(){if(!B)return;if(B.autoEl)B.autoEl.remove();B.enEl.parentNode.remove();B.msgEl.remove();B=null}
+const FUNDE=['Gefunden: ein halber Laib Brot, noch warm.','Gefunden: ein Holzpferd mit drei Beinen.','Gefunden: eine Haarspange aus Messing.','Gefunden: ein Fingerhut.','Gefunden: ein zerkauter Kinderlöffel.','Gefunden: eine Sichel mit abgegriffenem Griff.','Gefunden: ein Bündel Briefe, mit Schnur verknotet.','Im Fallen flüstert einer der Schatten: »Anna...«','Im Fallen flüstert einer der Schatten: »Mama?«','Im Fallen flüstert einer der Schatten: »Tomek, lauf...«'];
 async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
@@ -765,6 +771,8 @@ async function winBattle(o){
   await matDrop(o);
   if(xp||gold){S.gold+=gold;await bmsg(`Sieg! ${xp} EP und ${gold} Gold.`,1300)}
   await giveXP(xp);
+  // Leise Hinweise: Was die „Schatten“ zurücklassen, ohne Kommentar
+  if(!o.boss&&S.seal&&S.chap<=3&&B.en.some(e=>!trueF(e.d))&&Math.random()<.22)await bmsg(pick(FUNDE),1500);
   if(!o.boss&&!S.memo.includes('vogel')&&S.map==='feld'&&Math.random()<.35){addMemo('vogel');await bmsg(S.seal?'Im Staub liegt ein seltsames Schnitzwerk. Kael zertritt einen Flügel.':'Ein Holzvogel liegt im Gras.',1500)}
   if(!o.boss&&S.seal&&has('brann')&&Math.random()<.18)await bmsg(`Brann: »${pick(['Der da hatte gute Stiefel.','Die rennen wie Bauern, was?','Hm. Kaum Gold. Arme Dämonen.','Nicht hinsehen, {Kleiner|Kleine}. Einfach weiter.'])}«`,1600);
 }

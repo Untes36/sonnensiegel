@@ -70,6 +70,9 @@ const LK={
  schmiedin:{hair:'#a03a1a',hs:'long',fem:1,skin:'#e0b090',a:{t:'leder',c:'#5a3a2a'},w:{t:'hammer',c:'#8a8c98'},legs:'#3a3028'},
  apothekerin:{hair:'#2a2a3a',hs:'long',fem:1,skin:'#f3d0ae',a:{t:'robe',c:'#5a2a5a',trim:'#c0a0d0'}},
  siedler:{hair:'#c09050',hs:'short',skin:'#f0c8a0',a:{t:'tunic',c:'#a07a3a'},legs:'#4a3a2a',h:{t:'hut',c:'#8a6a3a'}},
+ schatten:{mon:'schatten',dog:1,body:'#1e1830',dark:'#0c0816'},nachtmahr:{mon:'schatten',dog:1,body:'#2a1830',dark:'#120814',big:1},schattenhund:{dog:1,body:'#221c30',dark:'#0e0a18'},reiter:{mon:'reiter',dog:1,body:'#1e1a30',dark:'#0c0816'},
+ ausrufer:{hair:'#b07a3a',hs:'short',skin:'#f0c8a0',a:{t:'tunic',c:'#2b49b8'},belt:'#e0a92c',h:{t:'hut',c:'#e0a92c'},legs:'#5a5e78',w:{t:'stock'}},
+ severus:{hair:'#2a2228',hs:'short',beard:'#2a2228',skin:'#f0d0b4',a:{t:'robe',c:'#8a1a2a',trim:'#e0a92c',sash:'#e0a92c'},cape:'#e0a92c',h:{t:'krone',c:'#f0c040'},legs:'#4a1a22',w:{t:'stab',c:'#e0a92c',o:'#fff4c0'}},
  siedlerin:{hair:'#d0a060',hs:'long',fem:1,skin:'#f3d0ae',a:{t:'robe',c:'#8a5a7a',trim:'#e0c080'}},
 };
 const adjC={};
@@ -190,6 +193,7 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   if(hv){const c=hv.c,d=adj(c,.68);
     if(hv.t==='kapuze'){if(back){A(4,2,8,9,c,1);A(5,3,1,7,adj(c,1.2));A(7,4,2,6,d);A(5,10,6,1,d)}else{A(4,2,8,3,c,1);A(4,5,1,5,c);A(11,5,1,5,c);A(5,5,6,1,d);A(5,2,3,1,adj(c,1.3));if(hs!=='bald')A(5,6,3,1,hair)}}
     if(hv.t==='reif'){A(4,4,8,1,c);A(7,4,2,1,'#6ad0ff')}
+    if(hv.t==='krone'){A(4,3,8,2,c);A(4,1,1,2,c);A(7,1,2,2,c);A(11,1,1,2,c);A(7,3,2,1,'#c8342c')}
     if(hv.t==='helm'){const gw=hv.wings,hL=adj(c,1.3);
       if(gw){A(1,0,3,3,gw,1);A(2,3,2,2,adj(gw,.8));A(12,0,3,3,gw,1);A(12,3,2,2,adj(gw,.8));A(0,-1,2,1,adj(gw,1.25));A(14,-1,2,1,adj(gw,1.25))}
       A(5,0,6,1,c);A(4,1,8,5,c,1);A(3,5,10,1,gw||d);A(4,6,1,3,c);A(11,6,1,3,c);A(4,8,1,1,d);A(11,8,1,1,d);
@@ -299,6 +303,7 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   if(hv){const hc=hv.c,hdk=adj(hc,.6);
     if(hv.t==='kapuze'){A(5,2,7,2,hc,1);A(9,3,3,8,hc,1);A(5,4,1,1,hdk)}
     if(hv.t==='reif'){A(5,4,7,1,hc);A(5,4,1,1,'#6ad0ff')}
+    if(hv.t==='krone'){A(5,3,7,2,hc);A(5,1,1,2,hc);A(8,1,1,2,hc);A(11,1,1,2,hc)}
     if(hv.t==='helm'){const gw=hv.wings;
       if(gw){A(10,-1,2,4,gw,1);A(12,-2,2,3,gw,1);A(11,2,3,2,adj(gw,.8))}
       A(6,0,5,1,hc);A(5,1,7,4,hc,1);A(9,5,3,5,hc,1);A(9,9,3,1,hdk);A(4,4,8,1,gw||hdk);A(4,5,1,2,hc);A(8,5,1,3,hc);
@@ -464,6 +469,31 @@ function monMake(o,P,pose,fr,sw){
     A(13,12,4,8,b,1);A(15,8,8,6,b,1);A(21,10,3,4,b);A(15,5,2,3,adj(b,1.4));A(17,6,1,2,adj(b,1.4));
     if(!bl){A(19,9,2,2,'#ffb020')}else A(19,10,2,1,'#1a1a1a');
     A(21,13,1,1,'#ffffff');A(23,13,1,1,'#ffffff');if(st){A(20,13,4,2,'#5a1a1a');A(24,12,1,1,'#ff8a40')}return P}
+  // Echte Schatten der Nacht: Rauchgestalt ohne Gesicht, kalte helle Augen
+  if(o.mon==='schatten'){const q=sw?1:0,m='#3e2e66',rim='#5a4a90',ey=bl||hu?'#0c0816':'#d8f4ff',bg=o.big?1:0,ca=pose==='cast';if(st)ox=2;
+    for(let i=0;i<5;i++)A(5+i*3,25+((i+fr)%2)+q,2,3+((i+(sw?1:0))%2)*2,i%2?d:m);
+    A(6,18+q,14,7,b,1);A(8,11+q,11,8,b,1);A(7,13+q,1,6,rim);
+    A(10,4+q,8,8,b,1);A(9,6+q,1,4,b);A(11,3+q,5,1,b);A(12,2+q,3,1,d);A(10,4+q,1,3,rim);
+    A(13,6+q,5,4,'#05030a');A(14,7+q,1,1+bg,ey);A(16,7+q,1,1+bg,ey);if(ca){A(13,6+q,1,1,'#ffffff');A(17,6+q,1,1,'#ffffff')}
+    if(bg){A(9,1+q,1,3,d);A(17,1+q,1,3,d);A(8,0+q,1,1,d);A(18,0+q,1,1,d)}
+    A(5,12+q,3,8,d);A(4,19+q,1,2,m);
+    if(st){A(17,11,8,3,b,1);A(25,10,2,1,'#d8f4ff');A(25,12,3,1,'#d8f4ff');A(25,14,2,1,'#d8f4ff')}
+    else{A(17,12+q,3,8,b,1);A(17,20+q,1,2,m);A(19,20+q,1,2,m)}
+    A(12+(fr?1:0),0+q,1,2,m);A(16-(fr?1:0),-1+q,1,2,m);return P}
+  // Schattenreiter: Reiter mit Hörnerhelm und Lanze auf einem Schattenpferd
+  if(o.mon==='reiter'){const q=sw?1:0,m='#3e2e66',rim='#5a4a90',ey=bl?d:'#d8f4ff',ln='#6a6a84';if(st)ox=3;
+    A(-3,17+q,3,2,d);A(-5,19+q,3,3,m);A(-6,22+q,2,2,d);
+    if(fr){A(3,24,2,6,d);A(7,24,2,5,d);A(16,24,2,6,d);A(20,23,2,5,d)}else{A(2,24,2,5,d);A(8,24,2,6,d);A(15,24,2,5,d);A(21,24,2,6,d)}
+    A(1,30,5,1,m);A(14,30,5,1,m);
+    A(0,16,23,9,b,1);A(1,16,1,8,rim);A(4,23,15,1,d);
+    A(18,9,5,9,b,1);A(21,7,6,4,b,1);A(25,9,3,3,b);A(22,5,1,2,d);A(24,5,1,2,d);A(24,8,1,1,ey);A(27,11,1,1,'#05030a');
+    A(16,8+(fr?1:0),2,7,m);A(15,10,1,3,m);
+    A(1,5+q,6,10,m);A(0,14+q,2,2,m);A(3,15+q,2,2,d);
+    A(8,6+q,7,10,b,1);A(8,6+q,1,9,rim);A(10,15,5,5,d);
+    A(8,-1+q,7,7,b,1);A(7,-3+q,1,3,d);A(15,-3+q,1,3,d);A(6,-4+q,1,1,d);A(16,-4+q,1,1,d);A(10,2+q,5,1,ey);
+    if(st){A(12,9,22,2,ln);A(34,8,3,4,'#d8f4ff');A(14,9,3,3,b)}
+    else{A(16,-8+q,1,24,ln);A(15,-11+q,3,3,'#d8f4ff');A(14,8+q,3,4,b)}
+    return P}
   if(o.mon==='sturmk'){const q=sw?-1:0,up=fr===1,wg='#4e5878',wd='#2c3252',we='#b4c2ea',hr='#3c2e64',hs='#5c4a94',hh='#8a7ac8',sk='#eed8cc',go='#e8b030',gs='#9a6a14',orb='#7af0ff',zz='#fff6a0',ca=st||pose==='cast';if(st)ox=1;
     // Sturmflügel hinter ihr: einzelne Federn
     const wy=up?-5:0;[[0,9,11],[1,7,15],[2,5,16],[3,5,18],[4,6,14],[5,7,16],[6,8,11],[7,9,8]].forEach(([x,y,h],i)=>{A(x,y+q+wy,1,h,i%2?wd:wg);A(x,y+q+wy,1,1,we)});A(1,8+q+wy,2,1,we);A(3,6+q+wy,2,1,we);
@@ -669,6 +699,7 @@ function hdMake(o){
   if(hv){const hc=hv.c,hk=adj(hc,.6),hL=adj(hc,1.3);
     if(hv.t==='kapuze'){A(7,1,11,5,hc,1);A(14,3,5,12,hc,1);A(6,4,2,2,hc);A(7,5,6,1,hk);A(8,2,4,1,hL);A(15,6,1,7,hk);A(17,4,1,8,hL)}
     if(hv.t==='reif'){A(7,5,10,1,hc);A(7,5,2,1,'#6ad0ff');A(7,5,1,1,'#ffffff')}
+    if(hv.t==='krone'){A(7,3,10,3,hc,1);A(7,0,1,3,hc);A(11,-1,2,4,hc);A(16,0,1,3,hc);A(11,4,2,1,'#c8342c');A(8,4,1,1,'#6ad0ff');A(15,4,1,1,'#6ad0ff')}
     if(hv.t==='helm'){const gw=hv.wings,rim=gw||hk;
       if(gw){A(16,-1,3,5,gw,1);A(18,-3,3,5,gw,1);A(20,-4,2,3,adj(gw,1.25));A(17,3,4,2,adj(gw,.8),1)}
       A(9,-1,6,1,hc);A(7,0,10,2,hc,1);A(6,2,12,4,hc,1);          // Kuppel
