@@ -77,6 +77,8 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 .ends{display:flex;gap:.5em;justify-content:center;flex-wrap:wrap;margin:.3em 0;font-size:.85em}.ends span{padding:.1em .6em;border-radius:2em;background:#0004;opacity:.55}.ends span.got{opacity:1;color:#ffe07a;box-shadow:0 0 0 .06em #ffe07a66}
 .autob{left:50%;top:13%;transform:translateX(-50%);padding:.15em .9em;border-radius:2em;font-size:.78em;letter-spacing:.06em;color:#ffe07a;animation:ap 1.4s ease-in-out infinite}
 @keyframes ap{50%{opacity:.55}}
+.spdb{right:1.5%;bottom:30.5%;padding:.15em .6em;border-radius:2em;font-size:.72em;letter-spacing:.04em;cursor:pointer;opacity:.75;user-select:none;-webkit-user-select:none}
+.spdb.on{color:#ffe07a;opacity:1}
 .bm{left:8%;right:8%;top:2%;text-align:center;padding:.2em .8em;font-size:.92em;border-radius:2em}
 .card{left:50%;top:50%;transform:translate(-50%,-50%);width:86%;text-align:center;padding:1em 1.2em}
 .card{padding:1.2em 1.4em}

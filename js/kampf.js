@@ -9,8 +9,9 @@ const eName=e=>S.seal&&!trueF(e.d)&&!unveil()?e.d.n:e.d.tn;
 let ESC=null;
 const avgLv=()=>S.party.reduce((a,m)=>a+m.lv,0)/S.party.length;
 function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')return .7+.1*(S.tf||1);return 1}
-// Kapitel 1 und 2: Gegner etwas zäher und stärker (nur normale Kämpfe, nicht Arena/Nacht/Turm)
-function chapBoost(d){if(!S||S.chap>2||ESC||S.map==='turm'||d.noEsc)return[1,1];return d.boss?[1.2,1.1]:[1.3,1.15]}
+// Gegner etwas zäher und stärker (nur normale Kämpfe, nicht Arena/Nacht/Turm).
+// Kapitel 1–2 seit v40; Kapitel 3–4 etwas sanfter, weil dort die Gegner schon von Haus aus stärker sind und Bosse Phasen haben.
+function chapBoost(d){if(!S||ESC||S.map==='turm'||d.noEsc)return[1,1];if(S.chap<=2)return d.boss?[1.2,1.1]:[1.3,1.15];return d.boss?[1.15,1.08]:[1.25,1.12]}
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
@@ -246,8 +247,14 @@ async function pickAlly(dead){
 // Auto-Kampf: Heiler heilen bei Not, sonst Spezialangriff oder Angriff auf den schwächsten Gegner
 function autoOn(){if(!B)return;B.auto=1;B.autoT=performance.now()+450;if(!B.autoEl)B.autoEl=el('autob','⟳ AUTO · Tippen zum Stoppen')}
 function autoOff(){if(!B||!B.auto)return;B.auto=0;if(B.autoEl){B.autoEl.remove();B.autoEl=null}toast('Auto-Kampf aus')}
-addEventListener('pointerdown',()=>{if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
-addEventListener('keydown',()=>{if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
+addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.spdb'))return;if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
+addEventListener('keydown',e=>{if(e.code==='KeyQ')return;if(B&&B.auto&&performance.now()>B.autoT)autoOff()},true);
+// Kampftempo direkt im Kampf umschalten: Knopf oben rechts oder Taste Q (1× → 2× → 3× → 1×)
+const SPDL=['▶ 1×','▶▶ 2×','▶▶▶ 3×'];
+function spdShow(){if(B&&B.spdEl){B.spdEl.textContent=SPDL[OPT.fast]||SPDL[0];B.spdEl.classList.toggle('on',!!OPT.fast)}}
+function spdCycle(){OPT.fast=((OPT.fast||0)+1)%3;saveOpt();spdShow();sfx('ok')}
+function spdBtn(){const d=el('spdb','');d.setAttribute('role','button');d.setAttribute('aria-label','Kampftempo (Q)');d.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();spdCycle()});B.spdEl=d;spdShow()}
+addEventListener('keydown',e=>{if(e.code!=='KeyQ'||!B||!B.spdEl||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();spdCycle()});
 function autoCmd(m){
   const ks=skillsOf(m);
   const dead=B.pa.find(x=>x.hp<=0);
@@ -508,12 +515,17 @@ const PHASE={hirte:['Der Hirte rammt den Stab in die Erde: »Nicht meine Herde!�
  kasimir:['Kasimir hebt die Hände. Heiliges Feuer umlodert ihn.'],dornmutter:['Schwarze Dornen schießen aus dem Boden!'],
  sternkoloss:['Die Sterne in seinem Leib beginnen zu glühen!'],sturmkoenigin:['Die Sturmkönigin breitet die Flügel aus. Ein Orkan bricht los!'],arenawyrm:['Gorm zerreißt seine Ketten! Die Menge kreischt.'],
  aurelian:['Aurelian reißt das große Siegel von seiner Brust. »Dann seht das Licht, wie ich es sehe!«','Das Licht der Kathedrale strömt in Aurelian. »Ich bin das Urteil!«']};
+// Boss-Sprüche: [bei halber Lebensanzeige, kurz vor dem Ende (20 %)]; unter dem Siegel verzerrt wie die übrigen Sätze
+const BOSSRUF={hirte:["Ich hab nur Schafe gehütet! Nur Schafe!","Lauft... lauft, solange er bei mir ist..."],hexe:["Du willst die Kinder? Dann musst du erst an mir vorbei!","Mein Garten... wer gießt jetzt meinen Garten..."],lyra:["Ich höre nicht auf, Kael. Nicht bei dir.","Ich wollte dich doch nur zurückholen..."],koloss:["Jede Kette hier hab ich selbst geschmiedet. Jede einzelne!","Sagt meiner Tochter... der Amboss gehört jetzt ihr..."],hauke:["Noch ein Boot! Nur noch ein einziges Boot!","Sind sie draußen? Sag mir, dass sie draußen sind..."],gunnar:["Der Berg hat mich nie besiegt. Du schaffst es auch nicht!","Die Kleinen... frieren doch..."],bertold:["Meine Laterne geht nicht aus! Nicht heute Nacht!","Löscht... das Licht nicht..."],kraehenkoenigin:["*Sie kreischt und reißt Federn aus ihrem eigenen Nest*","*Ihr Flügelschlag wird schwer*"],aschwurm:["*Glutrisse öffnen sich in seinem Panzer*","*Die Glut in seinen Augen flackert*"],archivar:["Ich habe jeden Namen aufgeschrieben. Jeden einzelnen!","Lest das Buch... bevor ihr es verbrennt..."],urdrache:["*Vharn peitscht mit dem Schweif. Felsbrocken stürzen herab*","*Vharns Brüllen bricht zu einem Röcheln*"],steinwaechter:["*Bei jedem Schritt fliegen Steinsplitter*","*Sein Leib knirscht und bröckelt*"],veit:["Ich war in Kessel dabei, Kael. Ich weiß, was aus dir wird.","Vielleicht... hab ich das verdient..."],knochenbanner:["*Die Knochen schlagen im Gleichschritt auf den Boden*","*Das Banner reißt. Ein Seufzen geht durch die Reihen*"],kasimir:["Ich habe Hunderte brennen sehen. Du bist nicht anders!","Das Feuer... es ist so heiß..."],dornmutter:["*Dornen schlingen sich um eure Stiefel*","*Ihre Ranken welken*"],sternkoloss:["*Ein Sternbild zerbricht in seiner Brust*","*Das Summen wird leiser*"],sturmkoenigin:["*Ihre Krone sprüht Funken. Der Himmel wird schwarz*","*Der Sturm um sie flaut ab*"],arenawyrm:["*Gorm reißt an den Ketten. Die Tribüne bebt*","*Die Menge wird still*"],aurelian:["Du warst mein bestes Werkzeug, Kael. Mein bestes!","Ohne mich... frisst die Dunkelheit alles..."]};
+async function bossRuf(e,k){const l=(BOSSRUF[e.id]||[])[k];if(!l||!B)return;
+  const t=trueF(e.d)||(e.lk&&e.lk.dog)?tr(l):garble(tr(l),GP());await bmsg(`${eName(e)}: »${t}«`,1900)}
 async function phaseCheck(){
   if(!B)return;
   for(const e of B.en){
     if(!e.d.boss||e.hp<=0)continue;
     const n=e.id==='aurelian'||e.id==='urdrache'?3:2,th=n===3?[.66,.33]:[.5],ph=e.ph||1;
     if(ph<n&&e.hp<=e.mhp*th[ph-1]){e.ph=ph+1;await bossPhase(e,n)}
+    if(e.hp>0&&!e.ruf2&&e.hp<=e.mhp*.2){e.ruf2=1;await bossRuf(e,1)}
   }
 }
 async function bossPhase(e,n){
@@ -522,6 +534,7 @@ async function bossPhase(e,n){
   fxRing(x,y,col);burst(x,y,fin?60:40,[col,'#ffffff',fin?'#ffb040':'#a02040'],{vmax:200,g:-30});if(fin)fxRays('#fff0c0');
   const txt=(PHASE[e.id]||[])[e.ph-2]||`${eName(e)} rafft sich noch einmal auf!`;
   await bmsg(gT(txt),1700);
+  if(e.ph===2)await bossRuf(e,0);
   await bmsg(n===3?`Phase ${e.ph} von 3!`:'Zweite Phase!',900);
   e.st.atk=Math.round(e.st.atk*1.22);e.st.mag=Math.round(e.st.mag*1.22);e.st.def=Math.round(e.st.def*1.1);e.st.spd+=2;
   if(e.sts){delete e.sts}
@@ -670,7 +683,7 @@ async function battle(ids,o={}){
   B={night:isNight()&&OUTDOOR.has(S.map),en,pa:S.party.slice(0,3),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,noFlee:!!o.noFlee,bg:BBG[MAPS[S.map].bg||'feld']};
   for(const m of B.pa){m.st=stats(m);m.guard=0}
   const pan=el('bp','<div class="bx"></div><div class="bx"></div>');B.enEl=pan.children[0];B.paEl=pan.children[1];
-  B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';
+  B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';spdBtn();
   updPanel();
   for(const e of B.en)e.ox=-190;B.pa.forEach(m=>{m.ox=130;m.run=1});
   if(o.boss){pan.style.transition='opacity .3s';pan.style.opacity='0';B.lbk=1}
@@ -757,7 +770,7 @@ function drawBossBars(){
   const tw=Math.round(g.measureText(n.n).width*e);g.fillStyle='#e8bf5a';g.fillRect(x,y+9,tw+20,1);g.fillStyle='#fff6c0';g.fillRect(x+tw+18,y+8,3,3);
   g.restore();
 }
-function endBattleUI(){if(!B)return;if(B.autoEl)B.autoEl.remove();B.enEl.parentNode.remove();B.msgEl.remove();B=null}
+function endBattleUI(){if(!B)return;if(B.autoEl)B.autoEl.remove();if(B.spdEl)B.spdEl.remove();B.enEl.parentNode.remove();B.msgEl.remove();B=null}
 const FUNDE=['Gefunden: ein halber Laib Brot, noch warm.','Gefunden: ein Holzpferd mit drei Beinen.','Gefunden: eine Haarspange aus Messing.','Gefunden: ein Fingerhut.','Gefunden: ein zerkauter Kinderlöffel.','Gefunden: eine Sichel mit abgegriffenem Griff.','Gefunden: ein Bündel Briefe, mit Schnur verknotet.','Im Fallen flüstert einer der Schatten: »Anna...«','Im Fallen flüstert einer der Schatten: »Mama?«','Im Fallen flüstert einer der Schatten: »Tomek, lauf...«'];
 async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
