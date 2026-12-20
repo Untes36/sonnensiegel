@@ -262,10 +262,10 @@ async function lauf(L) {
     await menuesOeffnen(page, label, sprache);
     await speichernLaden(page, ctx, label, sprache);
     if (L.vorgabe) await ev(page, `__R.vorgabe=${JSON.stringify(L.vorgabe)};0`);
-    if (L.risse) { await ev(page, "S.riss=['t1','t2','t3','t4','t5','t6'];0"); }
+    if (L.risse) { await ev(page, "S.riss=['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12'];0"); }
     // Teil 2: nach dem Laden weiter bis zum Ende
     const r2 = await botSpielt(page, label + '-teil2', rest(), sprache);
-    B.laeufe.push({ label: label + ' (nach Laden bis zum Schluss)' + (L.risse ? ' · Abkürzung: Risse im Siegel auf 6 gesetzt' : ''), ...r2 });
+    B.laeufe.push({ label: label + ' (nach Laden bis zum Schluss)' + (L.risse ? ' · Abkürzung: Risse im Siegel auf 12 gesetzt' : ''), ...r2 });
   }
   await ctx.close();
 }

@@ -7,6 +7,12 @@ const LK={
  lyra:{pid:'lyra',hair:'#c8452f',hs:'braid',fem:1,skin:'#f3d0ae',legs:'#e8e2d0',boots:'#7a5a3a'},
  ivette:{pid:'ivette',hair:'#2a1e1a',hs:'long',fem:1,skin:'#f3d6b8',legs:'#f0ece0',boots:'#8a7a5a'},
  cassian:{pid:'cassian',hair:'#4a2e1c',hs:'short',skin:'#f0caa4',cape:'#8a1a2a',legs:'#4a3a40',boots:'#2a1e16'},
+ kultist:{hair:'#1a1a1a',hs:'short',skin:'#d8b8a0',a:{t:'robe',c:'#1a0c22',trim:'#5a2a7a',sash:'#d02040'},h:{t:'kapuze',c:'#120818'},w:{t:'stab',c:'#2a1a2a',o:'#d02040'},legs:'#1a1020'},
+ kultistin:{hair:'#3a1a2a',hs:'long',fem:1,skin:'#e8c8b0',a:{t:'robe',c:'#22102c',trim:'#7a3a9a',sash:'#d02040'},h:{t:'kapuze',c:'#160a1e'},w:{t:'stab',c:'#2a1a2a',o:'#ff4a5a'}},
+ praediger:{hair:'#c8c8c8',hs:'short',beard:'#c8c8c8',skin:'#c8a890',a:{t:'robe',c:'#2a1238',trim:'#d02040',sash:'#d02040'},h:{t:'kapuze',c:'#1a0a24'},w:{t:'stab',c:'#1a0a1a',o:'#ff2a4a',wing:1},legs:'#1a1020'},
+ hedda:{hair:'#d8d0c0',hs:'long',fem:1,skin:'#d8b090',a:{t:'robe',c:'#4a6a3a',trim:'#8a6a3a',sash:'#7a5030'},h:{t:'kapuze',c:'#3a5a2a'},w:{t:'stock'}},
+ wurzelh:{hair:'#5a3a1a',hs:'short',beard:'#5a3a1a',skin:'#d9a37a',a:{t:'tunic',c:'#6a5030'},cape:'#3a5a2a',legs:'#4a3a2a',h:{t:'hut',c:'#4a6a3a'}},
+ benedikt:{hair:'#8a6a4a',hs:'short',skin:'#f0c8a0',a:{t:'robe',c:'#f6f0dc',trim:'#e0a92c',sash:'#e0a92c'},legs:'#8a7a5a',w:{t:'stab',c:'#e0a92c',o:'#fff4c0'}},
  magnus:{hair:'#cbbd94',hs:'back',beard:'#b4a47c',skin:'#e8bf98',a:{t:'platte',c:'#e8dcb8',tab:'#8a1a2a',trim:'#e0a92c'},w:{t:'lang',c:'#dfe6ee'},cape:'#8a1a2a',legs:'#4a3a40'},
  koenigsritter:{hair:'#6a4a2a',hs:'short',skin:'#f0c8a0',a:{t:'platte',c:'#c8ccd8',tab:'#8a1a2a',trim:'#e0a92c'},h:{t:'helm',c:'#d8c070'},w:{t:'schwert',c:'#cfd6e0'},cape:'#8a1a2a',legs:'#4a3a40'},
  sigrun:{pid:'sigrun',hair:'#e8e0c8',hs:'long',fem:1,skin:'#e0b088',cape:'#6a3a2a',legs:'#4a3a30',boots:'#2a1e16'},
@@ -78,6 +84,15 @@ const LK={
  severus:{hair:'#2a2228',hs:'short',beard:'#2a2228',skin:'#f0d0b4',a:{t:'robe',c:'#8a1a2a',trim:'#e0a92c',sash:'#e0a92c'},cape:'#e0a92c',h:{t:'krone',c:'#f0c040'},legs:'#4a1a22',w:{t:'stab',c:'#e0a92c',o:'#fff4c0'}},
  siedlerin:{hair:'#d0a060',hs:'long',fem:1,skin:'#f3d0ae',a:{t:'robe',c:'#8a5a7a',trim:'#e0c080'}},
 };
+// Zeichen der drei Glaubensrichtungen, 10x10 Pixel: Sonne (Orden), Wurzelkreis (Alter Kreis), gebrochene Sonne mit Auge (Letzte Dämmerung)
+const SYM={
+ orden:[['#e0a92c',[[4,0,2,1],[4,9,2,1],[0,4,1,2],[9,4,1,2],[1,1,1,1],[8,1,1,1],[1,8,1,1],[8,8,1,1]]],['#c88a1c',[[3,2,4,6],[2,3,6,4]]],['#ffe07a',[[3,3,4,4]]],['#fff6c0',[[4,3,1,1]]]],
+ kreis:[['#3a7a3a',[[3,0,4,1],[1,1,2,1],[7,1,2,1],[0,2,1,2],[9,2,1,2],[1,4,1,1],[8,4,1,1]]],['#6ac06a',[[3,1,4,1]]],['#7a5030',[[4,2,2,4],[2,6,6,1],[1,7,2,1],[7,7,2,1],[0,8,2,1],[8,8,2,1],[4,6,2,3]]],['#a07040',[[4,2,1,4]]]],
+ daemmerung:[['#2a1238',[[0,3,10,4],[1,2,8,6],[3,1,4,8]]],['#5a2a7a',[[1,2,2,1],[7,2,2,1],[0,4,1,2],[9,4,1,2]]],['#0a0410',[[2,4,6,2],[3,3,4,4]]],['#d02040',[[4,4,2,2]]],['#ff6a7a',[[4,4,1,1]]],['#7a4a9a',[[5,0,1,3],[6,1,1,1]]]]
+};
+function drawSym(c,k,x,y,s=1){const L=SYM[k];if(!L)return;for(const[col,rs]of L){c.fillStyle=col;for(const[a,b,w,h]of rs)c.fillRect(Math.round(x+a*s),Math.round(y+b*s),w*s,h*s)}}
+const SYMURL={};
+function symURL(k){if(SYMURL[k])return SYMURL[k];const c=document.createElement('canvas');c.width=c.height=10;drawSym(c.getContext('2d'),k,0,0,1);return SYMURL[k]=c.toDataURL()}
 const adjC={};
 function adj(c,k){
   const key=c+k;if(adjC[key])return adjC[key];

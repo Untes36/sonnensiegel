@@ -2,7 +2,7 @@
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach, die Reihenfolge ist wichtig.
 /* ---------- Zeichnen ---------- */
 function flick(id){
-  const p=([0,.0006,.0018,.0035,.007][S.chap]||0)*(1+Math.min(riss(),RISS_N)*.35);
+  const p=([0,.0006,.0018,.0035,.007][S.chap]||0)*(1+Math.min(riss(),RISS_N)/RISS_N*2.1);
   if(Math.random()<p)FL[id]=now+110;
   return FL[id]>now;
 }
@@ -93,6 +93,7 @@ function drawWalk(){
     if(e.brazier){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+7,12,9);g.fillStyle='#5a5a66';g.fillRect(sx+3,sy+8,10,3);g.fillStyle='#3a3a44';g.fillRect(sx+5,sy+11,6,4);g.fillStyle='#2a2020';g.fillRect(sx+4,sy+7,8,2);continue}
     if(e.lever){g.fillStyle='#3a3a44';g.fillRect(sx+4,sy+11,8,4);g.fillStyle='#5a5a66';g.fillRect(sx+5,sy+12,6,2);g.save();g.translate(sx+8,sy+12);g.rotate(e.on?.6:-.6);g.fillStyle='#8a6a3a';g.fillRect(-1,-9,2,9);g.fillStyle=e.on?'#7af07a':'#e05050';g.fillRect(-2,-11,4,3);g.restore();continue}
     if(e.rune){g.fillStyle='#1a1020';g.fillRect(sx+3,sy+1,10,15);g.fillStyle='#7a7a86';g.fillRect(sx+4,sy+2,8,13);g.fillStyle='#62626e';g.fillRect(sx+4,sy+12,8,3);const c=e.lit?(Math.floor(now/250)%2?'#7af0ff':'#c8faff'):'#4a4a56';g.fillStyle=c;g.fillRect(sx+7,sy+4,2,7);g.fillRect(sx+5,sy+6,6,2);g.fillRect(sx+5,sy+10,2,1);g.fillRect(sx+9,sy+10,2,1);if(e.lit){g.fillStyle='rgba(122,240,255,.22)';g.fillRect(sx+1,sy,14,17)}continue}
+    if(e.emblem){const bg={orden:'#f6f0dc',kreis:'#3a5a2a',daemmerung:'#1a0c22'}[e.emblem];g.fillStyle='#1a1020';g.fillRect(sx+1,sy+1,14,14);g.fillStyle=bg;g.fillRect(sx+2,sy+2,12,12);drawSym(g,e.emblem,sx+3,sy+3,1);continue}
     if(e.gate){g.fillStyle='#1a1a20';g.fillRect(sx,sy,16,16);g.fillStyle='#8a8a96';for(let i=1;i<16;i+=4)g.fillRect(sx+i,sy,2,16);g.fillRect(sx,sy+3,16,2);g.fillRect(sx,sy+11,16,2);continue}
     if(e.sign){g.fillStyle='#3a2414';g.fillRect(sx+7,sy+8,2,8);g.fillStyle='#1a1020';g.fillRect(sx+2,sy+2,12,8);g.fillStyle=e.stone?'#8a8a90':'#8a5a2a';g.fillRect(sx+3,sy+3,10,6);g.fillStyle=e.stone?'#5a5a60':'#5b3a22';g.fillRect(sx+5,sy+5,6,1);g.fillRect(sx+5,sy+7,4,1);continue}
     if(e.board){g.fillStyle='#3a2414';g.fillRect(sx+3,sy+9,2,7);g.fillRect(sx+11,sy+9,2,7);g.fillStyle='#1a1020';g.fillRect(sx,sy,16,11);g.fillStyle='#8a5a2a';g.fillRect(sx+1,sy+1,14,9);g.fillStyle='#5b3a22';g.fillRect(sx+1,sy+1,14,1);g.fillStyle='#f4e8c0';g.fillRect(sx+2,sy+3,5,5);g.fillRect(sx+9,sy+2,4,4);g.fillStyle='#e0cfa0';g.fillRect(sx+8,sy+7,6,2);g.fillStyle='#c03030';g.fillRect(sx+4,sy+3,1,1);g.fillRect(sx+11,sy+2,1,1);continue}
@@ -332,6 +333,7 @@ function drawBattle(){
     stVis(e,x+e.s*12,y+e.s*2);
     if(!human&&e.hp>0&&Math.random()<.12*e.s)B.parts.push({x:x+rnd(5,19)*e.s,y:y+rnd(6,30)*e.s,vx:rnd(-6,6),vy:rnd(-28,-14),g:-8,t0:T0(),life:rnd(600,1100),col:pick(['#2a1040','#4b206b','#170823','#6c3399']),sz:e.s});
     if((e.lk.mon==='schatten'||e.lk.mon==='reiter')&&e.hp>0&&Math.random()<.18*e.s)B.parts.push({x:x+rnd(4,22)*e.s,y:y+rnd(4,28)*e.s,vx:rnd(-5,5),vy:rnd(-24,-10),g:-6,t0:T0(),life:rnd(700,1200),col:pick(['#1e1830','#3e2e66','#0c0816','#5a4a90']),sz:e.s});
+    if(e.d.fac&&e.hp>0)drawSym(g,e.d.fac,x+e.s*12-5,Math.max(2,e.y+e.s*2-12),1);
     if(B.hl===e){g.fillStyle='#ffffff';const k=Math.floor(now/200)%2,ty=Math.max(4,e.y+e.s*2);g.fillRect(x+e.s*12-3,ty-8-k,6,3);g.fillRect(x+e.s*12-1,ty-5-k,2,2)}
   }
   B.pa.forEach((m,i)=>{

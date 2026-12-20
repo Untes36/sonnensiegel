@@ -44,7 +44,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 .cmd,.sub,.tgt{gap:0}.cmd button,.sub button,.tgt button{padding-top:.08em;padding-bottom:.08em}
 .side{right:2.5%;top:3%}
 .goalm{left:2.5%;top:3%;max-width:52%;display:flex;flex-direction:column;gap:.2em;font-size:.9em;pointer-events:none}
-.sealm{left:2.5%;bottom:4%;display:flex;align-items:center;gap:.5em;font-size:.85em;pointer-events:none}.sealm canvas{width:3em;height:3em;image-rendering:pixelated}.sealm span{display:flex;flex-direction:column}.sealm b{color:var(--gold);font-size:.9em;letter-spacing:.06em}
+.sealm{left:2.5%;bottom:4%;display:flex;align-items:center;gap:.5em;font-size:.85em;pointer-events:none}.sealm canvas{width:3em;height:3em;image-rendering:pixelated}.sealm span{display:flex;flex-direction:column}.ruf{display:flex;gap:.7em;font-style:normal;margin-top:.15em}.ruf i{font-style:normal;display:flex;align-items:center;gap:.25em}img.sym{width:1em;height:1em;image-rendering:pixelated;vertical-align:-.12em;margin-right:.3em}.sealm b{color:var(--gold);font-size:.9em;letter-spacing:.06em}
 .goalm b{color:var(--gold);font-size:.9em;letter-spacing:.06em}
 .menu.side,.menu.center{max-height:92%;overflow-y:auto;scrollbar-width:none}
 .shopm{min-width:58%}

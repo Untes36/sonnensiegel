@@ -27,8 +27,18 @@ const upOf=id=>(S&&S.up&&S.up[id])||0;
 const eqN=id=>EQ[id]?EQ[id].n+(upOf(id)?' +'+upOf(id):''):'—';
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}const ac=EQ[e.r];if(ac&&ac.fx==='lp')s.mhp=Math.round(s.mhp*1.15);if(ac&&ac.fx==='mp')s.mmp=Math.round(s.mmp*1.2);return s}
-const RISS_N=6;
+// So viele Risse braucht das Siegel, bevor Kael es abnehmen kann (vorher 6, war zu schnell erreicht)
+const RISS_N=12;
 function riss(){return(S.riss||[]).length}
+// Ruf bei den drei Glaubensrichtungen (neue Werte, alte Spielstände starten bei 0)
+const RUF={ruf_orden:['orden','Ruf beim Orden'],ruf_kreis:['kreis','Ruf beim Alten Kreis'],kontakt_daemmerung:['daemmerung','Kontakt zur Dämmerung']};
+function ruf(k){return(S&&S.flags&&S.flags[k])||0}
+function addRuf(k,n){if(!S||!RUF[k])return;S.flags[k]=ruf(k)+n;toast(`${RUF[k][1]} ${n>0?'+':''}${n}`)}
+// Wer gehört zu welcher Glaubensrichtung (für das Zeichen am Namen)
+const FAC_OF={Aurelian:'orden','Aurelian, der Hohepriester':'orden',Erzbischof:'orden',Ordensritter:'orden',Inquisitor:'orden','Bruder Benedikt':'orden','Inquisitor Kasimir':'orden',Ausrufer:'orden',
+ 'Mutter Hedda':'kreis','Wurzelhändler':'kreis',
+ 'Novizin Clara':'orden','Knappe Tobi':'orden','Wäscherin Ute':'kreis','Witwe Gesa':'kreis','Kapuzengestalt':'daemmerung','Dämmerprediger':'daemmerung','Dämmerkultist':'daemmerung','Dämmerkultistin':'daemmerung'};
+function symTag(name){const k=FAC_OF[name];return k?`<img class="sym" src="${symURL(k)}" alt="">`:''}
 async function addRiss(k){
   S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;S.riss.push(k);sfx('hit');
   await sealGlimpse();GL=now+700;
@@ -352,7 +362,7 @@ function exprOf(t){
   if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
   return'neutral';
 }
-const PORT={'Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={'Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -373,7 +383,7 @@ function say(name,text,o={}){
   const rn=name,gn=gG(name),tx0=text;name=gT(name);text=gT(text);
   return new Promise(res=>{
     const pl=!o.narr&&portraitLook(gn);
-    const d=el('dlg'+(o.narr?' narr':'')+(pl?' pt':'')+' typing',(name?`<b>${esc(name)}</b>`:'')+(pl?'<canvas class="por" width="64" height="60"></canvas>':'')+'<p class="nt"></p><i>▼</i>');
+    const d=el('dlg'+(o.narr?' narr':'')+(pl?' pt':'')+' typing',(name?`<b>${symTag(rn)}${esc(name)}</b>`:'')+(pl?'<canvas class="por" width="64" height="60"></canvas>':'')+'<p class="nt"></p><i>▼</i>');
     const p=d.querySelector('p');let i=0,done=false,bl=null;if(!o.narr)mumStart(rn);else MUM=null;
     if(pl){const c=d.querySelector('.por'),ex=o.ex||exprOf(rn===name?text:tx0);drawPortrait(c,pl,0,ex,1);let k=0;bl=setInterval(()=>{k++;drawPortrait(c,pl,k%17===0||k%43===0,ex,!done&&k%2===1)},120)}
     const sp=[[1,34],[2,22],[4,16],[999,1]][OPT.txt]||[2,22];
@@ -439,6 +449,7 @@ function ents0(){
       if(f.endA)return[
         {id:'aurel',x:13,y:5,look:'aurel',talk:null},{id:'mara',x:10,y:9,look:'mara'},{id:'b1',x:16,y:9,look:'buerger'},{id:'b2',x:11,y:6,look:'wache'},{id:'b3',x:15,y:6,look:'wache'},{id:'kind',x:12,y:10,look:'kind'},{id:'brann',x:14,y:8,lk:lookOf(S.party.find(m=>m.id==='brann')||mkMember('brann'))}];
       return[
+        {id:'em1',x:11,y:3,emblem:'orden'},{id:'em2',x:14,y:3,emblem:'orden'},
         !f.koenig&&!f.intro&&{id:'severus',x:15,y:5,look:'severus'},
         f.jost&&!f.cassian&&!f.route&&!f.endB&&{id:'cassian',x:16,y:7,lk:lookOf(mkMember('cassian')),talk:()=>cassianJoin(1)},
         {id:'aurel',x:13,y:5,look:'aurel',talk:talkAurel},
@@ -447,9 +458,12 @@ function ents0(){
         {id:'mara',x:4,y:14,look:'mara',talk:talkMara},
         {id:'kind',x:21,y:14,look:'kind',talk:talkKind},
         {id:'buerger',x:8,y:10,look:'buerger',talk:talkBuerger},
+        {id:'benedikt',x:9,y:6,look:'benedikt',talk:talkBenedikt},
+        {id:'tobi',x:17,y:8,look:'ritter',talk:talkKnappe},
         {id:'ausrufer',x:15,y:10,look:'ausrufer',talk:talkAusrufer},
         {id:'wache',x:24,y:7,look:'wache',talk:()=>say('Wache',S.chap<3?'Gute Jagd, {Herr|Herrin} Kael. Möge das Licht Eure Klinge führen.':'Man hört, Ihr habt den Nebelwald gesäubert. Die Siedler packen schon ihre Wagen.')}].filter(Boolean);
-    case 'feld':return[{id:'haendler',x:3,y:7,look:'haendler',talk:()=>shop('Wanderhändler','Ordenswaren, frisch aus der Sonnenburg! Bald wächst hier Ordensweizen, sagt man.')},
+    case 'feld':return[
+      isNight()&&S.chap>=2&&!f.route&&{id:'kapuze',x:10,y:12,look:'kultist',talk:talkKapuze},{id:'haendler',x:3,y:7,look:'haendler',talk:()=>shop('Wanderhändler','Ordenswaren, frisch aus der Sonnenburg! Bald wächst hier Ordensweizen, sagt man.')},
       !f.fc1&&{id:'fc1',x:27,y:2,chest:1,talk:()=>chestGear('fc1','beschlagen')},
       !f.fc2&&{id:'fc2',x:2,y:17,chest:1,talk:()=>chestGear('fc2','kapuze')},
       {id:'feuer',x:6,y:6,fire:1,talk:campfire},
@@ -464,7 +478,8 @@ function ents0(){
       !f.f2&&{id:'f2',x:18,y:9,look:'baeuerin',shadow:sl,foe:['laeuferin','laeufer'],flag:'f2'},
       !f.f3&&{id:'f3',x:8,y:15,look:'alter',shadow:sl,foe:['grau','laeufer'],flag:'f3'},
       {id:'feuer',x:21,y:10,fire:1,talk:campfire},
-      !f.hirte&&{id:'hirte',x:12,y:10,look:'hirte',shadow:sl,talk:bossHirte}].filter(Boolean);
+      !f.hirte&&{id:'hirte',x:12,y:10,look:'hirte',shadow:sl,talk:bossHirte},
+      f.hirte&&{id:'gesa',x:13,y:4,look:'alter',talk:talkWitwe},f.hirte&&{id:'em4',x:15,y:3,emblem:'kreis'}].filter(Boolean);
     case 'wald':return[
       !f.c1&&{id:'c1',x:5,y:13,chest:1,talk:()=>chest('c1','aether',2)},
       !f.c2&&{id:'c2',x:21,y:13,chest:1,talk:()=>chestGear('c2','kriegshammer')},
@@ -503,7 +518,10 @@ function ents0(){
       {id:'schreiber',x:18,y:5,look:'schreiber',talk:talkSchreiber},
       {id:'schmiedin',x:4,y:15,look:'schmiedin',talk:async()=>{const r=await ask('Klingen, Rüstungen und Verbesserungen. Was darf es sein?',['Waren ansehen','Ausrüstung verbessern','Nichts'],'Schmiedin');if(r===0)await shop('Schmiedin','Hier gibt es alles, was der Orden je geschmiedet hat.',{cats:[0,1],wide:1});if(r===1)await smithMenu()}},
       {id:'apo',x:23,y:15,look:'apothekerin',talk:()=>shop('Apothekerin','Tees, Tränke und Flaschen voller Feuer. Für die Feinde des Lichts.',{cats:[2],city:1})},
-      !f.route&&{id:'ausrufer',x:9,y:7,look:'ausrufer',talk:talkAusrufer},
+      !f.route&&{id:'ausrufer',x:9,y:7,look:'ausrufer',talk:talkAusrufer},{id:'em1',x:11,y:3,emblem:'orden'},{id:'em2',x:16,y:3,emblem:'orden'},
+      {id:'clara',x:10,y:5,look:'nonne',talk:talkNovizin},
+      {id:'ute',x:7,y:13,look:'baeuerin',talk:talkWaescherin},
+      isNight()&&S.chap>=2&&!f.route&&{id:'praed',x:2,y:9,look:'praediger',talk:talkPrediger},
       {id:'s1',x:7,y:9,look:'siedler',talk:talkSiedler},
       {id:'s2',x:20,y:10,look:'siedlerin',talk:talkSiedlerin},
       {id:'skind',x:16,y:11,look:'kind',talk:()=>say('Junge','Mama sagt, in Weidenau bekomme ich ein eigenes Zimmer! Mit einem Fenster und einem Holzpferd, das schon da ist!')},
@@ -533,7 +551,8 @@ function ents0(){
       !f.bf2&&{id:'bf2',x:13,y:12,look:'bootsbauer',shadow:sl,foe:['salz','netz'],flag:'bf2'},
       !f.bf3&&{id:'bf3',x:4,y:4,look:'fischerin',shadow:sl,foe:['gischt','gischt'],flag:'bf3'},
       {id:'feuer',x:8,y:15,fire:1,talk:campfire},
-      !f.hauke&&{id:'hauke',x:24,y:8,look:'kapitaen',shadow:sl,talk:bossHauke}].filter(Boolean);
+      !f.hauke&&{id:'hauke',x:24,y:8,look:'kapitaen',shadow:sl,talk:bossHauke},
+      f.hauke&&{id:'altf',x:10,y:9,look:'fischer',talk:talkFischer}].filter(Boolean);
     case 'pass':return[
       !f.pc1&&{id:'pc1',x:1,y:8,chest:1,talk:()=>chestGear('pc1','runenpanzer')},
       !f.pc2&&{id:'pc2',x:23,y:13,chest:1,talk:()=>chest('pc2','feder',2)},
@@ -583,6 +602,8 @@ function ents0(){
     case 'kessel':return[
       {id:'khaus',x:4,y:8,spot:1,talk:kHaus},
       {id:'kgrab',x:12,y:13,spot:1,talk:kGrab},
+      {id:'kdaem',x:17,y:3,emblem:'daemmerung',talk:kDaemmer},
+      f.kdaem&&!f.ef4&&{id:'ef4',x:14,y:5,look:'kultist',foe:['kultist','kultistin','schatten'],flag:'ef4'},
       {id:'kbrunnen',x:11,y:6,spot:1,talk:kBrunnen},
       !f.kbanner&&{id:'kbanner',x:20,y:4,item:1,talk:kBanner},
       {id:'feuer',x:22,y:15,fire:1,talk:campfire},
@@ -594,6 +615,10 @@ function ents0(){
     case 'garten':return[
       !f.gs1&&{id:'gs1',x:5,y:3,item:1,talk:spurSchuh},
       {id:'gs2',x:9,y:12,spot:1,talk:spurKreide},
+      {id:'hedda',x:7,y:4,look:'hedda',talk:talkHedda},
+      {id:'quelle',x:7,y:8,spot:1,talk:kreisQuelle},
+      f.hedda&&{id:'wurzelh',x:19,y:6,look:'wurzelh',talk:()=>shop('Wurzelhändler','Kräuter aus dem Wurzelgarten. Für jeden, der Hilfe braucht, auch für Ritter.',{cats:[2],city:1})},
+      {id:'em3',x:11,y:5,emblem:'kreis'},
       {id:'gs3',x:11,y:6,spot:1,talk:spurVersteck},
       {id:'feuer',x:14,y:13,fire:1,talk:campfire},
       !f.gc1&&{id:'gc1',x:2,y:1,chest:1,talk:()=>chest('gc1','aether',2)},
@@ -656,7 +681,9 @@ async function onStep(){
   const wasN=isNight();S.clk=(S.clk||0)+1;
   if(OUTDOOR.has(S.map)&&isNight()!==wasN)toast(isNight()?'Die Nacht bricht herein. Andere Kreaturen erwachen.':'Der Morgen graut.');
   if(encL){S.steps++;if(S.steps>7&&Math.random()<(isNight()&&OUTDOOR.has(S.map)?1/10:1/13)){S.steps=0;
-    if(riderOk()&&Math.random()<.04){await riderAmbush()}
+    if(riderOk()&&Math.random()<RIDER_P*(1+ruf('kontakt_daemmerung')*DAEMMER_RIDER)){await riderAmbush()}
+    else if(inqOk()&&Math.random()<INQ_P){await inqAmbush()}
+    else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.chap>=2&&Math.random()<.12){await battle(pick([['kultist','schatten'],['kultistin','kultist'],['kultist','kultistin','schattenhund']]),{intro:'Dämmerkultisten tauchen aus der Dunkelheit auf!'})}
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
     else await battle(pick(encL))}}
 }
@@ -666,6 +693,11 @@ function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;const c=(S.clk||0)%DAYN;if
 const isNight=()=>{if(!S)return false;const c=(S.clk||0)%DAYN;return c>=240&&c<355};
 const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
 // Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2
+// Je mehr Kontakt zur Dämmerung, desto öfter rufen ihre Leute die Reiter
+const RIDER_P=.04,DAEMMER_RIDER=.5;
+// Inquisition: kommt, wenn der Ruf beim Orden so tief ist oder Kael dem Alten Kreis geholfen hat
+const INQ_RUF=-2,INQ_P=.05;
+const inqOk=()=>S&&S.chap>=2&&!isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.seal&&(ruf('ruf_orden')<=INQ_RUF||S.flags.kreisHilfe);
 const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route;
 const NC=document.createElement('canvas');NC.width=320;NC.height=240;const nc=NC.getContext('2d');
 function drawNight(ox,oy){
@@ -746,7 +778,7 @@ const CHT=[null,null,'rgba(255,168,96,.045)','rgba(70,86,150,.07)','rgba(120,130
 function drawGrade(){
   const c=S&&CHT[S.chap];if(c){g.fillStyle=c;g.fillRect(0,0,W,H)}
   // Je mehr Risse im Siegel, desto kühler und blasser wirkt die Welt
-  if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)*.025})`;g.fillRect(0,0,W,H)}
+  if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)/RISS_N*.15})`;g.fillRect(0,0,W,H)}
   g.drawImage(VG,0,0);
 }
 const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']]};
