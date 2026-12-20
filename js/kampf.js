@@ -20,7 +20,7 @@ function mkEnemy(id,i,n){
 }
 // Stufe der Gegner für die Kampfleiste: Gebietsstufe, je nach Stärke im Gebiet etwas darüber oder darunter.
 // Bosse haben eine feste Stufe, mitwachsende Gegner richten sich nach der Gruppe.
-const BOSS_LV={minenwyrm:15,huegelkoenig:21,kraehenkoenigin:4,jost:5,hirte:6,aschwurm:7,hauke:9,gunnar:10,bertold:10,hexe:11,koloss:12,archivar:12,lyra:13,steinwaechter:14,sternkoloss:16,aurelian:18,sturmkoenigin:26,arenawyrm:30,urdrache:35};
+const BOSS_LV={minenwyrm:15,huegelkoenig:21,kraehenkoenigin:4,jost:5,hirte:6,aschwurm:6,hauke:8,gunnar:9,bertold:9,hexe:10,koloss:12,archivar:11,lyra:13,steinwaechter:13,sternkoloss:16,aurelian:18,sturmkoenigin:26,arenawyrm:30,urdrache:35};
 let ARENA_LV=null;const MEDXP={};
 function medXp(mk){if(MEDXP[mk])return MEDXP[mk];const l=[...new Set(((MAPS[mk]&&MAPS[mk].enc)||[]).flat())].map(k=>EN[k]&&EN[k].xp).filter(Boolean).sort((a,b)=>a-b);return MEDXP[mk]=l.length?l[l.length>>1]:20}
 function enLv(id){

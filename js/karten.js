@@ -366,7 +366,7 @@ const MAPS={
   enc:[['skelett','skelett','skelett'],['nachtmahr'],['schlick','skelett'],['wyrm','skelett'],['nachtmahr','flatter','flatter'],['schrat','schlick']]}
 };
 // Gebietsstufe: ungefähr die Stufe, mit der man dort ankommt. Gegner zeigen im Kampf ihre Stufe danach an.
-const AREA_LV={feld:2,wacht:3,dorf:4,kessel:6,bucht:7,pass:8,moor:8,wald:9,garten:10,kerker:11,archiv:11,klamm:12,hoehle:13,dom:16};
+const AREA_LV={feld:2,wacht:3,dorf:4,kessel:5,bucht:6,pass:7,moor:7,wald:8,garten:8,archiv:9,kerker:10,klamm:11,hoehle:12,dom:16};
 for(const k in AREA_LV)MAPS[k].lv=AREA_LV[k];
 const BBG={pass:['#a8c0e0','#e8f0f8','#d0dce8','#8aa0b8'],moor:['#3a4a3a','#6a7a5a','#3a4a2a','#2a3a22'],dom:['#2a2238','#e0c060','#5a4a6a','#3a2e48'],kerker:['#16131a','#3a3542','#4a4450','#2a2630'],bucht:['#7aa8d8','#e0c890','#c8a870','#1e4a8a'],feld:['#6f9fd8','#cfe3ee','#4c8a3c','#3d7531'],dorf:['#5a4a62','#b98a74','#5a4c44','#3c322c'],wald:['#1f3a32','#4a6a52','#2c5a2e','#1f4d26'],hoehle:['#120f18','#2c2733','#3b3445','#2c2733'],burg:['#6f9fd8','#e8e0f0','#9f9a8c','#8a8576']};
 
