@@ -968,9 +968,48 @@ async function readLandbuch(){
   save();
 }
 /* ---------- Glaubensrichtungen: Orden, Alter Kreis, Letzte Dämmerung ---------- */
+/* ---------- Bund: Kael kann sich einer Glaubensrichtung anschließen oder neutral bleiben ---------- */
+const BUND_N={orden:'Sonnenorden',kreis:'Alter Kreis',daemmerung:'Letzte Dämmerung'};
+const BUND_RUF={orden:'ruf_orden',kreis:'ruf_kreis',daemmerung:'kontakt_daemmerung'};
+const BUND_MIN=2;
+const bund=()=>(S&&S.flags.bund)||'';
+// Ruf für die Enden: wer sich angeschlossen hat, zählt doppelt so viel
+const rufE=k=>ruf(k)+(BUND_RUF[bund()]===k?2:0);
+function awayLeave(id){const m=S.party.find(x=>x.id===id);if(!m)return false;S.away=S.away||{};S.away[id]=JSON.parse(JSON.stringify(m));S.party=S.party.filter(x=>x.id!==id);return true}
+function awayBack(id){if(!S.away||!S.away[id]||has(id))return false;const m=S.away[id];delete S.away[id];for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.push(m);toast(`${m.n} ist zurück!`);return true}
+// Wer geht, wer kommt zurück
+async function bundFolgen(){
+  const b=bund();
+  const cGeht=b==='daemmerung'||(b==='kreis'&&((S.bond&&S.bond.cassian)||0)<CASSIAN_VERTRAUEN);
+  if(cGeht&&has('cassian')){
+    await say('Cassian',b==='kreis'?'Der Alte Kreis? Kael, das sind Ketzer. Ich kann nicht mit Euch gehen. Nicht dorthin.':'Die Dämmerung? Die rufen die Schatten, die wir jagen! Nein. Hier trennen sich unsere Wege.');
+    await say('Cassian','Wenn Ihr zurückfindet, wartet ich in der Sonnenburg.');awayLeave('cassian');await Nar('Cassian geht.')}
+  else if(!cGeht&&S.away&&S.away.cassian){S.flags.cassianWarte=1}
+  const bGeht=b==='orden'&&S.chap>=3&&riss()<6;
+  if(bGeht&&has('brann')){
+    await Br('Du schwörst denen die Treue? Denen, die Kessel angezündet haben?');
+    await Br('Ich hab dir lange genug den Rücken freigehalten, {Kleiner|Kleine}. Such mich in Kessel, wenn du wieder klar siehst.');awayLeave('brann');await Nar('Brann geht, ohne sich umzudrehen.')}
+  else if(!bGeht&&S.away&&S.away.brann){S.flags.brannWarte=1}
+  save();
+}
+async function bundWahl(fac,wer){
+  const b=bund(),rk=BUND_RUF[fac];
+  if(b===fac){const r=await ask(`Kael gehört zum ${gT(BUND_N[fac])}.`,['Den Bund lösen','Dabei bleiben']);
+    if(r===0){S.flags.bund='';addRuf(rk,-1);await Nar('Kael löst den Bund. Von jetzt an steht {er|sie} für sich allein.');await bundFolgen()}return}
+  if(ruf(rk)<BUND_MIN)return;
+  const r=await ask(`${wer} bietet Kael an, sich dem ${gT(BUND_N[fac])} anzuschließen.`,['Anschließen','Neutral bleiben']);
+  if(r!==0)return;
+  if(fac==='daemmerung'){await say('Ignacius','Dann brich das hier. Ein Ordenssiegel, gesegnet in Aurenhall. Zerbrich es, und du gehörst der Nacht.');await Nar('Das fremde Siegel zerspringt in Kaels Hand. Die Splitter sind kalt.');addRuf('ruf_orden',-2)}
+  if(fac==='kreis'){await say('Mutter Hedda','Dann trag das hier. Wurzelgarn. Es macht dich nicht unsichtbar. Aber es erinnert dich.');addRuf('ruf_orden',-1)}
+  if(fac==='orden'){await say('Bruder Benedikt','Kniet nieder, Kael. Schwört dem Licht, dem König und dem Orden.');await K('Ich schwöre.');addRuf('ruf_kreis',-1)}
+  S.flags.bund=fac;addRuf(rk,1);sfx('lvl');
+  await Nar(`Kael gehört jetzt zum ${gT(BUND_N[fac])}.`);
+  if(!S.flags.h_bund){S.flags.h_bund=1;await info(`<h3>Bund</h3><p>Kael kann sich dem Sonnenorden, dem Alten Kreis oder der Letzten Dämmerung anschließen. Das ist freiwillig. Wer sich nicht entscheidet, bleibt neutral.</p><p>Ein Bund stärkt den Ruf bei dieser Seite für das Ende. Aber nicht jeder Gefährte geht jeden Weg mit. Den Bund kannst du dort wieder lösen, wo du ihn geschlossen hast.</p>`)}
+  await bundFolgen();
+}
 async function talkBenedikt(){
   const f=S.flags;
-  if(f.benedikt)return say('Bruder Benedikt',S.chap>=3?'Man sagt, der Alte Kreis versteckt Kinder im Nebel. Wie Ratten.':'Das Licht ist Ordnung, Kael. Vergesst das nie.');
+  if(f.benedikt){await say('Bruder Benedikt',S.chap>=3?'Man sagt, der Alte Kreis versteckt Kinder im Nebel. Wie Ratten.':'Das Licht ist Ordnung, Kael. Vergesst das nie.');if(S.chap>=2&&!f.route)await bundWahl('orden','Bruder Benedikt');return}
   f.benedikt=1;
   await say('Bruder Benedikt','Das Licht ist Ordnung, {Herr|Herrin} Kael. Was ordentlich ist, steht im Licht. Was sich versteckt, ist Schatten.');
   await say('Bruder Benedikt','Darum segnen wir die Siegel. Sie zeigen uns, wer sich versteckt. Und darum reinigen wir, was verdorben ist.');
@@ -996,7 +1035,7 @@ async function kDaemmer(){
 }
 async function talkHedda(){
   const f=S.flags;
-  if(f.hedda)return say('Mutter Hedda',f.kreisHilfe?'Die Kinder schlafen wieder ruhig. Das Licht hat sie diesmal übersehen.':'Geh in Frieden, Kael. Oder geh einfach.');
+  if(f.hedda){await say('Mutter Hedda',f.kreisHilfe?'Die Kinder schlafen wieder ruhig. Das Licht hat sie diesmal übersehen.':'Geh in Frieden, Kael. Oder geh einfach.');if(f.kreisHilfe&&!f.route)await bundWahl('kreis','Mutter Hedda');return}
   f.hedda=1;
   await Nar('Zwischen den Kräutern steht eine alte Frau. Um ihren Hals hängt ein Kreis aus geflochtenen Wurzeln.');
   if(S.seal)await Nar('Das Siegel flackert, aber es zeigt keinen Schatten. Nur Nebel, wo ihr Gesicht sein sollte.');
@@ -1068,6 +1107,7 @@ async function talkPrediger(){
   if(r===0){addRuf('kontakt_daemmerung',1);
     await say('Ignacius','Euer Siegel hat Risse. Ich sehe es. Wenn es bricht, kommt zu uns. Wir zeigen Euch, was wirklich in der Dunkelheit wartet.');
     if(has('lyra'))await Ly('Kael. Das gefällt mir nicht. Gar nicht.');
+    if(S.chap>=3)await bundWahl('daemmerung','Ignacius');
     f.predigK=n;f.predigN=nachtNr();
     await Nar(last?'Ignacius nickt Kael zu und tritt in die Dunkelheit. Diesmal hört man keine Schritte mehr. Er wird nicht wiederkommen.':'Ignacius tritt zurück in die Dunkelheit. Die Gasse ist leer.');save()}
   else{
@@ -1284,7 +1324,8 @@ async function hoehleExit(){
   await Ly('Dann komme ich mit. Die Mütter passen auf die Kinder auf.');
   if(has('morla'))await say('Morla','Aurelian? Oh, da komme ich mit. Ich wollte schon immer mal einen Hohepriester verfluchen.');
   S.flags.route=1;
-  if(!has('lyra')){const m=S.lyraM||mkMember('lyra',joinLv());S.lyraM=null;for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.splice(1,0,m);toast('Lyra schließt sich an!')}
+  if(bund()==='daemmerung'){await Ly('Aber nicht neben der Dämmerung. Nicht neben denen, die die Schatten rufen. Ich gehe allein vor.');}
+  else if(!has('lyra')){const m=S.lyraM||mkMember('lyra',joinLv());S.lyraM=null;for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.splice(1,0,m);toast('Lyra schließt sich an!')}
   await Nar('Ziel: die Kathedrale des Lichts in Aurenhall. Westlich der Sonnenburg.');
   save();await go('feld',22,18);
 }
@@ -1337,7 +1378,7 @@ async function bossMagnus(){
 const WANDEL_RISSE=RISS_N;
 // Schwellenwerte für die Glaubensrichtungen in den Enden
 const BEWAHREN_ORDEN=3,ZERBRECHEN_DAEMMERUNG=2,WANDEL_KREIS=2;
-const wandelOk=()=>riss()>=WANDEL_RISSE&&(ruf('ruf_kreis')>=WANDEL_KREIS||S.flags.bericht1===2||S.flags.boot===2);
+const wandelOk=()=>riss()>=WANDEL_RISSE&&(rufE('ruf_kreis')>=WANDEL_KREIS||S.flags.bericht1===2||S.flags.boot===2);
 async function endingW(){
   await Nar('Kael legt die Hand auf das gesprungene Siegel. Es ist noch warm.');
   await K('Es hat gezeigt, was man ihm befohlen hat. Dann befehle ich ihm jetzt etwas anderes.');
@@ -1354,7 +1395,7 @@ async function endingW(){
   if(S.flags.cassianTreue===2)await Nar('Cassian trug das erste neue Siegel. Er sagt, es tue weh. Er nimmt es trotzdem nicht ab.');
   if(S.flags.magnus)await Nar('Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
-  if(ruf('ruf_kreis')>=WANDEL_KREIS)await Nar('Mutter Hedda flocht um jedes neue Siegel einen Kreis aus Wurzeln. Tag und Nacht, sagte sie. Nicht das eine ohne das andere.');
+  if(rufE('ruf_kreis')>=WANDEL_KREIS)await Nar('Mutter Hedda flocht um jedes neue Siegel einen Kreis aus Wurzeln. Tag und Nacht, sagte sie. Nicht das eine ohne das andere.');
   await Nar('Kael schlief nie wieder eine Nacht durch. {Er|Sie} sagt, das sei gerecht.');
   await endCard('Ende · Der Wandel','Kael zerbrach das Siegel nicht. {Er|Sie} lehrte es, die Wahrheit zu zeigen.\nDer Preis war, sie nie wieder zu vergessen.','Danke fürs Spielen.','wandel');
 }
@@ -1373,7 +1414,7 @@ async function endingC(){
   if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
   await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
-  if(ruf('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
+  if(rufE('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
   if(S.flags.magnus)await Nar('Magnus legte sein Amt nieder. Man sagt, er besuche jeden Herbst Weidenau und spreche mit niemandem.');
   if(S.flags.cassianTreue===2)await Nar('Cassian blieb an Kaels Seite. Er trägt keinen Rang mehr, nur noch seinen Namen.');
   else if(S.flags.cassian)await Nar('Cassian verließ die Garde. Er schrieb Kael einen Brief, den er nie abschickte.');
@@ -1530,7 +1571,7 @@ async function endingA(){
   await Br('Nichts. Feier schön.');
   await say('Feldherr Magnus','Gut gemacht, Kael. Du trägst es, wie ich es getragen habe. Mein Kind.');
   if(has('cassian'))await Nar('Am selben Abend schlug König Severus Hauptmann Cassian zum Ritter. Er sah dabei nur Kael an.');
-  if(ruf('ruf_orden')>=BEWAHREN_ORDEN)await Nar('Im Winter zog Kael gegen den Alten Kreis und die Letzte Dämmerung. Danach gab es in den Grenzlanden keine Wurzeln mehr an den Türen.');
+  if(rufE('ruf_orden')>=BEWAHREN_ORDEN)await Nar('Im Winter zog Kael gegen den Alten Kreis und die Letzte Dämmerung. Danach gab es in den Grenzlanden keine Wurzeln mehr an den Türen.');
   await K('Das Licht hat gesiegt.');
   const rc=riss();
   if(rc>=RISS_N)await Nar('Das Siegel war voller Risse. {Er|Sie} hätte es abnehmen können. {Er|Sie} wollte es nicht.');
@@ -1867,7 +1908,7 @@ function sealBox(){
   if(!S)return null;const st=SEAL_STATE(),n=Math.min(riss(),RISS_N);
   const t=st===2?gT('Gebrochen'):st===1?gT(`Risse ${n}/${RISS_N}`):gT('Unversehrt');
   const rf=Object.keys(RUF).map(k=>`<i title="${esc(gT(RUF[k][1]))}"><img class="sym" src="${symURL(RUF[k][0])}" alt="">${ruf(k)}</i>`).join('');
-  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}<em class="ruf">${rf}</em></span>`);
+  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}<em class="ruf">${rf}</em><small class="bund">${esc(gT(bund()?'Bund: '+BUND_N[bund()]:'Neutral'))}</small></span>`);
   sealIcon(d.querySelector('canvas'),n,st);return d;
 }
 function goalBox(){

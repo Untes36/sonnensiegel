@@ -225,3 +225,4 @@ body.fs .shell{border:0}body.fs .shell::before,body.fs .shell::after{display:non
 .bp .lv{font-style:normal;font-size:.68em;color:var(--gold);opacity:.9;margin-left:.35em;letter-spacing:.02em;vertical-align:.05em}
 .bp .lv.hi{color:#ff7a6a;opacity:1}
 .bp .pr{grid-template-columns:5.8em 1fr 3em;gap:.5em}
+.sealm small.bund{font-size:.8em;opacity:.85}
