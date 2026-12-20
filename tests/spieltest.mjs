@@ -56,10 +56,11 @@ function siehtDeutschAus(s) {
 }
 
 // ---------- kleiner Webserver ----------
+// Der Haken kommt vor den Einstiegspunkt: bei alten Versionen in index.html, seit v38 in js/start.js
+const EINSTIEG = 'window.claude?.hot?.ready';
 function haken(html) {
-  const a = 'window.claude?.hot?.ready';
-  const i = html.lastIndexOf(a);
-  if (i < 0) throw new Error('Test-Haken: Einstiegspunkt nicht gefunden');
+  const i = html.lastIndexOf(EINSTIEG);
+  if (i < 0) { if (/<script src=/.test(html)) return html; throw new Error('Test-Haken: Einstiegspunkt nicht gefunden'); }
   return html.slice(0, i) + 'window.__ev=c=>eval(c);' + html.slice(i);
 }
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
@@ -69,6 +70,7 @@ const server = http.createServer((q, r) => {
   if (p === '/' || p === '/index.html') { r.writeHead(200, { 'content-type': 'text/html' }); r.end(aktuellesHtml()); return; }
   const f = path.join(REPO, p);
   if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+  if (f.endsWith('.js') && path.dirname(f) === path.join(REPO, 'js')) { const t = fs.readFileSync(f, 'utf8'); if (t.includes(EINSTIEG)) { r.writeHead(200, { 'content-type': TYP['.js'] }); r.end(haken(t)); return; } }
   r.writeHead(200, { 'content-type': TYP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -148,22 +150,26 @@ async function botSpielt(page, label, ms, sprache, bis = null) {
 // ---------- 1. Textprüfung im Code ----------
 async function textpruefung() {
   if (!acorn) { B.ungetestet.push('Textprüfung im Code (Paket acorn fehlt, bitte npm install)'); return; }
+  // Spielcode: die Teile in js/ (seit v38) oder, bei alten Versionen, das große <script> in index.html
   const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8');
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-  const src = scripts.sort((a, b) => b.length - a.length)[0];
-  const ast = acorn.parse(src, { ecmaVersion: 'latest', locations: true });
+  const teile = [...html.matchAll(/<script src="([^"?]+)[^"]*"><\/script>/g)].map(m => ({ datei: m[1], src: fs.readFileSync(path.join(REPO, m[1]), 'utf8'), vor: 0 }));
+  if (!teile.length) {
+    const src = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).sort((a, b) => b.length - a.length)[0];
+    teile.push({ datei: 'index.html', src, vor: html.slice(0, html.indexOf(src)).split('\n').length - 1 });
+  }
   const strs = new Map();
   const gehe = (n, inDict) => {
     if (!n || typeof n.type !== 'string') return;
     if (n.type === 'VariableDeclarator' && n.id && /^I18N_/.test(n.id.name || '')) return;
     if (n.type === 'CallExpression' && n.callee && n.callee.type === 'MemberExpression' && n.callee.object.name === 'Object' && n.arguments[0] && /^I18N_/.test(n.arguments[0].name || '')) return;
     if (n.type === 'CallExpression' && n.callee && /^(mumBurst|mumStart|mumble|sfx|voxOf)$/.test(n.callee.name || '')) return; // nur Klang, kein sichtbarer Text
-    if (n.type === 'Literal' && typeof n.value === 'string') add(n.value, n.loc.start.line);
-    if (n.type === 'TemplateLiteral') add(n.quasis.map(q => q.value.cooked).join('{0}'), n.loc.start.line, true);
+    if (n.type === 'Literal' && typeof n.value === 'string') add(n.value, n.loc.start.line, false, T);
+    if (n.type === 'TemplateLiteral') add(n.quasis.map(q => q.value.cooked).join('{0}'), n.loc.start.line, true, T);
     for (const k in n) { if (k === 'loc') continue; const v = n[k]; if (Array.isArray(v)) v.forEach(x => gehe(x)); else if (v && typeof v === 'object') gehe(v); }
   };
-  const add = (s, line, tpl) => { if (!/Choose your language/.test(s) && s.length > 2 && siehtDeutschAus(s) && !strs.has(s)) strs.set(s, { line: line + html.slice(0, html.indexOf(src)).split('\n').length - 1, tpl }); };
-  gehe(ast);
+  const add = (s, line, tpl, T) => { if (!/Choose your language/.test(s) && s.length > 2 && siehtDeutschAus(s) && !strs.has(s)) strs.set(s, { datei: T.datei, nr: teile.indexOf(T), line: line + T.vor, tpl }); };
+  let T;
+  for (T of teile) gehe(acorn.parse(T.src, { ecmaVersion: 'latest', locations: true }));
   const { page, ctx } = await neueSeite('en', 'textpruefung');
   const liste = [...strs.entries()].map(([s, v]) => ({ s, ...v }));
   const res = await page.evaluate(liste => window.__ev(`(${(liste => liste.map(o => {
@@ -265,7 +271,7 @@ async function lauf(L) {
 }
 
 // ---------- 5. Alte Spielstände ----------
-const ALTE = String(ARG.alt || '0ab3d41,8da7f6f,401c00c,85bdb65,b713c04').split(',');
+const ALTE = String(ARG.alt || '0ab3d41,8da7f6f,401c00c,85bdb65,b713c04,81c3c13').split(',');
 async function alteStaende() {
   for (const c of ALTE) {
     let alt; try { alt = execSync(`git show ${c}:index.html`, { cwd: REPO, maxBuffer: 1 << 26 }).toString(); } catch { B.alt.push({ version: c, ergebnis: 'Version nicht gefunden' }); continue; }
@@ -333,8 +339,8 @@ for (const [, g] of fehlerGruppen) md.push(`- **${g.art}** (${g.n}×, in ${[...g
 md.push('', '## Deutsch im Englischen: gesehen beim Spielen', '');
 if (!B.deutschLaufzeit.size) md.push('Keine.');
 for (const [t, w] of B.deutschLaufzeit) md.push(`- „${t}“ (${[...w].join(', ')})`);
-md.push('', '## Deutsch im Englischen: laut Code', '', 'Texte aus index.html, die nach der Übersetzung noch deutsch aussehen. Zeilennummer in index.html, dann Original → Ergebnis. Manche sind Fehlalarme (z. B. Namen oder Texte, die nur im deutschen Spiel vorkommen).', '');
-for (const o of B.deutschStatisch.sort((a, b) => a.line - b.line)) md.push(`- Zeile ${o.line}: „${o.s.slice(0, 160)}“ → „${o.en.slice(0, 160)}“`);
+md.push('', '## Deutsch im Englischen: laut Code', '', 'Texte aus dem Spielcode, die nach der Übersetzung noch deutsch aussehen. Datei und Zeilennummer, dann Original → Ergebnis. Manche sind Fehlalarme (z. B. Namen oder Texte, die nur im deutschen Spiel vorkommen).', '');
+for (const o of B.deutschStatisch.sort((a, b) => a.nr - b.nr || a.line - b.line)) md.push(`- ${o.datei} Zeile ${o.line}: „${o.s.slice(0, 160)}“ → „${o.en.slice(0, 160)}“`);
 if (B.ungetestet.length) md.push('', '## Nicht getestet', '', ...B.ungetestet.map(x => '- ' + x));
 fs.writeFileSync(path.join(OUT, 'bericht.md'), md.join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, 'bericht.json'), JSON.stringify({ ...B, deutschLaufzeit: [...B.deutschLaufzeit].map(([t, w]) => ({ t, wo: [...w] })) }, null, 1));

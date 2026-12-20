@@ -28,7 +28,7 @@ Optionen:
 
 ## Was geprüft wird
 
-1. **Texte im Code:** Jeder deutsche Text in `index.html` wird durch die englische Übersetzung geschickt. Was danach noch deutsch aussieht, steht im Bericht, mit Zeilennummer.
+1. **Texte im Code:** Jeder deutsche Text im Spielcode (`js/`, bei alten Versionen `index.html`) wird durch die englische Übersetzung geschickt. Was danach noch deutsch aussieht, steht im Bericht, mit Datei und Zeilennummer.
 2. **Durchspielen auf Deutsch und Englisch:** Der Bot startet ein neues Spiel (Kael, Leicht), folgt der Zielhilfe, kämpft mit „Auto“ und drückt alle Texte weiter. Im Englischen wird alles, was auf dem Bildschirm steht, auf deutsche Reste geprüft. Verliert die Gruppe zweimal, bekommt sie fünf Stufen dazu; das steht dann im Bericht.
 3. **Menüs:** Jeder Punkt des Hauptmenüs wird einmal geöffnet.
 4. **Speichern und Laden:** Speichern in Platz 1, Seite neu laden, dann „Fortsetzen“ und „Spielstand laden“. Der Test vergleicht Ort, Kapitel, Gold, Gruppe, Gegenstände und Story-Fortschritt.
@@ -38,6 +38,6 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 ## Gut zu wissen
 
-- `index.html` wird nicht verändert. Der Test fügt beim Ausliefern einen kleinen Haken ein, über den der Bot das Spiel lenkt.
+- Das Spiel wird nicht verändert. Der Test fügt beim Ausliefern einen kleinen Haken in `js/start.js` ein (bei alten Versionen in `index.html`), über den der Bot das Spiel lenkt.
 - Die Entscheidungen im Spiel trifft der Bot einfach: erst die erste Antwort, kommt dieselbe Frage wieder, die nächste. Welches Ende er erreicht, ist also eher Zufall.
 - Die Textprüfung erkennt Deutsch an Umlauten und typischen Wörtern. Ein paar Treffer können Fehlalarme sein.

@@ -23,3 +23,23 @@ Das Spiel speichert automatisch, sobald du wieder frei laufen kannst. Zusätzlic
 ## Steuerung
 
 Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, M für das Menü, Escape oder X zum Abbrechen. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
+
+## Aufbau
+
+Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der Reihe nach die Spielteile aus `js/`. Alle Teile teilen sich dieselben Namen, deshalb ist die Reihenfolge wichtig.
+
+| Datei | Inhalt |
+| --- | --- |
+| `stil.css` | Aussehen der Seite, Fenster und Tasten |
+| `js/grundlagen.js` | Zeichenfläche, kleine Helfer, Einstellungen |
+| `js/texte.js` | englische Übersetzung aller Texte |
+| `js/klang.js` | Stimmen, Klänge, Umgebungsgeräusche, Musik |
+| `js/figuren.js` | Figuren und Kacheln |
+| `js/daten.js` | Werte, Ausrüstung, Gegenstände, Techniken, Monster |
+| `js/karten.js` | alle Orte mit Ausgängen, Truhen und Figuren |
+| `js/welt.js` | Spielstand, Eingabe, Menüs, Porträts, Welt, Wetter |
+| `js/kampf.js` | Kampf, Kampfanimation, Boss-Auftritte |
+| `js/story.js` | alle Szenen und Kapitel |
+| `js/start.js` | Zeichnen, Zielhilfe und Spielstart |
+
+Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden.

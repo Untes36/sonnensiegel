@@ -1,0 +1,1613 @@
+// Sunseal · Story: alle Szenen und Kapitel
+// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach, die Reihenfolge ist wichtig.
+/* ---------- Szenen ---------- */
+async function intro(){
+  mode='black';
+  await Nar('Im 812. Jahr nach der Lichtweihe.');
+  await Nar('In den Grenzlanden breitet sich die Schattenseuche aus. Wer ihr verfällt, wird zum Dämon.');
+  await Nar('Der Sonnenorden ruft seine Ritter zum Feldzug.');
+  await say('Kael','Ich bin Kael, {Ritter|Ritterin} des Ordens. Ich habe geschworen, das Licht zu schützen. Was immer es kostet.',{narr:1});
+  await fadeTo(1,10);mode='walk';placePlayer(13,7);S.dir=0;await fadeTo(0,500);
+  await say('Aurelian','Kael, {mein Sohn|meine Tochter}. Weidenau, das Dorf jenseits des Grenzwegs, ist gefallen. Seine Bewohner sind zu Schatten geworden.');
+  await say('Aurelian','Nimm dieses Sonnensiegel. Es zeigt dir die wahre Gestalt der Verderbnis. Was es dir als Schatten zeigt, ist nicht mehr menschlich.');
+  await Nar('Kael legt das Sonnensiegel an. Warmes Licht durchströmt {seine|ihre} Brust.');
+  await say('Aurelian','Lyra, unsere Heilerin, und Brann, ein Schwert aus dem Süden, begleiten dich. Auch sie tragen ein Siegel.');
+  await say('Aurelian','Reinige das Land. Danach werden unsere Siedler es neu bestellen, wie es dem Licht gefällt.');
+  S.party.push(mkMember('lyra'),mkMember('brann'));
+  await Nar('Lyra und Brann schließen sich an.');
+  await Ly('Kael! Vielleicht gibt es ein Heilmittel. Vielleicht können wir die Leute dort zurückholen.');
+  await Br('Sold gibt es nach der Rückkehr, ja? Gut. Hübsches Ding, so ein Siegel.');
+  await K('Für das Licht.');
+  S.flags.intro=1;save();
+  await say('','Pfeiltasten laufen, Leertaste spricht, Esc öffnet das Menü. Das Stadttor liegt im Osten.',{narr:1});
+  if(OPT.guide)await say('','Unten links steht immer dein aktuelles Ziel, und der goldene Pfeil zeigt dir den Weg dorthin. Abschalten kannst du die Zielhilfe in den Einstellungen.',{narr:1});
+}
+async function talkAurel(){
+  if(S.chap<=1&&!S.flags.hirte)return say('Aurelian','Das Licht ist mit dir, Kael. Weidenau liegt im Osten, hinter dem Grenzweg.');
+  if(!S.flags.ch3){
+    if(!S.flags.bericht){S.flags.bericht=1;
+      await say('Aurelian','Weidenau ist rein? Gut gemacht. Jedes gesäuberte Haus ist ein Haus für einen Gläubigen.');
+      await say('Aurelian','Doch die Brut ist geflohen. Zur Küste, in die Berge, ins Moor. Wo sie sich sammelt, keimt die Seuche neu.');
+      await say('Aurelian','Säubere zwei dieser Gebiete: die Möwenbucht, den Bergpass oder das Irrmoor. Danach der Nebelwald im Norden.');
+      if(has('brann')&&!S.flags.kessel){await Br('Kessel liegt auf dem Weg. Südlich vom Grenzweg.');await Br('Ich will da einmal hin, {Kleiner|Kleine}. Nur einmal. Kommst du mit?');await K('Natürlich, Brann.')}
+      save();
+    }else await say('Aurelian',ch2Open()?'Der Nebelwald wartet, Kael. Die Brut darf keine Zuflucht finden.':'Zwei Gebiete, Kael: die Bucht, der Pass oder das Moor. Erst dann der Wald.');
+    if(!S.flags.gift1){S.flags.gift1=1;await say('Aurelian','Nimm die Sonnenklinge. Geschmiedet aus dem Gold, das die Siedler dem Orden für das neue Land gezahlt haben.');await gainGear('sonnenklinge','Erhalten')}
+    return;
+  }
+  if(!S.flags.bericht3){S.flags.bericht3=1;
+    await say('Aurelian','Lyra hat uns verlassen? Bedauerlich. Zweifel ist die erste Stufe der Verderbnis.');
+    await say('Aurelian','Die Brut flieht nach Süden, in die Dornenklamm. Dort gibt es Höhlen, älter als der Orden. Welche, steht im Landbuch.');
+    await say('Aurelian','Geh nach Aurenhall. Das Landbuch liegt im Archiv unter der Kathedrale. Der Erzbischof lässt dich ein.');
+    await say('Aurelian','Und noch etwas. Unten im Kerker tobt der Kettenkoloss. Bann ihn, bevor du aufbrichst. Ich dulde keine Schatten in meinem Haus, während du fort bist.');
+    if(has('ivette'))await say('Ivette','Das Archiv... Dort durfte ich nie hinein.');
+    save();
+  }else await say('Aurelian',ch3Open()?'Vollende dein Werk in der alten Höhle, Kael.':'Das Landbuch und der Koloss, Kael. Dann die Höhle.');
+  if(!S.flags.gift2){S.flags.gift2=1;await say('Aurelian','Trage Harnisch und Helm der Sonne. Wer sie sieht, soll wissen, wem das Land gehört.');await gainGear('sonnenharnisch','Erhalten');await gainGear('sonnenhelm','Erhalten')}
+}
+async function talkMara(){
+  if(!S.flags.hirte){if(S.memo.includes('brot'))return say('Mara','Habt Ihr das Brot noch? Gut. Jorin wird sich so freuen.');await say('Mara','Mein Junge, Jorin, ist Schäfer in Weidenau. Wenn du ihn siehst, sag ihm, seine Mutter wartet.');return K('Ich halte die Augen offen, Mutter.')}
+  if(S.memo.includes('brot')&&!S.flags.maraFrage){S.flags.maraFrage=1;
+    await say('Mara','{Herr Ritter|Frau Ritterin}! Habt Ihr meinem Jorin das Brot gegeben?');
+    const r=await ask('Mara sieht Kael an. Ihre Hände zittern.',['„Er hat sich sehr gefreut.“','Schweigen']);
+    if(r===0){await K('Er hat sich sehr gefreut.');await say('Mara','Das Licht segne Euch! Ich wusste es. Ich wusste, dass er lebt.');if(has('lyra'))await Nar('Lyra dreht sich weg.')}
+    else{await Nar('Kael sagt nichts. Mara nickt langsam, als hätte sie verstanden.');await say('Mara','...Danke, dass Ihr nicht lügt.')}
+    return}
+  await say('Mara','{Herr Ritter|Frau Ritterin}! Habt Ihr meinen Jorin gesehen? Weidenau... ist er...?');
+  await K('Weidenau ist gefallen. Es tut mir leid.');
+  if(S.memo.includes('brief')&&S.seal)await Nar('Der Brief in Kaels Tasche ist voller Schattenrunen. Er hat nichts mit ihr zu tun.');
+}
+async function talkBischof(){
+  const f=S.flags;
+  if(!f.bischof){f.bischof=1;
+    await say('Erzbischof','{Ritter|Ritterin} Kael! Die Kathedrale des Lichts segnet Euren Feldzug.');
+    await say('Erzbischof','Aurelian schreibt, die Grenzlande seien bald rein. Dann kann das Werk beginnen.');
+    await K('Welches Werk, Eminenz?');
+    await say('Erzbischof','Die Besiedlung natürlich. Dreihundert Familien warten. Gottes Erde gehört den Gläubigen, {mein Sohn|meine Tochter}.');
+    if(has('lyra'))await Ly('...Und die, die dort schon wohnen?');
+    await say('Erzbischof','Dort wohnen nur Schatten, Kind. Das Siegel lügt nicht.');if(!(f.hexe&&(f.bericht3||f.gift2)&&!f.route))return}
+  if(f.hexe&&(f.bericht3||f.gift2)&&!f.route)return enterArchiv();
+  await say('Erzbischof',S.seal?'Das Licht ist mit Euch, {Ritter|Ritterin}. Kehrt zurück, wenn das Land rein ist.':'Ihr tragt das Siegel nicht mehr? ...Wache!');
+}
+async function talkSchreiber(){
+  if(S.memo.includes('urkunde')){await say('Schreiber','Ich kopiere Landkarten. Weidenau wird in Parzellen geteilt. Die Brunnen sind schon eingetragen.');return}
+  await say('Schreiber','Ah, {Ritter|Ritterin} Kael! Könnt Ihr diese Abschrift dem Hohepriester bringen? Sie gehört in die Burg.');
+  addMemo('urkunde');sfx('ok');
+  if(S.seal){await Nar('Ein Erlass voller heiliger Formeln. Die Buchstaben verschwimmen. Kael liest nur ein Wort: „Reinigung“.');await K('Die Grenzlande werden gereinigt. Wie es sein soll.')}
+  else{await Nar('„Landzuteilung Weidenau: 300 Siedler. Die bisherigen Bewohner sind zu entfernen.“');await K('...Zu entfernen.')}
+}
+async function talkSiedler(){
+  await say('Siedler','Dreihundert Familien! Wir ziehen nach Weidenau, sobald die Ritter fertig sind.');
+  await say('Siedler','Man sagt, dort stehen schon Häuser. Mit Brunnen und bestellten Feldern. Ganz leer!');
+  if(has('lyra'))await Ly('...Ganz leer.');
+}
+async function talkSiedlerin(){
+  await say('Siedlerin',S.flags.hirte?'Ihr wart in Weidenau? Wie ist es dort? Sind die Gärten schön?':'Wann ist es endlich so weit? Unsere Wagen stehen seit Wochen gepackt.');
+  if(S.flags.hirte&&S.seal)await K('Die Gärten... sind sehr gepflegt.');
+}
+async function talkGefangener(){
+  if(S.seal){await say('Gefangener',garble(gT('{Herr|Herrin} Kael... Ihr kennt mich. Ich habe Euch Brot verkauft. Bitte...'),GP()));await K('Ein Schatten, der mit meinem Namen lockt. Widerlich.');await Nar('Und doch... Kael kennt diese Stimme. Der Geruch von frischem Brot, irgendwo auf dem Markt.');await addRiss('gerd');return}
+  await say('Gefangener','{Herr|Herrin} Kael? Ihr seht mich an. Ihr seht mich wirklich an.');
+  await say('Gefangener','Ich bin Gerd, der Bäcker aus Weidenau. Sie haben mich geholt, weil ich nicht gehen wollte.');
+}
+async function talkHeilerin(){
+  if(S.seal){await say('Gefangene',garble(gT('Leise... die Wärter hören alles. Ihr seid krank, {Ritter|Ritterin}. Eure Augen sind krank.'),GP()));if(has('lyra'))await Ly('Was hat sie gesagt, Kael?');await K('Nur Zischen. Weiter.');await Nar('Krank. Das Wort bleibt hängen, so klar, als hätte sie es ohne Zischen gesagt.');await addRiss('heilerin');return}
+  await say('Gefangene','Das Siegel ist ab. Gut. Dann seht Ihr jetzt, was Euer Orden ist.');
+}
+async function bossKoloss(){
+  await say('Kettenkoloss',garble(gT('Kael? Bist du das, {Junge|Mädchen}? Du hast mir früher am Blasebalg geholfen! Hol mich hier raus!'),GP()));
+  await K(S.seal?'Ein Koloss aus Ketten. Er kennt meinen Namen. Schattenzauber.':'...Ansgar?');
+  await battle(['koloss'],{boss:1,intro:'Der Kettenkoloss reißt an seinen Ketten!'});
+  S.flags.koloss=1;addMemo('kette');
+  await Nar(S.seal?'Der Koloss zerfällt. Zurück bleibt ein einzelnes Kettenglied.':'Ansgar sinkt in seine Ketten zurück. Er rührt sich nicht mehr.');
+  if(S.seal){await sealGlimpse('schmied','Ein Schmied hängt in seinen eigenen Ketten. Er hat Kaels Namen gerufen.');await K('Schattenzauber. Er will, dass ich zweifle.')}
+  if(has('lyra'))await Ly('Das Kettenglied trägt das Zeichen des Ordens, Kael.');
+  await K(S.seal?'Natürlich. Der Orden hat ihn gebannt.':'Ich weiß. Ich weiß es jetzt.');
+  const g2=['riesenhammer','schattenfaenger','lebensbaum'].find(k=>EQ[k]&&!S.gear[k]&&EQ[k].who.some(id=>has(id)));
+  if(g2)await gainGear(g2,'Gefunden');
+  save();
+}
+async function bossHauke(){
+  await say('Gezeitenfürst',garble('Keinen Schritt weiter! Das letzte Boot legt gerade ab!',GP()));
+  if(has('brann'))await Br('Da draußen auf dem Wasser. Ein Boot. Voll mit... Schatten, was?');
+  await K('Das Licht lässt keinen entkommen.');
+  await battle(['hauke'],{boss:1,intro:'Der Gezeitenfürst hebt seinen Anker!'});
+  S.flags.hauke=1;addMemo('muschel');
+  await Nar(S.seal?'Der Gezeitenfürst stürzt ins Wasser. Am Steg hängt eine Muschelkette.':'Hauke fällt ins Wasser. Draußen auf dem Meer wird ein Segel kleiner und kleiner.');
+  if(S.seal){await sealGlimpse('kapitaen','Ein alter Mann treibt im Hafenwasser. Draußen ein Boot voller Kinder.');await K('Nein. Das Siegel irrt nicht.')}
+  if(has('lyra'))await Ly(S.seal?'Das Boot... es ist entkommen.':'Sie haben es geschafft. Wenigstens die.');
+  S.items.feder=(S.items.feder||0)+2;await Nar('Gefunden: Phönixfeder ×2');
+  save();
+}
+async function talkKind(){
+  await say('Junge',S.chap<3?'Wenn ich groß bin, krieg ich auch ein Siegel! Dann seh ich auch die Dämonen!':'Stimmt es, dass Dämonen wie Menschen weinen können? Meine Schwester sagt das.');
+}
+async function talkBuerger(){
+  await say('Bürger',S.chap<2?'Die Siedler warten schon. Sobald das Land rein ist, ziehen wir los. Ich nehme das Haus mit dem roten Dach!':'Weidenau ist gesäubert? Wunderbar. Mein Vetter will die Mühle. Habt Ihr sie heil gelassen?');
+}
+const STATN=()=>isEN()?{atk:'Attack',def:'Defence',mag:'Magic',spd:'Speed'}:{atk:'Angriff',def:'Abwehr',mag:'Magie',spd:'Tempo'};
+function shopInfo(x){
+  if(!x.gear)return`<h4>${esc(x.l)}</h4><p>${esc(IT[x.k].d)}</p>`;
+  const it=EQ[x.k],N=STATN(),ks=['atk','def','mag','spd'];
+  const bon=ks.filter(k=>it[k]).map(k=>`<span class="sb"><span>${N[k]}</span> <b class="${it[k]>0?'up':'dn'}">${it[k]>0?'+':''}${it[k]}</b></span>`).join('')+(it.fx?`<span class="sb">✦ <span>${esc(FXD[it.fx])}</span></span>`:'');
+  const rows=S.party.filter(m=>it.who.includes(m.id)).map(m=>{const a=stats(m),b=stats({...m,eq:{...m.eq,[it.s]:x.k}}),cur=m.eq[it.s]===x.k;
+    const ch=ks.filter(k=>b[k]!==a[k]).map(k=>`<span class="sb"><span>${N[k]}</span> ${a[k]} → <b class="${b[k]>a[k]?'up':'dn'}">${b[k]}</b></span>`).join('');
+    return`<div class="sr"><em>${esc(m.n)}</em>${cur?'<span class="sb">✓ <span>angelegt</span></span>':ch||'<span class="sb">±0</span>'}</div>`}).join('');
+  return`<h4><span>${esc(it.n)}</span> · <span>${esc(SLOT[it.s])}</span></h4><div>${bon||'<span class="sb">–</span>'}</div>${rows}`;
+}
+async function shop(who,greet,o={}){
+  await say(who,greet);
+  const tier=k=>(EQ[k].ch||1)<=S.chap&&(o.wide||(EQ[k].ch||1)>=S.chap-1);
+  const cats=o.cats||(o.only!=null?[o.only]:[0,1,2]);
+  while(true){
+    const CN=['Waffen','Rüstungen, Helme, Schmuck','Gegenstände'];
+    let c;
+    if(cats.length===1){c=cats[0];if(o._once)break;o._once=1}
+    else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`});if(c<0||c===cats.length)break;c=cats[c]}
+    while(true){
+      let list;
+      if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:IT[k].p}));
+      else list=Object.keys(EQ).filter(k=>EQ[k].p&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
+        .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:EQ[k].p,who:EQ[k].who.filter(id=>has(id)).map(id=>BASE[id].n).join('/')}));
+      const inf=el('shopi'),info=i=>{const x=list[i];if(!x){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=shopInfo(x)};
+      const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,move:info});
+      inf.remove();
+      if(r<0||r===list.length)break;
+      const x=list[r];S.gold-=x.p;
+      if(x.gear)await gainGear(x.k,'Gekauft');
+      else{S.items[x.k]=(S.items[x.k]||0)+1;toast(`${x.l} gekauft`)}
+    }
+  }
+}
+async function inn(){
+  const r=await ask('Ein Bett für die Nacht kostet 10 Gold. Bleibt Ihr?',['Übernachten (10 G)','Nein danke'],'Wirt');
+  if(r!==0)return;
+  if(S.gold<10)return say('Wirt','Ohne Gold kein Bett. Nicht mal für Helden.');
+  S.gold-=10;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
+  await say('Wirt','Gut geschlafen? Alle Kräfte sind zurück. (Spielstand gespeichert.)');
+  if(S.flags.hehler&&has('brann')&&!S.flags.brannstory)await brannStory();
+  else await campTalk();
+}
+const TALKS={
+ morla:[async()=>{await say('Morla','Weißt du, was das Schönste an einer Hexe ist? Niemand erwartet, dass sie nett ist.');await K('Bist du denn nett?');
+   await say('Morla','Ich koche Haferbrei für Leute, die sich vor deinem Orden verstecken. Entscheide selbst.')},
+  async()=>{await say('Morla','Meine Mutter war Hebamme. Sie hat den halben Süden auf die Welt geholt. Dann nannte der Orden sie Hexe.');
+   await K('Und du?');await say('Morla','Ich hab beschlossen, dass sie recht hatten. Wenn man schon brennen soll, dann mit Stil.')},
+  async()=>{await say('Morla','Der Mond ist heute voll. Weißt du, was das heißt?');await K('Dass es hell ist?');
+   await say('Morla','Dass meine Flüche doppelt wirken. Und dass ich dir vertraue, Ritterlein. Ein bisschen. Erzähl es keinem.')}],
+ lyra:[async()=>{await Ly('Kannst du auch nicht schlafen?');await K('Ich denke an morgen. An den Feldzug.');
+   await Ly('Weißt du, dass ich ein Findelkind bin? Mutter Oda hat mich vor der Klosterpforte gefunden. In einem Korb, mit einem Lied auf einem Zettel.');
+   await K('Aurelian hat mich auch aufgelesen. Auf einem Schlachtfeld. Er sagt, das Licht hat mich ihm gezeigt.');
+   await Ly('Dann sind wir beide Kinder von jemand anderem. Seltsam, oder?')},
+  async()=>{await Nar('Lyra summt leise. Eine einfache Melodie, drei Töne, immer wieder.');await K('Das Lied von deinem Zettel?');
+   await Ly(S.seal?'Ja. In Weidenau habe ich es wieder gehört. Eine Frau hat es gesungen, bevor... bevor wir kamen.':'Ja. In Weidenau haben es die Mütter gesungen. Ich glaube, ich komme von dort, Kael.');
+   await K(S.seal?'Dämonen singen keine Wiegenlieder, Lyra.':'Dann haben wir... dein Dorf...');
+   await Ly(S.seal?'Nein. Das tun sie nicht.':'Sag es nicht. Bitte. Noch nicht.')},
+  async()=>{await Ly('Kael, versprich mir etwas. Wenn ich einmal nicht mehr neben dir stehe: Sieh trotzdem hin. Auch wenn es weh tut.');
+   await K('Du redest, als würdest du gehen.');await Ly('Ich rede, als wärst du mir wichtig. Das ist ein Unterschied.');
+   await Nar('Lyra singt das Lied jetzt laut. Kael merkt sich jeden Ton.')}],
+ brann:[async()=>{await Br('Siehst du die Narbe? Kessel, vor dreißig Jahren.');await K('Eine Schlacht?');
+   await Br('Eine „Säuberung“. Der Orden kam in den Süden. Danach gab es mein Haus nicht mehr. Und meine Schwester auch nicht.');
+   await K('Und trotzdem reitest du für den Orden?');await Br('Ich reite für Sold, {Kleiner|Kleine}. Hass macht nicht satt.')},
+  async()=>{await Nar('Brann wirft drei Würfel in den Staub.');await Br('Zwei Sechsen und eine Eins. Selbst das Glück hat schlechte Tage.');
+   await K('Du spielst um Geld?');await Br('Ich spiel um Zeit. Wenn ich nachts die Würfel zähle, zähl ich nicht die Gesichter.');await K('Welche Gesichter?');
+   await Br(S.seal?'Vergiss es. Das Feuer macht mich alt.':'Die von Weidenau. Du zählst sie jetzt auch, oder?')},
+  async()=>{await Br('Weißt du, warum ich bei dir bleibe? Nicht wegen dem Sold.');await K('Warum dann?');
+   await Br('Weil du fragst. Die anderen Ritter fragen nie. Das ist gefährlich. Für dich und für die da oben.');
+   await Br('Wenn’s hart auf hart kommt, steh ich neben dir. Schulter an Schulter.')}],
+ sigrun:[async()=>{await say('Sigrun','Im Norden zünden wir an solchen Abenden ein zweites Feuer an. Für die, die nicht mehr am ersten sitzen.');
+   await K('Für wen würdest du es anzünden?');await say('Sigrun','Für meine Einheit. Zwölf Leute. Unser Fürst kannte uns nach dem Krieg nicht mehr.');
+   await say('Sigrun','Seitdem trage ich kein Wappen. Und kein Siegel.')},
+  async()=>{await K('Was machst du mit dem ganzen Gold?');await say('Sigrun','Meine Schwester hat drei Kinder. Ihr Mann ist im Krieg geblieben. Ich schicke ihnen jeden Sold.');
+   await say('Sigrun','Lach nicht. Eine Söldnerin mit Herz ist schlecht fürs Geschäft.');await K('Ich lache nicht.');await say('Sigrun','Gut. Sonst hätte ich dich in den Schnee geworfen.')},
+  async()=>{await say('Sigrun','Im Norden gibt es einen Schwur, den man nur einmal im Leben spricht.');
+   await say('Sigrun','„Meine Klinge an deiner Seite, bis einer von uns fällt. Und dann noch drei Hiebe länger.“');await K('Du schwörst ihn mir?');
+   await say('Sigrun','Ich schwöre ihn {dem|der}, die du gerade wirst. {Den Ritter|Die Ritterin} von vorher mochte ich nicht besonders.')}],
+ ivette:[async()=>{await say('Ivette','Ich habe noch nie draußen geschlafen. In der Kathedrale gibt es keinen Himmel, nur gemalte Sterne.');
+   await K('Und? Gefallen dir die echten?');await say('Ivette','Sie sind unordentlich. Und schöner.')},
+  async()=>{await say('Ivette','Der Hohepriester hat mir aufgetragen, über Euch zu berichten. Jeden Abend ein Brief.');await K('Und was schreibst du?');
+   await say('Ivette',S.seal?'Dass Ihr tapfer seid. Und dass Ihr im Schlaf redet. Den zweiten Teil lasse ich weg.':'Nichts mehr. Den letzten Brief habe ich verbrannt.')},
+  async()=>{await say('Ivette','In der Kathedrale lehrt man, Heilung sei ein Geschenk des Lichts. Nur für die Würdigen.');
+   await say('Ivette','Aber das Licht fragt nicht, wen es wärmt. Das habe ich hier draußen gelernt.');await K('Dann heil, wen du willst, Ivette.');
+   await say('Ivette','Das werde ich. Unter echten Sternen.')}]
+};
+// Persönliche Quests der Begleiter
+const PQN={brann:'Brann',sigrun:'Sigrun',ivette:'Ivette',morla:'Morla'};
+const PQ={
+ brann:{t:'Asche von Kessel',map:'pass',x:21,y:4,look:'raeuber',where:'Bergpass, oben im Nordosten',
+  start:async()=>{await Br('Kael. In der letzten Schenke hab ich was gehört. Über den Mann, der Kessel angezündet hat.');await K('Der Hauptmann der Säuberung?');
+   await Br('Veit. Hat den Orden verlassen, mit vollen Taschen. Jetzt hält er mit ein paar Raubrittern den Bergpass. Oben im Nordosten.');
+   await Br('Ich will ihm ins Gesicht sehen. Nur einmal. Kommst du mit?');await K('Natürlich.')},
+  run:async()=>{await Nar('Ein Mann in einem zerschlissenen Ordensmantel wärmt sich an einem Feuerkorb. Neben ihm lehnt ein altes Ordensschwert.');
+   await say('Veit','Ordensleute. Hat Aurelian mich am Ende doch noch gefunden?');await Br('Nicht Aurelian. Kessel.');
+   await say('Veit','Kessel... Das war ein Befehl. Ich hab tausend Befehle befolgt. Ich weiß nicht mal mehr, welches Dorf das war.');
+   await Br('Ich weiß es noch. Jedes einzelne Haus.');await say('Veit','Dann komm und hol dir, weswegen du gekommen bist, Söldner.');
+   if(await battle(['veit'],{boss:1,intro:'Hauptmann Veit zieht sein altes Ordensschwert!'})!=='win')return false;
+   await Nar('Veit liegt im Schnee. Brann hebt die Axt über den Kopf.');
+   const r=await ask('Was sagst du zu Brann?',['„Es ist deine Entscheidung.“','„Er ist es nicht wert.“']);
+   if(r===1)await K('Er ist es nicht wert, Brann. Lass ihn mit dem leben, was er getan hat.');else await K('Es ist deine Entscheidung. Ich stehe hinter dir, egal wie.');
+   await Nar('Lange steht Brann über ihm. Dann lässt er die Axt sinken.');
+   await Br('Wenn ich ihn erschlage, bin ich nur der nächste Veit. Kessel hätte nichts davon.');
+   await Br('Steh auf. Geh. Und erzähl jedem, den du triffst, was in Kessel passiert ist. Jedem.');
+   await Nar('Veit stolpert davon. In seinem Lager liegt eine Axt mit Brandspuren am Griff.');
+   await Br('Die ist aus Kessel. Aus der Schmiede meines Vaters. Ich dachte, die gibt es nicht mehr.');
+   await gainGear('kesselglut','Erhalten');
+   await Br('Danke, {Kleiner|Kleine}. Dass du mitgekommen bist. Und dass du mich hast entscheiden lassen.')}},
+ sigrun:{t:'Das zweite Feuer',map:'moor',x:3,y:10,look:'skelett',where:'Irrmoor, am Westrand',
+  start:async()=>{await say('Sigrun','Erinnerst du dich an meine Einheit? Die Zwölf?');await K('Die dein Fürst vergessen hat.');
+   await say('Sigrun','Sie liegen im Irrmoor. Unsere letzte Schlacht war dort, bevor es ein Moor wurde. Man sagt, ihre Knochen wandern nachts.');
+   await say('Sigrun','Ich will das zweite Feuer für sie anzünden. Dort, wo sie gefallen sind. Am Westrand. Hilfst du mir?');await K('Zeig mir den Weg.')},
+  run:async()=>{await Nar('Zwischen den Binsen steckt ein zerrissenes Banner im Schlamm. Darum liegen Knochen, sorgfältig im Kreis.');
+   await say('Sigrun','Das ist unser Banner. Der weiße Wolf.');
+   await Nar('Die Knochen beginnen zu klappern. Sie fügen sich zusammen, zu etwas Großem.');
+   await say('Sigrun','Das sind nicht meine Leute. Das ist etwas, das sich ihre Knochen genommen hat. Gib sie her!');
+   if(await battle(['knochenbanner'],{boss:1,intro:'Ein Knochenbannerträger erhebt sich aus dem Moor!'})!=='win')return false;
+   await Nar('Die Knochen fallen still zurück in den Schlamm.');
+   await Nar('Sigrun schichtet Schilf und Treibholz auf und entzündet ein zweites Feuer. Leise spricht sie zwölf Namen.');
+   await say('Sigrun','Jetzt können sie schlafen.');
+   await say('Sigrun','Das Schwert unter dem Banner gehörte unserem Hauptmann. Er hätte gewollt, dass es weiterkämpft. An meiner Seite. An deiner.');
+   await gainGear('zwoelfschwur','Erhalten');
+   await say('Sigrun','Das Feuer brennt weiter. Hier kann man jetzt rasten.')}},
+ ivette:{t:'Gemalte Sterne',map:'kloster',x:14,y:13,look:'inquis',where:'Kloster Morgenstein',
+  start:async()=>{await say('Ivette','Ich habe einen Brief bekommen. Von Schwester Agnes im Kloster Morgenstein.');await K('Was schreibt sie?');
+   await say('Ivette','Bruder Kasimir ist dort. Mein alter Lehrer, ein Inquisitor. Er sucht nach Flüchtlingen.');
+   await say('Ivette','Er hat mir beigebracht, dass Heilung nur den Würdigen gehört. Ich muss ihm sagen, dass er sich irrt. Bevor er jemanden verbrennt.')},
+  run:async()=>{await say('Kasimir','Ivette. Mein Kind. Du hast aufgehört, Briefe zu schreiben.');await say('Ivette','Ich habe angefangen hinzusehen, Bruder Kasimir.');
+   await say('Kasimir','Diese Leute sind Ketzer. Sie verstecken Schatten hinter Klostermauern.');
+   await say('Ivette','Es sind Bauern. Kinder. Ich habe ihre Wunden verbunden.');
+   await say('Kasimir','Dann hat die Dunkelheit dich schon erreicht. Ich werde dich reinigen. So, wie ich es versprochen habe.');
+   await say('Ivette','Kael. Bitte. Hilf mir, sie zu schützen.');
+   if(await battle(['kasimir'],{boss:1,intro:'Bruder Kasimir entfacht heiliges Feuer!'})!=='win')return false;
+   await say('Kasimir','Ein Inquisitor... besiegt von einer Novizin.');
+   await say('Ivette','Von einer Heilerin. Halt still. Ich verbinde deine Wunden. Das Licht fragt nicht, wen es wärmt.');
+   await Nar('Kasimir starrt sie lange an. Dann lässt er sich verbinden, ohne ein Wort.');
+   await say('Schwester Agnes','Ivette, nimm das. Ein Stab aus unserer alten Sternwarte. Unter seinem Licht sieht man den echten Himmel.');
+   await gainGear('himmelsstab','Erhalten');
+   await say('Ivette','Gemalte Sterne brauche ich nicht mehr.')}},
+ morla:{t:'Mutters Buch',map:'wald',x:22,y:12,look:'schrat',where:'Nebelwald, Lichtung im Osten',
+  start:async()=>{await say('Morla','Ritterlein. Ich muss dir was beichten. Mein Kessel ist nicht meiner.');await K('Wessen dann?');
+   await say('Morla','Der meiner Mutter. Aber ihr Buch fehlt. Sie hat es im Nebelwald vergraben, unter der alten Eiche auf der östlichen Lichtung. Kurz bevor der Orden sie holte.');
+   await say('Morla','Ich hab mich nie hingetraut. Dort wächst jetzt etwas. Etwas mit Dornen.');await say('Morla','Mit dir trau ich mich. Ein bisschen.')},
+  run:async()=>{await Nar('Unter einer uralten Eiche wuchert ein Geflecht aus schwarzen Dornen. Es atmet.');
+   await say('Morla','Da drunter liegt es. Mutters Buch. Und das Ding hat sich daran sattgefressen.');await Nar('Die Dornen richten sich auf.');
+   if(await battle(['dornmutter'],{boss:1,intro:'Die Dornenmutter erwacht!'})!=='win')return false;
+   await Nar('Die Dornen verdorren. Zwischen den Wurzeln liegt ein Bündel in Wachstuch.');
+   await say('Morla','Ihre Handschrift. Rezepte gegen Fieber. Gegen Wehen. Gegen Angst.');
+   await say('Morla','Kein einziger Fluch. Nicht ein einziger, Kael. Sie war nie eine Hexe.');await K('Und du?');
+   await say('Morla','Ich bin die Tochter einer Hebamme. Das ist viel gefährlicher.');
+   await Nar('Im Wachstuch steckt auch ein Stab. Am Kopf hängt ein silberner Mond.');
+   await gainGear('hebammenstab','Erhalten')}}
+};
+async function pqStart(){
+  S.pq=S.pq||{};
+  const m=S.party.find(x=>PQ[x.id]&&!S.pq[x.id]&&(S.bond||{})[x.id]>=3);if(!m)return false;
+  await Nar(`${m.n} setzt sich zu Kael ans Feuer. Sie wirkt ernster als sonst.`.replace('Sie wirkt',m.id==='brann'?'Er wirkt':'Sie wirkt'));
+  await PQ[m.id].start();
+  S.pq[m.id]=1;sfx('lvl');await Nar(`Neue Begleiterquest: „${PQ[m.id].t}“ (${PQ[m.id].where}).`);save();return true;
+}
+async function pqRun(id){
+  const q=PQ[id];if(await q.run()===false)return;
+  S.pq[id]=2;sfx('lvl');
+  await Nar(`Begleiterquest abgeschlossen: „${q.t}“. ${PQN[id]} kämpft jetzt entschlossener: +10 % LP, +3 Angriff und Magie.`);save();
+}
+const BOND_GAP=4;
+async function campTalk(){
+  S.bond=S.bond||{};
+  if(await pqStart())return;
+  const c=S.party.filter(m=>TALKS[m.id]&&(S.bond[m.id]||0)<3).sort((a,b)=>(S.bond[a.id]||0)-(S.bond[b.id]||0));
+  if(!c.length)return;
+  // Ein neues Gespräch gibt es erst nach ein paar gewonnenen Kämpfen, nicht bei jedem Rasten
+  const left=BOND_GAP-((S.bw||0)-(S.bondW??-BOND_GAP));
+  if(left>0){toast(left>1?`Nächstes Gespräch am Feuer nach ${left} weiteren Kämpfen`:'Nächstes Gespräch am Feuer nach einem weiteren Kampf');return}
+  const m=c[0],i=S.bond[m.id]||0;
+  await Nar(`${m.n} setzt sich zu Kael ans Feuer.`);
+  await TALKS[m.id][i]();
+  S.bond[m.id]=i+1;S.bondW=S.bw||0;
+  if(i+1>=3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ganz. Neue Technik: ${SK[BOND[m.id]].n}!`)}
+  else toast(`Vertrauen · ${m.n} ${i+1}/3`);
+  save();
+}
+// Anschlagbrett in Aurenhall: Aufträge des Ordens
+const QUESTS=[
+ {id:'schleimq',t:'Schleimplage',d:'Grünschleime verstopfen die Brunnen am Grenzweg. Kopfgeld für 6 erlegte Grünschleime.',kill:'schleim',n:6,gold:120,it:{trank:3}},
+ {id:'kraut',t:'Mondkraut gesucht',d:'Die Apothekerin zahlt für 3 Bündel Mondkraut. Es wächst im Irrmoor und am Bergpass.',herb:1,n:3,gold:150,it:{aether:2},need:'hirte'},
+ {id:'wyrmq',t:'Der Wyrm vom Pass',d:'Felswyrme fallen Händler am Bergpass an. Erlegt 3 von ihnen.',kill:'wyrm',n:3,gold:200,it:{feuerfl:2},need:'hirte'},
+ {id:'moor',t:'Was im Moor geht',d:'Moorleichen ziehen Wanderer in den Sumpf. Erlegt 4 von ihnen.',kill:'moorleiche',n:4,gold:220,it:{feder:2},need:'hirte'},
+ {id:'gelehrt',t:'Für die Bibliothek',d:'Ein Gelehrter zahlt für Wissen: 20 Gegnerarten im Bestiarium.',bes:1,n:20,gold:300,it:{feder:2,aether:2}}
+];
+const qAvail=q=>!q.need||S.flags[q.need];
+function qProg(q){const st=(S.quest||{})[q.id];if(!st)return 0;
+  if(q.kill)return Math.min(q.n,((S.kills||{})[q.kill]||0)-st.base);
+  if(q.herb)return Math.min(q.n,S.herb||0);
+  if(q.bes)return Math.min(q.n,Object.keys(S.bes||{}).filter(k=>S.bes[k].s).length);return 0}
+function qReady(){return QUESTS.filter(q=>{const st=(S.quest||{})[q.id];return st&&!st.done&&qProg(q)>=q.n})}
+async function matDrop(o){
+  S.mat=S.mat||{};const got={};
+  for(const e of B.en){const k=MATDROP[e.id];if(k&&Math.random()<.55)got[k]=(got[k]||0)+1}
+  if(B.en.some(e=>e.id==='steinwaechter'))got.splitter=(got.splitter||0)+3;
+  if(B.en.some(e=>e.id==='urdrache'))got.drachen=(got.drachen||0)+3;
+  const ks=Object.keys(got);if(!ks.length)return;
+  for(const k of ks)S.mat[k]=(S.mat[k]||0)+got[k];
+  await bmsg('Material: '+ks.map(k=>`${MAT[k]} ×${got[k]}`).join(', '),1200);
+}
+function matHTML(){const ks=Object.keys(MAT).filter(k=>(S.mat||{})[k]>0);return '<h3>Materialien</h3>'+(ks.length?ks.map(k=>`<p>${MAT[k]} ×${S.mat[k]}</p>`).join(''):'<p>Noch keine. Echte Monster lassen Materialien fallen.</p>')}
+async function smithMenu(){
+  S.up=S.up||{};S.mat=S.mat||{};
+  while(true){
+    const m=S.party.length>1?S.party[await menu(S.party.map(x=>({l:x.n})).concat([{l:'Fertig'}]),{cls:'side',title:'Wessen Ausrüstung?'})]:S.party[0];
+    if(!m)return;
+    while(true){
+      const sl=['w','a','h'].filter(k=>m.eq[k]);
+      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id)}`,r:u>=3?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
+      if(r===sl.length){await info(matHTML());continue}
+      if(r<0||r>sl.length)break;
+      const k=sl[r],id=m.eq[k],u=upOf(id);
+      if(u>=3){await info(`<h3>${esc(eqN(id))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
+      const rc=RECIPE[k][u],ok=S.gold>=rc.g&&Object.entries(rc.m).every(([q,n])=>(S.mat[q]||0)>=n);
+      const cost=`${rc.g} Gold, `+Object.entries(rc.m).map(([q,n])=>`${MAT[q]} ${(S.mat[q]||0)}/${n}`).join(', ');
+      const a=await ask(`${eqN(id)} auf +${u+1} schmieden? Kosten: ${cost}.`,[ok?'Schmieden':'Es fehlt noch etwas','Zurück'],'Schmiedin');
+      if(a!==0)continue;
+      if(!ok){sfx('no');continue}
+      S.gold-=rc.g;for(const[q,n] of Object.entries(rc.m))S.mat[q]-=n;S.up[id]=u+1;
+      await fadeTo(.6,150);sfx('hit');await sleep(250);sfx('hit');await sleep(250);sfx('lvl');await fadeTo(0,200);
+      await say('Schmiedin',`Fertig. ${eqN(id)}. Pass gut darauf auf.`);save();
+    }
+    if(S.party.length===1)return;
+  }
+}
+async function questDrop(o){
+  const st=(S.quest||{}).kraut;if(!st||st.done||o.boss||(S.herb||0)>=3||!['moor','pass'].includes(S.map)||Math.random()>.45)return;
+  S.herb=(S.herb||0)+1;await bmsg(`Gefunden: Mondkraut (${S.herb}/3)`,1000);
+}
+async function questBoard(){
+  if(!S.seal){
+    if(!S.flags.brettR){S.flags.brettR=1;await Nar('Das Anschlagbrett des Ordens. Ohne Siegel liest Kael, was wirklich darunter steht.');
+      await Nar('„Kopfgeld: Bauern aus Weidenau.“ „Kopfgeld: Torfstecher im Moor.“ „Zahlung pro Kopf.“');await K('Pro Kopf...');await Nar('Kael reißt die Aushänge ab, einen nach dem anderen.')}
+    else await Nar('Das Brett ist leer. Nur die Nägel stecken noch im Holz.');return}
+  S.quest=S.quest||{};
+  if(!S.flags.brett){S.flags.brett=1;await Nar('Ein Anschlagbrett des Ordens, voller Aushänge. Kopfgelder, Gesuche, Belohnungen.')}
+  while(true){
+    const qs=QUESTS.filter(qAvail);
+    const items=qs.map(q=>{const st=S.quest[q.id],p=qProg(q);return{l:(st&&st.done?'✓ ':'')+q.t,r:st?(st.done?'erledigt':p>=q.n?'Abgeben!':`${p}/${q.n}`):'neu'}}).concat([{l:'Zurück'}]);
+    const r=await menu(items,{cls:'center shopm',title:'Anschlagbrett · Aufträge'});
+    if(r<0||r>=qs.length)return;
+    const q=qs[r],st=S.quest[q.id],rew=`${q.gold} Gold`+Object.entries(q.it).map(([k,n])=>`, ${IT[k].n} ×${n}`).join('');
+    if(!st){const a=await ask(`${q.d} Belohnung: ${rew}.`,['Annehmen','Später'],q.t);
+      if(a===0){S.quest[q.id]={base:q.kill?((S.kills||{})[q.kill]||0):0};sfx('ok');toast('Auftrag angenommen');if(q.herb)S.herb=0}continue}
+    if(st.done){await info(`<h3>${esc(q.t)}</h3><p>Erledigt.</p>`);continue}
+    if(qProg(q)<q.n){await info(`<h3>${esc(q.t)}</h3><p>${esc(q.d)}</p><p>Fortschritt: ${qProg(q)}/${q.n}<br>Belohnung: ${esc(rew)}</p>`);continue}
+    st.done=1;S.gold+=q.gold;for(const[k,n] of Object.entries(q.it))S.items[k]=(S.items[k]||0)+n;if(q.herb)S.herb=0;
+    sfx('lvl');await Nar(`Auftrag erledigt! Belohnung: ${rew}.`);
+    if(q.id==='moor'){await Nar('Auf der Quittung steht: „Torfstecher, Irrmoor, 4 Köpfe.“ Kael liest es zweimal.');await addRiss('torf')}
+    save();
+  }
+}
+async function bossJost(){
+  await say('Schwarzer Jost','Na sieh mal an. Ein Ordensritter, ganz allein auf meinem Weg.');
+  if(S.seal)await K('Das Siegel zeigt ihn als Menschen. Keinen Schatten. Nur einen Räuber.');
+  await say('Schwarzer Jost','Die Rüstung, das Gold und das hübsche Amulett. Dann darfst du gehen.');
+  if(has('brann'))await Br('Jost! Du schuldest mir noch zwanzig Gold von damals in Kessel.');
+  await say('Schwarzer Jost','Holt sie euch!');
+  const r=await battle(['bandit','jost','banditin'],{intro:'Die Räuber vom Grenzweg greifen an!'});
+  if(r!=='win')return;
+  S.flags.jost=1;S.gold+=100;S.items.trank=(S.items.trank||0)+2;
+  await Nar('Jost liegt geschlagen im Staub. Im Lager finden sich 100 Gold und 2 Heiltränke.');
+  if(has('lyra'))await Ly('Sie haben Händler überfallen. Ich bin froh, dass es vorbei ist.');
+  await say('Schwarzer Jost','Wartet. Ihr wollt nach Weidenau? Da ist keiner mehr. Die sind vor zwei Wochen hier durch, mit Sack und Pack. Ich hab ihnen Brot gegeben.');
+  await K(S.seal?'Schatten brauchen kein Brot.':'...');
+  await say('Schwarzer Jost','Ihr jagt die Falschen, Ritter.');
+  const jr=await ask('Was geschieht mit Jost?',['Laufen lassen','Dem Wachturm übergeben']);
+  if(jr===0){S.flags.jostFrei=1;await K('Verschwinde. Und lass dich nie wieder am Grenzweg blicken.');await say('Schwarzer Jost','Das vergess ich nicht, Ritter.');if(has('brann'))await Br('Und meine zwanzig Gold?')}
+  else{S.flags.jostOrden=1;await K('Hauptmann Rudger wird sich um dich kümmern.');await say('Schwarzer Jost','Der Turm? Da hängen sie Leute wie mich an die Mauer. Und Leute wie die aus Weidenau.');if(has('lyra'))await Ly('Kael...')}
+  save();
+  await Nar('Am Lagerfeuer der Räuber kann die Gruppe jetzt rasten.');
+}
+async function realTalk(ens){
+  const f=S.flags,band=ens.some(e=>e.d.human&&['bandit','banditin','raeuber','jost'].includes(e.id)),mon=ens.some(e=>e.d.real);
+  if(mon&&!f.monTalk){f.monTalk=1;
+    await K('Das war anders. Kein Flimmern, kein Schatten. Nur ein Ungeheuer.');
+    if(has('lyra'))await Ly('Diesmal habe ich es auch gesehen, Kael. Ein echtes Monster.');
+    else if(has('ivette'))await say('Ivette','Das war wirklich ein Monster. Ich habe es mit eigenen Augen gesehen.');
+    if(has('brann'))await Br('Ein echtes Biest. Ehrliche Arbeit für einen Söldner: Es will dich fressen, sonst nichts.');
+  }else if(band&&!f.bandTalk){f.bandTalk=1;
+    if(S.seal)await K('Seltsam. Bei denen bleibt das Siegel ruhig. Es zeigt sie, wie sie sind: Räuber.');
+    else await K('Räuber. Diesmal waren wir die, die überfallen wurden.');
+    if(has('brann'))await Br('Wegelagerer. Die hätten uns die Kehle durchgeschnitten, {Kleiner|Kleine}.');
+    if(has('lyra'))await Ly('Sie haben zuerst angegriffen. Das hier war Notwehr.');
+  }
+}
+async function talkMorla(){
+  const f=S.flags;
+  if(!f.morlaMet){f.morlaMet=1;
+    await Nar('Vor der Hütte rührt eine Frau in einem rußigen Kessel. Auf ihrem Hut sitzt eine Krähe.');
+    await say('Morla','Ein Ordensritter in meiner Klamm. Na, das ist neu.');
+    if(S.seal){await K('Das Siegel flackert bei dir. Mal Schatten, mal Mensch.');
+      await say('Morla','Es weiß nicht, was es aus mir machen soll. Ich bin nämlich wirklich eine Hexe, Schätzchen. Echte gibt es auch.')}
+    else await say('Morla','Kein Siegel? Dann siehst du ja, was ich bin: eine Hexe. Eine echte.');
+    await say('Morla','Die Klamm ist voller Biester. Und unten vor der alten Höhle steht der Steinwächter.');
+    await K('Was ist in der Höhle?');
+    await say('Morla','Leute, die dein Orden sucht. Ich koche ihnen Haferbrei.');
+    if(S.seal)await addRiss('morla');
+  }
+  const r=await ask('Nimm mich mit. Ich will sehen, was du tust, wenn du unten ankommst.',['Mitnehmen','Später'],'Morla');
+  if(r!==0)return say('Morla','Mein Kessel läuft nicht weg. Ich auch nicht.');
+  joinMember('morla');
+  await say('Morla','Feuer, Gift und schlechte Laune. Du wirst mich mögen.');
+  if(has('brann'))await Br('Eine Hexe in der Gruppe. Meine Mutter würde sich im Grab umdrehen.');
+  if(has('ivette'))await say('Ivette','Der Orden verbrennt Hexen...');
+  if(has('ivette'))await say('Morla','Und trotzdem stehst du hier, Schwester. Wir verstehen uns schon.');
+}
+async function pullLever(k){
+  const f=S.flags;if(f.kgate){await Nar('Der Hebel steht fest. Das Gitter ist offen.');return}
+  const seq=(f.kseq||'')+k;if((f.kseq||'').includes(k)){await Nar('Dieser Hebel ist schon umgelegt.');return}
+  sfx('blip');
+  if('abc'.startsWith(seq)){f.kseq=seq;
+    if(seq==='abc'){f.kgate=1;sfx('lvl');await Nar('Ein tiefes Rasseln. Ketten ziehen an. Das Gitter zum unteren Gewölbe hebt sich!');save()}
+    else await Nar('Klack. Der Hebel rastet ein. Irgendwo bewegt sich eine Kette.')}
+  else{f.kseq='';sfx('no');await Nar('Ein hässliches Knirschen. Alle Hebel springen zurück in ihre Ausgangsstellung.')}
+}
+async function touchRune(k){
+  const f=S.flags;if(f.runes){await Nar('Die Rune leuchtet hell.');return}
+  if((f.rseq||'').includes(k)){await Nar('Diese Rune leuchtet bereits.');return}
+  const seq=(f.rseq||'')+k;sfx('blip');
+  if('abc'.startsWith(seq)){f.rseq=seq;
+    if(seq==='abc'){f.runes=1;sfx('lvl');await Nar('Alle drei Runen glühen auf. Tief in der Schlucht grollt es. Etwas ist erwacht.');save()}
+    else await Nar('Die Rune glimmt blau auf.')}
+  else{f.rseq='';sfx('no');await Nar('Die Rune flackert und erlischt. Auch die anderen werden dunkel.')}
+}
+async function bossDrache(){
+  await Nar('Auf einem Felsvorsprung schläft ein riesiger Drache. Seine Schuppen glühen wie Kohlen.');
+  if(has('morla'))await say('Morla','Vharn, der Urdrache. Älter als der Orden, älter als die Berge. Weck ihn lieber nicht.');
+  if(has('brann'))await Br('Also, ich hätte nichts gegen einen Drachenzahn über dem Kamin.');
+  const r=await ask('Den Urdrachen herausfordern?',['Herausfordern','Lieber nicht']);if(r!==0)return;
+  const res=await battle(['urdrache'],{boss:1,music:'final',intro:'Der Urdrache Vharn erhebt sich!'});
+  if(res!=='win')return;
+  S.flags.drache=1;
+  await Nar('Vharn sinkt zu Boden. Zwischen seinen Klauen glänzen ein Zahn und ein glühender Stab.');
+  await gainGear('drachenzahn','Gefunden');await gainGear('drachenstab','Gefunden');save();
+}
+async function bossStein(){
+  if(!S.flags.runes){await Nar('Ein riesiger Felsen versperrt die Schlucht. In ihn sind drei Runen geritzt, alle erloschen.');
+    if(has('morla'))await say('Morla','Der Steinwächter schläft. Die Runensteine in der Klamm wecken ihn. Lies die Tafel, Ritterlein.');return}
+  await Nar('Ein Felsen versperrt die Schlucht. Dann öffnet er zwei glühende Augen.');
+  if(has('morla'))await say('Morla','Der Steinwächter. Er lässt niemanden durch, der Böses im Herzen trägt. Und bei dir ist er sich wohl nicht sicher.');
+  await battle(['steinwaechter'],{boss:1,intro:'Der Uralte Steinwächter erhebt sich!'});
+  S.flags.stein=1;
+  await Nar('Der Wächter zerfällt zu Geröll. Der Weg zur Höhle ist frei.');
+  if(has('brann'))await Br('Das war mal ein echtes Monster. Fühlt sich gut an, oder?');
+}
+async function campfire(){
+  const out=OUTDOOR.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Weitergehen');
+  const r=await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts);
+  if(r<0||r===opts.length-1)return;
+  if(r===1){const c=(S.clk||0)%DAYN,base=(S.clk||0)-c;S.clk=isNight()?base+DAYN:base+245}
+  await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
+  await Nar('Die Gruppe ist erholt. Spielstand gespeichert.');
+  await campTalk();
+}
+async function chest(id,k,n){S.flags[id]=1;
+  if(S.ng>0&&Math.random()<.35){const g=rzRoll(null);if(g)return rzGive(g)}
+  if(S.ng>0){n=n*2;if(Math.random()<.4)k=pick(['feder','aether','trank']);}
+  S.items[k]=(S.items[k]||0)+n;sfx('ok');await Nar(`Gefunden: ${IT[k].n} ×${n}`)}
+/* Neues Spiel+: Zufallsfunde. Truhen und Funde würfeln bessere Ausrüstung aus. */
+const RZ_NO=new Set(['ordensschwert','kettenhemd','novizenrobe','lederwams','hexenstab','hexenhut','hexenrobe','eschenstab','kriegsaxt','sonnenklinge','sonnenharnisch','sonnenhelm','kesselglut','zwoelfschwur','himmelsstab','hebammenstab','sternenherz','championsguertel']);
+const rzPow=it=>(it.atk||0)+(it.def||0)+(it.mag||0)+Math.max(0,it.spd||0)+(it.fx?5:0);
+function rzRoll(orig){
+  const ng=Math.min(S.ng||0,3),ids=S.party.map(m=>m.id);
+  const pool=Object.keys(EQ).filter(k=>!RZ_NO.has(k)&&EQ[k].who.some(id=>ids.includes(id))&&(!orig||EQ[k].s===EQ[orig].s||Math.random()<.3));
+  if(!pool.length)return null;
+  const base=orig?rzPow(EQ[orig]):6+S.chap*3,lo=base+1,hi=Math.round(base*(1.25+.2*ng))+4;
+  let c=pool.filter(k=>{const p=rzPow(EQ[k]);return p>=lo&&p<=hi});if(!c.length)c=pool.filter(k=>rzPow(EQ[k])>=lo);if(!c.length)c=pool;
+  const fresh=c.filter(k=>!S.gear[k]);return pick(fresh.length&&Math.random()<.75?fresh:c);
+}
+async function rzGive(gid){
+  if(S.gear[gid]&&upOf(gid)<3&&Math.random()<.6){S.up=S.up||{};S.up[gid]=upOf(gid)+1;sfx('lvl');toast('Zufallsfund');return Nar(`Zufallsfund: ${EQ[gid].n} wird stärker (+${S.up[gid]})!`)}
+  toast('Zufallsfund');return gainGear(gid,'Zufallsfund');
+}
+function bonusTxt(it){const N=STATN();return['atk','def','mag','spd'].filter(k=>it[k]).map(k=>`${N[k]} ${it[k]>0?'+':''}${it[k]}`).concat(it.fx?[tr(FXD[it.fx])]:[]).join(', ')}
+async function chestGear(id,gid){S.flags[id]=1;if(S.ng>0){const g=rzRoll(gid);if(g)return rzGive(g)}await gainGear(gid,'Gefunden')}
+async function gainGear(gid,verb){
+  const it=EQ[gid];S.gear[gid]=(S.gear[gid]||0)+1;sfx('lvl');
+  await Nar(`${verb}: ${it.n}! (${tr(SLOT[it.s])}, ${bonusTxt(it)})`);
+  const who=S.party.filter(m=>it.who.includes(m.id));
+  if(!who.length)return;
+  const r=await ask(`${it.n} gleich anlegen?`,who.map(m=>`${m.n} ausrüsten`).concat(['Später']));
+  if(r>=0&&r<who.length){equip(who[r],it.s,gid);await Nar(`${who[r].n} trägt jetzt: ${it.n}.`)}
+}
+function equip(m,slot,gid){
+  const old=m.eq[slot];if(old)S.gear[old]=(S.gear[old]||0)+1;
+  if(gid)S.gear[gid]--;m.eq[slot]=gid;
+  const s=stats(m);m.hp=Math.min(m.hp,s.mhp);m.mp=Math.min(m.mp,s.mmp);sfx('ok');
+}
+async function firstFightTalk(){
+  await Ly('Kael... hast du das gehört? Es klang fast wie... Worte.');
+  await K('Aurelian hat uns gewarnt. Sie ahmen Stimmen nach, um uns zu täuschen.');
+  await Ly('...Ja. Natürlich.');
+}
+async function onEnter(){
+  const f=S.flags;
+  if(S.map==='feld'&&!f.feld){f.feld=1;await Ly('Wie still es hier ist. Kein einziger Vogel.');await Br('Still ist gut. Still heißt, sie haben Angst.')}
+  if(S.map==='dorf'&&!f.dorf){f.dorf=1;
+    await Br('Kein Rauch aus den Kaminen. Aber die Feuer sind frisch gelöscht.');
+    await Ly('Die Felder sind bestellt... Dämonen bestellen keine Felder. Oder?');
+    await K('Sie haben es den Menschen gestohlen, bevor sie sie verschlungen haben.');}
+  if(S.map==='wald'&&!f.wald){f.wald=1;
+    await Ly('Hier wurden Kräuter geschnitten. Sauber, mit einem Messer.');
+    await K('Die Hexe des Waldes. Aurelian sagt, sie braut Gifte für die Brut.');}
+  if(S.map==='stadt'&&!f.stadt){f.stadt=1;
+    await Nar('Aurenhall, Hauptstadt des Reiches. Über allem thront die Kathedrale des Lichts.');
+    if(has('lyra'))await Ly('So viele Menschen... und alle haben Wagen gepackt.');
+    if(has('brann'))await Br('Siedler. Riecht nach Landvergabe. Und nach Steuern.');}
+  if(S.map==='kerker'&&!f.kerker){f.kerker=1;
+    await K('Der Kerker der Sonnenburg. Aurelian verwahrt hier gefangene Schatten. Zur Untersuchung.');
+    if(has('brann'))await Br('Untersuchung. So nennt man das also.');
+    if(has('lyra'))await Ly('Hörst du das? Da unten weint jemand.');}
+  if(S.map==='bucht'&&!f.bucht){f.bucht=1;
+    await Nar('Möwenbucht. Die Netze hängen noch zum Trocknen. Niemand ist hier.');
+    if(has('lyra'))await Ly('Sie haben Fisch für die ganze Burg gefangen. Jeden Freitag.');
+    await K('Jetzt fängt hier niemand mehr etwas. Die Schatten haben die Küste genommen.');}
+  if(S.map==='pass'&&!f.pass){f.pass=1;
+    await Nar('Der Bergpass. Der Wind schneidet wie Glas.');
+    if(has('lyra'))await Ly('Hinter dem Pass liegt Morgenstein. Mein Kloster. Ich war lange nicht mehr dort.');
+    if(has('sigrun'))await say('Sigrun','Fußspuren. Viele. Alle bergauf.');}
+  if(S.map==='kloster'&&!f.kloster){f.kloster=1;
+    await Nar('Kloster Morgenstein. Aus allen Schornsteinen steigt Rauch.');
+    if(has('lyra'))await Ly('Zuhause... Hier bin ich aufgewachsen.');
+    if(S.seal)await K('Und überall Schatten. Was ist hier geschehen?');}
+  if(S.map==='moor'&&!f.moor){f.moor=1;
+    await Nar('Das Irrmoor. Irgendwo im Nebel brennt ein einzelnes Licht.');
+    if(has('brann'))await Br('Pass auf, wohin du trittst. Das Moor frisst Stiefel.');}
+  if(S.map==='stadt'&&f.route&&!f.stadtR){f.stadtR=1;
+    await Nar('Aurenhall. Die Glocken der Kathedrale läuten Sturm.');
+    await Ly('Sie wissen, dass wir kommen.');}
+  if(S.map==='dom'&&!f.domIn){f.domIn=1;
+    await Nar('Die Kathedrale des Lichts. Hunderte Siegel glänzen an den Wänden.');
+    await K('Jedes davon hat jemandem die Augen verbunden.');}
+  if(S.map==='klamm'&&!f.klamm){f.klamm=1;
+    await Nar('Die Dornenklamm. Steile Felswände, wilde Dornen und irgendwo das Plätschern eines Bachs.');
+    if(has('brann'))await Br('Hier unten gibt’s keine Bauern, {Kleiner|Kleine}. Nur Biester. Echte.');
+    else await K('Die Spuren führen tief in die Schlucht.');}
+  if(S.map==='garten'&&!f.gartenIn){f.gartenIn=1;
+    await Nar('Mitten im Nebelwald liegt ein Garten. Beete mit Kamille und Salbei, ordentlich gejätet.');
+    if(has('lyra'))await Ly('Jemand pflegt das hier. Jeden Tag.');
+    await K('Die Hexe braut hier ihre Gifte. Sucht nach Spuren.')}
+  if(S.map==='archiv'&&!f.archivEnter){f.archivEnter=1;
+    await Nar('Das Archiv. Regale bis unter die Decke, und es riecht nach Staub und kalter Tinte.');
+    if(has('ivette'))await say('Ivette','So viele Bücher. Und keiner liest sie.')}
+  if(S.map==='wacht'&&!f.wachtIn){f.wachtIn=1;
+    await Nar('Der Wachturm der Grenzwacht. Es riecht nach kaltem Rauch und nach Vögeln.');
+    if(has('brann'))await Br('Hörst du das Krächzen? Da oben sitzt was.')}
+  if(S.map==='kessel'&&!f.kesselIn){f.kesselIn=1;
+    await Nar('Kessel. Oder was davon übrig ist. Schwarze Mauerreste, verkohlte Bäume und überall Asche, als wäre der Brand gestern gewesen.');
+    if(has('brann'))await Br('...Dreißig Jahre. Und es riecht immer noch nach Rauch.');
+    if(S.seal){await K('Seltsam. Das Siegel zeigt nichts. Keine Schatten, kein Flimmern.');if(has('brann'))await Br('Weil hier keiner mehr lebt, den es dir verdrehen könnte.')}
+    if(has('lyra'))await Ly('Was ist hier passiert, Brann?');
+    if(has('brann'))await Br('Komm mit. Ich zeig es euch.')}
+  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;S.chap=4;
+    await Br('Riecht nach Rauch. Und nach Haferbrei.');
+    await K('Dämonenfraß. Bleib wachsam.');}
+}
+async function trig(x,y){
+  if(S.map==='dom'&&y<=5&&!S.flags.brannBack){await brannReturn();return false}
+  if(S.map==='feld'){
+    if(x===15&&y===1&&!S.flags.hirte){await Br('Erst Weidenau, im Osten. Der Wald läuft nicht weg.');await stepBack();return true}
+    if(x===15&&y===1&&!ch2Open()){await ch2Block();await stepBack();return true}
+    if(x===22&&y===17&&!S.flags.ch3){await Nar('Dichter, kalter Nebel versperrt den Weg nach Süden.');await stepBack();return true}
+    if(x===22&&y===17&&!ch3Open()){await ch3Block();await stepBack();return true}
+  }
+  if(S.map==='hoehle'&&y===12&&S.flags.ch3&&!S.flags.final){await finale();return true}
+  return false;
+}
+async function pickPuppe(){S.flags.puppe=1;addMemo('puppe');await Nar('Im Staub liegt eine Stoffpuppe.');await K('Ein Köder. Sie wollen, dass wir Mitleid haben.');await Ly('...Darf ich sie behalten?');await K('Wenn es dich tröstet.')}
+async function pickSeite(){S.flags.seite=1;addMemo('seite');await Nar('An der Tür klebt eine beschriebene Seite.');await Nar('„Tag 12. Die Ritter vom Orden waren wieder da. Sie sagen, wir seien ver...“');await Nar('Der Rest verschwimmt vor Kaels Augen. Dämonenschrift.');await Ly('Kael, das ist ganz normale Schrift. Lies doch weiter!');await K('Für dich vielleicht. Das Siegel zeigt mir, was sie wirklich ist.')}
+/* ---------- Kapitel 1 und 2: Wachturm, Räuber, Kessel, Grenzgebiete ---------- */
+const C2_REG=[['hauke','bucht','Möwenbucht'],['gunnar','pass','Bergpass'],['bertold','moor','Irrmoor']];
+const c2n=()=>C2_REG.filter(r=>S.flags[r[0]]).length;
+function ch2Open(){const f=S.flags;return !!(f.wald||f.hexe||((f.bericht||f.gift1)&&(f.kessel||!has('brann'))&&c2n()>=2))}
+async function ch1Deny(){
+  const f=S.flags;if(f.hirte||f.dorf||(f.wacht&&f.jost))return false;
+  if(!f.wacht){if(has('brann'))await Br('Halt, {Kleiner|Kleine}. Erst Meldung beim Wachturm, ganz im Südosten vom Grenzweg. So will es Aurelian.');else await Nar('Erst Meldung beim Wachturm im Südosten machen.')}
+  else{await Nar('Auf der Straße nach Osten stehen Räuber mit Speeren und lassen niemanden durch.');if(has('brann'))await Br('Josts Leute. Ihr Boss hockt oben im Nordosten in seinem Lager.')}
+  await stepBack();return true;
+}
+async function ch2Block(){
+  const f=S.flags;
+  if(!f.bericht&&!f.gift1){if(has('brann'))await Br('Erst zur Burg. Aurelian will hören, dass Weidenau rein ist.');else await Nar('Erst Aurelian in der Sonnenburg Bericht erstatten.');return}
+  if(!f.kessel&&has('brann')){await Br('Erst Kessel, {Kleiner|Kleine}. Du hast es versprochen. Der Pfad geht unten im Südwesten ab.');return}
+  await Nar(`Dichter Nebel. Aurelians Befehl: erst zwei der Grenzgebiete säubern. (${c2n()}/2)`);
+}
+async function maraBrot(){
+  S.flags.maraBrot=1;
+  await say('Mara','{Herr|Herrin} Kael! Wartet, bitte!');
+  await Nar('Eine alte Frau läuft über den Hof. In den Armen hält sie ein Bündel in einem blauen Tuch.');
+  await say('Mara','Ich bin Mara. Mein Junge, Jorin, hütet Schafe in Weidenau. Seit dem Frühjahr kein Brief mehr.');
+  await say('Mara','Das ist Brot. Frisch gebacken, mit Kümmel, so wie er es mag. Gebt es ihm, wenn Ihr ihn seht. Und sagt ihm, er soll heimkommen.');
+  await K('Weidenau ist gefallen, Mutter. Ich weiß nicht, ob...');
+  await say('Mara','Er lebt. Eine Mutter spürt so etwas. Bitte.');
+  const r=await ask('Mara drückt Kael das Bündel in die Hände.',['„Ich bringe es ihm.“','„Ich halte die Augen offen.“']);
+  await K(r===0?'Ich bringe es ihm. Versprochen.':'Ich halte die Augen offen. Mehr kann ich nicht versprechen.');
+  addMemo('brot');sfx('ok');await Nar('Erhalten: Maras Brot');
+  if(has('lyra'))await Ly('Wir finden ihn, Mara.');
+  if(has('brann'))await Br('...Gehen wir.');
+  save();
+}
+async function talkRudger(){
+  const f=S.flags;
+  if(!f.wauftrag){f.wauftrag=1;
+    await say('Rudger','{Ritter|Ritterin} Kael! Hauptmann Rudger, Grenzwacht des Ordens. Der Hohepriester hat Euch angekündigt.');
+    await say('Rudger','Seit zwei Wochen brennt das Signalfeuer oben nicht mehr. Aaskrähen haben sich im Turm eingenistet. Hunderte. Sie kamen, als die Schatten hier vorbeizogen.');
+    if(has('lyra'))await Ly('Schatten? Hier, am Turm?');
+    await say('Rudger','Vierzig Stück. Mit Karren.');
+    await Nar('Rudger sieht zu Boden.');
+    await say('Rudger','Räumt die Nester in den Kammern links und rechts aus. Dann die Brutkammer oben in der Mitte. Und zündet das Signalfeuer wieder an.');
+    await say('Rudger','Die Siedler in Aurenhall warten auf das Zeichen, dass der Weg sicher ist.');
+    await K('Für das Licht, Hauptmann.');save();return}
+  if(!f.wsignal)return say('Rudger',f.wk?'Die Königin ist tot? Dann das Feuer, {Ritter|Ritterin}. Oben in der Mitte.':(f.wf1&&f.wf2?'Die Seitenkammern sind frei. Jetzt die Brutkammer oben in der Mitte.':'Die Nester sind in den Kammern links und rechts. Oben in der Mitte sitzt das große Biest.'));
+  if(!f.wacht){f.wacht=1;
+    await say('Rudger','Das Feuer brennt. Man sieht es bis Aurenhall. Morgen rollen die ersten Wagen.');
+    await say('Rudger','Noch etwas. Der Schwarze Jost sperrt mit seinen Räubern die Straße nach Weidenau. Sein Lager liegt oben im Nordosten am Grenzweg.');
+    if(has('brann'))await Br('Jost. Der alte Geizhals.');
+    await say('Rudger','Nehmt das. Für den Weg.');
+    S.items.trank=(S.items.trank||0)+3;S.items.feder=(S.items.feder||0)+1;sfx('ok');await Nar('Erhalten: Heiltrank ×3, Phönixfeder ×1');
+    if(S.seal)await Nar('Als Rudger sich abwendet, flackert das Siegel. Für einen Herzschlag sieht er sehr müde aus.');
+    save();return}
+  if(f.jostOrden&&!f.rJost){f.rJost=1;await say('Rudger','Ihr habt uns Jost geschickt? Morgen früh hängt er an der Mauer. Wie die anderen.');if(has('lyra'))await Ly('Wie welche anderen?');await say('Rudger','...Gute Reise, {Ritter|Ritterin}.');return}
+  if(f.hirte&&!f.rHirte){f.rHirte=1;await say('Rudger','Weidenau ist gesäubert? Dann... dann war es also richtig. Alles.');await Nar('Er sagt es, als wollte er sich selbst überzeugen.');return}
+  await say('Rudger',f.hirte?'Die Siedlerwagen rollen. Der Orden dankt Euch.':'Möge das Licht Euren Weg erhellen.');
+}
+async function talkWSold(){
+  if(!S.flags.wsold){S.flags.wsold=1;
+    await say('Wachsoldat','Ich stehe hier seit drei Jahren. Noch nie hat einer von uns ein Schwert gezogen. Bis vor zwei Wochen.');
+    await K('Die Schatten?');
+    await say('Wachsoldat','Ja. Die Schatten. Sie hatten Karren dabei. Und Hühner in Käfigen.');
+    if(has('brann'))await Br('Komische Schatten.');return}
+  await say('Wachsoldat','Der Hauptmann schläft nicht mehr. Er liest jede Nacht im Wachbuch.');
+}
+async function readLogbuch(){
+  if(!S.memo.includes('logbuch')){addMemo('logbuch');sfx('ok');await Nar('Auf einem Pult liegt das Wachbuch des Turms.')}
+  if(S.seal){await Nar('„Tag 3: Vierzig ... aus Weidenau am Turm. Befehl aus der Sonnenburg: ...“');
+    await Nar('Der Rest verschwimmt. Schattenschrift, mitten im Wachbuch des Ordens.');
+    await K('Wie kommt Schattenschrift in ein Buch des Ordens?');
+    if(has('lyra'))await Ly('Vielleicht ist es gar keine, Kael.')}
+  else await Nar(MEMO.logbuch.b);
+}
+async function wGate(){await Nar('Ein Gitter. Dahinter krächzt und raschelt es.');await say('Wachsoldat','Erst die Nester links und rechts, {Herr|Herrin}. Sonst fallen sie Euch in den Rücken.')}
+async function bossKraehen(){
+  await Nar('In der Brutkammer stinkt es nach Aas. Auf einem Nest aus Stroh und Stoffresten hockt eine Krähe, groß wie ein Kalb.');
+  if(has('lyra'))await Ly('Die Stoffreste... das sind Kinderkleider.');
+  await K('Beute. Mehr nicht.');
+  if(await battle(['kraehenkoenigin'],{boss:1,intro:'Die Krähenkönigin breitet die Flügel aus!'})!=='win')return;
+  S.flags.wk=1;
+  await Nar('Die Krähenkönigin fällt. Im ganzen Turm verstummt das Krächzen.');
+  if(has('brann'))await Br('Ein ehrliches Biest. Wollte uns fressen, sonst nichts.');
+  save();
+}
+async function lightSignal(){
+  if(!S.flags.wk)return Nar('Eine kalte Feuerschale. Erst muss die Brutkammer frei sein.');
+  S.flags.wsignal=1;sfx('lvl');
+  await Nar('Kael entzündet das Signalfeuer. Hoch über dem Grenzweg lodert eine Flamme auf.');
+  await Nar('Weit im Westen, über Aurenhall, antwortet ein zweites Feuer. Die Siedler haben das Zeichen gesehen.');
+  if(has('lyra'))await Ly('Dreihundert Familien... für ein leeres Dorf.');
+  await K('Zurück zu Rudger.');save();
+}
+async function kHaus(){
+  const f=S.flags;if(f.khaus)return Nar('Die Reste der Schmiede. Der Amboss liegt noch da, schwarz und kalt.');
+  f.khaus=1;
+  await Nar('Ein Haus ohne Dach. In der Asche liegt ein Amboss, schwarz und kalt.');
+  if(!has('brann')){await Nar('Hier stand einmal eine Schmiede.');save();return}
+  await Br('Die Schmiede meines Vaters. Er hat für das halbe Tal Pflugscharen gemacht. Und Hufeisen für die Ordenspferde.');
+  await Br('Mira hat immer auf dem Amboss gesessen und mit den Beinen gebaumelt. Bis Vater sie runtergescheucht hat.');
+  await K('Was ist mit deinem Vater passiert?');
+  await Br('Er stand in der Tür. Mit dem Hammer. Wie der Hirte in Weidenau vor seinem Stall.');
+  await Nar('Kael denkt an den Schattenhirten. An den Stab, den er gehalten hat wie ein Hirte.');
+  save();
+}
+async function kGrab(){
+  const f=S.flags;if(f.kgrab)return Nar('Zweiundzwanzig Holzkreuze. An manchen hängen verblichene Bänder.');
+  f.kgrab=1;
+  await Nar('Hinter dem Dorf stehen Holzkreuze. Zweiundzwanzig. Von Hand gezimmert, manche schief.');
+  if(!has('brann')){save();return}
+  await Br('Die Leute aus dem Nachbardorf haben sie gemacht. Nachts, heimlich. Der Orden hatte verboten, Brut zu begraben.');
+  if(has('lyra'))await Ly('Zweiundzwanzig... und die anderen?');
+  await Br('Für die anderen hat das Holz nicht gereicht.');
+  await Nar('Brann bleibt vor einem kleinen Kreuz stehen. Mit einem Messer ist ein Name hineingeritzt: „Mira“.');
+  if(S.seal){await K('Brut. So stand es in den Berichten. Die Grenzlande waren damals verseucht. Das lernt jeder Novize.');await Br('Ja. Das lernt jeder.')}
+  else{await K('Es tut mir leid, Brann.');await Br('Ich weiß, {Kleiner|Kleine}. Ich weiß.')}
+  save();
+}
+async function kBanner(){
+  S.flags.kbanner=1;addMemo('banner');sfx('ok');
+  await Nar('Zwischen den Trümmern steckt ein Ordensbanner im Boden. Verblichen, aber noch lesbar.');
+  if(S.seal){
+    await Nar('„Kessel, im Jahr 782 vom Licht gereinigt.“ Darunter eine lange Liste. Die Buchstaben verschwimmen.');
+    const r=await ask('Kael hält das Banner in den Händen.',['Genauer hinsehen','Zusammenrollen']);
+    if(r===0){GL=now+400;await Nar(MEMO.banner.b);await addRiss('banner');
+      await K('Aurelian... Er war damals schon Hohepriester.');if(has('brann'))await Br('Jetzt stellst du die richtigen Fragen.')}
+    else await K('Ein Siegeszeichen. Der Orden hat hier gesiegt.');
+  }else{await Nar(MEMO.banner.b);await K('Aurelian. Schon damals.')}
+  save();
+}
+async function kBrunnen(){
+  const f=S.flags;
+  if(f.kessel)return Nar('Der alte Brunnen. Unten glimmt nichts mehr.');
+  if(!(f.khaus&&f.kgrab&&f.kbanner)){await Nar('Ein alter Brunnen. Aus der Tiefe steigt warme Luft.');if(has('brann'))await Br('Der Brunnen... zuletzt. Erst will ich den Rest sehen.');return}
+  if(has('brann')){
+    await Br('Hier hat Mira mich reingesteckt. Ich war acht. Sie hat den Deckel draufgeschoben und gesagt: Keinen Mucks, egal was du hörst.');
+    await Br('Zwei Tage hab ich da unten gesessen. Bis es still war.')}
+  await Nar('Aus dem Brunnen dringt ein Grollen. Asche stiebt auf, tief unten leuchtet Glut.');
+  if(await battle(['aschwurm'],{boss:1,intro:'Ein Aschenwurm bricht aus dem Brunnen!'})!=='win')return;
+  f.kessel=1;
+  await Nar('Der Aschenwurm zerfällt zu glühendem Staub. Der Brunnen ist wieder still.');
+  if(has('brann')){
+    await Br('Dreißig Jahre hat er sich von der Glut unter dem Dorf genährt. Kessel brennt immer noch, nur eben unten.');
+    if(has('lyra'))await Ly('Und die Siedler, die das Land bekommen haben?');
+    await Br('Zwei Winter haben sie es versucht. Dann sind sie weitergezogen. Das Land wollte sie nicht.');
+    await Br('Danke, {Kleiner|Kleine}. Dass du mitgekommen bist. Das hab ich noch keinem gezeigt.');
+    await K(S.seal?'Der Orden hat hier gegen die Seuche gekämpft, Brann. Ich glaube das. Ich muss das glauben.':'Ich wünschte, ich hätte es früher gesehen.');
+    await Br('Wir reden, wenn du so weit bist.')}
+  await Nar(`Aurelians Befehl bleibt: zwei Grenzgebiete säubern. (${c2n()}/2)`);
+  save();
+}
+async function kesselKiste(){
+  S.flags.ksc1=1;sfx('ok');
+  if(S.flags.jostFrei){
+    await Nar('In der Truhe liegt ein Zettel, mit Kohle geschrieben: „Für den Ritter, der zugehört hat. Die Weidenauer sind in den Nebelwald und über den Pass. Sag es keinem. – J.“');
+    S.items.trank=(S.items.trank||0)+3;S.gold+=150;await Nar('Gefunden: Heiltrank ×3 und 150 Gold');
+    if(has('brann'))await Br('Jost. Der alte Geizhals hat doch ein Herz.');
+  }else{S.items.trank=(S.items.trank||0)+1;await Nar('Gefunden: Heiltrank ×1. Jemand hat hier Vorräte versteckt.')}
+  save();
+}
+/* ---------- Kapitel 3: Spuren der Kinder, Bericht, Archiv, Kerker ---------- */
+const SPUR=['gs1','gs2','gs3'];
+const spuren=()=>S.flags.hexe?3:SPUR.filter(k=>S.flags[k]).length;
+function ch3Open(){const f=S.flags;return !!(f.klamm||f.stein||f.hoehle||f.route||f.endB||((f.bericht3||f.gift2)&&f.archiv&&f.koloss))}
+async function ch3Block(){
+  const f=S.flags;
+  if(!f.bericht3&&!f.gift2){if(has('brann'))await Br('Erst zur Burg, {Kleiner|Kleine}. Aurelian wartet auf Bericht.');else await Nar('Erst Aurelian in der Sonnenburg Bericht erstatten.');return}
+  if(!f.archiv){await Nar('Dichter Nebel. Ohne das Landbuch aus dem Archiv von Aurenhall findet ihr die alte Höhle nie.');return}
+  await Nar('Aurelians Befehl: erst den Kettenkoloss im Kerker der Sonnenburg bannen.');
+}
+async function spurDone(){
+  const n=spuren();if(n<3){toast(`Spuren der Kinder: ${n}/3`);save();return}
+  if(has('lyra'))await Ly('Kael. Ein Schuh, eine Zeichnung, ein Versteck. Hier haben Kinder gelebt. Viele.');
+  await K(S.seal?'Die Hexe hält sie gefangen. Umso mehr Grund, sie zu finden.':'...Ich weiß.');
+  if(has('brann'))await Br('Die Spuren führen zurück zur Lichtung im Norden des Waldes. Da wartet jemand.');
+  await Nar('Irgendwo im Norden des Nebelwalds raschelt es. Jemand ist auf der Lichtung.');save();
+}
+async function spurSchuh(){S.flags.gs1=1;sfx('ok');
+  await Nar(S.seal?'Im Gras liegt ein Stück dunkles Leder, verdreht wie eine Klaue.':'Im Gras liegt ein Kinderschuh. Das Leder ist vom Tau dunkel, die Schnur doppelt geknotet.');
+  if(has('lyra'))await Ly('Das ist ein Schuh, Kael. Ein Kinderschuh. Siehst du das nicht?');
+  await K(S.seal?'Ich sehe Schattenleder. Sonst nichts.':'Doch. Ich sehe es.');
+  await spurDone()}
+async function spurKreide(){if(S.flags.gs2)return Nar('Die Zeichnung auf dem Stein ist vom Nebel schon halb verwischt.');S.flags.gs2=1;sfx('ok');
+  await Nar(S.seal?'Auf dem Stein sind krumme Linien, wie Runen. Sie flimmern.':'Auf dem Stein ist eine Kreidezeichnung. Fünf Strichmännchen und eine große Frau mit Korb. Darüber eine Sonne mit Gesicht.');
+  if(has('lyra'))await Ly('Kinder malen so. Alle Kinder.');
+  if(has('brann'))await Br('Meine Schwester hat auch immer Sonnen mit Gesicht gemalt.');
+  await spurDone()}
+async function spurVersteck(){if(S.flags.gs3)return Nar('Das Erdloch unter der Hütte ist leer.');S.flags.gs3=1;sfx('ok');
+  await Nar('Unter der Hütte führt ein Erdloch in die Tiefe. Darin liegen Decken, ein Krug Milch und eine Holzpfeife.');
+  await Nar(S.seal?'Kael greift nach der Pfeife. Das Siegel brennt kurz auf der Brust.':'Kael nimmt die Pfeife. Sie ist noch warm von einer Hand.');
+  if(has('lyra'))await Ly('Sie haben sich hier versteckt. Vor uns, Kael. Vor uns.');
+  await K(S.seal?'Vor den Schatten.':'...Ja. Vor uns.');
+  await spurDone()}
+async function enterArchiv(){
+  const f=S.flags;
+  if(!f.archivIn){f.archivIn=1;
+    await say('Erzbischof','Ihr kommt wegen des Landbuchs? Aurelian hat geschrieben.');
+    await say('Erzbischof','Das Archiv liegt unter uns. Seit Wochen ist es dort unruhig. Die Schreiber sagen, Bruder Anselm geht wieder um.');
+    await K('Bruder Anselm?');
+    await say('Erzbischof','Ein Archivar. Vor hundert Jahren. Er hat... zu viel aufgeschrieben. Geht nur. Das Licht ist mit Euch.');
+    if(has('ivette'))await say('Ivette','In das Archiv durfte ich nie. Nicht einmal zum Putzen.')}
+  const r=await ask('Ins Archiv unter der Kathedrale hinabsteigen?',['Hinabsteigen','Später'],'Erzbischof');
+  if(r===0)await go('archiv',10,11);
+}
+async function talkArchivPriester(){
+  await say('Schreiberin',S.flags.archivar?'Es ist still geworden. Zum ersten Mal seit Wochen. Danke.':'Die Tintenschleime fressen die alten Bücher. Und hinten am großen Pult... steht er. Jede Nacht.');
+}
+async function bossArchivar(){
+  await Nar('Vor dem großen Pult steht eine Gestalt in einer Kutte. Unter der Kapuze grinst ein Schädel. In der Knochenhand hält sie eine Schreibfeder.');
+  if(has('ivette'))await say('Ivette','Bruder Anselm... In der Kathedrale erzählt man Kindern von ihm, damit sie nachts nicht ins Archiv schleichen.');
+  await K('Ein Untoter im Haus des Lichts. Das Siegel zeigt ihn, wie er ist.');
+  if(await battle(['archivar'],{boss:1,intro:'Der Archivar hebt seine Feder!'})!=='win')return;
+  S.flags.archivar=1;
+  await Nar('Die Knochen fallen in sich zusammen. Zwischen ihnen liegt ein Zettel in alter Schrift: „Schreibt auf, was wahr ist.“');
+  if(has('brann'))await Br('Ein ehrlicher Toter. Die sind mir die liebsten.');
+  save();
+}
+async function readLandbuch(){
+  const f=S.flags;
+  if(!f.archivar)return Nar('Ein schweres Buch auf einem Pult. Die Gestalt in der Kutte steht davor und rührt sich nicht.');
+  if(f.archiv)return Nar('Das Landbuch. Die Seite mit der Dornenklamm ist eingeknickt.');
+  f.archiv=1;addMemo('landbuch');sfx('ok');
+  await Nar('Das Landbuch des Ordens. Seite um Seite Dörfer, Felder und Brunnen.');
+  await Nar('Ganz hinten, mit frischer Tinte: „Dornenklamm. Alte Höhle am Grund der Schlucht. Möglicher Unterschlupf.“');
+  await K('Da ist sie. Die Höhle.');
+  if(S.seal){
+    const r=await ask('Auf der Seite davor steht Weidenau. Die Schrift verschwimmt.',['Genauer hinsehen','Umblättern']);
+    if(r===0){GL=now+400;await Nar(MEMO.landbuch.b);await addRiss('landbuch');
+      await K('Das Datum... Das war vor dem ersten Bericht über die Seuche. Wochen davor.');
+      if(has('ivette'))await say('Ivette','Dann wussten sie es vorher. Dass Weidenau leer sein würde.');
+      if(has('brann'))await Br('Kessel steht auch drin. Ganz vorne.')}
+    else await K('Weidenau. Gereinigtes Land. Wie es sein soll.');
+  }else{await Nar(MEMO.landbuch.b);await K('Wochen vor dem ersten Bericht über die Seuche. Sie hatten das Land längst verteilt.')}
+  await Nar(f.koloss?'Jetzt nach Süden, in die Dornenklamm.':'Bleibt noch Aurelians zweiter Befehl: der Kettenkoloss im Kerker der Sonnenburg.');
+  save();
+}
+async function bossHirte(){
+  const f0=S.flags;
+  if(!(f0.f1&&f0.f2&&f0.f3)){
+    await say('Schattenhirte',garble('Bleibt weg! Lasst meine Leute in Ruhe!',GP()));
+    await Nar('Der Schattenhirte weicht zwischen die Häuser zurück. Noch streifen andere Schatten durchs Dorf.');
+    if(has('brann'))await Br('Erst die anderen, {Kleiner|Kleine}. Sonst fallen sie uns in den Rücken.');
+    return}
+  await say('Schattenhirte',garble('Bleibt stehen! Das ist unser Dorf! Meine Leute sind schon fort!',GP()));
+  if(S.memo.includes('brot'))await Nar('In Kaels Tasche liegt noch Maras Brot.');
+  await K('Im Namen des Lichts: fahr zur Hölle, Dämon!');
+  await battle(['hirte'],{boss:1,intro:'Der Schattenhirte erhebt seinen Stab!'});
+  S.flags.hirte=1;S.flags.ch2=1;S.chap=2;addMemo('brief');
+  await Nar('Der Schattenhirte zerfällt. Zurück bleibt ein gefalteter Brief voller Schattenrunen.');
+  if(S.seal){await sealGlimpse('hirte','Ein junger Schäfer liegt im Staub. In seiner Hand ein Brief.');await K('...Das Siegel flackert. Nur die Hitze des Kampfes.')}
+  if(S.memo.includes('brot'))await Nar(S.seal?'Kael legt Maras Brot neben den Brief. Warum, weiß {er|sie} selbst nicht.':'Kael legt Maras Brot neben Jorin.');
+  await Ly('Er stand vor dem Stall. Als hätte er seine Herde beschützt.');
+  await K('Ein Wolf verteidigt auch seine Beute.');
+  await Br('Der Rest ist nach Norden, in den Nebelwald. Aber erst will Aurelian Bericht. Zurück zur Burg.');
+  save();
+}
+async function bossHexe(){
+  await say('Nebelhexe',garble('Geht! Ihr habt genug genommen! Die Kleinen sind längst in Sicherheit!',GP()));
+  await K('Deine Gifte vergiften niemanden mehr, Hexe.');
+  await battle(['hexe'],{boss:1,intro:'Die Nebelhexe hebt die Arme!'});
+  addMemo('buch');
+  await Nar('Die Hexe sinkt zu Boden.');
+  await Ly('Warte! Sie atmet noch!');
+  await Ly('Licht der Gnade, heile, was verwundet ist...');
+  await sealGlimpse('hexe','Eine alte Frau. Neben ihr ein Korb voller Kamille.');
+  GL=now+2200;sfx('heal');
+  await Nar('Ein heller Klang. Lyras Siegel zerspringt.');
+  await Ly('Kael. KAEL. Das ist eine Frau. Eine alte Frau mit einem Kräuterkorb!');
+  await K('Ein Trugbild. Sie will dich verwirren, Lyra.');
+  await Ly('Nimm das Siegel ab. Nur für einen Atemzug. Bitte.');
+  const r=await ask('Lyra sieht Kael flehend an.',['Das Siegel abnehmen','Niemals']);
+  if(r===0){
+    await Nar('Kaels Hand legt sich um das Siegel.');
+    await Nar('Sie bewegt sich nicht.');
+    await K('Ich... kann nicht. Wenn ich es abnehme und du hast recht... was bin ich dann?');
+    await Ly('Ein Mensch, der aufhören kann.');
+  }else{
+    await K('Das Siegel ist ein Geschenk des Lichts. Wer daran zweifelt, zweifelt am Licht.');
+  }
+  await Ly('Dann gehe ich allein. Ich warne die, die noch übrig sind.');
+  S.lyraM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='lyra')||mkMember('lyra')));
+  S.party=S.party.filter(m=>m.id!=='lyra');
+  await Nar('Lyra verschwindet im Nebel.');
+  await Br('Lass sie gehen. Mehr Sold für uns zwei.');
+  await Br('Ich hab Spuren gesehen. Viele kleine Füße. Nach Süden, zur alten Höhle am Grenzweg. Der Nebel dort lichtet sich.');
+  await ivetteJoin();
+  S.flags.hexe=1;S.flags.ch3=1;S.chap=3;save();
+}
+const joinLv=()=>Math.max(1,S.party[0].lv-1);
+function joinMember(id){const m=(id==='brann'&&S.brannM)||mkMember(id,joinLv());for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.push(m);sfx('lvl');
+  toast(`${m.n} schließt sich an!`);if(S.party.length>3)setTimeout(()=>toast('Im Menü unter „Aufstellung“ wählst du, wer kämpft.'),1700)}
+async function ivetteJoin(){
+  await Nar('Schritte im Nebel. Eine junge Frau in weißer Ordensrobe tritt zwischen den Bäumen hervor.');
+  await say('Ivette','Schwester Ivette, Heilerin der Kathedrale von Aurenhall. Der Hohepriester schickt mich.');
+  await say('Ivette','Er sagte, Eure Heilerin würde Euch heute verlassen. Und dass Ihr Ersatz braucht.');
+  await K('Er wusste es?');
+  await say('Ivette','Der Hohepriester weiß vieles.');
+  await Br('Na wunderbar. Eine Aufpasserin.');
+  joinMember('ivette');
+}
+async function talkSigrun(){
+  const route=!S.seal;
+  if(!S.flags.sigrunMet){S.flags.sigrunMet=1;
+    await say('Sigrun',route?'Du bist der Siegelträger, von dem sie reden. Ohne Siegel. Interessant.':'Du bist der Siegelritter, von dem alle reden? Ich bin Sigrun. Klinge zu vermieten.');}
+  if(route){await say('Sigrun','Du willst zur Kathedrale? Dann komm ich umsonst mit. Den Alten da drin mochte ich nie.');joinMember('sigrun');return}
+  const r=await ask('Hundertfünfzig Gold, und ich kämpfe, bis der Feldzug vorbei ist.',['Anheuern (150 Gold)','Später'],'Sigrun');
+  if(r!==0)return say('Sigrun','Ich bin hier. Noch.');
+  if(S.gold<150)return say('Sigrun','Komm wieder, wenn dein Beutel schwerer ist.');
+  S.gold-=150;joinMember('sigrun');
+  await say('Sigrun','Abgemacht. Eins noch: Ich trag kein Siegel.');
+  await K('Kein Siegel? Wie erkennst du dann die Dämonen?');
+  await say('Sigrun','Ich seh Leute, die rennen. Und Leute, die hinterherrennen. Mehr muss ich nicht wissen.');
+  if(has('brann'))await Br('Kluges Mädchen.');
+  await addRiss('sigrun');
+}
+async function talkHehler(){
+  if(!S.seal)return say('Hehler','Siegel? Will keiner mehr kaufen, seit es heißt, die Dinger lügen. Komisch, oder?');
+  await say('Hehler','Pssst, Ritter. Ein Sonnensiegel gefällig? Kaum getragen. Fünfhundert Gold.');
+  await say('Hehler','Hat mir ein Söldner verkauft. Am ersten Abend des Feldzugs. Glatzkopf, große Axt.');
+  if(has('brann')&&!S.flags.hehler){S.flags.hehler=1;
+    await Br('...Lass gut sein, {Kleiner|Kleine}. Gehen wir.');
+    await K('Brann? Warum verkauft jemand sein Siegel?');
+    await Br('Vielleicht wollte er sehen, wofür er kämpft. Frag nicht weiter. Heute nicht.');
+    await Nar('Brann schweigt den ganzen Weg zurück. Vielleicht redet er, wenn ihr irgendwo übernachtet.');}
+}
+async function brannStory(){
+  S.flags.brannstory=1;
+  await Nar('In der Nacht sitzt Brann allein am Fenster des Gasthauses.');
+  await Br('Kannst auch nicht schlafen? Setz dich.');
+  await Br('Ich komm aus Kessel. Ein Dorf im Süden. Gibt es nicht mehr.');
+  await Br('Ich war acht. Die Ritter kamen mit Siegeln auf der Brust und nannten uns Brut.');
+  await Br('Meine Schwester Mira hat mich in den Brunnen gesteckt. Sie selbst hat es nicht mehr geschafft.');
+  await K('...Im Süden gab es damals Dämonen. Das weiß jeder.');
+  await Br('Ja. Sicher. Das weiß jeder.');
+  await Br('Später hab ich für den Orden gekämpft. Für Sold. Und das Siegel hab ich am ersten Abend verkauft.');
+  await Br('Ich will sehen, wen ich erschlag. Das bin ich Mira schuldig.');
+  await Nar('Brann legt ein kleines Holzamulett auf den Tisch.');
+  await Br('Behalt das. Vielleicht siehst du irgendwann, was draufsteht.');
+  addMemo('amulett');
+  await addRiss('brann');
+}
+async function bossGunnar(){
+  if(!S.seal){await say('Gunnar','Ihr tragt kein Siegel? Dann geht vorbei. Das Kloster liegt oben.');S.flags.gunnar=1;return}
+  await say('Eisriese',garble(gT('Halt! Hinter mir sind nur Familien! Kehrt um, Ritter!'),GP()));
+  await K('Ein Riese aus Eis bewacht den Pass. Er muss fallen.');
+  await battle(['gunnar'],{boss:1,intro:'Der Eisriese stemmt sich gegen den Sturm!'});
+  S.flags.gunnar=1;addMemo('karte');
+  await Nar('Der Riese zerbirst. Zurück bleibt eine zerknitterte Karte.');
+  await sealGlimpse('bergfuehrer','Ein Bergführer im Schnee. Seine Spuren führen hinauf zum Kloster.');await K('...Der Wind. Nur der Wind in meinen Augen.');
+  if(has('lyra'))await Ly('Das ist der Weg zu meinem Kloster, Kael. Warum bewacht ein Dämon den Weg zu einem Kloster?');
+  if(has('sigrun'))await say('Sigrun','Gute Stiefel hatte der. Für einen Dämon.');
+}
+async function bossBertold(){
+  if(!S.seal){await say('Bertold','Kein Siegel? Dann seid Ihr kein Jäger. Ruht Euch aus, wenn Ihr wollt.');S.flags.bertold=1;return}
+  await say('Moorwächter',garble(gT('Noch mehr Ritter. Sie sind durch, alle! Ihr kommt zu spät!'),GP()));
+  await K('Das Licht im Moor. Damit lockt er Wanderer in den Tod.');
+  await battle(['bertold'],{boss:1,intro:'Der Moorwächter schwingt seine Laterne!'});
+  S.flags.bertold=1;addMemo('laterne');
+  await Nar('Die Gestalt versinkt im Schlamm. Die Laterne brennt weiter.');
+  await sealGlimpse('einsiedler','Ein alter Mann im Schlamm. Seine Laterne brennt für die, die noch kommen.');await K('Ein Trugbild. Davon habe ich genug gesehen.');
+  if(has('brann'))await Br('Komisch. Dämonen, die Licht brauchen.');
+}
+async function talkOda(){
+  const f=S.flags;
+  if(f.oda){
+    const r=await ask('Möchtet Ihr Euch ausruhen? Das Kloster teilt, was es hat.',['Ausruhen und speichern','Nein danke'],'Mutter Oda');
+    if(r!==0)return;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);return say('Mutter Oda','Möge Euch der Morgen klarer sehen lassen als der Abend.');}
+  f.oda=1;
+  if(has('lyra')){await say('Mutter Oda','Lyra! Kind... du lebst.');await Ly('Mutter Oda!');await Nar('Lyra fällt der alten Frau in die Arme.');}
+  else if(f.hexe)await say('Mutter Oda','Ihr reist ohne Lyra? Sie war hier, vor ein paar Tagen. Sie hat die ganze Nacht geweint.');
+  if(!S.seal){await say('Mutter Oda','Ihr tragt kein Siegel. Dann seht Ihr meine Gäste jetzt so, wie sie sind.');}
+  else{
+    await say('Mutter Oda','Und Ihr seid Kael. Der Ritter mit dem Siegel. Wisst Ihr, wo die Siegel gemacht werden?');
+    await K('In der Kathedrale von Aurenhall. Gesegnet vom Hohepriester.');
+    await say('Mutter Oda','Geschmiedet, ja. Ich habe dort gedient, bevor ich hierherkam.');
+    await say('Mutter Oda','Ein Siegel zeigt nichts, Ritter. Es verhüllt. Es legt einen Schleier über alles, was der Orden zum Feind erklärt.');
+    await K('Das ist Ketzerei.');
+    await say('Mutter Oda','Vielleicht. Dann seht Euch in meinem Kloster um und sagt mir, wen Ihr seht.');
+    await K('...Schatten. Ihr beherbergt Schatten.');
+    await say('Mutter Oda','Ich beherberge Kranke. Was Ihr seht, sagt mehr über Euer Siegel als über meine Gäste.');
+    if(has('lyra'))await Ly('Kael. Bitte. Nicht hier.');
+  }
+  await say('Mutter Oda',has('lyra')?'Lyra, deine Gebetskette. Du hast sie hier vergessen. Und nimm diesen Stab. Er hat lange genug an der Wand gehangen.':'Lyra hat ihre Gebetskette hiergelassen. Gebt sie ihr, wenn Ihr sie wiederseht. Und nehmt diesen Stab. Ihr werdet eine Heilerin brauchen.');
+  addMemo('gebet');await gainGear('morgenstern','Geschenk');
+  await addRiss('oda');
+}
+async function talkFluecht(i){
+  if(S.seal){await say(['Flüchtling','Flüchtende','Kind'][i],garble(['Nicht schon wieder... Bitte, wir haben nichts getan.','Mutter Oda sagt, hier sind wir sicher. Stimmt das?','Bist du ein Ritter? Mama sagt, Ritter sehen uns nicht richtig.'][i],GP()));return}
+  await say(['Flüchtling','Flüchtende','Kind'][i],['Wir kommen aus Weidenau. Gunnar hat uns über den Pass gebracht.','Ihr tragt kein Siegel mehr? Dann... seht Ihr uns jetzt?','Mila ist meine Freundin! Ist sie bei dir?'][i]);
+}
+async function talkMaraRoute(){
+  if(S.memo.includes('brief')&&!S.flags.maraBrief){S.flags.maraBrief=1;
+    await K('Mara... ich habe einen Brief für Euch. Von Jorin.');
+    await say('Mara','...Das ist seine Schrift.');
+    await Nar('Sie liest. Lange.');
+    await say('Mara','Er hatte eigene Schafe. Er war glücklich dort.');
+    await say('Mara','Geh, Kind. Tu, wofür du gekommen bist. Und dann komm zurück und erzähl mir von ihm.');return}
+  await say('Mara',S.flags.maraBrief?'Ich warte hier. Komm zurück.':'Ihr tragt das Siegel nicht mehr... Habt Ihr meinen Jorin gesehen?');
+  if(!S.flags.maraBrief)await K('...Ja. Ich erzähle Euch alles, wenn es vorbei ist.');
+}
+async function hoehleExit(){
+  const r=await ask('Der Ausgang der Höhle. Wohin jetzt?',['Mit Lyra und den Kindern über die Berge (Ende)','Nach Aurenhall: Aurelian zur Rede stellen','Noch bleiben']);
+  if(r===0)return endingB2();
+  if(r===2){placePlayer(S.x,S.y+1);return}
+  await Ly('Du willst zu ihm? Nach allem?');
+  await K('Er hat mir das Siegel gegeben. Er hat Weidenau gewollt. Ich will, dass er mir in die Augen sieht.');
+  await Ly('Dann komme ich mit. Die Mütter passen auf die Kinder auf.');
+  if(has('morla'))await say('Morla','Aurelian? Oh, da komme ich mit. Ich wollte schon immer mal einen Hohepriester verfluchen.');
+  S.flags.route=1;
+  if(!has('lyra')){const m=S.lyraM||mkMember('lyra',joinLv());S.lyraM=null;for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.splice(1,0,m);toast('Lyra schließt sich an!')}
+  await Nar('Ziel: die Kathedrale des Lichts in Aurenhall. Westlich der Sonnenburg.');
+  save();await go('feld',22,18);
+}
+async function brannReturn(){
+  S.flags.brannBack=1;
+  await Nar('Schritte hinter euch. Eine vertraute Axt schleift über den Marmor.');
+  await Br('Dachte mir, dass du hier auftauchst, {Kleiner|Kleine}.');
+  await K('Brann? Du bist gegangen.');
+  await Br('Sold ist Sold. Aber den Alten da vorne wollte ich schon immer mal verprügeln.');
+  await Br(S.memo.includes('amulett')?'Für Mira.':'Für Kessel. Für alle, die er Brut genannt hat.');
+  if(!has('brann'))joinMember('brann');
+  if(has('morla'))await say('Morla','Der Axtmann! Ich wusste, dass du ein Herz hast. Ein kleines.');
+}
+async function bossAurelian(){
+  await say('Aurelian','Kael. {Mein Sohn|Meine Tochter}. Du hast das Siegel abgelegt.');
+  await K('Du hast mir gesagt, es zeigt die Wahrheit.');
+  await say('Aurelian','Es zeigt die Wahrheit, die das Reich braucht. Ein Ritter, der Menschen sieht, zögert. Ein Ritter, der Dämonen sieht, siegt.');
+  await say('Aurelian','Weidenau hatte das beste Land diesseits der Berge. Dreihundert Familien warten auf diese Felder.');
+  if(has('lyra'))await Ly('Und die, die dort gelebt haben?');
+  await say('Aurelian','Wer im Weg steht, ist Schatten. So war es immer. So hält das Licht zusammen.');
+  await K('Dann ist dein Licht nichts wert.');
+  if(has('morla')){await say('Aurelian','Und du bringst eine Hexe in mein Haus.');await say('Morla','Viel Licht für einen alten Mann. Mal sehen, wie gut es brennt.')}
+  await say('Aurelian','Du enttäuschst mich. Dann richte ich dich selbst.');
+  await battle(['aurelian'],{boss:1,music:'final',intro:'Aurelian erhebt den Sonnenstab!'});
+  S.flags.aurelBoss=1;
+  await endingC();
+}
+async function endingC(){
+  await Nar('Aurelian sinkt vor dem Altar auf die Knie. Das große Siegel liegt zersplittert auf dem Marmor.');
+  await say('Aurelian','Ohne das Siegel... sehe ich nur... alte Männer. Und Kinder.');
+  await K('Jetzt siehst du, was ich gesehen habe.');
+  if(has('ivette'))await say('Ivette','Ich werde dafür sorgen, dass alle es sehen. Jeder Ritter. Jeder Priester.');
+  if(has('morla'))await say('Morla','Und ich sorge dafür, dass er nie wieder ein Siegel schmiedet. Ein kleiner Fluch. Nur ein ganz kleiner.');
+  await fadeTo(1,700);mode='black';await fadeTo(0,10);
+  await Nar('Die Glocken von Aurenhall schwiegen an diesem Tag.');
+  await Nar('Die Siedlerwagen blieben, wo sie waren. Die Überlebenden kehrten nach Weidenau zurück.');
+  if(S.flags.maraBrief)await Nar('Kael hielt Wort und erzählte Mara von Jorin. Den ganzen Abend lang.');
+  if(has('brann'))await Nar('Brann ritt nach Süden. Man sagt, in Kessel stehe wieder ein Haus.');
+  if(has('sigrun'))await Nar('Sigrun nahm ihren Sold nie an.');
+  if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
+  await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
+  await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
+  await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.','urteil');
+}
+function goalHTML(){
+  const f=S.flags,side=[];let main;
+  if(f.route)main='Stelle Aurelian in der Kathedrale des Lichts in Aurenhall zur Rede.';
+  else if(f.endB)main='Sprich mit Lyra und den Kindern. Am Ausgang im Norden entscheidest du, wohin es geht.';
+  else if(f.hexe&&!ch3Open())main=!f.bericht3&&!f.gift2?'Erstatte Aurelian in der Sonnenburg Bericht.':!f.archiv?'Hol das Landbuch aus dem Archiv unter der Kathedrale von Aurenhall. Der Erzbischof lässt dich ein.':'Banne den Kettenkoloss im Kerker unter der Sonnenburg.';
+  else if(f.hexe)main=!f.klamm?'Folge den Spuren nach Süden in die Dornenklamm.':!f.stein?'Durchquere die Dornenklamm. Ein Steinwächter versperrt den Weg zur Höhle.':'Betritt die alte Höhle am Grund der Klamm.';
+  else if(f.hirte){
+    if(ch2Open())main=spuren()<3?`Durchsuche den Kräutergarten im Westen des Nebelwalds nach Spuren (${spuren()}/3).`:'Geh zur Lichtung im Norden des Nebelwalds.';
+    else{const st=[];
+      if(!f.bericht&&!f.gift1)st.push('Erstatte Aurelian in der Sonnenburg Bericht.');
+      if(!f.kessel&&has('brann'))st.push('Begleite Brann nach Kessel, südlich des Grenzwegs.');
+      main=st.length?st[0]:`Säubere zwei Grenzgebiete (${c2n()}/2): Möwenbucht, Bergpass oder Irrmoor.`;
+      if(st.length)side.unshift(`Säubere zwei Grenzgebiete (${c2n()}/2): Möwenbucht, Bergpass oder Irrmoor.`,...st.slice(1))}
+  }
+  else if(!f.dorf&&!f.wacht)main='Melde dich beim Wachturm im Südosten des Grenzwegs.';
+  else if(!f.dorf&&!f.jost)main='Vertreibe die Räuber des Schwarzen Jost vom Grenzweg.';
+  else main=(f.f1&&f.f2&&f.f3)?'Stelle den Schattenhirten in Weidenau.':'Säubere Weidenau von den Schatten. Ihr Anführer wartet in der Dorfmitte.';
+  if(!f.endB){
+    if(!f.stadt)side.push('Besuche Aurenhall, die Hauptstadt – durch das Westtor der Sonnenburg.');
+    if(!has('sigrun'))side.push('In Aurenhall wartet eine Söldnerin auf Arbeit.');
+    if(has('brann')&&!f.hehler)side.push('Ein Hehler in Aurenhall handelt mit seltsamer Ware.');
+    if(f.hehler&&has('brann')&&!f.brannstory)side.push('Übernachte im Gasthaus der Sonnenburg. Brann will reden.');
+    if(f.hirte){
+      if(!f.koloss)side.push('Kerker unter der Sonnenburg: Etwas rasselt in der Tiefe.');
+      if(!f.hauke)side.push('Möwenbucht, östlich von Weidenau: Der Fürst der Gezeiten.');
+      if(!f.oda)side.push('Bergpass, westlich von Aurenhall: Kloster Morgenstein'+(has('lyra')?' – Lyras Heimat.':'.'));
+      if(!f.bertold)side.push('Irrmoor, im Westen des Grenzwegs: Ein Licht im Sumpf.');
+    }
+    if(f.stadt&&!f.smithTip&&Object.keys(S.mat||{}).length)side.push('Die Schmiedin in Aurenhall verbessert Ausrüstung mit Materialien von echten Monstern.');
+    if(f.stadt){const rd=qReady().length;if(rd)side.push(`Anschlagbrett in Aurenhall: ${rd} Auftrag${rd>1?'e':''} abgabebereit.`);else if(!f.brett)side.push('Am Anschlagbrett in Aurenhall hängen Aufträge.')}
+    if(f.klamm&&!has('morla'))side.push('In der Dornenklamm wohnt eine Hexe. Sie sucht Gesellschaft.');
+    if(f.hirte&&!f.turmTop)side.push(S.tmax?`Sternenturm am Bergpass: Etage ${Math.min(10,S.tmax)} von 10 erreicht.`:'Am Bergpass steht ein alter Sternenturm. Zehn Etagen bis zu den Sternen.');
+    if(f.stadt&&!(S.arena||{})[2])side.push('Die Arena in Aurenhall sucht Herausforderer.');
+    if(S.ng>0&&f.hexe&&!f.drache)side.push('Tief in der Dornenklamm, im Osten der oberen Wiese, schläft etwas Uraltes.');
+    if(S.seal)side.push(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
+  }else if(f.route){
+    if(S.memo.includes('brief')&&!f.maraBrief)side.push('Bring Mara in der Sonnenburg den Brief ihres Sohnes.');
+    if(!has('sigrun'))side.push('Sigrun wartet vielleicht noch in Aurenhall.');
+  }
+  for(const id in PQ)if(S.pq&&S.pq[id]===1)side.push(`Begleiterquest „${PQ[id].t}“: ${PQ[id].where}.`+(has(id)?'':` ${PQN[id]} muss in der Gruppe sein.`));
+  return `<h3>Hauptziel</h3><p>${esc(gT(main))}</p>`+(side.length?`<h3>Nebenziele</h3>`+side.map(x=>`<p>• ${esc(gT(x))}</p>`).join(''):'');
+}
+async function formMenu(){
+  if(S.party.length<2)return say('','Noch keine Begleiter.');
+  const lab=i=>i===0?'Anführer':i<3?'Kämpft':'Reserve';
+  while(true){
+    const it=S.party.map((m,i)=>({l:`${m.n} · Stufe ${m.lv}`,r:lab(i),dis:i===0}));
+    const a=await menu(it,{cls:'center shopm',title:'Aufstellung – die ersten drei kämpfen'});
+    if(a<0)return;
+    const b=await menu(S.party.map((m,i)=>({l:`${m.n} · Stufe ${m.lv}`,r:lab(i),dis:i===0||i===a})),{cls:'center shopm',title:`${S.party[a].n} tauschen mit …`});
+    if(b<0)continue;
+    [S.party[a],S.party[b]]=[S.party[b],S.party[a]];sfx('ok');
+  }
+}
+async function finale(){
+  S.flags.final=1;
+  await Ly('Kael. Du bist also gekommen.');
+  await K('Tritt beiseite, Lyra. Hinter dir lauert die Brut.');
+  await Ly('Hinter mir stehen Mila, Tomek und die kleine Hanne. Sie haben Angst vor dir.');
+  await say('Brut','Bitte... tu uns nichts...');
+  await K('Sie sprechen mit Kinderstimmen. Das ist ihre grausamste List.');
+  await Br('...Mach es kurz, {Kleiner|Kleine}.');
+  if(has('morla')){await say('Morla','Ritterlein. Ich habe diesen Kindern jeden Morgen Haferbrei gekocht.');await say('Morla','Überleg dir sehr gut, was du jetzt tust.')}
+  await Ly('Dann musst du erst an mir vorbei.');
+  await battle(['lyra'],{boss:1,intro:'Lyra stellt sich schützend vor die Kinder!'});
+  await Nar('Lyra sinkt auf die Knie.');
+  await Ly('Kael... nimm es ab. Sieh sie an. Nur einmal.');
+  if(riss()<RISS_N){
+    await Nar('Kaels Hand hebt sich zum Siegel.');
+    await Nar('Es ist heil und warm. Es flüstert {ihm|ihr} zu, wie immer: Das Licht irrt nicht.');
+    await Nar('{Er|Sie} hat nie genau genug hingesehen, um daran zu zweifeln.');
+    return endingA();
+  }
+  await Nar('Das Siegel glüht auf Kaels Brust. Durch die Risse sickert kaltes, klares Licht.');
+  const r=await ask('Kael kann es jetzt abnehmen.',['Das Siegel abnehmen','Das Licht irrt nicht']);
+  if(r===0)await endingB();else await endingA();
+}
+async function endingA(){
+  await K('Das Licht irrt nicht.');
+  await fadeTo(1,900);mode='black';await fadeTo(0,10);
+  await Nar('Kael tat, wofür {er|sie} gekommen war.');
+  await Nar('Drei Tage später kehrte {er|sie} in die Sonnenburg zurück.');
+  await fadeTo(1,10);S.flags.endA=1;S.map='burg';placePlayer(13,7);S.dir=0;mode='walk';await fadeTo(0,700);
+  await say('Aurelian','Seht {ihn|sie} an! Kael {der|die} Reine! Die Grenzlande sind frei von Schatten.');
+  await say('Aurelian','Morgen ziehen dreihundert Siedler des Ordens nach Weidenau. Das Land ist fruchtbar, wie versprochen.');
+  await say('Mara','{Herr Ritter|Frau Ritterin}... habt Ihr meinen Jorin gefunden?');
+  await K('Weidenau ist gefallen, Mutter. Ich habe nur Schatten gesehen.');
+  await Nar('In Kaels Tasche knistert ein Brief, den {er|sie} nie lesen wird.');
+  if(S.flags.morlaMet||has('morla'))await Nar('Morla war in jener Nacht verschwunden. Seitdem träumt Kael von einem umgestoßenen Kessel vor einer leeren Höhle.');
+  await Br('Angenehm, mit dir zu arbeiten, {Kleiner|Kleine}. Mein Siegel hab ich übrigens am ersten Abend verkauft.');
+  await K('...Was?');
+  await Br('Nichts. Feier schön.');
+  await K('Das Licht hat gesiegt.');
+  const rc=riss();
+  if(rc>=RISS_N)await Nar('Das Siegel war voller Risse. {Er|Sie} hätte es abnehmen können. {Er|Sie} wollte es nicht.');
+  else if(rc>0)await Nar('Ein paar Mal hatte {er|sie} genauer hingesehen. {Er|Sie} sprach nie darüber.');
+  await endCard('Ende · Das Licht','Man sang noch lange Lieder über Kael {den Reinen|die Reine}.\nÜber Weidenau sang niemand.','Es gibt ein anderes Ende. Sieh genauer hin, was du unterwegs findest.','licht');
+}
+async function endingB(){
+  await Nar('Kael löst das Sonnensiegel von {seiner|ihrer} Brust.');
+  S.seal=false;S.flags.endB=1;
+  await fadeTo(1,120);sfx('lvl');await sleep(500);await fadeTo(0,1400);
+  await Nar('Das warme Licht verlischt. Und mit ihm die Schatten.');
+  await K('...Kinder.');
+  await Br('Na endlich.');
+  await K('Du... du wusstest es?');
+  await Br('Mein Siegel hab ich am ersten Abend verkauft. Bringt gutes Gold, so ein Ding.');
+  await Br('Ich hab jeden einzelnen gesehen. Bauern. Alte. Einen Schäfer. Eine Kräuterfrau.');
+  await Br('Du hast nie gefragt, {Kleiner|Kleine}. Sold ist Sold.');
+  S.brannM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='brann')||mkMember('brann',joinLv())));
+  S.party=S.party.filter(m=>m.id!=='brann');
+  await Nar('Brann zuckt die Schultern und geht.');
+  if(has('ivette')){await say('Ivette','Kinder... Es sind Kinder.');await Nar('Ivette nimmt ihr Siegel ab. Ihre Hände zittern.');await say('Ivette','Der Hohepriester hat mich geschickt, damit ich Euch heile. Nicht damit ich das hier sehe.');await say('Ivette','Ich bleibe. Wohin Ihr auch geht.')}
+  if(has('sigrun'))await say('Sigrun','Na endlich. Ich dachte schon, du merkst es nie.');
+  if(has('morla')){await say('Morla','Na also. Der Haferbrei war nicht umsonst.');await say('Morla','Willkommen auf der anderen Seite, Ritterlein. Hier gibt es kein Siegel. Nur Augen.')}
+  {const rc=riss();
+   if(rc>=9)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
+   else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
+  await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
+  await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
+  await Nar('Am Ausgang wirst du wählen: über die Berge fliehen – oder nach Aurenhall gehen und Aurelian zur Rede stellen.');
+  save();
+}
+async function talkLyraEnd(){
+  await Ly('Wir bringen sie über die Berge, zu meinen Leuten. Weit weg vom Orden.');
+  await Ly('Ich kann dir nicht verzeihen. Noch nicht. Aber du kannst tragen helfen.');
+  if(S.memo.includes('brief'))await K('Der Brief des Hirten... er war an Mara. Seine Mutter. Ich habe ihr gesagt, ich hätte nur Schatten gesehen.');
+}
+async function endingB2(){
+  await fadeTo(1,700);mode='black';await fadeTo(0,10);
+  await Nar('Kael kehrte nie in die Sonnenburg zurück.');
+  await Nar('{Er|Sie} brachte Mara einen Brief und blieb, bis sie ihn zu Ende gelesen hatte.');
+  await Nar('Man sagt, in den Bergen lebe {ein Mann|eine Frau}, {der|die} Gräber pflegt und Kindern Holzvögel schnitzt.');
+  await Nar('{Er|Sie} trägt kein Siegel mehr.');
+  if(has('morla'))await Nar('Morla zog mit in die Berge. Ihr Kessel ist nie leer, und jeder, der an ihre Tür klopft, bekommt Haferbrei.');
+  await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.','wahrheit');
+}
+// Enden-Galerie und Neues Spiel+ (geräteweit gespeichert)
+const ENDS=[['licht','Das Licht'],['wahrheit','Die Wahrheit'],['urteil','Das Urteil']];
+const METAKEY='sunseal-meta';
+function meta(){try{return JSON.parse(localStorage.getItem(METAKEY)||'{}')}catch(e){return{}}}
+function saveMeta(M){try{localStorage.setItem(METAKEY,JSON.stringify(M))}catch(e){}}
+function endsHTML(M){const e=M.ends||[];return `<div class="ends">${ENDS.map(([k,n])=>`<span class="${e.includes(k)?'got':''}">${e.includes(k)?'◆ '+n:'◇ ???'}</span>`).join('')}</div>`}
+function mkCarry(){
+  const lv={},eq={};for(const m of [...S.party,S.lyraM,S.brannM].filter(Boolean)){if(!lv[m.id]||m.lv>lv[m.id]){lv[m.id]=m.lv;eq[m.id]={...m.eq}}}
+  return{ng:(S.ng||0)+1,lv,eq,gear:{...S.gear},gold:S.gold,fem:S.fem?1:0,bes:S.bes||{},up:S.up||{},mat:S.mat||{},diff:S.diff==null?1:S.diff};
+}
+async function startNG(c,fem){
+  S=newState();S.ng=c.ng;S.ngLv=c.lv;S.ngEq=c.eq;S.gear={...c.gear};S.gold=Math.max(60,c.gold);S.bes=JSON.parse(JSON.stringify(c.bes||{}));S.up={...(c.up||{})};S.mat={...(c.mat||{})};S.diff=c.diff==null?1:c.diff;
+  if(fem){S.fem=1}S.party=[mkMember('kael')];if(S.fem)S.party[0].n='Kaela';
+  await fadeTo(1,300);await fadeTo(0,10);toast('Neues Spiel+ · Durchgang '+(c.ng+1));setTimeout(()=>toast('Zufallsfunde aktiv: Truhen enthalten bessere Ausrüstung'),2600);await intro();
+}
+async function endCard(title,text,foot,id){title=gT(title);text=gT(text);foot=gT(foot);
+  mode='end';
+  const M=meta();M.ends=M.ends||[];const fresh=id&&!M.ends.includes(id);if(fresh)M.ends.push(id);M.carry=mkCarry();saveMeta(M);
+  if(S.diff===2)S.flags.hardEnd=1;achCheck();
+  const d=el('card',`<h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,'<br>')}</p><p style="opacity:.7">${esc(foot)}</p><h3>Enden ${M.ends.length}/${ENDS.length}${fresh?' · neu!':''}</h3>${endsHTML(M)}<p style="opacity:.7;font-size:.85em">Neues Spiel+: Stufen, Ausrüstung und Gold bleiben, die Gegner werden stärker.</p>`);
+  const r=await menu([{l:'Neues Spiel+ beginnen'},{l:'Zum Titel'}],{host:d,cancel:false});
+  d.remove();
+  try{localStorage.removeItem(SAVEKEY)}catch(e){}
+  const c=M.carry;pending=r===0?()=>startNG(c,c.fem):title_;
+}
+async function gameOver(){
+  mode='over';
+  const sv=loadSave();
+  const d=el('card',gT('<h2>Das Licht erlischt</h2><p>Kael und {seine|ihre} Gefährten sind gefallen.</p>'));
+  const r=await menu([{l:'Letzten Spielstand laden',dis:!sv},{l:'Zum Titel'}],{host:d,cancel:false});
+  d.remove();BGM=null;
+  if(r===0&&sv){pending=async()=>{S=fixState(sv);await fadeTo(1,10);mode='walk';placePlayer(S.x,S.y);await fadeTo(0,400)}}
+  else pending=title_;
+}
+// Schnellreise zu bereits besuchten Orten
+const TRAVEL=[['burg',24,8],['stadt',26,8],['dorf',1,8],['bucht',1,8],['kloster',10,14]];
+const NO_TRAVEL={klamm:'Die Klamm ist zu verwinkelt. Erst hinaus auf den Grenzweg.',hoehle:'In der Höhle gibt es keinen schnellen Weg hinaus.',kerker:'Aus dem Kerker führt nur die Treppe hinaus.',dom:'Hier gibt es kein Zurück mehr.',wald:'Der Nebel verschluckt jeden Weg. Erst raus aus dem Wald.'};
+async function travelMenu(){
+  if(NO_TRAVEL[S.map]){await info(`<h3>Reisen</h3><p>${esc(NO_TRAVEL[S.map])}</p>`);return false}
+  const vis=S.vis||[];const opts=TRAVEL.filter(t=>vis.includes(t[0]));
+  const r=await menu(opts.map(t=>({l:MAPS[t[0]].name,r:t[0]===S.map?'hier':'',dis:t[0]===S.map})).concat([{l:'Abbrechen'}]),{cls:'center shopm',title:'Reisen · besuchte Orte'});
+  if(r<0||r>=opts.length)return false;
+  const [m,x,y]=opts[r];sfx('ok');await go(m,x,y);return true;
+}
+// Karte: erkundete Felder, Truhenzähler
+let fogK='';
+function markFog(){
+  const fk=fogKey(S.map),k=fk+','+S.x+','+S.y;if(k===fogK)return;fogK=k;
+  const m=MAPS[S.map];if(!m)return;const W=m.rows[0].length,H=m.rows.length;S.fog=S.fog||{};
+  let f=S.fog[fk];if(!f||f.length!==W*H)f=(S.fogOld&&S.map!=='turm'?'1':'0').repeat(W*H);
+  const a=f.split('');for(let y=S.y-4;y<=S.y+4;y++)for(let x=S.x-5;x<=S.x+5;x++){if(x<0||y<0||x>=W||y>=H)continue;const dx=x-S.x,dy=y-S.y;if(dx*dx*.7+dy*dy<=19)a[y*W+x]='1'}
+  S.fog[fk]=a.join('');
+}
+const fogKey=mk=>mk==='turm'?'turm'+tfl():mk;
+let CHL=null;
+function chestList(){
+  if(CHL)return CHL;CHL={};const src=ents0.toString();
+  for(const part of src.split(/case '/).slice(1)){const mk=part.slice(0,part.indexOf("'"));
+    for(const mm of part.matchAll(/id:'(\w+)',x:\d+,y:\d+,chest:1/g))(CHL[mk]=CHL[mk]||[]).push(mm[1])}
+  CHL.turm=Array.from({length:10},(_,i)=>'tc'+(i+1));
+  return CHL;
+}
+function chestCnt(mk){const l=chestList()[mk]||[];return[l.filter(id=>S.flags[id]).length,l.length]}
+function entsOf(mk){const o=S.map;S.map=mk;try{return ents()}catch(e){return[]}finally{S.map=o}}
+async function mapView(mk){
+  const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=8,f=(S.fog||{})[fogKey(mk)]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
+  const seen=(x,y)=>f[y*W+x]==='1',pct=Math.round(f.split('').filter(c=>c==='1').length/(W*H)*100);
+  const [co,ct]=chestCnt(mk);
+  const dot=(c)=>`<i style="display:inline-block;width:.7em;height:.7em;border-radius:2px;background:${c};margin:0 .25em 0 .7em;vertical-align:-.05em"></i>`;
+  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${dot('#ffd34a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang</p>`+
+    `<canvas class="mmap" width="${W*Z}" height="${H*Z}" style="display:block;width:100%;height:15.5em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas>`);
+  const c=UI.querySelector('canvas.mmap');
+  if(c){const g=c.getContext('2d');g.imageSmoothingEnabled=true;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.drawImage(tileImg(tileAt(m,x,y),(x*7+y*13)%3),x*Z,y*Z,Z,Z);if(!seen(x,y)){g.fillStyle='#0c0a16';g.fillRect(x*Z,y*Z,Z,Z)}}
+    const mark=(x,y,col,r=.32)=>{if(!seen(x,y))return;g.fillStyle='#000';g.fillRect((x+.5-r)*Z-1,(y+.5-r)*Z-1,2*r*Z+2,2*r*Z+2);g.fillStyle=col;g.fillRect((x+.5-r)*Z,(y+.5-r)*Z,2*r*Z,2*r*Z)};
+    for(const e of (m.exits||[]))mark(e.x,e.y,'#ffffff',.26);
+    for(const e of entsOf(mk)){if(e.chest)mark(e.x,e.y,'#ffd34a');else if(e.fire)mark(e.x,e.y,'#ff8a3a');else if(e.pq)mark(e.x,e.y,'#c080ff',.4)}
+    if(mk===S.map){g.fillStyle='#fff';g.fillRect((S.x+.1)*Z-1,(S.y+.1)*Z-1,.8*Z+2,.8*Z+2);g.fillStyle='#ff4a6a';g.fillRect((S.x+.1)*Z,(S.y+.1)*Z,.8*Z,.8*Z)}}
+  await pr;
+}
+// Sternenturm: 10 Etagen am Bergpass
+const TL={
+ A:["KKKKKKKKKKKKKKKKKKKK","KKKKKKKKKSKKKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkKkkkkkkkKkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkKkkkkkkkKkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKKKSKKKKKKKKKK","KKKKKKKKKKKKKKKKKKKK"],
+ B:["KKKKKKKKKKKKKKKKKKKK","KKKKKKKKKSKKKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKkkkkkKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkKKKKKKKKKKKkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKKKSKKKKKKKKKK","KKKKKKKKKKKKKKKKKKKK"],
+ C:["KKKKKKKKKKKKKKKKKKKK","KKKKKKKKKSKKKKKKKKKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkKKKKKkkkkkkKK","KkkkkkkKKKKKkkkkkkKK","KkkkkkkKKKKKkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkkkkkkkkkkkkkkkkkKK","KkKkkkkkkkkkkkkkKkKK","KkkkkkkkkkkkkkkkkkKK","KKKKKKKKKSKKKKKKKKKK","KKKKKKKKKKKKKKKKKKKK"]};
+const TF=[null,
+ {lay:'A',foe:['schleim','spinne','spinne'],ch:['trank',5]},
+ {lay:'B',foe:['harpyie','harpyie','flatter'],gear:'lebensamulett'},
+ {lay:'C',puz:'nswo',hint:'Erst der Norden, dann der Süden. Dann der Westen, zuletzt der Osten.',ch:['aether',3]},
+ {lay:'A',foe:['golem','skelett','skelett'],gear:'wachamulett'},
+ {lay:'C',boss:'sternkoloss',gear:'lehrbrosche'},
+ {lay:'B',puz:'oswn',hint:'Folge der Sonne: Sie erwacht im Osten, steht im Süden am höchsten und sinkt im Westen. Die Nacht gehört dem Norden.',ch:['feder',3]},
+ {lay:'A',foe:['wyrm','schrat','harpyie'],gear:'weisheitsring'},
+ {lay:'B',foe:['skelett','skelett','skelett','flatter'],gear:'quellstein'},
+ {lay:'C',puz:'nsow',hint:'Die Wächter zählen: einer im Norden, zwei im Süden, drei im Osten, vier im Westen. Beginne beim Kleinsten.',ch:['feder',5]},
+ {lay:'A',boss:'sturmkoenigin',gear:'sternenherz'}];
+const TPOS={n:[9,3],s:[9,11],w:[3,7],o:[15,7]};
+const tfl=()=>Math.max(1,Math.min(10,(S&&S.tf)||1));
+MAPS.turm={get name(){return 'Sternenturm · Etage '+tfl()},bg:'kerker',get rows(){return TL[TF[tfl()].lay]},
+ get exits(){const e=[{x:9,y:13,to:'pass',tx:4,ty:14}];if(tfl()<10)e.push({x:9,y:1,to:'turm',tx:9,ty:12,deny:turmUp});return e},
+ get enc(){const f=tfl();return f<=3?[['schleim','spinne'],['harpyie','flatter'],['spinne','spinne']]:f<=6?[['skelett','skelett'],['golem'],['schrat','spinne'],['kroete','harpyie']]:[['wyrm'],['schlick','skelett'],['krabbe','skelett'],['wyrm','harpyie']]}};
+async function turmUp(){
+  const n=tfl();
+  if(!S.flags['tw'+n]){await Nar(TF[n].puz?'Ein Lichtsiegel versperrt die Treppe. Die Kristalle dieser Etage müssen leuchten.':'Ein Lichtsiegel versperrt die Treppe. Besiege den Wächter dieser Etage.');await stepBack();return true}
+  S.tf=n+1;S.tmax=Math.max(S.tmax||1,S.tf);return false;
+}
+function turmEnts(){
+  const n=tfl(),t=TF[n],f=S.flags,a=[];
+  const cid='tc'+n;
+  if(!f[cid])a.push({id:cid,x:17,y:2,chest:1,talk:()=>t.gear?chestGear(cid,t.gear):chest(cid,t.ch[0],t.ch[1])});
+  if(t.foe&&!f['tw'+n])a.push({id:'tf'+n,x:9,y:4,look:EN[t.foe[0]].look,foe:t.foe,flag:'tw'+n});
+  if(t.boss&&!f['tw'+n])a.push({id:'tb'+n,x:9,y:4,look:EN[t.boss].look,talk:()=>turmBoss(n)});
+  if(t.puz){const sq=f['tq'+n]||'';
+    for(const k of 'nswo'){const[x,y]=TPOS[k];a.push({id:'tk'+k,x,y,rune:1,lit:!!f['tw'+n]||sq.includes(k),talk:()=>turmRune(n,k)})}
+    a.push({id:'tsign',x:7,y:2,sign:1,stone:1,talk:()=>Nar('Eine Inschrift: „'+t.hint+'“')})}
+  return a;
+}
+async function turmRune(n,k){
+  const f=S.flags,ord=TF[n].puz;if(f['tw'+n]){await Nar('Der Kristall leuchtet hell.');return}
+  const sq=f['tq'+n]||'';if(sq.includes(k)){await Nar('Dieser Kristall leuchtet bereits.');return}
+  const nx=sq+k;sfx('blip');
+  if(ord.startsWith(nx)){f['tq'+n]=nx;if(nx===ord){f['tw'+n]=1;sfx('lvl');await Nar('Alle vier Kristalle strahlen. Das Lichtsiegel über der Treppe erlischt.');save()}else await Nar('Der Kristall glimmt auf.')}
+  else{f['tq'+n]='';sfx('no');await Nar('Ein scharfes Klirren. Alle Kristalle verlöschen wieder.')}
+}
+async function turmBoss(n){
+  const id=TF[n].boss;
+  if(n===5)await Nar('Ein Koloss aus dunklem Stein, gespickt mit funkelnden Splittern. Sternenlicht pulsiert in seinen Fugen.');
+  else{await Nar('Die Turmspitze. Über euch nur noch der Nachthimmel. Auf einem Horst aus Blitzen thront eine riesige Harpyie.');if(has('morla'))await say('Morla','Die Sturmkönigin. Meine Mutter hat mir Geschichten über sie erzählt. Keine davon ging gut aus.')}
+  if(await ask(`${EN[id].n} herausfordern?`,['Kämpfen','Noch nicht'])!==0)return;
+  if(await battle([id],{boss:1,music:n===10?'final':undefined,intro:`${EN[id].n} erhebt sich!`})!=='win')return;
+  S.flags['tw'+n]=1;
+  if(n===10){S.flags.turmTop=1;await Nar('Der Sturm legt sich. Zum ersten Mal seit Jahrhunderten ist die Turmspitze still.');await Nar('Von hier oben sieht man das ganze Land. Die Burg, die Klamm, das Moor. Und unendlich viele Sterne.')}
+  else await Nar('Der Koloss zerfällt zu glitzerndem Staub. Die Treppe nach oben ist frei.');
+  save();
+}
+async function turmEnter(){
+  await Nar('Ein schmaler Turm aus dunklem Stein ragt aus dem Fels. Über dem Tor leuchtet ein Kristall: „Zehn Stufen bis zu den Sternen.“');
+  const mx=Math.min(10,S.tmax||1);let n=1;
+  if(mx>1){const r=await menu(Array.from({length:mx},(_,i)=>({l:'Etage '+(i+1),r:S.flags['tw'+(i+1)]?'◆':''})).concat([{l:'Nicht hinein'}]),{cls:'center',title:'Kristallkreis: Wohin?',start:mx-1});if(r<0||r===mx)return;n=r+1}
+  else if(await ask('Den Sternenturm betreten?',['Hinein','Später'])!==0)return;
+  S.tf=n;S.tmax=Math.max(S.tmax||1,n);await go('turm',9,12);
+}
+// Arena in Aurenhall
+const ARENA=[
+ {n:'Bronze',lv:10,esc:1,waves:[['schleim','spinne','spinne'],['harpyie','harpyie'],['golem','skelett']],gold:300,gear:'glueckstaler',mat:{gel:2,seide:2}},
+ {n:'Silber',lv:20,esc:1.5,waves:[['schrat','spinne','spinne'],['krabbe','krabbe','harpyie'],['wyrm','skelett','skelett'],['steinwaechter']],gold:700,gear:'dornenring',mat:{holz:2,panzer:2,splitter:2}},
+ {n:'Gold',lv:30,esc:2.1,waves:[['wyrm','wyrm','golem'],['schlick','schrat','kroete'],['skelett','skelett','harpyie','harpyie'],['wyrm','krabbe','golem'],['arenawyrm']],gold:1500,gear:'championsguertel',mat:{schuppe:3,splitter:3}}];
+async function arenaMenu(){
+  S.arena=S.arena||{};
+  if(!S.flags.arenaMet){S.flags.arenaMet=1;
+    await say('Arenameister','Willkommen in der Arena von Aurenhall! Hier kämpfen Mutige gegen eingefangene Bestien. Keine Menschen, keine Schatten. Nur Ungeheuer.');
+    await say('Arenameister','Drei Ränge: Bronze, Silber, Gold. Wer alle Wellen übersteht, bekommt Gold, Ruhm und etwas Glänzendes.')}
+  while(true){
+    const r=await menu(ARENA.map((a,i)=>({l:a.n+'-Rang',r:S.arena[i]?'◆ bezwungen':'ab Stufe '+a.lv})).concat([{l:'Gehen'}]),{cls:'center shopm',title:'Arena von Aurenhall'});
+    if(r<0||r===ARENA.length)return;
+    const A=ARENA[r],N=A.waves.length;
+    if(avgLv()<A.lv&&await ask(`Der ${A.n}-Rang ist erst ab Stufe ${A.lv} zu empfehlen. Trotzdem antreten?`,['Trotzdem','Lieber nicht'],'Arenameister')!==0)continue;
+    if(await ask(`${A.n}-Rang: ${N} Wellen hintereinander, ohne Rast. Gegenstände sind erlaubt. Bereit?`,['Antreten','Noch nicht'],'Arenameister')!==0)continue;
+    let res='win';
+    for(let i=0;i<N&&res==='win';i++){
+      const w=A.waves[i];ESC=A.esc;
+      try{res=await battle(w,{safe:1,boss:w.length===1&&!!EN[w[0]].boss,intro:`${A.n}-Rang · Welle ${i+1} von ${N}!`})}finally{ESC=null}
+    }
+    healAll();
+    if(res!=='win'){await say('Arenameister',res==='flee'?'Aufgegeben? Komm wieder, wenn du bereit bist.':'Die Heiler kümmern sich um euch. Kopf hoch und versucht es noch einmal!');continue}
+    sfx('lvl');
+    if(!S.arena[r]){S.arena[r]=1;S.gold+=A.gold;S.mat=S.mat||{};for(const[k,v] of Object.entries(A.mat))S.mat[k]=(S.mat[k]||0)+v;
+      await say('Arenameister',`Unglaublich! Der ${A.n}-Rang gehört euch! ${A.gold} Gold und Materialien: `+Object.entries(A.mat).map(([k,v])=>`${MAT[k]} ×${v}`).join(', ')+'.');
+      await gainGear(A.gear,'Siegerpreis')}
+    else{const g=Math.round(A.gold*.4),k=pick(Object.keys(A.mat));S.gold+=g;S.mat=S.mat||{};S.mat[k]=(S.mat[k]||0)+2;await say('Arenameister',`Wieder gewonnen! ${g} Gold und ${MAT[k]} ×2.`)}
+    save();
+  }
+}
+// Erfolge
+const ACH=[
+ {id:'sieg',n:'Erster Sieg',d:'Gewinne deinen ersten Kampf.',t:()=>Object.keys(S.kills||{}).length>0},
+ {id:'jost',n:'Wegezoll',d:'Besiege den Schwarzen Jost am Grenzweg.',t:()=>S.flags.jost},
+ {id:'risse',n:'Gesprungenes Siegel',d:'Finde alle Risse im Sonnensiegel.',t:()=>(S.riss||[]).length>=RISS_N},
+ {id:'licht',n:'Das Licht',d:'Erreiche das Ende „Das Licht“.',t:M=>(M.ends||[]).includes('licht')},
+ {id:'wahrheit',n:'Die Wahrheit',d:'Erreiche das Ende „Die Wahrheit“.',t:M=>(M.ends||[]).includes('wahrheit')},
+ {id:'urteil',n:'Das Urteil',d:'Erreiche das Ende „Das Urteil“.',t:M=>(M.ends||[]).includes('urteil')},
+ {id:'schwer',n:'Eiserner Wille',d:'Beende das Spiel auf „Schwer“.',t:()=>S.flags.hardEnd},
+ {id:'ng',n:'Noch einmal',d:'Beginne ein Neues Spiel+.',t:()=>(S.ng||0)>=1},
+ {id:'bes',n:'Gelehrte Feder',d:'Trage 30 Gegnerarten ins Bestiarium ein.',t:()=>Object.values(S.bes||{}).filter(b=>b.s).length>=30},
+ {id:'schmied',n:'Meisterstück',d:'Schmiede ein Ausrüstungsteil auf +3.',t:()=>Object.values(S.up||{}).some(v=>v>=3)},
+ {id:'bond',n:'Am Lagerfeuer',d:'Gewinne das volle Vertrauen von fünf Begleitern.',t:()=>Object.values(S.bond||{}).filter(v=>v>=3).length>=5},
+ {id:'pq',n:'Treue Gefährten',d:'Schließe alle Begleiterquests ab.',t:()=>Object.keys(PQ).every(k=>(S.pq||{})[k]===2)},
+ {id:'arena',n:'Champion',d:'Bezwinge den Gold-Rang der Arena.',t:()=>(S.arena||{})[2]},
+ {id:'turm',n:'Unter den Sternen',d:'Erreiche die Spitze des Sternenturms.',t:()=>S.flags.turmTop},
+ {id:'drache',n:'Drachentöter',d:'Besiege den Urdrachen Vharn.',t:()=>S.flags.drache},
+ {id:'nacht',n:'Nachtwanderer',d:'Gewinne 15 Kämpfe in der Nacht.',t:()=>(S.nw||0)>=15},
+ {id:'truhen',n:'Schatzsucher',d:'Öffne alle Truhen im Land.',t:()=>Object.values(chestList()).flat().every(id=>S.flags[id])},
+ {id:'schmuck',n:'Juwelier',d:'Besitze sechs verschiedene Schmuckstücke.',t:()=>{const o=new Set(Object.keys(S.gear||{}).filter(k=>S.gear[k]>0&&EQ[k]&&EQ[k].s==='r'));for(const m of S.party)if(m.eq.r)o.add(m.eq.r);return o.size>=6}},
+ {id:'gold',n:'Prall gefüllt',d:'Besitze 5000 Gold.',t:()=>S.gold>=5000},
+ {id:'lv',n:'Veteran',d:'Erreiche mit einer Figur Stufe 40.',t:()=>S.party.some(m=>m.lv>=40)}];
+function achCheck(){
+  if(!S||!S.party)return;const M=meta();M.ach=M.ach||[];const nw=[];
+  for(const a of ACH)if(!M.ach.includes(a.id)){let ok=false;try{ok=!!a.t(M)}catch(e){}if(ok){M.ach.push(a.id);nw.push(a)}}
+  if(!nw.length)return;saveMeta(M);
+  nw.forEach((a,i)=>setTimeout(()=>{toast('◆ Erfolg: '+a.n);sfx('lvl')},400+i*1900));
+}
+function achHTML(){const M=meta(),got=M.ach||[];
+  return `<h3>Erfolge · ${got.length}/${ACH.length}</h3>`+ACH.map(a=>{const ok=got.includes(a.id);return `<p style="margin:.15em 0;${ok?'':'opacity:.45'}">${ok?'<b style="color:var(--gold)">◆</b>':'◇'} <b>${esc(a.n)}</b> – ${esc(a.d)}</p>`}).join('')}
+async function mapMenu(){
+  markFog();await mapView(S.map);
+  const ks=[...new Set([S.map,...(S.vis||[])])].filter(k=>MAPS[k]&&(k!=='turm'||S.map==='turm'));let st=0;
+  while(true){
+    const r=await menu(ks.map(k=>{const[a,b]=chestCnt(k);return{l:MAPS[k].name,r:b?`Truhen ${a}/${b}`:'–'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:'Karte · Gebiete',start:st});
+    if(r<0||r===ks.length)return;st=r;await mapView(ks[r]);
+  }
+}
+async function mainMenu(){
+  while(true){
+    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
+    const r=await menu(L.map(l=>({l})),{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    const k=L[r];
+    if(r<0||k==='Schließen')return;
+    if(k==='Ziele')await info(goalHTML());
+    if(k==='Karte')await mapMenu();
+    if(k==='Status')await info(statusHTML());
+    if(k==='Aufstellung')await formMenu();
+    if(k==='Ausrüstung')await equipMenu();
+    if(k==='Gegenstände')await itemMenu();
+    if(k==='Erinnerungen')await memoMenu();
+    if(k==='Bestiarium')await besMenu();
+    if(k==='Erfolge'){achCheck();await info(achHTML())}
+    if(k==='Reisen'&&await travelMenu())return;
+    if(k==='Speichern')await saveMenu();
+    if(k==='Laden'&&await loadMenu(true))return;
+    if(k==='Einstellungen')await optMenu();
+  }
+}
+function besHTML(id){
+  const d=EN[id],b=bes(id),tr=!S.seal||b.tr||riss()>=RISS_N,L=LORE[id]||['',''];
+  return `<div class="besg"><canvas class="bes" width="120" height="96"></canvas><div><h3>${esc(tr?d.tn:d.n)}</h3>`+
+   (S.seal&&tr?`<p class="hint">Durch die Risse im Siegel sieht Kael ihr wahres Gesicht.</p>`:'')+
+   `<p>${esc(tr?L[1]:L[0])}</p></div></div>`+
+   (b.an?`<p>Lebenspunkte: <b>${d.hp}</b>${d.lvS?' (wächst mit der Gruppe)':''}</p>`:'')+`<p>Schwäche: <b style="color:${d.wk&&b.wk?ELC[d.wk]:'#c9c0e6'}">${d.wk?(b.wk?ELN[d.wk]:'???'):'keine'}</b>`+(d.rs&&b.rs?` · Widerstand: <b>${ELN[d.rs]}</b>`:'')+`</p>`+
+   `<p>Besiegt: ${b.k||0}</p>`;
+}
+async function besMenu(){
+  const ids=Object.keys(EN).filter(id=>S.bes&&S.bes[id]&&S.bes[id].s);
+  if(!ids.length){await info('<h3>Bestiarium</h3><p>Noch keine Einträge.</p>');return}
+  let st=0;
+  while(true){
+    const r=await menu(ids.map(id=>{const b=bes(id),tr=!S.seal||b.tr||riss()>=RISS_N;return{l:tr?EN[id].tn:EN[id].n,r:(b.wk?'◆ ':'')+(b.k||0)+'×'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:`Bestiarium · ${ids.length} Einträge`,start:st});
+    if(r<0||r===ids.length)return;st=r;
+    const id=ids[r],pr=info(besHTML(id));
+    const c=UI.querySelector('canvas.bes');if(c){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const sh=S.seal&&!bes(id).tr&&riss()<RISS_N&&!trueF(EN[id]);
+      const lk=id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[EN[id].look];fig({...lk,pose:'idle',eye:'open'},EN[id].boss?24:36,0,3,{ctx:x,hd:1,shadow:sh})}
+    await pr;
+  }
+}
+async function optMenu(){
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],guide:['Aus','An']};
+  const keys=['lang','voice','guide','mus','sfx','amb','txt','fast','vib','wx'],names=['Sprache / Language','Stimmen','Zielhilfe','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter'];
+  if(S&&mode!=='title'){keys.push('diff');names.push('Schwierigkeit');L.diff=DIFF}
+  const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):OPT[k];
+  const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Vollbild',dis:!document.fullscreenEnabled},{l:'Fertig'}]);
+  while(true){
+  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
+  if(r===keys.length){await exportSave();continue}
+  if(r===keys.length+1){await importSave();continue}
+  if(r===keys.length+2){toggleFS();continue}
+  break}
+}
+function svPanel(html,acts){
+  return new Promise(res=>{
+    const d=el('panel svp',html);
+    const h={on(a){if(a==='cancel'){fin(null)}}};
+    function fin(v){stack.splice(stack.indexOf(h),1);d.remove();res(v)}
+    d.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;if(a==='close')return fin(null);const v=await acts[a](d);if(v!==undefined)fin(v)});
+    stack.push(h);
+  });
+}
+async function exportSave(){
+  const st=S||loadSave();if(!st)return say('','Es gibt noch keinen Spielstand zum Exportieren.');
+  if(S){S.at=Date.now()}
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+  await svPanel(`<h3>Spielstand exportieren</h3><p>Kopiere den Code oder speichere ihn als Datei. Mit „Spielstand importieren“ holst du ihn auf jedem Gerät zurück.</p><textarea class="svc" readonly>${code}</textarea><div class="svb"><button data-a="copy">Kopieren</button><button data-a="file">Als Datei</button><button data-a="close">Schließen</button></div>`,{
+    async copy(d){const ta=d.querySelector('textarea');try{await navigator.clipboard.writeText(code);toast('Code kopiert')}catch(e){ta.select();try{document.execCommand('copy');toast('Code kopiert')}catch(e2){toast('Bitte manuell kopieren')}}},
+    async file(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='sunseal-spielstand.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Datei gespeichert')}
+  });
+}
+function parseSave(txt){try{const st=JSON.parse(decodeURIComponent(escape(atob(txt.trim()))));return st&&st.party&&st.map&&MAPS[st.map]?st:null}catch(e){return null}}
+async function importSave(){
+  const st=await svPanel(`<h3>Spielstand importieren</h3><p>Füge den exportierten Code ein oder wähle die Datei. Der Spielstand ersetzt den automatischen Speicherplatz.</p><textarea class="svc" placeholder="Code hier einfügen"></textarea><input type="file" accept=".txt,text/plain" class="svf" hidden><div class="svb"><button data-a="pick">Datei wählen</button><button data-a="load">Laden</button><button data-a="close">Abbrechen</button></div>`,{
+    async pick(d){const inp=d.querySelector('.svf');inp.onchange=()=>{const f=inp.files[0];if(!f)return;f.text().then(t=>{d.querySelector('textarea').value=t.trim()})};inp.click()},
+    async load(d){const st=parseSave(d.querySelector('textarea').value);if(!st){toast('Ungültiger Code');sfx('no');return}return st}
+  });
+  if(!st)return;
+  try{localStorage.setItem(SAVEKEY,JSON.stringify(fixState(st)))}catch(e){return say('','Speichern ist in diesem Browser nicht möglich.')}
+  await say('','Spielstand importiert. Das Spiel startet neu.');
+  location.reload();
+}
+async function saveMenu(){
+  const it=svItems(false),r=await menu(it,{cls:'center saves',title:'Speichern – welcher Platz?'});
+  if(r<0)return;
+  if(it[r].st&&await ask(`Platz ${r+1} überschreiben?`,['Überschreiben','Abbrechen'])!==0)return;
+  await say('',saveSlot(r+1)?`In Platz ${r+1} gespeichert.`:'Speichern ist in diesem Browser nicht möglich.');
+}
+async function loadMenu(inGame){
+  const it=svItems(true),r=await menu(it,{cls:'center saves',title:'Spielstand laden'});
+  if(r<0||!it[r].st)return false;
+  if(inGame&&await ask('Diesen Spielstand laden? Nicht gespeicherter Fortschritt geht verloren.',['Laden','Abbrechen'])!==0)return false;
+  await resume(it[r].st);return true;
+}
+async function resume(st){
+  await fadeTo(1,200);S=fixState(st);mode='walk';placePlayer(S.x,S.y);await fadeTo(0,300);toast(MAPS[S.map].name);
+}
+let eqPick=0;
+async function equipMenu(){
+  if(eqPick>=S.party.length)eqPick=0;
+  while(true){
+    let m=S.party[0];
+    if(S.party.length>1){const pk=el('pickpor','<canvas width="64" height="60"></canvas>'),pc=pk.querySelector('canvas');
+      const r=await menu(S.party.map(x=>({l:x.n,r:'Stufe '+x.lv})),{cls:'side',title:'Wen ausrüsten?',start:eqPick,move:i=>{eqPick=i;drawPort(pc,lookOf(S.party[i]),'neutral')}});pk.remove();if(r<0)return;m=S.party[r]}
+    await equipMember(m);
+    if(S.party.length===1)return;
+  }
+}
+function statRows(a,b){const N=STATN();
+  return[['atk',N.atk],['def',N.def],['mag',N.mag],['spd',N.spd]].map(([k,n])=>{const d=b[k]-a[k];return`<span>${n}</span><span>${a[k]}${d?` → <b class="${d>0?'up':'dn'}">${b[k]}</b>`:''}</span>`}).join('');
+}
+function diffTxt(m,trial){
+  const a=stats(m),b=stats({...m,eq:{...m.eq,...trial}});
+  return[['atk','ANG'],['def','ABW'],['mag','MAG'],['spd','TEM']].map(([k,n])=>{const d=b[k]-a[k];return d?`${n}${d>0?'+':''}${d}`:''}).filter(Boolean).join(' ')||'±0';
+}
+function drawPrev(c,m){
+  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='#1d1440';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2a1d55';x.fillRect(0,c.height-14,c.width,14);
+  fig(lookOf(m),4,8,4,{ctx:x});
+}
+async function equipMember(m){
+  const slots=['w','a','h','r'];
+  while(true){
+    const d=el('panel eqp','<div class="eqg"><canvas class="eqpor" width="64" height="60"></canvas><canvas class="eqfig" width="72" height="108"></canvas><div><h3></h3><div class="est"></div></div></div>');
+    const cvs=d.querySelector('.eqfig'),pc=d.querySelector('.eqpor'),est=d.querySelector('.est');d.querySelector('h3').textContent=m.n+' · Stufe '+m.lv;
+    let pl=null,pex='neutral',bk=0;const bl=setInterval(()=>{bk++;if(pl&&(bk%26===0||bk%26===1))drawPort(pc,pl,pex,0,bk%26===0);},120);
+    const shut=()=>{clearInterval(bl);d.remove()};
+    const show=trial=>{const tm={...m,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
+      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)};
+    show({});
+    const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k])})).concat([{l:'Fertig'}]),{host:d});
+    if(r<0||r===slots.length){shut();return}
+    const k=slots[r];
+    const opts=Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id].s===k&&EQ[id].who.includes(m.id)).map(id=>({l:eqN(id)+(S.gear[id]>1?' ×'+S.gear[id]:''),r:diffTxt(m,{[k]:id}),id}));
+    if((k==='h'||k==='r')&&m.eq[k])opts.push({l:'Ablegen',r:diffTxt(m,{[k]:null}),id:null});
+    opts.forEach(o=>{if(o.id&&EQ[o.id].fx)o.r=(o.r==='±0'?'':o.r+' ')+'✦'});
+    if(!opts.length){shut();await say('',k==='r'?'Kein Schmuck im Gepäck.':`Keine passende ${SLOT[k]==='Kopf'?'Kopfbedeckung':SLOT[k]} im Gepäck.`);continue}
+    const c=await menu(opts,{host:d,title:SLOT[k],move:i=>show({[k]:opts[i].id})});
+    if(c>=0)equip(m,k,opts[c].id);
+    shut();
+  }
+}
+function statusHTML(){
+  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+}
+async function itemMenu(){
+  while(true){
+    const ks=Object.keys(IT).filter(k=>S.items[k]>0);
+    const r=await menu(ks.map(k=>({l:IT[k].n,r:'×'+S.items[k]})).concat([{l:'Materialien',r:'›'}]),{cls:'side',title:'Gegenstände'});
+    if(r<0)return;if(r===ks.length){await info(matHTML());continue}const k=ks[r];
+    const t=await menu(S.party.map(m=>{const s=stats(m);return{l:m.n,r:`LP ${m.hp}/${s.mhp} MP ${m.mp}`}}),{cls:'center',title:IT[k].d});
+    if(t<0)continue;const m=S.party[t],s=stats(m);
+    if(k==='trank'&&m.hp<s.mhp){m.hp=Math.min(s.mhp,m.hp+60);S.items[k]--;sfx('heal')}
+    else if(k==='aether'&&m.mp<s.mmp){m.mp=Math.min(s.mmp,m.mp+25);S.items[k]--;sfx('heal')}
+    else{sfx('no');toast('Keine Wirkung')}
+  }
+}
+async function memoMenu(){
+  if(!S.memo.length)return say('','Noch keine Erinnerungsstücke.');
+  let st=0;
+  while(true){
+    const r=await menu(S.memo.map(k=>({l:MEMO[k].n,r:S.seal&&(S.riss||[]).includes(k)?'✦':''})),{cls:'side',title:S.seal?`Erinnerungen · Risse ${Math.min(riss(),RISS_N)}/${RISS_N}`:'Erinnerungen',start:st});
+    if(r<0)return;st=r;const m=MEMO[S.memo[r]];
+    const key=S.memo[r];
+    await info(`<h3>${esc(m.n)}</h3><p>${esc(S.seal?m.a:m.b)}</p>`);
+    if(S.seal&&!(S.riss||[]).includes(key)){
+      const look=await ask('Kael hält es in der Hand. Etwas daran lässt {ihn|sie} nicht los.',['Genauer hinsehen','Weglegen']);
+      if(look===0){GL=now+400;await info(`<h3>${esc(m.n)}</h3><p class="hint">Für einen Herzschlag verschwimmt das Licht des Siegels:</p><p><i>${esc(m.b)}</i></p>`);await addRiss(key)}
+    }
+  }
+}
+async function pickHero(){
+  const d=el('card herok','<h2>Wer bist du?</h2><canvas class="herop" width="96" height="96"></canvas><p class="ht"></p>');
+  const c=d.querySelector('canvas'),p=d.querySelector('.ht');
+  const opts=[{n:'Kael',t:'Ritter des Sonnenordens',lk:'kael'},{n:'Kaela',t:'Ritterin des Sonnenordens',lk:'kaela'}];
+  const show=i=>{if(i<0||i>1)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,96,96);
+    fig({...LK[opts[i].lk],w:EQ.ordensschwert.v,a:EQ.kettenhemd.v,seal:1,pose:'idle',eye:'open'},12,0,3,{ctx:x,hd:1});p.textContent=opts[i].t};
+  show(0);
+  const r=await menu(opts.map(o=>({l:o.n})),{host:d,cancel:true,move:show});
+  d.remove();return r;
+}
+const DIFF=['Leicht','Normal','Schwer'];
+async function pickDiff(){
+  const d=el('card','<h2>Schwierigkeit</h2><p>Lässt sich später in den Einstellungen ändern.</p>');
+  const r=await menu([{l:'Leicht',r:'für die Geschichte'},{l:'Normal',r:'wie gedacht'},{l:'Schwer',r:'stärkere Gegner'}],{host:d,start:1});
+  d.remove();return r;
+}
+async function title_(){
+  mode='title';B=null;BGM=null;
+  if(!OPT.lsel){const c=el('card','<h2>Sunseal</h2><p class="nt">Sprache wählen · Choose your language</p>');
+    const r=await menu([{l:'Deutsch'},{l:'English'}],{host:c,cancel:false,start:isEN()?1:0,move(i){const l=LANGS[i];if(l!==OPT.lang){OPT.lang=l;I18N_C.clear();trAll()}}});
+    c.remove();OPT.lang=LANGS[r];OPT.lsel=1;I18N_C.clear();trAll();saveOpt()}
+  const sv=loadSave();let fem=0,dif=1;
+  const M=meta(),ng=M.carry;
+  const d=el('card','<h2>Sunseal</h2><p>Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>'+((M.ends||[]).length?endsHTML(M):''));
+  while(true){
+    const its=[{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv},{l:'Einstellungen'}];if(ng)its.push({l:'Neues Spiel+',r:'Durchgang '+(ng.ng+1)});its.push({l:'Erfolge',r:((M.ach||[]).length)+'/'+ACH.length});
+    const r=await menu(its,{host:d,cancel:false});
+    if(its[r]&&its[r].l==='Erfolge'){d.style.visibility='hidden';await info(achHTML());d.style.visibility='';continue}
+    if(r===4){d.style.visibility='hidden';fem=await pickHero();d.style.visibility='';if(fem<0)continue;d.remove();await startNG(ng,fem===1);return}
+    if(r===3){d.style.visibility='hidden';await optMenu();d.style.visibility='';continue}
+    if(r===1&&sv){d.remove();await resume(sv);return}
+    if(r===2){d.style.visibility='hidden';const ok=await loadMenu(false);d.style.visibility='';if(ok){d.remove();return}continue}
+    d.style.visibility='hidden';fem=await pickHero();if(fem<0){d.style.visibility='';continue}dif=await pickDiff();d.style.visibility='';if(dif<0)continue;
+    break;
+  }
+  d.remove();
+  S=newState();S.diff=dif;if(fem===1){S.fem=1;S.party[0].n='Kaela'}await fadeTo(1,300);await fadeTo(0,10);await intro();
+}
+
