@@ -9,7 +9,7 @@ const LK={
  cassian:{pid:'cassian',hair:'#4a2e1c',hs:'short',skin:'#f0caa4',cape:'#8a1a2a',legs:'#4a3a40',boots:'#2a1e16'},
  kultist:{hair:'#1a1a1a',hs:'short',skin:'#d8b8a0',a:{t:'robe',c:'#1a0c22',trim:'#5a2a7a',sash:'#d02040'},h:{t:'kapuze',c:'#120818'},w:{t:'stab',c:'#2a1a2a',o:'#d02040'},legs:'#1a1020'},
  kultistin:{hair:'#3a1a2a',hs:'long',fem:1,skin:'#e8c8b0',a:{t:'robe',c:'#22102c',trim:'#7a3a9a',sash:'#d02040'},h:{t:'kapuze',c:'#160a1e'},w:{t:'stab',c:'#2a1a2a',o:'#ff4a5a'}},
- tarek:{hair:'#3a2a1e',hs:'wild',beard:'#3a2a1e',skin:'#d8a882',a:{t:'leder',c:'#5a5048'},cape:'#4a4a52',w:{t:'schwert',c:'#9aa0aa'},legs:'#2a2420',boots:'#1a1410'},
+ tarek:{hair:'#d6dae2',hs:'long',skin:'#d8a882',a:{t:'leder',c:'#5a5048'},cape:'#4a4a52',w:{t:'schwert',c:'#9aa0aa'},legs:'#2a2420',boots:'#1a1410'},
  praediger:{hair:'#c8c8c8',hs:'short',beard:'#c8c8c8',skin:'#c8a890',a:{t:'robe',c:'#2a1238',trim:'#d02040',sash:'#d02040'},h:{t:'kapuze',c:'#1a0a24'},w:{t:'stab',c:'#1a0a1a',o:'#ff2a4a',wing:1},legs:'#1a1020'},
  hedda:{hair:'#d8d0c0',hs:'long',fem:1,skin:'#d8b090',a:{t:'robe',c:'#4a6a3a',trim:'#8a6a3a',sash:'#7a5030'},h:{t:'kapuze',c:'#3a5a2a'},w:{t:'stock'}},
  wurzelh:{hair:'#5a3a1a',hs:'short',beard:'#5a3a1a',skin:'#d9a37a',a:{t:'tunic',c:'#6a5030'},cape:'#3a5a2a',legs:'#4a3a2a',h:{t:'hut',c:'#4a6a3a'}},
@@ -63,6 +63,8 @@ const LK={
  mila:{child:1,hair:'#e0b050',hs:'long',skin:'#f3d0ae',a:{c:'#c06080'},legs:'#c06080'},
  tomek:{child:1,hair:'#5a3a1a',hs:'short',skin:'#e0b090',a:{c:'#5a80b0'},legs:'#3a3a4a'},
  hanne:{child:1,hair:'#c0502a',hs:'long',skin:'#f0c8a0',a:{c:'#80a050'},legs:'#80a050'},
+ wolf:{pid:'wolf',dog:1,wolf:1,body:'#211e2a',dark:'#0d0b12'},
+ wolfjung:{dog:1,body:'#2a2632',dark:'#121018'},
  kind:{child:1,hair:'#806040',hs:'short',skin:'#f0c8a0',a:{c:'#d0a040'},legs:'#5a4a3a'},
  hund:{dog:1,body:'#8a6a4a',dark:'#5a442e'},
  ratte:{dog:1,body:'#6a6470',dark:'#423e48'},
@@ -569,10 +571,43 @@ function monMake(o,P,pose,fr,sw){
     if(st){A(21,8+q,3,3,'#3a0a0a');A(24,8+q,2,1,gl);A(25,7+q,1,1,'#ffe07a')}return P}
   return P;
 }
+// Kaels Wolf: schwarz, in Rüstung, schaut nach links (zu den Gegnern). Rüstung (a), Stirnplatte (h) und Krallenschienen (w) sind sichtbar.
+function wolfMake(o,A,P,pose,fr,sw){
+  const b=o.body||'#211e2a',d=o.dark||'#0d0b12',l=adj(b,1.7),run=pose==='run'||pose==='strike',f=run?fr:0;
+  const kneel=pose==='kneel',howl=pose==='victory'||pose==='cast',low=kneel?2:0;
+  const ar=o.a||{},ac=ar.c||null,tr=ar.trim||'#e0a92c',hv=o.h||null,wv=o.w||null;
+  // Schwanz, buschig und leicht gehoben
+  A(20,12+sw+low,3,3,b,1);A(22,10+sw+low,2,3,b);A(21,15+low,2,3,b);A(22,10+sw+low,1,1,l);
+  // Hinterbeine (hinten)
+  A(17-(run?f*2:0),24,3,7-low,d,1);A(8+(run?f*2:0),24,3,7-low,d,1);
+  // Körper
+  A(6,16+low,16,9,b,1);A(8,16+low,12,1,l);A(9,23+low,10,2,d);A(19,17+low,3,6,adj(b,.85));
+  // Vorderbeine
+  A(6+(run?(1-f)*2-1:0),24,3,7-low,b,1);A(16-(run?(1-f)*2-1:0),24,3,7-low,b,1);
+  A(5+(run?(1-f)*2-1:0),30-low,4,2,d);A(15-(run?(1-f)*2-1:0),30-low,4,2,d);
+  if(wv){const wc=wv.c||'#b8bcc8';A(6+(run?(1-f)*2-1:0),27-low,3,2,wc);A(16-(run?(1-f)*2-1:0),27-low,3,2,wc);A(5+(run?(1-f)*2-1:0),31-low,1,1,'#f0f0f0');A(15-(run?(1-f)*2-1:0),31-low,1,1,'#f0f0f0')}
+  // Rüstung: Rückenplatte und Halsberge
+  if(ac){const aL=adj(ac,1.3),aD=adj(ac,.68);
+    A(9,14+low,10,4,ac,1);A(9,14+low,10,1,aL);A(9,17+low,10,1,tr);A(12,15+low,1,1,aL);A(16,15+low,1,1,aL);
+    A(5,16+low,4,6,ac,1);A(5,16+low,1,6,aL);A(5,21+low,4,1,tr);
+    if(ar.tab){A(11,18+low,6,5,ar.tab);A(11,22+low,6,1,tr)}}
+  // Kopf (beim Angriff nach vorn, beim Sieg Schnauze hoch)
+  const hx=pose==='strike'?-2:0,hy=(howl?-2:0)+low;
+  A(1+hx,11+hy,9,8,b,1);A(2+hx,12+hy,6,1,l);
+  A(4+hx,8+hy,2,4,b);A(7+hx,8+hy,2,4,b);A(4+hx,8+hy,1,1,l);A(5+hx,10+hy,1,2,'#5a3040');A(8+hx,10+hy,1,2,'#5a3040');
+  if(howl){A(-1+hx,10+hy,4,3,b,1);A(-1+hx,10+hy,1,1,'#05040a')}
+  else{A(-2+hx,15+hy,5,3,b,1);A(-2+hx,15+hy,1,1,'#05040a');A(-1+hx,17+hy,3,1,d)}
+  if(pose==='strike'){A(-2+hx,18+hy,5,2,'#5a1a1a');A(-1+hx,18+hy,1,1,'#ffffff');A(2+hx,18+hy,1,1,'#ffffff')}
+  if(o.eye==='hurt'||o.eye==='closed')A(3+hx,14+hy,2,1,'#05040a');else{A(3+hx,13+hy,2,2,'#ffc83a');A(3+hx,13+hy,1,1,'#fff6c0')}
+  // Stirnplatte mit kleinem Kamm
+  if(hv){const hc=hv.c||'#b8bcc8';A(3+hx,11+hy,6,2,hc,1);A(3+hx,11+hy,6,1,adj(hc,1.3));A(1+hx,13+hy,2,2,hc);A(5+hx,9+hy,1,2,tr)}
+  return P;
+}
 function hdMake(o){
   const P=[];let ox=0,oy=0;const A=(x,y,w,h,c,s)=>P.push([x+ox,y+oy,w,h,c,s]);
   const pose=o.pose||'idle',fr=o.fr||0,sw=o.sw||0;
   if(o.mon)return monMake(o,P,pose,fr,sw);
+  if(o.wolf)return wolfMake(o,A,P,pose,fr,sw);
   if(o.dog){const b=o.body,d=o.dark,l=adj(b,1.25),run=pose==='run'||pose==='strike',f=run?fr:0;
     A(0,13+sw,2,2,b);A(1,15,3,2,b);
     A(4-(run?f*2:0),24,3,7,d,1);A(13+(run?f*2:0),24,3,7,d,1);
