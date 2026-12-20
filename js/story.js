@@ -1364,7 +1364,7 @@ async function talkOda(){
     if(has('lyra'))await Ly('Kael. Bitte. Nicht hier.');
   }
   await say('Mutter Oda',has('lyra')?'Lyra, deine Gebetskette. Du hast sie hier vergessen. Und nimm diesen Stab. Er hat lange genug an der Wand gehangen.':'Lyra hat ihre Gebetskette hiergelassen. Gebt sie ihr, wenn Ihr sie wiederseht. Und nehmt diesen Stab. Ihr werdet eine Heilerin brauchen.');
-  addMemo('gebet');await gainGear('morgenstern','Geschenk');
+  addMemo('gebet');await gainGear('morgensternstab','Geschenk');
   await addRiss('oda');
 }
 async function talkFluecht(i){

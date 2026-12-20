@@ -25,7 +25,7 @@ const EQ={
  ritterharnisch:{n:'Wolfsritter-Harnisch',s:'a',who:['wolf'],def:9,p:220,ch:2,v:{t:'wolf',c:'#7a8498',trim:'#e0a92c',tab:'#8a1a2a'}},
  stirnplatte:{n:'Stirnplatte',s:'h',who:['wolf'],def:2,p:90,v:{t:'stirn',c:'#b8bcc8'}},
  nordklinge:{n:'Nordklinge',s:'w',who:['kael'],atk:19,spd:1,drop:9,v:{t:'lang',c:'#cfe8ff'}},
- morgenstern:{n:'Morgensternstab',s:'w',who:['lyra'],atk:3,mag:15,drop:9,v:{t:'stab',c:'#e8e0c8',o:'#ffe07a',wing:1}},
+ morgensternstab:{n:'Morgensternstab',s:'w',who:['lyra'],atk:3,mag:15,drop:9,v:{t:'stab',c:'#e8e0c8',o:'#ffe07a',wing:1}},
  runenpanzer:{n:'Runenpanzer',s:'a',who:['kael','brann'],def:13,mag:2,drop:9,v:{t:'platte',c:'#8a9ab8',trim:'#bfe8ff'}},
  ordensschwert:{n:'Ordensschwert',s:'w',who:['kael'],atk:4,v:{t:'schwert',c:'#cfd6e0'}},
  langschwert:{n:'Stahl-Langschwert',s:'w',who:['kael'],atk:9,p:150,v:{t:'lang',c:'#dfe6ee'}},
