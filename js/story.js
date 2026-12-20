@@ -569,6 +569,7 @@ async function campfire(){
   if(ok){sfx('ok');toast('✓ Spielstand gespeichert')}
   await Nar(ok?'Die Gruppe ist erholt. Spielstand gespeichert.':'Die Gruppe ist erholt. Speichern ist in diesem Browser nicht möglich.');
   if(ok&&await ask('Zusätzlich in einen festen Speicherplatz schreiben?',['Nein, weiter','Platz wählen'])===1)await saveMenu();
+  if(await seranaFeuer())return;
   await campTalk();
   const rb=rbNext();if(rb&&mode==='walk')await rbFrage(rb);
 }

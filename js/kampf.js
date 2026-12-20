@@ -13,7 +13,7 @@ function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')ret
 // Kapitel 1–2 seit v40; Kapitel 3–4 etwas sanfter, weil dort die Gegner schon von Haus aus stärker sind und Bosse Phasen haben.
 // Bosse ab Schwierigkeit Normal deutlich zäher (David: Bosse waren auf Normal zu leicht)
 const HUMAN_BOSS_S=1.5;// Menschen als Bosse nicht riesig (David)
-const BOSS_NORMAL=[1.4,1.15];
+const BOSS_NORMAL=[1.7,1.25];
 function chapBoost(d){if(!S||ESC||S.map==='turm'||d.noEsc)return[1,1];const r=S.chap<=2?(d.boss?[1.2,1.1]:[1.3,1.15]):(d.boss?[1.15,1.08]:[1.25,1.12]);
   if(d.boss&&(S.diff??1)>=1){r[0]*=BOSS_NORMAL[0];r[1]*=BOSS_NORMAL[1]}return r}
 function mkEnemy(id,i,n){
