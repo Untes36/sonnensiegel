@@ -1109,6 +1109,7 @@ async function bossAurelian(){
   await battle(['aurelian'],{boss:1,music:'final',intro:'Aurelian erhebt den Sonnenstab!'});
   S.flags.aurelBoss=1;
   await bossMagnus();
+  if(wandelOk()){const r=await ask('Das große Siegel liegt gesprungen auf dem Altar.',['Das Siegel zerschlagen','Das Siegel neu weihen']);if(r===1)return endingW()}
   await endingC();
 }
 async function bossMagnus(){
@@ -1127,6 +1128,28 @@ async function bossMagnus(){
   await Nar('Magnus sinkt auf ein Knie. Sein Schwert klirrt auf den Marmor.');
   await say('Feldherr Magnus','Zwanzig Jahre... und ich habe nie hingesehen. Du schon.');
   if(S.flags.cassianTreue===0){await say('Cassian','Ich... kann das nicht mehr.');await Nar('Cassian lässt seinen Speer fallen und nimmt sein Siegel ab. Lange starrt er auf die Gesichter der Garde.')}
+}
+// Ende „Der Wandel“: nur wer alle Risse gefunden und mindestens einmal den unbequemen Weg gewählt hat
+const WANDEL_RISSE=RISS_N;
+const wandelOk=()=>riss()>=WANDEL_RISSE&&(S.flags.bericht1===2||S.flags.boot===2);
+async function endingW(){
+  await Nar('Kael legt die Hand auf das gesprungene Siegel. Es ist noch warm.');
+  await K('Es hat gezeigt, was man ihm befohlen hat. Dann befehle ich ihm jetzt etwas anderes.');
+  if(has('lyra'))await Ly('Kael... was tust du?');
+  await K('Es soll zeigen, was wirklich da ist. Jedem, der es trägt. Ohne Ausnahme.');
+  if(S.flags.magnus)await say('Feldherr Magnus','Das hat noch keiner gewagt. Ein Siegel nimmt sich immer seinen Preis, Kael.');
+  await K('Dann soll es ihn von mir nehmen.');
+  await fadeTo(1,700);mode='black';sfx('lvl');await fadeTo(0,10);
+  await Nar('Das Licht des Siegels wird kalt und klar. Es brennt sich in Kaels Augen und erlischt nicht mehr.');
+  await Nar('Seitdem sieht Kael jeden Menschen, wie er ist. Und jede Nacht die Gesichter von Weidenau.');
+  await Nar('Die neuen Siegel zeigten keine Schatten mehr. Nur Menschen. Der Orden zerbrach daran, und König Severus fand keinen Ritter mehr, der für ihn Dörfer leerte.');
+  await Nar('Die Überlebenden kehrten nach Weidenau zurück. Einige Siedler blieben trotzdem und bauten neben ihnen, nicht an ihrer Stelle.');
+  if(S.flags.maraBrot||S.flags.maraBrief)await Nar('Kael erzählte Mara von Jorin. Sie weinte, und dann gab sie {ihm|ihr} Brot.');
+  if(S.flags.cassianTreue===2)await Nar('Cassian trug das erste neue Siegel. Er sagt, es tue weh. Er nimmt es trotzdem nicht ab.');
+  if(S.flags.magnus)await Nar('Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
+  if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
+  await Nar('Kael schlief nie wieder eine Nacht durch. {Er|Sie} sagt, das sei gerecht.');
+  await endCard('Ende · Der Wandel','Kael zerbrach das Siegel nicht. {Er|Sie} lehrte es, die Wahrheit zu zeigen.\nDer Preis war, sie nie wieder zu vergessen.','Danke fürs Spielen.','wandel');
 }
 async function endingC(){
   await Nar('Aurelian sinkt vor dem Altar auf die Knie. Das große Siegel liegt zersplittert auf dem Marmor.');
@@ -1341,7 +1364,7 @@ async function endingB2(){
   await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.','wahrheit');
 }
 // Enden-Galerie und Neues Spiel+ (geräteweit gespeichert)
-const ENDS=[['licht','Das Licht'],['wahrheit','Die Wahrheit'],['urteil','Das Urteil']];
+const ENDS=[['licht','Das Licht'],['wahrheit','Die Wahrheit'],['urteil','Das Urteil'],['wandel','Der Wandel']];
 const METAKEY='sunseal-meta';
 function meta(){try{return JSON.parse(localStorage.getItem(METAKEY)||'{}')}catch(e){return{}}}
 function saveMeta(M){try{localStorage.setItem(METAKEY,JSON.stringify(M))}catch(e){}}
@@ -1521,6 +1544,7 @@ const ACH=[
  {id:'licht',n:'Das Licht',d:'Erreiche das Ende „Das Licht“.',t:M=>(M.ends||[]).includes('licht')},
  {id:'wahrheit',n:'Die Wahrheit',d:'Erreiche das Ende „Die Wahrheit“.',t:M=>(M.ends||[]).includes('wahrheit')},
  {id:'urteil',n:'Das Urteil',d:'Erreiche das Ende „Das Urteil“.',t:M=>(M.ends||[]).includes('urteil')},
+ {id:'wandel',n:'Der Wandel',d:'Erreiche das Ende „Der Wandel“.',t:M=>(M.ends||[]).includes('wandel')},
  {id:'schwer',n:'Eiserner Wille',d:'Beende das Spiel auf „Schwer“.',t:()=>S.flags.hardEnd},
  {id:'ng',n:'Noch einmal',d:'Beginne ein Neues Spiel+.',t:()=>(S.ng||0)>=1},
  {id:'bes',n:'Gelehrte Feder',d:'Trage 30 Gegnerarten ins Bestiarium ein.',t:()=>Object.values(S.bes||{}).filter(b=>b.s).length>=30},
