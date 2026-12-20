@@ -142,9 +142,9 @@ async function berichtWahl(){
   await K('Der König liest diese Berichte?');
   await say('Aurelian','...Der König liest alles. Unterschreib.');
   const r=await ask('Der Bericht liegt vor Kael. Die Feder ist schon getaucht.',['Unterschreiben','„Die Bewohner sind geflohen“ dazuschreiben']);
-  if(r===0){S.flags.bericht1=1;S.gold+=150;await say('Aurelian','So spricht {ein treuer Ritter|eine treue Ritterin}. Nimm das. Der Orden vergisst seine Getreuen nicht.');await Nar('Erhalten: 150 Gold.');
+  if(r===0){S.flags.bericht1=1;S.gold+=150;addRuf('ruf_orden',1);await say('Aurelian','So spricht {ein treuer Ritter|eine treue Ritterin}. Nimm das. Der Orden vergisst seine Getreuen nicht.');await Nar('Erhalten: 150 Gold.');
     if(has('cassian'))await say('Cassian','Recht so. Wer flieht, ist schuldig. Das weiß jedes Kind.')}
-  else{S.flags.bericht1=2;await say('Aurelian','Geflohen. Du schreibst „geflohen“ in einen Bericht an den König?');await say('Aurelian','Dann ohne Lohn. Ich hoffe, das Siegel sieht klarer als du.');
+  else{S.flags.bericht1=2;addRuf('ruf_orden',-1);await say('Aurelian','Geflohen. Du schreibst „geflohen“ in einen Bericht an den König?');await say('Aurelian','Dann ohne Lohn. Ich hoffe, das Siegel sieht klarer als du.');
     if(has('brann'))await Br('Hm. Hätte ich nicht gedacht.');await addRiss('bericht')}
 }
 async function bootWahl(){
@@ -152,9 +152,9 @@ async function bootWahl(){
   await Nar('Am Steg wartet eine Ordenspatrouille mit einem schnellen Kutter. Draußen wird das Segel des letzten Boots kleiner.');
   await say('Ordensritter','{Herr|Herrin} Kael! Habt Ihr gesehen, wohin es fährt? Wir holen es ein, wenn Ihr es uns sagt.');
   const r=await ask('Das Boot ist noch zu sehen.',['Der Patrouille die Richtung zeigen','Schweigen']);
-  if(r===0){S.flags.boot=1;S.gold+=120;await say('Ordensritter','Nach Süden, zu den Inseln. Danke! Der Orden zahlt für jeden Fang.');await Nar('Erhalten: 120 Gold.');
+  if(r===0){S.flags.boot=1;S.gold+=120;addRuf('ruf_orden',1);await say('Ordensritter','Nach Süden, zu den Inseln. Danke! Der Orden zahlt für jeden Fang.');await Nar('Erhalten: 120 Gold.');
     if(has('cassian'))await say('Cassian','Gut gemacht, Kael. Keiner entkommt dem Licht.')}
-  else{S.flags.boot=2;await K('Ich habe nichts gesehen.');await say('Ordensritter','Nichts? Wie Ihr meint. Dann ist es verloren.');
+  else{S.flags.boot=2;addRuf('ruf_kreis',1);await K('Ich habe nichts gesehen.');await say('Ordensritter','Nichts? Wie Ihr meint. Dann ist es verloren.');
     if(has('cassian'))await say('Cassian','Kael? Ihr habt doch... Nein. Ihr werdet Eure Gründe haben.');
     if(has('lyra'))await Ly('Danke.');await addRiss('boot')}
 }
@@ -447,7 +447,7 @@ async function bossJost(){
   await say('Schwarzer Jost','Ihr jagt die Falschen, Ritter.');
   const jr=await ask('Was geschieht mit Jost?',['Laufen lassen','Dem Wachturm übergeben']);
   if(jr===0){S.flags.jostFrei=1;await K('Verschwinde. Und lass dich nie wieder am Grenzweg blicken.');await say('Schwarzer Jost','Das vergess ich nicht, Ritter.');if(has('brann'))await Br('Und meine zwanzig Gold?')}
-  else{S.flags.jostOrden=1;await K('Hauptmann Rudger wird sich um dich kümmern.');await say('Schwarzer Jost','Der Turm? Da hängen sie Leute wie mich an die Mauer. Und Leute wie die aus Weidenau.');if(has('lyra'))await Ly('Kael...')}
+  else{S.flags.jostOrden=1;addRuf('ruf_orden',1);await K('Hauptmann Rudger wird sich um dich kümmern.');await say('Schwarzer Jost','Der Turm? Da hängen sie Leute wie mich an die Mauer. Und Leute wie die aus Weidenau.');if(has('lyra'))await Ly('Kael...')}
   save();
   if(!S.flags.cassian)await cassianJoin();
   await Nar('Am Lagerfeuer der Räuber kann die Gruppe jetzt rasten.');
@@ -788,6 +788,8 @@ async function kGrab(){
   if(has('lyra'))await Ly('Zweiundzwanzig... und die anderen?');
   await Br('Für die anderen hat das Holz nicht gereicht.');
   await Nar('Brann bleibt vor einem kleinen Kreuz stehen. Mit einem Messer ist ein Name hineingeritzt: „Mira“.');
+  await Nar('Um das Kreuz ist ein Kreis aus Wurzeln gelegt. Jemand hat ihn frisch geflochten.');
+  await Br('Wir waren Kreisleute, Mira und ich. Wurzeln an der Tür, Kerzen für die Ahnen. Mehr nicht. Für den Orden war das genug, um uns Brut zu nennen.');
   if(S.seal){await K('Brut. So stand es in den Berichten. Die Grenzlande waren damals verseucht. Das lernt jeder Novize.');await Br('Ja. Das lernt jeder.')}
   else{await K('Es tut mir leid, Brann.');await Br('Ich weiß, {Kleiner|Kleine}. Ich weiß.')}
   save();
@@ -907,9 +909,139 @@ async function readLandbuch(){
       if(has('brann'))await Br('Kessel steht auch drin. Ganz vorne.')}
     else await K('Weidenau. Gereinigtes Land. Wie es sein soll.');
   }else{await Nar(MEMO.landbuch.b);await K('Wochen vor dem ersten Bericht über die Seuche. Sie hatten das Land längst verteilt.')}
+  await Nar('Zwischen den Seiten steckt ein Brief mit Aurelians Siegel: „Der Alte Kreis ist harmlos. Gerade deshalb taugt er als Feind. Nennt ihn Schattenglauben, und das Volk liefert uns die Dörfer selbst aus.“');
+  if(S.seal){await addRiss('kreisbrief');if(has('cassian'))await say('Cassian','Das... das ist eine Fälschung. Muss es sein.')}
+  else await K('Sie haben den Kreis zum Feind gemacht, weil er keiner war.');
   await Nar(f.koloss?'Jetzt nach Süden, in die Dornenklamm.':'Bleibt noch Aurelians zweiter Befehl: der Kettenkoloss im Kerker der Sonnenburg.');
   save();
 }
+/* ---------- Glaubensrichtungen: Orden, Alter Kreis, Letzte Dämmerung ---------- */
+async function talkBenedikt(){
+  const f=S.flags;
+  if(f.benedikt)return say('Bruder Benedikt',S.chap>=3?'Man sagt, der Alte Kreis versteckt Kinder im Nebel. Wie Ratten.':'Das Licht ist Ordnung, Kael. Vergesst das nie.');
+  f.benedikt=1;
+  await say('Bruder Benedikt','Das Licht ist Ordnung, {Herr|Herrin} Kael. Was ordentlich ist, steht im Licht. Was sich versteckt, ist Schatten.');
+  await say('Bruder Benedikt','Darum segnen wir die Siegel. Sie zeigen uns, wer sich versteckt. Und darum reinigen wir, was verdorben ist.');
+  await say('Bruder Benedikt','Hütet Euch vor dem Schattenglauben. In den Grenzlanden beten sie noch zu Wurzeln und Ahnen. Sie nennen sich den Alten Kreis.');
+  await K('Wurzeln?');
+  await say('Bruder Benedikt','Sie sagen, Tag und Nacht gehören zusammen. Wer der Nacht einen Platz gibt, lädt die Schatten ein. So beginnt die Verderbnis.');
+  if(has('brann'))await Br('Meine Großmutter hat Wurzeln an die Tür gehängt. Gegen Fieber. Hat sie das zur Hexe gemacht?');
+  await say('Bruder Benedikt','Es hat sie zu einer Frau gemacht, die das Licht nicht verstand. Gesegnet seid Ihr, Kael.');
+  save();
+}
+async function kDaemmer(){
+  const f=S.flags;if(f.kdaem)return Nar('Das schwarze Auge an der Mauer. Die Farbe ist noch nicht ganz trocken.');
+  f.kdaem=1;
+  await Nar('An einer verkohlten Mauer prangt ein frisch gemaltes Zeichen: eine zerbrochene Sonne, in der Mitte ein schwarzes Auge.');
+  if(has('brann'))await Br('Das ist neu. Das war nicht hier, als ich klein war.');
+  await Nar('Darunter liegt ein Amulett aus schwarzem Glas, daneben ein Zettel: „Die Letzte Dämmerung kommt. Wer die Sonne hasst, ruft uns.“');
+  if(has('cassian'))await say('Cassian','Dämmerkultisten. Sie rufen die echten Schatten. Verbrennt das Ding, Kael.');
+  const r=await ask('Das schwarze Amulett liegt kalt in Kaels Hand.',['Verbrennen','Einstecken']);
+  if(r===0){addRuf('ruf_orden',1);await Nar('Das Glas zerspringt im Feuer. Irgendwo in den Ruinen schreit jemand auf.')}
+  else{addRuf('kontakt_daemmerung',1);f.daemAuge=1;await Nar('Kael steckt das Amulett ein. Es ist schwerer, als es aussieht.');if(has('lyra'))await Ly('Kael... wozu?')}
+  await Nar('Schritte zwischen den Mauern. Gestalten in violetten Kutten kommen näher.');
+  save();
+}
+async function talkHedda(){
+  const f=S.flags;
+  if(f.hedda)return say('Mutter Hedda',f.kreisHilfe?'Die Kinder schlafen wieder ruhig. Das Licht hat sie diesmal übersehen.':'Geh in Frieden, Kael. Oder geh einfach.');
+  f.hedda=1;
+  await Nar('Zwischen den Kräutern steht eine alte Frau. Um ihren Hals hängt ein Kreis aus geflochtenen Wurzeln.');
+  if(S.seal)await Nar('Das Siegel flackert, aber es zeigt keinen Schatten. Nur Nebel, wo ihr Gesicht sein sollte.');
+  await say('Mutter Hedda','Ein Ritter mit Siegel. Keine Sorge, ich habe mir Wurzelsaft auf die Haut gerieben. Dein Ding sieht mich nicht richtig.');
+  await say('Mutter Hedda','Ich bin Hedda. Ich hüte den Garten für den Alten Kreis. Tag und Nacht gehören zusammen, wie Wurzel und Blatt. Mehr glauben wir nicht.');
+  await say('Mutter Hedda','Der Orden nennt uns Schattenglauben. Die Dämmerkultisten nennen uns Feiglinge. Wir pflanzen einfach weiter.');
+  if(has('cassian'))await say('Cassian','Ketzerin. Kael, der Befehl ist klar. Wer zum Kreis gehört, wird dem Orden gemeldet.');
+  if(has('brann'))await Br('Meine Großmutter hätte sie gemocht.');
+  await say('Mutter Hedda','Im Garten verstecken sich Kinder. Aus Weidenau, aus dem Nebelwald. Ich bitte dich nicht um Hilfe. Ich bitte dich nur, nicht hinzusehen.');
+  const r=await ask('Hedda wartet.',['Schweigen und ihr Tränke dalassen','Sie dem Orden melden']);
+  if(r===0){f.kreisHilfe=1;addRuf('ruf_kreis',1);addRuf('ruf_orden',-1);S.items.trank=Math.max(0,(S.items.trank||0)-2);
+    await say('Mutter Hedda','Zwei Tränke. Das reicht für eine Nacht Fieber. Danke, Kael.');
+    if(has('cassian')){await say('Cassian','Kael! Das ist gegen jeden Befehl.');await K('Dann vergiss, dass du es gesehen hast.');await say('Cassian','...Ich versuche es.')}
+    await Nar('Die Quelle am Teich gehört jetzt auch euch. Der Wurzelhändler verkauft euch Kräuter.')}
+  else{f.kreisVerrat=1;addRuf('ruf_orden',1);addRuf('ruf_kreis',-1);
+    await say('Mutter Hedda','Natürlich. Ich hätte es wissen müssen.');
+    if(has('cassian'))await say('Cassian','Richtig so, Kael. Der Orden wird sich um sie kümmern.');
+    await Nar('Als ihr euch umdreht, ist Hedda im Nebel verschwunden.')}
+  save();
+}
+async function kreisQuelle(){
+  if(!S.flags.kreisHilfe)return Nar('Ein kleiner Teich, klar wie Glas. An den Wurzeln hängen Bänder.');
+  for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;delete m.sts}sfx('heal');
+  await Nar('Ihr trinkt aus der Quelle des Alten Kreises. Alle Wunden schließen sich.');save();
+}
+async function inqAmbush(){
+  await Nar('Rote Kutten auf dem Weg. Die Inquisition des Ordens versperrt euch den Weg.');
+  await say('Inquisitor',S.flags.kreisHilfe?'Ihr habt dem Schattenglauben geholfen, Kael. Man hat es gesehen.':'Euer Ruf eilt Euch voraus, Kael. Kein guter.');
+  if(has('cassian'))await say('Cassian','Das muss ein Irrtum sein! Kael ist {ein Ritter|eine Ritterin} des Lichts!');
+  const res=await battle(['inquis','ritter','inquis'],{intro:'Die Inquisition greift an!'});
+  if(res==='win'){S.flags.inqW=(S.flags.inqW||0)+1;save()}
+}
+
+/* ---------- mehr Leute der drei Glaubensrichtungen ---------- */
+async function talkNovizin(){
+  const o=ruf('ruf_orden');
+  if(S.flags.route)return say('Novizin Clara','Geht weg. Bitte. Ich bete für Euch, aber geht weg.');
+  if(o>=2)return say('Novizin Clara','Man erzählt sich, Ihr hättet den Schattenglauben bis in den Nebel verfolgt. Ich möchte einmal so mutig sein wie Ihr, Kael.');
+  if(o<0)return say('Novizin Clara','Bruder Benedikt sagt, ich soll nicht mit Euch reden. Er sagt, Euer Siegel riecht nach Wurzeln.');
+  await say('Novizin Clara','Ich lerne gerade die zwölf Sonnengebete. Das schwerste ist das letzte: „Was das Licht nicht sieht, soll nicht sein.“');
+  if(S.chap>=2&&has('lyra'))await Ly('Und was ist mit allem, was das Licht nur nicht sehen will?');
+  if(!S.flags.clara){S.flags.clara=1;await say('Novizin Clara','Nehmt diesen Tee. Gesegnet am Morgen, er hilft gegen dunkle Gedanken.');S.items.tee=(S.items.tee||0)+1;toast('Tee erhalten');save()}
+}
+async function talkWaescherin(){
+  const k=ruf('ruf_kreis');
+  if(k<0)return say('Wäscherin Ute','Ich wasche nur. Ich habe nichts gesehen. Ich weiß nichts.');
+  if(!S.flags.ute){S.flags.ute=1;
+    await say('Wäscherin Ute','Ihr seht mich so an, {Herr|Herrin} Ritter. Wegen dem Band an meinem Handgelenk? Das ist nur Wurzelgarn. Gegen Gicht.');
+    if(has('cassian'))await say('Cassian','Wurzelgarn ist ein Zeichen des Alten Kreises. Das wisst Ihr genau.');
+    await say('Wäscherin Ute','Meine Mutter trug es, ihre Mutter auch. Damals hieß das noch nicht Schattenglauben. Damals hieß das Oma.');
+    save();return}
+  await say('Wäscherin Ute',S.flags.kreisHilfe?'Hedda hat von Euch erzählt. Ein Ritter, der wegsieht. Ihr glaubt nicht, wie selten das ist.':'Im Nebelwald gibt es einen Garten. Mehr sage ich nicht.');
+}
+async function talkPrediger(){
+  const f=S.flags;
+  await Nar('In einer dunklen Gasse steht eine Gestalt in schwarz-violetter Kutte. Auf ihrer Brust glimmt ein rotes Auge.');
+  if(!f.predig){f.predig=1;
+    await say('Dämmerprediger','Ritter des Lichts. Endlich. Ich warte jede Nacht auf einen wie Euch.');
+    await say('Dämmerprediger','Der Orden sagt, die Schatten gehen jetzt am Tag. Lüge. Die echten Schatten gehören der Nacht. Und die Nacht gehört uns.');
+    await say('Dämmerprediger','Der Kreis will Frieden mit ihr. Wir wollen, dass sie die Sonne frisst. Sie hat lange genug gebrannt.');
+    if(has('cassian'))await say('Cassian','Kael, das ist der Anführer dieser Kultisten! Wir müssen ihn fassen!')}
+  const r=await ask('Der Prediger hält Kael eine schwarze Hand hin.',['Zuhören','Ihn angreifen','Gehen']);
+  if(r===0){addRuf('kontakt_daemmerung',1);
+    await say('Dämmerprediger','Euer Siegel hat Risse. Ich sehe es. Wenn es bricht, kommt zu uns. Wir zeigen Euch, was wirklich in der Dunkelheit wartet.');
+    if(has('lyra'))await Ly('Kael. Das gefällt mir nicht. Gar nicht.');save()}
+  else if(r===1){
+    await say('Dämmerprediger','Wie schade. Kinder der Nacht, zu mir!');
+    const res=await battle(['kultist','kultistin','kultist'],{intro:'Die Letzte Dämmerung greift an!'});
+    if(res==='win'){addRuf('ruf_orden',1);await Nar('Als die Kultisten fallen, ist der Prediger fort. Nur ein Geruch nach verbranntem Glas bleibt.');save()}}
+}
+async function talkKnappe(){
+  if(S.flags.route)return say('Knappe Tobi','Halt! Ich... ich darf Euch nicht durchlassen. Bitte zwingt mich nicht.');
+  await say('Knappe Tobi',has('cassian')?'Hauptmann Cassian! Und {Herr|Herrin} Kael! Wenn ich groß bin, reite ich mit Euch.':'Wenn ich Ritter bin, bekomme ich auch ein Siegel. Dann sehe ich jeden Schatten!');
+  if(has('cassian')&&!S.flags.tobi){S.flags.tobi=1;await say('Cassian','Pass auf die Wachen auf, Tobi. Und lerne erst mal, den Speer richtig zu halten.');save()}
+}
+async function talkWitwe(){
+  if(!S.flags.gesa){S.flags.gesa=1;
+    await say('Witwe Gesa','Mein Haus ist leer. Die Neuen sagen, es gehört jetzt ihnen. Ich darf im Stall schlafen.');
+    await say('Witwe Gesa','Seht Ihr das Zeichen über der Tür? Den Wurzelkreis? Mein Mann hat ihn geschnitzt. Die Ordensleute wollen ihn abschlagen.');
+    if(S.seal)await Nar('Das Siegel zeigt nichts. Sie ist einfach eine alte Frau.');
+    const r=await ask('Was sagt Kael?',['Das Zeichen bleibt','Der Orden hat recht']);
+    if(r===0){addRuf('ruf_kreis',1);await say('Witwe Gesa','Danke. Es ist nur Holz. Aber es ist sein Holz.')}
+    else{addRuf('ruf_orden',1);await say('Witwe Gesa','Natürlich. Ihr tragt ja ihre Sonne.')}
+    save();return}
+  await say('Witwe Gesa','Der Stall ist warm. Mehr kann man nicht verlangen, sagen sie.');
+}
+async function talkFischer(){
+  await say('Alter Fischer','Früher hat man in der Bucht zur Flut gebetet und zur Ebbe. Beides. Jetzt nur noch zur Sonne. Die Fische merken keinen Unterschied.');
+  if(ruf('kontakt_daemmerung')>0)await say('Alter Fischer','Ihr riecht nach schwarzem Glas, Ritter. Haltet Euch von der Dämmerung fern. Die rufen Dinge, die nicht gehen, wenn man sie wegschickt.');
+  else if(ruf('ruf_kreis')>0)await say('Alter Fischer','Ihr tragt ein bisschen Erde an den Stiefeln. Gut so.');
+}
+async function talkKapuze(){
+  await say('Kapuzengestalt','Schöne Nacht, nicht wahr? Die echten Schatten sind wach. Habt Ihr sie gesehen? Sie sind nicht wie die, die Ihr tötet.');
+  if(ruf('kontakt_daemmerung')>=1)await say('Kapuzengestalt','Der Prediger wartet in Aurenhall. In der Gasse, wenn es dunkel ist.');
+  else await say('Kapuzengestalt','Fragt in Aurenhall nach der Dämmerung. Nachts.');
+}
+
 async function bossHirte(){
   const f0=S.flags;
   if(!(f0.f1&&f0.f2&&f0.f3)){
@@ -1127,6 +1259,8 @@ async function bossMagnus(){
   await say('Feldherr Magnus','Ein Ritter des Königs hat keine Kinder. Nur Erben. Ich habe dich zum Orden gegeben, damit du stark wirst.');
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
   else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');
+  if(ruf('ruf_kreis')>=1){await Nar('Am Rand der Halle stehen Leute in grünen und braunen Mänteln. Der Alte Kreis ist gekommen.');await say('Mutter Hedda','Diesmal sehen wir nicht weg, Kael. Wir auch nicht.')}
+  if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Gestalt in violetter Kutte.');await say('Dämmerprediger','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
   await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
   await battle(['magnus','kritter'],{boss:1,music:'final',intro:'Feldherr Magnus zieht sein Schwert!'});
@@ -1137,7 +1271,9 @@ async function bossMagnus(){
 }
 // Ende „Der Wandel“: nur wer alle Risse gefunden und mindestens einmal den unbequemen Weg gewählt hat
 const WANDEL_RISSE=RISS_N;
-const wandelOk=()=>riss()>=WANDEL_RISSE&&(S.flags.bericht1===2||S.flags.boot===2);
+// Schwellenwerte für die Glaubensrichtungen in den Enden
+const BEWAHREN_ORDEN=3,ZERBRECHEN_DAEMMERUNG=2,WANDEL_KREIS=2;
+const wandelOk=()=>riss()>=WANDEL_RISSE&&(ruf('ruf_kreis')>=WANDEL_KREIS||S.flags.bericht1===2||S.flags.boot===2);
 async function endingW(){
   await Nar('Kael legt die Hand auf das gesprungene Siegel. Es ist noch warm.');
   await K('Es hat gezeigt, was man ihm befohlen hat. Dann befehle ich ihm jetzt etwas anderes.');
@@ -1154,6 +1290,7 @@ async function endingW(){
   if(S.flags.cassianTreue===2)await Nar('Cassian trug das erste neue Siegel. Er sagt, es tue weh. Er nimmt es trotzdem nicht ab.');
   if(S.flags.magnus)await Nar('Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
+  if(ruf('ruf_kreis')>=WANDEL_KREIS)await Nar('Mutter Hedda flocht um jedes neue Siegel einen Kreis aus Wurzeln. Tag und Nacht, sagte sie. Nicht das eine ohne das andere.');
   await Nar('Kael schlief nie wieder eine Nacht durch. {Er|Sie} sagt, das sei gerecht.');
   await endCard('Ende · Der Wandel','Kael zerbrach das Siegel nicht. {Er|Sie} lehrte es, die Wahrheit zu zeigen.\nDer Preis war, sie nie wieder zu vergessen.','Danke fürs Spielen.','wandel');
 }
@@ -1172,6 +1309,7 @@ async function endingC(){
   if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
   await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
+  if(ruf('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
   if(S.flags.magnus)await Nar('Magnus legte sein Amt nieder. Man sagt, er besuche jeden Herbst Weidenau und spreche mit niemandem.');
   if(S.flags.cassianTreue===2)await Nar('Cassian blieb an Kaels Seite. Er trägt keinen Rang mehr, nur noch seinen Namen.');
   else if(S.flags.cassian)await Nar('Cassian verließ die Garde. Er schrieb Kael einen Brief, den er nie abschickte.');
@@ -1293,7 +1431,7 @@ async function finale(){
 const CASSIAN_RISSE=7;
 async function cassianEntscheidet(rc){
   if(!has('cassian'))return;
-  if(rc>=CASSIAN_RISSE){S.flags.cassianTreue=2;
+  if(rc+ruf('ruf_kreis')*2>=CASSIAN_RISSE){S.flags.cassianTreue=2;
     await say('Cassian','Kael... ich habe auch Risse gesehen. In meinem Siegel. Ich habe sie nie erwähnt.');
     await say('Cassian','Ich habe gesagt, mein Eid gilt Euch. Dann gilt er auch jetzt.');
     await Nar('Cassian legt sein Siegel neben Kaels in den Staub.')}
@@ -1322,6 +1460,7 @@ async function endingA(){
   await Br('Nichts. Feier schön.');
   await say('Feldherr Magnus','Gut gemacht, Kael. Du trägst es, wie ich es getragen habe. Mein Kind.');
   if(has('cassian'))await Nar('Am selben Abend schlug König Severus Hauptmann Cassian zum Ritter. Er sah dabei nur Kael an.');
+  if(ruf('ruf_orden')>=BEWAHREN_ORDEN)await Nar('Im Winter zog Kael gegen den Alten Kreis und die Letzte Dämmerung. Danach gab es in den Grenzlanden keine Wurzeln mehr an den Türen.');
   await K('Das Licht hat gesiegt.');
   const rc=riss();
   if(rc>=RISS_N)await Nar('Das Siegel war voller Risse. {Er|Sie} hätte es abnehmen können. {Er|Sie} wollte es nicht.');
@@ -1599,7 +1738,8 @@ function sealIcon(c,n,st){
 function sealBox(){
   if(!S)return null;const st=SEAL_STATE(),n=Math.min(riss(),RISS_N);
   const t=st===2?gT('Gebrochen'):st===1?gT(`Risse ${n}/${RISS_N}`):gT('Unversehrt');
-  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}</span>`);
+  const rf=Object.keys(RUF).map(k=>`<i title="${esc(gT(RUF[k][1]))}"><img class="sym" src="${symURL(RUF[k][0])}" alt="">${ruf(k)}</i>`).join('');
+  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}<em class="ruf">${rf}</em></span>`);
   sealIcon(d.querySelector('canvas'),n,st);return d;
 }
 function goalBox(){

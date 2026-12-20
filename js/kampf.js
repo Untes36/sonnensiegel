@@ -620,6 +620,8 @@ async function enemyTurn(e){
       for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
     if((e.ph||1)>=3&&r<.72){note(`${nm}: Urfeuer!`);await castE(e,'#ffd060');await fxOrb(eC(e),pC(t),'#ffb040',380,8);const[x,y]=pC(t);fxPillar(x,y+10,'#ff8a40',18);shake(9,500);hurt(t,magi(e,t,2.2),0,{el:'feuer',heavy:1});await sleep(450);quiet();return ko()}
   }
+  if(sk==='dammruf'&&r<.28&&B.en.filter(x=>x.hp>0).length<4){
+    note(`${nm} ruft die Nacht!`);await castE(e,'#d02040');const n=mkEnemy(pick(['schatten','schatten','schattenhund']),B.en.length%4,4);B.en.push(n);bes(n.id).s=1;const[x,y]=eC(n);burst(x,y,24,['#1e1830','#5a4a90','#d02040'],{vmax:90});updPanel();await sleep(500);quiet();return}
   if(sk==='magnus'){
     if(r<.28){note(`${nm}: Feldherrnhieb!`);const{d}=phys(e,t,1.9);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#ffe07a',true);shake(8,420);hurt(t,d,0,{heavy:1})},{jump:8});quiet();return ko()}
     if(r<.46){note(`${nm}: Siegelglut!`);await castE(e,'#ffd060');for(const m of alivePa()){const[x,y]=pC(m);fxPillar(x,y+10,'#ffe07a',10);hurt(m,magi(e,m,.8),0,{el:'licht'});if(Math.random()<.25)addSt(m,'blind',2,0)}await sleep(450);quiet();
