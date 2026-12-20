@@ -145,6 +145,7 @@ const PFACE={
  ivette:{eye:'round',iris:'#6a84b0',hs:'bob',ey:28,ex:7,fem:1},
  morla:{eye:'sly',iris:'#9a5ad8',hs:'witch',ey:28,ex:7,fem:1,smirk:1,mole:1},
  sigrun:{eye:'sharp',iris:'#8ab8d0',hs:'nordic',ey:28,ex:7,fem:1,jaw:1,nscar:1},
+ magnus:{eye:'sharp',iris:'#3f6fd8',hs:'short',ey:29,ex:7,jaw:2,old:1},
  cassian:{eye:'round',iris:'#5a7ab0',hs:'short',ey:28,ex:7},
  // Nebenfiguren
  aurel:{eye:'small',iris:'#8a9ab8',hs:'thin',ey:29,ex:7,jaw:1,old:1},
@@ -351,7 +352,7 @@ function exprOf(t){
   if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
   return'neutral';
 }
-const PORT={'Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={'Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};

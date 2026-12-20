@@ -7,6 +7,7 @@ const LK={
  lyra:{pid:'lyra',hair:'#c8452f',hs:'braid',fem:1,skin:'#f3d0ae',legs:'#e8e2d0',boots:'#7a5a3a'},
  ivette:{pid:'ivette',hair:'#2a1e1a',hs:'long',fem:1,skin:'#f3d6b8',legs:'#f0ece0',boots:'#8a7a5a'},
  cassian:{pid:'cassian',hair:'#4a2e1c',hs:'short',skin:'#f0caa4',cape:'#8a1a2a',legs:'#4a3a40',boots:'#2a1e16'},
+ magnus:{hair:'#cbbd94',hs:'back',beard:'#b4a47c',skin:'#e8bf98',a:{t:'platte',c:'#e8dcb8',tab:'#8a1a2a',trim:'#e0a92c'},w:{t:'lang',c:'#dfe6ee'},cape:'#8a1a2a',legs:'#4a3a40'},
  koenigsritter:{hair:'#6a4a2a',hs:'short',skin:'#f0c8a0',a:{t:'platte',c:'#c8ccd8',tab:'#8a1a2a',trim:'#e0a92c'},h:{t:'helm',c:'#d8c070'},w:{t:'schwert',c:'#cfd6e0'},cape:'#8a1a2a',legs:'#4a3a40'},
  sigrun:{pid:'sigrun',hair:'#e8e0c8',hs:'long',fem:1,skin:'#e0b088',cape:'#6a3a2a',legs:'#4a3a30',boots:'#2a1e16'},
  oda:{hair:'#d8d8d8',hs:'long',fem:1,skin:'#ecc8a8',a:{t:'robe',c:'#f0ece0',trim:'#6a8ac8',sash:'#6a8ac8'},h:{t:'kapuze',c:'#e8e4d8'},w:{t:'stock'}},

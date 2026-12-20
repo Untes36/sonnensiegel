@@ -41,6 +41,7 @@ async function talkAurel(){
   if(!S.flags.ch3){
     if(!S.flags.bericht){S.flags.bericht=1;
       await say('Aurelian','Weidenau ist rein? Gut gemacht. Jedes gesäuberte Haus ist ein Haus für einen Gläubigen.');
+      await berichtWahl();
       await say('Aurelian','Doch die Brut ist geflohen. Zur Küste, in die Berge, ins Moor. Wo sie sich sammelt, keimt die Seuche neu.');
       await say('Aurelian','Säubere zwei dieser Gebiete: die Möwenbucht, den Bergpass oder das Irrmoor. Danach der Nebelwald im Norden.');
       if(has('brann')&&!S.flags.kessel){await Br('Kessel liegt auf dem Weg. Südlich vom Grenzweg.');await Br('Ich will da einmal hin, {Kleiner|Kleine}. Nur einmal. Kommst du mit?');await K('Natürlich, Brann.')}
@@ -131,7 +132,31 @@ async function bossHauke(){
   if(S.seal){await sealGlimpse('kapitaen','Ein alter Mann treibt im Hafenwasser. Draußen ein Boot voller Kinder.');await K('Nein. Das Siegel irrt nicht.')}
   if(has('lyra'))await Ly(S.seal?'Das Boot... es ist entkommen.':'Sie haben es geschafft. Wenigstens die.');
   S.items.feder=(S.items.feder||0)+2;await Nar('Gefunden: Phönixfeder ×2');
+  await bootWahl();
   save();
+}
+/* ---------- Entscheidungen in Kapitel 2: bequem oder unbequem ---------- */
+async function berichtWahl(){
+  if(S.flags.bericht1!=null)return;
+  await say('Aurelian','Unterschreib deinen Bericht. Ich habe ihn schon aufgesetzt: „Weidenau: keine Überlebenden. Land frei zur Ansiedlung.“');
+  await K('Der König liest diese Berichte?');
+  await say('Aurelian','...Der König liest alles. Unterschreib.');
+  const r=await ask('Der Bericht liegt vor Kael. Die Feder ist schon getaucht.',['Unterschreiben','„Die Bewohner sind geflohen“ dazuschreiben']);
+  if(r===0){S.flags.bericht1=1;S.gold+=150;await say('Aurelian','So spricht {ein treuer Ritter|eine treue Ritterin}. Nimm das. Der Orden vergisst seine Getreuen nicht.');await Nar('Erhalten: 150 Gold.');
+    if(has('cassian'))await say('Cassian','Recht so. Wer flieht, ist schuldig. Das weiß jedes Kind.')}
+  else{S.flags.bericht1=2;await say('Aurelian','Geflohen. Du schreibst „geflohen“ in einen Bericht an den König?');await say('Aurelian','Dann ohne Lohn. Ich hoffe, das Siegel sieht klarer als du.');
+    if(has('brann'))await Br('Hm. Hätte ich nicht gedacht.');await addRiss('bericht')}
+}
+async function bootWahl(){
+  if(S.flags.boot!=null||!S.seal)return;
+  await Nar('Am Steg wartet eine Ordenspatrouille mit einem schnellen Kutter. Draußen wird das Segel des letzten Boots kleiner.');
+  await say('Ordensritter','{Herr|Herrin} Kael! Habt Ihr gesehen, wohin es fährt? Wir holen es ein, wenn Ihr es uns sagt.');
+  const r=await ask('Das Boot ist noch zu sehen.',['Der Patrouille die Richtung zeigen','Schweigen']);
+  if(r===0){S.flags.boot=1;S.gold+=120;await say('Ordensritter','Nach Süden, zu den Inseln. Danke! Der Orden zahlt für jeden Fang.');await Nar('Erhalten: 120 Gold.');
+    if(has('cassian'))await say('Cassian','Gut gemacht, Kael. Keiner entkommt dem Licht.')}
+  else{S.flags.boot=2;await K('Ich habe nichts gesehen.');await say('Ordensritter','Nichts? Wie Ihr meint. Dann ist es verloren.');
+    if(has('cassian'))await say('Cassian','Kael? Ihr habt doch... Nein. Ihr werdet Eure Gründe haben.');
+    if(has('lyra'))await Ly('Danke.');await addRiss('boot')}
 }
 async function talkKind(){
   await say('Junge',S.chap<3?'Wenn ich groß bin, krieg ich auch ein Siegel! Dann seh ich auch die Dämonen!':'Stimmt es, dass Dämonen wie Menschen weinen können? Meine Schwester sagt das.');
@@ -981,6 +1006,9 @@ async function brannStory(){
   await Br('Ja. Sicher. Das weiß jeder.');
   await Br('Später hab ich für den Orden gekämpft. Für Sold. Und das Siegel hab ich am ersten Abend verkauft.');
   await Br('Ich will sehen, wen ich erschlag. Das bin ich Mira schuldig.');
+  if(S.flags.boot===1)await Br('Das Boot in der Möwenbucht... Der Kutter hat es eingeholt. Hab es im Hafen gehört. Kinder waren drauf, sagen die Fischer.');
+  if(S.flags.boot===2)await Br('Das Boot in der Bucht. Du hast geschwiegen. Ich hab es gesehen. Vielleicht bist du noch nicht ganz verloren.');
+  if(S.flags.bericht1===2)await Br('Und dein Bericht. „Geflohen.“ Aurelian hat geschäumt. Die halbe Burg redet davon.');
   await Nar('Brann legt ein kleines Holzamulett auf den Tisch.');
   await Br('Behalt das. Vielleicht siehst du irgendwann, was draufsteht.');
   addMemo('amulett');
@@ -1080,7 +1108,25 @@ async function bossAurelian(){
   await say('Aurelian','Du enttäuschst mich. Dann richte ich dich selbst.');
   await battle(['aurelian'],{boss:1,music:'final',intro:'Aurelian erhebt den Sonnenstab!'});
   S.flags.aurelBoss=1;
+  await bossMagnus();
   await endingC();
+}
+async function bossMagnus(){
+  await Nar('Schwere Schritte auf dem Marmor. Rot und Gold füllen das Portal: die Garde des Königs.');
+  await say('Feldherr Magnus','Aurelian am Boden. Und das Siegel... abgelegt. Ich hätte es wissen müssen.');
+  await K('Wer bist du?');
+  await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
+  await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
+  await say('Feldherr Magnus','Ein Ritter des Königs hat keine Kinder. Nur Erben. Ich habe dich zum Orden gegeben, damit du stark wirst.');
+  if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
+  else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');
+  await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
+  await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
+  await battle(['magnus','kritter'],{boss:1,music:'final',intro:'Feldherr Magnus zieht sein Schwert!'});
+  S.flags.magnus=1;
+  await Nar('Magnus sinkt auf ein Knie. Sein Schwert klirrt auf den Marmor.');
+  await say('Feldherr Magnus','Zwanzig Jahre... und ich habe nie hingesehen. Du schon.');
+  if(S.flags.cassianTreue===0){await say('Cassian','Ich... kann das nicht mehr.');await Nar('Cassian lässt seinen Speer fallen und nimmt sein Siegel ab. Lange starrt er auf die Gesichter der Garde.')}
 }
 async function endingC(){
   await Nar('Aurelian sinkt vor dem Altar auf die Knie. Das große Siegel liegt zersplittert auf dem Marmor.');
@@ -1097,6 +1143,10 @@ async function endingC(){
   if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
   await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
+  if(S.flags.magnus)await Nar('Magnus legte sein Amt nieder. Man sagt, er besuche jeden Herbst Weidenau und spreche mit niemandem.');
+  if(S.flags.cassianTreue===2)await Nar('Cassian blieb an Kaels Seite. Er trägt keinen Rang mehr, nur noch seinen Namen.');
+  else if(S.flags.cassian)await Nar('Cassian verließ die Garde. Er schrieb Kael einen Brief, den er nie abschickte.');
+  if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
   await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.','urteil');
 }
 /* ---------- Echte Schatten der Nacht ---------- */
@@ -1210,6 +1260,22 @@ async function finale(){
   const r=await ask('Kael kann es jetzt abnehmen.',['Das Siegel abnehmen','Das Licht irrt nicht']);
   if(r===0)await endingB();else await endingA();
 }
+// Ab so vielen Rissen bleibt Cassian bei Kael, wenn das Siegel fällt
+const CASSIAN_RISSE=4;
+async function cassianEntscheidet(rc){
+  if(!has('cassian'))return;
+  if(rc>=CASSIAN_RISSE){S.flags.cassianTreue=2;
+    await say('Cassian','Kael... ich habe auch Risse gesehen. In meinem Siegel. Ich habe sie nie erwähnt.');
+    await say('Cassian','Ich habe gesagt, mein Eid gilt Euch. Dann gilt er auch jetzt.');
+    await Nar('Cassian legt sein Siegel neben Kaels in den Staub.')}
+  else{S.flags.cassianTreue=0;
+    await say('Cassian','Nein. Nein, Kael. Das ist die Höhle, das ist ein Zauber. Setzt es wieder auf!');
+    await K('Sieh doch hin, Cassian. Es sind Kinder.');
+    await say('Cassian','Ich sehe, was das Licht mir zeigt. Ihr habt mir beigebracht, ihm zu trauen.');
+    await say('Cassian','Ich reite zu Feldherr Magnus. Er wird wissen, was zu tun ist. Verzeiht mir.');
+    S.cassianM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='cassian')));S.party=S.party.filter(m=>m.id!=='cassian');
+    await Nar('Cassian geht, ohne sich umzudrehen.')}
+}
 async function endingA(){
   await K('Das Licht irrt nicht.');
   await fadeTo(1,900);mode='black';await fadeTo(0,10);
@@ -1225,6 +1291,8 @@ async function endingA(){
   await Br('Angenehm, mit dir zu arbeiten, {Kleiner|Kleine}. Mein Siegel hab ich übrigens am ersten Abend verkauft.');
   await K('...Was?');
   await Br('Nichts. Feier schön.');
+  await say('Feldherr Magnus','Gut gemacht, Kael. Du trägst es, wie ich es getragen habe. Mein Kind.');
+  if(has('cassian'))await Nar('Am selben Abend schlug König Severus Hauptmann Cassian zum Ritter. Er sah dabei nur Kael an.');
   await K('Das Licht hat gesiegt.');
   const rc=riss();
   if(rc>=RISS_N)await Nar('Das Siegel war voller Risse. {Er|Sie} hätte es abnehmen können. {Er|Sie} wollte es nicht.');
@@ -1236,6 +1304,7 @@ async function endingB(){
   S.seal=false;S.flags.endB=1;
   await fadeTo(1,120);sfx('lvl');await sleep(500);await fadeTo(0,1400);
   await Nar('Das warme Licht verlischt. Und mit ihm die Schatten.');
+  const rcC=riss();
   await K('...Kinder.');
   await Br('Na endlich.');
   await K('Du... du wusstest es?');
@@ -1252,6 +1321,7 @@ async function endingB(){
    if(rc>=9)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
    else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
+  await cassianEntscheidet(rcC);
   await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
   await Nar('Am Ausgang wirst du wählen: über die Berge fliehen – oder nach Aurenhall gehen und Aurelian zur Rede stellen.');
   save();

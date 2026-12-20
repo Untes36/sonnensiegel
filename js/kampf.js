@@ -20,7 +20,7 @@ function mkEnemy(id,i,n){
 }
 // Bis zu vier Helden kämpfen
 const FIGHTERS=4;
-function pPos(i){const n=B.pa.length;return[(n===4?228:234)+i*12,(n===1?70:n===2?56:n===4?38:48)+i*(n===2?40:n===4?28:32)]}
+function pPos(i){const n=B.pa.length;return[(n===4?228:234)+i*12,(n===1?70:n===2?56:n===4?52:48)+i*(n===2?40:n===4?26:32)]}
 function bmsg(t,ms=1000){t=gT(t);
   if(!B)return Promise.resolve();
   B.msgEl.textContent=t;B.msgEl.style.visibility='visible';
@@ -613,6 +613,11 @@ async function enemyTurn(e){
     if(r<.6){note(`${nm}: Flügelsturm!`);await castE(e,'#d0d0e0');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#ffffff','#d0d0e0'],{vmax:90});hurt(m,phys(e,m,.6).d,0);if(Math.random()<.4)addSt(m,'blind',2,0)}await sleep(450);quiet();
       for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
     if((e.ph||1)>=3&&r<.72){note(`${nm}: Urfeuer!`);await castE(e,'#ffd060');await fxOrb(eC(e),pC(t),'#ffb040',380,8);const[x,y]=pC(t);fxPillar(x,y+10,'#ff8a40',18);shake(9,500);hurt(t,magi(e,t,2.2),0,{el:'feuer',heavy:1});await sleep(450);quiet();return ko()}
+  }
+  if(sk==='magnus'){
+    if(r<.28){note(`${nm}: Feldherrnhieb!`);const{d}=phys(e,t,1.9);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#ffe07a',true);shake(8,420);hurt(t,d,0,{heavy:1})},{jump:8});quiet();return ko()}
+    if(r<.46){note(`${nm}: Siegelglut!`);await castE(e,'#ffd060');for(const m of alivePa()){const[x,y]=pC(m);fxPillar(x,y+10,'#ffe07a',10);hurt(m,magi(e,m,.8),0,{el:'licht'});if(Math.random()<.25)addSt(m,'blind',2,0)}await sleep(450);quiet();
+      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
   }
   if(sk==='reiter'){
     if(r<.3){note(`${nm}: Lanzenansturm!`);const{d}=phys(e,t,1.7);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#d8f4ff',true);shake(7,380);hurt(t,d,0,{heavy:1})},{jump:10});quiet();return ko()}
