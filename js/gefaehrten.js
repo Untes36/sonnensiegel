@@ -73,8 +73,133 @@ TB.splice(2,0,{k:'wolf',w:f=>f.wolf&&f.intro,n:'Nox',t:[
   'Nox ist mit mir aufgebrochen. Ich frage mich, ob er mehr sieht als ich. Tiere tragen kein Siegel.'],
   r:'Er hat die Schatten nie angeknurrt. Kein einziges Mal.'});
 
+/* ---------- Serana, die Diebin ----------
+   Schulterlanges rotes Haar, blaue Augen. Sie gehört keiner Seite an und lobt jede, solange es sich lohnt.
+   Trifft Kael ab Kapitel 2 in Aurenhall. Zu Beginn von Kapitel 4 geht sie mit einem Teil des Goldes,
+   wenn Kael ihr nicht nah genug gekommen ist (weniger als 2 Gespräche am Feuer). */
+const SERANA_BLEIBT=2;
+const Se=t=>say('Serana',t);
+function seranaDa(){const f=S.flags;return S.chap>=2&&f.bericht&&!f.serana&&!f.seranaWeg&&!f.route&&!f.endB&&!has('serana')}
+function seranaEnts(){return S.map==='stadt'&&seranaDa()?[{id:'serana',x:22,y:11,lk:lookOf(mkMember('serana')),talk:seranaTreffen}]:[]}
+async function seranaTreffen(){
+  const f=S.flags;
+  if(f.seranaNein){await Se('Na, Siegelträger? Habt Ihr es Euch überlegt? Mein Angebot steht. Noch.');}
+  else{
+    await Nar('Eine junge Frau mit rotem Haar stößt im Gedränge gegen Kael. Einen Herzschlag später fehlt der Geldbeutel.');
+    await K('He! Bleib stehen!');
+    await Nar('Sie bleibt tatsächlich stehen. Sie lächelt, als hätte sie darauf gewartet.');
+    await Se('Ruhig, Siegelträger. Ich wollte nur sehen, ob Ihr es merkt. Ihr merkt es. Das ist selten bei Ordensleuten.');
+    await Nar('Sie wirft Kael den Beutel zu.');
+    const gd=Math.min(S.gold,10);S.gold-=gd;
+    if(gd)await Nar(`Es fehlen ${gd} Goldstücke.`);
+    await Se('Vorschuss. Ich bin Serana. Ich finde Dinge. Türen, Wege, Leute, die nicht gefunden werden wollen.');
+    await Se('Ihr jagt Schatten. Der Kreis jagt die Wahrheit. Die Dämmerung jagt die Nacht. Ich jage nur, was sich lohnt.');
+    if(has('cassian'))await say('Cassian','Eine Diebin? Kael, das ist unter Eurer Würde.');
+    if(has('cassian'))await Se('Euer Hauptmann ist süß. Behaltet ihn.');
+    if(has('brann'))await Br('Die gefällt mir. Ehrlicher als Aurelian ist sie allemal.');
+    await Se('Nehmt mich mit. Ich will keinen Sold. Nur einen Anteil an dem, was wir unterwegs finden.');
+  }
+  const r=await ask('Serana wartet auf eine Antwort.',['Serana mitnehmen','Sie gehen lassen'],'Serana');
+  if(r!==0){f.seranaNein=1;await Se('Schade. Ihr wisst, wo Ihr mich findet. Ich weiß es bei Euch auch.');save();return}
+  await K('Komm mit. Aber wenn du die Gruppe bestiehlst, gehst du.');
+  await Se('Abgemacht. Ich bestehle nur Leute, die es verdienen. Das entscheide ich.');
+  f.serana=1;delete f.seranaNein;joinMember('serana');save();
+}
+async function seranaBund(fac){
+  const L={orden:'Der Orden. Kluge Wahl, Kael. Wer mit dem Stärksten geht, muss nicht schnell laufen.',
+    kreis:'Der Alte Kreis. Wie mutig. Mutige leben nicht lange, aber sie haben die besseren Geschichten.',
+    daemmerung:'Die Dämmerung. Ich mag Leute, die nichts mehr zu verlieren haben. Sie zahlen am besten.'};
+  if(L[fac])await Se(L[fac]);
+  if(!S.flags.seranaB){S.flags.seranaB=1;await Se('Ich hätte die anderen beiden übrigens genauso gelobt. Nur damit Ihr es wisst.')}
+}
+async function seranaKap4(){
+  const b=(S.bond&&S.bond.serana)||0;
+  if(b>=SERANA_BLEIBT){
+    await Se('Kael. Bevor wir weitergehen, schulde ich Euch etwas. Die Wahrheit, zur Abwechslung.');
+    await Se('Ich bin wegen des Siegels gekommen. Wisst Ihr, was der König dafür zahlen würde? Oder die Dämmerung?');
+    await K('...Und jetzt?');
+    await Se('Jetzt will ich sehen, wie Eure Geschichte ausgeht. Das ist mehr wert als Gold. Sagt es keinem.');
+    S.flags.seranaBleibt=1;save();return;
+  }
+  const gd=Math.floor(S.gold*.25);
+  await Nar('Am Morgen ist Serana fort. Ihr Lager ist kalt.');
+  S.gold-=gd;S.flags.seranaWeg=1;S.party=S.party.filter(m=>m.id!=='serana');
+  await Nar(gd?`Mit ihr fehlen ${gd} Goldstücke. Unter dem Beutel liegt ein Zettel.`:'Unter Kaels Beutel liegt ein Zettel.');
+  await Se('„Mein Anteil. Ihr hättet mich besser kennenlernen sollen, Siegelträger. Vielleicht sehen wir uns. Vielleicht auf der anderen Seite.“');
+  if(has('brann'))await Br('Hab ich nicht gesagt, ehrlicher als Aurelian? Hab ich nicht gesagt, ehrlich.');
+  save();
+}
+TALKS.serana=[
+  async()=>{await Se('Wisst Ihr, was ich an Euch mag, Kael? Ihr glaubt alles, was man Euch mit genug Ernst sagt.');await K('Ich glaube an das Licht.');await Se('Eben.')},
+  async()=>{await Se('Der Orden zahlt für Schatten. Der Kreis zahlt für die Wahrheit. Die Dämmerung zahlt in Versprechen. Ich habe für alle drei gearbeitet.');
+    await K('Und wem bist du treu?');await Se('Dem, der gerade zahlt. Heute seid das Ihr. Fühlt Euch geehrt.')},
+  async()=>{await Se('Ich komme aus einem Dorf im Westen. Nicht Kessel. Ein anderes Dorf, eine andere Säuberung. Es gibt viele Kessel.');
+    await K('...Warum bist du dann bei mir?');await Se('Weil man einen Sturm am besten von innen beobachtet.')}
+];
+TB.push({k:'serana',w:f=>f.serana,n:'Serana',t:[
+  'Eine Diebin namens Serana reist jetzt mit uns. Sie hat mich bestohlen und mir den Beutel zurückgegeben. Das Licht wirkt auch durch krumme Hände.',
+  'Serana reist mit uns. Sie lobt jeden, der ihr zuhört. Ich weiß nie, ob sie mich mag oder ob ich nur gerade zahle.',
+  'Serana reist mit uns. Sie sieht mich an, als wüsste sie, wie meine Geschichte ausgeht. Ich wünschte, sie würde es mir sagen.'],
+  r:'Sie hat nach dem Siegel gesehen. Nicht nach mir.'});
+
+/* ---------- Austauschen im Kampf: Englisch ---------- */
+I18N_P.push(['{0} tritt zurück. {1} kommt herein.','{0} steps back. {1} steps in.'],['LP {0}/{1} · MP {2}/{3}','HP {0}/{1} · MP {2}/{3}'],
+  ['{0} stiehlt: {1}','{0} steals: {1}'],['{0} hat nichts mehr.','{0} has nothing left.'],['Es fehlen {0} Goldstücke.','{0} gold coins are missing.'],
+  ['Mit ihr fehlen {0} Goldstücke. Unter dem Beutel liegt ein Zettel.','{0} gold coins are gone with her. Under the purse lies a note.']);
+for(const[de,en]of I18N_P.slice(-6)){const names=[];const src=de.split(/(\{\d+\})/).map(p=>{const m=/^\{(\d+)\}$/.exec(p);if(m){names.push(m[1]);return '([\\s\\S]+?)'}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('');I18N_RX.unshift({rx:new RegExp('^'+src+'$'),names,en})}
+
 /* ---------- Englisch ---------- */
 Object.assign(I18N_D,{
+ 'Tauschen':'Swap','Wer kommt herein?':'Who steps in?','Daneben gegriffen!':'Missed the grab!','Nichts':'Nothing',
+ 'Diebesleder':'Thief\'s Leathers','Diebesdolch':'Thief\'s Dagger','Schattendolch':'Shadow Dagger','Natterzahn':'Adder\'s Fang',
+ 'Stehlen':'Steal','Blendpulver':'Blinding Powder','Hinterhalt':'Ambush','Dolchregen':'Dagger Rain','Goldener Schnitt':'Golden Cut',
+ 'Nimmt dem Gegner Gold oder einen Trank ab. Klappt nicht immer.':'Takes gold or a potion from the enemy. Doesn\'t always work.',
+ 'Wirft Staub in die Augen aller Gegner. Sie verfehlen öfter.':'Throws dust in every enemy\'s eyes. They miss more often.',
+ 'Ein Stich aus dem Schatten. Immer ein Volltreffer.':'A stab from the shadows. Always a critical hit.',
+ 'Wirft Dolche auf alle Gegner, zweimal.':'Throws daggers at every enemy, twice.',
+ 'Na, Siegelträger? Habt Ihr es Euch überlegt? Mein Angebot steht. Noch.':'Well, seal-bearer? Changed your mind? My offer stands. For now.',
+ 'Eine junge Frau mit rotem Haar stößt im Gedränge gegen Kael. Einen Herzschlag später fehlt der Geldbeutel.':'A young woman with red hair bumps into Kael in the crowd. A heartbeat later, the coin purse is gone.',
+ 'He! Bleib stehen!':'Hey! Stop right there!',
+ 'Sie bleibt tatsächlich stehen. Sie lächelt, als hätte sie darauf gewartet.':'She actually stops. She smiles, as if she had been waiting for it.',
+ 'Ruhig, Siegelträger. Ich wollte nur sehen, ob Ihr es merkt. Ihr merkt es. Das ist selten bei Ordensleuten.':'Easy, seal-bearer. I only wanted to see if you\'d notice. You did. That\'s rare among Order folk.',
+ 'Sie wirft Kael den Beutel zu.':'She tosses the purse back to Kael.','Sie wirft Kaela den Beutel zu.':'She tosses the purse back to Kaela.',
+ 'Vorschuss. Ich bin Serana. Ich finde Dinge. Türen, Wege, Leute, die nicht gefunden werden wollen.':'An advance. I\'m Serana. I find things. Doors, roads, people who don\'t want to be found.',
+ 'Ihr jagt Schatten. Der Kreis jagt die Wahrheit. Die Dämmerung jagt die Nacht. Ich jage nur, was sich lohnt.':'You hunt shadows. The Circle hunts the truth. The Dusk hunts the night. I only hunt what pays.',
+ 'Eine Diebin? Kael, das ist unter Eurer Würde.':'A thief? Kael, that\'s beneath you.','Eine Diebin? Kaela, das ist unter Eurer Würde.':'A thief? Kaela, that\'s beneath you.',
+ 'Euer Hauptmann ist süß. Behaltet ihn.':'Your captain is sweet. Keep him.',
+ 'Die gefällt mir. Ehrlicher als Aurelian ist sie allemal.':'I like her. More honest than Aurelian, that\'s for sure.',
+ 'Nehmt mich mit. Ich will keinen Sold. Nur einen Anteil an dem, was wir unterwegs finden.':'Take me along. I don\'t want wages. Just a share of what we find on the road.',
+ 'Serana wartet auf eine Antwort.':'Serana is waiting for an answer.','Serana mitnehmen':'Take Serana along','Sie gehen lassen':'Let her go',
+ 'Schade. Ihr wisst, wo Ihr mich findet. Ich weiß es bei Euch auch.':'Pity. You know where to find me. I know where to find you, too.',
+ 'Komm mit. Aber wenn du die Gruppe bestiehlst, gehst du.':'Come along. But if you steal from the group, you\'re gone.',
+ 'Abgemacht. Ich bestehle nur Leute, die es verdienen. Das entscheide ich.':'Deal. I only steal from people who deserve it. I decide who that is.',
+ 'Der Orden. Kluge Wahl, Kael. Wer mit dem Stärksten geht, muss nicht schnell laufen.':'The Order. Smart choice, Kael. Walk with the strongest and you never have to run.',
+ 'Der Orden. Kluge Wahl, Kaela. Wer mit dem Stärksten geht, muss nicht schnell laufen.':'The Order. Smart choice, Kaela. Walk with the strongest and you never have to run.',
+ 'Der Alte Kreis. Wie mutig. Mutige leben nicht lange, aber sie haben die besseren Geschichten.':'The Old Circle. How brave. The brave don\'t live long, but they have the better stories.',
+ 'Die Dämmerung. Ich mag Leute, die nichts mehr zu verlieren haben. Sie zahlen am besten.':'The Dusk. I like people with nothing left to lose. They pay best.',
+ 'Ich hätte die anderen beiden übrigens genauso gelobt. Nur damit Ihr es wisst.':'I\'d have praised the other two just the same, by the way. Just so you know.',
+ 'Kael. Bevor wir weitergehen, schulde ich Euch etwas. Die Wahrheit, zur Abwechslung.':'Kael. Before we go on, I owe you something. The truth, for a change.',
+ 'Kaela. Bevor wir weitergehen, schulde ich Euch etwas. Die Wahrheit, zur Abwechslung.':'Kaela. Before we go on, I owe you something. The truth, for a change.',
+ 'Ich bin wegen des Siegels gekommen. Wisst Ihr, was der König dafür zahlen würde? Oder die Dämmerung?':'I came for the seal. Do you know what the King would pay for it? Or the Dusk?',
+ '...Und jetzt?':'...And now?',
+ 'Jetzt will ich sehen, wie Eure Geschichte ausgeht. Das ist mehr wert als Gold. Sagt es keinem.':'Now I want to see how your story ends. That\'s worth more than gold. Don\'t tell anyone.',
+ 'Am Morgen ist Serana fort. Ihr Lager ist kalt.':'In the morning, Serana is gone. Her bedroll is cold.',
+ 'Unter Kaels Beutel liegt ein Zettel.':'Under Kael\'s purse lies a note.','Unter Kaelas Beutel liegt ein Zettel.':'Under Kaela\'s purse lies a note.',
+ '„Mein Anteil. Ihr hättet mich besser kennenlernen sollen, Siegelträger. Vielleicht sehen wir uns. Vielleicht auf der anderen Seite.“':'"My share. You should have gotten to know me better, seal-bearer. Maybe we\'ll meet again. Maybe on the other side."',
+ 'Hab ich nicht gesagt, ehrlicher als Aurelian? Hab ich nicht gesagt, ehrlich.':'Did I say more honest than Aurelian? I never said honest.',
+ 'Wisst Ihr, was ich an Euch mag, Kael? Ihr glaubt alles, was man Euch mit genug Ernst sagt.':'You know what I like about you, Kael? You believe anything if it\'s said with a straight enough face.',
+ 'Wisst Ihr, was ich an Euch mag, Kaela? Ihr glaubt alles, was man Euch mit genug Ernst sagt.':'You know what I like about you, Kaela? You believe anything if it\'s said with a straight enough face.',
+ 'Ich glaube an das Licht.':'I believe in the Light.','Eben.':'Exactly.',
+ 'Der Orden zahlt für Schatten. Der Kreis zahlt für die Wahrheit. Die Dämmerung zahlt in Versprechen. Ich habe für alle drei gearbeitet.':'The Order pays for shadows. The Circle pays for the truth. The Dusk pays in promises. I\'ve worked for all three.',
+ 'Und wem bist du treu?':'And who are you loyal to?',
+ 'Dem, der gerade zahlt. Heute seid das Ihr. Fühlt Euch geehrt.':'Whoever is paying right now. Today that\'s you. Feel honored.',
+ 'Ich komme aus einem Dorf im Westen. Nicht Kessel. Ein anderes Dorf, eine andere Säuberung. Es gibt viele Kessel.':'I come from a village in the west. Not Kessel. Another village, another purge. There are many Kessels.',
+ '...Warum bist du dann bei mir?':'...Then why are you with me?',
+ 'Weil man einen Sturm am besten von innen beobachtet.':'Because the best place to watch a storm is from inside it.',
+ 'Eine Diebin namens Serana reist jetzt mit uns. Sie hat mich bestohlen und mir den Beutel zurückgegeben. Das Licht wirkt auch durch krumme Hände.':'A thief named Serana travels with us now. She robbed me and gave the purse back. The Light works even through crooked hands.',
+ 'Serana reist mit uns. Sie lobt jeden, der ihr zuhört. Ich weiß nie, ob sie mich mag oder ob ich nur gerade zahle.':'Serana travels with us. She flatters anyone who listens. I never know if she likes me or if I\'m just the one paying.',
+ 'Serana reist mit uns. Sie sieht mich an, als wüsste sie, wie meine Geschichte ausgeht. Ich wünschte, sie würde es mir sagen.':'Serana travels with us. She looks at me as if she knows how my story ends. I wish she would tell me.',
+ 'Sie hat nach dem Siegel gesehen. Nicht nach mir.':'She was looking at the seal. Not at me.',
  'Nox':'Nox',
  'Krallenschienen':'Claw Guards','Stahlkrallen':'Steel Claws','Sonnenkrallen':'Sun Claws','Wolfsharnisch':'Wolf Harness','Wolfsritter-Harnisch':'Wolf Knight Barding','Stirnplatte':'Brow Plate',
  'Wolfsbiss':'Wolf Bite','Heulen':'Howl','Reißen':'Rend','Rudelsturm':'Pack Storm','Mondgeheul':'Moon Howl',

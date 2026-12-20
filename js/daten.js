@@ -9,10 +9,15 @@ const BASE={
  morla:{n:'Morla',hp:42,mp:30,atk:5,def:3,mag:13,spd:8,gr:[6.5,5.5,.8,1,2.7,.7]},
  sigrun:{n:'Sigrun',hp:60,mp:10,atk:12,def:3,mag:3,spd:10,gr:[10,2,2.4,1.1,.5,.9]},
  cassian:{n:'Cassian',hp:58,mp:14,atk:9,def:5,mag:5,spd:8,gr:[10.5,2.5,2.3,1.5,1,.7]},
- wolf:{n:'Nox',hp:54,mp:10,atk:10,def:4,mag:4,spd:11,gr:[9.5,1.8,2.5,1.2,.7,1]}
+ wolf:{n:'Nox',hp:54,mp:10,atk:10,def:4,mag:4,spd:11,gr:[9.5,1.8,2.5,1.2,.7,1]},
+ serana:{n:'Serana',hp:46,mp:16,atk:9,def:3,mag:6,spd:13,gr:[8,2.5,2.3,1,1.1,1.1]}
 };
 const WOLF='wolf';
 const EQ={
+ diebesleder:{n:'Diebesleder',s:'a',who:['serana'],def:3,spd:1,v:{t:'leder',c:'#3a3040'}},
+ diebesdolch:{n:'Diebesdolch',s:'w',who:['serana'],atk:6,spd:2,v:{t:'klinge',L:7,th:2,c:'#cfd6e0',g:'#5a3a6a',gs:'ring'}},
+ schattendolch:{n:'Schattendolch',s:'w',who:['serana'],atk:13,spd:3,p:180,ch:2,v:{t:'klinge',L:8,th:2,c:'#8a7aa8',g:'#2a1a3a',edge:'#d0c0ff'}},
+ natterzahn:{n:'Natterzahn',s:'w',who:['serana'],atk:21,spd:3,drop:3,v:{t:'klinge',L:8,th:2,c:'#9aff6a',g:'#3a5a2a',fx:'#9aff6a'}},
  wolfkrallen:{n:'Krallenschienen',s:'w',who:['wolf'],atk:4,v:{t:'kralle',c:'#b8bcc8'}},
  stahlkrallen:{n:'Stahlkrallen',s:'w',who:['wolf'],atk:10,spd:1,p:160,ch:2,v:{t:'kralle',c:'#dfe6ee'}},
  sonnenkrallen:{n:'Sonnenkrallen',s:'w',who:['wolf'],atk:17,mag:3,drop:3,v:{t:'kralle',c:'#ffe07a'}},
@@ -93,11 +98,11 @@ const EQ={
 };
 const FXD={gift:'immun gegen Gift',wach:'immun gegen Schlaf und Blindheit',lp:'+15 % LP',xp:'+25 % EP',mp:'+20 % MP',regen:'heilt jede Runde etwas LP',gold:'+30 % Gold',konter:'Gegenangriff möglich'};
 const accFx=(m,f)=>!!(m&&m.eq&&m.eq.r&&EQ[m.eq.r]&&EQ[m.eq.r].fx===f);
-for(const k in EQ){const w=EQ[k].who;if(EQ[k].s!=='w'&&w.includes('kael')&&!w.includes('cassian'))w.push('cassian');if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(EQ[k].s==='r'&&w.includes('kael')&&!w.includes('wolf'))w.push('wolf');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla')}
-const DEF_EQ={wolf:{w:'wolfkrallen',a:'wolfsharnisch',h:null},cassian:{w:'hauptmannsspeer',a:'kettenhemd',h:null},morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
+for(const k in EQ){const w=EQ[k].who;if(EQ[k].s!=='w'&&w.includes('kael')&&!w.includes('cassian'))w.push('cassian');if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(EQ[k].s==='r'&&w.includes('kael')&&!w.includes('wolf'))w.push('wolf');if(EQ[k].s!=='w'&&w.includes('sigrun')&&!w.includes('serana'))w.push('serana');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla')}
+const DEF_EQ={serana:{w:'diebesdolch',a:'diebesleder',h:null},wolf:{w:'wolfkrallen',a:'wolfsharnisch',h:null},cassian:{w:'hauptmannsspeer',a:'kettenhemd',h:null},morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf',r:'Schmuck'};
 function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
-const LEARN={wolf:[['biss',1],['heulen',3],['reissen',6],['rudel',10]],cassian:[['lanze',1],['wacht',3],['ansturm',6],['banner',10],['sonnenlanze',14]],morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
+const LEARN={serana:[['stehlen',1],['giftklinge',3],['blendpulver',5],['hinterhalt',8],['dolchregen',12]],wolf:[['biss',1],['heulen',3],['reissen',6],['rudel',10]],cassian:[['lanze',1],['wacht',3],['ansturm',6],['banner',10],['sonnenlanze',14]],morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
 const BOND={cassian:'schulter',morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
 const TGT={self:'Selbst',en:'1 Gegner',all:'Alle Gegner',ally:'1 Verbündeter',party:'Ganze Gruppe',dead:'1 Gefallener'};
 function tgtTxt(t){return TGT[t]||''}
@@ -117,6 +122,7 @@ const SK={
  lanze:{n:'Lanzenstoß',mp:4,t:'en',d:'Durchbohrt die Rüstung. Der Gegner kann sich kaum schützen.'},wacht:{n:'Wacht halten',mp:5,t:'ally',d:'Schützt einen Verbündeten 3 Runden lang und heilt ihn etwas.'},
  ansturm:{n:'Sturmangriff',mp:8,t:'all',d:'Cassian reitet mitten durch die Gegner.'},banner:{n:'Banner des Königs',mp:10,t:'party',d:'Angriff und Abwehr der Gruppe steigen für 3 Runden.'},
  sonnenlanze:{n:'Sonnenlanze',mp:14,t:'en',el:'licht',d:'Eine Lanze aus Licht. Sehr starker Stoß.'},
+ stehlen:{n:'Stehlen',mp:2,t:'en',d:'Nimmt dem Gegner Gold oder einen Trank ab. Klappt nicht immer.'},blendpulver:{n:'Blendpulver',mp:7,t:'all',d:'Wirft Staub in die Augen aller Gegner. Sie verfehlen öfter.'},hinterhalt:{n:'Hinterhalt',mp:8,t:'en',d:'Ein Stich aus dem Schatten. Immer ein Volltreffer.'},dolchregen:{n:'Dolchregen',mp:13,t:'all',d:'Wirft Dolche auf alle Gegner, zweimal.'},
  biss:{n:'Wolfsbiss',mp:3,t:'en',d:'Schneller Biss. Trifft öfter kritisch.'},heulen:{n:'Heulen',mp:6,t:'all',d:'Schüchtert alle Gegner ein: ihr Angriff sinkt für 3 Runden.'},reissen:{n:'Reißen',mp:8,t:'en',d:'Wilder Sprung. Durchbricht die Abwehr des Gegners.'},rudel:{n:'Rudelsturm',mp:12,t:'all',d:'Jagt durch alle Gegner hindurch.'},
  analyse:{n:'Analyse',mp:2,t:'en'},wucht:{n:'Wuchtschlag',mp:4,t:'en'},glut:{n:'Glutschlag',mp:6,t:'en',el:'feuer'},wirbel:{n:'Klingenwirbel',mp:8,t:'all'}
 };
@@ -274,7 +280,7 @@ const LORE={
  aurelian:['Aurelian, Hohepriester des Sonnenordens.','Aurelian. Er gab dir das Siegel und nannte dich Sohn.']
 };
 const ELN={feuer:'Feuer',eis:'Eis',licht:'Licht'},ELC={feuer:'#ff8a40',eis:'#8ad8ff',licht:'#ffe07a'};
-const LB={wolf:{n:'Mondgeheul'},cassian:{n:'Königsschwur'},morla:{n:'Walpurgisnacht'},kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
+const LB={serana:{n:'Goldener Schnitt'},wolf:{n:'Mondgeheul'},cassian:{n:'Königsschwur'},morla:{n:'Walpurgisnacht'},kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
 const STN={gift:'Gift',schlaf:'Schlaf',blind:'Blind'};
 function bes(id){S.bes=S.bes||{};return S.bes[id]=S.bes[id]||{}}
 const MEMO={

@@ -218,7 +218,8 @@ const PFACE={
  oda:{eye:'round',iris:'#6a8ac8',hs:'part',ey:29,ex:7,fem:1,old:1},
  tarek:{eye:'sharp',iris:'#6a8a5a',hs:'sweep',ey:28,ex:7,jaw:1,scar:1,stub:1},
  praediger:{eye:'sly',iris:'#d02040',hs:'short',ey:29,ex:7,jaw:1,old:1,scar:1,smirk:1},
- wolf:{wolf:1}
+ wolf:{wolf:1},
+ serana:{eye:'sly',iris:'#3f7fe0',hs:'part',ey:28,ex:7,fem:1,smirk:1}
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
 function portMake(o,ex,talk,blink){

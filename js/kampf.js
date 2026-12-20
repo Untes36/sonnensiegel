@@ -237,7 +237,7 @@ async function doLB(u){
     for(const t of aliveEn()){hurt(t,Math.round(u.st.mag*3.2*rnd(.95,1.05)),1,{heavy:1,el:'feuer',crit:1});if(t.hp>0)addSt(t,'gift',1,1)}
     await uncastP(u);await sleep(600);
   }
-  if(u.id==='brann'||u.id==='sigrun'||u.id==='cassian'||u.id==='wolf'){
+  if(u.id==='brann'||u.id==='sigrun'||u.id==='cassian'||u.id==='wolf'||u.id==='serana'){
     const i=B.pa.indexOf(u),[px,py]=pPos(i),ens=aliveEn();
     const cx=ens.reduce((a,e)=>a+eF(e)[0],0)/ens.length,cy=ens.reduce((a,e)=>a+eF(e)[1],0)/ens.length,dx=cx+14-(px+12),dy=Math.max(-50,Math.min(50,cy-(py+32)));
     u.run=1;u.pose='wind';
@@ -245,6 +245,7 @@ async function doLB(u){
     u.pose='strike';await anim(120,k=>{u.oy=dy-95*(1-k);u.rot=-.45+.9*k},EASE.i);
     fxImpact(cx,cy-4,'#ffd080',true);fxRing(cx,cy-6,'#ffb060');burst(cx,cy,44,['#8a6a4a','#5a442e','#c0a080','#ffd080'],{vmin:60,vmax:210,g:320,w:24});shake(13,700);zoom(cx,cy-10,.2,600);B.flashAll=T0()+160;
     for(const t of ens){hurt(t,Math.max(1,Math.round(u.st.atk*2.5*rnd(.9,1.1)-t.st.def*.5)),1,{heavy:1,crit:1});if(t.hp>0&&Math.random()<.45)addSt(t,u.id==='sigrun'?'gift':'schlaf',1,1);if(t.hp>0&&u.id==='wolf'){t.buf=t.buf||{};t.buf.schwach=3}}
+    if(u.id==='serana'){const gd=ens.length*15*S.chap;S.gold+=gd;await bmsg(`+${gd} Gold`,600)}
     await sleep(500);u.pose=null;u.back=1;
     await anim(400,k=>{u.ox=dx*(1-k);u.oy=dy*(1-k);u.rot=.45*(1-k)});u.ox=0;u.oy=0;u.rot=0;u.run=0;u.back=0;
   }
@@ -299,12 +300,13 @@ async function chooseCmd(m){
   B.msgEl.style.visibility='hidden';
   while(true){
     const lbOk=(m.lb||0)>=100&&LB[m.id];
-    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:'Angriff',k:0},{l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
     if(r==='lb')return{type:'lb'};
     if(r==='auto'){autoOn();return autoCmd(m)}
+    if(r==='swap'){const rs=swapRes(m);const s=await menu(rs.map(x=>{const st=stats(x);return{l:x.n,r:`${x.hp}/${st.mhp}`}}),{cls:'sub',title:'Wer kommt herein?'});if(s<0)continue;return{type:'swap',r:rs[s]}}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1){
       const ks=skillsOf(m);
@@ -328,6 +330,19 @@ async function chooseCmd(m){
     if(r===3)return{type:'def'};
     if(r===4)return{type:'flee'};
   }
+}
+// Austauschen: ein Kämpfer geht nach hinten, jemand aus der Reserve kommt herein. Kostet den Zug.
+// Kael führt die Gruppe und bleibt immer im Kampf.
+function swapRes(m){if(!B||m.id==='kael'||B.noSwap)return[];return S.party.slice(FIGHTERS).filter(r=>r.hp>0&&!B.pa.includes(r)&&!(B.cmds||[]).some(x=>x.c&&x.c.r===r))}
+async function doSwap(u,r){
+  const i=B.pa.indexOf(u);if(i<0||!r||r.hp<=0||B.pa.includes(r))return;
+  note(`${u.n} tritt zurück. ${r.n} kommt herein.`);sfx('blip');
+  u.run=1;u.back=1;await anim(300,k=>u.ox=140*k,EASE.i);
+  for(const k of ['ox','oy','run','back','guard','pose','rot','cast'])delete u[k];
+  r.st=stats(r);r.guard=0;r.ox=140;r.run=1;B.pa[i]=r;
+  const a=S.party.indexOf(u),b=S.party.indexOf(r);if(a>=0&&b>=0){S.party[a]=r;S.party[b]=u}
+  updPanel();await anim(320,k=>r.ox=140*(1-k),EASE.o);r.ox=0;r.run=0;
+  const[x,y]=pC(r);fxRing(x,y,'#9ad0ff');await sleep(250);quiet();
 }
 function retarget(t){return t&&t.hp>0?t:pick(aliveEn())}
 async function meleeP(u,t,hit,o={}){
@@ -382,6 +397,7 @@ async function doCmd(u,c){
   B.stepI=B.pa.indexOf(u);
   if(c.type==='lb'){await doLB(u)}
   else if(c.type==='def'){u.guard=1;await bmsg(`${u.n} geht in Abwehrhaltung.`,700)}
+  else if(c.type==='swap')await doSwap(u,c.r);
   else if(c.type==='atk'){
     const t=retarget(c.t);if(!t)return;
     note(`${u.n} greift ${eName(t)} an.`);
@@ -433,6 +449,16 @@ async function doCmd(u,c){
     if(k==='wacht'){const t=c.t;await castP(u,'#e0c070');if(t.hp>0){const[x,y]=pC(t),s=stats(t),v=Math.min(Math.round(s.mhp*.15),s.mhp-t.hp);fxRing(x,y,'#e0c070');burst(x,y,16,['#e0c070','#ffffff'],{vmax:60});t.buf=t.buf||{};t.buf.def=3;fx(x,y-20,'Abwehr ↑','#e0c070');if(v>0){t.hp+=v;healFx(t,v)}sfx('heal')}await sleep(400);await uncastP(u);quiet()}
     if(k==='ansturm'){const ts=aliveEn();await castP(u,'#ff9a6a');for(const t of ts){const[x,y]=eC(t);fxSlash(x,y,'#ffd080',true);burst(x,y,14,['#8a6a4a','#ffd080'],{vmax:110,g:200});hurt(t,phys(u,t,.95).d,1,{heavy:1});await sleep(110)}shake(8,420);await uncastP(u);quiet();for(const t of ts)await afterHit(t)}
     if(k==='banner'){await castP(u,'#c8342c');shake(3,260);for(const t of alivePa()){const[x,y]=pC(t);fxRing(x,y,'#e0a92c');burst(x,y+6,14,['#c8342c','#e0a92c','#ffffff'],{w:10,vy:-40,g:-10});t.buf=t.buf||{};t.buf.atk=3;t.buf.def=3;fx(x,y-20,'Angriff ↑ Abwehr ↑','#e0a92c');await sleep(90)}sfx('heal');await sleep(400);await uncastP(u);quiet()}
+    if(k==='stehlen'){const t=retarget(c.t);if(t){let tx='Nichts',col='#b0b0c0';
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#ffe07a',false);
+        if(!t.stolen&&Math.random()<.75){t.stolen=1;col='#ffe07a';if(Math.random()<.6){const gd=Math.max(5,Math.round((t.d.g||10)*rnd(.8,1.4)));S.gold+=gd;tx=`+${gd} G`}else{const it=Math.random()<.7?'trank':'aether';S.items[it]=(S.items[it]||0)+1;tx=IT[it].n;col='#9fff9f'}sfx('ok');burst(x,y,10,['#ffe07a','#ffffff'],{vy:-40,g:-20,vmax:60})}
+        fx(x,y-t.s*10-8,tx,col)});
+      await bmsg(col==='#b0b0c0'?(t.stolen?`${eName(t)} hat nichts mehr.`:'Daneben gegriffen!'):`${u.n} stiehlt: ${tr(tx)}`,650);quiet()}}
+    if(k==='blendpulver'){await castP(u,'#b0a8a0');for(const t of aliveEn()){const[x,y]=eC(t);burst(x,y,18,['#d8d0c0','#8a8478','#ffffff'],{vmax:70,g:-10,lmin:500,lmax:900});addSt(t,'blind',3,1);await sleep(90)}await sleep(300);await uncastP(u);quiet()}
+    if(k==='hinterhalt'){const t=retarget(c.t);if(t){let{d,c:cr}=phys(u,t,1.7);if(!cr&&d>0)d=Math.round(d*1.5);
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#d0c0ff',true);fxStar(x,y,1,'#d0c0ff');burst(x,y,20,['#2a1a3a','#d0c0ff','#ffffff'],{vmax:130});zoom(x,y-10,.15,400);hurt(t,d,1,{crit:d>0})},{jump:1,hold:160});
+      quiet();await afterHit(t)}}
+    if(k==='dolchregen'){const ts=aliveEn();await castP(u,'#c0c8d8');for(let n=0;n<2;n++)for(const t of ts){if(t.hp<=0)continue;const[x,y]=eC(t);fxSlash(x+rnd(-4,4),y+rnd(-4,4),'#e0e8ff',false);burst(x,y,8,['#e0e8ff','#ffffff'],{vmax:90});hurt(t,phys(u,t,.75).d,1);await sleep(80)}await uncastP(u);quiet();for(const t of ts)await afterHit(t)}
     if(k==='biss'||k==='reissen'){const t=retarget(c.t);if(t){const rs=k==='reissen';let{d,c:cr}=phys(u,t,rs?2.2:1.5);if(!cr&&!rs&&Math.random()<.25){cr=true;d=Math.round(d*1.5)}if(rs&&t.guard)d*=2;
       await meleeP(u,t,async()=>{const[x,y]=eC(t);for(const o of rs?[-5,0,5]:[-2,2])fxSlash(x+o,y+o/2,rs?'#ff6a5a':'#f0f0ff',cr||rs);burst(x,y,rs?24:12,['#ff6a5a','#ffffff','#5a1a1a'],{vmax:rs?150:90});if(rs){shake(6,300);zoom(x,y-10,.15,400)}hurt(t,d,1,{crit:cr,heavy:rs})},rs?{jump:1,hold:200}:{});
       if(cr&&!rs)await bmsg('Volltreffer!',450);quiet();await afterHit(t)}}
@@ -738,7 +764,7 @@ async function battle(ids,o={}){
   await bmsg(o.intro||(en.every(e=>trueF(e.d))?(en.some(e=>e.d.real)?'Wilde Biester greifen an!':'Räuber versperren den Weg!'):S.seal?'Die Schatten greifen an!':'Sie stellen sich euch in den Weg.'),900);
   let res=null;
   while(!res){
-    const cmds=[];const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false;
+    const cmds=[];B.cmds=cmds;const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false;
     while(j<order.length){
       B.act=order[j];updPanel();
       const c=B.auto?autoCmd(B.pa[order[j]]):await chooseCmd(B.pa[order[j]]);
@@ -754,7 +780,7 @@ async function battle(ids,o={}){
     }
     for(const x of cmds)if(x.c.type==='def')x.u.guard=1;
     const turns=[...cmds.map(x=>({w:x.u,c:x.c,p:1})),...aliveEn().flatMap(e=>e.ph>=3?[{w:e,p:0},{w:e,p:0}]:[{w:e,p:0}])];
-    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&t.c.type==='def'?99:0));
+    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&(t.c.type==='def'||t.c.type==='swap')?99:0));
     turns.sort((a,b)=>b.ini-a.ini);
     for(const t of turns){
       if(t.w.hp<=0)continue;

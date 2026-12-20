@@ -63,6 +63,7 @@ const LK={
  mila:{child:1,hair:'#e0b050',hs:'long',skin:'#f3d0ae',a:{c:'#c06080'},legs:'#c06080'},
  tomek:{child:1,hair:'#5a3a1a',hs:'short',skin:'#e0b090',a:{c:'#5a80b0'},legs:'#3a3a4a'},
  hanne:{child:1,hair:'#c0502a',hs:'long',skin:'#f0c8a0',a:{c:'#80a050'},legs:'#80a050'},
+ serana:{pid:'serana',hair:'#a8261c',hs:'long',hmid:1,fem:1,skin:'#f2cdb0',cape:'#2a1e34',legs:'#2a2430',boots:'#1a1418'},
  wolf:{pid:'wolf',dog:1,wolf:1,body:'#211e2a',dark:'#0d0b12'},
  wolfjung:{dog:1,body:'#2a2632',dark:'#121018'},
  kind:{child:1,hair:'#806040',hs:'short',skin:'#f0c8a0',a:{c:'#d0a040'},legs:'#5a4a3a'},
@@ -648,7 +649,7 @@ function hdMake(o){
   up();
   const ib0=P.length;
   if(hv&&hv.t==='kapuze')A(9,1,11,15,hv.c,1);
-  if(o.hs==='long'){A(13+sw,4,7,18,hair,1);A(14+sw,20,5,3,hd)}
+  if(o.hs==='long'){const L=o.hmid?11:18;A(13+sw,4,7,L,hair,1);A(14+sw,L+2,5,3,hd)}
   if(o.hs==='braid'){A(13,4,6,10,hair,1);for(let i=0;i<4;i++){A(16+sw+(i>1?1:0),13+i*2,3,2,i%2?hd:hair,1);A(16+sw+(i>1?1:0),13+i*2,1,1,hl)}A(17+sw,21,3,1,'#4f9b62');A(18+sw,22,2,2,hair)}
   const ib1=P.length;
   if(cape){const fl=pose==='run'||pose==='strike'?2:sw;A(14,14,6,13,cape,1);A(16+fl,25,6,4,cape,1);A(15,15,1,10,adj(cape,1.25));A(20+fl,26,2,2,adj(cape,.75));if(o.hero){A(16+fl,28,6,1,'#e0a92c')}}
@@ -743,7 +744,7 @@ function hdMake(o){
     A(7,1,11,4,hair,1);A(13,3,5,8,hair,1);A(6,3,4,2,hair);A(7,5,2,1,hair);A(9,1,4,1,hl);if(hs==='wild'||hs==='braid'){A(14,4,1,1,hl);A(15,6,1,1,hl)}else A(14,4,2,3,hl);A(12,2,1,2,hd);
     if(hs==='spiky'){A(5,2,3,2,hair);A(4,3,2,1,hair);A(9,-1,3,2,hair);A(13,-1,3,2,hair);A(16,1,3,3,hair);A(18+sw,3,2,3,hair);A(17+sw,8,2,3,hair);A(10,-1,1,1,hl);A(14,-1,1,1,hl);A(17,2,1,1,hd);
       if(o.hero){A(11,-2,2,2,hair);A(12,-3,1,1,hl);A(5,4,3,2,hair);A(6,6,2,3,hair);A(6,6,1,2,hl);A(19+sw,5,2,2,hair);A(18+sw,10,2,2,hd);A(15,0,2,1,hl)}}
-    if(hs==='long'){A(15+sw,9,4,10,hair,1);A(6,5,1,3,hair);A(16+sw,12,1,6,hd)}
+    if(hs==='long'){A(15+sw,9,4,o.hmid?6:10,hair,1);A(6,5,1,3,hair);A(16+sw,12,1,o.hmid?3:6,hd)}
     if(hs==='short')A(16,5,2,4,hair);
     if(hs==='back'){A(14,0,4,2,hair);A(16,1,3,3,hair);A(18,3,2,3,hair);A(17,6,2,4,hair);A(16,9,2,2,hd);A(19,4,1,2,hd);A(10,0,4,1,hl);A(15,1,2,1,hl);A(8,5,1,2,hair);A(8,5,1,1,hl);A(16,5,1,2,hd)}
     if(hs==='braid'){A(6,5,1,3,hair);A(15,9,3,4,hair,1);A(7,1,3,1,hd);A(11,1,1,3,hd)}

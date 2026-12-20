@@ -678,7 +678,7 @@ async function onEnter(){
     if(S.seal){await K('Seltsam. Das Siegel zeigt nichts. Keine Schatten, kein Flimmern.');if(has('brann'))await Br('Weil hier keiner mehr lebt, den es dir verdrehen könnte.')}
     if(has('lyra'))await Ly('Was ist hier passiert, Brann?');
     if(has('brann'))await Br('Komm mit. Ich zeig es euch.')}
-  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;await rissZurueck(a)}if(S.seal)await koenigsBrief(4);
+  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;await rissZurueck(a)}if(S.seal)await koenigsBrief(4);if(has('serana'))await seranaKap4();
     await Br('Riecht nach Rauch. Und nach Haferbrei.');
     await K('Dämonenfraß. Bleib wachsam.');}
 }
@@ -1010,6 +1010,7 @@ async function bundWahl(fac,wer){
   if(fac==='orden'){await say('Bruder Benedikt','Kniet nieder, Kael. Schwört dem Licht, dem König und dem Orden.');await K('Ich schwöre.');addRuf('ruf_kreis',-1)}
   S.flags.bund=fac;addRuf(rk,1);sfx('lvl');
   await Nar(`Kael gehört jetzt zum ${gT(BUND_N[fac])}.`);
+  if(has('serana'))await seranaBund(fac);
   if(!S.flags.h_bund){S.flags.h_bund=1;await info(`<h3>Bund</h3><p>Kael kann sich dem Sonnenorden, dem Alten Kreis oder der Letzten Dämmerung anschließen. Das ist freiwillig. Wer sich nicht entscheidet, bleibt neutral.</p><p>Ein Bund stärkt den Ruf bei dieser Seite für das Ende. Aber nicht jeder Gefährte geht jeden Weg mit. Den Bund kannst du dort wieder lösen, wo du ihn geschlossen hast.</p>`)}
   await bundFolgen();
 }

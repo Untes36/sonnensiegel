@@ -325,6 +325,7 @@ function extraEnts(){
   if(S.map==='rueck'&&S.rb)return rbEnts();
   if(S.map==='kessel'&&f.tarek2&&(f.tarekG||0)>=1&&!f.tq&&!f.endB&&!f.route)a.push({id:'tarekq',x:8,y:11,look:'tarek',shadow:S.seal,talk:async()=>{await tSay('Du bist zurückgekommen. Gut. Ich habe eine Bitte.');await tarekBitte()}});
   if(S.map==='bucht'&&f.tq===1)a.push({id:'tfam',x:12,y:15,look:'fischerin',shadow:S.seal,talk:tarekFamilie});
+  if(typeof seranaEnts==='function')a.push(...seranaEnts());
   return a;
 }
 
