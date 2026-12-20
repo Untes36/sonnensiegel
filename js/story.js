@@ -481,8 +481,11 @@ async function campfire(){
   const r=await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts);
   if(r<0||r===opts.length-1)return;
   if(r===1){const c=(S.clk||0)%DAYN,base=(S.clk||0)-c;S.clk=isNight()?base+DAYN:base+245}
-  await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
-  await Nar('Die Gruppe ist erholt. Spielstand gespeichert.');
+  await fadeTo(1,400);healAll();const ok=save();await sleep(400);await fadeTo(0,400);
+  // Kurze, deutliche Bestätigung; auf Wunsch zusätzlich in einen festen Platz (der automatische wird beim nächsten Gebietswechsel überschrieben)
+  if(ok){sfx('ok');toast('✓ Spielstand gespeichert')}
+  await Nar(ok?'Die Gruppe ist erholt. Spielstand gespeichert.':'Die Gruppe ist erholt. Speichern ist in diesem Browser nicht möglich.');
+  if(ok&&await ask('Zusätzlich in einen festen Speicherplatz schreiben?',['Nein, weiter','Platz wählen'])===1)await saveMenu();
   await campTalk();
 }
 async function chest(id,k,n){S.flags[id]=1;
