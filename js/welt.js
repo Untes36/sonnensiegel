@@ -41,7 +41,7 @@ const RISS_K={vogel:'Ein Kinderspielzeug. Auf einem Schlachtfeld. Warum?',puppe:
  amulett:'Branns Schwester. Mira. Er hat sie nie vergessen.',banner:'Kessel. Der Orden war hier. Nicht die Schatten.',landbuch:'Es steht alles hier. Jeder Name. Jedes Dorf.',gerd:'Gerd. Der Bäcker. Ich kenne ihn.',
  heilerin:'Sie sagt, meine Augen sind krank. Sie hat keine Angst.',bericht:'Ich habe die Wahrheit geschrieben. Warum fühlt es sich an wie Verrat?',boot:'Ich habe sie gehen lassen. Und das Siegel hat gezuckt.',
  torf:'Torfstecher. Vier Köpfe. Ich habe für Köpfe bezahlt bekommen.',morla:'Morla lacht über mein Licht. Und ich kann nicht antworten.',kreisbrief:'Der Orden hat den Kreis erfunden. Als Feind. Für mich.',
- sigrun:'Sigrun zündet ein Feuer für die, die nicht mehr da sind.',tarek:'Tarek hat sein Siegel zerbrochen. Und er sieht Menschen.',brann:'Kessel. Brann war acht.',oda:'Lyra lebt. Oda weint. Und ich stehe dazwischen.'};
+ sigrun:'Sigrun zündet ein Feuer für die, die nicht mehr da sind.',tarek:'Tarek hat sein Siegel zerbrochen. Und er sieht Menschen.',severus:'Er wusste es. Er wusste es die ganze Zeit.',brann:'Kessel. Brann war acht.',oda:'Lyra lebt. Oda weint. Und ich stehe dazwischen.'};
 // Ruf bei den drei Glaubensrichtungen (neue Werte, alte Spielstände starten bei 0)
 const RUF={ruf_orden:['orden','Ruf beim Orden'],ruf_kreis:['kreis','Ruf beim Alten Kreis'],kontakt_daemmerung:['daemmerung','Kontakt zur Dämmerung']};
 function ruf(k){return(S&&S.flags&&S.flags[k])||0}
@@ -52,7 +52,7 @@ function hintLater(html){const f=()=>info(html);if(busy){const o=pending;pending
 // Wer gehört zu welcher Glaubensrichtung (für das Zeichen am Namen)
 const FAC_OF={Aurelian:'orden','Aurelian, der Hohepriester':'orden',Erzbischof:'orden',Ordensritter:'orden',Inquisitor:'orden','Bruder Benedikt':'orden','Inquisitor Kasimir':'orden',Ausrufer:'orden',
  'Mutter Hedda':'kreis','Wurzelhändler':'kreis',
- 'Novizin Clara':'orden','Knappe Tobi':'orden','Wäscherin Ute':'kreis','Witwe Gesa':'kreis','Kapuzengestalt':'daemmerung','Ignacius':'daemmerung','Dämmerprediger':'daemmerung','Dämmerkultist':'daemmerung','Dämmerkultistin':'daemmerung'};
+ 'Novizin Clara':'orden','Knappe Tobi':'orden','Wäscherin Ute':'kreis','Witwe Gesa':'kreis','Kapuzengestalt':'daemmerung','König Severus':'orden',Palastwache:'orden','Ignacius':'daemmerung','Dämmerprediger':'daemmerung','Dämmerkultist':'daemmerung','Dämmerkultistin':'daemmerung'};
 function symTag(name){const k=FAC_OF[name];return k?`<img class="sym" src="${symURL(k)}" alt="">`:''}
 let RISSFX=0;
 async function addRiss(k){
@@ -402,7 +402,7 @@ function exprOf(t){
   return'neutral';
 }
 const SHADOW_NAMES=new Set(['Schatten','Schattenkind','Schattenklinge']);
-const PORT={Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -504,6 +504,7 @@ function ents0(){
         {id:'ausrufer',x:15,y:10,look:'ausrufer',talk:talkAusrufer},
         {id:'wache',x:24,y:7,look:'wache',talk:()=>say('Wache',S.chap<3?'Gute Jagd, {Herr|Herrin} Kael. Möge das Licht Eure Klinge führen.':'Man hört, Ihr habt den Nebelwald gesäubert. Die Siedler packen schon ihre Wagen.')}].filter(Boolean);
     case 'feld':return[
+      {id:'bauerS',x:14,y:4,look:'bauer',talk:talkBauerStimmung},
       isNight()&&S.chap>=2&&!f.route&&{id:'kapuze',x:10,y:12,look:'kultist',talk:talkKapuze},{id:'haendler',x:3,y:7,look:'haendler',talk:()=>shop('Wanderhändler','Ordenswaren, frisch aus der Sonnenburg! Bald wächst hier Ordensweizen, sagt man.')},
       !f.fc1&&{id:'fc1',x:27,y:2,chest:1,talk:()=>chestGear('fc1','beschlagen')},
       !f.fc2&&{id:'fc2',x:2,y:17,chest:1,talk:()=>chestGear('fc2','kapuze')},
@@ -521,7 +522,9 @@ function ents0(){
       {id:'feuer',x:21,y:10,fire:1,talk:campfire},
       !f.hirte&&{id:'hirte',x:12,y:10,look:'hirte',shadow:sl,talk:bossHirte},
       !f.hirte&&!f.tarek1&&{id:'tarek1',x:20,y:15,look:'tarek',shadow:sl,talk:tarekWeidenau},
-      f.hirte&&{id:'gesa',x:13,y:4,look:'alter',talk:talkWitwe},f.hirte&&{id:'em4',x:15,y:3,emblem:'kreis'}].filter(Boolean);
+      f.hirte&&{id:'gesa',x:13,y:4,look:'alter',talk:talkWitwe},
+      S.chap>=3&&{id:'dsied',x:9,y:8,look:'siedler',talk:talkDorfSiedler},S.chap>=3&&{id:'dsied2',x:18,y:15,look:'siedlerin',talk:talkDorfSiedler},
+      S.chap>=3&&{id:'dfah1',x:5,y:3,emblem:'orden',torn:S.chap>=4},S.chap>=3&&{id:'dfah2',x:16,y:12,emblem:'orden',torn:S.chap>=4},f.hirte&&{id:'em4',x:15,y:3,emblem:'kreis'}].filter(Boolean);
     case 'wald':return[
       !f.c1&&{id:'c1',x:5,y:13,chest:1,talk:()=>chest('c1','aether',2)},
       !f.c2&&{id:'c2',x:21,y:13,chest:1,talk:()=>chestGear('c2','kriegshammer')},
@@ -564,6 +567,8 @@ function ents0(){
       {id:'clara',x:10,y:5,look:'nonne',talk:talkNovizin},
       {id:'ute',x:7,y:13,look:'baeuerin',talk:talkWaescherin},
       predigerDa()&&{id:'praed',x:2,y:9,look:'praediger',talk:talkPrediger},
+      {id:'pem',x:24,y:3,emblem:'orden',torn:S.chap>=4&&!!f.route},
+      {id:'markt',x:19,y:9,look:'haendlerin',talk:talkMarktfrau},
       {id:'s1',x:7,y:9,look:'siedler',talk:talkSiedler},
       {id:'s2',x:20,y:10,look:'siedlerin',talk:talkSiedlerin},
       {id:'skind',x:16,y:11,look:'kind',talk:()=>say('Junge','Mama sagt, in Weidenau bekomme ich ein eigenes Zimmer! Mit einem Fenster und einem Holzpferd, das schon da ist!')},
@@ -680,6 +685,11 @@ function ents0(){
       !f.af1&&{id:'af1',x:3,y:4,look:'tinte',foe:['tinte','flatter'],flag:'af1'},
       !f.af2&&{id:'af2',x:17,y:6,look:'skelett',foe:['skelett','tinte'],flag:'af2'},
       !f.af3&&{id:'af3',x:8,y:8,look:'tinte',foe:['tinte','tinte','flatter'],flag:'af3'}].filter(Boolean);
+    case 'thron':return[
+      {id:'severus',x:9,y:2,look:'severus',talk:talkSeverusThron},
+      {id:'pw1',x:7,y:5,look:'koenigsritter',talk:()=>say('Königlicher Ritter','Haltung, Ritter. Ihr steht vor dem Sonnenkönig.')},
+      {id:'pw2',x:12,y:5,look:'koenigsritter',talk:()=>say('Königlicher Ritter',S.chap>=4?'Man sagt, in den Grenzlanden reißen sie die Sonnenfahnen herunter.':'Seine Majestät hat heute gute Laune. Das ist selten.')},
+      {id:'tem1',x:5,y:0,emblem:'orden'},{id:'tem2',x:14,y:0,emblem:'orden'}].filter(Boolean);
     case 'dom':return[
       !f.dch1&&{id:'dch1',x:1,y:1,chest:1,talk:()=>chest('dch1','feder',3)},
       !f.dch2&&{id:'dch2',x:20,y:1,chest:1,talk:()=>chest('dch2','aether',3)},

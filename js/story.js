@@ -672,7 +672,7 @@ async function onEnter(){
     if(S.seal){await K('Seltsam. Das Siegel zeigt nichts. Keine Schatten, kein Flimmern.');if(has('brann'))await Br('Weil hier keiner mehr lebt, den es dir verdrehen könnte.')}
     if(has('lyra'))await Ly('Was ist hier passiert, Brann?');
     if(has('brann'))await Br('Komm mit. Ich zeig es euch.')}
-  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;await rissZurueck(a)}
+  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;await rissZurueck(a)}if(S.seal)await koenigsBrief(4);
     await Br('Riecht nach Rauch. Und nach Haferbrei.');
     await K('Dämonenfraß. Bleib wachsam.');}
 }
@@ -1007,6 +1007,64 @@ async function bundWahl(fac,wer){
   if(!S.flags.h_bund){S.flags.h_bund=1;await info(`<h3>Bund</h3><p>Kael kann sich dem Sonnenorden, dem Alten Kreis oder der Letzten Dämmerung anschließen. Das ist freiwillig. Wer sich nicht entscheidet, bleibt neutral.</p><p>Ein Bund stärkt den Ruf bei dieser Seite für das Ende. Aber nicht jeder Gefährte geht jeden Weg mit. Den Bund kannst du dort wieder lösen, wo du ihn geschlossen hast.</p>`)}
   await bundFolgen();
 }
+/* ---------- Das Königreich Regnum Solis Ortūs ---------- */
+// Erlasse des Königs, je Kapitel
+const ERLASS=[null,
+ 'Hört, hört! Erlass Seiner Majestät König Severus: Der Zehnte der Grenzlande wird verdoppelt, bis die Schatten vertrieben sind!',
+ 'Hört, hört! Erlass Seiner Majestät: Die Grenzlande werden neu besiedelt! Dreihundert treue Familien erhalten Haus und Feld!',
+ 'Hört, hört! Erlass Seiner Majestät: Wer Wurzelzeichen an seiner Tür trägt, verliert sein Haus. Der Alte Kreis ist verboten!',
+ 'Hört, hört! Erlass Seiner Majestät: Ausgangssperre nach Sonnenuntergang! Wer eine Sonnenfahne herunterreißt, hängt daneben!'];
+async function talkHerold(){
+  await say('Ausrufer',ERLASS[S.chap]||ERLASS[1]);
+  if(S.chap>=3&&!S.flags.severus2&&!S.flags.route)await say('Ausrufer','Und: Ritter Kael wird in den Palast gerufen! Seine Majestät wünscht {ihn|sie} zu sprechen!');
+}
+async function talkMarktfrau(){
+  const o=ruf('ruf_orden');
+  if(o>=2)return say('Marktfrau','Ritter Kael! Nehmt Euch einen Apfel, umsonst. Ihr schützt uns vor den Schatten.');
+  if(o<0)return say('Marktfrau','Ich... ich habe nichts gesagt. Ich verkaufe nur Äpfel. Bitte.');
+  await say('Marktfrau',S.chap>=3?'Der Zehnte frisst uns auf. Und der alte Hannes von nebenan ist seit drei Tagen fort. Einfach fort.':'Das Brot wird teurer, seit der König den Zehnten verdoppelt hat. Aber was soll man machen.');
+}
+async function talkBauerStimmung(){
+  const o=ruf('ruf_orden'),k=ruf('ruf_kreis');
+  if(k>=2)return say('Bauer','Ihr seid der Ritter, der Hedda geholfen hat? Dann seid Ihr hier willkommen. Leise, aber willkommen.');
+  if(o>=2)return say('Bauer','Jawohl, Herr Ritter. Alles in Ordnung hier. Wir zahlen, wir beten. Alles in Ordnung.');
+  await say('Bauer',S.chap>=2?'Die Ordensleute haben das halbe Saatgut mitgenommen. Für die Siedler, sagen sie. Und wovon leben wir?':'Hunger im Winter, Steuern im Sommer. So war es immer. Nur die Schatten sind neu.');
+}
+async function talkDorfSiedler(){
+  await say('Siedler',S.chap>=4?'Nachts klopft es an die Fenster. Die Alten sagen, das sind die, denen die Häuser gehörten.':'Schön hier, oder? Die Häuser waren schon eingerichtet. Sogar die Töpfe standen noch auf dem Herd.');
+  if(S.seal&&!S.flags.siedlerR){S.flags.siedlerR=1;await K('...Die Töpfe standen noch auf dem Herd.')}
+}
+// Briefe des Königs zwischen den Kapiteln: jeder kälter als der letzte
+const BRIEF=[null,null,
+ ['Ritter Kael','Weidenau ist frei. Gut gemacht. Meine Siedler warten schon. Haltet Euch an Aurelian und fragt nicht zu viel.','Severus, König von Regnum Solis Ortūs'],
+ ['Kael','Man berichtet mir von Zögern. Von Gesprächen mit Hexen und Ketzern. Ein Siegelträger zögert nicht. Euer Vater hat nie gezögert.','S.'],
+ ['Kael','Ihr seid mir etwas schuldig. Euer Leben, Euer Siegel, Euren Namen. Ich erwarte, dass Ihr bezahlt. So oder so.','S.']];
+async function koenigsBrief(n){
+  const b=BRIEF[n];if(!b||S.flags['brief'+n])return;S.flags['brief'+n]=1;
+  await Nar('Ein Bote in Rot und Gold reitet heran und überreicht einen versiegelten Brief. Das Wachs trägt die goldene Sonne des Königs.');
+  await info(`<h3>${gT('Brief des Königs')}</h3><p><i>${esc(gT(b[0]))},</i></p><p>${esc(gT(b[1]))}</p><p style="text-align:right"><i>${esc(gT(b[2]))}</i></p>`);
+  if(n===3&&has('lyra'))await Ly('Er droht dir. Der König droht dir.');
+  if(n===4&&has('brann'))await Br('So schreibt man an einen Hund, nicht an einen Ritter.');
+}
+// Zweite Begegnung mit Severus im Thronsaal
+async function talkSeverusThron(){
+  const f=S.flags;
+  if(f.severus2)return say('König Severus',f.severus2===2?'Ihr seid noch hier? Geht, bevor ich es mir anders überlege.':'Geht, Kael. Und tut Eure Pflicht.');
+  if(S.chap<3)return say('König Severus','Später, Ritter.');
+  await Nar('Der Thronsaal glänzt in Gold. König Severus sitzt erhöht, eine Hand auf dem Knauf seines Schwertes.');
+  await say('König Severus','Kael. Man erzählt sich Dinge über Euch. Ihr redet mit Hexen. Ihr lasst Bauern laufen. Ihr lest Bücher, die Euch nichts angehen.');
+  await say('König Severus','Ich frage Euch einmal: Wem gehört Ihr?');
+  if(has('cassian'))await say('Cassian','Majestät, Kael ist {der treueste Ritter|die treueste Ritterin}, {den|die} ich kenne.');
+  const r=await ask('Severus wartet auf eine Antwort.',['Schweigen und knien','Ihn zur Rede stellen']);
+  if(r===0){f.severus2=1;addRuf('ruf_orden',1);await Nar('Kael kniet nieder. Der Marmor ist kalt.');await say('König Severus','So ist es recht. Euer Vater hat auch so gekniet. Jedes Mal.')}
+  else{f.severus2=2;addRuf('ruf_orden',-1);
+    await K('Weidenau war voller Menschen. Ihr habt Euren Siedlern Häuser versprochen, bevor ich überhaupt losgeritten bin.');
+    await say('König Severus','Natürlich. Ein König plant voraus. Die Grenzlande waren widerspenstig. Jetzt werden sie treu sein.');
+    await say('König Severus','Das Siegel zeigt Euch, was Ihr sehen sollt. Wollt Ihr etwas anderes sehen, braucht Ihr kein Siegel. Nur einen Strick.');
+    await addRiss('severus')}
+  save();
+}
+/* ---------- */
 async function talkBenedikt(){
   const f=S.flags;
   if(f.benedikt){await say('Bruder Benedikt',S.chap>=3?'Man sagt, der Alte Kreis versteckt Kinder im Nebel. Wie Ratten.':'Das Licht ist Ordnung, Kael. Vergesst das nie.');if(S.chap>=2&&!f.route)await bundWahl('orden','Bruder Benedikt');return}
@@ -1157,7 +1215,7 @@ async function bossHirte(){
   if(S.memo.includes('brot'))await Nar('In Kaels Tasche liegt noch Maras Brot.');
   await K('Im Namen des Lichts: fahr zur Hölle, Dämon!');
   await battle(['hirte'],{boss:1,intro:'Der Schattenhirte erhebt seinen Stab!'});
-  S.flags.hirte=1;S.flags.ch2=1;{const a=riss();S.chap=2;addMemo('brief');await rissZurueck(a)}
+  S.flags.hirte=1;S.flags.ch2=1;{const a=riss();S.chap=2;addMemo('brief');await rissZurueck(a)}await koenigsBrief(2);
   await Nar('Der Schattenhirte zerfällt. Zurück bleibt ein gefalteter Brief voller Schattenrunen.');
   if(S.seal){await sealGlimpse('hirte','Ein junger Schäfer liegt im Staub. In seiner Hand ein Brief.');await K('...Das Siegel flackert. Nur die Hitze des Kampfes.')}
   if(S.memo.includes('brot'))await Nar(S.seal?'Kael legt Maras Brot neben den Brief. Warum, weiß {er|sie} selbst nicht.':'Kael legt Maras Brot neben Jorin.');
@@ -1198,7 +1256,7 @@ async function bossHexe(){
   await Br('Lass sie gehen. Mehr Sold für uns zwei.');
   await Br('Ich hab Spuren gesehen. Viele kleine Füße. Nach Süden, zur alten Höhle am Grenzweg. Der Nebel dort lichtet sich.');
   await ivetteJoin();
-  S.flags.hexe=1;S.flags.ch3=1;{const a=riss();S.chap=3;await rissZurueck(a)}save();
+  S.flags.hexe=1;S.flags.ch3=1;{const a=riss();S.chap=3;await rissZurueck(a)}await koenigsBrief(3);save();
 }
 const joinLv=()=>Math.max(1,S.party[0].lv-1);
 function joinMember(id){const m=(id==='brann'&&S.brannM)||mkMember(id,joinLv());for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.push(m);sfx('lvl');
@@ -1498,6 +1556,7 @@ async function riderAmbush(){
 async function talkAusrufer(){
   if(isNight())await say('Ausrufer','Geht nach Hause, Leute! Die Nacht gehört den Schatten. Und bald auch der Tag, sagt der Orden!');
   else await say('Ausrufer','Hört, hört! Der Sonnenorden verkündet: Die Schatten wandeln nun auch am Tag! Sie tragen Gesichter wie ihr und ich. Wer einen sieht, meldet ihn den Rittern!');
+  if(!isNight())await talkHerold();
   if(S.flags.nacht1&&!S.flags.ausruf1){S.flags.ausruf1=1;
     if(has('lyra'))await Ly('Die Schatten, die wir nachts gesehen haben, hatten keine Gesichter.');
     await K('Darum braucht man das Siegel. Ohne es sieht man nur die Maske.')}
