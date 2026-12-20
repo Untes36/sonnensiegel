@@ -935,7 +935,7 @@ async function bossHexe(){
 }
 const joinLv=()=>Math.max(1,S.party[0].lv-1);
 function joinMember(id){const m=(id==='brann'&&S.brannM)||mkMember(id,joinLv());for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.push(m);sfx('lvl');
-  toast(`${m.n} schließt sich an!`);if(S.party.length>3)setTimeout(()=>toast('Im Menü unter „Aufstellung“ wählst du, wer kämpft.'),1700)}
+  toast(`${m.n} schließt sich an!`);if(S.party.length>FIGHTERS)setTimeout(()=>toast('Im Menü unter „Aufstellung“ wählst du, wer kämpft.'),1700)}
 async function ivetteJoin(){
   await Nar('Schritte im Nebel. Eine junge Frau in weißer Ordensrobe tritt zwischen den Bäumen hervor.');
   await say('Ivette','Schwester Ivette, Heilerin der Kathedrale von Aurenhall. Der Hohepriester schickt mich.');
@@ -1177,10 +1177,10 @@ function goalHTML(){
 }
 async function formMenu(){
   if(S.party.length<2)return say('','Noch keine Begleiter.');
-  const lab=i=>i===0?'Anführer':i<3?'Kämpft':'Reserve';
+  const lab=i=>i===0?'Anführer':i<FIGHTERS?'Kämpft':'Reserve';
   while(true){
     const it=S.party.map((m,i)=>({l:`${m.n} · Stufe ${m.lv}`,r:lab(i),dis:i===0}));
-    const a=await menu(it,{cls:'center shopm',title:'Aufstellung – die ersten drei kämpfen'});
+    const a=await menu(it,{cls:'center shopm',title:'Aufstellung – die ersten vier kämpfen'});
     if(a<0)return;
     const b=await menu(S.party.map((m,i)=>({l:`${m.n} · Stufe ${m.lv}`,r:lab(i),dis:i===0||i===a})),{cls:'center shopm',title:`${S.party[a].n} tauschen mit …`});
     if(b<0)continue;

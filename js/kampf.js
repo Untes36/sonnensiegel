@@ -15,10 +15,12 @@ function chapBoost(d){if(!S||ESC||S.map==='turm'||d.noEsc)return[1,1];if(S.chap<
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]);
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]);
   return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.sz||(d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
-function pPos(i){const n=B.pa.length;return[234+i*12,(n===1?70:n===2?56:48)+i*(n===2?40:32)]}
+// Bis zu vier Helden kämpfen
+const FIGHTERS=4;
+function pPos(i){const n=B.pa.length;return[(n===4?228:234)+i*12,(n===1?70:n===2?56:n===4?38:48)+i*(n===2?40:n===4?28:32)]}
 function bmsg(t,ms=1000){t=gT(t);
   if(!B)return Promise.resolve();
   B.msgEl.textContent=t;B.msgEl.style.visibility='visible';
@@ -680,7 +682,7 @@ async function battle(ids,o={}){
   const cnt={};en.forEach(e=>cnt[e.id]=(cnt[e.id]||0)+1);const seen={};
   en.forEach(e=>{if(cnt[e.id]>1){seen[e.id]=(seen[e.id]||0)+1;e.suf=' '+'ABCD'[seen[e.id]-1]}});
   for(const e of en)bes(e.id).s=1;
-  B={night:isNight()&&OUTDOOR.has(S.map),en,pa:S.party.slice(0,3),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,noFlee:!!o.noFlee,bg:BBG[MAPS[S.map].bg||'feld']};
+  B={night:isNight()&&OUTDOOR.has(S.map),en,pa:S.party.slice(0,FIGHTERS),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,noFlee:!!o.noFlee,bg:BBG[MAPS[S.map].bg||'feld']};
   for(const m of B.pa){m.st=stats(m);m.guard=0}
   const pan=el('bp','<div class="bx"></div><div class="bx"></div>');B.enEl=pan.children[0];B.paEl=pan.children[1];
   B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';spdBtn();
