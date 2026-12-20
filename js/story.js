@@ -658,13 +658,19 @@ async function onEnter(){
     await Br('Riecht nach Rauch. Und nach Haferbrei.');
     await K('Dämonenfraß. Bleib wachsam.');}
 }
+// Weg nach Süden zur Dornenklamm: Sperre auf beiden Feldern vor dem Ausgang und auf dem Ausgang selbst,
+// damit man nicht seitlich am Nebel vorbeilaufen kann.
+async function klammDeny(){
+  if(!S.flags.ch3){await Nar('Dichter, kalter Nebel versperrt den Weg nach Süden.');await stepBack();return true}
+  if(!ch3Open()){await ch3Block();await stepBack();return true}
+  return false;
+}
 async function trig(x,y){
   if(S.map==='dom'&&y<=5&&!S.flags.brannBack){await brannReturn();return false}
   if(S.map==='feld'){
     if(x===15&&y===1&&!S.flags.hirte){await Br('Erst Weidenau, im Osten. Der Wald läuft nicht weg.');await stepBack();return true}
     if(x===15&&y===1&&!ch2Open()){await ch2Block();await stepBack();return true}
-    if(x===22&&y===17&&!S.flags.ch3){await Nar('Dichter, kalter Nebel versperrt den Weg nach Süden.');await stepBack();return true}
-    if(x===22&&y===17&&!ch3Open()){await ch3Block();await stepBack();return true}
+    if(x===22&&(y===17||y===18)&&await klammDeny())return true;
   }
   if(S.map==='hoehle'&&y===12&&S.flags.ch3&&!S.flags.final){await finale();return true}
   return false;
