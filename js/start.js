@@ -109,6 +109,9 @@ function drawWalk(){
     if(lk.mon){fig({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1});continue}
     fig({...lk,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8+(lk.dog?0:((now+ph)%1400<700?0:0)),1,{shadow:sh,side,back,flip:side&&dx>0});
   }
+  // Schilder über Händlern, Schmiede, Gasthaus usw.
+  for(const e of list){const k=!e.player&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
+    svcBubble(g,k,sx+8,e.board?sy:sy-8)}
   drawWisps(ox,oy);
   drawWeather(ox,oy,FDT);
   if(S.map==='moor'){// Moornebel: dunkler Schleier und treibende Schwaden

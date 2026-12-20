@@ -587,6 +587,18 @@ function ents0(){
       !(f.wf1&&f.wf2)&&{id:'wg2',x:10,y:5,gate:1,talk:wGate},
       !f.wk&&{id:'wk',x:9,y:2,look:'kraeheb',talk:bossKraehen},
       f.wsignal?{id:'signal',x:10,y:1,fire:1,talk:()=>Nar('Das Signalfeuer lodert hoch über dem Grenzweg.')}:{id:'signal',x:10,y:1,brazier:1,talk:lightSignal}].filter(Boolean);
+    case 'mine':return[
+      {id:'feuer',x:19,y:14,fire:1,talk:campfire},
+      !f.mc1&&{id:'mc1',x:1,y:1,chest:1,talk:()=>chestGear('mc1','runenpanzer')},
+      !f.mc2&&{id:'mc2',x:20,y:9,chest:1,talk:()=>chest('mc2','feder',3)},
+      !f.mc3&&{id:'mc3',x:1,y:12,chest:1,talk:()=>chest('mc3','aether',3)},
+      !f.minenwyrm&&{id:'minenwyrm',x:18,y:2,look:'wyrm',talk:bossMinenwyrm}].filter(Boolean);
+    case 'grab':return[
+      {id:'feuer',x:15,y:16,fire:1,talk:campfire},
+      !f.gc1&&{id:'gc1',x:1,y:1,chest:1,talk:()=>chestGear('gc1','zweihaender')},
+      !f.gc2&&{id:'gc2',x:24,y:1,chest:1,talk:()=>chestGear('gc2','sternenzepter')},
+      !f.gc3&&{id:'gc3',x:1,y:16,chest:1,talk:()=>chest('gc3','trank',6)},
+      !f.huegelkoenig&&{id:'huegelkoenig',x:13,y:2,look:'skelett',talk:bossHuegel}].filter(Boolean);
     case 'kessel':return[
       {id:'khaus',x:4,y:8,spot:1,talk:kHaus},
       {id:'kgrab',x:12,y:13,spot:1,talk:kGrab},

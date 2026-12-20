@@ -15,8 +15,27 @@ function chapBoost(d){if(!S||ESC||S.map==='turm'||d.noEsc)return[1,1];if(S.chap<
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]);
-  return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.sz||(d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]);
+  return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.sz||(d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
+}
+// Stufe der Gegner für die Kampfleiste: Gebietsstufe, je nach Stärke im Gebiet etwas darüber oder darunter.
+// Bosse haben eine feste Stufe, mitwachsende Gegner richten sich nach der Gruppe.
+const BOSS_LV={minenwyrm:15,huegelkoenig:21,kraehenkoenigin:4,jost:5,hirte:6,aschwurm:6,hauke:8,gunnar:9,bertold:9,hexe:10,koloss:12,archivar:11,lyra:13,steinwaechter:13,sternkoloss:16,aurelian:18,sturmkoenigin:26,arenawyrm:30,urdrache:35};
+let ARENA_LV=null;const MEDXP={};
+function medXp(mk){if(MEDXP[mk])return MEDXP[mk];const l=[...new Set(((MAPS[mk]&&MAPS[mk].enc)||[]).flat())].map(k=>EN[k]&&EN[k].xp).filter(Boolean).sort((a,b)=>a-b);return MEDXP[mk]=l.length?l[l.length>>1]:20}
+function enLv(id){
+  const d=EN[id];if(!d||!S)return 1;
+  const al=Math.round(avgLv()),q=S.ng&&!d.noNg?Math.min(S.ng,3):0,df=S.diff===0?-1:S.diff===2?1:0;
+  const rel=med=>Math.max(-2,Math.min(3,Math.round(Math.log2((d.xp||med)/med)*2)));
+  let lv;
+  if(d.lvS)lv=al+(d.boss?2:1);
+  else if(BOSS_LV[id]&&!ARENA_LV&&S.map!=='turm')lv=BOSS_LV[id];
+  else if(ARENA_LV)lv=ARENA_LV+(d.boss?3:rel(30));
+  else if(S.map==='turm')lv=6+Math.round(tfl()*1.6)+(d.boss?2:rel(25));
+  else if(ESC)lv=al+rel(25);
+  else if(S.flags.route&&S.map!=='dom')lv=15+rel(70);
+  else{const m=MAPS[S.map];lv=(m&&m.lv||al)+(d.boss?3:rel(medXp(S.map)))}
+  return Math.max(1,Math.min(99,lv+q*6+df));
 }
 // Bis zu vier Helden kämpfen
 const FIGHTERS=4;
@@ -34,8 +53,8 @@ function updPanel(){
   if(!B)return;
   const alive=B.en.filter(e=>e.hp>0);
   const stB=u=>u.sts?Object.keys(u.sts).map(k=>`<i class="sd ${k}" title="${STN[k]}"></i>`).join(''):'';
-  B.enEl.innerHTML=alive.map(e=>`<div>${esc(eName(e))}${e.suf||''}${stB(e)}</div>`).join('');
-  B.paEl.innerHTML='<div class="pr ph"><span></span><span>LP</span><span>MP</span></div>'+B.pa.map((m,i)=>{const s=stats(m);return`<div class="pr${i===B.act?' on':''}${m.hp<=0?' ko':''}"><span class="nm${(m.lb||0)>=100?' lbf':''}">${esc(m.n)}${stB(m)}<i class="gb lb"><i style="width:${Math.round(m.lb||0)}%"></i></i></span><span><b class="${m.hp<s.mhp/4?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${m.hp<s.mhp/4?'lo':m.hp<s.mhp/2?'md':''}"><i style="width:${Math.max(0,Math.min(100,m.hp/s.mhp*100))}%"></i></i></span><span>${m.mp}<i class="gb mp"><i style="width:${Math.max(0,Math.min(100,m.mp/Math.max(1,s.mmp)*100))}%"></i></i></span></div>`}).join('');
+  B.enEl.innerHTML=alive.map(e=>`<div>${esc(eName(e))}${e.suf||''}<em class="lv${e.lv>avgLv()+4?' hi':''}">Lv ${e.lv}</em>${stB(e)}</div>`).join('');
+  B.paEl.innerHTML='<div class="pr ph"><span></span><span>LP</span><span>MP</span></div>'+B.pa.map((m,i)=>{const s=stats(m);return`<div class="pr${i===B.act?' on':''}${m.hp<=0?' ko':''}"><span class="nm${(m.lb||0)>=100?' lbf':''}">${esc(m.n)}<em class="lv">Lv ${m.lv}</em>${stB(m)}<i class="gb lb"><i style="width:${Math.round(m.lb||0)}%"></i></i></span><span><b class="${m.hp<s.mhp/4?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${m.hp<s.mhp/4?'lo':m.hp<s.mhp/2?'md':''}"><i style="width:${Math.max(0,Math.min(100,m.hp/s.mhp*100))}%"></i></i></span><span>${m.mp}<i class="gb mp"><i style="width:${Math.max(0,Math.min(100,m.mp/Math.max(1,s.mmp)*100))}%"></i></i></span></div>`}).join('');
 }
 /* ---------- Kampfanimation ---------- */
 const ANIMS=[];

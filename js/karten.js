@@ -21,7 +21,7 @@ const MAPS={
   "##########################"],
   exits:[{x:25,y:8,to:'feld',tx:1,ty:8,deny:async()=>{if(!S.flags.maraBrot&&!S.flags.hirte&&S.flags.intro)await maraBrot();return false}},{x:0,y:8,to:'stadt',tx:26,ty:8},{x:13,y:14,to:'kerker',tx:12,ty:2,deny:async()=>{if(S.flags.hirte)return false;await say('Wache','Der Kerker ist gesperrt, {Herr|Herrin} Kael. Befehl des Hohepriesters. Erst nach Eurer Rückkehr aus Weidenau.');await stepBack();return true}}]},
  feld:{name:'Grenzweg',bg:'feld',rows:[
-  "TTTTTTTTTTTTTTT,TTTTTTTTTTTTTT",
+  "TTTTTT,TTTTTTTT,TTTTTTTTTTTTTT",
   "TT............T,T....TT......T",
   "T.....F........,......rr.....T",
   "T...TT.........,.............T",
@@ -41,10 +41,10 @@ const MAPS={
   "T.....................,......T",
   "TTTTTT................,rrrrrrT",
   "TTTTTTTT,TTTTTTTTTTTTT,rrrrrrT"],
-  exits:[{x:0,y:8,to:'burg',tx:24,ty:8},{x:29,y:8,to:'dorf',tx:1,ty:8,deny:()=>ch1Deny()},{x:29,y:14,to:'wacht',tx:9,ty:12},{x:8,y:19,to:'kessel',tx:12,ty:1,deny:async()=>{if(S.flags.hirte)return false;if(has('brann'))await Br('Da unten liegt Kessel. ...Nicht jetzt. Weidenau zuerst.');else await Nar('Ein zugewachsener Pfad führt nach Süden.');await stepBack();return true}},{x:15,y:0,to:'wald',tx:13,ty:18},{x:22,y:19,to:'klamm',tx:4,ty:1,deny:()=>klammDeny()},{x:0,y:14,to:'moor',tx:24,ty:10,deny:async()=>{if(S.flags.hirte)return false;if(has('brann'))await Br('Das Irrmoor? Erst die Arbeit, {Kleiner|Kleine}. Weidenau liegt im Osten.');else await Nar('Der Weg ins Moor ist überflutet.');await stepBack();return true}}],
+  exits:[{x:6,y:0,to:'mine',tx:11,ty:14,deny:()=>optDeny('mine')},{x:0,y:8,to:'burg',tx:24,ty:8},{x:29,y:8,to:'dorf',tx:1,ty:8,deny:()=>ch1Deny()},{x:29,y:14,to:'wacht',tx:9,ty:12},{x:8,y:19,to:'kessel',tx:12,ty:1,deny:()=>kesselDeny()},{x:15,y:0,to:'wald',tx:13,ty:18},{x:22,y:19,to:'klamm',tx:4,ty:1,deny:()=>klammDeny()},{x:0,y:14,to:'moor',tx:24,ty:10,deny:async()=>{if(S.flags.hirte)return c2Deny();if(has('brann'))await Br('Das Irrmoor? Erst die Arbeit, {Kleiner|Kleine}. Weidenau liegt im Osten.');else await Nar('Der Weg ins Moor ist überflutet.');await stepBack();return true}}],
   enc:[['laeufer'],['laeufer','laeuferin'],['schleim'],['schleim','schleim'],['bandit'],['bandit','banditin'],['kroete'],['schleim','schleim','schleim']]},
  dorf:{name:'Weidenau',bg:'dorf',rows:[
-  "TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTT,TTTTTTTTTTTT",
   "T..RRRR.......RRRR.....T",
   "T..HHHH.......HHHH..F..T",
   "T..HDHH.......HHDH.....T",
@@ -62,7 +62,7 @@ const MAPS={
   "T...xxxx.........F.....T",
   "T......................T",
   "TTTTTTTTTTTTTTTTTTTTTTTT"],
-  exits:[{x:0,y:8,to:'feld',tx:28,ty:8},{x:23,y:8,to:'bucht',tx:1,ty:8,deny:async()=>{if(S.flags.hirte)return false;await Ly('Dort hinten geht es zur Küste. Aber zuerst... das Dorf.');await stepBack();return true}}]},
+  exits:[{x:11,y:0,to:'grab',tx:12,ty:16,deny:()=>optDeny('grab')},{x:0,y:8,to:'feld',tx:28,ty:8},{x:23,y:8,to:'bucht',tx:1,ty:8,deny:async()=>{if(S.flags.hirte)return c2Deny();await Ly('Dort hinten geht es zur Küste. Aber zuerst... das Dorf.');await stepBack();return true}}]},
  wald:{name:'Nebelwald',bg:'wald',rows:[
   "TTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTT........TTTTTTTTT",
@@ -128,7 +128,7 @@ const MAPS={
   "#ffffffffFfff,,fffFfffffff##",
   "#FFfffffffffffffffffffffFF##",
   "############################"],
-  exits:[{x:27,y:8,to:'burg',tx:1,ty:8},{x:0,y:8,to:'pass',tx:24,ty:17,deny:async()=>{if(S.flags.hirte||S.flags.route)return false;await say('Wache','Der Bergpass ist gesperrt, bis Weidenau gesäubert ist. Befehl des Hohepriesters.');await stepBack();return true}},{x:13,y:5,to:'dom',tx:10,ty:18,deny:async()=>{if(S.flags.route)return false;await stepBack();return true}}]},
+  exits:[{x:27,y:8,to:'burg',tx:1,ty:8},{x:0,y:8,to:'pass',tx:24,ty:17,deny:async()=>{if(S.flags.route)return false;if(S.flags.hirte)return c2Deny();await say('Wache','Der Bergpass ist gesperrt, bis Weidenau gesäubert ist. Befehl des Hohepriesters.');await stepBack();return true}},{x:13,y:5,to:'dom',tx:10,ty:18,deny:async()=>{if(S.flags.route)return false;await stepBack();return true}}]},
  kerker:{name:'Kerker der Sonnenburg',bg:'kerker',rows:["KKKKKKKKKKKKKKKKKKKKKKKK",
   "KKKKKKKKKKKKSKKKKKKKKKKK",
   "KkkkKkkkKKKkkkKKkkkKkkkK",
@@ -322,7 +322,51 @@ const MAPS={
   "CoooooooooLLoooooooooC",
   "CCCCCCCCCCLLCCCCCCCCCC"],
   exits:[{x:10,y:19,to:'stadt',tx:13,ty:7},{x:11,y:19,to:'stadt',tx:13,ty:7}],
-  enc:[['ritter'],['inquis','ritter'],['waechter'],['ritter','ritter'],['inquis','waechter']]}
+  enc:[['ritter'],['inquis','ritter'],['waechter'],['ritter','ritter'],['inquis','waechter']]},
+ // Freiwillige Gebiete: früh erreichbar, aber mit deutlich stärkeren Gegnern (opt). boost = Zuschlag auf LP und Angriff.
+ mine:{name:'Verlassene Mine',bg:'hoehle',opt:1,lv:12,rows:[
+  "WWWWWWWWWWWWWWWWWWWWWW",
+  "WccccWWWWWWWWWWWcccccW",
+  "WccccWWWWWWWWWWWcccccW",
+  "WcccccccccccWWWWcccccW",
+  "WWcWWWWWWWWcWWWWWWcWWW",
+  "WWcWWccccccccccccccWWW",
+  "WWcWWcWWWWWWWWWWWWWWWW",
+  "WWcccccWWWccccccccccWW",
+  "WWWWWWcWWWcWWWWWWWWcWW",
+  "WccccccccccWWWcccccccW",
+  "WcWWWWWWWWWWWWcWWWWWWW",
+  "WcWWccccccccccccccccWW",
+  "WcccccWWWWWcWWWWWWWcWW",
+  "WWWWWWWWWWWcWWWWWWWcWW",
+  "WWWWWWWWWWWcccccccccWW",
+  "WWWWWWWWWWWcWWWWWWWWWW"],
+  exits:[{x:11,y:15,to:'feld',tx:6,ty:1}],
+  enc:[['golem'],['wyrm'],['flatter','flatter','flatter'],['golem','flatter'],['skelett','skelett'],['wyrm','flatter'],['spinne','spinne','golem']]},
+ grab:{name:'Hügelgräber',bg:'moor',opt:1,lv:18,boost:[1.6,1.45],rows:[
+  "ZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+  "ZqqqqgqgqqqqZZqqqqqqqqqqqZ",
+  "ZqJJJqqqqqqqqqqqqqJJJJqqqZ",
+  "ZqJJJqqZqqZqqqqqqqJJJJqqqZ",
+  "ZqqqqqqqqqqqxxxqqqqqqqqqgZ",
+  "ZqqqqqqqqqqxxqxxqqqqqqqqqZ",
+  "ZZqqZqqqqqxxqqqxqqqqZqqqqZ",
+  "ZZqqqqqqqxxqqqqxxqqqqqqqZZ",
+  "ZqqqJJJqqxqqJJqqxqqqJJJqZZ",
+  "ZqqqJJJqqxqqJJqqxqqqJJJqqZ",
+  "ZqgqqqqqqxqqqqqqxqqqqqqqqZ",
+  "ZqqqqqqqqxxqqqqxxqqqZqqgqZ",
+  "ZZqqZqqqqqxxxxxxqqqqqqqqqZ",
+  "ZZZqqqqqqqqqxqqqqqqqqqqZZZ",
+  "ZqqqqqqgqqqqxqqqqJJJqqqqqZ",
+  "ZqJJqqqqqqqqxqqqqJJJqqgqqZ",
+  "ZqqqqqqqqqqqxqqqqqqqqqqqqZ",
+  "ZZZZZZZZZZZZxZZZZZZZZZZZZZ"],
+  exits:[{x:12,y:17,to:'dorf',tx:11,ty:1}],
+  enc:[['skelett','skelett','skelett'],['nachtmahr'],['schlick','skelett'],['wyrm','skelett'],['nachtmahr','flatter','flatter'],['schrat','schlick']]}
 };
+// Gebietsstufe: ungefähr die Stufe, mit der man dort ankommt. Gegner zeigen im Kampf ihre Stufe danach an.
+const AREA_LV={feld:2,wacht:3,dorf:4,kessel:5,bucht:6,pass:7,moor:7,wald:8,garten:8,archiv:9,kerker:10,klamm:11,hoehle:12,dom:16};
+for(const k in AREA_LV)MAPS[k].lv=AREA_LV[k];
 const BBG={pass:['#a8c0e0','#e8f0f8','#d0dce8','#8aa0b8'],moor:['#3a4a3a','#6a7a5a','#3a4a2a','#2a3a22'],dom:['#2a2238','#e0c060','#5a4a6a','#3a2e48'],kerker:['#16131a','#3a3542','#4a4450','#2a2630'],bucht:['#7aa8d8','#e0c890','#c8a870','#1e4a8a'],feld:['#6f9fd8','#cfe3ee','#4c8a3c','#3d7531'],dorf:['#5a4a62','#b98a74','#5a4c44','#3c322c'],wald:['#1f3a32','#4a6a52','#2c5a2e','#1f4d26'],hoehle:['#120f18','#2c2733','#3b3445','#2c2733'],burg:['#6f9fd8','#e8e0f0','#9f9a8c','#8a8576']};
 

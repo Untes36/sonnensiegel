@@ -259,7 +259,7 @@ function mkTracks(){
     V('lead',{w:'triangle',vol:.11,fx:1},sq('E5:4 C5:2 B4:2 A4:8 C5:2 D5:2 E5:4 G#4:8 E5:2 F5:2 E5:2 D5:2 F5:4 D5:4 B4:4 G#4:4 A4:8')),
     V('pad',{vol:.014,cut:520,fx:1,slow:1},padV(c,3)),V('bass',{w:'triangle',vol:.14},bassV(c,'0:8')),
     V('arp',{w:'sine',vol:.035,fx:1},arpV(c,'0 . 2 . 4 . 2 .',5,2))]};
-  T.wacht=T.kerker;T.garten=T.wald;T.archiv=T.dom;
+  T.wacht=T.kerker;T.garten=T.wald;T.archiv=T.dom;T.mine=T.hoehle;T.grab=T.moor;
   return T;
 }
 let TR=null,MU=null,MB=null,ECHO=null,NZ=null,BGM=null;
