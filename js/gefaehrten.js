@@ -5,9 +5,12 @@
    Ein schwarzer Wolf aus dem Zwinger der Wolfsritter, der Elite des Königs. Der Mann im roten Mantel (Magnus)
    hat ihn Kael als Welpen geschenkt. Nox spricht nicht, aber er sieht, was das Siegel verbirgt. */
 const WN=()=>BASE.wolf.n;
+// Nox spricht nicht, aber er zeigt sich: eigene Zeilen mit Porträt und Gesichtsausdruck
+const No=(t,ex)=>say('Nox',t,{ex});
 async function wolfIntro(){
   await Nar('Ein schwarzer Wolf liegt auf den Stufen des Hofs. Er trägt einen Harnisch aus Ordensstahl, der genau auf seinen Rücken passt.');
   await K('Nox. Heute brechen wir auf. Bleib bei mir.');
+  await No('*hebt den Kopf und wedelt einmal mit dem Schwanz*','freundlich');
   await Nar('Der Wolf steht auf und stellt sich neben Kael, als hätte er nie etwas anderes getan.');
   S.flags.wolf=1;if(!has('wolf'))S.party.push(mkMember('wolf'));
 }
@@ -32,6 +35,7 @@ async function wolfMagnus(){
   await Nar('Nox stellt sich vor Kael. Sein Nackenfell sträubt sich.');
   await say('Feldherr Magnus','Der Wolf lebt noch. Ich habe ihn dir selbst aus dem Zwinger geholt, an deinem sechsten Geburtstag.');
   await say('Feldherr Magnus','Er sollte dich lehren, was Treue ist. Wie ich sehe, hat er nur dich gelernt.');
+  await No('*Grrrrr...*','wuetend');
   await Nar('Nox knurrt. Zum ersten Mal knurrt er einen Menschen an.');
 }
 // Nach dem ersten Kampf gegen „Schatten“ zögert der Wolf: Tiere sehen ohne Siegel.
@@ -40,6 +44,7 @@ async function wolfZoegern(ens){
   if(!ens.some(e=>!e.d.real&&!e.d.boss&&!trueF(e.d)))return false;
   f.wolfZ=1;
   await Nar('Nox winselt. Er schnuppert an der Asche, wo eben noch ein Schatten stand, und legt sich flach auf den Boden.');
+  await No('*winselt leise*','traurig');
   await K('Ruhig, Nox. Es waren keine Menschen mehr.');
   if(has('lyra'))await Ly('Er hat sie nicht angeknurrt, Kael. Kein einziges Mal.');
   else if(has('brann'))await Br('Komisch. Bei echten Biestern geht er sofort an die Kehle.');
@@ -48,13 +53,15 @@ async function wolfZoegern(ens){
 TALKS.wolf=[
   async()=>{await Nar('Nox legt den Kopf auf Kaels Knie.');await K('Weißt du noch? Du warst so klein, dass du in meinen Helm gepasst hast.');
     await K('Der Mann im roten Mantel hat dich mir gegeben. Einen Wolf aus dem Zwinger der Wolfsritter. Ich weiß nicht mehr, wie er hieß.');
-    await Nar('Nox schnaubt leise.')},
+    await No('*schnaubt leise*','freundlich')},
   async()=>{await K('Früher hast du jeden Dieb auf hundert Schritt gerochen, Nox. Bei den Schatten knurrst du nicht.');
     await Nar('Nox sieht Kael an. Dann sieht er nach Osten, wo Weidenau liegt.');
-    await K(S.seal?'Was siehst du, das ich nicht sehe?':'Du hast es die ganze Zeit gewusst. Und ich habe dir nicht zugehört.')},
+    await K(S.seal?'Was siehst du, das ich nicht sehe?':'Du hast es die ganze Zeit gewusst. Und ich habe dir nicht zugehört.');
+    await No('*legt den Kopf schief*','ernst')},
   async()=>{await K('Die Wolfsritter sagen, ein Wolf folgt nur einem einzigen Menschen, sein Leben lang.');
     await Nar('Nox rückt näher ans Feuer, bis sein Fell Kaels Arm berührt.');
-    await K('Dann pass gut auf mich auf. Und ich auf dich. Egal, wohin der Weg führt.')}
+    await K('Dann pass gut auf mich auf. Und ich auf dich. Egal, wohin der Weg führt.');
+    await No('*brummt zufrieden*','freundlich')}
 ];
 // Rückblende: der Welpe
 async function rbWelpe(){
@@ -94,6 +101,7 @@ async function seranaUeberfall(){
   await Nar('Eine Gestalt kniet über Kaels Gepäck. Rotes Haar glänzt im Glutschein. Ihre Hand steckt schon im Geldbeutel.');
   if(has('wolf'))await Nar('Nox ist schneller als jeder Wächter. Mit einem Satz steht er über ihr, die Zähne an ihrer Kehle.');
   else await Nar('Kael packt ihr Handgelenk, bevor sie sich aufrichten kann.');
+  if(has('wolf'))await No('*Grrrrr*','wuetend');
   await Se('Ganz ruhig! Ruhig... Ich wollte nur nachsehen, ob Ihr gut schlaft. Ihr schlaft gut. Fast zu gut.');
   await K('Wer bist du?');
   await Se('Serana. Ich finde Dinge. Türen, Wege, Leute, die nicht gefunden werden wollen. Heute wollte ich ein bisschen Gold finden.');
@@ -125,7 +133,7 @@ async function seranaFalle(){
   await Se('Beeindruckend. Wirklich. Ich musste wissen, ob Ihr den Preis wert seid, den man auf Euch zahlt.');
   await K('Du hast uns verkauft.');
   await Se('Ich habe Euch geprüft. Und das Gold für den Hinweis habe ich schon. Wir haben beide gewonnen, oder?');
-  if(has('wolf'))await Nar('Nox knurrt sie an. Serana sieht zum ersten Mal unsicher aus.');
+  if(has('wolf')){await No('*Grrrrr*','wuetend');await Nar('Nox knurrt sie an. Serana sieht zum ersten Mal unsicher aus.')}
   if(has('brann'))await Br('Ich hab mal gesagt, die hat Mumm. Ich nehm’s nicht zurück. Ich hab nur nicht gesagt, dass ich ihr traue.');
   const r=await ask('Was tut Kael mit Serana?',['Ihr verzeihen','Sie fortschicken'],'Serana');
   if(r===0){f.seranaVerz=1;
@@ -175,6 +183,7 @@ for(const[de,en]of I18N_P.slice(-6)){const names=[];const src=de.split(/(\{\d+\}
 
 /* ---------- Englisch ---------- */
 Object.assign(I18N_D,{
+ '*hebt den Kopf und wedelt einmal mit dem Schwanz*':'*raises his head and wags his tail once*','*Grrrrr...*':'*Grrrrr...*','*Grrrrr*':'*Grrrrr*','*winselt leise*':'*whimpers softly*','*schnaubt leise*':'*snorts softly*','*legt den Kopf schief*':'*tilts his head*','*brummt zufrieden*':'*rumbles contentedly*',
  'Mitten in der Nacht knackt ein Ast. Das Feuer ist fast heruntergebrannt.':'In the dead of night, a branch snaps. The fire has nearly burned out.',
  'Eine Gestalt kniet über Kaels Gepäck. Rotes Haar glänzt im Glutschein. Ihre Hand steckt schon im Geldbeutel.':'A figure kneels over Kael\'s pack. Red hair gleams in the glow of the embers. Her hand is already in the coin purse.',
  'Eine Gestalt kniet über Kaelas Gepäck. Rotes Haar glänzt im Glutschein. Ihre Hand steckt schon im Geldbeutel.':'A figure kneels over Kaela\'s pack. Red hair gleams in the glow of the embers. Her hand is already in the coin purse.',

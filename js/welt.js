@@ -462,6 +462,7 @@ function portraitLook(name){
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
   if(name==='Lyra'&&S.lyraM)return{o:lookOf(S.lyraM)};
   if(BASE[name.toLowerCase()])return{o:lookOf(mkMember(name.toLowerCase()))};
+  if(name===BASE.wolf.n)return{o:lookOf(mkMember('wolf'))};
   const k=PORT[name];if(!k||!LK[k])return null;
   return{o:PFACE[k]?{...LK[k],fid:k}:LK[k],sh:(k==='hirte'||k==='hexe'||SHADOW_NAMES.has(name))&&S.seal};
 }
