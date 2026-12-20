@@ -9,10 +9,12 @@ const eName=e=>S.seal&&!trueF(e.d)&&!unveil()?e.d.n:e.d.tn;
 let ESC=null;
 const avgLv=()=>S.party.reduce((a,m)=>a+m.lv,0)/S.party.length;
 function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')return .7+.1*(S.tf||1);return 1}
+// Kapitel 1 und 2: Gegner etwas zäher und stärker (nur normale Kämpfe, nicht Arena/Nacht/Turm)
+function chapBoost(d){if(!S||S.chap>2||ESC||S.map==='turm'||d.noEsc)return[1,1];return d.boss?[1.2,1.1]:[1.3,1.15]}
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es));
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]);
   return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.boss?2:1,heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 function pPos(i){const n=B.pa.length;return[234+i*12,(n===1?70:n===2?56:48)+i*(n===2?40:32)]}
