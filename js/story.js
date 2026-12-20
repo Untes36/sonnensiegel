@@ -1627,7 +1627,7 @@ function chestCnt(mk){const l=chestList()[mk]||[];return[l.filter(id=>S.flags[id
 function entsOf(mk){const o=S.map;S.map=mk;try{return ents()}catch(e){return[]}finally{S.map=o}}
 // Wichtige Orte: Händler, Schmiede, Apotheke, Gasthaus, Auftragstafel, Arena.
 // Sie bekommen auf der Karte ein kleines Schild über dem Kopf und sind in der Kartenansicht immer eingezeichnet.
-const SVC_ID={shop:'h',haendler:'h',schmiedin:'s',apo:'a',agnes:'a',wirt:'g',brett:'t',arena:'r'};
+const SVC_ID={shop:'h',haendler:'h',schmiedin:'s',apo:'a',agnes:'a',wurzelh:'a',wirt:'g',brett:'t',arena:'r'};
 const SVC={h:['Händler','#ffd34a'],s:['Schmiede','#b8c8da'],a:['Apotheke','#5fd08a'],g:['Gasthaus','#ff9a5a'],t:['Anschlagbrett','#f0e0b0'],r:['Arena','#ff6a6a']};
 const svcOf=e=>e&&SVC_ID[e.id];
 // Kleines Bildzeichen, 7×7 Pixel ab (x,y), Größe z pro Pixel
