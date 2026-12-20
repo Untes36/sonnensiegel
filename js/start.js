@@ -92,6 +92,24 @@ function drawWalk(){
     if(e.spot)continue;
     if(e.brazier){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+7,12,9);g.fillStyle='#5a5a66';g.fillRect(sx+3,sy+8,10,3);g.fillStyle='#3a3a44';g.fillRect(sx+5,sy+11,6,4);g.fillStyle='#2a2020';g.fillRect(sx+4,sy+7,8,2);continue}
     if(e.lever){g.fillStyle='#3a3a44';g.fillRect(sx+4,sy+11,8,4);g.fillStyle='#5a5a66';g.fillRect(sx+5,sy+12,6,2);g.save();g.translate(sx+8,sy+12);g.rotate(e.on?.6:-.6);g.fillStyle='#8a6a3a';g.fillRect(-1,-9,2,9);g.fillStyle=e.on?'#7af07a':'#e05050';g.fillRect(-2,-11,4,3);g.restore();continue}
+    if(e.tower){// Sternenturm am Bergpass: schmaler Turm aus dunklem Stein, Kristall auf der Spitze
+      const x0=sx-12,w=40,top=sy-62,R=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(x,y,ww,hh)},pl=Math.floor(now/300)%4;
+      R(x0-2,sy+14,w+4,3,'rgba(20,16,32,.35)');
+      R(x0,top+10,w,sy+16-top-10,'#1a1020');R(x0+1,top+11,w-2,sy+15-top-10,'#4a4a5c');
+      for(let y=top+14;y<sy+14;y+=6)for(let x=x0+2+((y/6|0)%2)*4;x<x0+w-3;x+=8)R(x,y,5,1,'#3a3a4a');
+      R(x0+1,top+11,4,sy+4-top,'#5a5a6e');R(x0+w-6,top+11,5,sy+4-top,'#363644');
+      for(const yy of [top+30,sy-14])R(x0-1,yy,w+2,3,'#1a1020'),R(x0,yy,w,2,'#e8f0f8');
+      R(x0-3,top+6,w+6,6,'#1a1020');R(x0-2,top+7,w+4,4,'#5a5a6e');
+      for(let i=0;i<5;i++)R(x0-3+i*10,top,6,7,'#1a1020'),R(x0-2+i*10,top+1,4,5,'#5a5a6e'),R(x0-2+i*10,top,4,2,'#f0f6fc');
+      R(x0-2,top+6,w+4,2,'#f0f6fc');
+      const cr=pl%2?'#7af0ff':'#c8faff';const cx=x0+w/2;
+      R(cx-4,top-14,8,14,'#1a1020');R(cx-3,top-12,6,10,cr);R(cx-1,top-16,2,4,'#1a1020');R(cx-1,top-15,2,2,'#ffffff');R(cx-2,top-11,1,6,'#ffffff');
+      g.save();g.globalAlpha=.18+.08*Math.sin(now/300);g.fillStyle='#7af0ff';g.beginPath();g.arc(cx,top-7,14,0,7);g.fill();g.restore();
+      for(let k=0;k<3;k++){const a=now/700+k*2.1;R(cx+Math.round(Math.cos(a)*13),top-7+Math.round(Math.sin(a)*6),1,1,'#ffffff')}
+      for(const [wx,wy] of [[cx-2,top+18],[cx-2,top+38],[x0+7,top+24],[x0+w-9,top+44]])R(wx,wy,4,7,'#1a1020'),R(wx+1,wy+1,2,5,pl===0&&wx===cx-2?'#c8faff':'#7a9ab8');
+      R(sx+3,sy+2,10,14,'#1a1020');R(sx+4,sy+4,8,12,'#241c2c');R(sx+5,sy+2,6,2,'#1a1020');
+      R(sx+7,sy-4,2,4,e.lit?cr:'#4a4a56');R(sx+6,sy-3,4,2,e.lit?cr:'#4a4a56');
+      continue}
     if(e.rune){g.fillStyle='#1a1020';g.fillRect(sx+3,sy+1,10,15);g.fillStyle='#7a7a86';g.fillRect(sx+4,sy+2,8,13);g.fillStyle='#62626e';g.fillRect(sx+4,sy+12,8,3);const c=e.lit?(Math.floor(now/250)%2?'#7af0ff':'#c8faff'):'#4a4a56';g.fillStyle=c;g.fillRect(sx+7,sy+4,2,7);g.fillRect(sx+5,sy+6,6,2);g.fillRect(sx+5,sy+10,2,1);g.fillRect(sx+9,sy+10,2,1);if(e.lit){g.fillStyle='rgba(122,240,255,.22)';g.fillRect(sx+1,sy,14,17)}continue}
     if(e.emblem){const bg={orden:'#f6f0dc',kreis:'#3a5a2a',daemmerung:'#1a0c22'}[e.emblem];g.fillStyle='#1a1020';g.fillRect(sx+1,sy+1,14,14);g.fillStyle=bg;g.fillRect(sx+2,sy+2,12,12);drawSym(g,e.emblem,sx+3,sy+3,1);continue}
     if(e.gate){g.fillStyle='#1a1a20';g.fillRect(sx,sy,16,16);g.fillStyle='#8a8a96';for(let i=1;i<16;i+=4)g.fillRect(sx+i,sy,2,16);g.fillRect(sx,sy+3,16,2);g.fillRect(sx,sy+11,16,2);continue}

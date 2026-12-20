@@ -178,7 +178,7 @@ const MAPS={
   "GnnYnnnnnnnnnnnnnnnnvnnnGG",
   "GnnnnnvvvvvvvvvvvvvvvnnnGG",
   "GGnnnnvnnnnnGGGnnnnnnnYnGG",
-  "GGnYnnvnnnnnGGGnnnnnnnnnGG",
+  "GGnnnnvnnnnnGGGnnnnnnnnnGG",
   "GGnnnnvvvvvvvvvvvvvnnnnnGG",
   "GGGnnnnnnnnnnnnnnnvnnnYnnG",
   "GGGnnYnnnnnnYnnnnnvnnnnnnG",

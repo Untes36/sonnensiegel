@@ -653,7 +653,7 @@ function ents(){const a=ents0();
     if(S.pq[id]===1&&has(id))a.push({id:'pq_'+id,x:q.x,y:q.y,look:q.look,pq:1,talk:()=>pqRun(id)});
     if(id==='sigrun'&&S.pq[id]===2)a.push({id:'feuerS',x:q.x,y:q.y,fire:1,talk:campfire})}
   if(S.map==='stadt')a.push({id:'arena',x:24,y:9,look:'wache',talk:arenaMenu});
-  if(S.map==='pass'&&(S.flags.hirte||S.flags.route))a.push({id:'turmtor',x:4,y:13,rune:1,lit:true,talk:turmEnter});
+  if(S.map==='pass'&&(S.flags.hirte||S.flags.route)){a.push({id:'turmtor',x:4,y:13,tower:1,lit:true,talk:turmEnter});for(const[x,y]of[[3,13],[5,13],[3,12],[4,12],[5,12],[3,11],[4,11],[5,11],[3,10],[4,10],[5,10]])a.push({id:'tw'+x+'_'+y,x,y,spot:1,talk:turmEnter})}
   if(S.map==='turm')a.push(...turmEnts());
   return a}
 const entAt=(x,y)=>ents().find(e=>e.x===x&&e.y===y);
