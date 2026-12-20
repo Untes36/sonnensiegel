@@ -20,7 +20,7 @@ const LK={
  jost:{hair:'#1a1a1a',hs:'short',beard:'#5a5a5a',skin:'#c99070',a:{t:'leder',c:'#2a2a2a',trim:'#a08030'},h:{t:'hut',c:'#1a1a1a'},w:{t:'krumm',c:'#e0e4ec'},cape:'#2a1a3a',legs:'#1a1a20'},
  urdrache:{mon:'wyrm',dog:1,body:'#8a2a2a',dark:'#4a1414'},
  golem:{mon:'golem',dog:1,body:'#8a8478',dark:'#5a5448'},golemb:{mon:'golem',dog:1,body:'#6a7a5a',dark:'#3a4a32',moss:1},skelett:{mon:'skelett',dog:1,body:'#e8e0c8',dark:'#a89c80'},
- schrat:{mon:'schrat',dog:1,body:'#6a4a2a',dark:'#3a2a1a'},harpyie:{mon:'harpyie',dog:1,body:'#7a5a4a',dark:'#4a3428'},kroete:{mon:'kroete',dog:1,body:'#5a7a3a',dark:'#34481e'},
+ schrat:{mon:'schrat',dog:1,body:'#6a4a2a',dark:'#3a2a1a'},harpyie:{mon:'harpyie',dog:1,body:'#7a5a4a',dark:'#4a3428'},sturmk:{mon:'sturmk',dog:1,body:'#2c3c84',dark:'#18204e'},kroete:{mon:'kroete',dog:1,body:'#5a7a3a',dark:'#34481e'},
  morla:{pid:'morla',hair:'#2a1a3a',hs:'long',fem:1,skin:'#ead2bc',legs:'#2a1a2a',boots:'#3a2a2a'},
  schleim:{mon:'schleim',dog:1,body:'#5ac85a',dark:'#2a7a3a'},schlick:{mon:'schleim',dog:1,body:'#6a7a3a',dark:'#3a4220'},
  spinne:{mon:'spinne',dog:1,body:'#3a2a2a',dark:'#1a1212'},flatter:{mon:'flatter',dog:1,body:'#4a3a5a',dark:'#2a1a34'},
@@ -464,6 +464,30 @@ function monMake(o,P,pose,fr,sw){
     A(13,12,4,8,b,1);A(15,8,8,6,b,1);A(21,10,3,4,b);A(15,5,2,3,adj(b,1.4));A(17,6,1,2,adj(b,1.4));
     if(!bl){A(19,9,2,2,'#ffb020')}else A(19,10,2,1,'#1a1a1a');
     A(21,13,1,1,'#ffffff');A(23,13,1,1,'#ffffff');if(st){A(20,13,4,2,'#5a1a1a');A(24,12,1,1,'#ff8a40')}return P}
+  if(o.mon==='sturmk'){const q=sw?-1:0,up=fr===1,wg='#4e5878',wd='#2c3252',we='#b4c2ea',hr='#3c2e64',hs='#5c4a94',hh='#8a7ac8',sk='#eed8cc',go='#e8b030',gs='#9a6a14',orb='#7af0ff',zz='#fff6a0',ca=st||pose==='cast';if(st)ox=1;
+    // Sturmflügel hinter ihr: einzelne Federn
+    const wy=up?-5:0;[[0,9,11],[1,7,15],[2,5,16],[3,5,18],[4,6,14],[5,7,16],[6,8,11],[7,9,8]].forEach(([x,y,h],i)=>{A(x,y+q+wy,1,h,i%2?wd:wg);A(x,y+q+wy,1,1,we)});A(1,8+q+wy,2,1,we);A(3,6+q+wy,2,1,we);
+    if(sw)A(2,10+q+wy,1,3,zz);
+    // Haar weht nach hinten
+    const t=fr?1:0;A(9,3+q,4,3,hr);A(7,5+q,6,4,hr);A(5-t,8+q,6,3,hr);A(4-t,11+q,4,2,hs);A(8,9+q,3,5,hr);A(9,14+q,1,2,hs);A(8,5+q,3,1,hs);A(6-t,9+q,3,1,hh);A(10,4+q,2,1,hh);
+    // Kleid und Kragen
+    A(9,19+q,8,3,b,1);A(8,22+q,10,3,b);A(6,25,14,3,b);A(10,20+q,1,7,l);A(16,21+q,1,6,d);A(12,19+q,1,9,go);A(13,22+q,1,6,gs);
+    A(10,12+q,6,7,b,1);A(11,13+q,2,3,l);A(13,14+q,1,1,orb);A(10,18+q,6,1,go);A(10,12+q,6,1,go);
+    A(9,8+q,2,6,d,1);A(9,7+q,1,2,d);
+    // Wolke, auf der sie schwebt
+    A(1,28,22,2,'#6a7294',1);A(3,26,5,2,'#6a7294');A(9,27,5,1,'#6a7294');A(15,26,6,2,'#6a7294');A(2,30,20,1,'#40476a');A(4,26,3,1,'#a8aec8');A(16,26,3,1,'#a8aec8');A(10,27,2,1,'#a8aec8');if(sw)A(12,30,1,1,zz);
+    // Kopf
+    A(14,10+q,2,2,sk);A(13,4+q,5,7,sk,1);A(12,3+q,6,2,hr);A(12,4+q,2,7,hr);A(17,9+q,1,1,adj(sk,.85));
+    if(hu||bl)A(15,6+q,2,1,'#3a2a3a');else{A(15,6+q,2,1,'#1a1424');A(16,6+q,1,1,orb)}
+    A(15,5+q,2,1,hr);A(16,9+q,1,1,'#9a4a5a');
+    // Krone
+    A(12,2+q,6,1,go);A(12,0+q,1,2,go);A(14,-1+q,1,3,go);A(16,0+q,1,2,go);A(17,1+q,1,1,go);A(13,1+q,1,1,gs);A(15,1+q,1,1,gs);A(14,-2+q,1,1,zz);A(14,2+q,1,1,orb);A(16,2+q,1,1,'#c02a4a');
+    // Arm und Zepter
+    const ry=st?-4:0;A(16,13+q,2,3,b);A(18,15+q+ry,2,2,b);A(20,15+q+ry,1,2,sk);
+    A(21,4+q+ry,1,23,go);A(22,5+q+ry,1,21,gs);A(20,26+q+ry,3,1,gs);A(20,3+q+ry,3,1,go);A(19,2+q+ry,1,1,go);A(23,2+q+ry,1,1,go);
+    A(20,-1+q+ry,3,3,ca?'#c8ffff':orb,1);A(21,0+q+ry,1,1,'#ffffff');
+    if(ca){A(23,-2+q+ry,1,2,zz);A(22,-3+q+ry,1,1,zz);A(19,-3+q+ry,1,1,zz);A(23,4+q+ry,1,2,zz)}
+    return P}
   if(o.mon==='kraehe'){const q=sw?-2:0,up=fr===1,bk='#d8a040';if(st)ox=2;
     if(up){A(2,4+q,4,3,d);A(4,6+q,6,4,b);A(7,9+q,5,4,b);A(3,5+q,2,1,l)}else{A(1,18+q,6,3,d);A(3,15+q,8,4,b);A(2,19+q,3,2,d)}
     A(4,20+q,5,2,d);A(1,21+q,4,2,d);A(8,13+q,10,9,b,1);A(9,12+q,7,1,b);A(10,15+q,4,4,l);

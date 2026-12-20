@@ -13,9 +13,9 @@ function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')ret
 function chapBoost(d){if(!S||S.chap>2||ESC||S.map==='turm'||d.noEsc)return[1,1];return d.boss?[1.2,1.1]:[1.3,1.15]}
 function mkEnemy(id,i,n){
   const d=EN[id];
-  const pos=d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
+  const pos=d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
   const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]);
-  return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.boss?2:1,heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
+  return{id,d,hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.sz||(d.boss?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 function pPos(i){const n=B.pa.length;return[234+i*12,(n===1?70:n===2?56:48)+i*(n===2?40:32)]}
 function bmsg(t,ms=1000){t=gT(t);
@@ -598,6 +598,11 @@ async function enemyTurn(e){
     if(r<.6){note(`${nm}: Flügelsturm!`);await castE(e,'#d0d0e0');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#ffffff','#d0d0e0'],{vmax:90});hurt(m,phys(e,m,.6).d,0);if(Math.random()<.4)addSt(m,'blind',2,0)}await sleep(450);quiet();
       for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
     if((e.ph||1)>=3&&r<.72){note(`${nm}: Urfeuer!`);await castE(e,'#ffd060');await fxOrb(eC(e),pC(t),'#ffb040',380,8);const[x,y]=pC(t);fxPillar(x,y+10,'#ff8a40',18);shake(9,500);hurt(t,magi(e,t,2.2),0,{el:'feuer',heavy:1});await sleep(450);quiet();return ko()}
+  }
+  if(sk==='sturm'){
+    if(r<.3){note(`${nm}: Zepterblitz!`);await castE(e,'#7af0ff');await fxOrb(eC(e),pC(t),'#c8ffff',380,6);const[x,y]=pC(t);fxPillar(x,y+10,'#fff6a0',14);shake(7,400);hurt(t,magi(e,t,1.6),0,{heavy:1});await sleep(450);quiet();return ko()}
+    if(r<.5){note(`${nm}: Orkan!`);await castE(e,'#d0d8f0');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#ffffff','#a8b8e0'],{vmax:90});hurt(m,magi(e,m,.7),0);if(Math.random()<.3)addSt(m,'blind',2,0)}await sleep(450);quiet();
+      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
   }
   if(sk==='biss'&&r<.4){
     note(`${nm} beißt ${t.n}.`);const{d}=phys(e,t,1);

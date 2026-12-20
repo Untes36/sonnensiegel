@@ -164,7 +164,7 @@ const EN={
  kasimir:{boss:1,human:1,lvS:1,n:'Inquisitor Kasimir',tn:'Bruder Kasimir',look:'inquis',hp:820,atk:16,def:11,mag:30,spd:10,xp:320,g:220,sk:'fluch',wk:'eis',rs:'licht',lines:['Ich habe dich lesen gelehrt, Ivette!','Wer Ketzer heilt, teilt ihre Schuld.','Das Feuer reinigt. Das hat es immer getan.']},
  dornmutter:{boss:1,real:1,lvS:1,n:'Dornenmutter',tn:'Dornenmutter',look:'schrat',hp:1000,atk:24,def:12,mag:20,spd:6,xp:330,g:160,sk:'schlaf',wk:'feuer',rs:'eis',lines:['*Dornen kratzen über Stein*','*Ein Seufzen wie Wind in toten Ästen*','*Die Wurzeln ziehen sich zusammen*']},
  sternkoloss:{boss:1,real:1,noEsc:1,n:'Sternenkoloss',tn:'Sternenkoloss',look:'golemb',hp:1300,atk:27,def:15,mag:16,spd:6,xp:520,g:300,sk:'stoss',wk:'eis',rs:'feuer',lines:['*Sternenstaub rieselt aus seinen Fugen*','*Ein Summen wie von fernen Glocken*','*Der Turm erzittert*']},
- sturmkoenigin:{boss:1,real:1,noEsc:1,n:'Sturmkönigin',tn:'Sturmkönigin',look:'harpyie',hp:2600,atk:34,def:14,mag:30,spd:16,xp:1200,g:800,sk:'biss',wk:'eis',lines:['*Ein Schrei, der die Sterne zittern lässt*','*Blitze tanzen über ihre Federn*','*Der Wind reißt an euren Mänteln*']},
+ sturmkoenigin:{boss:1,real:1,noEsc:1,n:'Sturmkönigin',tn:'Sturmkönigin',look:'sturmk',sz:3,hp:2600,atk:34,def:14,mag:30,spd:16,xp:1200,g:800,sk:'sturm',wk:'eis',lines:['*Ein Schrei, der die Sterne zittern lässt*','*Blitze tanzen um ihr Zepter*','*Der Wind reißt an euren Mänteln*']},
  arenawyrm:{boss:1,real:1,noEsc:1,n:'Kettenwyrm Gorm',tn:'Kettenwyrm Gorm',look:'wyrm',hp:2200,atk:34,def:14,mag:22,spd:11,xp:900,g:600,sk:'biss',wk:'eis',rs:'feuer',lines:['*Ketten klirren an seinem Hals*','*Die Menge tobt*','*Ein Brüllen, lauter als die Zuschauer*']},
  aurelian:{boss:1,human:1,n:'Aurelian',tn:'Aurelian, der Hohepriester',look:'aurel',hp:1250,atk:30,def:13,mag:32,spd:11,xp:0,g:0,sk:'aurel',rs:'licht',lines:['Ich habe dir ein Werkzeug gegeben, kein Gewissen.','Dreihundert Familien, Kael. Dreihundert!','Das Licht braucht Land. Land braucht Leere.']}
 };
@@ -231,7 +231,7 @@ const LORE={
  kasimir:['Ein Inquisitor der Kathedrale.','Bruder Kasimir. Er lehrte Ivette lesen und hassen.'],
  dornmutter:['Ein uraltes Dornengewächs.','Es wuchs über dem Buch von Morlas Mutter und fraß sich daran satt.'],
  sternkoloss:['Ein Wächter des Sternenturms.','Ein Koloss aus Sternenstein. Er bewacht die Mitte des Turms.'],
- sturmkoenigin:['Die Herrin der Turmspitze.','Die Sturmkönigin. Sie nistet seit Jahrhunderten unter den Sternen.'],
+ sturmkoenigin:['Die Herrin der Turmspitze.','Die Sturmkönigin. Seit Jahrhunderten herrscht sie über Wind und Sterne.'],
  arenawyrm:['Der Champion der Arena.','Gorm, ein gefangener Wyrm. Die Arena hält ihn seit Jahren an Ketten.'],
  aurelian:['Aurelian, Hohepriester des Sonnenordens.','Aurelian. Er gab dir das Siegel und nannte dich Sohn.']
 };
