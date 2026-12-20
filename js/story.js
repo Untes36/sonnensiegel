@@ -25,6 +25,10 @@ async function intro(){
 }
 // Spielanfang: König Severus segnet den Feldzug, kurz und herablassend
 async function koenigSzene(){
+  BGM='koenig';music('koenig');
+  try{await koenigSzene0()}finally{BGM=null}
+}
+async function koenigSzene0(){
   await Nar('Der Hof der Sonnenburg. König Severus, der Sonnenkönig, ist selbst gekommen, um den Feldzug zu segnen.');
   await say('König Severus','Das also ist {der Ritter|die Ritterin}, von {dem|der} mir Aurelian so viel erzählt. Kleiner, als ich dachte.');
   await K('Majestät. Ich diene dem Licht.');
@@ -1007,18 +1011,19 @@ async function talkPrediger(){
   const f=S.flags;
   await Nar('In einer dunklen Gasse steht eine Gestalt in schwarz-violetter Kutte. Auf ihrer Brust glimmt ein rotes Auge.');
   if(!f.predig){f.predig=1;
-    await say('Dämmerprediger','Ritter des Lichts. Endlich. Ich warte jede Nacht auf einen wie Euch.');
-    await say('Dämmerprediger','Der Orden sagt, die Schatten gehen jetzt am Tag. Lüge. Die echten Schatten gehören der Nacht. Und die Nacht gehört uns.');
-    await say('Dämmerprediger','Der Kreis will Frieden mit ihr. Wir wollen, dass sie die Sonne frisst. Sie hat lange genug gebrannt.');
+    await say('Ignacius','Ritter des Lichts. Endlich. Ich warte jede Nacht auf einen wie Euch.');
+    await say('Ignacius','Ich bin Ignacius. Prediger der Letzten Dämmerung. Ich spreche für die, die nachts wach sind.');
+    await say('Ignacius','Der Orden sagt, die Schatten gehen jetzt am Tag. Lüge. Die echten Schatten gehören der Nacht. Und die Nacht gehört uns.');
+    await say('Ignacius','Der Kreis will Frieden mit ihr. Wir wollen, dass sie die Sonne frisst. Sie hat lange genug gebrannt.');
     if(has('cassian'))await say('Cassian','Kael, das ist der Anführer dieser Kultisten! Wir müssen ihn fassen!')}
-  const r=await ask('Der Prediger hält Kael eine schwarze Hand hin.',['Zuhören','Ihn angreifen','Gehen']);
+  const r=await ask('Ignacius hält Kael eine schwarze Hand hin.',['Zuhören','Ihn angreifen','Gehen']);
   if(r===0){addRuf('kontakt_daemmerung',1);
-    await say('Dämmerprediger','Euer Siegel hat Risse. Ich sehe es. Wenn es bricht, kommt zu uns. Wir zeigen Euch, was wirklich in der Dunkelheit wartet.');
+    await say('Ignacius','Euer Siegel hat Risse. Ich sehe es. Wenn es bricht, kommt zu uns. Wir zeigen Euch, was wirklich in der Dunkelheit wartet.');
     if(has('lyra'))await Ly('Kael. Das gefällt mir nicht. Gar nicht.');save()}
   else if(r===1){
-    await say('Dämmerprediger','Wie schade. Kinder der Nacht, zu mir!');
+    await say('Ignacius','Wie schade. Kinder der Nacht, zu mir!');
     const res=await battle(['kultist','kultistin','kultist'],{intro:'Die Letzte Dämmerung greift an!'});
-    if(res==='win'){addRuf('ruf_orden',1);await Nar('Als die Kultisten fallen, ist der Prediger fort. Nur ein Geruch nach verbranntem Glas bleibt.');save()}}
+    if(res==='win'){addRuf('ruf_orden',1);await Nar('Als die Kultisten fallen, ist Ignacius fort. Nur ein Geruch nach verbranntem Glas bleibt.');save()}}
 }
 async function talkKnappe(){
   if(S.flags.route)return say('Knappe Tobi','Halt! Ich... ich darf Euch nicht durchlassen. Bitte zwingt mich nicht.');
@@ -1043,7 +1048,7 @@ async function talkFischer(){
 }
 async function talkKapuze(){
   await say('Kapuzengestalt','Schöne Nacht, nicht wahr? Die echten Schatten sind wach. Habt Ihr sie gesehen? Sie sind nicht wie die, die Ihr tötet.');
-  if(ruf('kontakt_daemmerung')>=1)await say('Kapuzengestalt','Der Prediger wartet in Aurenhall. In der Gasse, wenn es dunkel ist.');
+  if(ruf('kontakt_daemmerung')>=1)await say('Kapuzengestalt','Ignacius, der Prediger, wartet in Aurenhall. In der Gasse, wenn es dunkel ist.');
   else await say('Kapuzengestalt','Fragt in Aurenhall nach der Dämmerung. Nachts.');
 }
 
@@ -1265,7 +1270,7 @@ async function bossMagnus(){
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
   else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');
   if(ruf('ruf_kreis')>=1){await Nar('Am Rand der Halle stehen Leute in grünen und braunen Mänteln. Der Alte Kreis ist gekommen.');await say('Mutter Hedda','Diesmal sehen wir nicht weg, Kael. Wir auch nicht.')}
-  if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Gestalt in violetter Kutte.');await say('Dämmerprediger','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
+  if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Gestalt in violetter Kutte.');await say('Ignacius','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
   await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
   await battle(['magnus','kritter'],{boss:1,music:'final',intro:'Feldherr Magnus zieht sein Schwert!'});
@@ -1340,7 +1345,7 @@ async function firstNight(){
 async function riderAmbush(){
   await Nar('Hufschlag in der Dunkelheit. Kein Pferd auf dieser Welt klingt so.');
   const n=S.chap>=3?3:2;
-  await battle(Array(n).fill('schattenreiter'),{intro:'Schattenreiter greifen an! Es gibt kein Entkommen.',noFlee:1,music:'boss'});
+  await battle(Array(n).fill('schattenreiter'),{intro:'Schattenreiter greifen an! Es gibt kein Entkommen.',noFlee:1,music:'reiter'});
   if(mode!=='walk')return;
   if(!S.flags.reiter1){S.flags.reiter1=1;
     if(has('brann'))await Br('Schattenreiter. Mein Großvater hat geschworen, er hätte mal einen gesehen. Keiner hat ihm geglaubt.');
@@ -1524,7 +1529,7 @@ const ENDS=[['licht','Das Licht'],['wahrheit','Die Wahrheit'],['urteil','Das Urt
 const METAKEY='sunseal-meta';
 function meta(){try{return JSON.parse(localStorage.getItem(METAKEY)||'{}')}catch(e){return{}}}
 function saveMeta(M){try{localStorage.setItem(METAKEY,JSON.stringify(M))}catch(e){}}
-function endsHTML(M){const e=M.ends||[];return `<div class="ends">${ENDS.map(([k,n])=>`<span class="${e.includes(k)?'got':''}">${e.includes(k)?'◆ '+n:'◇ ???'}</span>`).join('')}</div>`}
+function endsHTML(M){const e=M.ends||[];return `<div class="ends">${ENDS.map(([k,n])=>`<span class="${e.includes(k)?'got':''}">${e.includes(k)?'◆ '+tr(n):'◇ ???'}</span>`).join('')}</div>`}
 function mkCarry(){
   const lv={},eq={};for(const m of [...S.party,S.lyraM,S.brannM].filter(Boolean)){if(!lv[m.id]||m.lv>lv[m.id]){lv[m.id]=m.lv;eq[m.id]={...m.eq}}}
   return{ng:(S.ng||0)+1,lv,eq,gear:{...S.gear},gold:S.gold,fem:S.fem?1:0,bes:S.bes||{},up:S.up||{},mat:S.mat||{},diff:S.diff==null?1:S.diff};

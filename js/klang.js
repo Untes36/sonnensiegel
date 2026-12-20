@@ -214,6 +214,20 @@ function mkTracks(){
     V('lead',{w:'triangle',vol:.12,fx:1,vib:1},sq('E5:4 F5:2 G5:2 A5:4 G5:2 F5:2 E5:6 .:2 D5:2 F5:2 A5:2 F5:2 E5:3 F5:1 G5:2 B5:2 C6:4 A5:2 F5:2 G5:2 D5:2 B4:2 D5:2 F5:2 C5:2 E5:2 G#4:2')),
     V('pad',{vol:.014,cut:650,fx:1,slow:1},padV(c,3)),V('bass',{w:'triangle',vol:.15},bassV(c,'0:3 0:1 7:4')),
     V('arp',{w:'sine',vol:.04,fx:1},arpV(c,'0 . 1 . 2 . 1 .',5)),V('drum',{vol:.5},drV('k...............k.......k.....w.'))]};
+  // König Severus: prunkvoll und kalt, Es-Dur mit dunklen Wendungen
+  c=chs('Eb:8 Cm:8 Ab:8 Bb:8 Eb:8 Gb:8 Ab:4 Bb:4 Eb:8');
+  T.koenig={bpm:72,loop:1,v:[
+    V('lead',{w:'square',vol:.035,fx:1,vib:1,cut:2000},sq('Bb4:2 Eb5:2 G5:3 F5:1 Eb5:2 D5:2 Eb5:2 C5:2 Eb5:2 Ab5:3 G5:1 F5:2 Eb5:2 F5:4 .:2 Bb5:3 Ab5:1 G5:2 Eb5:2 Gb5:3 F5:1 Eb5:2 Db5:2 C5:2 Eb5:2 D5:2 F5:2 Eb5:6 .:2')),
+    V('brass',{vol:.03,cut:1200},sq('Eb4:8 C4:8 Ab3:8 Bb3:8 Eb4:8 Gb3:8 Ab3:4 Bb3:4 Eb4:8')),
+    V('pad',{vol:.018,cut:1300,fx:1,slow:1},padV(c,4)),V('bass',{w:'triangle',vol:.16},bassV(c,'0:4 7:4')),
+    V('drum',{vol:.55},drV('K.......s.......K...K...s...s.ss'))]};
+  // Schattenreiter: galoppierend, E-Phrygisch
+  c=chs('Em:4 F:4 Em:4 Dm:4 Em:4 F:4 G:4 F:4');
+  const rl='E5:1 F5:1 G5:1 E5:1 B5:2 A5:1 G5:1 F5:2 E5:2 .:2 E5:1 F5:1 D5:1 F5:1 A5:2 G5:1 F5:1 E5:4 .:2 B5:1 C6:1 B5:1 G5:1 E5:2 F5:1 G5:1 A5:2 B5:2 .:2 C6:1 B5:1 A5:1 G5:1 F5:2 E5:1 D5:1 E5:4 .:2 E5:1 F5:1 G5:2 F5:1 E5:1 E5:2';
+  T.reiter={bpm:168,loop:1,v:[
+    V('lead',{w:'sawtooth',vol:.03,fx:1,cut:1800},sq(rl)),V('brass',{vol:.026,cut:900},sq(rl,-12)),
+    V('pad',{vol:.016,cut:700,fx:1},padV(c,3)),V('bass',{w:'square',vol:.06,cut:450},bassV(c,'0 0 0 12 0 0 7 0')),
+    V('arp',{w:'sine',vol:.035,fx:1},arpV(c,'0 1 2 1',4)),V('drum',{vol:1},drV('K.kkS.kkK.kkS.SS'))]};
   // Bosskampf gegen Menschen, die das Siegel als Schatten zeigt: das Dorflied in Moll
   c=chs('Dm:8 Gm:8 Dm:8 A:8 Dm:8 F:8 A:8 Dm:8');
   const tl='A4:2 D5:2 F5:2 E5:1 D5:1 Bb4:2 D5:2 G4:2 Bb4:2 A4:6 .:2 A4:2 C#5:2 E5:2 G5:2 F5:3 E5:1 D5:2 F5:2 A5:4 G5:2 F5:2 E5:2 D5:2 C#5:2 E5:2 D5:6 .:2';
