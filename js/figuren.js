@@ -765,7 +765,7 @@ function fig(o,x,y,s,opt={}){
   const gw=hd?24:16,gh=hd?32:24;
   if(hd)P=hdBuild(o);
   else if(opt.side){if(o.dog){P=build(o);flip=!flip}else P=sideBuild(o)}else P=build(o,opt.back);
-  const R=(px,py,w,h)=>{const X=flip?gw-px-w:px;c2.fillRect(Math.round(x+X*s),Math.round(y+py*s),w*s,h*s)};
+  const R=(px,py,w,h)=>{const X=flip?gw-px-w:px,x0=Math.round(x+X*s),y0=Math.round(y+py*s);c2.fillRect(x0,y0,Math.round(x+(X+w)*s)-x0,Math.round(y+(py+h)*s)-y0)};
   c2.save();
   if(opt.alpha!=null)c2.globalAlpha=opt.alpha;
   let horns=hd?(ch?[[9,4,2,4],[14,4,2,4],[8,3,1,1],[16,3,1,1]]:o.dog?[]:[[8,-6,2,4],[15,-6,2,4],[7,-7,1,1],[17,-7,1,1]]):opt.side?(ch?[[6,6,1,2],[9,6,1,2],[5,5,1,1],[10,5,1,1]]:[[7,0,1,2],[10,0,1,2],[6,-1,1,1],[11,-1,1,1]]):ch?[[5,6,1,2],[10,6,1,2],[4,5,1,1],[11,5,1,1]]:[[4,0,1,2],[11,0,1,2],[3,-1,1,1],[12,-1,1,1]];
