@@ -7,7 +7,8 @@ const BASE={
  brann:{n:'Brann',hp:76,mp:8,atk:11,def:4,mag:2,spd:5,gr:[13,1.5,2.6,1.4,.3,.5]},
  ivette:{n:'Ivette',hp:46,mp:26,atk:6,def:3,mag:11,spd:7,gr:[7.5,5,1,1.1,2.3,.6]},
  morla:{n:'Morla',hp:42,mp:30,atk:5,def:3,mag:13,spd:8,gr:[6.5,5.5,.8,1,2.7,.7]},
- sigrun:{n:'Sigrun',hp:60,mp:10,atk:12,def:3,mag:3,spd:10,gr:[10,2,2.4,1.1,.5,.9]}
+ sigrun:{n:'Sigrun',hp:60,mp:10,atk:12,def:3,mag:3,spd:10,gr:[10,2,2.4,1.1,.5,.9]},
+ cassian:{n:'Cassian',hp:58,mp:14,atk:9,def:5,mag:5,spd:8,gr:[10.5,2.5,2.3,1.5,1,.7]}
 };
 const EQ={
  nordklinge:{n:'Nordklinge',s:'w',who:['kael'],atk:19,spd:1,drop:9,v:{t:'lang',c:'#cfe8ff'}},
@@ -48,6 +49,10 @@ const EQ={
  morgenstern:{n:'Morgenstern',s:'w',who:['brann'],atk:19,spd:-1,p:430,ch:3,v:{t:'morgen',c:'#7a7c88'}},
  hellebarde:{n:'Hellebarde',s:'w',who:['brann'],atk:21,spd:-1,p:520,ch:4,v:{t:'helle',c:'#c8cad4'}},
  riesenhammer:{n:'Riesenhammer',s:'w',who:['brann'],atk:25,spd:-3,drop:4,v:{t:'hammer',c:'#6a6c78',big:1,fx:'#e0c080'}},
+ hauptmannsspeer:{n:'Hauptmannsspeer',s:'w',who:['cassian'],atk:5,v:{t:'speer',c:'#cfd6e0'}},
+ ritterlanze:{n:'Ritterlanze',s:'w',who:['cassian'],atk:12,p:230,ch:2,v:{t:'speer',c:'#e0e4ec'}},
+ sonnenpike:{n:'Sonnenpike',s:'w',who:['cassian'],atk:18,spd:1,p:460,ch:3,v:{t:'speer',c:'#f0d070'}},
+ koenigsspeer:{n:'Königsspeer',s:'w',who:['cassian'],atk:24,mag:3,p:600,ch:4,v:{t:'speer',c:'#ffe07a'}},
  kettenhemd:{n:'Kettenhemd',s:'a',who:['kael','brann'],def:5,v:{t:'kette',c:'#a0a6b2',tab:'#2b49b8',trim:'#e0a92c'}},
  ordensplatte:{n:'Ordensplatte',s:'a',who:['kael'],def:11,spd:-1,p:220,ch:2,v:{t:'platte',c:'#c4cad6',trim:'#2b49b8',shield:'#2b49b8'}},
  sonnenharnisch:{n:'Sonnenharnisch',s:'a',who:['kael'],def:16,mag:3,v:{t:'platte',c:'#f0ead8',trim:'#e0a92c',shield:'#e0a92c',gold:1}},
@@ -79,12 +84,12 @@ const EQ={
 };
 const FXD={gift:'immun gegen Gift',wach:'immun gegen Schlaf und Blindheit',lp:'+15 % LP',xp:'+25 % EP',mp:'+20 % MP',regen:'heilt jede Runde etwas LP',gold:'+30 % Gold',konter:'Gegenangriff möglich'};
 const accFx=(m,f)=>!!(m&&m.eq&&m.eq.r&&EQ[m.eq.r]&&EQ[m.eq.r].fx===f);
-for(const k in EQ){const w=EQ[k].who;if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla')}
-const DEF_EQ={morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
+for(const k in EQ){const w=EQ[k].who;if(EQ[k].s!=='w'&&w.includes('kael')&&!w.includes('cassian'))w.push('cassian');if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla')}
+const DEF_EQ={cassian:{w:'hauptmannsspeer',a:'kettenhemd',h:null},morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf',r:'Schmuck'};
 function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
-const LEARN={morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
-const BOND={morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
+const LEARN={cassian:[['wucht',1],['eisenhaut',3],['kriegsschrei',6],['wirbel',10],['sonnenspeer',14]],morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
+const BOND={cassian:'schulter',morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
 const TGT={self:'Selbst',en:'1 Gegner',all:'Alle Gegner',ally:'1 Verbündeter',party:'Ganze Gruppe',dead:'1 Gefallener'};
 function tgtTxt(t){return TGT[t]||''}
 function skillsOf(m){const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);if(BOND[m.id]&&S.bond&&S.bond[m.id]>=3)ks.push(BOND[m.id]);return ks}
@@ -244,7 +249,7 @@ const LORE={
  aurelian:['Aurelian, Hohepriester des Sonnenordens.','Aurelian. Er gab dir das Siegel und nannte dich Sohn.']
 };
 const ELN={feuer:'Feuer',eis:'Eis',licht:'Licht'},ELC={feuer:'#ff8a40',eis:'#8ad8ff',licht:'#ffe07a'};
-const LB={morla:{n:'Walpurgisnacht'},kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
+const LB={cassian:{n:'Königsschwur'},morla:{n:'Walpurgisnacht'},kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
 const STN={gift:'Gift',schlaf:'Schlaf',blind:'Blind'};
 function bes(id){S.bes=S.bes||{};return S.bes[id]=S.bes[id]||{}}
 const MEMO={

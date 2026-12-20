@@ -183,6 +183,12 @@ async function inn(){
   else await campTalk();
 }
 const TALKS={
+ cassian:[async()=>{await say('Cassian','Darf ich Euch etwas fragen, Kael? Habt Ihr je gezweifelt?');await K('Am Anfang. Einmal. Dann hat das Siegel geleuchtet, und ich wusste es wieder.');
+   await say('Cassian','So geht es mir auch. Wenn ich unsicher bin, schaue ich auf Euer Siegel. Dann ist alles wieder klar.')},
+  async()=>{await say('Cassian','Lyra und Brann sehen Euch manchmal so an. Als würden sie auf etwas warten.');await K('Sie haben nicht gesehen, was ich sehe.');
+   await say('Cassian','Dann sehen wir es eben zu zweit. Einer allein kann sich irren. Zwei nicht.')},
+  async()=>{await say('Cassian','Mein Vater war Stallmeister. Er hat gesagt, ein Mann ist nur so viel wert wie sein Eid.');await K('Und dein Eid?');
+   await say('Cassian','Gilt dem König. Und dem Licht. Und seit dem Grenzweg auch Euch, Kael. Was auch kommt.')}],
  morla:[async()=>{await say('Morla','Weißt du, was das Schönste an einer Hexe ist? Niemand erwartet, dass sie nett ist.');await K('Bist du denn nett?');
    await say('Morla','Ich koche Haferbrei für Leute, die sich vor deinem Orden verstecken. Entscheide selbst.')},
   async()=>{await say('Morla','Meine Mutter war Hebamme. Sie hat den halben Süden auf die Welt geholt. Dann nannte der Orden sie Hexe.');
@@ -226,7 +232,7 @@ const TALKS={
    await say('Ivette','Das werde ich. Unter echten Sternen.')}]
 };
 // Persönliche Quests der Begleiter
-const PQN={brann:'Brann',sigrun:'Sigrun',ivette:'Ivette',morla:'Morla'};
+const PQN={cassian:'Cassian',brann:'Brann',sigrun:'Sigrun',ivette:'Ivette',morla:'Morla'};
 const PQ={
  brann:{t:'Asche von Kessel',map:'pass',x:21,y:4,look:'raeuber',where:'Bergpass, oben im Nordosten',
   start:async()=>{await Br('Kael. In der letzten Schenke hab ich was gehört. Über den Mann, der Kessel angezündet hat.');await K('Der Hauptmann der Säuberung?');
@@ -401,8 +407,12 @@ async function bossJost(){
   if(S.seal)await K('Das Siegel zeigt ihn als Menschen. Keinen Schatten. Nur einen Räuber.');
   await say('Schwarzer Jost','Die Rüstung, das Gold und das hübsche Amulett. Dann darfst du gehen.');
   if(has('brann'))await Br('Jost! Du schuldest mir noch zwanzig Gold von damals in Kessel.');
+  const ritter=!S.flags.cassian;
+  if(ritter){await Nar('Hufschlag von Westen. Ein Trupp in Rot und Gold hält auf das Lager zu: königliche Ritter.');
+    await say('Cassian','Im Namen des Königs! Hauptmann Cassian, Königliche Garde. Wir nehmen die Flanke, {Herr|Herrin} Kael!');
+    await Nar('Die Ritter treiben die Räuberin und zwei Wegelagerer ins Gebüsch. Jost bleibt mit einem Mann allein zurück.')}
   await say('Schwarzer Jost','Holt sie euch!');
-  const r=await battle(['bandit','jost','banditin'],{intro:'Die Räuber vom Grenzweg greifen an!'});
+  const r=await battle(ritter?['bandit','jost']:['bandit','jost','banditin'],{intro:'Die Räuber vom Grenzweg greifen an!'});
   if(r!=='win')return;
   S.flags.jost=1;S.gold+=100;S.items.trank=(S.items.trank||0)+2;
   await Nar('Jost liegt geschlagen im Staub. Im Lager finden sich 100 Gold und 2 Heiltränke.');
@@ -414,7 +424,26 @@ async function bossJost(){
   if(jr===0){S.flags.jostFrei=1;await K('Verschwinde. Und lass dich nie wieder am Grenzweg blicken.');await say('Schwarzer Jost','Das vergess ich nicht, Ritter.');if(has('brann'))await Br('Und meine zwanzig Gold?')}
   else{S.flags.jostOrden=1;await K('Hauptmann Rudger wird sich um dich kümmern.');await say('Schwarzer Jost','Der Turm? Da hängen sie Leute wie mich an die Mauer. Und Leute wie die aus Weidenau.');if(has('lyra'))await Ly('Kael...')}
   save();
+  if(!S.flags.cassian)await cassianJoin();
   await Nar('Am Lagerfeuer der Räuber kann die Gruppe jetzt rasten.');
+}
+/* ---------- Hauptmann Cassian ---------- */
+async function cassianJoin(late){
+  if(late){await say('Cassian','{Herr|Herrin} Kael! Endlich. Ich warte seit Tagen auf Euch. Hauptmann Cassian, Königliche Garde.')}
+  await say('Cassian','Der König hat mich geschickt. Ich soll Euch begleiten, bis die Grenzlande rein sind.');
+  await say('Cassian','Ich bin erst seit einer Woche Hauptmann. Aber ich habe Euer Siegel gesehen. Wer so ein Licht trägt, irrt nicht.');
+  await K('Willkommen, Cassian. Das Licht braucht jeden, der fest steht.');
+  if(has('lyra'))await Ly('Noch einer mit leuchtenden Augen. Schön.');
+  if(has('brann'))await Br('Ein Königsjunge. Hat der überhaupt schon mal Blut gesehen?');
+  await say('Cassian','Genug, um zu wissen, wofür ich kämpfe. Meine Ritter lagern am Grenzweg. Holt Euch dort Tränke, wann immer Ihr wollt.');
+  S.flags.cassian=1;S.flags.cassianTreue=S.flags.cassianTreue??1;joinMember('cassian');save();
+}
+async function talkKRitter(){
+  const f=S.flags;
+  if(!f.rkGift){f.rkGift=1;S.items.trank=(S.items.trank||0)+3;await say('Königlicher Ritter','Befehl vom Hauptmann: Ihr bekommt, was Ihr braucht. Drei Heiltränke, {Herr|Herrin} Kael.');await Nar('Erhalten: 3 Heiltränke.');save();return}
+  if(S.chap>=3)return say('Königlicher Ritter','Feldherr Magnus ist auf dem Weg nach Süden. Er sagt, die Grenzlande sind bald leer genug für die Wagen.');
+  if(f.hirte)return say('Königlicher Ritter','Weidenau ist rein, hört man. Feldherr Magnus wird zufrieden sein.');
+  return say('Königlicher Ritter','Wir halten den Grenzweg frei. Seit Jost weg ist, schlafen die Händler wieder ruhig.');
 }
 async function realTalk(ens){
   const f=S.flags,band=ens.some(e=>e.d.human&&['bandit','banditin','raeuber','jost'].includes(e.id)),mon=ens.some(e=>e.d.real);
@@ -867,6 +896,7 @@ async function bossHirte(){
   if(S.memo.includes('brot'))await Nar(S.seal?'Kael legt Maras Brot neben den Brief. Warum, weiß {er|sie} selbst nicht.':'Kael legt Maras Brot neben Jorin.');
   await Ly('Er stand vor dem Stall. Als hätte er seine Herde beschützt.');
   await K('Ein Wolf verteidigt auch seine Beute.');
+  if(has('cassian'))await say('Cassian','Lyra, er hat uns angegriffen. Ihr habt es doch gesehen. Kael hat getan, was getan werden musste.');
   await Br('Der Rest ist nach Norden, in den Nebelwald. Aber erst will Aurelian Bericht. Zurück zur Burg.');
   save();
 }
@@ -893,6 +923,7 @@ async function bossHexe(){
   }else{
     await K('Das Siegel ist ein Geschenk des Lichts. Wer daran zweifelt, zweifelt am Licht.');
   }
+  if(has('cassian'))await say('Cassian','Hört nicht auf sie, Kael. Die Hexe hat ihr den Kopf verdreht. Wir bleiben beim Licht.');
   await Ly('Dann gehe ich allein. Ich warne die, die noch übrig sind.');
   S.lyraM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='lyra')||mkMember('lyra')));
   S.party=S.party.filter(m=>m.id!=='lyra');

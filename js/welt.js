@@ -145,6 +145,7 @@ const PFACE={
  ivette:{eye:'round',iris:'#6a84b0',hs:'bob',ey:28,ex:7,fem:1},
  morla:{eye:'sly',iris:'#9a5ad8',hs:'witch',ey:28,ex:7,fem:1,smirk:1,mole:1},
  sigrun:{eye:'sharp',iris:'#8ab8d0',hs:'nordic',ey:28,ex:7,fem:1,jaw:1,nscar:1},
+ cassian:{eye:'round',iris:'#5a7ab0',hs:'short',ey:28,ex:7},
  // Nebenfiguren
  aurel:{eye:'small',iris:'#8a9ab8',hs:'thin',ey:29,ex:7,jaw:1,old:1},
  hirte:{eye:'round',iris:'#6a4a2a',hs:'short',ey:28,ex:7,freck:1},
@@ -350,7 +351,7 @@ function exprOf(t){
   if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
   return'neutral';
 }
-const PORT={'König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={'Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -438,6 +439,7 @@ function ents0(){
         {id:'aurel',x:13,y:5,look:'aurel',talk:null},{id:'mara',x:10,y:9,look:'mara'},{id:'b1',x:16,y:9,look:'buerger'},{id:'b2',x:11,y:6,look:'wache'},{id:'b3',x:15,y:6,look:'wache'},{id:'kind',x:12,y:10,look:'kind'},{id:'brann',x:14,y:8,lk:lookOf(S.party.find(m=>m.id==='brann')||mkMember('brann'))}];
       return[
         !f.koenig&&!f.intro&&{id:'severus',x:15,y:5,look:'severus'},
+        f.jost&&!f.cassian&&!f.route&&!f.endB&&{id:'cassian',x:16,y:7,lk:lookOf(mkMember('cassian')),talk:()=>cassianJoin(1)},
         {id:'aurel',x:13,y:5,look:'aurel',talk:talkAurel},
         {id:'shop',x:3,y:5,look:'haendlerin',talk:()=>shop('Händlerin','Tränke und Federn für die Helden des Ordens!')},
         {id:'wirt',x:22,y:5,look:'wirt',talk:inn},
@@ -451,6 +453,7 @@ function ents0(){
       !f.fc2&&{id:'fc2',x:2,y:17,chest:1,talk:()=>chestGear('fc2','kapuze')},
       {id:'feuer',x:6,y:6,fire:1,talk:campfire},
       f.jost?{id:'feuer2',x:23,y:3,fire:1,talk:campfire}:{id:'jost',x:24,y:4,look:'jost',talk:bossJost},
+      f.cassian&&!f.route&&{id:'kr1',x:25,y:3,look:'koenigsritter',talk:talkKRitter},f.cassian&&!f.route&&{id:'kr2',x:22,y:4,look:'koenigsritter',talk:talkKRitter},
       !f.jost&&{id:'jb',x:22,y:3,look:'bandit',talk:()=>say('Wegelagerer','Red mit dem Boss, Blechkopf.')}].filter(Boolean);
     case 'dorf':return[
       !f.puppe&&{id:'puppe',x:4,y:4,item:1,talk:pickPuppe},

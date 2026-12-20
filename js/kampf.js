@@ -212,7 +212,7 @@ async function doLB(u){
     for(const t of aliveEn()){hurt(t,Math.round(u.st.mag*3.2*rnd(.95,1.05)),1,{heavy:1,el:'feuer',crit:1});if(t.hp>0)addSt(t,'gift',1,1)}
     await uncastP(u);await sleep(600);
   }
-  if(u.id==='brann'||u.id==='sigrun'){
+  if(u.id==='brann'||u.id==='sigrun'||u.id==='cassian'){
     const i=B.pa.indexOf(u),[px,py]=pPos(i),ens=aliveEn();
     const cx=ens.reduce((a,e)=>a+eF(e)[0],0)/ens.length,cy=ens.reduce((a,e)=>a+eF(e)[1],0)/ens.length,dx=cx+14-(px+12),dy=Math.max(-50,Math.min(50,cy-(py+32)));
     u.run=1;u.pose='wind';
