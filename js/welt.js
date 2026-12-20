@@ -169,7 +169,8 @@ const PFACE={
  bergfuehrer:{eye:'small',iris:'#7a8a9a',hs:'short',ey:29,ex:7,jaw:1},
  einsiedler:{eye:'small',iris:'#8a7a5a',hs:'part',ey:29,ex:7,old:1},
  severus:{eye:'sharp',iris:'#5a6a8a',hs:'short',ey:28,ex:7,jaw:1},
- oda:{eye:'round',iris:'#6a8ac8',hs:'part',ey:29,ex:7,fem:1,old:1}
+ oda:{eye:'round',iris:'#6a8ac8',hs:'part',ey:29,ex:7,fem:1,old:1},
+ praediger:{eye:'sly',iris:'#d02040',hs:'short',ey:29,ex:7,jaw:1,old:1,scar:1,smirk:1}
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
 function portMake(o,ex,talk,blink){
