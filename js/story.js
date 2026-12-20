@@ -1399,10 +1399,19 @@ async function mapMenu(){
     if(r<0||r===ks.length)return;st=r;await mapView(ks[r]);
   }
 }
+// Kurzer Hinweis links im Hauptmenü: was als Nächstes zu tun ist (auch bei abgeschalteter Zielhilfe)
+function goalBox(){
+  let t;try{const g=goalTgt();t=g&&g.t}catch(e){t=null}
+  if(!t)return null;
+  t=gT(t).replace(/^(Ziel|Goal):\s*/,'');
+  return el('goalm',`<b>${esc(gT('Nächstes Ziel'))}</b><span>${esc(t)}</span>`);
+}
 async function mainMenu(){
   while(true){
     const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
+    const gb=goalBox();
     const r=await menu(L.map(l=>({l})),{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
+    if(gb)gb.remove();
     const k=L[r];
     if(r<0||k==='Schließen')return;
     if(k==='Ziele')await info(goalHTML());
