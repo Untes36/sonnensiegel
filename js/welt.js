@@ -147,9 +147,16 @@ for(const b of document.querySelectorAll('.pad [data-k]')){
  for(const t of ['selectstart','contextmenu','dragstart'])sh.addEventListener(t,e=>e.preventDefault());
  for(const b of document.querySelectorAll('.pad button'))b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
  sh.addEventListener('pointerdown',()=>{const s=getSelection();if(s&&s.rangeCount)s.removeAllRanges()});}
+// Vollbild am PC: Bild in ganzen Vielfachen von 320x240 Gerätepixeln, damit jeder Spielpixel gleich groß und scharf ist
+function fitFS(){const b=document.body,sc=document.getElementById('screen');
+  const pc=!!document.fullscreenElement&&matchMedia('(pointer:fine)').matches,on=pc&&!OPT.fsm;b.classList.toggle('pcfs',pc);b.classList.toggle('ips',on);
+  if(!on){['--fsw','--fsx','--fsy'].forEach(v=>sc.style.removeProperty(v));return}
+  const r=devicePixelRatio||1,W=Math.round(innerWidth*r),H=Math.round(innerHeight*r),k=Math.max(1,Math.floor(Math.min(W/320,H/240)));
+  sc.style.setProperty('--fsw',320*k/r+'px');sc.style.setProperty('--fsx',Math.floor((W-320*k)/2)/r+'px');sc.style.setProperty('--fsy',Math.floor((H-240*k)/2)/r+'px')}
 function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 {const fb=document.getElementById('fsb');if(document.fullscreenEnabled)fb.hidden=false;fb.addEventListener('click',toggleFS);
- document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('fs',!!document.fullscreenElement));
+ document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);fitFS()});
+ addEventListener('resize',fitFS);
  addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.closest&&e.target.closest('input,textarea'))&&document.fullscreenEnabled){e.preventDefault();toggleFS()}});}
 {const mb=document.getElementById('mute');
  mb.addEventListener('pointerdown',()=>mb.classList.add('down'));for(const t of ['pointerup','pointerleave','pointercancel'])mb.addEventListener(t,()=>mb.classList.remove('down'));
