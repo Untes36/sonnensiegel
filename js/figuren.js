@@ -574,8 +574,8 @@ function monMake(o,P,pose,fr,sw){
 // Kaels Wolf: schwarz, in Rüstung, schaut nach links (zu den Gegnern). Rüstung (a), Stirnplatte (h) und Krallenschienen (w) sind sichtbar.
 function wolfMake(o,A,P,pose,fr,sw){
   const b=o.body||'#211e2a',d=o.dark||'#0d0b12',l=adj(b,1.7),run=pose==='run'||pose==='strike',f=run?fr:0;
-  const kneel=pose==='kneel',howl=pose==='victory'||pose==='cast',low=kneel?2:0;
-  const ar=o.a||{},ac=ar.c||null,tr=ar.trim||'#e0a92c',hv=o.h||null,wv=o.w||null;
+  const ko=pose==='ko',kneel=pose==='kneel'||ko,howl=pose==='victory'||pose==='cast',low=ko?4:kneel?2:0;
+  const ar=o.a&&o.a.t==='wolf'?o.a:{},ac=ar.c||null,tr=ar.trim||'#e0a92c',hv=o.h||null,wv=o.w||null;
   // Schwanz, buschig und leicht gehoben
   A(20,12+sw+low,3,3,b,1);A(22,10+sw+low,2,3,b);A(21,15+low,2,3,b);A(22,10+sw+low,1,1,l);
   // Hinterbeine (hinten)

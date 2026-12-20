@@ -101,7 +101,7 @@ async function sealGlimpse(lk,text){
   if(!red){set(false);await sleep(80);set(true);await sleep(60)}
   set(false);await sleep(380);document.body.classList.remove('truth');d.remove();
 }
-function fixState(st){st.riss=st.riss||[];if(st.map==='rueck'||st.rb){const r=st.rbRet||{map:'burg',x:13,y:7,dir:0};st.map=r.map;st.x=r.x;st.y=r.y;st.dir=r.dir||0;st.rb=0;st.rbF=null;st.rbRet=null}if(typeof document!=='undefined')document.body.classList.remove('rb','rbn');for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.fog){st.fog={};if(st.pt>0||st.chap>1)st.fogOld=1}if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};return st}
+function fixState(st){st.riss=st.riss||[];if(st.map==='rueck'||st.rb){const r=st.rbRet||{map:'burg',x:13,y:7,dir:0};st.map=r.map;st.x=r.x;st.y=r.y;st.dir=r.dir||0;st.rb=0;st.rbF=null;st.rbRet=null}if(typeof document!=='undefined')document.body.classList.remove('rb','rbn');for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.fog){st.fog={};if(st.pt>0||st.chap>1)st.fogOld=1}if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};if(!st.flags.wolf&&st.flags.intro&&!st.flags.wolfNein){st.flags.wolf=1;st.flags.wolfNeu=1;const lv=Math.max(1,(st.party[0]&&st.party[0].lv||2)-1),m={id:'wolf',n:BASE.wolf.n,lv,xp:0,eq:{...DEF_EQ.wolf}},s=stats(m);m.hp=s.mhp;m.mp=s.mmp;st.party.push(m)}return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const ng=S&&S.ngLv;if(ng&&ng[id])lv=Math.max(lv,ng[id]);const m={id,n:BASE[id].n,lv,xp:0,eq:{...((S&&S.ngEq&&S.ngEq[id])||DEF_EQ[id])}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
 function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
@@ -217,7 +217,8 @@ const PFACE={
  severus:{eye:'sharp',iris:'#5a6a8a',hs:'short',ey:28,ex:7,jaw:1},
  oda:{eye:'round',iris:'#6a8ac8',hs:'part',ey:29,ex:7,fem:1,old:1},
  tarek:{eye:'sharp',iris:'#6a8a5a',hs:'sweep',ey:28,ex:7,jaw:1,scar:1,stub:1},
- praediger:{eye:'sly',iris:'#d02040',hs:'short',ey:29,ex:7,jaw:1,old:1,scar:1,smirk:1}
+ praediger:{eye:'sly',iris:'#d02040',hs:'short',ey:29,ex:7,jaw:1,old:1,scar:1,smirk:1},
+ wolf:{wolf:1}
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
 function portMake(o,ex,talk,blink){
@@ -230,6 +231,7 @@ function portMake(o,ex,talk,blink){
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const px=x+.5,py=y+.5,d1=s(px,py,ax,ay,bx,by),d2=s(px,py,bx,by,qx,qy),d3=s(px,py,qx,qy,ax,ay);
       if(!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0)))P(x,y,c)}};
   const Ln=(x0,y0,x1,y1,c,t=1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++)R(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),t,t,c)};
+  if(F.wolf){P.G=G;return wolfPort(o,ex,talk,blink,P,R,E,T,Ln)}
   const sk=o.skin,skD=adj(sk,.84),skDD=adj(sk,.68),skL=adj(sk,1.12);
   const hb=o.hair,hs=adj(hb,.66),hh=adj(hb,1.45),hdk=adj(hb,.45);
   const fem=F.fem,jaw=F.jaw||0,style=F.hs,hv=o.h||null,cap=hv&&(hv.t==='helm'||hv.t==='kapuze');
@@ -391,10 +393,51 @@ function portMake(o,ex,talk,blink){
       E(32,6,3.5,3.5,hc);E(32,6,2,2,'#fff4c0');for(const[dx,dy]of[[0,-5],[0,5],[-5,0],[5,0]])P(32+dx,6+dy,hL);
       for(const x of[19,24,40,45])P(x,12,'#c8342c')}
     else if(hv.t==='hut'){E(cx,10,26,4,hv.c);E(cx,6,13,9,hv.c,(x,y)=>y<=10);R(cx-13,8,26,2,adj(hv.c,.6))}}
-  // --- Umriss
+  return portOutline(G);
+}
+function portOutline(G){
   const out=G.map(r=>r.slice());
   for(let y=0;y<60;y++)for(let x=0;x<64;x++)if(!G[y][x]){let n=null;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const v=G[y+dy]&&G[y+dy][x+dx];if(v){n=v;break}}if(n&&y<59)out[y][x]=adj(n,.34)}
   return out;
+}
+// Porträt des Wolfs: Kopf von vorn, schwarzes Fell, bernsteinfarbene Augen, Stirnplatte (h) und Halsberge (a) aus der Ausrüstung
+function wolfPort(o,ex,talk,blink,P,R,E,T,Ln){
+  const b='#2c2838',m='#3c3750',l='#5a5472',hl='#7e78a0',d='#15131c',cx=32,inn='#5a3446',nose='#06050a';
+  const ar=o.a&&o.a.t==='wolf'?o.a:{},ac=ar.c||null,tr=ar.trim||'#e0a92c',hv=o.h||null;
+  const sad=ex==='traurig',ang=ex==='wuetend',ser=ex==='ernst',fr=ex==='freundlich';
+  // Brust und Halskrause
+  E(cx,63,27,15,b);for(let x=9;x<56;x+=7)T(x,50,x+7,50,x+3,45,b);T(6,54,15,48,3,60,b);T(58,54,49,48,61,60,b);
+  E(cx,60,9,8,m);for(const x of[18,46])Ln(x,51,x+(x<cx?-2:2),57,m);
+  if(ac){const aL=adj(ac,1.3),aD=adj(ac,.68);E(cx,63,22,10,ac,(x,y)=>y>=52);R(10,52,44,1,tr);R(11,53,42,1,aL);for(const x of[17,47])P(x,56,aL);T(26,53,38,53,cx,60,tr);E(cx,55,2,2,'#ffe07a');P(cx-1,54,'#ffffff')}
+  // Ohren (traurig: angelegt)
+  const ey=sad?7:0,es=sad?-6:0;
+  T(11+es,20,27,14,14+es*1.4,1+ey,b);T(53-es,20,37,14,50-es*1.4,1+ey,b);
+  T(15+es,18,24,15,16+es*1.3,6+ey,inn);T(49-es,18,40,15,48-es*1.3,6+ey,inn);Ln(12+es,19,14+es*1.4,3+ey,l);Ln(52-es,19,50-es*1.4,3+ey,m);
+  // Kopf, breite Wangen
+  E(cx,25,16,13,b);T(17,22,8,46,26,40,b);T(47,22,56,46,38,40,b);
+  T(10,34,18,30,5,44,b);T(54,34,46,30,59,44,b);
+  Ln(19,16,28,13,l);Ln(36,13,44,15,m);Ln(10,40,16,45,m);Ln(12,36,17,41,l);Ln(48,41,54,45,d);
+  // Stirn und Nasenrücken heller
+  T(cx-7,18,cx+7,18,cx,38,m);T(cx-4,20,cx+3,20,cx-1,34,l);Ln(cx-1,21,cx-1,31,hl);
+  // Schnauze
+  E(cx,42,8,7,m);E(cx-2,40,4,2,l,(x,y)=>y<=40);E(cx,48,6,3,b,(x,y)=>y>=47);
+  E(cx,39,3.5,2.4,nose);P(cx-1,38,'#8a84a8');P(cx-2,39,'#4a4660');
+  // Maul
+  if(ang){T(24,43,40,43,cx,50,'#3a0e14');for(const x of[26,30,34,38])T(x-1,43,x+1,43,x,46,'#f4f0e6');T(27,48,29,48,28,46,'#f4f0e6');T(35,48,37,48,36,46,'#f4f0e6');Ln(25,33,29,37,d);Ln(39,33,35,37,d);Ln(26,40,24,43,d);Ln(38,40,40,43,d)}
+  else if(talk||fr){E(cx,46,4,talk?2.6:1.6,'#3a0e14');E(cx,48,2.4,2.2,'#d0606e',(x,y)=>y>=47);Ln(26,44,29,45,d);Ln(38,44,35,45,d)}
+  else{Ln(27,45,cx,46,d);Ln(cx,46,37,45,d);Ln(cx,41,cx,46,d)}
+  // Stirnplatte
+  if(hv){const hc=hv.c||'#b8bcc8',hk=adj(hc,.62),hL=adj(hc,1.3);
+    for(let y=11;y<=34;y++){const w=Math.round(5-(y-11)*.12);R(cx-w,y,w*2+1,1,y===11?hL:hc);P(cx+w,y,hk);P(cx-w,y,hL)}
+    Ln(cx-5,11,cx-3,34,tr);Ln(cx+5,11,cx+3,34,tr);R(cx-1,4,3,8,tr);P(cx,4,'#fff4c0');E(cx,19,2,2,'#ffe07a');P(cx-1,18,'#ffffff')}
+  // Augen, schräg wie beim Wolf
+  for(const[x,s]of[[22,1],[42,-1]]){
+    if(blink){Ln(x-3,28+s,x+3,28-s,d);continue}
+    E(x,28,3.6,2.2,'#ffc83a');Ln(x-3*s,29,x-4*s,30,d);R(x-1,27,2,2,nose);P(x+(s>0?1:-1),27,'#fff6c0');
+    if(ang||ser){R(x-3,26,7,1,b);if(ang)Ln(x-4*s,24,x+4*s,27,d);else Ln(x-4,25,x+4,25,d)}
+    if(sad){Ln(x-4*s,26,x+4*s,24,d);R(x-3,30,7,1,b)}
+  }
+  return portOutline(P.G);
 }
 function portImg(o,ex){try{if(!o||!o.pid||!PFACE[o.pid])return'';const c=document.createElement('canvas');c.width=64;c.height=60;drawPort(c,o,ex);return`<img class="spor" alt="" src="${c.toDataURL()}">`}catch(e){return''}}
 function drawPort(c,o,ex,talk,blink){
@@ -493,7 +536,7 @@ function fadeTo(v,ms=250){const f0=fade,t0=performance.now();return new Promise(
 
 /* ---------- Welt ---------- */
 const P={px:0,py:0,moving:false,tx:0,ty:0,fx:0,fy:0};
-function placePlayer(x,y){S.x=x;S.y=y;P.px=x*T;P.py=y*T;P.moving=false;P.fx=x;P.fy=y}
+function placePlayer(x,y){S.x=x;S.y=y;P.px=x*T;P.py=y*T;P.moving=false;P.fx=x;P.fy=y;if(S.flags&&S.flags.wolfNeu&&typeof wolfNeu==='function')setTimeout(wolfNeu,700)}
 const tileAt=(m,x,y)=>{const r=m.rows[y];return r&&r[x]?r[x]:'#'};
 function ents0(){
   const f=S.flags,sl=S.seal;

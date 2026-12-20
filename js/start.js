@@ -368,7 +368,7 @@ function drawBattle(){
     const y=Math.round(py+(m.oy||0))+breath-(m.run?(Math.floor(now/70)%2):0)+(m.flash>now?1:0);
     g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(x+12,py+31+(m.oy||0),9,2,0,0,7);g.fill();
     if(B.act===i&&alive){const p=.5+.5*Math.sin(now/200);g.save();g.globalAlpha=.35+.25*p;g.fillStyle='#ffe07a';g.beginPath();g.ellipse(x+12,py+31,11+p*2,2.6,0,0,7);g.fill();g.globalAlpha=.6;g.fillStyle='#fff6c0';g.fillRect(Math.round(x+12+Math.cos(now/300)*10),Math.round(py+30-((now/30)%14)),1,1);g.restore()}
-    const ko=m.koR||0;
+    const ko=m.id==='wolf'?0:(m.koR||0);
     const mp=!alive?'ko':m.pose||(m.hurtT>now?'hurt':B.win?'victory':m.cast?'cast':m.run?'run':m.guard?'guard':m.hp<(m.st?m.st.mhp:stats(m).mhp)*.25?'kneel':'idle');
     const plk={...lookOf(m),pose:mp,fr:Math.floor(now/85)%2,eye:mp==='hurt'?'hurt':mp==='ko'?'closed':(now+i*1371)%3200<120?'blink':'open',sw:bph};
     const po={hd:1,flip:!!m.back};

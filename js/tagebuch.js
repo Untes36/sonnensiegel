@@ -142,10 +142,12 @@ function rbEnts(){
   if(n===1){
     a.push({id:'rbm',x:8,y:6,lk:RB_MANN,talk:rb1Mann});
     if(!f.s)a.push({id:'rbs',x:5,y:9,item:1,talk:rb1Schwert});
+    a.push({id:'rbwolf',x:10,y:7,look:'wolfjung',talk:rbWelpe});
     a.push({id:'rbp',x:16,y:7,dummy:1,talk:rb1Puppe});
   }
   if(n===2){
     a.push({id:'rbk',x:15,y:4,lk:RB_KNAPPE,talk:rb2Knappe});
+    a.push({id:'rbwolf',x:13,y:5,look:'wolfjung',talk:rbWelpe});
     if(!f.a)a.push({id:'rba',x:17,y:3,item:1,talk:rb2Apfel});
     if(f.a)a.push({id:'rbm',x:11,y:7,lk:RB_MANN,talk:rb2Mann});
   }

@@ -8,6 +8,7 @@ async function intro(){
   await Nar('Der Sonnenorden ruft seine Ritter zum Feldzug.');
   await say('Kael','Ich bin Kael, {Ritter|Ritterin} des Ordens. Ich habe geschworen, das Licht zu schützen. Was immer es kostet.',{narr:1});
   await fadeTo(1,10);mode='walk';placePlayer(13,7);S.dir=0;await fadeTo(0,500);
+  await wolfIntro();
   await koenigSzene();
   await say('Aurelian','Kael, {mein Sohn|meine Tochter}. Weidenau, das Dorf jenseits des Grenzwegs, ist gefallen. Seine Bewohner sind zu Schatten geworden.');
   await say('Aurelian','Nimm dieses Sonnensiegel. Es zeigt dir die wahre Gestalt der Verderbnis. Was es dir als Schatten zeigt, ist nicht mehr menschlich.');
@@ -31,6 +32,7 @@ async function koenigSzene(){
 async function koenigSzene0(){
   await Nar('Der Hof der Sonnenburg. König Severus, der Sonnenkönig, ist selbst gekommen, um den Feldzug zu segnen.');
   await say('König Severus','Das also ist {der Ritter|die Ritterin}, von {dem|der} mir Aurelian so viel erzählt. Kleiner, als ich dachte.');
+  if(has('wolf'))await wolfKoenig();
   await K('Majestät. Ich diene dem Licht.');
   await say('König Severus','Du dienst mir. Das Licht ist nur der Weg, auf dem du gehst.');
   await say('König Severus','Die Grenzlande verweigern mir seit drei Jahren den Zehnten. Undankbares Land. Es braucht neue Hände. Treuere.');
@@ -470,11 +472,13 @@ async function cassianJoin(late){
   await K('Willkommen, Cassian. Das Licht braucht jeden, der fest steht.');
   if(has('lyra'))await Ly('Noch einer mit leuchtenden Augen. Schön.');
   if(has('brann'))await Br('Ein Königsjunge. Hat der überhaupt schon mal Blut gesehen?');
+  if(has('wolf'))await wolfCassian();
   await say('Cassian','Genug, um zu wissen, wofür ich kämpfe. Meine Ritter lagern am Grenzweg. Holt Euch dort Tränke, wann immer Ihr wollt.');
   S.flags.cassian=1;S.flags.cassianTreue=S.flags.cassianTreue??1;joinMember('cassian');save();
 }
 async function talkKRitter(){
   const f=S.flags;
+  if(has('wolf')&&!f.wolfKR&&f.rkGift){f.wolfKR=1;return wolfRitter()}
   if(!f.rkGift){f.rkGift=1;S.items.trank=(S.items.trank||0)+3;await say('Königlicher Ritter','Befehl vom Hauptmann: Ihr bekommt, was Ihr braucht. Drei Heiltränke, {Herr|Herrin} Kael.');await Nar('Erhalten: 3 Heiltränke.');save();return}
   if(S.chap>=3)return say('Königlicher Ritter','Feldherr Magnus ist auf dem Weg nach Süden. Er sagt, die Grenzlande sind bald leer genug für die Wagen.');
   if(f.hirte)return say('Königlicher Ritter','Weidenau ist rein, hört man. Feldherr Magnus wird zufrieden sein.');
@@ -482,6 +486,7 @@ async function talkKRitter(){
 }
 async function realTalk(ens){
   const f=S.flags,band=ens.some(e=>e.d.human&&['bandit','banditin','raeuber','jost'].includes(e.id)),mon=ens.some(e=>e.d.real);
+  if(await wolfZoegern(ens))return;
   if(mon&&!f.monTalk){f.monTalk=1;
     await K('Das war anders. Kein Flimmern, kein Schatten. Nur ein Ungeheuer.');
     if(has('lyra'))await Ly('Diesmal habe ich es auch gesehen, Kael. Ein echtes Monster.');
@@ -1464,6 +1469,7 @@ async function bossMagnus(){
   await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
   await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
   if((S.rbSeen||[]).includes(4))await K('...Der rote Mantel. Am Tor der Kathedrale. Das warst du.');
+  if(has('wolf'))await wolfMagnus();
   await say('Feldherr Magnus','Ein Ritter des Königs hat keine Kinder. Nur Erben. Ich habe dich zum Orden gegeben, damit du stark wirst.');
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
   else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');

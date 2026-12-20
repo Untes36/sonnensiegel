@@ -237,14 +237,14 @@ async function doLB(u){
     for(const t of aliveEn()){hurt(t,Math.round(u.st.mag*3.2*rnd(.95,1.05)),1,{heavy:1,el:'feuer',crit:1});if(t.hp>0)addSt(t,'gift',1,1)}
     await uncastP(u);await sleep(600);
   }
-  if(u.id==='brann'||u.id==='sigrun'||u.id==='cassian'){
+  if(u.id==='brann'||u.id==='sigrun'||u.id==='cassian'||u.id==='wolf'){
     const i=B.pa.indexOf(u),[px,py]=pPos(i),ens=aliveEn();
     const cx=ens.reduce((a,e)=>a+eF(e)[0],0)/ens.length,cy=ens.reduce((a,e)=>a+eF(e)[1],0)/ens.length,dx=cx+14-(px+12),dy=Math.max(-50,Math.min(50,cy-(py+32)));
     u.run=1;u.pose='wind';
     await anim(420,k=>{u.ox=dx*k;u.oy=dy*k-95*Math.sin(k*Math.PI*.5);u.rot=-.45*k},EASE.o);
     u.pose='strike';await anim(120,k=>{u.oy=dy-95*(1-k);u.rot=-.45+.9*k},EASE.i);
     fxImpact(cx,cy-4,'#ffd080',true);fxRing(cx,cy-6,'#ffb060');burst(cx,cy,44,['#8a6a4a','#5a442e','#c0a080','#ffd080'],{vmin:60,vmax:210,g:320,w:24});shake(13,700);zoom(cx,cy-10,.2,600);B.flashAll=T0()+160;
-    for(const t of ens){hurt(t,Math.max(1,Math.round(u.st.atk*2.5*rnd(.9,1.1)-t.st.def*.5)),1,{heavy:1,crit:1});if(t.hp>0&&Math.random()<.45)addSt(t,u.id==='sigrun'?'gift':'schlaf',1,1)}
+    for(const t of ens){hurt(t,Math.max(1,Math.round(u.st.atk*2.5*rnd(.9,1.1)-t.st.def*.5)),1,{heavy:1,crit:1});if(t.hp>0&&Math.random()<.45)addSt(t,u.id==='sigrun'?'gift':'schlaf',1,1);if(t.hp>0&&u.id==='wolf'){t.buf=t.buf||{};t.buf.schwach=3}}
     await sleep(500);u.pose=null;u.back=1;
     await anim(400,k=>{u.ox=dx*(1-k);u.oy=dy*(1-k);u.rot=.45*(1-k)});u.ox=0;u.oy=0;u.rot=0;u.run=0;u.back=0;
   }
@@ -373,6 +373,7 @@ function weaponFx(u,t,cr){
   if(w==='sonne'){fxArc(x,y,'#ffd050',true);fxSlash(x,y,'#ffd050',true);burst(x,y,14,['#fff4c0','#ffd050'],{vy:-40,g:-20})}
   else if(['hammer','kolben','morgen'].includes(w)){fxArc(x,y-6,fc||'#c0c4d0',true);fxImpact(x,y+t.s*10,fc||'#c0c4d0',true);shake(v.big?8:5,280);if(w==='morgen')burst(x,y,10,['#ffffff','#ffd080'],{vmin:80,vmax:160})}
   else if(['axt','beil','doppel','helle'].includes(w)){fxArc(x,y,fc||'#ffb070',true);fxSlash(x,y,fc||'#ffb070',true);shake(w==='beil'?1:3,160);if(w==='doppel')setTimeout(()=>B&&fxArc(x,y+4,fc||'#ffb070',true,-1),90)}
+  else if(w==='kralle'){for(const o of[-4,0,4])fxSlash(x+o,y+o/2,fc||v.c||'#e8e8ff',cr)}
   else if(w==='stab'){fxImpact(x,y,fc||v.o||'#9fe0ff');if(fc)burst(x,y,10,[fc,'#ffffff'],{vy:-30,g:-20,vmax:60})}
   else{fxArc(x,y,fc||'#bfe8ff',cr);fxSlash(x,y,fc||'#bfe8ff',cr);if(v.rune)burst(x,y,8,[v.rune,'#ffffff'],{vy:-40,g:-20,vmax:50})}
   if(cr)zoom(x,y,.14,380);
@@ -432,6 +433,11 @@ async function doCmd(u,c){
     if(k==='wacht'){const t=c.t;await castP(u,'#e0c070');if(t.hp>0){const[x,y]=pC(t),s=stats(t),v=Math.min(Math.round(s.mhp*.15),s.mhp-t.hp);fxRing(x,y,'#e0c070');burst(x,y,16,['#e0c070','#ffffff'],{vmax:60});t.buf=t.buf||{};t.buf.def=3;fx(x,y-20,'Abwehr ↑','#e0c070');if(v>0){t.hp+=v;healFx(t,v)}sfx('heal')}await sleep(400);await uncastP(u);quiet()}
     if(k==='ansturm'){const ts=aliveEn();await castP(u,'#ff9a6a');for(const t of ts){const[x,y]=eC(t);fxSlash(x,y,'#ffd080',true);burst(x,y,14,['#8a6a4a','#ffd080'],{vmax:110,g:200});hurt(t,phys(u,t,.95).d,1,{heavy:1});await sleep(110)}shake(8,420);await uncastP(u);quiet();for(const t of ts)await afterHit(t)}
     if(k==='banner'){await castP(u,'#c8342c');shake(3,260);for(const t of alivePa()){const[x,y]=pC(t);fxRing(x,y,'#e0a92c');burst(x,y+6,14,['#c8342c','#e0a92c','#ffffff'],{w:10,vy:-40,g:-10});t.buf=t.buf||{};t.buf.atk=3;t.buf.def=3;fx(x,y-20,'Angriff ↑ Abwehr ↑','#e0a92c');await sleep(90)}sfx('heal');await sleep(400);await uncastP(u);quiet()}
+    if(k==='biss'||k==='reissen'){const t=retarget(c.t);if(t){const rs=k==='reissen';let{d,c:cr}=phys(u,t,rs?2.2:1.5);if(!cr&&!rs&&Math.random()<.25){cr=true;d=Math.round(d*1.5)}if(rs&&t.guard)d*=2;
+      await meleeP(u,t,async()=>{const[x,y]=eC(t);for(const o of rs?[-5,0,5]:[-2,2])fxSlash(x+o,y+o/2,rs?'#ff6a5a':'#f0f0ff',cr||rs);burst(x,y,rs?24:12,['#ff6a5a','#ffffff','#5a1a1a'],{vmax:rs?150:90});if(rs){shake(6,300);zoom(x,y-10,.15,400)}hurt(t,d,1,{crit:cr,heavy:rs})},rs?{jump:1,hold:200}:{});
+      if(cr&&!rs)await bmsg('Volltreffer!',450);quiet();await afterHit(t)}}
+    if(k==='heulen'){await castP(u,'#c0b8e8');sfx('blip');shake(3,400);for(const t of aliveEn()){const[x,y]=eC(t);fxRing(x,y,'#c0b8e8');t.buf=t.buf||{};t.buf.schwach=3;fx(x,y-t.s*10-8,'Angriff ↓','#d0c0ff');await sleep(110)}await sleep(300);await uncastP(u);quiet()}
+    if(k==='rudel'){const ts=aliveEn();await castP(u,'#8a84a8');for(const t of ts){const[x,y]=eC(t);fxSlash(x-3,y,'#d0d0ff',true);fxSlash(x+3,y+2,'#d0d0ff',true);burst(x,y,16,['#2c2838','#8a84a8','#ffffff'],{vmax:120,g:150});hurt(t,phys(u,t,1.1).d,1,{heavy:1});await sleep(120)}shake(7,420);await uncastP(u);quiet();for(const t of ts)await afterHit(t)}
     if(k==='wucht'){const t=retarget(c.t);if(t){const ok=Math.random()<.82,{d}=phys(u,t,2.1);
       await meleeP(u,t,async()=>{const[x,y]=eF(t);if(ok){fxImpact(x,y-4,'#ffd080',true);zoom(x,y-10,.18,460);shake(7,340);hurt(t,d,1,{heavy:1})}else{fxDust(x,y);note('Daneben!')}},{jump:1,hold:260});
       quiet();if(ok)await afterHit(t)}}
