@@ -359,6 +359,7 @@ async function campTalk(){
   if(i+1===3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ${mx>3?'tief':'ganz'}. Neue Technik: ${SK[BOND[m.id]].n}!`)}
   if(i+1===mx&&mx>3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ganz. Was auch kommt, er bleibt.`)}
   else if(i+1!==3)toast(`Vertrauen · ${m.n} ${i+1}/${mx}`);
+  if(!S.flags.h_bond){S.flags.h_bond=1;await info(`<h3>Vertrauen</h3><p>Nach gewonnenen Kämpfen setzt sich ein Gefährte am Lagerfeuer zu Kael. Jedes Gespräch stärkt das Vertrauen.</p><p>Bei vollem Vertrauen lernt der Gefährte eine besondere Technik. Und wer Kael ganz vertraut, bleibt eher bei ihm, wenn es schwer wird.</p>`)}
   save();
 }
 // Anschlagbrett in Aurenhall: Aufträge des Ordens
@@ -671,7 +672,7 @@ async function onEnter(){
     if(S.seal){await K('Seltsam. Das Siegel zeigt nichts. Keine Schatten, kein Flimmern.');if(has('brann'))await Br('Weil hier keiner mehr lebt, den es dir verdrehen könnte.')}
     if(has('lyra'))await Ly('Was ist hier passiert, Brann?');
     if(has('brann'))await Br('Komm mit. Ich zeig es euch.')}
-  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;S.chap=4;
+  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;await rissZurueck(a)}
     await Br('Riecht nach Rauch. Und nach Haferbrei.');
     await K('Dämonenfraß. Bleib wachsam.');}
 }
@@ -1116,7 +1117,7 @@ async function bossHirte(){
   if(S.memo.includes('brot'))await Nar('In Kaels Tasche liegt noch Maras Brot.');
   await K('Im Namen des Lichts: fahr zur Hölle, Dämon!');
   await battle(['hirte'],{boss:1,intro:'Der Schattenhirte erhebt seinen Stab!'});
-  S.flags.hirte=1;S.flags.ch2=1;S.chap=2;addMemo('brief');
+  S.flags.hirte=1;S.flags.ch2=1;{const a=riss();S.chap=2;addMemo('brief');await rissZurueck(a)}
   await Nar('Der Schattenhirte zerfällt. Zurück bleibt ein gefalteter Brief voller Schattenrunen.');
   if(S.seal){await sealGlimpse('hirte','Ein junger Schäfer liegt im Staub. In seiner Hand ein Brief.');await K('...Das Siegel flackert. Nur die Hitze des Kampfes.')}
   if(S.memo.includes('brot'))await Nar(S.seal?'Kael legt Maras Brot neben den Brief. Warum, weiß {er|sie} selbst nicht.':'Kael legt Maras Brot neben Jorin.');
@@ -1157,7 +1158,7 @@ async function bossHexe(){
   await Br('Lass sie gehen. Mehr Sold für uns zwei.');
   await Br('Ich hab Spuren gesehen. Viele kleine Füße. Nach Süden, zur alten Höhle am Grenzweg. Der Nebel dort lichtet sich.');
   await ivetteJoin();
-  S.flags.hexe=1;S.flags.ch3=1;S.chap=3;save();
+  S.flags.hexe=1;S.flags.ch3=1;{const a=riss();S.chap=3;await rissZurueck(a)}save();
 }
 const joinLv=()=>Math.max(1,S.party[0].lv-1);
 function joinMember(id){const m=(id==='brann'&&S.brannM)||mkMember(id,joinLv());for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.push(m);sfx('lvl');
@@ -1555,7 +1556,7 @@ async function endingB(){
   if(has('sigrun'))await say('Sigrun','Na endlich. Ich dachte schon, du merkst es nie.');
   if(has('morla')){await say('Morla','Na also. Der Haferbrei war nicht umsonst.');await say('Morla','Willkommen auf der anderen Seite, Ritterlein. Hier gibt es kein Siegel. Nur Augen.')}
   {const rc=riss();
-   if(rc>=RISS_N+3)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
+   if(rissRaw()>=RISS_N+3)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
    else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
   await cassianEntscheidet(rcC);
@@ -1672,6 +1673,30 @@ async function svcOverview(){
   const rows=Object.keys(SVC).map(k=>`<p style="margin:.25em 0;display:flex;align-items:center;gap:.5em"><canvas class="svci" data-k="${k}" width="9" height="9" style="width:1.3em;height:1.3em;image-rendering:pixelated"></canvas><b>${esc(tr(SVC[k][0]))}</b><span style="opacity:.85">${by[k]?by[k].map(n=>esc(tr(n))).join(', '):esc(tr('noch nicht gefunden'))}</span></p>`).join('');
   const pr=info(`<h3>${esc(tr('Wichtige Orte'))}</h3>${rows}`);
   for(const c of UI.querySelectorAll('canvas.svci')){const x=c.getContext('2d');svcIcon(x,c.dataset.k,1,1)}
+  await pr;
+}
+// Weltkarte: alle Gebiete auf einem Bild, mit "Hier bist du" und dem nächsten Ziel
+const WM={kloster:[50,20],pass:[50,60],stadt:[50,105],dom:[50,150],archiv:[50,195],garten:[135,25],moor:[150,68],burg:[135,105],kerker:[135,150],
+ wald:[215,30],feld:[215,105],klamm:[215,150],hoehle:[215,195],wacht:[268,66],bucht:[342,66],dorf:[300,105],mine:[268,150],grab:[345,150],kessel:[300,195]};
+const WMN={kerker:'Kerker',wacht:'Wachturm',garten:'Kräutergarten',archiv:'Archiv',dom:'Kathedrale',kloster:'Kloster',kessel:'Kessel',mine:'Mine',grab:'Hügelgräber',hoehle:'Höhle'};
+function wmLinks(){const L=[];for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&a<b&&!L.some(([x,y])=>x===a&&y===b))L.push([a,b])}
+  for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&b<a&&!L.some(([x,y])=>x===b&&y===a))L.push([b,a])}return L}
+async function worldMap(){
+  const vis=new Set([S.map,...(S.vis||[])]);const here=S.map==='turm'?'pass':S.map;const gt=goalTgt();const goal=gt&&gt.map;
+  const pr=info(`<h3>${gT('Weltkarte')}</h3><canvas class="wmap" width="380" height="215" style="display:block;width:100%;height:16em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas><p class="hint" style="margin:.2em 0 0;font-size:.8em">${gT('Rot: hier bist du')} · ${gT('Stern: nächstes Ziel')}</p>`);
+  const c=UI.querySelector('canvas.wmap');
+  if(c){const x=c.getContext('2d');
+    x.fillStyle='#e8d8b0';x.fillRect(0,0,380,215);x.fillStyle='#d8c494';for(let i=0;i<260;i++)x.fillRect((i*97)%380,(i*53)%215,2,1);
+    x.strokeStyle='#5a3e22';x.lineWidth=3;x.strokeRect(2,2,376,211);
+    const known=k=>vis.has(k),near=k=>!known(k)&&wmLinks().some(([a,b])=>(a===k&&known(b))||(b===k&&known(a)));
+    x.lineWidth=2;
+    for(const [a,b] of wmLinks()){if(!(known(a)||known(b)))continue;x.strokeStyle=known(a)&&known(b)?'#7a5a32':'#b8a07a';x.setLineDash(known(a)&&known(b)?[]:[3,3]);x.beginPath();x.moveTo(...WM[a]);x.lineTo(...WM[b]);x.stroke()}
+    x.setLineDash([]);x.font='8px monospace';x.textAlign='center';
+    for(const k in WM){if(!known(k)&&!near(k))continue;const [px,py]=WM[k],cur=k===here;
+      x.fillStyle='#2a1a10';x.fillRect(px-5,py-5,10,10);x.fillStyle=cur?'#ff4a6a':known(k)?'#f4ecd8':'#a8987a';x.fillRect(px-4,py-4,8,8);
+      if(k===goal){x.fillStyle='#e0a92c';x.beginPath();for(let i=0;i<10;i++){const r=i%2?3:8,a=-Math.PI/2+i*Math.PI/5;x.lineTo(px+12+Math.cos(a)*r,py-8+Math.sin(a)*r)}x.closePath();x.fill();x.strokeStyle='#5a3e22';x.lineWidth=1;x.stroke()}
+      const n=known(k)?tr(WMN[k]||MAPS[k].name):'???';x.fillStyle='#2a1a10';x.fillText(n,px,py+15)}
+  }
   await pr;
 }
 async function mapView(mk){
@@ -1820,8 +1845,8 @@ async function mapMenu(){
   markFog();await mapView(S.map);
   const ks=[...new Set([S.map,...(S.vis||[])])].filter(k=>MAPS[k]&&(k!=='turm'||S.map==='turm'));let st=0;
   while(true){
-    const r=await menu([{l:'Wichtige Orte',r:'Schmiede, Händler …'}].concat(ks.map(k=>{const[a,b]=chestCnt(k);return{l:MAPS[k].name+(MAPS[k].lv?` (Lv ${MAPS[k].lv})`:''),r:b?`Truhen ${a}/${b}`:'–'}})).concat([{l:'Zurück'}]),{cls:'center shopm',title:'Karte · Gebiete',start:st});
-    if(r<0||r===ks.length+1)return;st=r;if(r===0)await svcOverview();else await mapView(ks[r-1]);
+    const r=await menu([{l:'Weltkarte',r:'Taste K'},{l:'Wichtige Orte',r:'Schmiede, Händler …'}].concat(ks.map(k=>{const[a,b]=chestCnt(k);return{l:MAPS[k].name+(MAPS[k].lv?` (Lv ${MAPS[k].lv})`:''),r:b?`Truhen ${a}/${b}`:'–'}})).concat([{l:'Zurück'}]),{cls:'center shopm',title:'Karte · Gebiete',start:st});
+    if(r<0||r===ks.length+2)return;st=r;if(r===0)await worldMap();else if(r===1)await svcOverview();else await mapView(ks[r-2]);
   }
 }
 // Kurzer Hinweis links im Hauptmenü: was als Nächstes zu tun ist (auch bei abgeschalteter Zielhilfe)

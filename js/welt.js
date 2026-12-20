@@ -29,21 +29,56 @@ function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.h
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}const ac=EQ[e.r];if(ac&&ac.fx==='lp')s.mhp=Math.round(s.mhp*1.15);if(ac&&ac.fx==='mp')s.mmp=Math.round(s.mmp*1.2);return s}
 // So viele Risse braucht das Siegel, bevor Kael es abnehmen kann (vorher 6, war zu schnell erreicht)
 const RISS_N=12;
-function riss(){return(S.riss||[]).length}
+// Pro Kapitel kann das Siegel nur so weit springen. Mehr Zweifel schiebt Kael weg, sie zählen im nächsten Kapitel.
+const RISS_CAP=[0,3,6,9,12];
+function rissRaw(){return(S.riss||[]).length}
+function rissCap(){return RISS_CAP[S&&S.chap]??RISS_N}
+function riss(){return Math.min(rissRaw(),rissCap())}
+// Was Kael bei jedem einzelnen Riss denkt
+const RISS_K={vogel:'Ein Kinderspielzeug. Auf einem Schlachtfeld. Warum?',puppe:'Schatten nähen keine Puppen.',seite:'Das ist eine Kinderschrift. Schatten schreiben nicht.',brot:'Mara hat mir Brot gegeben. Für wen eigentlich?',
+ logbuch:'Der Turm hat Flüchtlinge gezählt. Nicht Schatten.',brief:'Jorin. Er hatte einen Namen.',urkunde:'Neue Siedler. Für Häuser, die eben noch bewohnt waren.',buch:'Ilsa hat Kräuter gesammelt. Für Fieber.',
+ kette:'Der Koloss war angekettet. Wer kettet einen Dämon an?',muschel:'Hauke hat Kinder über das Meer gebracht.',karte:'Gunnar hat Wege eingezeichnet. Fluchtwege.',gebet:'Oda betet für mich. Warum betet sie für mich?',
+ amulett:'Branns Schwester. Mira. Er hat sie nie vergessen.',banner:'Kessel. Der Orden war hier. Nicht die Schatten.',landbuch:'Es steht alles hier. Jeder Name. Jedes Dorf.',gerd:'Gerd. Der Bäcker. Ich kenne ihn.',
+ heilerin:'Sie sagt, meine Augen sind krank. Sie hat keine Angst.',bericht:'Ich habe die Wahrheit geschrieben. Warum fühlt es sich an wie Verrat?',boot:'Ich habe sie gehen lassen. Und das Siegel hat gezuckt.',
+ torf:'Torfstecher. Vier Köpfe. Ich habe für Köpfe bezahlt bekommen.',morla:'Morla lacht über mein Licht. Und ich kann nicht antworten.',kreisbrief:'Der Orden hat den Kreis erfunden. Als Feind. Für mich.',
+ sigrun:'Sigrun zündet ein Feuer für die, die nicht mehr da sind.',brann:'Kessel. Brann war acht.',oda:'Lyra lebt. Oda weint. Und ich stehe dazwischen.'};
 // Ruf bei den drei Glaubensrichtungen (neue Werte, alte Spielstände starten bei 0)
 const RUF={ruf_orden:['orden','Ruf beim Orden'],ruf_kreis:['kreis','Ruf beim Alten Kreis'],kontakt_daemmerung:['daemmerung','Kontakt zur Dämmerung']};
 function ruf(k){return(S&&S.flags&&S.flags[k])||0}
-function addRuf(k,n){if(!S||!RUF[k])return;S.flags[k]=ruf(k)+n;toast(`${RUF[k][1]} ${n>0?'+':''}${n}`)}
+function addRuf(k,n){if(!S||!RUF[k])return;S.flags[k]=ruf(k)+n;toast(`${RUF[k][1]} ${n>0?'+':''}${n}`);
+  if(!S.flags.h_ruf){S.flags.h_ruf=1;hintLater(`<h3>Ruf bei den Glaubensrichtungen</h3><p>Deine Entscheidungen verändern, wie der Sonnenorden, der Alte Kreis und die Letzte Dämmerung über Kael denken. Die drei Zeichen im Menü zeigen deinen Ruf.</p><p>Der Ruf entscheidet mit, wer zu dir hält und welches Ende du erreichst.</p>`)}}
+// Hinweis zeigen, sobald gerade nichts anderes läuft
+function hintLater(html){const f=()=>info(html);if(busy){const o=pending;pending=o?async()=>{await o();await f()}:f}else run(f)}
 // Wer gehört zu welcher Glaubensrichtung (für das Zeichen am Namen)
 const FAC_OF={Aurelian:'orden','Aurelian, der Hohepriester':'orden',Erzbischof:'orden',Ordensritter:'orden',Inquisitor:'orden','Bruder Benedikt':'orden','Inquisitor Kasimir':'orden',Ausrufer:'orden',
  'Mutter Hedda':'kreis','Wurzelhändler':'kreis',
  'Novizin Clara':'orden','Knappe Tobi':'orden','Wäscherin Ute':'kreis','Witwe Gesa':'kreis','Kapuzengestalt':'daemmerung','Ignacius':'daemmerung','Dämmerprediger':'daemmerung','Dämmerkultist':'daemmerung','Dämmerkultistin':'daemmerung'};
 function symTag(name){const k=FAC_OF[name];return k?`<img class="sym" src="${symURL(k)}" alt="">`:''}
+let RISSFX=0;
 async function addRiss(k){
-  S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;S.riss.push(k);sfx('hit');
+  S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;
+  const vor=riss();S.riss.push(k);sfx('hit');RISSFX=now;
   await sealGlimpse();GL=now+700;
+  if(riss()===vor){await Nar('Etwas will brechen. Kael schiebt den Gedanken weg. Noch nicht.');toast(`Verdrängt: ${rissRaw()-riss()}`);save();return}
+  if(RISS_K[k])await K(RISS_K[k]);
   await Nar(riss()>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
-  toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);save();
+  toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);
+  if(!S.flags.h_riss){S.flags.h_riss=1;await info(`<h3>Risse im Siegel</h3><p>Jedes Mal, wenn Kael genauer hinsieht oder gegen das Siegel entscheidet, bekommt es einen Riss. Im Menü siehst du, wie viele es sind.</p><p>Mit vielen Rissen kann Kael das Siegel abnehmen und die Wahrheit sehen. Pro Kapitel springt es nur ein Stück weiter. Was darüber hinausgeht, schiebt Kael weg, bis das nächste Kapitel beginnt.</p>`)}
+  save();
+}
+// Neues Kapitel: verdrängte Zweifel kehren zurück
+async function rissZurueck(alt){
+  if(!S.seal)return;const n=riss();if(n<=alt)return;
+  sfx('hit');RISSFX=now;GL=now+700;
+  await Nar(`Alles, was Kael weggeschoben hat, kommt zurück. Das Siegel bekommt ${n-alt} ${n-alt>1?'neue Risse':'neuen Riss'}.`);
+  toast(`Risse im Siegel: ${n}/${RISS_N}`);save();
+}
+function drawRissFx(){
+  const t=(now-RISSFX)/1200;if(!RISSFX||t>1)return;
+  g.save();g.globalAlpha=(1-t)*.85;g.strokeStyle='#e8f6ff';g.lineWidth=1;
+  let sd=Math.floor(RISSFX)%997+1;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let k=0;k<3;k++){let x=W*(.2+r()*.6),y=H*(.2+r()*.6);g.beginPath();g.moveTo(x,y);for(let i=0;i<7;i++){x+=(r()-.5)*60;y+=(r()-.5)*50;g.lineTo(x,y)}g.stroke()}
+  g.fillStyle='#ffffff';g.globalAlpha=(1-t)*.25;g.fillRect(0,0,W,H);g.restore();
 }
 // Siegel-Moment: Für einen Herzschlag sieht Kael, was wirklich da ist
 async function sealGlimpse(lk,text){
@@ -73,7 +108,7 @@ function healAll(){for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mm
 
 /* ---------- Eingabe ---------- */
 const held=[];
-const KEYS={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Enter:'ok',Space:'ok',KeyZ:'ok',KeyE:'ok',Escape:'cancel',KeyX:'cancel',Backspace:'cancel',KeyM:'menu'};
+const KEYS={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Enter:'ok',Space:'ok',KeyZ:'ok',KeyE:'ok',Escape:'cancel',KeyX:'cancel',Backspace:'cancel',KeyM:'menu',KeyK:'map'};
 addEventListener('keydown',e=>{
   const a=KEYS[e.code];if(!a)return;
   if(e.target.closest&&e.target.closest('input,textarea'))return;
@@ -128,6 +163,7 @@ function act(a){
   if(mode==='walk'&&!busy&&!P.moving){
     if(a==='ok')run(interact);
     else if(a==='menu'||a==='cancel')run(mainMenu);
+    else if(a==='map')run(worldMap);
   }
 }
 async function run(fn){
@@ -691,9 +727,9 @@ async function onStep(){
     else await battle(pick(encL))}}
 }
 const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','pass','moor','stadt','burg','kloster']);
-const DAYN=360;
-function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;const c=(S.clk||0)%DAYN;if(c<230)return 0;if(c<250)return (c-230)/20*.62;if(c<350)return .62;return (DAYN-c)/10*.62}
-const isNight=()=>{if(!S)return false;const c=(S.clk||0)%DAYN;return c>=240&&c<355};
+const DAYN=400;
+function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;const c=(S.clk||0)%DAYN;if(c<190)return 0;if(c<210)return (c-190)/20*.62;if(c<390)return .62;return (DAYN-c)/10*.62}
+const isNight=()=>{if(!S)return false;const c=(S.clk||0)%DAYN;return c>=200&&c<395};
 const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
 // Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2
 // Je mehr Kontakt zur Dämmerung, desto öfter rufen ihre Leute die Reiter
@@ -782,7 +818,7 @@ function drawGrade(){
   const c=S&&CHT[S.chap];if(c){g.fillStyle=c;g.fillRect(0,0,W,H)}
   // Je mehr Risse im Siegel, desto kühler und blasser wirkt die Welt
   if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)/RISS_N*.15})`;g.fillRect(0,0,W,H)}
-  g.drawImage(VG,0,0);
+  g.drawImage(VG,0,0);drawRissFx();
 }
 const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']]};
 async function stepBack(){placePlayer(P.fx,P.fy)}

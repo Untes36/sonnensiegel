@@ -11,7 +11,10 @@ const avgLv=()=>S.party.reduce((a,m)=>a+m.lv,0)/S.party.length;
 function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')return .7+.1*(S.tf||1);return 1}
 // Gegner etwas zäher und stärker (nur normale Kämpfe, nicht Arena/Nacht/Turm).
 // Kapitel 1–2 seit v40; Kapitel 3–4 etwas sanfter, weil dort die Gegner schon von Haus aus stärker sind und Bosse Phasen haben.
-function chapBoost(d){if(!S||ESC||S.map==='turm'||d.noEsc)return[1,1];if(S.chap<=2)return d.boss?[1.2,1.1]:[1.3,1.15];return d.boss?[1.15,1.08]:[1.25,1.12]}
+// Bosse ab Schwierigkeit Normal deutlich zäher (David: Bosse waren auf Normal zu leicht)
+const BOSS_NORMAL=[1.4,1.15];
+function chapBoost(d){if(!S||ESC||S.map==='turm'||d.noEsc)return[1,1];const r=S.chap<=2?(d.boss?[1.2,1.1]:[1.3,1.15]):(d.boss?[1.15,1.08]:[1.25,1.12]);
+  if(d.boss&&(S.diff??1)>=1){r[0]*=BOSS_NORMAL[0];r[1]*=BOSS_NORMAL[1]}return r}
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
