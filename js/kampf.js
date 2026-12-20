@@ -19,7 +19,7 @@ function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
   const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]);
-  return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pos[i][0],y:pos[i][1],s:d.sz||(d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
+  const pp=pos[i]||[[30,62],[118,18],[118,22],[104,116]][i%4];return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pp[0],y:pp[1],s:d.sz||(d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 // Stufe der Gegner für die Kampfleiste: Gebietsstufe, je nach Stärke im Gebiet etwas darüber oder darunter.
 // Bosse haben eine feste Stufe, mitwachsende Gegner richten sich nach der Gruppe.

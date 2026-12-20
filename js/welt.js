@@ -41,7 +41,7 @@ const RISS_K={vogel:'Ein Kinderspielzeug. Auf einem Schlachtfeld. Warum?',puppe:
  amulett:'Branns Schwester. Mira. Er hat sie nie vergessen.',banner:'Kessel. Der Orden war hier. Nicht die Schatten.',landbuch:'Es steht alles hier. Jeder Name. Jedes Dorf.',gerd:'Gerd. Der Bäcker. Ich kenne ihn.',
  heilerin:'Sie sagt, meine Augen sind krank. Sie hat keine Angst.',bericht:'Ich habe die Wahrheit geschrieben. Warum fühlt es sich an wie Verrat?',boot:'Ich habe sie gehen lassen. Und das Siegel hat gezuckt.',
  torf:'Torfstecher. Vier Köpfe. Ich habe für Köpfe bezahlt bekommen.',morla:'Morla lacht über mein Licht. Und ich kann nicht antworten.',kreisbrief:'Der Orden hat den Kreis erfunden. Als Feind. Für mich.',
- sigrun:'Sigrun zündet ein Feuer für die, die nicht mehr da sind.',brann:'Kessel. Brann war acht.',oda:'Lyra lebt. Oda weint. Und ich stehe dazwischen.'};
+ sigrun:'Sigrun zündet ein Feuer für die, die nicht mehr da sind.',tarek:'Tarek hat sein Siegel zerbrochen. Und er sieht Menschen.',brann:'Kessel. Brann war acht.',oda:'Lyra lebt. Oda weint. Und ich stehe dazwischen.'};
 // Ruf bei den drei Glaubensrichtungen (neue Werte, alte Spielstände starten bei 0)
 const RUF={ruf_orden:['orden','Ruf beim Orden'],ruf_kreis:['kreis','Ruf beim Alten Kreis'],kontakt_daemmerung:['daemmerung','Kontakt zur Dämmerung']};
 function ruf(k){return(S&&S.flags&&S.flags[k])||0}
@@ -206,6 +206,7 @@ const PFACE={
  einsiedler:{eye:'small',iris:'#8a7a5a',hs:'part',ey:29,ex:7,old:1},
  severus:{eye:'sharp',iris:'#5a6a8a',hs:'short',ey:28,ex:7,jaw:1},
  oda:{eye:'round',iris:'#6a8ac8',hs:'part',ey:29,ex:7,fem:1,old:1},
+ tarek:{eye:'sharp',iris:'#6a8a5a',hs:'wild',ey:28,ex:7,jaw:1,scar:1},
  praediger:{eye:'sly',iris:'#d02040',hs:'short',ey:29,ex:7,jaw:1,old:1,scar:1,smirk:1}
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
@@ -400,8 +401,8 @@ function exprOf(t){
   if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
   return'neutral';
 }
-const SHADOW_NAMES=new Set(['Schatten','Schattenkind']);
-const PORT={Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const SHADOW_NAMES=new Set(['Schatten','Schattenkind','Schattenklinge']);
+const PORT={Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -519,6 +520,7 @@ function ents0(){
       !f.f3&&{id:'f3',x:8,y:15,look:'alter',shadow:sl,foe:['grau','laeufer'],flag:'f3'},
       {id:'feuer',x:21,y:10,fire:1,talk:campfire},
       !f.hirte&&{id:'hirte',x:12,y:10,look:'hirte',shadow:sl,talk:bossHirte},
+      !f.hirte&&!f.tarek1&&{id:'tarek1',x:20,y:15,look:'tarek',shadow:sl,talk:tarekWeidenau},
       f.hirte&&{id:'gesa',x:13,y:4,look:'alter',talk:talkWitwe},f.hirte&&{id:'em4',x:15,y:3,emblem:'kreis'}].filter(Boolean);
     case 'wald':return[
       !f.c1&&{id:'c1',x:5,y:13,chest:1,talk:()=>chest('c1','aether',2)},
@@ -646,6 +648,7 @@ function ents0(){
       S.away&&S.away.brann&&!(bund()==='orden'&&riss()<6)&&{id:'brannW',x:10,y:8,lk:lookOf(S.away.brann),talk:async()=>{await Br('Na endlich. Ich dachte schon, ich müsste die Ruinen allein bewachen.');awayBack('brann');save()}},
       f.kdaem&&!f.ef4&&{id:'ef4',x:14,y:5,look:'kultist',foe:['kultist','kultistin','schatten'],flag:'ef4'},
       {id:'kbrunnen',x:11,y:6,spot:1,talk:kBrunnen},
+      !f.tarek2&&{id:'tarek2',x:8,y:11,look:'tarek',shadow:sl,talk:tarekKessel},
       !f.kbanner&&{id:'kbanner',x:20,y:4,item:1,talk:kBanner},
       {id:'feuer',x:22,y:15,fire:1,talk:campfire},
       !f.ksc1&&{id:'ksc1',x:24,y:1,chest:1,talk:kesselKiste},
@@ -661,6 +664,7 @@ function ents0(){
       f.hedda&&{id:'wurzelh',x:19,y:6,look:'wurzelh',talk:()=>shop('Wurzelhändler','Kräuter aus dem Wurzelgarten. Für jeden, der Hilfe braucht, auch für Ritter.',{cats:[2],city:1})},
       {id:'em3',x:11,y:5,emblem:'kreis'},
       {id:'gs3',x:11,y:6,spot:1,talk:spurVersteck},
+      f.hexe&&!f.tarek3&&{id:'tarek3',x:13,y:9,look:'tarek',shadow:sl,talk:tarekGarten},
       {id:'feuer',x:14,y:13,fire:1,talk:campfire},
       !f.gc1&&{id:'gc1',x:2,y:1,chest:1,talk:()=>chest('gc1','aether',2)},
       !f.gc2&&{id:'gc2',x:21,y:13,chest:1,talk:()=>chest('gc2','tee',3)},

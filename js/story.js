@@ -1355,6 +1355,49 @@ async function bossAurelian(){
   if(wandelOk()){const r=await ask('Das große Siegel liegt gesprungen auf dem Altar.',['Das Siegel zerschlagen','Das Siegel neu weihen']);if(r===1)return endingW()}
   await endingC();
 }
+/* ---------- Tarek, der Siegelbrecher: Magnus' früherer Knappe, rettet die Menschen vor Kael ---------- */
+const TAREK_HILFE=2;
+const tN=()=>S.seal?'Schattenklinge':'Tarek';
+const tSay=t=>say(tN(),S.seal?garble(t,GP()):t);
+async function tarekWeidenau(){
+  const f=S.flags;f.tarek1=1;
+  await Nar(S.seal?'Am Dorfrand hastet ein großer Schatten davon. Er trägt etwas Kleines auf dem Arm. Zwei kleinere Schatten klammern sich an seinen Mantel.':'Am Dorfrand hastet ein Mann davon. Er trägt ein Kind auf dem Arm. Zwei weitere klammern sich an seinen Mantel.');
+  await tSay('Lauf weiter, Kael. Nicht heute. Nicht diese hier.');
+  if(has('brann'))await Br('Der kennt deinen Namen, {Kleiner|Kleine}.');
+  const r=await ask('Der Fremde verschwindet zwischen den Bäumen.',['Hinterher','Gehen lassen']);
+  if(r===1){f.tarekG=(f.tarekG||0)+1;await K('...Sollen sie laufen. Der Hirte ist wichtiger.')}
+  else{f.tarekB=(f.tarekB||0)+1;await Nar('Kael rennt los. Doch zwischen den Bäumen ist niemand mehr.')}
+  save();
+}
+async function tarekKessel(){
+  const f=S.flags;
+  await Nar(S.seal?'Zwischen den verkohlten Mauern wartet die Schattenklinge. Diesmal läuft sie nicht weg.':'Zwischen den verkohlten Mauern wartet der Mann aus Weidenau. Diesmal läuft er nicht weg.');
+  await tSay('Kessel. Hier hat es angefangen, Kael. Hier hat dein Vater das erste Siegel getragen.');
+  if(!S.seal)await say('Tarek','Ich bin Tarek. Ich war Magnus\u2019 Knappe. Wir haben als Kinder hinter der Kaserne Äpfel gestohlen, du und ich.');
+  if(has('brann'))await Br('Wenn der was über Kessel weiß, will ich es hören.');
+  const res=await battle(['tarek'],{boss:1,intro:S.seal?'Die Schattenklinge greift an!':'Tarek zieht sein Schwert!'});
+  if(res!=='win')return;
+  f.tarek2=1;
+  await tSay('Genug... Ich wollte nur sehen, ob du noch denkst. Oder nur noch gehorchst.');
+  const r=await ask('Die Klinge liegt am Boden. Er wehrt sich nicht.',['Verschonen','Zuschlagen']);
+  if(r===0){f.tarekG=(f.tarekG||0)+1;await K('Geh. Bevor ich es mir anders überlege.');await tSay('Danke. Das vergesse ich nicht.')}
+  else{f.tarekB=(f.tarekB||0)+1;await Nar('Kaels Klinge fährt herab. Doch da ist nur Asche. Er ist fort, und an der Mauer klebt Blut.')}
+  save();
+}
+async function tarekGarten(){
+  const f=S.flags;f.tarek3=1;
+  await Nar(S.seal?'Vor dem Versteck der Kinder steht die Schattenklinge. Sie hat das Schwert in den Boden gestoßen.':'Vor dem Versteck der Kinder steht Tarek. Er hat sein Schwert in den Boden gestoßen.');
+  await tSay('Ich werde nicht gegen dich kämpfen, Kael. Nicht hier. Hinter mir sind elf Kinder.');
+  await tSay('Mein Siegel habe ich zerbrochen, als ich Kessel gesehen habe. Mit eigenen Augen. Weißt du, was ich gesehen habe? Menschen.');
+  if(has('cassian'))await say('Cassian','Ein Siegelbrecher! Kael, das ist Verrat am König.');
+  const r=await ask('Was tut Kael?',['Zuhören','Dem Orden melden','Angreifen']);
+  if(r===0){f.tarekG=(f.tarekG||0)+1;await tSay('Magnus wird kommen. Am Ende. Wenn du dann noch hinsehen kannst, stehe ich neben dir.');await addRiss('tarek')}
+  else if(r===1){f.tarekB=(f.tarekB||0)+1;addRuf('ruf_orden',1);await tSay('Dann hol sie. Aber du wirst mich zuerst umbringen müssen.');await Nar('Als die Ordensritter kommen, sind Tarek und die Kinder fort.')}
+  else{f.tarekB=(f.tarekB||0)+1;const res=await battle(['tarek'],{boss:1,intro:S.seal?'Die Schattenklinge stellt sich vor die Kinder!':'Tarek stellt sich vor die Kinder!'});
+    if(res==='win')await Nar('Tarek flieht mit den Kindern in den Nebel. Er dreht sich nicht mehr um.')}
+  save();
+}
+const tarekHilft=()=>(S.flags.tarekG||0)>=TAREK_HILFE;
 async function bossMagnus(){
   await Nar('Schwere Schritte auf dem Marmor. Rot und Gold füllen das Portal: die Garde des Königs.');
   await say('Feldherr Magnus','Aurelian am Boden. Und das Siegel... abgelegt. Ich hätte es wissen müssen.');
@@ -1368,7 +1411,11 @@ async function bossMagnus(){
   if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Gestalt in violetter Kutte.');await say('Ignacius','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
   await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
-  await battle(['magnus','kritter'],{boss:1,music:'final',intro:'Feldherr Magnus zieht sein Schwert!'});
+  let foes=['magnus','kritter'];
+  if(S.flags.tarek1||S.flags.tarek2||S.flags.tarek3){
+    if(tarekHilft()){await Nar('Ein Mann mit zerbrochenem Siegel tritt neben Kael. Es ist Tarek.');await say('Tarek','Ich habe gesagt, ich stehe neben dir. Den Ritter übernehme ich.');await say('Feldherr Magnus','Tarek. Mein eigener Knappe. Natürlich.');foes=['magnus']}
+    else{await Nar('Hinter Magnus tritt ein Mann mit zerbrochenem Siegel hervor. Es ist Tarek.');await say('Tarek','Ich habe dir dreimal die Hand gereicht, Kael. Jetzt halte ich dich auf. Für die, die du nicht gesehen hast.');foes=['magnus','kritter','tarek']}}
+  await battle(foes,{boss:1,music:'final',intro:'Feldherr Magnus zieht sein Schwert!'});
   S.flags.magnus=1;
   await Nar('Magnus sinkt auf ein Knie. Sein Schwert klirrt auf den Marmor.');
   await say('Feldherr Magnus','Zwanzig Jahre... und ich habe nie hingesehen. Du schon.');
