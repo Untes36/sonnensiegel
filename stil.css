@@ -185,3 +185,33 @@ body.fs .shell{max-width:none;margin:0;padding:0;background:#000;border-radius:0
 body.fs .screen{width:min(100vw,calc(100vh*4/3));border:0;border-radius:0;box-shadow:none}
 #fsb[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.dlg i,.menu,.card,.panel,.toast,.eqp,.choice,.menu button.on::before{animation:none}}
+/* Titelbildschirm: Schriftzug frei über dem Bild, Menü als eigenes Fenster */
+.card.ttl{top:4%;transform:translateX(-50%);width:94%;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:ttlin .9s ease-out}
+@keyframes ttlin{from{opacity:0;translate:0 -.6em}}
+.card.ttl h2{font-size:3.6em;letter-spacing:.05em;filter:drop-shadow(0 .06em 0 #3a2408) drop-shadow(0 .1em 0 #1a0c04) drop-shadow(0 0 .35em #ffcf7088)}
+.card.ttl>p{margin:.15em 0 0;font-size:.78em;letter-spacing:.06em;color:#ffe9c0;text-shadow:0 .08em 0 #000,0 0 .6em #000}
+.card.ttl .ends{margin:.35em 0 0}
+.card.ttl .ends span{background:#000a}
+.card.ttl .menu{margin-top:1.1em;min-width:9.5em;font-size:.92em;animation:pop .3s .25s ease-out backwards}
+/* Konsole: Goldkante, Schriftzug mit Leuchte über dem Bild, Mulden für Tasten, Lautsprecher */
+.shell{position:relative;padding-top:34px;border:1px solid #e8bf5a2e;
+ background:radial-gradient(90% 45% at 50% 0,#4a3470,#0000 70%),repeating-linear-gradient(115deg,#ffffff03 0 2px,#0000 2px 5px),linear-gradient(170deg,#30224b,#1d1433 55%,#160f28);
+ box-shadow:inset 0 1px 0 #ffffff26,inset 0 -6px 14px #0007,0 0 0 3px #120c1f,0 0 0 4px #e8bf5a40,0 24px 70px #000c}
+.shell::before{content:"SUNSEAL";position:absolute;left:30px;top:10px;font:700 11px/1 "Pixelify Sans",Nunito,sans-serif;letter-spacing:.32em;color:#e8bf5a;opacity:.75;text-shadow:0 1px 0 #000a,0 -1px 0 #ffffff14}
+.shell::after{content:"";position:absolute;right:30px;top:12px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6c0,#f0b030 55%,#8a5a10);box-shadow:0 0 8px #f0b030,0 0 2px #fff6c0;animation:led 3.2s ease-in-out infinite}
+@keyframes led{50%{opacity:.55;box-shadow:0 0 3px #f0b030}}
+.screen{border-color:#07040d;box-shadow:0 0 0 2px var(--gold2),0 0 0 5px #120a20,inset 0 0 18px #000c,0 6px 18px #0009}
+.dpad{box-shadow:inset 0 2px 0 #ffffff17,inset 0 -8px 18px #0009,0 10px 24px #0008,0 0 0 1px #ffffff12,0 0 0 8px #0e0919,0 0 0 9px #ffffff10}
+.ab{position:relative}
+.ab::before{content:"";position:absolute;left:-10px;right:-10px;top:-10px;bottom:6px;border-radius:999px;background:#0e09198c;box-shadow:inset 0 3px 8px #000c,0 1px 0 #ffffff12;transform:rotate(-22deg);z-index:0;pointer-events:none}
+.ab button{z-index:1}
+.mid{padding:8px;border-radius:18px;background:#0e091966;box-shadow:inset 0 2px 6px #0009,0 1px 0 #ffffff10}
+.mid button{white-space:nowrap}
+@media(min-width:481px){.shell{padding-bottom:30px}}
+.pad{position:relative}
+.pad::after{content:"";position:absolute;right:-6px;bottom:-14px;width:48px;height:22px;opacity:.6;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#07040d 0 3px,#0000 3px 8px);-webkit-mask:linear-gradient(#000,#000);border-radius:3px;transform:skewX(-20deg)}
+@media(max-width:480px){.shell{padding-top:28px}.shell::before{left:20px;top:9px;font-size:10px}.shell::after{right:20px;top:10px}.ab::before,.pad::after{display:none}.mid{background:none;box-shadow:none;padding:0}}
+@media (orientation:landscape) and (max-height:560px){.shell{border:0;padding-top:8px}.shell::before,.shell::after,.pad::after{display:none}.ab::before{display:none}.mid{background:none;box-shadow:none;padding:0 0 4px}}
+body.fs .shell{border:0}body.fs .shell::before,body.fs .shell::after{display:none}
+@media(prefers-reduced-motion:reduce){.shell::after,.card.ttl,.card.ttl .menu{animation:none}}

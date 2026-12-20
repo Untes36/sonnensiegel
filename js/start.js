@@ -379,19 +379,61 @@ function drawBattle(){
     g.globalAlpha=1;
   }
 }
+// Titelbild: Morgengrauen über den Grenzlanden. Das Siegel geht wie eine Sonne auf,
+// Kael steht links auf dem Felsen, rechts warten die "Schatten". Manchmal flackert das
+// Siegel und zeigt kurz, wer sie wirklich sind.
+const TTL={crowd:null,em:[]};
+function ttlHill(x,base,amp,f1,f2,ph){return base-amp*(Math.sin(x*f1+ph)*.6+Math.sin(x*f2+ph*2.3)*.4)}
 function drawTitle(){
-  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a1030');gr.addColorStop(.6,'#40204a');gr.addColorStop(1,'#120a1c');
+  const t=now/1000;
+  // Himmel: Nacht oben, Glut am Horizont
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0e0820');gr.addColorStop(.38,'#2a1640');gr.addColorStop(.62,'#6a2c4a');gr.addColorStop(.74,'#c0604a');gr.addColorStop(.8,'#e8a060');gr.addColorStop(1,'#1a0c18');
   g.fillStyle=gr;g.fillRect(0,0,W,H);
-  for(let i=0;i<40;i++){g.fillStyle='rgba(255,240,200,'+((i*37%10)/14)+')';g.fillRect((i*71)%W,(i*43)%120,1,1)}
-  const cx=160,cy=70;
-  g.save();g.translate(cx,cy);g.rotate(now/6000);
-  g.fillStyle='#e8bf5a';for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.fillRect(-2,-46,4,14)}
+  // Sterne, die langsam blinken
+  for(let i=0;i<70;i++){const x=(i*71+13)%W,y=(i*43+7)%110,a=((i*37%10)/12)*(.55+.45*Math.sin(t*1.3+i*1.7));g.fillStyle=`rgba(255,240,210,${Math.max(0,a)*(1-y/130)})`;g.fillRect(x,y,1,1);if(i%17===0&&a>.5){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}}
+  // Das Siegel als aufgehende Sonne hinter dem Schriftzug
+  const cx=160,cy=50;
+  const halo=g.createRadialGradient(cx,cy,10,cx,cy,120);halo.addColorStop(0,'rgba(255,220,140,.45)');halo.addColorStop(.35,'rgba(232,150,90,.18)');halo.addColorStop(1,'rgba(232,150,90,0)');
+  g.fillStyle=halo;g.fillRect(0,0,W,H);
+  g.save();g.translate(cx,cy);
+  g.rotate(t/7);g.fillStyle='rgba(232,191,90,.55)';for(let i=0;i<16;i++){g.rotate(Math.PI/8);g.fillRect(-1,-62,2,(i%2?10:18))}
+  g.rotate(-t/7*2.6);g.fillStyle='#e8bf5a';for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.fillRect(-2,-46,4,12)}
   g.restore();
-  g.fillStyle='#e8bf5a';g.beginPath();g.arc(cx,cy,26,0,7);g.fill();g.fillStyle='#fff3c0';g.beginPath();g.arc(cx,cy,16,0,7);g.fill();
-  g.fillStyle='#0c0814';g.fillRect(0,190,W,50);
-  const crowd=[LK.bauer,LK.kind,LK.baeuerin,LK.alter,LK.mila,LK.gabel,LK.sammlerin,LK.tomek];
-  for(let i=0;i<9;i++){const x=6+i*35;fig(crowd[i%crowd.length],x,166+(i%2)*6,1,{shadow:true})}
-  fig(lookOf(mkMember('kael')),144,128,2,{back:true});
+  g.globalAlpha=.8;
+  g.fillStyle='#8a5a1c';g.beginPath();g.arc(cx,cy,29,0,7);g.fill();
+  const sd=g.createRadialGradient(cx,cy-6,2,cx,cy,28);sd.addColorStop(0,'#ffe9a8');sd.addColorStop(.6,'#d89a40');sd.addColorStop(1,'#a8682a');
+  g.fillStyle=sd;g.beginPath();g.arc(cx,cy,27,0,7);g.fill();
+  g.strokeStyle='#8a5a1c';g.lineWidth=2;g.beginPath();g.arc(cx,cy,20,0,7);g.stroke();
+  g.globalAlpha=1;
+  // ferne Berge mit Nebel
+  for(let x=0;x<W;x+=2){const y=ttlHill(x,150,16,.021,.047,1.2);g.fillStyle='#4a2448';g.fillRect(x,y|0,2,H)}
+  // Sonnenburg auf dem rechten Hügel
+  g.fillStyle='#2e1634';const bx=236,by=134;
+  g.fillRect(bx,by,30,26);g.fillRect(bx-6,by-8,8,34);g.fillRect(bx+28,by-12,8,38);g.fillRect(bx+11,by-20,8,24);
+  for(let i=0;i<4;i++){g.fillRect(bx-6+i*2*(i%2?1:1),by-10,1,2)}
+  g.beginPath();g.moveTo(bx+10,by-20);g.lineTo(bx+15,by-31);g.lineTo(bx+20,by-20);g.fill();
+  g.fillStyle=`rgba(255,200,110,${.7+.3*Math.sin(t*2.1)})`;g.fillRect(bx+14,by-14,2,3);g.fillRect(bx+30,by-6,2,3);g.fillRect(bx+6,by+8,2,2);g.fillRect(bx+20,by+6,2,2);
+  const fog=g.createLinearGradient(0,140,0,175);fog.addColorStop(0,'rgba(240,170,150,0)');fog.addColorStop(1,'rgba(240,170,150,.28)');g.fillStyle=fog;g.fillRect(0,140,W,40);
+  for(let i=0;i<5;i++){const fx=((i*83+t*6*(i%2?1:-1))%(W+80)+W+80)%(W+80)-60;g.fillStyle='rgba(255,210,200,.07)';g.fillRect(fx|0,160+i*3,70,3)}
+  // nähere Hügel
+  for(let x=0;x<W;x+=2){const y=ttlHill(x,176,9,.034,.071,4.1);g.fillStyle='#2a1230';g.fillRect(x,y|0,2,H)}
+  // Vordergrund: Fels links, Wiese
+  g.fillStyle='#140a18';g.fillRect(0,196,W,44);
+  for(let x=0;x<W;x+=2){const y=196-Math.max(0,22-x*.32)-Math.sin(x*.3)*1.5;g.fillRect(x,y|0,2,200-y)}
+  g.fillStyle='#24122a';for(let i=0;i<40;i++){const x=(i*53)%W,h=2+(i*7%3),sw=Math.round(Math.sin(t*1.6+i)*.8);g.fillRect(x+sw,194-h-(x<70?Math.max(0,22-x*.32):0),1,h)}
+  // Die Menge rechts: Schatten, aber für einen Herzschlag die Wahrheit
+  if(!TTL.crowd)TTL.crowd=[LK.bauer,LK.baeuerin,LK.kind,LK.alter,LK.gabel,LK.sammlerin,LK.mila,LK.tomek].filter(Boolean);
+  const cyc=t%11,truth=cyc>8.6&&cyc<9.3;
+  if(truth){g.fillStyle=`rgba(255,236,190,${.18*(1-Math.abs(cyc-8.95)/.35)})`;g.fillRect(0,0,W,H)}
+  const pos=[[214,170],[236,174],[258,169],[280,175],[300,171],[226,182],[270,184],[294,186]];
+  pos.forEach(([x,y],i)=>{const o=TTL.crowd[i%TTL.crowd.length];if(o)fig(o,x-8,y-12+Math.round(Math.sin(t*1.1+i)*.6),1,{shadow:!truth,flip:true})});
+  // Kael auf dem Felsen, von hinten, mit wehender Glut
+  fig(lookOf(mkMember('kael')),26,138,2,{side:true,flip:true});
+  // Glutfunken steigen auf
+  if(TTL.em.length<26)TTL.em.push({x:Math.random()*W,y:H+Math.random()*20,v:6+Math.random()*10,p:Math.random()*6});
+  for(const e of TTL.em){e.y-=e.v*FDT/1000;if(e.y<70){e.y=H+4;e.x=Math.random()*W}const a=Math.min(1,(e.y-70)/60);g.fillStyle=`rgba(255,${180+((e.p*20)|0)},110,${a*.75})`;g.fillRect((e.x+Math.sin(t+e.p)*4)|0,e.y|0,1,1)}
+  // weiche Vignette
+  const vg=g.createRadialGradient(W/2,H/2,90,W/2,H/2,210);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(6,2,12,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H);
 }
 function draw(){
   g.imageSmoothingEnabled=false;
