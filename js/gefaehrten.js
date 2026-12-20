@@ -39,33 +39,33 @@ async function wolfZoegern(ens){
   const f=S.flags;if(f.wolfZ||!has('wolf')||!S.seal||!f.hirte)return false;
   if(!ens.some(e=>!e.d.real&&!e.d.boss&&!trueF(e.d)))return false;
   f.wolfZ=1;
-  await Nar(`${WN()} winselt. Er schnuppert an der Asche, wo eben noch ein Schatten stand, und legt sich flach auf den Boden.`);
-  await K(`Ruhig, ${WN()}. Es waren keine Menschen mehr.`);
+  await Nar('Nox winselt. Er schnuppert an der Asche, wo eben noch ein Schatten stand, und legt sich flach auf den Boden.');
+  await K('Ruhig, Nox. Es waren keine Menschen mehr.');
   if(has('lyra'))await Ly('Er hat sie nicht angeknurrt, Kael. Kein einziges Mal.');
   else if(has('brann'))await Br('Komisch. Bei echten Biestern geht er sofort an die Kehle.');
   return true;
 }
 TALKS.wolf=[
-  async()=>{await Nar(`${WN()} legt den Kopf auf Kaels Knie.`);await K('Weißt du noch? Du warst so klein, dass du in meinen Helm gepasst hast.');
+  async()=>{await Nar('Nox legt den Kopf auf Kaels Knie.');await K('Weißt du noch? Du warst so klein, dass du in meinen Helm gepasst hast.');
     await K('Der Mann im roten Mantel hat dich mir gegeben. Einen Wolf aus dem Zwinger der Wolfsritter. Ich weiß nicht mehr, wie er hieß.');
-    await Nar(`${WN()} schnaubt leise.`)},
-  async()=>{await K(`Früher hast du jeden Dieb auf hundert Schritt gerochen, ${WN()}. Bei den Schatten knurrst du nicht.`);
-    await Nar(`${WN()} sieht Kael an. Dann sieht er nach Osten, wo Weidenau liegt.`);
+    await Nar('Nox schnaubt leise.')},
+  async()=>{await K('Früher hast du jeden Dieb auf hundert Schritt gerochen, Nox. Bei den Schatten knurrst du nicht.');
+    await Nar('Nox sieht Kael an. Dann sieht er nach Osten, wo Weidenau liegt.');
     await K(S.seal?'Was siehst du, das ich nicht sehe?':'Du hast es die ganze Zeit gewusst. Und ich habe dir nicht zugehört.')},
   async()=>{await K('Die Wolfsritter sagen, ein Wolf folgt nur einem einzigen Menschen, sein Leben lang.');
-    await Nar(`${WN()} rückt näher ans Feuer, bis sein Fell Kaels Arm berührt.`);
+    await Nar('Nox rückt näher ans Feuer, bis sein Fell Kaels Arm berührt.');
     await K('Dann pass gut auf mich auf. Und ich auf dich. Egal, wohin der Weg führt.')}
 ];
 // Rückblende: der Welpe
 async function rbWelpe(){
   if(S.rb===1){await Nar('Ein schwarzer Welpe zerrt an Kaels Ärmel. Er ist erst seit gestern hier.');
     await say(MANN,'Er ist aus dem Zwinger der Wolfsritter. Er gehört dir. Gib ihm einen Namen, der zu einem Ritter passt.');
-    await K(`${WN()}. Er heißt ${WN()}.`);return}
-  await Nar(`${WN()} ist schon größer geworden. Er bellt den Knappen an, aber er wedelt dabei.`);
+    await K('Nox. Er heißt Nox.');return}
+  await Nar('Nox ist schon größer geworden. Er bellt den Knappen an, aber er wedelt dabei.');
 }
 // Alte Spielstände: Nox findet Kael wieder
 function wolfNeu(){if(!S||!S.flags||!S.flags.wolfNeu||!has('wolf'))return;delete S.flags.wolfNeu;
-  hintLater(`<h3>${esc(WN())}, Kaels Wolf</h3><p>Ein schwarzer Wolf in Ordensrüstung hat Kaels Spur gefunden: ${esc(WN())}, der Kael seit der Kindheit begleitet. Er stammt aus dem Zwinger der Wolfsritter, der Elite des Königs.</p><p>${esc(WN())} kämpft mit Klauen und Zähnen. Im Menü unter „Aufstellung“ wählst du, wer kämpft.</p>`)}
+  hintLater('<h3>Nox, Kaels Wolf</h3><p>Ein schwarzer Wolf in Ordensrüstung hat Kaels Spur gefunden: Nox, der Kael seit der Kindheit begleitet. Er stammt aus dem Zwinger der Wolfsritter, der Elite des Königs.</p><p>Nox kämpft mit Klauen und Zähnen. Im Menü unter „Aufstellung“ wählst du, wer kämpft.</p>')}
 // Tagebuch
 TB.splice(2,0,{k:'wolf',w:f=>f.wolf&&f.intro,n:'Nox',t:[
   'Nox ist mit mir aufgebrochen. Er war ein Geschenk, als ich klein war. Seitdem schläft er vor meiner Tür. Ein Ritter und sein Wolf, so soll es sein.',
