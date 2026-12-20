@@ -258,7 +258,7 @@ async function speichernLaden(page, ctx, label, sprache) {
 const LAEUFE = [
   { name: 'lauf-de', sprache: 'de' },
   { name: 'lauf-en', sprache: 'en', risse: true },
-  { name: 'lauf-de-urteil', sprache: 'de', risse: true, vorgabe: [['Ausgang der Höhle|cave exit', 1]] },
+  { name: 'lauf-de-urteil', sprache: 'de', risse: true, vorgabe: [['Ausgang der Höhle|mouth of the cave', 1]] },
 ];
 async function lauf(L) {
   const label = L.name, sprache = L.sprache;
@@ -293,12 +293,12 @@ const NEUTRAL = [['bietet Kael an|offers Kael a place', 1], ['gehört zum|belong
 const WEICHEN = [
   { name: 'licht-orden', ende: 'licht', bund: 'orden', ruf: { ruf_orden: 3 }, risse: 2, tarek: 'feind', wahl: [] },
   { name: 'licht-daemmerung', ende: 'licht', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 0, tarek: 'freund', wahl: [] },
-  { name: 'wahrheit-neutral', ende: 'wahrheit', bund: '', ruf: {}, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 0]] },
-  { name: 'urteil-kreis-tarek-hilft', ende: 'urteil', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1], ['gesprungen auf dem Altar|cracked upon the altar', 0]] },
-  { name: 'urteil-daemmerung-tarek-feind', ende: 'urteil', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1]] },
-  { name: 'urteil-orden-tarek-feind', ende: 'urteil', bund: 'orden', ruf: { ruf_orden: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1]] },
-  { name: 'wandel-neutral-tarek-hilft', ende: 'wandel', bund: '', ruf: {}, boot: 2, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
-  { name: 'wandel-kreis-en', sprache: 'en', ende: 'wandel', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|cave exit', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
+  { name: 'wahrheit-neutral', ende: 'wahrheit', bund: '', ruf: {}, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 0]] },
+  { name: 'urteil-kreis-tarek-hilft', ende: 'urteil', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 0]] },
+  { name: 'urteil-daemmerung-tarek-feind', ende: 'urteil', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1]] },
+  { name: 'urteil-orden-tarek-feind', ende: 'urteil', bund: 'orden', ruf: { ruf_orden: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1]] },
+  { name: 'wandel-neutral-tarek-hilft', ende: 'wandel', bund: '', ruf: {}, boot: 2, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
+  { name: 'wandel-kreis-en-kaela', sprache: 'en', kaela: true, ende: 'wandel', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
 ];
 B.weichen = [];
 async function weiche(W) {
@@ -306,6 +306,7 @@ async function weiche(W) {
   const st = JSON.parse(STAND3);
   Object.assign(st.flags, { bund: W.bund, ruf_orden: 0, ruf_kreis: 0, kontakt_daemmerung: 0, ...W.ruf, ...TAREK[W.tarek] });
   if (W.boot) st.flags.boot = W.boot;
+  if (W.kaela) { st.fem = 1; st.party[0].n = 'Kaela'; }
   st.riss = RISSE12.slice(0, W.risse);
   const f0 = B.fehler.length;
   const { page, ctx } = await neueSeite(sprache, label, { 'sonnensiegel-v1': JSON.stringify(st) });

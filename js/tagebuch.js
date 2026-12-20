@@ -100,7 +100,7 @@ function tbList(){return TB.filter(e=>S.tb&&S.tb[e.k])}
 async function tagebuchMenu(){
   tbCheck();const L=tbList();
   if(!L.length)return say('','Das Tagebuch ist noch leer.');
-  if(!S.flags.h_tb){S.flags.h_tb=1;await info(`<h3>Kaels Tagebuch</h3><p>Kael schreibt auf, was er erlebt, so wie er es in diesem Moment sieht. Je mehr Risse das Siegel hat, desto mehr zweifelt er beim Schreiben.</p><p>Wenn Kael später klarer sieht, stehen neben alten Einträgen Randnotizen.</p>`)}
+  if(!S.flags.h_tb){S.flags.h_tb=1;await info(`<h3>Kaels Tagebuch</h3><p>Kael schreibt auf, was {er|sie} erlebt, so wie {er|sie} es in diesem Moment sieht. Je mehr Risse das Siegel hat, desto mehr zweifelt {er|sie} beim Schreiben.</p><p>Wenn Kael später klarer sieht, stehen neben alten Einträgen Randnotizen.</p>`)}
   let st=L.length-1;
   while(true){
     const r=await menu(L.map(e=>({l:e.n,r:tbRand(e)?'✎':''})).concat([{l:'Zurück'}]),{cls:'side tbm',title:`Tagebuch · ${L.length} Einträge`,start:st});
@@ -347,7 +347,7 @@ async function svMenu(withAuto,title){
 /* ---------- Englisch ---------- */
 Object.assign(I18N_D,{
  "Tagebuch":"Journal","Das Tagebuch ist noch leer.":"The journal is still empty.","Tagebuch: neuer Eintrag":"Journal: new entry",
- "Kaels Tagebuch":"Kael's Journal","Kael schreibt auf, was er erlebt, so wie er es in diesem Moment sieht. Je mehr Risse das Siegel hat, desto mehr zweifelt er beim Schreiben.":"Kael writes down what happens, the way he sees it in that moment. The more cracks the seal has, the more he doubts as he writes.",
+ "Kaels Tagebuch":"Kael's Journal","Kael schreibt auf, was {er|sie} erlebt, so wie {er|sie} es in diesem Moment sieht. Je mehr Risse das Siegel hat, desto mehr zweifelt {er|sie} beim Schreiben.":"Kael writes down what happens, the way {he|she} sees it in that moment. The more cracks the seal has, the more {he|she} doubts as {he|she} writes.",
  "Wenn Kael später klarer sieht, stehen neben alten Einträgen Randnotizen.":"When Kael sees more clearly later on, notes appear in the margins of old entries.",
  "Der Auftrag":"The Mission","Heute hat mir Hohepriester Aurelian das Sonnensiegel angelegt. Es ist warm wie eine Hand auf der Brust. Durch das Siegel sehe ich die Schatten, wie sie wirklich sind. Ich werde die Grenzlande reinigen.":"Today High Priest Aurelian fastened the Sun Seal on me. It's warm, like a hand on my chest. Through the seal I see the shadows as they really are. I will cleanse the borderlands.",
  "Aurelian hat mir das Sonnensiegel angelegt. Er sagt, es zeigt die Wahrheit. Ich schreibe das auf, damit ich es nicht vergesse.":"Aurelian fastened the Sun Seal on me. He says it shows the truth. I'm writing that down so I don't forget it.",
@@ -514,7 +514,9 @@ Object.assign(I18N_D,{
  "Er hat Fieber, Kael. Lasst ihn.":"He's feverish, Kael. Leave him be.","Er hat Fieber, Kaela. Lasst ihn.":"He's feverish, Kaela. Leave him be.","Cassian sieht lange auf seinen Speer. Er sagt nichts mehr.":"Cassian stares at his spear for a long time. He says nothing more.",
  "Emil will nie wieder kämpfen. Seine Lanze soll trotzdem weiterkämpfen, sagt er. Für die, die wir beschützen.":"Emil never wants to fight again. But his lance should keep fighting, he says. For the people we protect.",
  "Ich werde nicht vergessen, dass Ihr mitgekommen seid. Nie.":"I won't forget that you came with me. Ever.",
- "Leerer Platz":"Empty slot","Siegel abgelegt":"Seal removed"
+ "Leerer Platz":"Empty slot","Siegel abgelegt":"Seal removed",
+ "Der Schwarze Jost":"Black Jost","*winselt*":"*whimpers*","*fiep*":"*squeak*","*quiekt*":"*squeals*","*knurrt*":"*growls*","*Knirsch*":"*Crunch*","*Rumpel*":"*Rumble*","*Klapper*":"*Rattle*","*Knarr*":"*Creak*","*Kreisch!*":"*Screech!*","*Quaak*":"*Croak*","*Schlabber*":"*Slurp*","*Blubb*":"*Blub*","*Gluck*":"*Glug*","*Schmatz*":"*Smack*","*Zisch*":"*Hiss*","*Kreisch*":"*Screech*","*Fiep!*":"*Squeak!*","*Zwick!*":"*Snip!*","*Grollen*":"*Rumbling*","*Fauchen*":"*Hissing*",
+ "Stahl-Langschwert":"Steel Longsword","Pilger-Ringstab":"Pilgrim's Ring Staff","Analyse":"Scan"
 });
 I18N_P.push(["Tagebuch: {0} neue Einträge","Journal: {0} new entries"],["Tagebuch · {0} Einträge","Journal · {0} entries"],["Kael hat nur {0} Heiltränke dabei. Tarek hat um drei gebeten.","Kael only has {0} healing potions. Tarek asked for three."],["Kaela hat nur {0} Heiltränke dabei. Tarek hat um drei gebeten.","Kaela only has {0} healing potions. Tarek asked for three."]);
 for(const[de,en]of I18N_P.slice(-4)){const names=[];const src=de.split(/(\{\d+\})/).map(p=>{const m=/^\{(\d+)\}$/.exec(p);if(m){names.push(m[1]);return '([\\s\\S]+?)'}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('');I18N_RX.unshift({rx:new RegExp('^'+src+'$'),names,en})}

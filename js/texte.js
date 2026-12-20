@@ -61,7 +61,10 @@ function trRaw(s,d){
 function tr(s){
   if(!isEN()||typeof s!=='string'||!s)return s;
   let r=I18N_C.get(s);if(r!==undefined)return r;
-  r=trRaw(s,0);if(r==null)r=s;
+  r=trRaw(s,0);
+  // Text mit „Kaela“ (schon eingesetzt): wie bei Kael übersetzen und den Namen zurücktauschen
+  if(r==null&&/Kaela|KAELA/.test(s)){const y=trRaw(s.replace(/Kaela/g,'Kael').replace(/KAELA/g,'KAEL'),0);if(y!=null)r=y.replace(/Kael(?!a)/g,'Kaela').replace(/KAEL(?!A)/g,'KAELA')}
+  if(r==null)r=s;
   if(I18N_C.size>6000)I18N_C.clear();I18N_C.set(s,r);return r;
 }
 const I18N_O=new WeakMap();

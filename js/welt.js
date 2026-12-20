@@ -465,8 +465,16 @@ function menu(items,o={}){
     stack.push(h);
   });
 }
+// Erst übersetzen, dann Kael/Kaela und {er|sie} einsetzen. Umgekehrt fand die Übersetzung Texte mit „Kaela“ nicht.
+function trHtml(html){
+  if(!isEN())return gG(html);
+  const d=document.createElement('div');d.innerHTML=html;
+  const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  for(const n of ns){const v=n.nodeValue;if(v&&v.trim())n.nodeValue=gG(tr(v))}
+  return d.innerHTML;
+}
 function info(html){
-  html=gG(html);
+  html=trHtml(html);
   return new Promise(res=>{
     const d=el('panel',html+'<p class="hint">Weiter mit A</p>');
     const h={on(a){if(a==='ok'||a==='cancel'){stack.splice(stack.indexOf(h),1);d.remove();sfx('back');res()}}};
