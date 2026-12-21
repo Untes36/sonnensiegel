@@ -270,13 +270,13 @@ function portMake(o,ex,talk,blink){
   const coll=()=>{for(let y=48;y<60;y++){const w=Math.max(0,6-(y-48));R(cx-w,y,w*2,1,sk)}};
   switch(ar.t){
     case 'platte':E(13,54,10,6,ac);E(51,54,10,6,ac);E(12,52,6,2,aL);E(50,52,6,2,aL);R(4,57,18,1,trim);R(42,57,18,1,trim);
-      R(24,47,16,5,adj(ac,.9));R(24,47,16,1,aL);R(31,52,2,8,aD);R(26,53,4,5,aL);if(ar.gold){R(24,51,16,1,'#e0a92c');R(30,54,4,4,'#e0a92c')}break;
+      R(24,47,16,5,adj(ac,.9));R(24,47,16,1,aL);R(31,52,2,8,aD);R(26,53,4,5,aL);if(ar.gold){R(24,51,16,1,'#e0a92c');R(30,54,4,4,'#e0a92c')}if(ar.mond)for(const x of[11,50]){R(x,51,4,1,ar.mond);R(x-1,52,2,3,ar.mond);R(x,55,4,1,ar.mond)}break;
     case 'kette':for(let y=49;y<60;y+=2)for(let x=cx-sw(y)+((y>>1)&1);x<cx+sw(y);x+=2)P(x,y,aD);
       if(ar.tab){for(let y=51;y<60;y++)R(25,y,14,1,ar.tab);R(25,51,1,9,trim);R(38,51,1,9,trim);R(25,51,14,1,trim);R(25,52,1,8,adj(ar.tab,1.25))}
       R(23,47,18,4,adj(ac,.85));R(23,47,18,1,aL);break;
     case 'leder':coll();R(cx-7,48,2,12,aD);R(cx+5,48,2,12,aD);for(let y=50;y<60;y+=2){P(cx-9,y,aL);P(cx+8,y,aL)}
       if(ar.studs)for(const[x,y]of[[12,54],[18,52],[44,52],[50,54],[16,57],[48,57]])P(x,y,'#e8e8f0');R(cx-1,56,2,2,'#c0a050');break;
-    case 'schuppe':for(let y=49;y<60;y+=2)for(let x=cx-sw(y)+((y>>1)&1)*2;x<cx+sw(y);x+=4){R(x,y,3,1,aL);R(x,y+1,3,1,aD)}R(24,47,16,3,'#c0a050');break;
+    case 'schuppe':for(let y=49;y<60;y+=2)for(let x=cx-sw(y)+((y>>1)&1)*2;x<cx+sw(y);x+=4){R(x,y,3,1,aL);R(x,y+1,3,1,aD)}R(24,47,16,3,'#c0a050');if(ar.blatt)for(const[x,y]of[[6,53],[12,50],[18,49],[41,49],[47,50],[53,53]]){R(x,y,5,3,'#4a8a3a');R(x+1,y,2,1,'#a8e07a')}break;
     case 'robe':{coll();const t=trim;for(let y=48;y<60;y++){const w=Math.max(0,6-(y-48));P(cx-w-1,y,t);P(cx-w-2,y,t);P(cx+w,y,t);P(cx+w+1,y,t)}
       R(cx-sw(52),52,4,8,adj(ac,.9));if(ar.sash){R(cx-1,57,2,3,ar.sash)}break}
     default:coll();R(cx-sw(50),50,sw(50)*2,1,aL);
@@ -366,7 +366,9 @@ function portMake(o,ex,talk,blink){
   };
   // --- Kopfbedeckung
   const helm=()=>{const hc=hv.c,hk=adj(hc,.6),hL=adj(hc,1.3),gw=hv.wings;
-    if(gw){T(12,16,14,6,2,0,gw);T(52,16,50,6,62,0,gw);T(10,10,13,6,4,2,adj(gw,1.25));T(54,10,51,6,60,2,adj(gw,1.25))}
+    if(hv.mond){for(const s of[-1,1]){T(cx+s*4,5,cx+s*19,6,cx+s*21,0,gw);T(cx+s*4,5,cx+s*15,8,cx+s*19,6,gw);Ln(cx+s*8,5,cx+s*20,1,adj(gw,1.3))}}
+    if(hv.geweih){const h=hv.geweih,b=adj(h,.7);for(const s of[-1,1])for(const d of[0,1,2]){const c=d===2?b:h;Ln(cx+s*15,12+d,cx+s*22,7+d,c);Ln(cx+s*(22+d*.5),8,cx+s*(27+d*.5),0,c);if(d<2){Ln(cx+s*22,7+d,cx+s*30,6+d,c);Ln(cx+s*(19+d),9,cx+s*(18+d),1,c)}}}
+    if(gw&&!hv.mond&&!hv.geweih){T(12,16,14,6,2,0,gw);T(52,16,50,6,62,0,gw);T(10,10,13,6,4,2,adj(gw,1.25));T(54,10,51,6,60,2,adj(gw,1.25))}
     E(cx,20,19,16,hc,(x,y)=>y<=21);R(13,20,38,4,gw||hk);for(const x of[18,25,32,39,46])P(x,21,gw?'#fff4c0':hL);
     R(13,24,5,15,hc);R(46,24,5,15,hc);R(13,38,5,1,hk);R(46,38,5,1,hk);R(16,24,2,14,hk);
     R(31,24,3,10,hc);R(33,24,1,10,hk);E(24,10,6,3,hL,(x,y)=>y<=10);P(22,8,'#ffffff');Ln(38,6,46,14,hk);
@@ -436,7 +438,9 @@ function wolfPort(o,ex,talk,blink,P,R,E,T,Ln){
   // Stirnplatte
   if(hv){const hc=hv.c||'#b8bcc8',hk=adj(hc,.62),hL=adj(hc,1.3);
     for(let y=11;y<=34;y++){const w=Math.round(5-(y-11)*.12);R(cx-w,y,w*2+1,1,y===11?hL:hc);P(cx+w,y,hk);P(cx-w,y,hL)}
-    Ln(cx-5,11,cx-3,34,tr);Ln(cx+5,11,cx+3,34,tr);R(cx-1,4,3,8,tr);P(cx,4,'#fff4c0');E(cx,19,2,2,'#ffe07a');P(cx-1,18,'#ffffff')}
+    Ln(cx-5,11,cx-3,34,tr);Ln(cx+5,11,cx+3,34,tr);R(cx-1,4,3,8,tr);P(cx,4,'#fff4c0');E(cx,19,2,2,'#ffe07a');P(cx-1,18,'#ffffff');
+    if(hv.mond)for(const s of[-1,1]){T(cx,11,cx+s*6,10,cx+s*9,3,hv.mond);T(cx,11,cx+s*4,7,cx+s*6,10,hv.mond)}
+    if(hv.geweih)for(const s of[-1,1]){for(const q of[0,1])Ln(cx+s*(4+q),12,cx+s*(7+q),2,hv.geweih);Ln(cx+s*6,6,cx+s*11,4,hv.geweih);Ln(cx+s*7,3,cx+s*5,0,hv.geweih)}}
   // Augen, schräg wie beim Wolf
   for(const[x,s]of[[22,1],[42,-1]]){
     if(blink){Ln(x-3,28+s,x+3,28-s,d);continue}

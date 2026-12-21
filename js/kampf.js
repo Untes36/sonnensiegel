@@ -267,12 +267,13 @@ function addSt(t,k,n,isEnemy){
   if(!isEnemy&&((k==='gift'&&accFx(t,'gift'))||((k==='schlaf'||k==='blind')&&accFx(t,'wach')))){const[x,y]=pC(t);fx(x,y-20,'Immun','#b0b0c0');return false}
   if(k==='schlaf'&&t.d&&t.d.boss){const[x,y]=eC(t);fx(x,y-t.s*10,'Immun','#b0b0c0');return false}
   t.sts=t.sts||{};t.sts[k]=k==='gift'?1:n;
-  const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*10:20),STN[k],k==='gift'?'#9aff6a':k==='schlaf'?'#a0c0ff':'#c8b0e0');updPanel();return true;
+  const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*10:20),STN[k],k==='gift'?'#9aff6a':k==='schlaf'?'#a0c0ff':k==='fessel'?'#8ad06a':'#c8b0e0');updPanel();return true;
 }
 function stVis(u,cx,ty){
   if(u.buf&&u.hp>0&&Math.random()<.22){const b=u.buf,col=b.atk?'#ff9a6a':b.def?'#9ad0ff':b.quell?'#9fff9f':'#b0a0c0';B.parts.push({x:cx+rnd(-8,8),y:ty+rnd(8,26),vx:0,vy:b.schwach?14:-22,g:0,t0:T0(),life:600,col,sz:1})}
   if(!u.sts||u.hp<=0)return;const tt=now/1000;
   if(u.sts.schlaf){g.font='bold 8px "Pixelify Sans",monospace';g.fillStyle='#cfe0ff';for(let i=0;i<2;i++){const k=(tt*.7+i*.5)%1;g.globalAlpha=1-k;g.fillText('z',Math.round(cx+4+k*8),Math.round(ty-k*10))}g.globalAlpha=1}
+  if(u.sts.fessel)for(let i=0;i<4;i++){const y=ty+(u.s||1)*(12+i*5),b=(u.s||1)*7;g.fillStyle=i%2?'#5a8a3a':'#6a4a2a';g.fillRect(Math.round(cx-b),Math.round(y+(i%2)),Math.round(b*2),2);g.fillStyle='#a8e07a';g.fillRect(Math.round(cx-b+3+i*4),Math.round(y-1),1,2)}
   if(u.sts.gift&&Math.random()<.18)B.parts.push({x:cx+rnd(-6,6),y:ty+rnd(6,22),vx:0,vy:-18,g:0,t0:T0(),life:700,col:pick(['#7ad04a','#b0ff7a','#4a9a2a']),sz:1});
   if(u.sts.blind){g.fillStyle='#4a3a5a';for(let i=0;i<3;i++){const a=tt*4+i*2.1;g.fillRect(Math.round(cx+Math.cos(a)*7),Math.round(ty-2+Math.sin(a)*2),2,2)}}
 }
@@ -965,6 +966,7 @@ async function battle(ids,o={}){
     for(const t of turns){
       if(t.w.hp<=0)continue;
       if(!t.p&&t.w.sts&&t.w.sts.schlaf){t.w.sts.schlaf--;if(!t.w.sts.schlaf){delete t.w.sts.schlaf;if(!Object.keys(t.w.sts).length)delete t.w.sts;updPanel();await bmsg(`${eName(t.w)} wacht auf.`,600)}else await bmsg(`${eName(t.w)} schläft.`,500);continue}
+      if(!t.p&&t.w.sts&&t.w.sts.fessel){if(--t.w.sts.fessel<=0){delete t.w.sts.fessel;if(!Object.keys(t.w.sts).length)delete t.w.sts;updPanel()}await bmsg(`${eName(t.w)} hängt in den Dornen fest.`,700);continue}
       if(t.p){if(t.c.type!=='def')await doCmd(t.w,t.c)}else{B.tid=(B.tid||0)+1;await enemyTurn(t.w);await konter(t.w)}
       await phaseCheck();
       if(!aliveEn().length){res='win';break}

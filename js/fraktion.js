@@ -46,6 +46,7 @@ function fqEnde(fac){return fac==='daemmerung'&&S.flags.dEnde||fac==='orden'&&S.
 
 async function fqGeber(fac){
   if(!fqAktiv()||fqEnde(fac))return;
+  if(fac==='orden'&&S.flags.bund==='')return;// aus dem Orden ausgetreten
   const wer=FQ_GEBER[fac],reihe=FQ_REIHE[fac];
   // Erledigtes zuerst abgeben
   for(const id of reihe)if(fq(id)===2){await FQ_ABGABE[id]();if(fq(id)===2)fqSet(id,3);return}
@@ -292,14 +293,18 @@ async function talkNyra(){
   const f=S.flags;
   if(f.dEnde)return Ny('Du hast uns verraten, Ritter. Die Nacht vergisst das nicht.');
   if(!f.nyra){f.nyra=1;if(f.daemAuge)await Ny('Du trägst unser Auge. Gut. Dann kannst du auch zuhören.');else await Ny('Du hast unser Auge verbrannt. Und trotzdem bist du hier. Interessant.')}
+  const alles=fq('d3')===3;
   await fqGeber('daemmerung');
+  if(f.dEnde)return;
+  if(S.chap>=3&&(bund()==='daemmerung'||ruf('kontakt_daemmerung')>=BUND_MIN))await bundWahl('daemmerung','Schwester Nyra');
+  else if(alles)await Ny('Die Nacht ist still heute. Bleib, wenn du willst.');
 }
 
 /* ---------- Figuren auf den Karten ---------- */
 function fraktionEnts(){
   const a=[],f=S.flags;if(!fqAktiv())return a;
   const m=S.map;
-  if(m==='kessel'&&f.kdaem&&S.chap>=2&&!f.dEnde&&fq('d3')<3)a.push({id:'nyra',x:18,y:4,look:'kultistin',shadow:S.seal,talk:talkNyra});
+  if(m==='kessel'&&f.kdaem&&S.chap>=2&&!f.dEnde)a.push({id:'nyra',x:18,y:4,look:'kultistin',shadow:S.seal,talk:talkNyra});
   if(m==='feld'&&fq('o1')===1)a.push({id:'fqwagen',x:20,y:15,look:'siedlerin',talk:fqWagen});
   if(m==='feld'&&fq('k2')===1&&f.famMit)a.push({id:'fqposten',x:15,y:17,look:'inquis',shadow:S.seal,talk:fqPosten});
   if(m==='moor'&&fq('o2')===1)a.push({id:'fqemmerich',x:10,y:4,look:'ritter',shadow:S.seal,talk:fqDeserteur});
@@ -476,7 +481,7 @@ Object.assign(I18N_D,{
  'In der Asche liegt eine Scherbe aus schwarzem Glas. An einer Kante hängt noch ein Stück Fensterrahmen.':'A shard of black glass lies in the ash. A piece of window frame still clings to one edge.',
  'Drei Scherben. Sie sind schwer und seltsam warm.':'Three shards. They are heavy and strangely warm.',
  'Hinter einem Regal steht ein eisenbeschlagener Kasten. Darin liegen Siegel, Dutzende. Jedes trägt einen Zettel: „Zweite Weihe“.':'Behind a shelf stands an iron-bound chest. Inside lie seals, dozens of them. Each has a note: “Second consecration”.',
- 'Ganz unten liegt ein älteres Siegel. Eingraviert: „Magnus. Erste Weihe. Im Jahr vor der Mondlosen.“':'At the very bottom lies an older seal. Engraved: “Magnus. First consecration. In the year before the Moonless One One.”',
+ 'Ganz unten liegt ein älteres Siegel. Eingraviert: „Magnus. Erste Weihe. Im Jahr vor der Mondlosen.“':'At the very bottom lies an older seal. Engraved: “Magnus. First consecration. In the year before the Moonless One.”',
  'Das Siegel meines Vaters. Das erste. Bevor sie es... verändert haben.':'My father’s seal. The first one. Before they... changed it.',
  'Was tut Kael mit dem Siegel?':'What does Kael do with the seal?','Für Nyra mitnehmen':'Take it for Nyra','Liegen lassen und den Orden warnen':'Leave it and warn the Order',
  'Kael schließt den Kasten und meldet dem Archivpriester, dass die Dämmerung hinter den Siegeln her ist.':'Kael closes the chest and tells the archive priest that the Dusk is after the seals.',
@@ -518,7 +523,7 @@ Object.assign(I18N_D,{
  'Drei Scherben. Weißt du, was das ist? Fensterglas. Glas schmilzt nur, wenn ein Feuer sehr heiß ist. Und sehr lange brennt.':'Three shards. Do you know what this is? Window glass. Glass only melts when a fire is very hot. And burns for a very long time.',
  'Die Leute in Kessel haben in ihren Häusern gewartet, bis es vorbei war. Es war nicht vorbei.':'The people of Kessel waited in their houses until it was over. It wasn’t over.',
  'Die Mondlose sammelt die Toten, die keiner beweint. Wir sammeln ihr Glas. Damit jemand an sie denkt.':'The Moonless One gathers the dead nobody mourns. We gather their glass. So that someone remembers them.',
- 'Magnus. Erste Weihe. Im Jahr vor der Mondlosen. Weißt du, was das heißt?':'Magnus. First consecration. In the year before the Moonless One One. Do you know what that means?',
+ 'Magnus. Erste Weihe. Im Jahr vor der Mondlosen. Weißt du, was das heißt?':'Magnus. First consecration. In the year before the Moonless One. Do you know what that means?',
  'Vorher zeigten die Siegel nur die Toten. Dann sah dein Vater die Mondlose. Und danach wollte er, dass jeder Feind wie ein Toter aussieht.':'Before that, the seals showed only the dead. Then your father saw the Moonless One. And after that he wanted every enemy to look like the dead.',
  'Du lügst.':'You’re lying.','Dann sieh dir dein eigenes Siegel an. Und zähl die Risse.':'Then look at your own seal. And count the cracks.',
  'Du hast uns verraten, Ritter. Die Nacht vergisst das nicht.':'You betrayed us, knight. The night doesn’t forget.',
