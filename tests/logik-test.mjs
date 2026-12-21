@@ -193,7 +193,7 @@ async function blockaden() {
   abw.push(...doppelt);
   await ev(page, VOR_HEXE({ hauke: 1, gunnar: 1, bertold: 1 }, RISS9));
   // Bilder: Lager in der Mine, Tarek mit den Kindern in Weidenau, Tafel in Kessel
-  for (const [n, c] of [['mine', "S.map='mine';placePlayer(9,9);S.chap=3"], ['weidenau', "S.map='dorf';S.chap=1;S.flags.hirte=0;S.flags.tarek1=0;S.clk=20;placePlayer(18,15)"], ['garten', "S.map='garten';S.chap=3;S.flags.hexe=1;S.flags.tarek3=0;S.seal=false;S.clk=20;placePlayer(12,11)"], ['kessel', "S.map='kessel';S.clk=20;placePlayer(13,3)"]]) {
+  for (const [n, c] of [['mine', "S.map='mine';placePlayer(4,12);S.chap=3"], ['weidenau', "S.map='dorf';S.chap=1;S.flags.hirte=0;S.flags.tarek1=0;S.clk=20;placePlayer(18,15)"], ['garten', "S.map='garten';S.chap=3;S.flags.hexe=1;S.flags.tarek3=0;S.seal=false;S.clk=20;placePlayer(12,11)"], ['kessel', "S.map='kessel';S.clk=20;placePlayer(13,3)"]]) {
     await ev(page, `(()=>{${c};return 1})()`); await sleep(1200); await page.screenshot({ path: path.join(OUT, `ort-${n}.png`) });
   }
   bericht(f.name, abw, erg); await ctx.close();

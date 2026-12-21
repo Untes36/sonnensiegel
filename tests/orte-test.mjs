@@ -49,7 +49,7 @@ const PRUEFE = `(()=>{const m=MAPS[S.map],W0=m.rows[0].length,H0=m.rows.length,E
   for(const e of E)if(e.talk&&!e.prop&&!e.spot&&![[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>seen[(e.x+a)+','+(e.y+b)]))bad.push(e.id+' nicht erreichbar');
   return bad})()`;
 // Schon vorher gesperrt: Felsen in der Klamm, Bischof vor dem Dom, Stollen in der Mine
-const BEKANNT = /^(klamm Kapitel [23]: (Ausgang hoehle|kc6)|stadt Kapitel [23]: Ausgang dom|mine Kapitel \d: mc2) nicht erreichbar/;
+const BEKANNT = /^(klamm Kapitel [23]: (Ausgang hoehle|kc6)|stadt Kapitel [23]: Ausgang dom) nicht erreichbar/;
 const BILD = { dorf: [12, 12], feld: [16, 10], bucht: [8, 8], pass: [10, 9], moor: [9, 4], wald: [12, 2], garten: [14, 9], klamm: [9, 5], mine: [17, 3], wacht: [11, 10], stadt: [22, 6], thron: [9, 5], grab: [15, 12], kessel: [12, 9] };
 async function orte() {
   const { page, ev, ctx } = await seite('de', SPIEL);

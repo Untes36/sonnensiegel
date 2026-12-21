@@ -262,7 +262,7 @@ function mutterZiel(){
 /* ---------- Figuren auf den Karten ---------- */
 function mutterEnts(){
   const a=[],f=S.flags;
-  if(S.map==='mine'){a.push({id:'mleute',x:10,y:9,lager:1,talk:mineLeute});if(!f.mineLied)a.push({id:'mlied',x:14,y:11,look:'fluechtling',shadow:true,talk:mineLied})}
+  if(S.map==='mine'){a.push({id:'mleute',x:5,y:12,lager:1,talk:mineLeute});if(!f.mineLied)a.push({id:'mlied',x:15,y:11,look:'fluechtling',shadow:true,talk:mineLied})}
   if(S.map==='grab')a.push({id:'livgrab',x:13,y:10,spot:1,talk:livGrab});
   return a;
 }
