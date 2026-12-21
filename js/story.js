@@ -203,7 +203,9 @@ async function shop(who,greet,o={}){
       if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:IT[k].p}));
       else list=Object.keys(EQ).filter(k=>EQ[k].p&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
         .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:EQ[k].p,who:EQ[k].who.filter(id=>has(id)).map(id=>BASE[id].n).join('/')}));
-      const inf=el('shopi'),info=i=>{const x=list[i];if(!x){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=shopInfo(x)};
+      const inf=el('shopi'),info=i=>{const x=list[i];if(!x){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=shopInfo(x);
+        const it=x.gear&&EQ[x.k],m=it&&it.v&&S.party.find(m=>it.who.includes(m.id)); // so sieht das Stück an der Figur aus
+        if(m){const c=document.createElement('canvas');c.width=150;c.height=166;c.className='shopfig';drawPrev(c,{...m,eq:{...m.eq,[it.s]:x.k}});inf.append(c)}};
       const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,move:info});
       inf.remove();
       if(r<0||r===list.length)break;
@@ -561,7 +563,8 @@ async function bossDrache(){
   if(res!=='win')return;
   S.flags.drache=1;
   await Nar('Vharn sinkt zu Boden. Zwischen seinen Klauen glänzen ein Zahn und ein glühender Stab.');
-  await gainGear('drachenzahn','Gefunden');await gainGear('drachenstab','Gefunden');save();
+  await gainGear('drachenzahn','Gefunden');await gainGear('drachenstab','Gefunden');
+  await Nar('Aus den abgeworfenen Schuppen lässt sich noch mehr machen.');await gainGear('drachenpanzer','Gefunden');await gainGear('drachenhelm','Gefunden');save();
 }
 async function bossStein(){
   if(!S.flags.runes){await Nar('Ein riesiger Felsen versperrt die Schlucht. In ihn sind drei Runen geritzt, alle erloschen.');
@@ -2034,7 +2037,7 @@ async function turmEnter(){
 const ARENA=[
  {n:'Bronze',lv:10,esc:1,waves:[['schleim','spinne','spinne'],['harpyie','harpyie'],['golem','skelett']],gold:300,gear:'glueckstaler',mat:{gel:2,seide:2}},
  {n:'Silber',lv:20,esc:1.5,waves:[['schrat','spinne','spinne'],['krabbe','krabbe','harpyie'],['wyrm','skelett','skelett'],['steinwaechter']],gold:700,gear:'dornenring',mat:{holz:2,panzer:2,splitter:2}},
- {n:'Gold',lv:30,esc:2.1,waves:[['wyrm','wyrm','golem'],['schlick','schrat','kroete'],['skelett','skelett','harpyie','harpyie'],['wyrm','krabbe','golem'],['arenawyrm']],gold:1500,gear:'championsguertel',mat:{schuppe:3,splitter:3}}];
+ {n:'Gold',lv:30,esc:2.1,waves:[['wyrm','wyrm','golem'],['schlick','schrat','kroete'],['skelett','skelett','harpyie','harpyie'],['wyrm','krabbe','golem'],['arenawyrm']],gold:1500,gear:'championsguertel',gear2:'himmelsspalter',mat:{schuppe:3,splitter:3}}];
 async function arenaMenu(){
   S.arena=S.arena||{};
   if(!S.flags.arenaMet){S.flags.arenaMet=1;
@@ -2056,7 +2059,7 @@ async function arenaMenu(){
     sfx('lvl');
     if(!S.arena[r]){S.arena[r]=1;S.gold+=A.gold;S.mat=S.mat||{};for(const[k,v] of Object.entries(A.mat))S.mat[k]=(S.mat[k]||0)+v;
       await say('Arenameister',`Unglaublich! Der ${A.n}-Rang gehört euch! ${A.gold} Gold und Materialien: `+Object.entries(A.mat).map(([k,v])=>`${MAT[k]} ×${v}`).join(', ')+'.');
-      await gainGear(A.gear,'Siegerpreis')}
+      await gainGear(A.gear,'Siegerpreis');if(A.gear2)await gainGear(A.gear2,'Siegerpreis')}
     else{const g=Math.round(A.gold*.4),k=pick(Object.keys(A.mat));S.gold+=g;S.mat=S.mat||{};S.mat[k]=(S.mat[k]||0)+2;await say('Arenameister',`Wieder gewonnen! ${g} Gold und ${MAT[k]} ×2.`)}
     save();
   }
@@ -2252,12 +2255,12 @@ function diffTxt(m,trial){
 function drawPrev(c,m){
   const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
   x.fillStyle='#1d1440';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2a1d55';x.fillRect(0,c.height-14,c.width,14);
-  fig(lookOf(m),4,8,4,{ctx:x});
+  fig({...lookOf(m),pose:'idle',eye:'open'},c.width-72-20,c.height-32*3-5,3,{ctx:x,hd:1});
 }
 async function equipMember(m){
   const slots=['w','a','h','r'];
   while(true){
-    const d=el('panel eqp','<div class="eqg"><canvas class="eqpor" width="64" height="60"></canvas><canvas class="eqfig" width="72" height="108"></canvas><div><h3></h3><div class="est"></div></div></div>');
+    const d=el('panel eqp','<div class="eqg"><canvas class="eqpor" width="64" height="60"></canvas><canvas class="eqfig" width="150" height="166"></canvas><div><h3></h3><div class="est"></div></div></div>');
     const cvs=d.querySelector('.eqfig'),pc=d.querySelector('.eqpor'),est=d.querySelector('.est');d.querySelector('h3').textContent=m.n+' · Stufe '+m.lv;
     let pl=null,pex='neutral',bk=0;const bl=setInterval(()=>{bk++;if(pl&&(bk%26===0||bk%26===1))drawPort(pc,pl,pex,0,bk%26===0);},120);
     const shut=()=>{clearInterval(bl);d.remove()};

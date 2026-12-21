@@ -296,7 +296,7 @@ async function tarekFamilie(){
   await Nar('Im Bootshaus liegt ein zerbrochenes Siegel an einer Lederschnur. Daneben ein Zettel: „Für Kael. Damit du dich erinnerst. T.“');
   await gainGear('bruchsiegel','Gefunden');save();
 }
-EQ.wachteid={n:'Wachteid',s:'w',who:['cassian'],atk:20,def:2,spd:1,v:{t:'speer',c:'#f6f0dc'}};
+EQ.wachteid={n:'Wachteid',s:'w',who:['cassian'],atk:20,def:2,spd:1,v:{t:'speer',k:'wacht',c:'#f6f0dc',fx:'#8ab0ff'}};
 EQ.bruchsiegel={n:'Zerbrochenes Siegel',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla','cassian'],atk:2,def:2,mag:3,fx:'wach'};
 RZ_NO.add('wachteid');RZ_NO.add('bruchsiegel');
 

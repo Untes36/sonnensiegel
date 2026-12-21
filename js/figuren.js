@@ -127,6 +127,7 @@ function armor(A,ar,o,back){
       A(1,11,3,3,l,1);A(12,11,3,3,l,1);A(4,17,8,1,'#3a2a18');A(7,17,2,1,'#c0a050');A(5,11,6,1,'#c0a050');for(let x=4;x<12;x+=2)A(x,13,1,1,l);break;
     default:arms(adj(c,.9),ar.bare);A(4,12,8,6,c,1);A(7,12,2,1,sk);A(4,17,8,1,o.belt||adj(c,.5));A(7,17,2,1,'#c0a050');A(5,13,1,3,adj(c,1.12));A(8,13,1,2,adj(c,.72));A(10,17,2,2,'#6a4426');
   }
+  ERD(ar,'v',A,ar,back);
   if(ar.shield&&!back){A(0,13,5,7,ar.shield,1);A(1,14,3,5,adj(ar.shield,1.2));A(2,14,1,5,'#f4d060');A(1,16,3,1,'#f4d060')}
 }
 function weapon(A,w){
@@ -181,7 +182,7 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
     return P;
   }
   const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
-  const cape=o.cape||(ar.gold?'#e0a92c':null);
+  const cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null);
   if(hv&&hv.t==='kapuze')A(3,2,10,10,hv.c,1);
   if(o.hs==='long'&&!back)A(3,4,10,10,hair,1);
   if(cape&&!back)A(2,12,12,10,cape,1);
@@ -225,6 +226,7 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
       for(const x of[5,10])A(x,5,1,1,gw?'#fff4c0':hL)}
     if(hv.t==='hut'){A(3,2,10,2,c,1);A(5,0,6,2,c,1);A(5,1,6,1,adj(c,.6))}
     if(hv.t==='mitra'){A(5,-1,6,4,c,1);A(7,-2,2,1,c);A(7,0,2,3,'#ffffff')}
+    EHD(hv,'v',A,hv,back);
   }
   if(wv&&!back)weapon(A,wv);
   return P;
@@ -275,7 +277,7 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
     A(5,7,6,2,hair,1);A(9,8,2,4,hair);A(5,9,2,1,hair);A(6,7,2,1,hl);
     return P;
   }
-  const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w,cape=o.cape||(ar.gold?'#e0a92c':null);
+  const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w,cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null);
   const plate=ar.t==='platte',legC=plate?ar.c:(o.legs||'#4a3a2a'),boot=plate?adj(ar.c,.75):(o.boots||'#3a2618');
   const c=ar.c||'#777777',d=adj(c,.68),l=adj(c,1.3);
   const armC=ar.t==='leder'||ar.bare?sk:c;
@@ -332,7 +334,9 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
       A(6,1,2,1,adj(hc,1.3));A(5,2,1,2,adj(hc,1.3));A(10,1,1,3,hdk);if(gw){A(6,2,2,2,gw);A(6,2,1,1,'#fff4c0')}}
     if(hv.t==='hut'){A(3,2,10,1,hc,1);A(5,0,6,2,hc,1);A(5,1,6,1,adj(hc,.6))}
     if(hv.t==='mitra'){A(5,-1,6,4,hc,1);A(7,-2,2,1,hc);A(7,0,2,3,'#ffffff')}
+    EHD(hv,'q',A,hv);
   }
+  ERD(ar,'q',A,ar);
   if(ar.t==='robe'){A(3,12,3,4,c,1);A(2,15,3,2,c,1);A(2,16,2,1,ar.trim||d);A(1,15,2,2,sk)}
   else if(!wv&&fr){const b=fr===1;A(b?6:4,12,2,3,armC,1);A(b?7:2,14,b?2:3,2,armC,1);A(b?8:1,14,2,2,plate?d:sk)}
   else{A(5,12,2,3,armC,1);A(3,14,3,2,armC,1);A(2,14,2,2,plate?d:sk);if(o.hero)A(4,14,1,2,'#e0a92c')}
@@ -691,7 +695,7 @@ function hdMake(o){
     A(8,7,10,4,hair,1);A(14,9,4,7,hair,1);A(7,10,3,2,hair);A(10,8,3,1,hl);
     return P;
   }
-  const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w,cape=o.cape||(ar.gold?'#e0a92c':null);
+  const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w,cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null);
   const c=ar.c||'#777777',d=adj(c,.66),l=adj(c,1.3);
   const plate=ar.t==='platte',robe=ar.t==='robe';
   const legC=plate?ar.c:(o.legs||'#4a3a2a'),boot=plate?adj(ar.c,.72):(o.boots||'#3a2618');
@@ -711,6 +715,7 @@ function hdMake(o){
   if(o.scarf){const fast=pose==='run'||pose==='strike'||pose==='wind',sc=o.scarf,sd=adj(sc,.7);
     if(fast){A(15,11,5,2,sc,1);A(19,10,4,2,sc,1);A(22,9+fr,2,2,sd);A(18,13,3,2,sd,1)}
     else{A(15,12,3,3,sc,1);A(17,14,2,5+sw,sc,1);A(18,15,2,4,sd,1);A(17,19+sw,3,1,'#e0a92c')}}
+  ERD(ar,'h',A,ar);
   if(ar.shield){A(14,15,7,10,ar.shield,1);A(15,16,5,8,adj(ar.shield,1.2));A(17,16,1,8,'#f4d060');A(15,19,5,1,'#f4d060')}
   down();
   const fb=adj(boot,.8),fl_=adj(legC,.78);
@@ -767,6 +772,7 @@ function hdMake(o){
     default:A(9,14,8,9,c,1);A(9,14,3,1,sk);A(10,15,1,1,skD);A(11,14,1,4,adj(c,.78));A(10,16,1,1,adj(c,1.3));A(10,18,1,1,adj(c,1.3));
       A(13,15,1,6,adj(c,.9));A(9,22,8,1,o.belt||adj(c,.5));A(12,22,1,1,'#c0a050');A(15,22,2,2,'#6a4426');A(9,23,8,2,adj(c,.85),1);
   }
+  ERD(ar,'b',A,ar);
   if(cape)A(14,13,2,2,'#e0a92c');
   A(11,12,3,3,skD);
   if(o.scarf){A(9,12,7,3,o.scarf,1);A(9,12,7,1,adj(o.scarf,1.25));A(10,14,5,1,adj(o.scarf,.7))}
@@ -823,6 +829,7 @@ function hdMake(o){
       if(gw){A(9,3,3,2,gw);A(10,3,1,1,'#fff4c0');A(10,2,1,1,gw);A(10,5,1,1,gw)}}
     if(hv.t==='hut'){A(4,3,16,2,hc,1);A(8,0,9,4,hc,1);A(8,3,9,1,hk)}
     if(hv.t==='mitra'){A(8,-3,8,7,hc,1);A(11,-4,2,1,hc);A(11,-2,2,6,'#ffffff')}
+    EHD(hv,'g',A,hv);
   }
   if(HEADK>1){const pv=[12+UX,14+UY];const a=headScale(P.splice(ih0),pv);P.push(...a);const b=headScale(P.splice(ib0,ib1-ib0),pv);P.splice(ib0,0,...b)}
   const H=PS.h;
@@ -837,12 +844,14 @@ function hdMake(o){
       if(ar.t==='schuppe'){A(5,18,2,1,d);A(8,17,2,1,d)}
       if(o.hero)A(5,18,1,3,'#e0a92c');
     }
+    ERD(ar,'s',A,ar);
     if(wv){ox=0;oy=0;const W=[];hdWeapon((x,y,w,h,c,s)=>W.push([x+UX,y+UY,w,h,c,s]),wv);P.push(...W)}
   }else{
     const sx=11,sy=17,hx=H[0],hy=H[1],n=Math.max(Math.abs(hx-sx),Math.abs(hy-sy)),th=robe?4:3,col=robe?c:armC;
     for(let i=0;i<=n;i++){const x=Math.round(sx+(hx-sx)*i/n),y=Math.round(sy+(hy-sy)*i/n);A(x-1,y-1,th,th,col,0)}
     if(robe){const tx=Math.round(sx+(hx-sx)*.82),ty=Math.round(sy+(hy-sy)*.82);A(tx-1,ty-1,4,1,ar.trim||d)}
     if(plate){A(10,13,6,5,c,1);A(10,13,6,1,l);A(10,17,6,1,ar.trim)}
+    ERD(ar,'s',A,ar);
     A(hx-1,hy-1,3,3,plate?d:sk,1);
     if(wv){const W=[];hdWeapon((x,y,w,h,c,s)=>W.push([x,y,w,h,c,s]),wv);
       const vert=['stab','gabel','speer','krumm','stock'].includes(wv.t),base=vert?-90:-135;
@@ -891,6 +900,9 @@ function fig(o,x,y,s,opt={}){
       c2.fillStyle=sh?SH[0]:adj(c,.74);R(p[0]+p[2]-1,p[1],1,p[3]);R(p[0],p[1]+p[3]-1,p[2],1);
     }
   }
+  if(!sh&&!opt.tint)for(const v of[o.w,o.a,o.h])if(v&&v.glow){ // epische Ausrüstung: leuchtende Stellen pulsieren
+    const n=parseInt(v.glow.slice(1),16),pu=.5+.5*Math.sin(now/300+x*.05);c2.fillStyle=`rgba(${n>>16},${(n>>8)&255},${n&255},${(.1+.2*pu).toFixed(3)})`;
+    for(const p of P)if(p[4]===v.glow){R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}}
   if(seal&&!opt.tint){const pu=.5+.5*Math.sin(now/260);c2.fillStyle=`rgba(255,214,110,${.18+.3*pu})`;R(seal[0]-1,seal[1]-1,seal[2]+2,seal[3]+2);if(hd){c2.fillStyle=`rgba(255,214,110,${.1*pu})`;R(seal[0]-3,seal[1]-3,seal[2]+6,seal[3]+6)}}
   if(sh){
     if(!o.dog){c2.fillStyle=opt.tint||'#5b2a80';for(const h of horns)R(...h)}

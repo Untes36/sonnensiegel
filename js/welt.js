@@ -241,7 +241,7 @@ function portMake(o,ex,talk,blink){
   // --- Kapuze hinten
   if(hv&&hv.t==='kapuze'){E(cx,27,23,24,adj(hv.c,.8))}
   // --- Umhang hinter den Schultern
-  if(o.cape){R(2,50,60,10,o.cape);R(2,50,3,10,adj(o.cape,1.2));R(58,52,4,8,adj(o.cape,.75))}
+  {const uh=ar.cape||o.cape;if(uh){R(2,50,60,10,uh);R(2,50,3,10,adj(uh,1.2));R(58,52,4,8,adj(uh,.75))}}
   // --- Haare hinten
   const back=()=>{
     if(style==='spiky'){E(cx,22,19,16,hb);
@@ -281,6 +281,7 @@ function portMake(o,ex,talk,blink){
       R(cx-sw(52),52,4,8,adj(ac,.9));if(ar.sash){R(cx-1,57,2,3,ar.sash)}break}
     default:coll();R(cx-sw(50),50,sw(50)*2,1,aL);
   }
+  ERD(ar,'p',D,ar);
   if(o.scarf){const s=o.scarf,sd=adj(s,.7);E(cx,47,14,4,s);R(18,47,28,1,adj(s,1.25));E(cx,49,12,2,sd,(x,y)=>y>=49);R(17,50,5,9,s);R(17,50,2,9,adj(s,1.2));R(21,50,1,9,sd);R(17,58,5,1,'#e0a92c')}
   if(o.seal){E(cx,56,3,3,'#e8a820');P(cx-1,55,'#fff6c0');P(cx,57,'#b07010')}
   // --- Gesicht
@@ -397,6 +398,7 @@ function portMake(o,ex,talk,blink){
       E(32,6,3.5,3.5,hc);E(32,6,2,2,'#fff4c0');for(const[dx,dy]of[[0,-5],[0,5],[-5,0],[5,0]])P(32+dx,6+dy,hL);
       for(const x of[19,24,40,45])P(x,12,'#c8342c')}
     else if(hv.t==='hut'){E(cx,10,26,4,hv.c);E(cx,6,13,9,hv.c,(x,y)=>y<=10);R(cx-13,8,26,2,adj(hv.c,.6))}}
+  EHD(hv,'p',D,hv);
   if(F.postF)F.postF(D);
   return portOutline(G);
 }

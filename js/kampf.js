@@ -542,6 +542,7 @@ function weaponFx(u,t,cr){
   else if(w==='kralle'){for(const o of[-4,0,4])fxSlash(x+o,y+o/2,fc||v.c||'#e8e8ff',cr)}
   else if(w==='stab'){fxImpact(x,y,fc||v.o||'#9fe0ff');if(fc)burst(x,y,10,[fc,'#ffffff'],{vy:-30,g:-20,vmax:60})}
   else{fxArc(x,y,fc||'#bfe8ff',cr);fxSlash(x,y,fc||'#bfe8ff',cr);if(v.rune)burst(x,y,8,[v.rune,'#ffffff'],{vy:-40,g:-20,vmax:50})}
+  if(v.glow){fxRing(x,y,v.glow);burst(x,y,cr?22:14,[v.glow,'#ffffff',v.c||v.glow],{vmin:40,vmax:120,g:-10})}
   if(cr)zoom(x,y,.14,380);
 }
 async function doCmd(u,c){
