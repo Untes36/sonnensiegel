@@ -1934,7 +1934,7 @@ function turmEnts(){
   if(t.boss&&!f['tw'+n])a.push({id:'tb'+n,x:9,y:4,look:EN[t.boss].look,talk:()=>turmBoss(n)});
   if(t.puz){const sq=f['tq'+n]||'';
     for(const k of 'nswo'){const[x,y]=TPOS[k];a.push({id:'tk'+k,x,y,rune:1,lit:!!f['tw'+n]||sq.includes(k),talk:()=>turmRune(n,k)})}
-    a.push({id:'tsign',x:7,y:2,sign:1,stone:1,talk:()=>Nar('Eine Inschrift: „'+t.hint+'“')})}
+    a.push({id:'tsign',x:7,y:2,sign:1,stone:1,talk:()=>Nar(isEN()?'An inscription: "'+tr(t.hint)+'"':'Eine Inschrift: „'+t.hint+'“')})}
   return a;
 }
 async function turmRune(n,k){
