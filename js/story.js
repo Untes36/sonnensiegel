@@ -1397,6 +1397,9 @@ async function hoehleExit(){
 }
 async function brannReturn(){
   S.flags.brannBack=1;
+  // Nur wenn Brann wirklich fort ist: wer ihn noch in der Gruppe hat, bekommt keine Rückkehr-Szene
+  if(has('brann'))return;
+  if(S.away&&S.away.brann&&!S.brannM)S.brannM=S.away.brann;if(S.away)delete S.away.brann;
   await Nar('Schritte hinter euch. Eine vertraute Axt schleift über den Marmor.');
   await Br('Dachte mir, dass du hier auftauchst, {Kleiner|Kleine}.');
   await K('Brann? Du bist gegangen.');
