@@ -2,16 +2,16 @@
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach, die Reihenfolge ist wichtig.
 /* ---------- Daten ---------- */
 const BASE={
- kael:{n:'Kael',hp:62,mp:12,atk:10,def:4,mag:7,spd:7,gr:[11,3,2.2,1.3,1.2,.6]},
- lyra:{n:'Lyra',hp:44,mp:24,atk:7,def:3,mag:10,spd:8,gr:[7,5,1,1,2.2,.7]},
- brann:{n:'Brann',hp:76,mp:8,atk:11,def:4,mag:2,spd:5,gr:[13,1.5,2.6,1.4,.3,.5]},
- ivette:{n:'Ivette',hp:46,mp:26,atk:6,def:3,mag:11,spd:7,gr:[7.5,5,1,1.1,2.3,.6]},
- morla:{n:'Morla',hp:42,mp:30,atk:5,def:3,mag:13,spd:8,gr:[6.5,5.5,.8,1,2.7,.7]},
- sigrun:{n:'Sigrun',hp:60,mp:10,atk:12,def:3,mag:3,spd:10,gr:[10,2,2.4,1.1,.5,.9]},
- cassian:{n:'Cassian',hp:58,mp:14,atk:9,def:5,mag:5,spd:8,gr:[10.5,2.5,2.3,1.5,1,.7]},
- wolf:{n:'Nox',hp:54,mp:10,atk:10,def:4,mag:4,spd:11,gr:[9.5,1.8,2.5,1.2,.7,1]},
- serana:{n:'Serana',hp:46,mp:16,atk:9,def:3,mag:6,spd:13,gr:[8,2.5,2.3,1,1.1,1.1]},
- tarek:{n:'Tarek',hp:60,mp:14,atk:12,def:4,mag:5,spd:11,gr:[10,2.2,2.5,1.2,.8,1]}
+ kael:{n:'Kael',hp:62,mp:20,atk:10,def:4,mag:7,spd:7,gr:[11,4,2.2,1.3,1.2,.6]},
+ lyra:{n:'Lyra',hp:44,mp:32,atk:7,def:3,mag:10,spd:8,gr:[7,6.5,1,1,2.2,.7]},
+ brann:{n:'Brann',hp:76,mp:16,atk:11,def:4,mag:2,spd:5,gr:[13,3,2.6,1.4,.3,.5]},
+ ivette:{n:'Ivette',hp:46,mp:34,atk:6,def:3,mag:11,spd:7,gr:[7.5,6.5,1,1.1,2.3,.6]},
+ morla:{n:'Morla',hp:42,mp:38,atk:5,def:3,mag:13,spd:8,gr:[6.5,7,.8,1,2.7,.7]},
+ sigrun:{n:'Sigrun',hp:60,mp:18,atk:12,def:3,mag:3,spd:10,gr:[10,3.2,2.4,1.1,.5,.9]},
+ cassian:{n:'Cassian',hp:58,mp:22,atk:9,def:5,mag:5,spd:8,gr:[10.5,3.8,2.3,1.5,1,.7]},
+ wolf:{n:'Nox',hp:54,mp:18,atk:10,def:4,mag:4,spd:11,gr:[9.5,3.4,2.5,1.2,.7,1]},
+ serana:{n:'Serana',hp:46,mp:24,atk:9,def:3,mag:6,spd:13,gr:[8,3.8,2.3,1,1.1,1.1]},
+ tarek:{n:'Tarek',hp:60,mp:24,atk:12,def:4,mag:5,spd:11,gr:[10,3.6,2.5,1.2,.8,1]}
 };
 const WOLF='wolf';
 const EQ={
@@ -105,7 +105,7 @@ for(const k in EQ){const w=EQ[k].who;if(EQ[k].s!=='w'&&w.includes('kael')&&!w.in
 const DEF_EQ={tarek:{w:'bruchklinge',a:'wanderleder',h:null},serana:{w:'diebesdolch',a:'diebesleder',h:null},wolf:{w:'wolfkrallen',a:'wolfsharnisch',h:null},cassian:{w:'hauptmannsspeer',a:'kettenhemd',h:null},morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf',r:'Schmuck'};
 function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
-const LEARN={tarek:[['klingenstoss',1],['siegelbruch',1],['knappenschild',1],['kesselschwur',1]],serana:[['stehlen',1],['giftklinge',3],['blendpulver',5],['hinterhalt',8],['dolchregen',12]],wolf:[['biss',1],['heulen',3],['reissen',6],['rudel',10]],cassian:[['lanze',1],['wacht',3],['ansturm',6],['banner',10],['sonnenlanze',14]],morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
+const LEARN={tarek:[['klingenstoss',1],['siegelbruch',1],['knappenschild',1],['kesselschwur',1]],serana:[['stehlen',1],['giftklinge',3],['blendpulver',5],['hinterhalt',8],['dolchregen',12]],wolf:[['biss',1],['heulen',3],['faehrte',4],['reissen',6],['lecken',7],['treuschutz',9],['rudel',10],['nachtjagd',13]],cassian:[['lanze',1],['wacht',3],['ansturm',6],['banner',10],['sonnenlanze',14]],morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
 const BOND={cassian:'schulter',morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
 const TGT={self:'Selbst',en:'1 Gegner',all:'Alle Gegner',ally:'1 Verbündeter',party:'Ganze Gruppe',dead:'1 Gefallener'};
 function tgtTxt(t){return TGT[t]||''}
@@ -129,6 +129,7 @@ const SK={
  sonnenlanze:{n:'Sonnenlanze',mp:14,t:'en',el:'licht',d:'Eine Lanze aus Licht. Sehr starker Stoß.'},
  stehlen:{n:'Stehlen',mp:2,t:'en',d:'Nimmt dem Gegner Gold oder einen Trank ab. Klappt nicht immer.'},blendpulver:{n:'Blendpulver',mp:7,t:'all',d:'Wirft Staub in die Augen aller Gegner. Sie verfehlen öfter.'},hinterhalt:{n:'Hinterhalt',mp:8,t:'en',d:'Ein Stich aus dem Schatten. Immer ein Volltreffer.'},dolchregen:{n:'Dolchregen',mp:13,t:'all',d:'Wirft Dolche auf alle Gegner, zweimal.'},
  biss:{n:'Wolfsbiss',mp:3,t:'en',d:'Schneller Biss. Trifft öfter kritisch.'},heulen:{n:'Heulen',mp:6,t:'all',d:'Schüchtert alle Gegner ein: ihr Angriff sinkt für 3 Runden.'},reissen:{n:'Reißen',mp:8,t:'en',d:'Wilder Sprung. Durchbricht die Abwehr des Gegners.'},rudel:{n:'Rudelsturm',mp:12,t:'all',d:'Jagt durch alle Gegner hindurch.'},
+ faehrte:{n:'Fährte',mp:4,t:'en',d:'Nox nimmt die Witterung auf. Der Gegner erleidet 3 Runden lang mehr Schaden.'},lecken:{n:'Wunden lecken',mp:6,t:'ally',d:'Heilt einen Verbündeten und nimmt Gift, Schlaf und Blindheit.'},treuschutz:{n:'Treuer Schutz',mp:7,t:'ally',d:'Nox fängt 3 Runden lang die Hälfte des Schadens für einen Verbündeten ab.'},nachtjagd:{n:'Nachtjagd',mp:14,t:'en',d:'Vier Bisse aus der Dunkelheit. Stärker gegen echte Schatten und Gegner mit Fährte.'},
  analyse:{n:'Analyse',mp:2,t:'en'},wucht:{n:'Wuchtschlag',mp:4,t:'en'},glut:{n:'Glutschlag',mp:6,t:'en',el:'feuer'},wirbel:{n:'Klingenwirbel',mp:8,t:'all'}
 };
 const IT={trank:{n:'Heiltrank',p:20,d:'Heilt 60 LP.'},tee:{n:'Kräutertee',p:15,d:'Heilt Gift, Schlaf und Blindheit.'},feuerfl:{n:'Feuerflasche',p:30,d:'Feuerschaden an einem Gegner.',en:1,el:'feuer',city:1},eissp:{n:'Eissplitter',p:30,d:'Eisschaden an einem Gegner.',en:1,el:'eis',city:1},aether:{n:'Äther',p:45,d:'Stellt 25 MP her.'},feder:{n:'Phönixfeder',p:80,d:'Weckt einen Gefallenen mit halben LP.'}};
@@ -201,8 +202,8 @@ const EN={
  knochenbanner:{boss:1,real:1,lvS:1,n:'Knochenbannerträger',tn:'Knochenbannerträger',look:'skelett',hp:950,atk:25,def:11,mag:16,spd:8,xp:320,g:180,sk:'fluch',wk:'licht',rs:'eis',lines:['*Ein Banner flattert ohne Wind*','*Zwölf hohle Stimmen klappern im Takt*','*Moorwasser rinnt aus den Rippen*']},
  kasimir:{fac:'orden',boss:1,human:1,lvS:1,n:'Inquisitor Kasimir',tn:'Bruder Kasimir',look:'inquis',hp:820,atk:16,def:11,mag:30,spd:10,xp:320,g:220,sk:'fluch',wk:'eis',rs:'licht',lines:['Ich habe dich lesen gelehrt, Ivette!','Wer Ketzer heilt, teilt ihre Schuld.','Das Feuer reinigt. Das hat es immer getan.']},
  dornmutter:{boss:1,real:1,lvS:1,n:'Dornenmutter',tn:'Dornenmutter',look:'schrat',hp:1000,atk:24,def:12,mag:20,spd:6,xp:330,g:160,sk:'schlaf',wk:'feuer',rs:'eis',lines:['*Dornen kratzen über Stein*','*Ein Seufzen wie Wind in toten Ästen*','*Die Wurzeln ziehen sich zusammen*']},
- sternkoloss:{boss:1,real:1,noEsc:1,n:'Sternenkoloss',tn:'Sternenkoloss',look:'golemb',hp:1300,atk:27,def:15,mag:16,spd:6,xp:520,g:300,sk:'stoss',wk:'eis',rs:'feuer',lines:['*Sternenstaub rieselt aus seinen Fugen*','*Ein Summen wie von fernen Glocken*','*Der Turm erzittert*']},
- sturmkoenigin:{boss:1,real:1,noEsc:1,n:'Sturmkönigin',tn:'Sturmkönigin',look:'sturmk',sz:3,hp:2600,atk:34,def:14,mag:30,spd:16,xp:1200,g:800,sk:'sturm',wk:'eis',lines:['*Ein Schrei, der die Sterne zittern lässt*','*Blitze tanzen um ihr Zepter*','*Der Wind reißt an euren Mänteln*']},
+ sternkoloss:{boss:1,real:1,noEsc:1,n:'Sternenkoloss',tn:'Sternenkoloss',look:'golemb',hp:2000,atk:37,def:15,mag:20,spd:6,xp:520,g:300,sk:'stoss',wk:'eis',rs:'feuer',lines:['*Sternenstaub rieselt aus seinen Fugen*','*Ein Summen wie von fernen Glocken*','*Der Turm erzittert*']},
+ sturmkoenigin:{boss:1,real:1,noEsc:1,n:'Sturmkönigin',tn:'Sturmkönigin',look:'sturmk',sz:3,hp:4300,atk:52,def:16,mag:47,spd:16,xp:1200,g:800,sk:'sturm',wk:'eis',lines:['*Ein Schrei, der die Sterne zittern lässt*','*Blitze tanzen um ihr Zepter*','*Der Wind reißt an euren Mänteln*']},
  arenawyrm:{boss:1,real:1,noEsc:1,n:'Kettenwyrm Gorm',tn:'Kettenwyrm Gorm',look:'wyrm',hp:2200,atk:34,def:14,mag:22,spd:11,xp:900,g:600,sk:'biss',wk:'eis',rs:'feuer',lines:['*Ketten klirren an seinem Hals*','*Die Menge tobt*','*Ein Brüllen, lauter als die Zuschauer*']},
  magnus:{fac:'orden',boss:1,human:1,lvS:1,n:'Feldherr Magnus',tn:'Feldherr Magnus',look:'magnus',hp:1150,atk:31,def:14,mag:24,spd:10,xp:0,g:0,sk:'magnus',rs:'licht',lines:['Ich habe das Siegel zwanzig Jahre getragen. Ich habe nie gezweifelt.','Steh auf, Kael. Du bist mein Blut.','Der König vergibt keinen Verrat. Ich auch nicht.']},
  kritter:{fac:'orden',human:1,lvS:1,n:'Königlicher Ritter',tn:'Königlicher Ritter',look:'koenigsritter',hp:480,atk:26,def:12,mag:6,spd:9,xp:0,g:0,sk:'stoss',lines:['Für den König!','Im Namen des Sonnenkönigs!','Gebt auf, Kael!']},

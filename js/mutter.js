@@ -162,12 +162,41 @@ async function magnusLivia(){
 
 /* ---------- Die Mondlose: letzte Gegnerin nach Magnus ---------- */
 LK.livia={hair:'#2a1e3a',hs:'long',fem:1,skin:'#9a8ab0',a:{t:'robe',c:'#140c22',trim:'#8a6ad0',sash:'#3a2a5a'},cape:'#0a0614',h:{t:'krone',c:'#5a4a7a'},legs:'#140c22',w:{t:'stab',c:'#2a1e3a',o:'#cfc0ff'}};
-EN.mondlose={boss:1,real:1,lvS:1,noEsc:1,n:'Die Mondlose',tn:'Die Mondlose',look:'livia',hp:1500,atk:28,def:13,mag:30,spd:11,xp:0,g:0,sk:'schlaf',wk:'licht',
+EN.mondlose={boss:1,real:1,lvS:1,noEsc:1,n:'Die Mondlose',tn:'Die Mondlose',look:'livia',hp:4800,atk:44,def:15,mag:44,spd:11,xp:0,g:0,sk:'schlaf',wk:'licht',
  lines:['*Ein Wiegenlied, rückwärts gesungen*','Mein Licht... warum trägst du ein Schwert?','*Hundert Stimmen weinen mit ihr*']};
 LORE.mondlose=['Die Herrin der echten Schatten. Wo sie geht, folgen ihr die Toten, um die keiner weint.','Livia, Kaels Mutter. Man nahm ihr das Kind, und ihre Trauer wurde größer als die Nacht.'];
 PHASE.mondlose=['Die Schatten um sie werden dichter. Das Wiegenlied wird lauter.'];
 BOSSRUF.mondlose=['Ich habe dich gesucht. In jedem Grab. In jedem Dorf, das sie geleert haben.','Mein Licht... sing mit mir. Nur einmal.'];
 PORT.Livia='livia';PORT['Die Mondlose']='livia';
+/* ---------- Das Wiegenlied im Kampf: Kael kann es singen, Vers für Vers ---------- */
+TGT.lied='Ganzer Kampf';
+SK.wiegenlied={n:'Wiegenlied',mp:0,t:'lied',d:'Kael singt das Lied {seiner|ihrer} Mutter. Jeder Vers wirkt anders.'};
+const LIED_VERS=['Schlaf, mein Licht, die Nacht ist lang...','Ich halt dich fest...','...bis zum Morgengesang.'];
+const mondE=()=>B&&B.en.find(e=>e.id==='mondlose'&&e.hp>0);
+{const alt=skillsOf;skillsOf=function(m){const ks=alt(m);if(m&&m.id==='kael'&&S&&S.flags&&S.flags.wiegenlied&&mondE())ks.unshift('wiegenlied');return ks}}
+{const alt=doCmd;doCmd=async function(u,c){
+  if(!c||c.type!=='sk'||c.k!=='wiegenlied')return alt(u,c);
+  const e=mondE();if(!e)return;
+  const f=S.flags,n=B.lied=(B.lied||0)+1,v=Math.min(n,3);f.liedKampf=Math.max(f.liedKampf||0,n);
+  B.stepI=B.pa.indexOf(u);B.dimT=1;await castP(u,'#d8d0ff');
+  const ms=singLied((n-1)%3),[ex,ey]=eC(e);fxNotes(pC(u),[ex,ey],'#ffe9a0',6,1500);
+  await Promise.all([bmsg(`${u.n} singt: »${tr(LIED_VERS[(n-1)%3])}«`,Math.max(1800,ms)),sleep(ms)]);
+  if(!B)return;
+  fxRing(ex,ey,'#ffe9a0');e.buf=e.buf||{};
+  if(n===1){e.still=1;e.buf.schwach=3;fx(ex,ey-e.s*10-8,'Angriff ↓','#ffe9a0');await bmsg('Die Mondlose hält inne. Sie kennt diese Stimme.',1500)}
+  else if(n===3){e.still=1;e.sanft=1;e.d={...e.d,sk:null};e.buf.mark=4;fxRays('#ffe9a0');await bmsg('Die Toten hinter ihr summen mit. Ihre Schatten gehorchen ihr nicht mehr.',1700)}
+  else if(n>3&&Math.random()<.4)e.still=1;
+  if(n!==1&&n!==3){
+    for(const m of alivePa()){const s=stats(m),h=Math.min(Math.round(s.mhp*(v===2?.35:.15)),s.mhp-m.hp),[x,y]=pC(m);delete m.sts;fxFeathers(x,y,'#ffe9a0');if(h>0){m.hp+=h;healFx(m,h)}await sleep(70)}
+    if(n===2)await bmsg('Das Lied wärmt die ganze Gruppe.',1200)}
+  await uncastP(u);B.stepI=-1;quiet();updPanel();
+}}
+{const alt=enemyTurn;enemyTurn=async function(e){
+  if(e.id==='mondlose'&&e.still){e.still=0;const[x,y]=eC(e);fxNotes([x,y],[x+20,y-40],'#d8d0ff',3,1100);await bmsg('Die Mondlose lauscht. Sie greift nicht an.',1100);return}
+  return alt(e);
+}}
+// In der zweiten Phase übernimmt das Wiegenlied die Musik
+{const alt=bossPhase;bossPhase=async function(e,n){if(e.id==='mondlose'){BGM='wiegenlied';music(BGM)}return alt(e,n)}}
 async function mondlose(){
   const f=S.flags;if(f.mondlose)return;
   await Nar('Das große Siegel auf dem Altar zerspringt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.');
@@ -180,10 +209,11 @@ async function mondlose(){
   await K('Du bist meine Mutter. Und du willst, dass alle Lebenden zu Schatten werden.');
   await say('Die Mondlose','Ich will, dass keiner mehr vergessen wird. Wenn die Lebenden vergessen, nehme ich sie eben mit.');
   if(has('tarek'))await Ta('Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Sie wollen nicht kämpfen. Sie wollen heim.');
-  const res=await battle(['mondlose'],{boss:1,music:'final',noFlee:1,intro:'Die Mondlose erhebt sich!'});
+  const res=await battle(['mondlose'],{boss:1,music:'final',noFlee:1,intro:f.wiegenlied?'Die Mondlose erhebt sich! Kael kennt ihr Lied.':'Die Mondlose erhebt sich!'});
   if(res!=='win')return;
   f.mondlose=1;
   await Nar('Die Mondlose sinkt auf die Knie. Die Schatten hinter ihr flackern wie Kerzen im Wind.');
+  if(f.liedKampf>=3)await Nar('Ihre Lippen bewegen sich noch. Sie hat das Lied mitgesungen, bis zum letzten Wort.');
   const opts=f.wiegenlied?['Das Wiegenlied singen','Zuschlagen']:['Zuschlagen'];
   const r=await ask('Sie sieht Kael an. Unter dem Schatten ist ein Gesicht, das {er|sie} kennt, ohne es zu kennen.',opts);
   if(f.wiegenlied&&r===0){f.livia=1;
@@ -338,6 +368,12 @@ Object.assign(I18N_D,{
  "Du bist meine Mutter. Und du willst, dass alle Lebenden zu Schatten werden.":"You're my mother. And you want every living soul to become a shadow.",
  "Ich will, dass keiner mehr vergessen wird. Wenn die Lebenden vergessen, nehme ich sie eben mit.":"I want no one to be forgotten any more. If the living forget, I'll simply take them with me.",
  "Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Sie wollen nicht kämpfen. Sie wollen heim.":"Kael. Behind her are the dead of Kessel. And of Weidenau. They don't want to fight. They want to go home.",
+ "Wiegenlied":"Lullaby","Ganzer Kampf":"Whole battle","Kael singt":"Kael sings","Kaela singt":"Kaela sings","Kael singt das Lied {seiner|ihrer} Mutter. Jeder Vers wirkt anders.":"Kael sings {his|her} mother's song. Each verse has a different effect.",
+ "Schlaf, mein Licht, die Nacht ist lang...":"Sleep, my light, the night is long...","Ich halt dich fest...":"I'll hold you tight...","...bis zum Morgengesang.":"...until the morning song.",
+ "Die Mondlose hält inne. Sie kennt diese Stimme.":"The Moonless One falters. She knows this voice.","Die Toten hinter ihr summen mit. Ihre Schatten gehorchen ihr nicht mehr.":"The dead behind her hum along. Her shadows no longer obey her.",
+ "Das Lied wärmt die ganze Gruppe.":"The song warms the whole party.","Die Mondlose lauscht. Sie greift nicht an.":"The Moonless One listens. She does not attack.",
+ "Die Mondlose erhebt sich! Kael kennt ihr Lied.":"The Moonless One rises! Kael knows her song.",
+ "Ihre Lippen bewegen sich noch. Sie hat das Lied mitgesungen, bis zum letzten Wort.":"Her lips are still moving. She sang along, right to the last word.",
  "Die Mondlose erhebt sich!":"The Moonless One rises!",
  "Die Mondlose sinkt auf die Knie. Die Schatten hinter ihr flackern wie Kerzen im Wind.":"The Moonless One sinks to her knees. The shadows behind her flicker like candles in the wind.",
  "Das Wiegenlied singen":"Sing the lullaby","Zuschlagen":"Strike",
