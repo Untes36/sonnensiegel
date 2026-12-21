@@ -11,6 +11,7 @@ function flick(id){
 function goalTgt(){
   const f=S.flags;
   if(S.rb)return rbGoal();
+  if(S.tt&&typeof ttGoal==='function')return ttGoal();
   {const mz=typeof mutterZiel==='function'&&mutterZiel();if(mz)return mz}
   if(f.final&&!f.route)return null;
   if(f.route)return{map:'dom',id:'aurel',t:'Ziel: Aurelian in der Kathedrale von Aurenhall'};
@@ -92,6 +93,8 @@ function drawWalk(){
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
     if(e.item){const k=Math.floor(now/250)%2;g.fillStyle='#f4e8c0';g.fillRect(sx+6,sy+9,4,4);g.fillStyle='#fff';g.fillRect(sx+(k?3:11),sy+(k?5:4),1,1);g.fillRect(sx+(k?12:4),sy+(k?3:11),1,1);continue}
     if(e.spot)continue;
+    if(e.trace){g.fillStyle='rgba(30,22,18,.5)';for(const[a,b]of[[3,4],[9,7],[3,10],[9,13]]){g.fillRect(sx+a,sy+b,4,2);g.fillRect(sx+a+1,sy+b-1,2,1)}continue}
+    if(e.lantern){g.fillStyle='#3a2414';g.fillRect(sx+7,sy+6,2,10);g.fillStyle='#1a1020';g.fillRect(sx+4,sy,8,8);g.fillStyle=e.lit?(Math.floor(now/300)%2?'#ffe07a':'#ffc040'):'#3a3a44';g.fillRect(sx+5,sy+1,6,6);if(!e.lit){g.fillStyle='#1a1020';g.fillRect(sx+6,sy+2,1,4);g.fillRect(sx+9,sy+3,1,3)}else{g.fillStyle='rgba(255,220,120,.18)';g.fillRect(sx-2,sy-4,20,16)}continue}
     if(e.brazier){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+7,12,9);g.fillStyle='#5a5a66';g.fillRect(sx+3,sy+8,10,3);g.fillStyle='#3a3a44';g.fillRect(sx+5,sy+11,6,4);g.fillStyle='#2a2020';g.fillRect(sx+4,sy+7,8,2);continue}
     if(e.lever){g.fillStyle='#3a3a44';g.fillRect(sx+4,sy+11,8,4);g.fillStyle='#5a5a66';g.fillRect(sx+5,sy+12,6,2);g.save();g.translate(sx+8,sy+12);g.rotate(e.on?.6:-.6);g.fillStyle='#8a6a3a';g.fillRect(-1,-9,2,9);g.fillStyle=e.on?'#7af07a':'#e05050';g.fillRect(-2,-11,4,3);g.restore();continue}
     if(e.tower){// Sternenturm am Bergpass: schmaler Turm aus dunklem Stein, Kristall auf der Spitze

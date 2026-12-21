@@ -1069,6 +1069,7 @@ async function talkSeverusThron(){
   await say('König Severus','Kael. Man erzählt sich Dinge über Euch. Ihr redet mit Hexen. Ihr lasst Bauern laufen. Ihr lest Bücher, die Euch nichts angehen.');
   await say('König Severus','Ich frage Euch einmal: Wem gehört Ihr?');
   if(has('cassian'))await say('Cassian','Majestät, Kael ist {der treueste Ritter|die treueste Ritterin}, {den|die} ich kenne.');
+  if(typeof aurelSchutz==='function')await aurelSchutz();
   const r=await ask('Severus wartet auf eine Antwort.',['Schweigen und knien','Ihn zur Rede stellen']);
   if(r===0){f.severus2=1;addRuf('ruf_orden',1);await Nar('Kael kniet nieder. Der Marmor ist kalt.');await say('König Severus','So ist es recht. Euer Vater hat auch so gekniet. Jedes Mal.')}
   else{f.severus2=2;addRuf('ruf_orden',-1);
@@ -1477,7 +1478,7 @@ async function tarekGarten(){
     if(res==='win')await Nar('Tarek flieht mit den Kindern in den Nebel. Er dreht sich nicht mehr um.')}
   save();
 }
-const tarekHilft=()=>!S.flags.tarekWeg&&((S.flags.tarekG||0)>=TAREK_HILFE||!!S.flags.tarekVers||!!S.flags.tarekMit);
+const tarekHilft=()=>!S.flags.tarekWeg&&((S.flags.tarekG||0)+(typeof tarekRettungBonus==='function'?tarekRettungBonus():0)>=TAREK_HILFE||!!S.flags.tarekVers||!!S.flags.tarekMit);
 async function bossMagnus(){
   await Nar('Schwere Schritte auf dem Marmor. Rot und Gold füllen das Portal: die Garde des Königs.');
   await say('Feldherr Magnus','Aurelian am Boden. Und das Siegel... abgelegt. Ich hätte es wissen müssen.');
@@ -1527,17 +1528,19 @@ async function endingW(){
   if(S.flags.magnus)await Nar(S.flags.magnusW===3?'Magnus bat darum, das zweite zu tragen. Kael gab es ihm, ohne ein Wort.':'Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
   await endeTarek('wandel');
   await endeLivia('wandel');
+  if(typeof endeTag==='function')await endeTag('wandel');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
   if(rufE('ruf_kreis')>=WANDEL_KREIS)await Nar('Mutter Hedda flocht um jedes neue Siegel einen Kreis aus Wurzeln. Tag und Nacht, sagte sie. Nicht das eine ohne das andere.');
   await Nar('Kael schlief nie wieder eine Nacht durch. {Er|Sie} sagt, das sei gerecht.');
   await endCard('Ende · Der Wandel','Kael zerbrach das Siegel nicht. {Er|Sie} lehrte es, die Wahrheit zu zeigen.\nDer Preis war, sie nie wieder zu vergessen.','Danke fürs Spielen.','wandel');
 }
 async function endingC(){
-  await Nar('Aurelian sinkt vor dem Altar auf die Knie. Das große Siegel liegt zersplittert auf dem Marmor.');
+  if(S.flags.aurelTot)await Nar('Aurelian liegt still vor dem Altar. Das große Siegel ist zersplittert.');
+  else{await Nar('Aurelian sinkt vor dem Altar auf die Knie. Das große Siegel liegt zersplittert auf dem Marmor.');
   await say('Aurelian','Ohne das Siegel... sehe ich nur... alte Männer. Und Kinder.');
-  await K('Jetzt siehst du, was ich gesehen habe.');
+  await K('Jetzt siehst du, was ich gesehen habe.')}
   if(has('ivette'))await say('Ivette','Ich werde dafür sorgen, dass alle es sehen. Jeder Ritter. Jeder Priester.');
-  if(has('morla'))await say('Morla','Und ich sorge dafür, dass er nie wieder ein Siegel schmiedet. Ein kleiner Fluch. Nur ein ganz kleiner.');
+  if(has('morla')&&!S.flags.aurelTot)await say('Morla','Und ich sorge dafür, dass er nie wieder ein Siegel schmiedet. Ein kleiner Fluch. Nur ein ganz kleiner.');
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
   await Nar('Die Glocken von Aurenhall schwiegen an diesem Tag.');
   await Nar('Die Siedlerwagen blieben, wo sie waren. Die Überlebenden kehrten nach Weidenau zurück.');
@@ -1551,6 +1554,7 @@ async function endingC(){
   if(S.flags.magnus)await endeMagnus();
   await endeTarek('urteil');
   await endeLivia('urteil');
+  if(typeof endeTag==='function')await endeTag('urteil');
   if(S.flags.cassianTreue===2)await Nar('Cassian blieb an Kaels Seite. Er trägt keinen Rang mehr, nur noch seinen Namen.');
   else if(S.flags.cassian)await Nar('Cassian verließ die Garde. Er schrieb Kael einen Brief, den er nie abschickte.');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
@@ -1710,7 +1714,8 @@ async function endingA(){
   await say('Feldherr Magnus','Gut gemacht, Kael. Du trägst es, wie ich es getragen habe. Mein Kind.');
   if(has('cassian'))await Nar('Am selben Abend schlug König Severus Hauptmann Cassian zum Ritter. Er sah dabei nur Kael an.');
   await Nar('Im Winter zog Kael gegen die Herrin der echten Schatten und erschlug sie. Sie summte ein Lied, bis zuletzt. Kael hörte nicht hin.');
-  if(tarekGetroffen())await Nar('Im Frühjahr fing der Orden einen Siegelbrecher mit silbernem Haar. Kael war dabei. {Er|Sie} sah nur einen Schatten, der etwas von einem Apfelbaum murmelte.');
+  if(tarekGetroffen()&&!(typeof tarekAusgang==='function'&&tarekAusgang('licht')==='gejagt'))await Nar('Im Frühjahr fing der Orden einen Siegelbrecher mit silbernem Haar. Kael war dabei. {Er|Sie} sah nur einen Schatten, der etwas von einem Apfelbaum murmelte.');
+  if(typeof endeTag==='function')await endeTag('licht');
   if(rufE('ruf_orden')>=BEWAHREN_ORDEN)await Nar('Im Winter zog Kael gegen den Alten Kreis und die Letzte Dämmerung. Danach gab es in den Grenzlanden keine Wurzeln mehr an den Türen.');
   await K('Das Licht hat gesiegt.');
   const rc=riss();
@@ -1758,6 +1763,7 @@ async function endingB2(){
   await Nar('{Er|Sie} trägt kein Siegel mehr.');
   if(has('morla'))await Nar('Morla zog mit in die Berge. Ihr Kessel ist nie leer, und jeder, der an ihre Tür klopft, bekommt Haferbrei.');
   await endeTarek('wahrheit');
+  if(typeof endeTag==='function')await endeTag('wahrheit');
   if(S.flags.wiegenlied)await Nar('Nachts summen die Schatten in den Bergen ein Lied. Kael summt mit. {Er|Sie} weiß nicht, warum, und {er|sie} hört nie damit auf.');
   await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.','wahrheit');
 }
@@ -1865,7 +1871,7 @@ const WMN={kerker:'Kerker',wacht:'Wachturm',garten:'Kräutergarten',archiv:'Arch
 function wmLinks(){const L=[];for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&a<b&&!L.some(([x,y])=>x===a&&y===b))L.push([a,b])}
   for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&b<a&&!L.some(([x,y])=>x===b&&y===a))L.push([b,a])}return L}
 async function worldMap(){
-  if(S.rb)return toast('In einer Erinnerung gibt es keine Karte');
+  if(S.rb||S.tt)return toast('In einer Erinnerung gibt es keine Karte');
   const vis=new Set([S.map,...(S.vis||[])]);const here={turm:'pass',thron:'stadt'}[S.map]||S.map;const gt=goalTgt();const goal=gt&&gt.map;
   const pr=info(`<h3>${gT('Weltkarte')}</h3><canvas class="wmap" width="380" height="215" style="display:block;width:100%;height:16em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas><p class="hint" style="margin:.2em 0 0;font-size:.8em">${gT('Rot: hier bist du')} · ${gT('Stern: nächstes Ziel')}</p>`);
   const c=UI.querySelector('canvas.wmap');
@@ -2063,7 +2069,7 @@ function goalBox(){
 }
 async function mainMenu(){
   while(true){
-    if(S.rb){toast('In einer Erinnerung gibt es kein Menü');return}
+    if(S.rb||S.tt){toast('In einer Erinnerung gibt es kein Menü');return}
     const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
     const gb=goalBox();const sb=sealBox();
     const r=await menu(L.map(l=>({l})),{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
@@ -2076,7 +2082,7 @@ async function mainMenu(){
     if(k==='Aufstellung')await formMenu();
     if(k==='Ausrüstung')await equipMenu();
     if(k==='Gegenstände')await itemMenu();
-    if(k==='Erinnerungen')await memoMenu();
+    if(k==='Erinnerungen'&&await memoMenu()==='ende')return;
     if(k==='Tagebuch')await tagebuchMenu();
     if(k==='Bestiarium')await besMenu();
     if(k==='Erfolge'){achCheck();await info(achHTML())}
