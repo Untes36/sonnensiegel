@@ -60,16 +60,14 @@ hdMake=function(o){
   const ux=(P.ho&&P.ho[0])||0,uy=(P.ho&&P.ho[1])||0,A=(x,y,w,h,c,s)=>P.push([x+ux,y+uy,w,h,c,s]),B=(x,y,w,h,c,s)=>P.unshift([x+ux,y+uy,w,h,c,s]);
   const pose=o.pose||'idle',fr=o.fr||0,sw=o.sw||0,zu=o.eye==='blink'||o.eye==='closed'||o.eye==='hurt'||pose==='ko';
   if(o.wolfX){const W=o.wolfX,f=W.fell||o.hair,fd=adj(f,.72),fl=adj(f,1.35),ir=W.iris||'#f0b020';
-    // Schweif hinter dem Körper (zuerst gezeichnet, damit er hinten liegt)
-    const s=pose==='strike'||pose==='run'?2:sw;
-    B(19,24-s,3,3,fd);B(18,21,3,4,f,1);B(21,22-s,2,3,f);B(22,20-s,2,3,fl);
+    // buschiger Schweif vor dem Umhang, damit man ihn gut sieht
+    wgSchweif(A,f,pose,W.wag==null?sw:W.wag);
     // spitze Ohren
-    A(9,-1,3,4,fd,1);A(10,-3,2,2,fd);A(10,-1,1,3,'#d88a8a');A(13,-1,3,4,fd,1);A(14,-3,2,2,fd);A(14,-1,1,3,'#d88a8a');A(10,-3,1,1,fl);A(14,-3,1,1,fl);
-    // gelbe Augen und Fänge
-    if(!zu){A(8,8,2,2,ir);A(9,9,1,1,'#2a1408');A(8,8,1,1,'#fff6c0');if(o.pid)A(8,10,1,1,ir)}
-    A(8,12,1,1,'#ffffff');A(9,12,1,1,'#f4f0f0');
-    // Krallen an der vorderen Hand
-    
+    wgOhren(A,f);
+    // gelbe Augen (der Kopf ist schon vergrößert, darum nur umfärben) und Fänge
+    for(const p of P)if(p[4]==='IRI'||p[4]==='EYE'&&!o.pid)p[4]=ir;
+    A(7,12,1,1,'#ffffff');A(9,12,1,1,'#f4f0f0');
+    if(W.klaue)wgKlauen(A,f,pose);
   }
   if(o.vamp){const V=o.vamp;
     // hoher Kragen am Umhang
@@ -149,7 +147,7 @@ Object.assign(SK,{
   blutrausch:{n:'Blutrausch',mp:10,t:'all',d:'Wilder Sturm durch alle Gegner. Kael heilt sich am Blut.'}
 });
 const skillsOf0_nw=skillsOf;
-skillsOf=function(m){const ks=skillsOf0_nw(m);if(m&&m.id==='kael'&&S&&S.flags&&S.flags.halbwolf){if(m.wolfG)ks.push('mondklaue','blutrausch');else ks.push('wolfsgestalt')}return ks};
+skillsOf=function(m){const ks=skillsOf0_nw(m);if(m&&m.id==='kael'&&S&&S.flags&&S.flags.halbwolf){if(!m.wolfG)ks.push('wolfsgestalt')}return ks};
 const NW_PSK={
   async wolfsgestalt(u){await castP(u,'#f0b020');const[x,y]=pC(u);shake(6,500);B.flashAll=T0()+90;burst(x,y,30,['#f0b020','#5e524a','#ffffff'],{vmax:120});fxRing(x,y,'#f0b020');
     u.wolfG=1;u.st.atk=Math.round(u.st.atk*1.35);u.st.spd+=4;u.st.def=Math.round(u.st.def*1.1);sfx('lvl');
@@ -172,7 +170,7 @@ doCmd=async function(u,c){
 };
 // Die Verwandlung hält nur einen Kampf lang
 const battle0_nw=battle;
-battle=async function(ids,o){try{return await battle0_nw(ids,o)}finally{if(S&&S.party)for(const m of S.party)delete m.wolfG}};
+battle=async function(ids,o){try{return await battle0_nw(ids,o)}finally{if(S&&S.party)for(const m of S.party){delete m.wolfG;delete m.wolfVor}}};
 
 /* ---------- Das Angebot des Werwolfs ---------- */
 // Zufällige Nacht, aber spätestens nach NW_ANGEBOT_SICHER Schritten im Dunkeln kommt er bestimmt
@@ -206,7 +204,7 @@ async function nwAngebot(){
     await K('Ich höre... alles. Jedes Herz im Wald. Das Licht hat mir eine neue Waffe geschenkt.');
     await W('Das Licht? Glaub, was du willst, {Kleiner|Kleine}. Wir sehen uns bei Vollmond.');
     if(has('wolf'))await say('Nox','*schnuppert lange an Kael und wedelt dann zögernd*');
-    await Nar('Neue Technik: Wolfsgestalt. Im Kampf kann sich Kael in einen Halbwolf verwandeln und lernt Mondklaue und Blutrausch.');
+    await Nar('Neue Technik: Wolfsgestalt. Im Kampf kann sich Kael in einen Halbwolf verwandeln, kämpft mit Klauen und hat ein eigenes Menü mit Wolfskünsten.');
   }else{f.wolfNein=(f.wolfNein||0)+1;
     await K('Ich brauche dein Blut nicht. Das Licht genügt mir.');
     await W(f.wolfNein>=NW_ANGEBOT_MAX?'Dann eben nicht. Der Mond fragt kein viertes Mal.':'Heute noch. Der Mond fragt wieder.');
@@ -275,8 +273,6 @@ Object.assign(I18N_D,{
   'Das Licht? Glaub, was du willst, {Kleiner|Kleine}. Wir sehen uns bei Vollmond.':'The Light? Believe what you like, little one. See you at the full moon.',
   'Das Licht? Glaub, was du willst, Kleiner. Wir sehen uns bei Vollmond.':'The Light? Believe what you like, little one. See you at the full moon.','Das Licht? Glaub, was du willst, Kleine. Wir sehen uns bei Vollmond.':'The Light? Believe what you like, little one. See you at the full moon.',
   '*schnuppert lange an Kael und wedelt dann zögernd*':'*sniffs Kael for a long time, then wags hesitantly*','*schnuppert lange an Kaela und wedelt dann zögernd*':'*sniffs Kaela for a long time, then wags hesitantly*',
-  'Neue Technik: Wolfsgestalt. Im Kampf kann sich Kael in einen Halbwolf verwandeln und lernt Mondklaue und Blutrausch.':'New technique: Wolf Form. In battle Kael can turn into a half-wolf and gains Moon Claw and Blood Frenzy.',
-  'Neue Technik: Wolfsgestalt. Im Kampf kann sich Kaela in einen Halbwolf verwandeln und lernt Mondklaue und Blutrausch.':'New technique: Wolf Form. In battle Kaela can turn into a half-wolf and gains Moon Claw and Blood Frenzy.',
   'Ich brauche dein Blut nicht. Das Licht genügt mir.':'I don’t need your blood. The Light is enough for me.',
   'Dann eben nicht. Der Mond fragt kein viertes Mal.':'Suit yourself. The moon won’t ask a fourth time.','Heute noch. Der Mond fragt wieder.':'For tonight. The moon will ask again.',
   'Der Werwolf verschwindet zwischen den Bäumen, so lautlos, wie er kam.':'The werewolf vanishes between the trees, as silently as he came.'
