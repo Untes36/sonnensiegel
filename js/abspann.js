@@ -108,8 +108,8 @@ function absTafeln(art){
   // Königreich
   T.push({licht:{n:'Das Königreich',ton:'tag',p:[['burg',120],['wagen',30],['wagen',230]],f:[['severus',200,'victory',1]],t:'König Severus füllte die Grenzlande mit seinen Siedlern. Der Sonnenorden war nie mächtiger. In Aurenhall läuten die Glocken jeden Morgen für Kael {den Reinen|die Reine}.'},
    wahrheit:{n:'Das Königreich',ton:'abend',p:[['burg',120]],t:'In Aurenhall blieb alles beim Alten. Der Orden zog weiter, Dorf um Dorf. Nur in seinen Liedern fehlt ein Name: Kaels.'},
-   urteil:{n:'Das Königreich',ton:'morgen',p:[['burg',120],['thron',30]],f:[['severus',60,'kneel',1]],t:'Ohne Siegel fand König Severus keinen Ritter mehr, der für ihn Dörfer leerte. Er behielt seine Krone. Seine Kriegskasse bekam Weidenau.'},
-   wandel:{n:'Das Königreich',ton:'tag',p:[['burg',120],['siegel',60,{kalt:1}]],t:'Der Orden zerbrach an den neuen Siegeln. In der Kathedrale von Aurenhall liest man jetzt jeden Sonntag die Namen der Toten vor. Es dauert den ganzen Tag.'}}[art]);
+   urteil:{n:'Das Königreich',ton:'morgen',p:[['thron',30],['burg',100],['wagen',262]],f:[['severus',215,'idle',1]],t:'König Severus floh noch in derselben Nacht aus Aurenhall. Die Krone nahm er mit. Die Kriegskasse war ihm zu schwer. Sie gehört jetzt Weidenau.'},
+   wandel:{n:'Das Königreich',ton:'tag',p:[['burg',120],['siegel',60,{kalt:1}]],t:'König Severus floh über das Meer, und der Orden zerbrach an den neuen Siegeln. In der Kathedrale von Aurenhall liest man jetzt jeden Sonntag die Namen der Toten vor. Es dauert den ganzen Tag.'}}[art]);
   // Dörfer
   T.push({licht:{n:'Weidenau',ton:'tag',p:[['haus',20,{dach:'#e0a92c',wand:'#f0e8d8'}],['denkmal',148],['haus',240,{dach:'#e0a92c',wand:'#f0e8d8'}]],f:[['siedler',56,'idle'],['siedlerin',196,'idle',1]],t:'Dreihundert Siedler zogen nach Weidenau. Auf dem Dorfplatz steht ein goldenes Standbild. Keiner fragt, wer vorher hier gewohnt hat.'},
    wahrheit:{n:'Die Dörfer',ton:'abend',bg:['huegel'],p:[['ruine',30],['haus',140,{w:28}],['ruine',240]],f:[['fluechtling',190,'idle',1]],t:'Weidenau stand lange leer. Dann kamen die ersten Flüchtlinge aus den Bergen zurück, leise und bei Nacht. Kael hatte ihnen den Weg gezeigt.'},
@@ -163,7 +163,13 @@ function absTafeln(art){
    wahrheit:{n:'Kael',ton:'abend',bg:['berge'],p:[['graeber',170,{n:5,blumen:1}]],f:[[kz,110,'kneel',0,2,{ohneWaffe:1}]],t:'Kael pflegt in den Bergen Gräber und schnitzt Kindern Holzvögel. {Er|Sie} trägt kein Siegel mehr. Die Narbe darunter juckt bei Regen.'},
    urteil:{n:'Kael',ton:'morgen',bg:['huegel'],p:[['glocke',190],['siegel',50,{bruch:1}]],f:[[kz,110,'idle',0,2,{ohneWaffe:1}]],t:'Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten. Jeden Morgen läutet {er|sie} die Glocke in Weidenau. Einmal für jeden Namen.'},
    wandel:{n:'Kael',ton:'nacht',p:[['haus',190],['siegel',50,{kalt:1}]],f:[[kz,110,'idle']],t:'Kael sieht jeden Menschen, wie er ist. Und jede Nacht die Gesichter von Weidenau. {Er|Sie} schläft nie eine Nacht durch und sagt, das sei gerecht.'}}[art]);
-  return T.filter(Boolean);
+  return f.zuSpaet?absZuSpaet(T.filter(Boolean)):T.filter(Boolean);
+}
+// Ende „Das Licht“, aber Kael hat Aurelian besiegt und das Siegel verloren: Dann passen die Tafeln über Kael {den Reinen|die Reine} nicht
+function absZuSpaet(T){
+  return T.filter(t=>!['Tarek','Magnus','Die Mondlose'].includes(t.n)).map(t=>
+    t.n==='Das Königreich'?{...t,t:'König Severus füllte die Grenzlande mit seinen Siedlern. Kaels Name verschwand aus den Liedern des Ordens.'}:
+    t.n==='Kael'?{n:'Kael',ton:'abend',bg:['huegel'],p:[['graeber',170,{n:5,blumen:1}]],f:[['kael',110,'kneel',0,2,{ohneWaffe:1}]],t:'Kael trug nie wieder ein Siegel. {Er|Sie} pflegte die Gräber in Weidenau, bis {er|sie} alt war. Auf jedem steht jetzt ein Name.'}:t);
 }
 async function abspann(art){
   if(!art||!S)return;

@@ -9,7 +9,7 @@
 Object.assign(RISS_K,{
  wiegenlied:'Ein Lied. Er hat es nur einmal gesungen. Warum kann ich es noch?',
  schattenlied:'Die Schatten summen mein Wiegenlied. Woher kennen sie es?',
- erz:'Erz für dreihundert Siegel. Neu geweiht. Auf Befehl meines... auf Befehl des Feldherrn.',
+ erz:'Erz für dreihundert Siegel. Neu geweiht. Auf Befehl von Magnus, dem Feldherrn. Wovor hat er solche Angst?',
  bergmann:'Die Bergleute waren keine Schatten. Sie haben gesungen, bis sie nicht mehr konnten.',
  tafel:'Das erste Siegel zeigte nur die Toten. Nicht die Lebenden.',
  ignacius:'Eine Mutter, die in der Nacht weint. Warum tut mir das weh?',
@@ -116,8 +116,10 @@ const turm5Ok=()=>{const f=S.flags;return !!(f.tw5||f.turmTop||f.ch3Alt)};
 async function routeHinweis(){
   const f=S.flags;if(f.livHinweis)return;f.livHinweis=1;
   await Nar('Am Morgen blättert Kael im Landbuch. Zwischen den Seiten über Weidenau steckt ein Blatt, das nicht dazugehört.');
-  await Nar('„Hügelgräber bei Weidenau, Grab sieben: Livia, Gemahlin des Feldherrn Magnus. Möge das Licht sie nie wiederfinden.“');
-  await K('Livia... Gemahlin des Feldherrn. Meines Vaters.');
+  await Nar('„Hügelgräber bei Weidenau, Grab sieben: Livia, Gemahlin des Feldherrn Magnus. Ihr Kind Kael wurde dem Orden übergeben. Möge das Licht sie nie wiederfinden.“');
+  if(f.vaterWahr)await K('Livia. Die Frau von Magnus. Dann war sie meine Mutter.');
+  else{await K('Ihr Kind Kael... Dann ist Magnus mein Vater. Der Feldherr des Königs. Er ist nie gefallen. Er lebt.');await K('Aurelian hat mich mein Leben lang belogen. Und Livia war meine Mutter.')}
+  f.vaterWahr=1;
   if(has('tarek'))await Ta('Ich wusste nicht, wie sie hieß. Magnus hat nie von ihr gesprochen. Nur nachts, im Schlaf.');
   if(has('lyra'))await Ly('Nie wiederfinden? Wer schreibt so etwas auf ein Grab?');
   await K('Bevor ich vor Aurelian stehe, will ich dieses Grab sehen. Danach den Sternenturm. Oben soll es Antworten geben.');
@@ -230,7 +232,7 @@ function mutterZiel(){
 /* ---------- Figuren auf den Karten ---------- */
 function mutterEnts(){
   const a=[],f=S.flags;
-  if(S.map==='mine'){a.push({id:'mleute',x:8,y:9,spot:1,talk:mineLeute});if(!f.mineLied)a.push({id:'mlied',x:14,y:11,look:'fluechtling',shadow:true,talk:mineLied})}
+  if(S.map==='mine'){a.push({id:'mleute',x:10,y:9,lager:1,talk:mineLeute});if(!f.mineLied)a.push({id:'mlied',x:14,y:11,look:'fluechtling',shadow:true,talk:mineLied})}
   if(S.map==='grab')a.push({id:'livgrab',x:13,y:10,spot:1,talk:livGrab});
   return a;
 }

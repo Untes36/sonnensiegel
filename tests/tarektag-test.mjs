@@ -95,11 +95,11 @@ async function texte(page, f, rx) {
 
 // ---------- Zwischenkapitel durchspielen ----------
 const TAG = [
-  { name: 'tag-gut-de', lang: 'de', fl: { boot: 2, bericht1: 2, hauke: 1, bertold: 1, bertoldV: 1, tarekG: 2, tarek1: 1, tarek2: 1 }, risse: RISS9, memo: ['muschel', 'laterne'],
+  { name: 'tag-gut-de', lang: 'de', fl: { boot: 2, bericht1: 2, hauke: 1, gunnar: 1, bertold: 1, bertoldV: 1, tarekG: 2, tarek1: 1, tarek2: 1 }, risse: RISS9, memo: ['muschel', 'laterne'],
     wahl: [['teilt sich', 1], ['Steinmännchen folgen', 0], ['Notizbuch\\?', 1]], soll: { tarek_hauke: 1, tarek_gunnar: 1, tarek_bertold: 1, tarek_rettung: 3, tarek_buch: true } },
   { name: 'tag-schlecht-en', lang: 'en', fl: { boot: 1, bericht1: 1, hauke: 1, gunnar: 1, bertold: 1, bertoldV: 2, tarekG: 0, tarek1: 1 }, risse: "['vogel']", memo: ['muschel', 'karte', 'laterne'],
     wahl: [['notebook\\?', 0]], soll: { tarek_hauke: 2, tarek_bertold: 2, tarek_buch: false } },
-  { name: 'tag-grat-kaela', lang: 'de', fem: 1, fl: { boot: 2, bericht1: 1, gunnar: 1, bertold: 1, bertoldV: 1, tarekG: 1, tarek1: 1 }, risse: RISS9, memo: ['karte', 'laterne'],
+  { name: 'tag-grat-kaela', lang: 'de', fem: 1, fl: { boot: 2, bericht1: 1, hauke: 1, gunnar: 1, bertold: 1, bertoldV: 1, tarekG: 1, tarek1: 1 }, risse: RISS9, memo: ['karte', 'laterne'],
     wahl: [['teilt sich', 0], ['Steinmännchen folgen', 1], ['Notizbuch\\?', 1]], soll: { tarek_hauke: 1, tarek_gunnar: 2, tarek_bertold: 1, tarek_rettung: 2, tarek_buch: true } },
 ];
 async function tag(f) {
@@ -145,7 +145,7 @@ async function tag(f) {
 async function speichern() {
   const f = { name: 'tag-speichern-laden', lang: 'de' }; log('Start', f.name);
   const { ctx, page } = await seite(f);
-  await ev(page, VOR_HEXE({ boot: 2, hauke: 1, bertold: 1 }, RISS9));
+  await ev(page, VOR_HEXE({ boot: 2, hauke: 1, gunnar: 1, bertold: 1 }, RISS9));
   await ev(page, "run(bossHexe);0");
   await bis(page, "S.tt===1&&S.map==='tt_bucht'&&" + ruhig, 120000);
   await bis(page, "S.map==='tt_pass'&&" + ruhig, 240000);
@@ -174,7 +174,7 @@ async function altstand() {
     const b=JSON.parse(JSON.stringify(a));b.flags={intro:1,hirte:1,hauke:1};b.chap=2;
     const A=fixState(a),Bs=fixState(b);return{offen:A.flags.ttOffen,pflicht:A.flags.ttPflicht,h:A.flags.tarek_hauke,buch:A.flags.tarek_buch,r:A.flags.tarek_rettung,offenB:Bs.flags.ttOffen,initB:Bs.flags.ttInit}})())`));
   // Kapitel-3-Stand laden, laufen: kein Zwang; dann über die Erinnerungen starten
-  await ev(page, `(()=>{const a=JSON.parse(JSON.stringify(S));a.flags={intro:1,wolf:1,hirte:1,hexe:1,ch3:1,bericht3:1,tarek1:1,hauke:1,boot:2};delete a.flags.ttInit;a.chap=3;a.map='burg';S=fixState(a);for(const m of S.party){m.lv=16;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}placePlayer(13,8);return 1})()`);
+  await ev(page, `(()=>{const a=JSON.parse(JSON.stringify(S));a.flags={intro:1,wolf:1,hirte:1,hexe:1,ch3:1,bericht3:1,tarek1:1,hauke:1,gunnar:1,bertold:1,boot:2};delete a.flags.ttInit;a.chap=3;a.map='burg';S=fixState(a);for(const m of S.party){m.lv=16;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}placePlayer(13,8);return 1})()`);
   await ev(page, "run(async()=>{placePlayer(13,9);await onStep()});0"); await sleep(1500);
   const kein = await ev(page, "!S.tt");
   await ev(page, "__R.vorgabe=[['One Day Ahead. Tarek',0],['notebook\\\\?',1]];run(async()=>{if(await memoMenu()==='ende')return});0");
@@ -193,7 +193,7 @@ async function altstand() {
 async function ngplus() {
   const f = { name: 'tag-ngplus', lang: 'de' }; log('Start', f.name);
   const { ctx, page } = await seite(f);
-  await ev(page, VOR_HEXE({ hauke: 1, bertold: 1 }, RISS9));
+  await ev(page, VOR_HEXE({ hauke: 1, gunnar: 1, bertold: 1 }, RISS9));
   await ev(page, "S.ng=1;__R.vorgabe=[['Neues Spiel\\\\+',1]];run(bossHexe);0");
   await bis(page, "!!S.flags.hexe&&" + ruhig, 120000); await sleep(1500);
   const erg = JSON.parse(await ev(page, "JSON.stringify({tt:S.tt,offen:S.flags.ttOffen,pflicht:S.flags.ttPflicht,map:S.map})"));

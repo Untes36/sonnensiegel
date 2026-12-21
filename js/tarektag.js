@@ -14,7 +14,7 @@ const TAREK_RETTUNG_BONUS=2;     // so viel zählt das wie zusätzliche gute Beg
 const TT_FLAGS=['tarek_hauke','tarek_gunnar','tarek_bertold'];
 // Namen in Tareks Notizbuch: gut = [gerettet], schlecht = [gerettet, verloren]; am Pass je nach Patrouille (1) oder Lawine (2)
 const TT_NAMEN={
- tarek_hauke:{gut:['Fenja','Ole','die kleine Tilda'],schlecht:[['Fenja','Ole'],['Jannik, sieben Jahre']]},
+ tarek_hauke:{gut:['Fenja','Ole','die kleine Tilda','Jannik'],schlecht:[['Fenja','Ole','die kleine Tilda'],['Jannik, sieben Jahre']]},
  tarek_gunnar:{gut:['Hilde Brandt','Matthis Brandt','Ebba Brandt'],schlecht:[[],['Familie Brandt, vom Orden verschleppt']],lawine:[['Hilde Brandt','Ebba Brandt'],['Matthis Brandt']]},
  tarek_bertold:{gut:['Wenzel','Rike'],schlecht:[['Wenzel'],['Rike','Bertold, der Einsiedler']]}
 };
@@ -41,6 +41,9 @@ const TAREK_SCHLUSS={
 
 /* ---------- Zustand ---------- */
 const tarekRettung=()=>TT_FLAGS.filter(k=>S.flags[k]===1).length;
+// Tarek geht dieselben Wege wie Kael, nur einen Tag früher. Das Kapitel kommt deshalb erst, wenn Kael in allen drei Gebieten war.
+const ttBereit=()=>!!S&&C2_REG.every(r=>S.flags[r[0]]);
+const ttFehlt=()=>C2_REG.find(r=>!S.flags[r[0]]);
 const ttGespielt=()=>!!(S&&S.flags.ttDone);
 const tarekRettungBonus=()=>ttGespielt()&&tarekRettung()>=TAREK_RETTUNG_FINALE?TAREK_RETTUNG_BONUS:0;
 // Neue Spiele kennen das Kapitel von Anfang an
@@ -63,7 +66,7 @@ function ttRueck(s){const r=s.ttRet||{map:'wald',x:12,y:4,dir:0};
 {const alt=wrSave;wrSave=function(k){if(!S||!S.tt)return alt(k);const keep=S;S=ttRueck(S);try{return alt(k)}finally{S=keep}}}
 {const alt=onStep;onStep=async function(){
   const f=S.flags;
-  if(!S.tt&&!S.rb&&f.ttPflicht&&!f.ttDone&&mode==='walk')return ttStart();
+  if(!S.tt&&!S.rb&&f.ttPflicht&&!f.ttDone&&mode==='walk'&&ttBereit()&&!f.endB)return ttStart();
   return alt();
 }}
 // Dämmerlicht im Kapitel
@@ -79,6 +82,8 @@ MAPS.tt_moor={name:'Irrmoor · einen Tag vor Kael',bg:'moor',rows:MAPS.moor.rows
 {const alt=bossHexe;bossHexe=async function(){
   await alt();
   const f=S.flags;if(!f.hexe||f.ttDone||S.tt)return;
+  // Alte Spielstände können ohne das dritte Gebiet hier sein: dann wartet das Kapitel, bis auch das geschafft ist
+  if(!ttBereit()){f.ttPflicht=1;save();return}
   if(S.ng>0){
     const r=await ask('Neues Spiel+: Das Zwischenkapitel „Einen Tag voraus“ spielen?',['Spielen','Überspringen']);
     if(r===1){f.ttOffen=1;f.ttPflicht=0;save();await Nar('Du kannst das Kapitel später im Menü unter „Erinnerungen“ spielen.');return}
@@ -146,7 +151,7 @@ function ttEnts(){
       if(!F.k2)a.push({id:'ttk2',x:13,y:13,look:'kind',talk:()=>ttKind('k2')});
       if(!F.k3)a.push({id:'ttk3',x:1,y:12,look:'kind',talk:()=>ttKind('k3')});
       a.push({id:'tthauke',x:21,y:4,look:'kapitaen',talk:ttHaukeTag});
-      a.push({id:'ttmutter',x:16,y:5,look:'fischerin',talk:()=>say('Fischerin','Tilda ist noch nicht da. Sie versteckt sich immer, wenn es laut wird. Hinter den Häusern im Süden.')});
+      a.push({id:'ttmutter',x:16,y:5,look:'fischerin',talk:()=>say('Fischerin',F.k3?'Tilda sitzt schon im Boot, neben meinem Jannik. Danke, Tarek.':'Mein Jannik sitzt schon im Boot. Aber Tilda ist noch nicht da. Sie versteckt sich immer, wenn es laut wird. Hinter den Häusern im Süden.')});
     }else if(f.boot===1){
       a.push({id:'ttbrand1',x:20,y:11,fire:1,talk:()=>Nar('Das Boot brennt bis auf die Wasserlinie.')});
       a.push({id:'ttbrand2',x:23,y:6,fire:1,talk:()=>Nar('Treibgut. Ein Kinderschuh.')});
@@ -221,7 +226,7 @@ async function ttPatrouille(){
 }
 async function ttSurf(k){
   const F=S.ttF;F[k]=1;
-  await Nar(k==='s1'?'Ein Junge klammert sich an eine Planke. Tarek watet hinein und zieht ihn heraus.':'Ein Mädchen liegt im Sand, nass und zitternd. Es lebt.');
+  await Nar(k==='s1'?'Ein Junge klammert sich an eine Planke. Tarek watet hinein und zieht ihn heraus.':'Ein Mädchen liegt im Sand, nass und zitternd. Es hält die kleine Tilda fest. Beide leben.');
   await say(k==='s1'?'Ole':'Fenja',k==='s1'?'Das Boot... es hat gebrannt... Jannik war hinter mir...':'Meine Katze ist weg. Alle sind weg.');
 }
 async function ttHaukeAbend(){
@@ -232,11 +237,11 @@ async function ttHaukeAbend(){
   if(kaelHauke)await say('Hauke','{Er|Sie} hat mich nicht erkannt, Tarek. {Er|Sie} hat mich angesehen wie ein Ungeheuer.');
   if(f.boot===1){
     await say('Hauke','Der Kutter hat sie eingeholt. Ich hab das Feuer von hier gesehen.');
-    await Ta('Zwei Kinder hat die Brandung zurückgegeben. Jannik nicht.');
+    await Ta('Drei Kinder hat die Brandung zurückgegeben. Jannik nicht.');
     await say('Hauke','...Schreib ihn auf. In dein Buch. Damit ihn einer kennt.');
     f.tarek_hauke=2;
   }else{
-    await say('Hauke','Fenja, Ole, Tilda. Alle drüben. Mein Boot war immer schneller als der Orden.');
+    await say('Hauke','Fenja, Ole, Tilda, Jannik. Alle drüben. Mein Boot war immer schneller als der Orden.');
     await Ta('Und du? Du solltest auch fort.');
     await say('Hauke','Bald. Wenn meine Brust wieder hält. Geh, Tarek. Der Nächste wartet auf dich.');
     f.tarek_hauke=1;
@@ -398,7 +403,8 @@ MEMO.tbuch={n:'Tareks Notizbuch',a:'Ein abgegriffenes Notizbuch voller Schattens
   return a}}
 {const alt=fqSide;fqSide=function(){const s=alt(),f=S&&S.flags;if(!f||f.endB)return s;
   if(f.tarek_buch&&!f.ttBuchGelesen&&S.chap>=3)s.push('In Weidenau, in Jorins Stall, liegt etwas für Kael.');
-  if(f.ttOffen&&!f.ttDone)s.push('Unter „Erinnerungen“ wartet ein Kapitel, das nicht Kaels ist: Einen Tag voraus.');
+  if((f.ttOffen||f.ttPflicht)&&!f.ttDone&&!ttBereit())s.push(`Ein Grenzgebiet fehlt noch: ${ttFehlt()[2]}.`);
+  else if(f.ttOffen&&!f.ttDone)s.push('Unter „Erinnerungen“ wartet ein Kapitel, das nicht Kaels ist: Einen Tag voraus.');
   return s}}
 TB.push({k:'tbuch',w:f=>f.ttBuchGelesen,n:'Tareks Notizbuch',t:[
   'Ein Notizbuch voller Schattenschrift lag in Jorins Stall. Zwei Spalten. Ich habe es eingesteckt, ich weiß nicht, warum.',
@@ -408,7 +414,7 @@ TB.push({k:'tbuch',w:f=>f.ttBuchGelesen,n:'Tareks Notizbuch',t:[
 /* ---------- Erinnerungen: das Kapitel für alte Spielstände ---------- */
 {const alt=memoMenu;memoMenu=async function(){
   const f=S.flags;
-  if(f.ttOffen&&!f.ttDone&&!S.tt&&!S.rb&&!f.endB&&!f.final){
+  if(f.ttOffen&&!f.ttDone&&ttBereit()&&!S.tt&&!S.rb&&!f.endB&&!f.final){
     const r=await ask('Zwischen Kaels Erinnerungen liegt eine fremde: Einen Tag voraus. Tarek, zwischen Kapitel 2 und 3.',['Einen Tag voraus spielen','Kaels Erinnerungen ansehen','Zurück']);
     if(r===0){pending=ttStart;return'ende'}
     if(r!==1)return;

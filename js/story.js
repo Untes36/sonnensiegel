@@ -11,7 +11,10 @@ async function intro(){
   await wolfIntro();
   await koenigSzene();
   await say('Aurelian','Kael, {mein Sohn|meine Tochter}. Weidenau, das Dorf jenseits des Grenzwegs, ist gefallen. Seine Bewohner sind zu Schatten geworden.');
-  await say('Aurelian','Nimm dieses Sonnensiegel. Es zeigt dir die wahre Gestalt der Verderbnis. Was es dir als Schatten zeigt, ist nicht mehr menschlich.');
+  await Nar('Aurelian greift nach dem kleinen Siegel an Kaels Hals. {Er|Sie} trägt es, seit {er|sie} als Kind in den Orden kam.');
+  await say('Aurelian','Dein Novizensiegel. Du hast es nie abgelegt, wie ich es dir gesagt habe. Bis heute hat es geschlafen.');
+  await Nar('Aurelian setzt das kleine Siegel in eine Fassung aus Gold und spricht die Weihe. Es wird zum Sonnensiegel.');
+  await say('Aurelian','Jetzt ist es wach. Es zeigt dir die wahre Gestalt der Verderbnis. Was es dir als Schatten zeigt, ist nicht mehr menschlich.');
   await Nar('Kael legt das Sonnensiegel an. Warmes Licht durchströmt {seine|ihre} Brust.');
   await say('Aurelian','Lyra, unsere Heilerin, und Brann, ein Schwert aus dem Süden, begleiten dich. Auch sie tragen ein Siegel.');
   await say('Aurelian','Reinige das Land. Danach werden unsere Siedler es neu bestellen, wie es dem Licht gefällt.');
@@ -40,6 +43,10 @@ async function koenigSzene0(){
   await say('König Severus','Dann soll {er|sie} gehen. Säubere mir das Land, Kael. Um den Rest kümmere ich mich.');
   await say('König Severus','Und Kael... das Siegel wird dir stehen. Deinem Vater stand es auch.');
   await Nar('Der König wendet sich ab, bevor Kael antworten kann. Aurelian sieht ihm lange nach.');
+  await K('Mein Vater hat ein Siegel getragen? Du hast mir nur gesagt, dass er gefallen ist.');
+  await say('Aurelian','Er war ein Siegelträger, und er ist für das Licht gefallen. Auf seinem Schlachtfeld habe ich dich gefunden. Mehr musst du nicht wissen.');
+  await K('Ich weiß nichts mehr von der Zeit davor. Nicht einmal sein Gesicht.');
+  await say('Aurelian','Das Licht hat dir diese Last abgenommen. Sei dankbar.');
   S.flags.koenig=1;
 }
 async function talkAurel(){
@@ -49,10 +56,10 @@ async function talkAurel(){
       await say('Aurelian','Weidenau ist rein? Gut gemacht. Jedes gesäuberte Haus ist ein Haus für einen Gläubigen.');
       await berichtWahl();
       await say('Aurelian','Doch die Brut ist geflohen. Zur Küste, in die Berge, ins Moor. Wo sie sich sammelt, keimt die Seuche neu.');
-      await say('Aurelian','Säubere zwei dieser Gebiete: die Möwenbucht, den Bergpass oder das Irrmoor. Danach der Nebelwald im Norden.');
+      await say('Aurelian','Säubere alle drei Gebiete: die Möwenbucht, den Bergpass und das Irrmoor. Danach der Nebelwald im Norden.');
       if(has('brann')&&!S.flags.kessel){await Br('Kessel liegt auf dem Weg. Südlich vom Grenzweg.');await Br('Ich will da einmal hin, {Kleiner|Kleine}. Nur einmal. Kommst du mit?');await K('Natürlich, Brann.')}
       save();
-    }else await say('Aurelian',ch2Open()?'Der Nebelwald wartet, Kael. Die Brut darf keine Zuflucht finden.':'Zwei Gebiete, Kael: die Bucht, der Pass oder das Moor. Erst dann der Wald.');
+    }else await say('Aurelian',ch2Open()?'Der Nebelwald wartet, Kael. Die Brut darf keine Zuflucht finden.':'Alle drei Gebiete, Kael: die Bucht, der Pass und das Moor. Erst dann der Wald.');
     if(!S.flags.gift1){S.flags.gift1=1;await say('Aurelian','Nimm die Sonnenklinge. Geschmiedet aus dem Gold, das die Siedler dem Orden für das neue Land gezahlt haben.');await gainGear('sonnenklinge','Erhalten')}
     return;
   }
@@ -242,7 +249,12 @@ const TALKS={
   async()=>{await Ly('Kael, versprich mir etwas. Wenn ich einmal nicht mehr neben dir stehe: Sieh trotzdem hin. Auch wenn es weh tut.');
    await K('Du redest, als würdest du gehen.');await Ly('Ich rede, als wärst du mir wichtig. Das ist ein Unterschied.');
    await Nar('Lyra singt das Lied jetzt laut. Kael merkt sich jeden Ton.')}],
- brann:[async()=>{await Br('Siehst du die Narbe? Kessel, vor dreißig Jahren.');await K('Eine Schlacht?');
+ brann:[async()=>{
+   // Wer Kessel schon kennt, hört die Geschichte nicht noch einmal
+   if(S.flags.kgrab||S.flags.kessel||S.flags.brannstory){await Br('Siehst du die Narbe? Die ist vom Brunnen in Kessel. Vom Rausklettern.');await K('Mit acht Jahren?');
+     await Br('Einen halben Tag hab ich gebraucht. Seitdem mag ich keine Brunnen.');
+     await K('Und trotzdem reitest du für den Orden?');await Br('Ich reite für Sold, {Kleiner|Kleine}. Hass macht nicht satt.');return}
+   await Br('Siehst du die Narbe? Kessel, vor dreißig Jahren.');await K('Eine Schlacht?');
    await Br('Eine „Säuberung“. Der Orden kam in den Süden. Danach gab es mein Haus nicht mehr. Und meine Schwester auch nicht.');
    await K('Und trotzdem reitest du für den Orden?');await Br('Ich reite für Sold, {Kleiner|Kleine}. Hass macht nicht satt.')},
   async()=>{await Nar('Brann wirft drei Würfel in den Staub.');await Br('Zwei Sechsen und eine Eins. Selbst das Glück hat schlechte Tage.');
@@ -708,8 +720,9 @@ async function pickPuppe(){S.flags.puppe=1;addMemo('puppe');await Nar('Im Staub 
 async function pickSeite(){S.flags.seite=1;addMemo('seite');await Nar('An der Tür klebt eine beschriebene Seite.');await Nar('„Tag 12. Die Ritter vom Orden waren wieder da. Sie sagen, wir seien ver...“');await Nar('Der Rest verschwimmt vor Kaels Augen. Dämonenschrift.');await Ly('Kael, das ist ganz normale Schrift. Lies doch weiter!');await K('Für dich vielleicht. Das Siegel zeigt mir, was sie wirklich ist.')}
 /* ---------- Kapitel 1 und 2: Wachturm, Räuber, Kessel, Grenzgebiete ---------- */
 const C2_REG=[['hauke','bucht','Möwenbucht'],['gunnar','pass','Bergpass'],['bertold','moor','Irrmoor']];
+const C2_ALLE=C2_REG.length;   // alle drei Gebiete vor dem Nebelwald: Tareks Kapitel „Einen Tag voraus“ spielt in ihnen
 const c2n=()=>C2_REG.filter(r=>S.flags[r[0]]).length;
-function ch2Open(){const f=S.flags;return !!(f.wald||f.hexe||((f.bericht||f.gift1)&&(f.kessel||!has('brann'))&&c2n()>=2))}
+function ch2Open(){const f=S.flags;return !!(f.wald||f.hexe||((f.bericht||f.gift1)&&(f.kessel||!has('brann'))&&c2n()>=C2_ALLE))}
 // Nach Weidenau geht es der Reihe nach: erst Bericht bei Aurelian, dann Kessel (mit Brann), dann die Grenzgebiete.
 // Alte Spielstände, die schon weiter sind, werden nicht gesperrt.
 const c2Late=()=>{const f=S.flags;return !!(f.wald||f.hexe||f.ch3||f.route||f.endB||f.final||c2n()>0)};
@@ -754,7 +767,7 @@ async function ch2Block(){
   const f=S.flags;
   if(!f.bericht&&!f.gift1){if(has('brann'))await Br('Erst zur Burg. Aurelian will hören, dass Weidenau rein ist.');else await Nar('Erst Aurelian in der Sonnenburg Bericht erstatten.');return}
   if(!f.kessel&&has('brann')){await Br('Erst Kessel, {Kleiner|Kleine}. Du hast es versprochen. Der Pfad geht unten im Südwesten ab.');return}
-  await Nar(`Dichter Nebel. Aurelians Befehl: erst zwei der Grenzgebiete säubern. (${c2n()}/2)`);
+  await Nar(`Dichter Nebel. Aurelians Befehl: erst alle drei Grenzgebiete säubern. (${c2n()}/3)`);
 }
 async function maraBrot(){
   S.flags.maraBrot=1;
@@ -874,7 +887,8 @@ async function kBrunnen(){
   if(f.kessel)return Nar('Der alte Brunnen. Unten glimmt nichts mehr.');
   if(!(f.khaus&&f.kgrab&&f.kbanner)){await Nar('Ein alter Brunnen. Aus der Tiefe steigt warme Luft.');if(has('brann'))await Br('Der Brunnen... zuletzt. Erst will ich den Rest sehen.');return}
   if(has('brann')){
-    await Br('Hier hat Mira mich reingesteckt. Ich war acht. Sie hat den Deckel draufgeschoben und gesagt: Keinen Mucks, egal was du hörst.');
+    if(f.brannstory)await Br('Das ist der Brunnen, von dem ich dir erzählt hab. Er war mal größer. Oder ich kleiner.');
+    else await Br('Hier hat Mira mich reingesteckt. Ich war acht. Sie hat den Deckel draufgeschoben und gesagt: Keinen Mucks, egal was du hörst.');
     await Br('Zwei Tage hab ich da unten gesessen. Bis es still war.')}
   await Nar('Aus dem Brunnen dringt ein Grollen. Asche stiebt auf, tief unten leuchtet Glut.');
   if(await battle(['aschwurm'],{boss:1,intro:'Ein Aschenwurm bricht aus dem Brunnen!'})!=='win')return;
@@ -883,12 +897,17 @@ async function kBrunnen(){
   if(has('brann')){
     await Br('Dreißig Jahre hat er sich von der Glut unter dem Dorf genährt. Kessel brennt immer noch, nur eben unten.');
     if(has('lyra'))await Ly('Und die Siedler, die das Land bekommen haben?');
-    await Br('Zwei Winter haben sie es versucht. Dann sind sie weitergezogen. Das Land wollte sie nicht.');
+    await Br('Zwei Winter haben sie es versucht. Aber seit dem Brand hängt die Asche über dem Tal. Keine Sonne, kein Korn.');
+    await Br('Und nachts haben sie Stimmen aus dem Brunnen gehört. Zweihundertzwölf. Da sind auch die Letzten gegangen. Seitdem will hier keiner mehr wohnen.');
     await Br('Danke, {Kleiner|Kleine}. Dass du mitgekommen bist. Das hab ich noch keinem gezeigt.');
     await K(S.seal?'Der Orden hat hier gegen die Seuche gekämpft, Brann. Ich glaube das. Ich muss das glauben.':'Ich wünschte, ich hätte es früher gesehen.');
     await Br('Wir reden, wenn du so weit bist.')}
-  await Nar(`Aurelians Befehl bleibt: zwei Grenzgebiete säubern. (${c2n()}/2)`);
+  await Nar(`Aurelians Befehl bleibt: alle drei Grenzgebiete säubern. (${c2n()}/3)`);
   save();
+}
+async function kTafel(){
+  await Nar('Eine verwitterte Tafel des Ordens: „Kessel. Siedlung im Jahr 784 aufgegeben. Keine Sonne, kein Korn.“');
+  await Nar('Darunter hat jemand mit dem Messer geritzt: „Nachts rufen sie aus dem Brunnen. Alle zweihundertzwölf.“');
 }
 async function kesselKiste(){
   S.flags.ksc1=1;sfx('ok');
@@ -1314,12 +1333,19 @@ async function brannStory(){
   S.flags.brannstory=1;
   await Nar('In der Nacht sitzt Brann allein am Fenster des Gasthauses.');
   await Br('Kannst auch nicht schlafen? Setz dich.');
+  if(S.flags.kgrab||S.flags.kessel){
+    // Kael war mit Brann in Kessel und kennt die Geschichte schon
+    await Br('Seit wir in Kessel waren, schlaf ich schlecht. Den Rest kennst du ja.');
+    await K('Der Hehler sagt, du hast ihm dein Siegel verkauft.');
+    await Br('Ja. Am ersten Abend. Ich hab lange für den Orden gekämpft, für Sold. Aber so ein Ding häng ich mir nicht um.');
+  }else{
   await Br('Ich komm aus Kessel. Ein Dorf im Süden. Gibt es nicht mehr.');
   await Br('Ich war acht. Die Ritter kamen mit Siegeln auf der Brust und nannten uns Brut.');
   await Br('Meine Schwester Mira hat mich in den Brunnen gesteckt. Sie selbst hat es nicht mehr geschafft.');
   await K('...Im Süden gab es damals Dämonen. Das weiß jeder.');
   await Br('Ja. Sicher. Das weiß jeder.');
   await Br('Später hab ich für den Orden gekämpft. Für Sold. Und das Siegel hab ich am ersten Abend verkauft.');
+  }
   await Br('Ich will sehen, wen ich erschlag. Das bin ich Mira schuldig.');
   if(S.flags.boot===1)await Br('Das Boot in der Möwenbucht... Der Kutter hat es eingeholt. Hab es im Hafen gehört. Kinder waren drauf, sagen die Fischer.');
   if(S.flags.boot===2)await Br('Das Boot in der Bucht. Du hast geschwiegen. Ich hab es gesehen. Vielleicht bist du noch nicht ganz verloren.');
@@ -1409,10 +1435,10 @@ async function brannReturn(){
   S.flags.brannBack=1;
   // Nur wenn Brann wirklich fort ist: wer ihn noch in der Gruppe hat, bekommt keine Rückkehr-Szene
   if(has('brann'))return;
-  if(S.away&&S.away.brann&&!S.brannM)S.brannM=S.away.brann;if(S.away)delete S.away.brann;
+  if(S.away&&S.away.brann&&!S.brannM){S.brannM=S.away.brann;S.flags.brannOrden=1}if(S.away)delete S.away.brann;
   await Nar('Schritte hinter euch. Eine vertraute Axt schleift über den Marmor.');
   await Br('Dachte mir, dass du hier auftauchst, {Kleiner|Kleine}.');
-  await K('Brann? Du bist gegangen.');
+  await K(S.brannM&&!S.flags.brannOrden?'Brann? Du bist in der Höhle einfach gegangen.':'Brann? Du bist gegangen.');
   await Br('Sold ist Sold. Aber den Alten da vorne wollte ich schon immer mal verprügeln.');
   await Br(S.memo.includes('amulett')?'Für Mira.':'Für Kessel. Für alle, die er Brut genannt hat.');
   if(!has('brann'))joinMember('brann');
@@ -1450,6 +1476,23 @@ async function tarekWeidenau(){
   else{f.tarekB=(f.tarekB||0)+1;await Nar('Kael rennt los. Doch zwischen den Bäumen ist niemand mehr.')}
   save();
 }
+// Warum Tarek gerade in Kessel wartet: Hier hat er mit sechzehn sein Siegel zerschlagen und den ersten Namen aufgeschrieben
+async function tarekWarumKessel(){
+  await Nar('Am Rand des Brunnens liegen goldene Splitter, alt und blind geworden. Jemand hat hier vor Jahren ein Siegel zerschlagen.');
+  if(S.seal){
+    await Nar('Die Schattenklinge spricht weiter. Zwischen all dem Zischen hört Kael zwei Worte ganz klar: „Tarek“. Und „Apfelbaum“.');
+    await K('Tarek? Ist das dein Name? Ich kenne keinen Tarek.');
+    if(has('brann')){
+      await Br('Er sagt, mit sechzehn war er schon mal hier. Als Knappe. Da hat er sein Siegel abgenommen und die Kreuze gesehen.');
+      await Br('Seitdem kommt er jedes Jahr wieder und schreibt die Namen auf. Zweihundertzwölf waren es. Einer muss es ja tun, sagt er.');
+      await K('Du verstehst dieses Zischen?');
+      await Br('Man muss nur zuhören, {Kleiner|Kleine}.');
+    }
+  }else{
+    await say('Tarek','Mit sechzehn hat Magnus mich hierher mitgenommen. Ich habe mein Siegel abgenommen und die Kreuze gesehen. Da habe ich es zerschlagen.');
+    await say('Tarek','Seitdem komme ich jedes Jahr wieder und schreibe die Namen auf. Zweihundertzwölf. Einer muss es ja tun.');
+  }
+}
 async function tarekKessel(){
   const f=S.flags;
   await Nar(S.seal?'Zwischen den verkohlten Mauern wartet die Schattenklinge. Diesmal läuft sie nicht weg.':'Zwischen den verkohlten Mauern wartet der Mann aus Weidenau. Diesmal läuft er nicht weg.');
@@ -1460,11 +1503,13 @@ async function tarekKessel(){
   if(res!=='win')return;
   f.tarek2=1;
   await tSay('Genug... Ich wollte nur sehen, ob du noch denkst. Oder nur noch gehorchst.');
+  await tarekWarumKessel();
   const r=await ask('Die Klinge liegt am Boden. Er wehrt sich nicht.',['Verschonen','Zuschlagen']);
   if(r===0){f.tarekG=(f.tarekG||0)+1;await K('Geh. Bevor ich es mir anders überlege.');await tSay('Danke. Das vergesse ich nicht.');if(!f.tq)await tarekBitte()}
   else{f.tarekB=(f.tarekB||0)+1;await Nar('Kaels Klinge fährt herab. Doch da ist nur Asche. Er ist fort, und an der Mauer klebt Blut.')}
   save();
 }
+async function tarekKind(){await Nar(S.seal?'Ein kleiner Schatten drückt sich hinter die Schattenklinge.':'Ein Kind versteckt sich hinter Tareks Mantel.')}
 async function tarekGarten(){
   const f=S.flags;f.tarek3=1;
   await Nar(S.seal?'Vor dem Versteck der Kinder steht die Schattenklinge. Sie hat das Schwert in den Boden gestoßen.':'Vor dem Versteck der Kinder steht Tarek. Er hat sein Schwert in den Boden gestoßen.');
@@ -1482,9 +1527,15 @@ const tarekHilft=()=>!S.flags.tarekWeg&&((S.flags.tarekG||0)+(typeof tarekRettun
 async function bossMagnus(){
   await Nar('Schwere Schritte auf dem Marmor. Rot und Gold füllen das Portal: die Garde des Königs.');
   await say('Feldherr Magnus','Aurelian am Boden. Und das Siegel... abgelegt. Ich hätte es wissen müssen.');
-  await K('Wer bist du?');
-  await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
-  await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
+  if(S.flags.vaterWahr||S.flags.livHinweis){
+    await K('Magnus. Mein Vater. Aurelian hat gesagt, du seist gefallen.');
+    await say('Feldherr Magnus','Ich habe ihn darum gebeten. Ein toter Held ist ein besserer Vater, als ich es war.');
+    await say('Feldherr Magnus','Zwanzig Jahre habe ich das Siegel getragen. Danach warst du an der Reihe.');
+  }else{
+    await K('Wer bist du?');
+    await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
+    await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
+  }
   if((S.rbSeen||[]).includes(4))await K('...Der rote Mantel. Am Tor der Kathedrale. Das warst du.');
   if(has('wolf'))await wolfMagnus();
   await say('Feldherr Magnus','Ein Ritter des Königs hat keine Kinder. Nur Erben. Ich habe dich zum Orden gegeben, damit du stark wirst.');
@@ -1522,9 +1573,9 @@ async function endingW(){
   await fadeTo(1,700);mode='black';sfx('lvl');await fadeTo(0,10);
   await Nar('Das Licht des Siegels wird kalt und klar. Es brennt sich in Kaels Augen und erlischt nicht mehr.');
   await Nar('Seitdem sieht Kael jeden Menschen, wie er ist. Und jede Nacht die Gesichter von Weidenau.');
-  await Nar('Die neuen Siegel zeigten keine Schatten mehr. Nur Menschen. Der Orden zerbrach daran, und König Severus fand keinen Ritter mehr, der für ihn Dörfer leerte.');
+  await Nar('Die neuen Siegel zeigten keine Schatten mehr. Nur Menschen. Der Orden zerbrach daran.');
+  await Nar('König Severus fand keinen Ritter mehr, der für ihn Dörfer leerte. In einer Nacht ohne Mond floh er über das Meer.');
   await Nar('Die Überlebenden kehrten nach Weidenau zurück. Einige Siedler blieben trotzdem und bauten neben ihnen, nicht an ihrer Stelle.');
-  if(S.flags.maraBrot||S.flags.maraBrief)await Nar('Kael erzählte Mara von Jorin. Sie weinte, und dann gab sie {ihm|ihr} Brot.');
   if(S.flags.cassianTreue===2)await Nar('Cassian trug das erste neue Siegel. Er sagt, es tue weh. Er nimmt es trotzdem nicht ab.');
   if(S.flags.magnus)await Nar(S.flags.magnusW===3?'Magnus bat darum, das zweite zu tragen. Kael gab es ihm, ohne ein Wort.':'Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
   await endeTarek('wandel');
@@ -1544,8 +1595,8 @@ async function endingC(){
   if(has('morla')&&!S.flags.aurelTot)await say('Morla','Und ich sorge dafür, dass er nie wieder ein Siegel schmiedet. Ein kleiner Fluch. Nur ein ganz kleiner.');
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
   await Nar('Die Glocken von Aurenhall schwiegen an diesem Tag.');
+  await Nar('Der Thron war leer. König Severus war geflohen, noch bevor die Nachricht von Magnus die Straßen erreichte.');
   await Nar('Die Siedlerwagen blieben, wo sie waren. Die Überlebenden kehrten nach Weidenau zurück.');
-  if(S.flags.maraBrief)await Nar('Kael hielt Wort und erzählte Mara von Jorin. Den ganzen Abend lang.');
   if(has('brann'))await Nar('Brann ritt nach Süden. Man sagt, in Kessel stehe wieder ein Haus.');
   if(has('sigrun'))await Nar('Sigrun nahm ihren Sold nie an.');
   if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
@@ -1607,8 +1658,8 @@ function goalHTML(){
     else{const st=[];
       if(!f.bericht&&!f.gift1)st.push('Erstatte Aurelian in der Sonnenburg Bericht.');
       if(!f.kessel&&has('brann'))st.push('Begleite Brann nach Kessel, südlich des Grenzwegs.');
-      main=st.length?st[0]:`Säubere zwei Grenzgebiete (${c2n()}/2): Möwenbucht, Bergpass oder Irrmoor.`;
-      if(st.length)side.unshift(`Säubere zwei Grenzgebiete (${c2n()}/2): Möwenbucht, Bergpass oder Irrmoor.`,...st.slice(1))}
+      main=st.length?st[0]:`Säubere die drei Grenzgebiete (${c2n()}/3): Möwenbucht, Bergpass und Irrmoor.`;
+      if(st.length)side.unshift(`Säubere die drei Grenzgebiete (${c2n()}/3): Möwenbucht, Bergpass und Irrmoor.`,...st.slice(1))}
   }
   else if(!f.dorf&&!f.wacht)main='Melde dich beim Wachturm im Südosten des Grenzwegs.';
   else if(!f.dorf&&!f.jost)main='Vertreibe die Räuber des Schwarzen Jost vom Grenzweg.';
@@ -1733,14 +1784,19 @@ async function endingB(){
   await Nar('Das warme Licht verlischt. Und mit ihm die Schatten.');
   const rcC=riss();
   await K('...Kinder.');
+  // Brann ist nur dabei, wenn er nicht schon vorher gegangen ist
+  if(has('brann')){
   await Br('Na endlich.');
   await K('Du... du wusstest es?');
-  await Br('Mein Siegel hab ich am ersten Abend verkauft. Bringt gutes Gold, so ein Ding.');
+  await Br(S.flags.brannstory?'Ich hab dir doch gesagt, dass ich mein Siegel verkauft hab. Am ersten Abend.':'Mein Siegel hab ich am ersten Abend verkauft. Bringt gutes Gold, so ein Ding.');
   await Br('Ich hab jeden einzelnen gesehen. Bauern. Alte. Einen Schäfer. Eine Kräuterfrau.');
   await Br('Du hast nie gefragt, {Kleiner|Kleine}. Sold ist Sold.');
-  S.brannM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='brann')||mkMember('brann',joinLv())));
+  await K('Bleib hier, Brann. Bitte.');
+  await Br('Nein. Der Feldzug ist vorbei, und mein Sold auch. Such dir einen anderen, der dir den Rücken freihält.');
+  S.brannM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='brann')));
   S.party=S.party.filter(m=>m.id!=='brann');
-  await Nar('Brann zuckt die Schultern und geht.');
+  await Nar('Brann schultert seine Axt und steigt allein zum Ausgang hinauf. Er hat die Gruppe verlassen.');toast('Brann hat die Gruppe verlassen');
+  }
   if(has('ivette')){await say('Ivette','Kinder... Es sind Kinder.');await Nar('Ivette nimmt ihr Siegel ab. Ihre Hände zittern.');await say('Ivette','Der Hohepriester hat mich geschickt, damit ich Euch heile. Nicht damit ich das hier sehe.');await say('Ivette','Ich bleibe. Wohin Ihr auch geht.')}
   if(has('sigrun'))await say('Sigrun','Na endlich. Ich dachte schon, du merkst es nie.');
   if(has('morla')){await say('Morla','Na also. Der Haferbrei war nicht umsonst.');await say('Morla','Willkommen auf der anderen Seite, Ritterlein. Hier gibt es kein Siegel. Nur Augen.')}
@@ -1748,6 +1804,9 @@ async function endingB(){
    if(rissRaw()>=RISS_N+3)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
    else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
+  await Nar('Ohne das Siegel kommt noch etwas zurück. Ein Hof. Ein Apfelbaum. Ein roter Mantel, der sich nicht umdreht.');
+  if(has('ivette'))await say('Ivette','Das Novizensiegel... Wir haben es jedem Kind am ersten Tag umgelegt. Es nimmt ihnen das Heimweh, hieß es. Es nimmt ihnen alles.');
+  await K('Ich habe es getragen, seit ich ein Kind war. Es hat mir nicht nur die Augen genommen. Auch alles, was vorher war.');
   await cassianEntscheidet(rcC);
   await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
   await Nar('Am Ausgang wirst du wählen: über die Berge fliehen – oder nach Aurenhall gehen und Aurelian zur Rede stellen.');
@@ -1761,7 +1820,6 @@ async function talkLyraEnd(){
 async function endingB2(){
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
   await Nar('Kael kehrte nie in die Sonnenburg zurück.');
-  await Nar('{Er|Sie} brachte Mara einen Brief und blieb, bis sie ihn zu Ende gelesen hatte.');
   await Nar('Man sagt, in den Bergen lebe {ein Mann|eine Frau}, {der|die} Gräber pflegt und Kindern Holzvögel schnitzt.');
   await Nar('{Er|Sie} trägt kein Siegel mehr.');
   if(has('morla'))await Nar('Morla zog mit in die Berge. Ihr Kessel ist nie leer, und jeder, der an ihre Tür klopft, bekommt Haferbrei.');

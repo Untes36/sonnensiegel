@@ -175,11 +175,12 @@ const battle0_nw=battle;
 battle=async function(ids,o){try{return await battle0_nw(ids,o)}finally{if(S&&S.party)for(const m of S.party)delete m.wolfG}};
 
 /* ---------- Das Angebot des Werwolfs ---------- */
-const NW_ANGEBOT_P=.0025,NW_ANGEBOT_MAX=3;
-const nwAngebotOk=()=>S&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&!S.flags.endB&&S.flags.intro&&S.flags.nacht1&&!S.flags.halbwolf
-  &&(S.flags.wolfNein||0)<NW_ANGEBOT_MAX&&S.flags.wolfAngN!==nachtNr()&&Math.random()<NW_ANGEBOT_P;
+// Zufällige Nacht, aber spätestens nach NW_ANGEBOT_SICHER Schritten im Dunkeln kommt er bestimmt
+const NW_ANGEBOT_P=.012,NW_ANGEBOT_SICHER=70,NW_ANGEBOT_MAX=3;
+const nwAngebotOk=()=>S&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&!S.flags.endB&&S.flags.intro&&(S.flags.nacht1||S.chap>=2)&&!S.flags.halbwolf
+  &&(S.flags.wolfNein||0)<NW_ANGEBOT_MAX&&S.flags.wolfAngN!==nachtNr()&&((S.nwS=(S.nwS||0)+1)>=NW_ANGEBOT_SICHER||Math.random()<NW_ANGEBOT_P);
 async function nwAngebot(){
-  const f=S.flags;f.wolfAngN=nachtNr();const W=t=>say('Werwolf',t),zweit=(f.wolfNein||0)>0;
+  const f=S.flags;f.wolfAngN=nachtNr();S.nwS=0;const W=t=>say('Werwolf',t),zweit=(f.wolfNein||0)>0;
   if(!zweit){
     await Nar('Zwischen den Bäumen leuchten zwei gelbe Augen. Ein Werwolf tritt ins Mondlicht. Er greift nicht an.');
     await W('Ruhig, {Siegelträger|Siegelträgerin}. Ich bin nicht zum Kämpfen gekommen.');

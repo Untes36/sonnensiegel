@@ -218,7 +218,7 @@ async function fqSiegel(){
   const f=S.flags;
   await Nar('Hinter einem Regal steht ein eisenbeschlagener Kasten. Darin liegen Siegel, Dutzende. Jedes trägt einen Zettel: „Zweite Weihe“.');
   await Nar('Ganz unten liegt ein älteres Siegel. Eingraviert: „Magnus. Erste Weihe. Im Jahr vor der Mondlosen.“');
-  await K('Das Siegel meines Vaters. Das erste. Bevor sie es... verändert haben.');
+  await K('Magnus? Der Feldherr des Königs? Er hat ein Siegel getragen... Und wozu braucht ein Siegel eine zweite Weihe?');
   if(S.seal)await addRiss('weihe');
   const r=await ask('Was tut Kael mit dem Siegel?',['Für Nyra mitnehmen','Liegen lassen und den Orden warnen']);
   if(r===1){f.dEnde=1;addRuf('ruf_orden',1);addRuf('kontakt_daemmerung',-1);
@@ -278,7 +278,7 @@ const FQ_ABGABE={
   await Ny('Die Mondlose sammelt die Toten, die keiner beweint. Wir sammeln ihr Glas. Damit jemand an sie denkt.');
   S.items.aether=(S.items.aether||0)+2;toast(gT('2 Äther erhalten'));addRuf('kontakt_daemmerung',1)},
  d2:async()=>{await Ny('Magnus. Erste Weihe. Im Jahr vor der Mondlosen. Weißt du, was das heißt?');
-  await Ny('Vorher zeigten die Siegel nur die Toten. Dann sah dein Vater die Mondlose. Und danach wollte er, dass jeder Feind wie ein Toter aussieht.');
+  await Ny('Vorher zeigten die Siegel nur die Toten. Dann sah Magnus die Mondlose. Und danach wollte er, dass jeder Feind wie ein Toter aussieht.');
   await K('Du lügst.');await Ny('Dann sieh dir dein eigenes Siegel an. Und zähl die Risse.');
   S.gold+=300;toast('300 Gold');addRuf('kontakt_daemmerung',1)}
 };

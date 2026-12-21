@@ -30,7 +30,7 @@ function goalTgt(){
     if(ch2Open()){const sp=SPUR.find(k=>!f[k]);if(sp)return S.map==='garten'?{map:'garten',id:sp,t:'Ziel: Spuren im Kräutergarten suchen'}:{map:'garten',t:'Ziel: Den Nebelwald durchsuchen – ein Garten im Westen'};return{map:'wald',id:'hexe',t:'Ziel: Die Lichtung im Norden des Nebelwalds'}}
     if(!f.bericht&&!f.gift1)return{map:'burg',id:'aurel',t:'Ziel: Aurelian in der Sonnenburg Bericht erstatten'};
     if(!f.kessel&&has('brann'))return{map:'kessel',id:!f.khaus?'khaus':!f.kgrab?'kgrab':!f.kbanner?'kbanner':'kbrunnen',t:'Ziel: Mit Brann nach Kessel – südlich des Grenzwegs'};
-    const r=C2_REG.find(r=>!f[r[0]]);return{map:r[1],id:r[0],t:`Ziel: Zwei Grenzgebiete säubern (${c2n()}/2) – ${r[2]}`};
+    const r=C2_REG.find(r=>!f[r[0]]);return{map:r[1],id:r[0],t:`Ziel: Die drei Grenzgebiete säubern (${c2n()}/3) – ${r[2]}`};
   }
   if(!f.dorf&&!(f.wacht&&f.jost)){
     if(!f.wacht)return{map:'wacht',id:!f.wauftrag?'rudger':!f.wf1?'wf1':!f.wf2?'wf2':!f.wk?'wk':!f.wsignal?'signal':'rudger',t:'Ziel: Meldung beim Wachturm – im Südosten des Grenzwegs'};
@@ -94,6 +94,10 @@ function drawWalk(){
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
     if(e.item){const k=Math.floor(now/250)%2;g.fillStyle='#f4e8c0';g.fillRect(sx+6,sy+9,4,4);g.fillStyle='#fff';g.fillRect(sx+(k?3:11),sy+(k?5:4),1,1);g.fillRect(sx+(k?12:4),sy+(k?3:11),1,1);continue}
     if(e.spot)continue;
+    if(e.lager){// Lager der eingemauerten Bergleute: drei Decken nebeneinander, davor ein kalter Kessel
+      const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(sx+x,sy+y,w,h)};
+      [[-3,'#5a4a3a'],[3,'#4a5046'],[9,'#54424a']].forEach(([y,c])=>{R(-4,y-1,20,7,'#1a1020');R(-3,y,14,5,c);R(-3,y,14,1,'#7a6a58');R(2,y+1,1,4,'#2e2630');R(7,y+1,1,4,'#2e2630');R(11,y+1,4,4,'#a89888');R(11,y+1,4,1,'#3a2c24')});
+      R(-13,8,8,7,'#1a1020');R(-12,9,6,5,'#4a4a56');R(-12,9,6,1,'#7a7a86');continue}
     if(e.trace){g.fillStyle='rgba(30,22,18,.5)';for(const[a,b]of[[3,4],[9,7],[3,10],[9,13]]){g.fillRect(sx+a,sy+b,4,2);g.fillRect(sx+a+1,sy+b-1,2,1)}continue}
     if(e.lantern){g.fillStyle='#3a2414';g.fillRect(sx+7,sy+6,2,10);g.fillStyle='#1a1020';g.fillRect(sx+4,sy,8,8);g.fillStyle=e.lit?(Math.floor(now/300)%2?'#ffe07a':'#ffc040'):'#3a3a44';g.fillRect(sx+5,sy+1,6,6);if(!e.lit){g.fillStyle='#1a1020';g.fillRect(sx+6,sy+2,1,4);g.fillRect(sx+9,sy+3,1,3)}else{g.fillStyle='rgba(255,220,120,.18)';g.fillRect(sx-2,sy-4,20,16)}continue}
     if(e.brazier){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+7,12,9);g.fillStyle='#5a5a66';g.fillRect(sx+3,sy+8,10,3);g.fillStyle='#3a3a44';g.fillRect(sx+5,sy+11,6,4);g.fillStyle='#2a2020';g.fillRect(sx+4,sy+7,8,2);continue}

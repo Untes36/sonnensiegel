@@ -589,6 +589,8 @@ function ents0(){
       {id:'feuer',x:21,y:10,fire:1,talk:campfire},
       !f.hirte&&{id:'hirte',x:12,y:10,look:'hirte',shadow:sl,talk:bossHirte},
       !f.hirte&&!f.tarek1&&{id:'tarek1',x:20,y:15,look:'tarek',shadow:sl,talk:tarekWeidenau},
+      !f.hirte&&!f.tarek1&&{id:'tarek1a',x:21,y:15,look:'kind',shadow:sl,talk:tarekWeidenau},
+      !f.hirte&&!f.tarek1&&{id:'tarek1b',x:20,y:16,look:'kind',shadow:sl,talk:tarekWeidenau},
       f.hirte&&{id:'gesa',x:13,y:4,look:'alter',talk:talkWitwe},
       S.chap>=3&&{id:'dsied',x:9,y:8,look:'siedler',talk:talkDorfSiedler},S.chap>=3&&{id:'dsied2',x:18,y:15,look:'siedlerin',talk:talkDorfSiedler},
       S.chap>=3&&{id:'dfah1',x:5,y:3,emblem:'orden',torn:S.chap>=4},S.chap>=3&&{id:'dfah2',x:16,y:12,emblem:'orden',torn:S.chap>=4},f.hirte&&{id:'em4',x:15,y:3,emblem:'kreis'}].filter(Boolean);
@@ -703,17 +705,18 @@ function ents0(){
       f.wsignal?{id:'signal',x:10,y:1,fire:1,talk:()=>Nar('Das Signalfeuer lodert hoch über dem Grenzweg.')}:{id:'signal',x:10,y:1,brazier:1,talk:lightSignal}].filter(Boolean);
     case 'mine':return[
       {id:'feuer',x:19,y:14,fire:1,talk:campfire},
-      !f.mc1&&{id:'mc1',x:1,y:1,chest:1,talk:()=>chestGear('mc1','runenpanzer')},
-      !f.mc2&&{id:'mc2',x:20,y:9,chest:1,talk:()=>chest('mc2','feder',3)},
+      !f.minc1&&{id:'minc1',x:1,y:1,chest:1,talk:()=>chestGear('minc1','runenpanzer')},
+      !f.minc2&&{id:'minc2',x:20,y:9,chest:1,talk:()=>chest('minc2','feder',3)},
       !f.mc3&&{id:'mc3',x:1,y:12,chest:1,talk:()=>chest('mc3','aether',3)},
       !f.minenwyrm&&{id:'minenwyrm',x:18,y:2,look:'wyrm',talk:bossMinenwyrm}].filter(Boolean);
     case 'grab':return[
       {id:'feuer',x:15,y:16,fire:1,talk:campfire},
-      !f.gc1&&{id:'gc1',x:1,y:1,chest:1,talk:()=>chestGear('gc1','zweihaender')},
-      !f.gc2&&{id:'gc2',x:24,y:1,chest:1,talk:()=>chestGear('gc2','sternenzepter')},
+      !f.grabc1&&{id:'grabc1',x:1,y:1,chest:1,talk:()=>chestGear('grabc1','zweihaender')},
+      !f.grabc2&&{id:'grabc2',x:24,y:1,chest:1,talk:()=>chestGear('grabc2','sternenzepter')},
       !f.gc3&&{id:'gc3',x:1,y:16,chest:1,talk:()=>chest('gc3','trank',6)},
       !f.huegelkoenig&&{id:'huegelkoenig',x:13,y:2,look:'skelett',talk:bossHuegel}].filter(Boolean);
     case 'kessel':return[
+      {id:'ktafel',x:13,y:1,sign:1,talk:kTafel},
       {id:'khaus',x:4,y:8,spot:1,talk:kHaus},
       {id:'kgrab',x:12,y:13,spot:1,talk:kGrab},
       {id:'kdaem',x:17,y:3,emblem:'daemmerung',talk:kDaemmer},
@@ -737,6 +740,8 @@ function ents0(){
       {id:'em3',x:11,y:5,emblem:'kreis'},
       {id:'gs3',x:11,y:6,spot:1,talk:spurVersteck},
       f.hexe&&!f.tarek3&&{id:'tarek3',x:13,y:9,look:'tarek',shadow:sl,talk:tarekGarten},
+      f.hexe&&!f.tarek3&&{id:'tarek3a',x:14,y:9,look:'kind',shadow:sl,talk:tarekKind},
+      f.hexe&&!f.tarek3&&{id:'tarek3b',x:14,y:10,look:'kind',shadow:sl,talk:tarekKind},
       {id:'feuer',x:14,y:13,fire:1,talk:campfire},
       !f.gc1&&{id:'gc1',x:2,y:1,chest:1,talk:()=>chest('gc1','aether',2)},
       !f.gc2&&{id:'gc2',x:21,y:13,chest:1,talk:()=>chest('gc2','tee',3)},

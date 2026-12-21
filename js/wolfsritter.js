@@ -178,7 +178,7 @@ async function talkRagna(){
     await RA('Ich hab ihn mit der Flasche großgezogen. Der Kleinste vom Wurf. Asche ist seine Mutter.');
     await RA('Wolfsritter nehmen nie den Kleinsten. Aber eines Nachts kam der Feldherr selbst in den Zwinger. Er hat sich hingekniet und genau den genommen.');
     await RA('Er hat gesagt: „Der hier bleibt, wenn alle anderen gehen.“ Ein Wolf aus dem Zwinger, verschenkt an ein Kind. Das gab es vorher nie.');
-    if(f.magnus)await K('Magnus. Mein Vater.');
+    if(f.magnus||f.vaterWahr)await K('Magnus. Mein Vater.');
     else{await K('Der Feldherr? Magnus? Warum sollte er mir einen Wolf schenken?');await RA('Frag ihn selbst. Mir hat er es nicht gesagt.')}
   }else{
     await RA('Das sind die Wölfe der Wolfsritter, der Elite des Königs. Jeder Ritter bekommt einen Wolf, und jeder Wolf nur einen Ritter. Ein Leben lang.');
@@ -222,7 +222,7 @@ async function wulfhartSzene(){
   await K('Wer bist du?');
   await WU('Wulfhart, Marschall der Wolfsritter. Und das hier ist Grau. Er ist älter als du.');
   await WU('Der Feldherr hat mich geschickt. Er will dich lebend. Ich will das auch. Komm mit mir, und niemand muss heute bluten.');
-  await K('Was will der Feldherr des Königs von mir?');
+  await K(f.vaterWahr?'Was will mein Vater von mir? Nach all den Jahren?':'Was will der Feldherr des Königs von mir?');
   await WU('Das soll er dir selbst sagen. Ich trage nur Botschaften und Lanzen.');
   if(has('wolf')){await Nar('Grau und Nox sehen sich an. Keiner knurrt.');await WU('Der Kleine von Asche. Er hat ihn gut ausgesucht.')}
   if(has('cassian'))await say('Cassian','Marschall Wulfhart... Ich habe als Junge zugesehen, wie Ihr beim Turnier gewonnen habt.');

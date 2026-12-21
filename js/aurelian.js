@@ -45,6 +45,8 @@ bossAurelian=async function(){
   await say('Aurelian','Kael. {Mein Sohn|Meine Tochter}. Du hast das Siegel abgelegt.');
   await K('Du hast mir gesagt, es zeigt die Wahrheit.');
   await say('Aurelian','Ich habe dich aufgezogen, als niemand es tun wollte. Jede Nacht habe ich gebetet, dass du nie sehen musst, was ich sehe.');
+  await K('Du hast mir das Novizensiegel umgelegt. Es hat mir alles genommen, was vorher war.');
+  await say('Aurelian','Du hast jede Nacht nach deinem Vater geschrien. Mit dem Siegel konntest du schlafen. Ich hielt das für Gnade.');
   if(f.aurelian_schutz)await K('Im Thronsaal hast du dich vor mich gestellt. Ich dachte, das hieße etwas.');
   if(f.aurelian_schutz)await say('Aurelian','Es hieß alles. Es heißt immer noch alles.');
   await saatAurelian();

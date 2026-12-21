@@ -24,7 +24,10 @@ async function tarekNacht(){
   if(S.seal){await K('Ein Schatten, der Menschen gegen Schatten verteidigt? Das Siegel... flackert.');await addRiss('nacht')}
   const r=await ask('Echte Schatten umzingeln das Haus.',['An seiner Seite kämpfen','Zusehen','Die Schattenklinge angreifen'].map((x,i)=>i===2&&!S.seal?'Tarek angreifen':x));
   if(r===0){
-    await K('Rücken an Rücken. Wie früher?');await tSay('Wie früher.');
+    if(S.seal){
+      await K('Rücken an Rücken, Schatten. Nur für diese Nacht.');await tSay('Wie früher, Kael.');
+      await K(rbHat(2)?'Früher? ...Der Junge mit den Äpfeln? Nein. Das kann nicht sein.':'Früher? Ich kenne dich nicht.');
+    }else{await K('Rücken an Rücken. Wie früher?');await tSay('Wie früher.')}
     const res=await mitTarek(['nachtmahr','schatten','schatten'],{boss:1,noFlee:1,intro:'Die Schatten der Nacht greifen an!'});
     if(res!=='win')return;
     f.tarekG=(f.tarekG||0)+1;f.tarekNacht=1;
@@ -67,6 +70,9 @@ async function tarekRede(){
     f.tarekVers=1;
     await K('...Ich höre zu.');
   }
+  await K('Du kennst mich von früher. Warum weiß ich nichts mehr davon?');
+  await Ta('Wegen dem Siegel. Jedes Kind im Orden bekommt am ersten Tag ein Novizensiegel. Es nimmt ihm, was vorher war. Eltern, Freunde, Namen.');
+  await Ta('Wer nichts mehr weiß, läuft nicht nach Hause. Jetzt ist deins ab. Es kommt zurück, Stück für Stück.');
   const fr=[['Erzähl mir vom Apfelbaum',tarekApfel],['Warum hast du dein Siegel zerbrochen?',tarekSiegel],['Was weißt du über meinen Vater?',tarekVater]];
   // Jede Frage nur einmal; was gefragt ist, verschwindet aus der Liste
   let offen=fr.slice();
@@ -98,13 +104,18 @@ async function tarekApfel(){
   await Ta('Das war ich. Sag es keinem.');
 }
 async function tarekSiegel(){
-  await Ta('Mit sechzehn hat Magnus mich zum Gedenktag nach Kessel mitgenommen. Ich trug mein erstes Siegel. In den Ruinen tanzten Schatten.');
-  await Ta('Ich habe es abgenommen, nur um es zu putzen. Und da standen Grabsteine. Zweihundertzwölf. Jeder mit einem Namen.');
+  await Ta('Mit sechzehn hat Magnus mich zum Gedenktag nach Kessel mitgenommen. Ich trug mein erstes Siegel. In den Ruinen standen Schatten, still, als würden sie warten.');
+  await Ta('Ich habe es abgenommen, nur um es zu putzen. Da waren keine Schatten. Da standen Holzkreuze, zweiundzwanzig, und eine alte Frau legte Blumen hin.');
+  await Ta('Für mehr Kreuze hatte das Holz nicht gereicht. Aber sie wusste alle Namen. Zweihundertzwölf. Ich habe sie aufgeschrieben, bis es dunkel war. So hat mein Notizbuch angefangen.');
   await Ta('Ich habe das Siegel mit einem Stein zerschlagen, gleich dort, am Brunnen. Die Splitter trage ich noch. Damit ich nie vergesse, wie leicht man blind wird.');
   if(S.memo.includes('banner'))await K('Zweihundertzwölf. Das steht auf dem Banner, das ich in Kessel gefunden habe.');
   if(has('brann'))await Br('Einer davon war Mira. Meine Schwester.');
 }
 async function tarekVater(){
+  S.flags.vaterWahr=1;
+  await K('Man hat mir gesagt, er sei gefallen.');
+  await Ta('Er lebt, Kael. Dein Vater ist Magnus, der Feldherr des Königs.');
+  await K('Magnus... Aurelian hat mich mein Leben lang belogen.');
   await Ta('Magnus ist kein Ungeheuer. Das macht es schlimmer. Er glaubt an das Licht. Jeden Tag.');
   await Ta('Er hat dich zum Orden gegeben, weil er dachte, das Siegel schützt dich. Vor der Welt. Vor ihm selbst.');
   await Ta('Als ich mein Siegel zerbrochen habe, hätte er mich hängen lassen müssen. Er hat mich nur fortgejagt. Das war seine Art, jemanden zu lieben.');

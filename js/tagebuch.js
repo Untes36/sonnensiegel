@@ -8,12 +8,12 @@
 const tbStufe=()=>!S.seal?3:riss()>=13?2:riss()>=6?1:0;
 const TB=[
  {k:'aufbruch',w:f=>f.intro||f.koenig,n:'Der Auftrag',t:[
-  'Heute hat mir Hohepriester Aurelian das Sonnensiegel angelegt. Es ist warm wie eine Hand auf der Brust. Durch das Siegel sehe ich die Schatten, wie sie wirklich sind. Ich werde die Grenzlande reinigen.',
+  'Heute hat Hohepriester Aurelian mein altes Novizensiegel zum Sonnensiegel geweiht. Es ist warm wie eine Hand auf der Brust. Durch das Siegel sehe ich die Schatten, wie sie wirklich sind. Ich werde die Grenzlande reinigen.',
   'Aurelian hat mir das Sonnensiegel angelegt. Er sagt, es zeigt die Wahrheit. Ich schreibe das auf, damit ich es nicht vergesse.',
   'Ich schreibe diesen ersten Eintrag spät. Aurelian hat mir das Siegel angelegt und gesagt, es zeige die Wahrheit. Damals habe ich ihm geglaubt.'],
   r:'Warm wie eine Hand. Wessen Hand?'},
  {k:'koenig',w:f=>f.koenig,n:'Der Sonnenkönig',t:[
-  'König Severus hat mit mir gesprochen. Er sagt, mein Vater habe das Siegel auch getragen. Ich wusste nicht, dass mein Vater ein Ritter war. Ich bin stolz.',
+  'König Severus hat mit mir gesprochen. Mein Vater hat das Siegel auch getragen, bevor er gefallen ist. Das hatte mir nie jemand gesagt. Ich bin stolz.',
   'König Severus sagt, mein Vater habe das Siegel getragen. Er lächelte dabei, als wüsste er mehr. Ich habe nicht gefragt.',
   'Severus sprach von meinem Vater wie von einem Werkzeug, das gut funktioniert hat. Warum fällt mir das erst jetzt auf?'],
   r:'Er hat nicht gesagt, mein Vater war tapfer. Er meinte: nützlich.'},
@@ -38,8 +38,8 @@ const TB=[
   'Ich habe Aurelian Bericht erstattet. Er wollte nur wissen, ob die Felder jetzt frei sind. Nicht, wer dort gestorben ist.'],
   r:'Werkzeug. Ich habe es als Lob verstanden.'},
  {k:'tarek',w:f=>f.tarek2,n:'Der Siegelbrecher',t:[
-  'Ein Siegelbrecher namens Tarek sagt, wir hätten als Kinder zusammen Äpfel gestohlen. Ich erinnere mich nicht. Lügner haben gute Geschichten.',
-  'Tarek sagt, wir hätten als Kinder Äpfel gestohlen. Ich erinnere mich nicht. Aber als er es sagte, roch ich Äpfel.',
+  'In Kessel hat eine Schattenklinge auf mich gewartet. Sie nennt sich Tarek und redet von einem Apfelbaum. Schatten haben gute Geschichten.',
+  'Die Schattenklinge nennt sich Tarek. Sie sprach von einem Apfelbaum. Ich erinnere mich an keinen. Aber als sie es sagte, roch ich Äpfel.',
   'Tarek kennt mich. Von früher, von einem Hof hinter einer Kaserne. Warum habe ich das vergessen?'],
   r:'Die Äpfel waren sauer. Er hat trotzdem gelacht.'},
  {k:'kessel',w:f=>f.kessel,n:'Kessel',t:[
@@ -47,8 +47,8 @@ const TB=[
   'In Kessel hing ein Ordensbanner zwischen verkohlten Balken. Schatten hissen keine Banner. Brann hat nichts gesagt. Das war schlimmer als jedes Wort.',
   'Kessel war kein Sieg. Kessel war ein Dorf. Brann war acht. Ich hätte ihn fragen sollen, wie seine Schwester hieß, statt auf das Siegel zu schauen.'],
   r:'Mira. Sie hieß Mira.'},
- {k:'grenze',w:()=>c2n()>=2,n:'Die Grenzgebiete',t:[
-  'Zwei Grenzgebiete gesäubert. Die Schatten fliehen über Meer und Berge. Wir sind schneller.',
+ {k:'grenze',w:()=>c2n()>=C2_ALLE,n:'Die Grenzgebiete',t:[
+  'Die drei Grenzgebiete sind gesäubert. Die Schatten fliehen über Meer und Berge. Wir sind schneller.',
   'Die Schatten fliehen über das Meer, über den Pass, durch das Moor. Fliehende Schatten. Warum fliehen sie, wenn sie Dämonen sind?',
   'Hauke, Gunnar, Bertold. Sie alle haben andere in Sicherheit gebracht, bevor wir sie erreicht haben. Das tun keine Dämonen. Das tun Helden.'],
   r:'Ihre Namen habe ich erst nach den Kämpfen erfahren.'},
@@ -84,7 +84,7 @@ const TB=[
  {k:'rb2',w:()=>rbHat(2),n:'Erinnerung · Saure Äpfel',t:['Ein Junge mit Sommersprossen und ich haben Äpfel gestohlen. Der Mann im roten Mantel hat nur ihn bestraft. „Ein Erbe wird nicht geschlagen.“ Ich habe mich damals geschämt. Ich schäme mich heute noch.'],
   wahr:'Ich habe gesagt, dass es meine Idee war. Es hat nichts geändert. Aber der Junge hat mich danach angegrinst.'},
  {k:'rb3',w:()=>rbHat(3),n:'Erinnerung · Durch das Siegel',t:['Der Mann ließ mich durch sein Siegel sehen. Die Wäscherin und der Junge wurden zu Schatten mit roten Augen. Ich habe geschrien. Er hat gesagt: „Gewöhn dich daran.“ Ich habe mich daran gewöhnt.']},
- {k:'rb4',w:()=>rbHat(4),n:'Erinnerung · Das Tor',t:['Die letzte Nacht auf dem Hof. Der Mann hat mich zum Tor gebracht, wo Aurelian wartete. Er hat sich nicht umgedreht. Später hat man mir erzählt, Aurelian habe mich auf einem Schlachtfeld gefunden.']}
+ {k:'rb4',w:()=>rbHat(4),n:'Erinnerung · Das Tor',t:['Die letzte Nacht auf dem Hof. Der Mann hat mich zum Tor gebracht, wo Aurelian wartete. Er hat sich nicht umgedreht. Aurelian hat mir ein kleines Siegel umgelegt, und am nächsten Morgen war alles weg. Man hat mir erzählt, er habe mich auf einem Schlachtfeld gefunden.']}
 ];
 function tbCheck(){
   if(!S||!S.flags)return 0;S.tb=S.tb||{};let n=0;
@@ -170,6 +170,7 @@ function rbGoal(){
   return{map:'rueck',id:'rbm',t};
 }
 async function rbFrage(n){
+  if(riss()>0&&!(S.rbSeen||[]).length)await Nar('Seit das Siegel Risse hat, kommen nachts Bilder zurück. Von einer Zeit, an die sich Kael nie erinnern konnte.');
   const r=await ask('Kael starrt in die Flammen. Ein Bild drängt nach oben, alt und verschwommen.',['Sich erinnern','Nicht jetzt']);
   if(r!==0)return;
   S.rbRet={map:S.map,x:S.x,y:S.y,dir:S.dir};S.rb=n;S.rbF={};BGM='kloster';
@@ -262,6 +263,8 @@ async function rb4Mann(){
   const r=await ask('Der Mann im roten Mantel dreht sich zum Hof.',['Ihm nachrufen','Aurelians Hand nehmen']);
   if(r===0){await K('Bitte! Lass mich nicht hier!');await Nar('Der Mann bleibt einen Herzschlag lang stehen. Dann geht er weiter.')}
   else await Nar('Kael nimmt die Hand. Sie ist kalt. Der rote Mantel verschwindet in der Dunkelheit.');
+  await say('Aurelian','Das hier ist dein Novizensiegel. Leg es nie ab. Es nimmt dir das Heimweh.');
+  await Nar('Das kleine Siegel ist warm. Der Hof, der Baum, der Mann am Tor: Schon am nächsten Morgen wird Kael nichts mehr davon wissen.');
   await say('Aurelian','Gut. Und wenn dich jemand fragt: Ich habe dich auf einem Schlachtfeld gefunden. Das Licht hat dich mir gezeigt.');
   await rbEnde();
 }
