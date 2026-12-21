@@ -80,7 +80,8 @@ function drawWalk(){
     const ch=tileAt(m,x,y);
     g.drawImage(tileImg(ch,ch==='~'||ch==='w'||ch==='p'?wv:(x*7+y*13)%3),x*T-ox,y*T-oy);
   }
-  const list=ents().map(e=>({...e,py:e.y*T}));
+  ortTick();
+  const list=ents().map(e=>({...e,py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
   for(const e of list){
@@ -90,7 +91,8 @@ function drawWalk(){
       fig({...(S.rb?rbLook():lookOf(S.party[0])),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1});
       continue;
     }
-    const sx=e.x*T-ox,sy=e.y*T-oy;
+    const sx=Math.round(e.x*T-ox+(e.wx||0)),sy=Math.round(e.y*T-oy+(e.wy||0));
+    if(e.prop){ortProp(e,sx,sy);continue}
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
     if(e.item){const k=Math.floor(now/250)%2;g.fillStyle='#f4e8c0';g.fillRect(sx+6,sy+9,4,4);g.fillStyle='#fff';g.fillRect(sx+(k?3:11),sy+(k?5:4),1,1);g.fillRect(sx+(k?12:4),sy+(k?3:11),1,1);continue}
     if(e.spot)continue;
@@ -133,13 +135,13 @@ function drawWalk(){
     if(e.fire){const k=Math.floor(now/120)%3;g.fillStyle='#5b3a22';g.fillRect(sx+3,sy+12,10,2);g.fillStyle='#ff8a2a';g.fillRect(sx+5,sy+6+k,6,6-k);g.fillStyle='#ffe07a';g.fillRect(sx+7,sy+9,2,3);continue}
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];
     // Figuren drehen sich zu Kael, wenn er nah ist
-    const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog;
-    const side=near&&Math.abs(dx)>Math.abs(dy),back=near&&!side&&dy<0;
+    const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog&&!e.geh;
+    const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,schritt=e.geh?[1,0,2,0][Math.floor(now/110)%4]:0;
     const ph=(e.x*131+e.y*71)%3000;
     gshadow(sx,sy);
-    if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T,e.y*T-8);else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&dx>0})}
+    if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T,e.y*T-8);else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
     if(lk.mon){fig({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1});continue}
-    fig({...lk,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8+(lk.dog?0:((now+ph)%1400<700?0:0)),1,{shadow:sh,side,back,flip:side&&dx>0});
+    fig({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts});
   }
   // Schilder über Händlern, Schmiede, Gasthaus usw.
   for(const e of list){const k=!e.player&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;

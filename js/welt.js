@@ -636,7 +636,6 @@ function ents0(){
       {id:'clara',x:10,y:5,look:'nonne',talk:talkNovizin},
       {id:'ute',x:7,y:13,look:'baeuerin',talk:talkWaescherin},
       predigerDa()&&{id:'praed',x:2,y:9,look:'praediger',talk:talkPrediger},
-      {id:'pem',x:24,y:3,emblem:'orden',torn:S.chap>=4&&!!f.route},
       {id:'markt',x:19,y:9,look:'haendlerin',talk:talkMarktfrau},
       {id:'s1',x:7,y:9,look:'siedler',talk:talkSiedler},
       {id:'s2',x:20,y:10,look:'siedlerin',talk:talkSiedlerin},
@@ -708,13 +707,13 @@ function ents0(){
       !f.minc1&&{id:'minc1',x:1,y:1,chest:1,talk:()=>chestGear('minc1','runenpanzer')},
       !f.minc2&&{id:'minc2',x:20,y:9,chest:1,talk:()=>chest('minc2','feder',3)},
       !f.mc3&&{id:'mc3',x:1,y:12,chest:1,talk:()=>chest('mc3','aether',3)},
-      !f.minenwyrm&&{id:'minenwyrm',x:18,y:2,look:'wyrm',talk:bossMinenwyrm}].filter(Boolean);
+      !f.minenwyrm&&{id:'minenwyrm',x:18,y:2,look:'minenwyrm',talk:bossMinenwyrm}].filter(Boolean);
     case 'grab':return[
       {id:'feuer',x:15,y:16,fire:1,talk:campfire},
       !f.grabc1&&{id:'grabc1',x:1,y:1,chest:1,talk:()=>chestGear('grabc1','zweihaender')},
       !f.grabc2&&{id:'grabc2',x:24,y:1,chest:1,talk:()=>chestGear('grabc2','sternenzepter')},
       !f.gc3&&{id:'gc3',x:1,y:16,chest:1,talk:()=>chest('gc3','trank',6)},
-      !f.huegelkoenig&&{id:'huegelkoenig',x:13,y:2,look:'skelett',talk:bossHuegel}].filter(Boolean);
+      !f.huegelkoenig&&{id:'huegelkoenig',x:13,y:2,look:'huegelk',talk:bossHuegel}].filter(Boolean);
     case 'kessel':return[
       {id:'ktafel',x:13,y:1,sign:1,talk:kTafel},
       {id:'khaus',x:4,y:8,spot:1,talk:kHaus},
@@ -758,10 +757,10 @@ function ents0(){
       !f.af2&&{id:'af2',x:17,y:6,look:'skelett',foe:['skelett','tinte'],flag:'af2'},
       !f.af3&&{id:'af3',x:8,y:8,look:'tinte',foe:['tinte','tinte','flatter'],flag:'af3'}].filter(Boolean);
     case 'thron':return[
-      {id:'severus',x:9,y:2,look:'severus',talk:talkSeverusThron},
+      {id:'severus',x:9,y:2,wx:8,look:'severus',talk:talkSeverusThron},{id:'severus_r',x:10,y:2,spot:1,talk:talkSeverusThron},
       {id:'pw1',x:7,y:5,look:'koenigsritter',talk:()=>say('Königlicher Ritter','Haltung, Ritter. Ihr steht vor dem Sonnenkönig.')},
       {id:'pw2',x:12,y:5,look:'koenigsritter',talk:()=>say('Königlicher Ritter',S.chap>=4?'Man sagt, in den Grenzlanden reißen sie die Sonnenfahnen herunter.':'Seine Majestät hat heute gute Laune. Das ist selten.')},
-      {id:'tem1',x:5,y:0,emblem:'orden'},{id:'tem2',x:14,y:0,emblem:'orden'}].filter(Boolean);
+      {id:'tem1',x:5,y:14,emblem:'orden'},{id:'tem2',x:14,y:14,emblem:'orden'}].filter(Boolean);
     case 'dom':return[
       !f.dch1&&{id:'dch1',x:1,y:1,chest:1,talk:()=>chest('dch1','feder',3)},
       !f.dch2&&{id:'dch2',x:20,y:1,chest:1,talk:()=>chest('dch2','aether',3)},
@@ -819,8 +818,10 @@ async function onStep(){
 }
 const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','pass','moor','stadt','burg','kloster']);
 const DAYN=400;
-function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;const c=(S.clk||0)%DAYN;if(c<190)return 0;if(c<210)return (c-190)/20*.62;if(c<390)return .62;return (DAYN-c)/10*.62}
-const isNight=()=>{if(!S)return false;const c=(S.clk||0)%DAYN;return c>=200&&c<395};
+// In Kessel ist immer Nacht, egal wie spät es anderswo ist
+const IMMER_NACHT=new Set(['kessel']);
+function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;if(IMMER_NACHT.has(S.map))return .62;const c=(S.clk||0)%DAYN;if(c<190)return 0;if(c<210)return (c-190)/20*.62;if(c<390)return .62;return (DAYN-c)/10*.62}
+const isNight=()=>{if(!S)return false;if(IMMER_NACHT.has(S.map))return true;const c=(S.clk||0)%DAYN;return c>=200&&c<395};
 const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
 // Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2
 // Je mehr Kontakt zur Dämmerung, desto öfter rufen ihre Leute die Reiter
