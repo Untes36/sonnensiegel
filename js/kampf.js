@@ -16,10 +16,18 @@ const HUMAN_BOSS_S=1.5;// Menschen als Bosse nicht riesig (David)
 const BOSS_NORMAL=[1.7,1.25];
 function chapBoost(d){if(!S||ESC||S.map==='turm'||d.noEsc)return[1,1];const r=S.chap<=2?(d.boss?[1.2,1.1]:[1.3,1.15]):(d.boss?[1.15,1.08]:[1.25,1.12]);
   if(d.boss&&(S.diff??1)>=1){r[0]*=BOSS_NORMAL[0];r[1]*=BOSS_NORMAL[1]}return r}
+// Mindeststufe je Gebiet (David: auf Mittel mit Stufe 12 durchgespielt, viel zu leicht).
+// Liegt die Gruppe darunter, werden die Gegner ab Mittel pro fehlender Stufe zäher und stärker.
+const SOLL_LV={feld:2,wacht:3,dorf:4,kessel:6,bucht:7,pass:8,moor:8,mine:12,wald:9,garten:9,kloster:8,archiv:11,kerker:11,grab:16,klamm:13,hoehle:15,stadt:10,burg:10,thron:16,dom:20};
+const SOLL_CH=[0,0,7,12,16],SOLL_ROUTE=18,SOLL_DOM=20,SOLL_MAX=12;
+// Erfahrung wächst mit der Stufe der Gegner, damit man die Mindeststufen auch erreichen kann
+const XP_LV=.05;
+function sollLv(){if(!S||ESC||S.map==='turm')return 0;if(S.flags.route)return S.map==='dom'?SOLL_DOM:SOLL_ROUTE;return Math.max(SOLL_LV[S.map]||0,SOLL_CH[S.chap]||0)}
+function unterStufe(){const d=S&&S.diff!=null?S.diff:1;if(d<1)return[1,1];const gap=Math.max(0,Math.min(SOLL_MAX,sollLv()-avgLv()));const k=d>=2?1.3:1;return[1+.07*gap*k,1+.045*gap*k]}
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,S.party.reduce((a,m)=>a+m.lv,0)/S.party.length/24)):1),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]);
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,((S.diff??1)>=1?Math.max(avgLv(),sollLv()):avgLv())/24)):1),us=unterStufe(),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*us[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]*us[1]);
   const pp=pos[i]||[[30,62],[118,18],[118,22],[104,116]][i%4];return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pp[0],y:pp[1],s:d.sz||(d.boss&&(d.human||d.person)?HUMAN_BOSS_S:d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 // Stufe der Gegner für die Kampfleiste: Gebietsstufe, je nach Stärke im Gebiet etwas darüber oder darunter.
@@ -39,6 +47,7 @@ function enLv(id){
   else if(ESC)lv=al+rel(25);
   else if(S.flags.route&&S.map!=='dom')lv=15+rel(70);
   else{const m=MAPS[S.map];lv=(m&&m.lv||al)+(d.boss?3:rel(medXp(S.map)))}
+  if(df>=0&&!ARENA_LV&&S.map!=='turm')lv=Math.max(lv,Math.round(sollLv()*(d.boss?1:.85)));
   return Math.max(1,Math.min(99,lv+q*6+df));
 }
 // Bis zu vier Helden kämpfen
@@ -853,7 +862,7 @@ async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
   const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
-  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp,0)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1));
+  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp*(1+XP_LV*Math.max(0,(e.lv||1)-1)),0)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1));
   if(B.night)S.nw=(S.nw||0)+1;
   S.kills=S.kills||{};for(const e of B.en)S.kills[e.id]=(S.kills[e.id]||0)+1;
   S.bw=(S.bw||0)+1;

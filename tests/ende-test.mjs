@@ -146,9 +146,20 @@ async function nacht() {
   await ctx.close();
 }
 
+// Schwierigkeit: Gegnerwerte in der Kathedrale mit Stufe 12 und Stufe 20, je Schwierigkeit
+async function staerke() {
+  const f = { name: 'schwierigkeit', lang: 'de' }; log('Start', f.name);
+  const { ctx, page } = await seite(f);
+  const t = await ev(page, `(()=>{S.flags.route=1;S.flags.endB=1;S.chap=4;S.map='dom';const z=[];for(const lv of [12,20])for(const d of [0,1,2]){S.diff=d;for(const m of S.party)m.lv=lv;const r=mkEnemy('ritter',0,1),g=mkEnemy('magnus',0,1);z.push({lv,d,ritterLP:r.hp,ritterAng:r.st.atk,ritterStufe:r.lv,magnusLP:g.hp,magnusAng:g.st.atk})}
+    S.flags.route=0;S.flags.endB=0;S.chap=1;S.map='feld';S.diff=1;for(const m of S.party)m.lv=1;const e=mkEnemy('laeufer',0,1);z.push({lv:1,d:1,feld_laeuferLP:e.hp});return JSON.stringify(z)})()`);
+  ergebnisse.push({ name: f.name, ok: true, ende: '—', abw: [], texte: JSON.parse(t).map(x => JSON.stringify(x)) });
+  log('Ende', f.name, t);
+  await ctx.close();
+}
 const nur = ARG.nur ? String(ARG.nur).split(',') : null;
 const jobs = [];
 if (!nur || nur.includes(NACHT.name)) jobs.push(nacht());
+if (!nur || nur.includes('schwierigkeit')) jobs.push(staerke());
 for (const f of FAELLE) if (!nur || nur.includes(f.name)) jobs.push(fall(f));
 await Promise.all(jobs);
 const md = ['# Test: Weg zum Ende', ''];
