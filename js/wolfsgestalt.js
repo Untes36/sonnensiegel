@@ -20,17 +20,24 @@ function wgSchweif(A,f,pose,wag){
 // Spitze Ohren über dem Haar oder Helm
 function wgOhren(A,f){const d=adj(f,.66),l=adj(f,1.3);for(const[x,c]of[[14,d],[7,f]]){A(x,-4,5,4,c,1);A(x+1,-6,3,2,c);A(x+1,-8,2,2,c);A(x+1,-9,1,1,l);A(x+2,-5,1,4,'#d88a8a');A(x+1,-8,1,4,l)}}
 // Klauen statt Schwert: Pranke an der vorderen Hand, dazu Pfoten
+// (Pixel mit s=2 bekommen in fig() keinen dunklen Rand, so bleiben die Krallen fein.)
+const WG_KRALLE={ // je Kralle: Pixel [dx, dy] ab der Handmitte, von der Wurzel zur Spitze
+  tief:[[[-2,1],[-2,2],[-2,3],[-3,4]],[[0,2],[0,3],[-1,4],[-1,5]],[[2,1],[2,2],[2,3],[1,4]]],
+  vor:[[[-2,-1],[-3,-2],[-4,-2],[-5,-2],[-6,-1]],[[-2,0],[-3,0],[-4,0],[-5,0],[-6,0],[-7,1]],[[-2,1],[-3,2],[-4,2],[-5,2],[-6,3]]],
+  hoch:[[[-2,-1],[-2,-2],[-2,-3],[-3,-4]],[[0,-2],[0,-3],[-1,-4],[-1,-5]],[[2,-1],[2,-2],[2,-3],[1,-4]]]
+};
 function wgKlauen(A,f,pose){
-  const H=(POSE[pose]||{}).h,l=adj(f,1.3),K='#fffaf0',k2='#d8d0c0',[x,y]=H||[3,19];
-  const lang=pose==='strike',hoch=['cast','victory','guard','wind'].includes(pose);
-  A(x-2,y-2,5,5,f,1);A(x-2,y-2,2,1,l);
-  for(let j=0;j<3;j++){
-    if(lang){const Y=y-3+j*3;A(x-6,Y+1,4,2,k2);A(x-8,Y+1,6,1,K);A(x-10,Y+2,3,1,K)}
-    else if(hoch){const X=x-3+j*2+(j>1?1:0);A(X,y-6,1,4,K);A(X-1,y-7,1,2,K);A(X+1,y-4,1,2,k2)}
-    else{const X=x-2+j*2;A(X,y+3,1,2,k2);A(X-1,y+3,1,3,K);A(X-2,y+5,1,2,K)}
-  }
-  const L=pose==='kneel'?null:(LEGS[pose==='run'?'run0':pose==='hurt'?'wind':pose]||LEGS.idle)[1];
-  if(L&&pose!=='run'){A(L[4]-1,29,6,3,f,1);for(let j=0;j<3;j++)A(L[4]-2+j*2,31,1,1,K)}
+  const H=(POSE[pose]||{}).h,d=adj(f,.78),l=adj(f,1.3),[x,y]=H||[3,19];
+  const art=pose==='strike'?'vor':['cast','victory','guard','wind'].includes(pose)?'hoch':'tief';
+  // schmale Pranke mit Fellbüscheln am Handgelenk
+  A(x-1,y-1,3,3,f);A(x-1,y-1,2,1,l);A(x+1,y+1,1,1,d);
+  if(art==='vor'){A(x+2,y-1,2,3,f);A(x+4,y-1,1,1,l);A(x+4,y+1,1,1,d)}
+  else if(art==='hoch'){A(x-1,y+2,3,1,f);A(x,y+3,1,1,d);A(x+2,y+2,1,1,d)}
+  else{A(x+2,y-2,1,3,f);A(x+3,y-2,1,2,l);A(x+3,y,1,1,d)}
+  for(const k of WG_KRALLE[art])k.forEach(([a,b],i)=>A(x+a,y+b,1,1,i===0?'#b8a888':i<k.length-1?'#efe6d2':'#ffffff',2));
+  // Pfote: Fell über dem Fuß, drei kleine Krallen
+  const L=pose==='kneel'||pose==='run'?null:(LEGS[pose==='hurt'?'wind':pose]||LEGS.idle)[1];
+  if(L){A(L[4],29,4,2,f);A(L[4]+1,29,2,1,l);A(L[4]-1,30,5,1,f);A(L[4]-1,31,5,1,d);for(let j=0;j<3;j++)A(L[4]-1+j*2,31,1,1,'#efe6d2',2)}
 }
 // Im Kampf: kein Schwert, dafür Klauen; der Schweif wedelt
 {const alt=lookOf;lookOf=function(m){const l=alt(m);if(!l.wolfX||!m||m.id!=='kael')return l;

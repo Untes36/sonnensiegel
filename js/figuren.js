@@ -910,7 +910,7 @@ function fig(o,x,y,s,opt={}){
     const a0=opt.alpha!=null?opt.alpha:1;
     c2.globalAlpha=a0*(.2+.09*Math.sin(now/240+x*.07));c2.drawImage(glowC,Math.round(x-pd*s),Math.round(y-top*s));c2.globalAlpha=a0;
   }
-  for(const p of P){c2.fillStyle=oc(p[4]);R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}
+  for(const p of P){if(p[5]===2)continue;c2.fillStyle=oc(p[4]);R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}
   if(sh&&!o.dog){c2.fillStyle='#07020d';for(const h of horns){R(h[0]-1,h[1],h[2]+2,h[3]);R(h[0],h[1]-1,h[2],h[3]+2)}}
   let seal=null;
   for(const p of P){
