@@ -1630,6 +1630,7 @@ function goalHTML(){
     if(!has('sigrun'))side.push('Sigrun wartet vielleicht noch in Aurenhall.');
   }
   if(f.tq===1&&!f.endB)side.push('Tareks Bitte: Drei Heiltränke zur Familie am Bootshaus in der Möwenbucht bringen.');
+  if(typeof fqSide==='function')side.push(...fqSide());
   for(const id in PQ)if(S.pq&&S.pq[id]===1)side.push(`Begleiterquest „${PQ[id].t}“: ${PQ[id].where}.`+(has(id)?'':` ${PQN[id]} muss in der Gruppe sein.`));
   return `<h3>Hauptziel</h3><p>${esc(gT(main))}</p>`+(side.length?`<h3>Nebenziele</h3>`+side.map(x=>`<p>• ${esc(gT(x))}</p>`).join(''):'');
 }

@@ -328,6 +328,7 @@ function extraEnts(){
   if(typeof seranaEnts==='function')a.push(...seranaEnts());
   if(typeof endeEnts==='function')a.push(...endeEnts());
   if(typeof mutterEnts==='function')a.push(...mutterEnts());
+  if(typeof fraktionEnts==='function')a.push(...fraktionEnts());
   return a;
 }
 
