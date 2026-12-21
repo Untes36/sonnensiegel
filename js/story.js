@@ -562,7 +562,7 @@ async function bossStein(){
   if(has('brann'))await Br('Das war mal ein echtes Monster. Fühlt sich gut an, oder?');
 }
 async function campfire(){
-  const out=OUTDOOR.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Weitergehen');
+  const out=OUTDOOR.has(S.map)&&!IMMER_NACHT.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Weitergehen');
   const r=await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts);
   if(r<0||r===opts.length-1)return;
   if(r===1){const c=(S.clk||0)%DAYN,base=(S.clk||0)-c;S.clk=isNight()?base+DAYN:base+245}
