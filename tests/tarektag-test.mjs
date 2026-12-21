@@ -234,7 +234,9 @@ const ENDE = [
     wahl: [['hand is held out', 1], ['mouth of the cave', 0]], soll: { ende: 'wahrheit' } },
   { name: 'licht-gut-en', lang: 'en', fl: { ...TT_GUT, tarek1: 1, tarekG: 1 },
     wahl: [['mouth of the cave', 1], ['hand is held out', 0], ['What does Kael ask', 3], ['brushes the dust', 1], ['new Sunseal', 1]], soll: { ende: 'licht', aurelGehorsam: 1 } },
-  { name: 'licht-schlecht-de', lang: 'de', klassisch: 1, fl: { ...TT_SCHLECHT, tarek1: 1, tarekG: 0 }, wahl: [], soll: { ende: 'licht' } },
+  { name: 'licht-schlecht-de', lang: 'de', klassisch: 1, fl: { ...TT_SCHLECHT, tarek1: 1, tarekG: 0 }, wahl: [], soll: { ende: 'licht', lichtWeg: 1, zuSpaet: 1 } },
+  { name: 'licht-siegel-gehorchen-de', lang: 'de', klassisch: 1, fl: { ...TT_GUT, tarek1: 1, tarekG: 1 }, wahl: [['neue Siegel hin', 1]], soll: { ende: 'licht', lichtWeg: 1, aurelGehorsam: 1, zuSpaet: undefined } },
+  { name: 'licht-siegel-kampf-en', lang: 'en', klassisch: 1, risse: 20, fl: { ...TT_GUT, aurelian_schutz: true, tarek1: 1, tarekG: 1 }, wahl: [['Kael can take it off now', 1], ['holds out the new seal', 0]], soll: { ende: 'licht', lichtWeg: 1, zuSpaet: 1, aurelTot: true, wut: true } },
 ];
 async function ende(f) {
   log('Start', f.name);
@@ -242,17 +244,18 @@ async function ende(f) {
   await ev(page, VOR_ENDE);
   await ev(page, PH);
   await ev(page, `Object.assign(S.flags,{ruf_orden:0,ruf_kreis:0,kontakt_daemmerung:0,bund:''},${JSON.stringify(f.fl)});S.memo.push(...${JSON.stringify(f.memo || [])});0`);
-  if (f.klassisch) await ev(page, "S.flags.final=0;S.flags.endB=0;S.seal=true;S.chap=4;S.riss=S.riss.slice(0,10);__R.vorgabe=[];run(finale);0");
+  if (f.klassisch) await ev(page, `S.flags.final=0;S.flags.endB=0;S.flags.route=0;S.flags.aurelBoss=0;S.seal=true;S.chap=4;S.riss=S.riss.slice(0,${f.risse || 10});__R.vorgabe=${JSON.stringify(f.wahl)};run(finale);0`);
   else await ev(page, `__R.vorgabe=${JSON.stringify(f.wahl)};run(hoehleExit);0`);
   const t0 = Date.now(); let fertig = ''; let shot = false;
   while (Date.now() - t0 < 12 * 60000) {
     const r = await ev(page, '__bot()').catch(() => 'fehler');
     if (!shot && await ev(page, "!!B&&B.en.some(e=>e.id==='aurelian'&&e.wut)").catch(() => false)) { await sleep(1200); await page.screenshot({ path: path.join(OUT, `tag-${f.name}-aurelian2.png`) }); shot = true; }
     if (r === 'ende') { fertig = 'ja'; break; }
+    if (process.env.TTDBG && Date.now() % 20000 < 40) log(f.name, r, await ev(page, "JSON.stringify({m:S.map,x:S.x,y:S.y,mode,lw:S.flags.lichtWeg,seal:S.seal})").catch(()=>'?'));
     await sleep(r === 'warten' ? 60 : 25);
   }
   await sleep(500); await page.screenshot({ path: path.join(OUT, `tag-${f.name}-schluss.png`) });
-  const erg = JSON.parse(await ev(page, `JSON.stringify({ende:${metaEnde},aurelTot:!!S.flags.aurelTot,aurelGehen:S.flags.aurelGehen,aurelGehorsam:S.flags.aurelGehorsam,tarekMit:!!S.flags.tarekMit,tarekFort:S.flags.tarekFort,ttMagnus:S.flags.ttMagnus,wut:window.__ph?window.__ph.wut:null,ph:window.__ph||null,overs:__R.overs})`));
+  const erg = JSON.parse(await ev(page, `JSON.stringify({ende:${metaEnde},aurelTot:!!S.flags.aurelTot,aurelGehen:S.flags.aurelGehen,aurelGehorsam:S.flags.aurelGehorsam,tarekMit:!!S.flags.tarekMit,tarekFort:S.flags.tarekFort,ttMagnus:S.flags.ttMagnus,lichtWeg:S.flags.lichtWeg,zuSpaet:S.flags.zuSpaet,wut:window.__ph?window.__ph.wut:null,ph:window.__ph||null,overs:__R.overs})`));
   const abw = [];
   if (!fertig) abw.push('Ende nicht erreicht');
   for (const [k, v] of Object.entries(f.soll)) if (erg[k] !== v) abw.push(`${k}: erwartet ${v}, ist ${erg[k]}`);

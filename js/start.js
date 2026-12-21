@@ -13,6 +13,7 @@ function goalTgt(){
   if(S.rb)return rbGoal();
   if(S.tt&&typeof ttGoal==='function')return ttGoal();
   {const mz=typeof mutterZiel==='function'&&mutterZiel();if(mz)return mz}
+  if(f.lichtWeg&&!f.aurelBoss)return{map:'dom',id:'aurel',t:'Ziel: Aurelian in der Kathedrale von Aurenhall'};
   if(f.final&&!f.route)return null;
   if(f.route)return{map:'dom',id:'aurel',t:'Ziel: Aurelian in der Kathedrale von Aurenhall'};
   if(f.endB)return{map:'klamm',t:'Ziel: Mit Lyra sprechen, dann zum Höhlenausgang'};

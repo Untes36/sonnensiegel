@@ -622,7 +622,7 @@ function ents0(){
       f.ch3&&{id:'tomek',x:11,y:15,look:'tomek',shadow:sl,talk:f.endB?()=>say('Tomek','Du hast meinen Papa mit der Mistgabel... ich will nicht mit dir reden.'):null},
       f.ch3&&{id:'hanne',x:13,y:15,look:'hanne',shadow:sl,talk:f.endB?()=>say('Hanne','Hast du meinen Holzvogel gesehen? Er hat einen kaputten Flügel.'):null}].filter(Boolean);
     case 'stadt':return[
-      !f.route&&{id:'bischof',x:13,y:5,look:'bischof',talk:talkBischof},
+      !f.route&&!f.lichtWeg&&{id:'bischof',x:13,y:5,look:'bischof',talk:talkBischof},
       !has('sigrun')&&!f.sigrunGone&&{id:'sigrun',x:17,y:9,lk:lookOf(mkMember('sigrun')),talk:talkSigrun},
       {id:'hehler',x:5,y:10,look:'hehler',talk:talkHehler},
       f.route&&!f.rf1&&{id:'rf1',x:12,y:6,look:'ritter',foe:['ritter','inquis'],flag:'rf1'},

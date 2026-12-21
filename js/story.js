@@ -1668,11 +1668,11 @@ async function finale(){
     await Nar('Kaels Hand hebt sich zum Siegel.');
     await Nar('Es ist heil und warm. Es flüstert {ihm|ihr} zu, wie immer: Das Licht irrt nicht.');
     await Nar('{Er|Sie} hat nie genau genug hingesehen, um daran zu zweifeln.');
-    return endingA();
+    return typeof lichtWeg==='function'?lichtWeg():endingA();
   }
   await Nar('Das Siegel glüht auf Kaels Brust. Durch die Risse sickert kaltes, klares Licht.');
   const r=await ask('Kael kann es jetzt abnehmen.',['Das Siegel abnehmen','Das Licht irrt nicht']);
-  if(r===0)await endingB();else await endingA();
+  if(r===0)await endingB();else if(typeof lichtWeg==='function')await lichtWeg();else await endingA();
 }
 // Ab so vielen Rissen bleibt Cassian bei Kael, wenn das Siegel fällt
 const CASSIAN_RISSE=13;
@@ -1697,10 +1697,12 @@ async function cassianEntscheidet(rc){
     await Nar('Cassian geht, ohne sich umzudrehen.')}
 }
 async function endingA(){
-  await K('Das Licht irrt nicht.');
+  if(S.flags.lichtWeg){await fadeTo(1,900);mode='black';await fadeTo(0,10);
+    await Nar('Mit dem neuen Siegel auf der Brust kehrte Kael in die Sonnenburg zurück.')}
+  else{await K('Das Licht irrt nicht.');
   await fadeTo(1,900);mode='black';await fadeTo(0,10);
   await Nar('Kael tat, wofür {er|sie} gekommen war.');
-  await Nar('Drei Tage später kehrte {er|sie} in die Sonnenburg zurück.');
+  await Nar('Drei Tage später kehrte {er|sie} in die Sonnenburg zurück.')}
   await fadeTo(1,10);S.flags.endA=1;S.map='burg';placePlayer(13,7);S.dir=0;mode='walk';await fadeTo(0,700);
   await say('Aurelian','Seht {ihn|sie} an! Kael {der|die} Reine! Die Grenzlande sind frei von Schatten.');
   await say('Aurelian','Morgen ziehen dreihundert Siedler des Ordens nach Weidenau. Das Land ist fruchtbar, wie versprochen.');

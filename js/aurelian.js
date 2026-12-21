@@ -40,6 +40,7 @@ saatAurelian=async function(){
 };
 bossAurelian=async function(){
   const f=S.flags;
+  if(f.lichtWeg&&S.seal)return aurelMitSiegel();
   await Nar('Aurelian steht allein vor dem Altar. Er trägt keine Rüstung, nur den Sonnenstab.');
   await say('Aurelian','Kael. {Mein Sohn|Meine Tochter}. Du hast das Siegel abgelegt.');
   await K('Du hast mir gesagt, es zeigt die Wahrheit.');
@@ -84,6 +85,70 @@ async function aurelGehorsam(){
   await say('Aurelian','Siehst du? Jetzt ist alles wieder gut.');
   return endingA();
 }
+/* ---------- Weg mit Siegel (David, 21.12.2026) ----------
+   Behält Kael in der Höhle das Siegel, ruft Aurelian {ihn|sie} zur Weihe in die Kathedrale.
+   Dort: kämpfen oder schweigend gehorchen. Gehorchen führt zum Ende „Das Licht“,
+   kämpfen lässt das Siegel zerspringen, und Kael sieht die Wahrheit zu spät. */
+const AUREL_ZWEIFEL=RISS_CAP[3]||RISS_N;   // ab so vielen Rissen hält Kael Aurelian Beweise vor
+{const ex=MAPS.stadt.exits.find(e=>e.to==='dom');if(ex){const alt=ex.deny;ex.deny=async()=>S.flags.lichtWeg?false:alt()}}
+{const enc=MAPS.dom.enc;Object.defineProperty(MAPS.dom,'enc',{configurable:true,get(){return S&&S.flags&&S.flags.lichtWeg?null:enc}})}
+async function lichtWeg(){
+  const f=S.flags;f.lichtWeg=1;f.domIn=1;f.brannBack=1;for(const k of ['df1','df2','df3','df4'])f[k]=1;
+  await K('Das Licht irrt nicht.');
+  await fadeTo(1,900);mode='black';await fadeTo(0,10);
+  await Nar('Kael tat, wofür {er|sie} gekommen war.');
+  await Nar('Zwei Tage später kam ein Bote aus Aurenhall. Aurelian erwartete Kael in der Kathedrale des Lichts, zur Weihe.');
+  await fadeTo(1,10);S.map='stadt';placePlayer(13,7);S.dir=0;mode='walk';await fadeTo(0,700);
+  await K('Aurelian wartet auf mich. Ich sollte stolz sein.');
+  if(riss()>0)await K('Warum höre ich dann immer noch ihre Stimmen?');
+  save();
+}
+async function aurelMitSiegel(){
+  const f=S.flags;
+  await Nar('Aurelian steht allein vor dem Altar. In der Hand hält er ein neues Sonnensiegel, frisch geweiht.');
+  await say('Aurelian','Kael. {Mein Sohn|Meine Tochter}. Komm her.');
+  await say('Aurelian','Die Höhle ist leer, sagen die Boten. Ich bin stolz auf dich.');
+  await K('Sie haben mit Kinderstimmen gesprochen. Bis zuletzt.');
+  await say('Aurelian','Ich habe dich aufgezogen, als niemand es tun wollte. Jede Nacht habe ich gebetet, dass du nie sehen musst, was ich sehe.');
+  if(f.aurelian_schutz){await K('Im Thronsaal hast du dich vor mich gestellt.');await say('Aurelian','Und ich würde es wieder tun. Jeden Tag.')}
+  if(riss()>=AUREL_ZWEIFEL){
+    await K('Mein Siegel hat Risse. Ich habe Dinge gesehen. Namen auf Gräbern. Briefe.');
+    await saatAurelian();
+  }else{
+    await K('Warum fühlt es sich nicht an wie ein Sieg?');
+    await say('Aurelian','Weil du ein gutes Herz hast. Das Licht verlangt viel von guten Herzen.');
+  }
+  await say('Aurelian','Ich bitte dich nicht, mir zu verzeihen. Ich bitte dich, weiterzumachen.');
+  const r=await ask('Aurelian hält dir das neue Siegel hin.',['Kämpfen','Schweigend gehorchen']);
+  if(r===1){f.aurelGehorsam=1;
+    await Nar('Kael sagt nichts. {Er|Sie} kniet vor dem Altar nieder.');
+    await Nar('Aurelian legt Kael das neue Siegel um den Hals. Seine Hände zittern.');
+    await say('Aurelian','Es tut nur am Anfang weh. Dann wird es warm.');
+    await fadeTo(1,500);sfx('lvl');await sleep(400);await fadeTo(0,900);
+    await Nar('Die Stimmen werden leiser. Bald hört Kael sie nicht mehr.');
+    return endingA();
+  }
+  await K('Nein. Ich will wissen, was ich getan habe.');
+  await say('Aurelian','Dann halte ich dich fest. So lange, bis du wieder sehen kannst wie ich.');
+  await battle(['aurelian'],{boss:1,music:'final',intro:'Aurelian erhebt den Sonnenstab!'});
+  f.aurelBoss=1;
+  await nachAurelian();
+  return lichtZuSpaet();
+}
+async function lichtZuSpaet(){
+  const f=S.flags;f.zuSpaet=1;
+  await Nar('Auf Kaels Brust knackt es. Das Siegel springt, Riss um Riss, bis es in Scherben auf den Steinboden fällt.');
+  S.seal=false;
+  await fadeTo(1,120);sfx('lvl');await sleep(500);await fadeTo(0,1400);
+  await Nar('Das warme Licht verlischt. An den Wänden hängen hunderte Siegel. Unter jedem steht ein Name.');
+  await K('Die Höhle. Sie hatten Kinderstimmen, weil sie Kinder waren.');
+  if(has('brann'))await Br('Jetzt siehst du es, {Kleiner|Kleine}. Ein paar Tage zu spät.');
+  await Nar('Kael ging zurück in die Höhle. Dort war niemand mehr, dem {er|sie} etwas hätte sagen können.');
+  await Nar('Danach trug Kael nie wieder ein Siegel. {Er|Sie} pflegte die Gräber in Weidenau, bis {er|sie} alt war.');
+  if(typeof endeTag==='function')await endeTag('licht');
+  await endCard('Ende · Das Licht','Am Ende sah Kael die Wahrheit doch.\nNur zu spät für Weidenau.','Es gibt ein anderes Ende. Sieh genauer hin, was du unterwegs findest.','licht');
+}
+
 // Nach dem Kampf
 async function nachAurelian(){
   const f=S.flags;
@@ -212,5 +277,28 @@ Object.assign(I18N_D,{
  'Aurelian: Gebet der Sonne!':'Aurelian: Prayer of the Sun!','Aurelian: Schild der Sonne!':'Aurelian: Shield of the Sun!',
  'Aurelian: Segen der Demut!':'Aurelian: Blessing of Humility!','Aurelian: Blendendes Siegel!':'Aurelian: Blinding Seal!',
  'Aurelian: Mildes Licht.':'Aurelian: Gentle Light.','Aurelian: Schwarzes Urteil!':'Aurelian: Black Judgement!','Aurelian: Speer der Nacht!':'Aurelian: Spear of Night!',
- 'Aurelian liegt still vor dem Altar. Das große Siegel ist zersplittert.':'Aurelian lies still before the altar. The great seal is shattered.'
+ 'Aurelian liegt still vor dem Altar. Das große Siegel ist zersplittert.':'Aurelian lies still before the altar. The great seal is shattered.',
+ 'Mit dem neuen Siegel auf der Brust kehrte Kael in die Sonnenburg zurück.':'With the new seal on {his|her} chest, Kael returned to Sunhold Castle.',
+ 'Zwei Tage später kam ein Bote aus Aurenhall. Aurelian erwartete Kael in der Kathedrale des Lichts, zur Weihe.':'Two days later a messenger came from Aurenhall. Aurelian was waiting for Kael in the Cathedral of Light, for a blessing.',
+ 'Aurelian wartet auf mich. Ich sollte stolz sein.':'Aurelian is waiting for me. I should be proud.',
+ 'Warum höre ich dann immer noch ihre Stimmen?':'Then why do I still hear their voices?',
+ 'Aurelian steht allein vor dem Altar. In der Hand hält er ein neues Sonnensiegel, frisch geweiht.':'Aurelian stands alone before the altar. In his hand is a new sun seal, freshly blessed.',
+ 'Kael. {Mein Sohn|Meine Tochter}. Komm her.':'Kael. My {son|daughter}. Come here.',
+ 'Die Höhle ist leer, sagen die Boten. Ich bin stolz auf dich.':'The messengers say the cave is empty. I am proud of you.',
+ 'Sie haben mit Kinderstimmen gesprochen. Bis zuletzt.':"They spoke with children's voices. Right to the end.",
+ 'Im Thronsaal hast du dich vor mich gestellt.':'In the throne room, you stood in front of me.',
+ 'Und ich würde es wieder tun. Jeden Tag.':'And I would do it again. Every day.',
+ 'Mein Siegel hat Risse. Ich habe Dinge gesehen. Namen auf Gräbern. Briefe.':'My seal is cracked. I have seen things. Names on graves. Letters.',
+ 'Warum fühlt es sich nicht an wie ein Sieg?':"Why doesn't it feel like a victory?",
+ 'Weil du ein gutes Herz hast. Das Licht verlangt viel von guten Herzen.':'Because you have a good heart. The Light asks a lot of good hearts.',
+ 'Aurelian hält dir das neue Siegel hin.':'Aurelian holds out the new seal to you.',
+ 'Die Stimmen werden leiser. Bald hört Kael sie nicht mehr.':'The voices grow quieter. Soon Kael no longer hears them.',
+ 'Nein. Ich will wissen, was ich getan habe.':'No. I want to know what I have done.',
+ 'Auf Kaels Brust knackt es. Das Siegel springt, Riss um Riss, bis es in Scherben auf den Steinboden fällt.':"Something cracks on Kael's chest. The seal splits, crack by crack, until it falls in shards onto the stone floor.",
+ 'Das warme Licht verlischt. An den Wänden hängen hunderte Siegel. Unter jedem steht ein Name.':'The warm light goes out. Hundreds of seals hang on the walls. Beneath each one is a name.',
+ 'Die Höhle. Sie hatten Kinderstimmen, weil sie Kinder waren.':"The cave. They had children's voices because they were children.",
+ 'Jetzt siehst du es, {Kleiner|Kleine}. Ein paar Tage zu spät.':'Now you see it, kid. A few days too late.',
+ 'Kael ging zurück in die Höhle. Dort war niemand mehr, dem {er|sie} etwas hätte sagen können.':'Kael went back to the cave. There was no one left there to say anything to.',
+ 'Danach trug Kael nie wieder ein Siegel. {Er|Sie} pflegte die Gräber in Weidenau, bis {er|sie} alt war.':'Kael never wore a seal again. {He|She} tended the graves in Willowmere until {he|she} was old.',
+ 'Am Ende sah Kael die Wahrheit doch.\nNur zu spät für Weidenau.':'In the end, Kael did see the truth.\nJust too late for Willowmere.'
 });
