@@ -236,6 +236,7 @@ function portMake(o,ex,talk,blink){
   const sk=o.skin,skD=adj(sk,.84),skDD=adj(sk,.68),skL=adj(sk,1.12);
   const hb=o.hair,hs=adj(hb,.66),hh=adj(hb,1.45),hdk=adj(hb,.45);
   const fem=F.fem,jaw=F.jaw||0,style=F.hs,hv=o.h||null,cap=hv&&(hv.t==='helm'||hv.t==='kapuze');
+  const D={P,R,E,T,Ln,G,o,F,ex,talk,blink,cx,sk,skD,skDD,skL,hb,hs,hh,hdk};
   const ar=o.a||{t:'tunic',c:'#777777'},ac=ar.c||'#777777',aD=adj(ac,.7),aL=adj(ac,1.3),trim=ar.trim||adj(ac,.55);
   // --- Kapuze hinten
   if(hv&&hv.t==='kapuze'){E(cx,27,23,24,adj(hv.c,.8))}
@@ -258,6 +259,7 @@ function portMake(o,ex,talk,blink){
     else if(style==='sweep'){E(cx,22,19,16,hb);R(12,22,10,34,hb);R(42,22,10,34,hb);T(12,55,22,55,14,60,hb);T(42,55,52,55,50,60,hb);
       R(44,28,8,28,hs);R(12,40,3,16,hs)}
     else if(style==='braid'){E(cx,22,19,17,hb);R(13,24,9,26,hb);R(42,24,10,30,hb);T(42,53,52,53,48,59,hb);R(45,30,7,24,hs);R(13,38,3,10,hs)}
+    else if(F.backF)F.backF(D);
     else if(style==='wild'){E(cx,21,18,14,hb);T(13,18,15,28,7,25,hb);T(51,18,49,28,57,23,hb);T(15,14,24,8,10,7,hb);T(23,8,31,7,25,3,hb);T(31,7,39,8,36,2,hb);T(39,8,48,13,53,6,hb);T(46,12,50,18,56,12,hb);E(cx+6,26,11,7,hs);T(39,8,48,13,52,7,hs)}
   };
   if(!(hv&&(hv.t==='helm'||hv.t==='kapuze'&&style==='curl')&&(style==='wild'||style==='curl'||style==='back')))back();
@@ -357,6 +359,7 @@ function portMake(o,ex,talk,blink){
       T(31,11,20,15,17,30,hs);Ln(32,10,32,14,hs);Ln(24,9,30,8,hh);Ln(34,8,40,9,hh);R(16,20,1,12,hh);
       // Zopf über der Schulter
       for(let i=0;i<5;i++){const x=15-i*0.6,y=44+i*3.2;E(x,y,3,2,i%2?hs:hb);P(x-1,y-1,hh)}R(11,58,6,2,'#4f9b62');}
+    else if(F.frontF)F.frontF(D);
     else if(style==='wild'){E(cx,13,17,5,hb,(x,y)=>y<=15);const s=[[16,13,24,12,18,20],[22,12,30,12,25,19],[29,12,36,12,33,20],[35,12,44,12,41,19],[42,12,48,15,47,21]];for(const t of s)T(...t,hb);
       T(29,12,36,12,33,19,hs);T(42,12,48,15,46,20,hs);Ln(20,8,26,6,hh);Ln(30,6,35,6,hh);P(19,14,hh);P(24,13,hh);}
   };
@@ -394,6 +397,7 @@ function portMake(o,ex,talk,blink){
       E(32,6,3.5,3.5,hc);E(32,6,2,2,'#fff4c0');for(const[dx,dy]of[[0,-5],[0,5],[-5,0],[5,0]])P(32+dx,6+dy,hL);
       for(const x of[19,24,40,45])P(x,12,'#c8342c')}
     else if(hv.t==='hut'){E(cx,10,26,4,hv.c);E(cx,6,13,9,hv.c,(x,y)=>y<=10);R(cx-13,8,26,2,adj(hv.c,.6))}}
+  if(F.postF)F.postF(D);
   return portOutline(G);
 }
 function portOutline(G){
