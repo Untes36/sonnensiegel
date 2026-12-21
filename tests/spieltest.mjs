@@ -271,14 +271,14 @@ async function lauf(L) {
   const r = await botSpielt(page, label, rest(), sprache, st => st.chap >= 3 && st.mode === 'walk' && !st.stack && !st.busy);
   B.laeufe.push({ label: label + ' (bis Kapitel 3)', ...r });
   if (!r.ende) {
-    if (!STAND3) { STAND3 = await ev(page, 'JSON.stringify(S)'); log(label, 'Spielstand in Kapitel 3 für die Weichen gemerkt'); }
+    if (!STAND3 && !ARG['stand-fest']) { STAND3 = await ev(page, 'JSON.stringify(S)'); log(label, 'Spielstand in Kapitel 3 für die Weichen gemerkt'); }
     await menuesOeffnen(page, label, sprache);
     await speichernLaden(page, ctx, label, sprache);
     if (L.vorgabe) await ev(page, `__R.vorgabe=${JSON.stringify(L.vorgabe)};0`);
-    if (L.risse) { await ev(page, "S.riss=['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12'];0"); }
+    if (L.risse) { await ev(page, "S.riss=Array.from({length:22},(_,i)=>'t'+(i+1));0"); }
     // Teil 2: nach dem Laden weiter bis zum Ende
     const r2 = await botSpielt(page, label + '-teil2', rest(), sprache);
-    B.laeufe.push({ label: label + ' (nach Laden bis zum Schluss)' + (L.risse ? ' · Abkürzung: Risse im Siegel auf 12 gesetzt' : ''), ...r2 });
+    B.laeufe.push({ label: label + ' (nach Laden bis zum Schluss)' + (L.risse ? ' · Abkürzung: Risse im Siegel auf 22 gesetzt' : ''), ...r2 });
   }
   await ctx.close();
 }
@@ -287,18 +287,18 @@ async function lauf(L) {
 // Ausgangspunkt ist der Spielstand aus Kapitel 3 (aus lauf-de oder aus der Datei tests/stand-kap3.json).
 // Für jede Weiche werden Bund, Ruf, Risse und Tarek-Begegnungen gesetzt, dann spielt der Bot bis zum Ende.
 let STAND3 = null;
-const RISSE12 = ['vogel', 'puppe', 'seite', 'brot', 'logbuch', 'brief', 'urkunde', 'buch', 'kette', 'muschel', 'karte', 'gebet'];
+const RISSE22 = ['vogel', 'puppe', 'seite', 'brot', 'logbuch', 'brief', 'urkunde', 'buch', 'kette', 'muschel', 'karte', 'gebet', 'wiegenlied', 'schattenlied', 'erz', 'bergmann', 'tafel', 'ignacius', 'nacht', 'wagen', 'glas', 'hain'];
 const TAREK = { freund: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 3, tarekB: 0 }, feind: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 0, tarekB: 3 } };
 const NEUTRAL = [['bietet Kael an|offers Kael a place', 1], ['gehört zum|belongs to the', 1]];
 const WEICHEN = [
   { name: 'licht-orden', ende: 'licht', bund: 'orden', ruf: { ruf_orden: 3 }, risse: 2, tarek: 'feind', wahl: [] },
   { name: 'licht-daemmerung', ende: 'licht', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 0, tarek: 'freund', wahl: [] },
-  { name: 'wahrheit-neutral', ende: 'wahrheit', bund: '', ruf: {}, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 0]] },
-  { name: 'urteil-kreis-tarek-hilft', ende: 'urteil', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 0]] },
-  { name: 'urteil-daemmerung-tarek-feind', ende: 'urteil', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1]] },
-  { name: 'urteil-orden-tarek-feind', ende: 'urteil', bund: 'orden', ruf: { ruf_orden: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1]] },
-  { name: 'wandel-neutral-tarek-hilft', ende: 'wandel', bund: '', ruf: {}, boot: 2, risse: 12, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
-  { name: 'wandel-kreis-en-kaela', sprache: 'en', kaela: true, ende: 'wandel', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 12, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
+  { name: 'wahrheit-neutral', ende: 'wahrheit', bund: '', ruf: {}, risse: 22, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 0]] },
+  { name: 'urteil-kreis-tarek-hilft', ende: 'urteil', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 22, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 0]] },
+  { name: 'urteil-daemmerung-tarek-feind', ende: 'urteil', bund: 'daemmerung', ruf: { kontakt_daemmerung: 2 }, risse: 22, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1]] },
+  { name: 'urteil-orden-tarek-feind', ende: 'urteil', bund: 'orden', ruf: { ruf_orden: 2 }, risse: 22, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1]] },
+  { name: 'wandel-neutral-tarek-hilft', ende: 'wandel', bund: '', ruf: {}, boot: 2, risse: 22, tarek: 'freund', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
+  { name: 'wandel-kreis-en-kaela', sprache: 'en', kaela: true, ende: 'wandel', bund: 'kreis', ruf: { ruf_kreis: 2 }, risse: 22, tarek: 'feind', wahl: [['kann es jetzt abnehmen|can take it off now', 0], ['Ausgang der Höhle|mouth of the cave', 1], ['gesprungen auf dem Altar|cracked upon the altar', 1]] },
 ];
 B.weichen = [];
 async function weiche(W) {
@@ -307,7 +307,9 @@ async function weiche(W) {
   Object.assign(st.flags, { bund: W.bund, ruf_orden: 0, ruf_kreis: 0, kontakt_daemmerung: 0, ...W.ruf, ...TAREK[W.tarek] });
   if (W.boot) st.flags.boot = W.boot;
   if (W.kaela) { st.fem = 1; st.party[0].n = 'Kaela'; }
-  st.riss = RISSE12.slice(0, W.risse);
+  st.riss = RISSE22.slice(0, W.risse);
+  // Mine und Sternenturm (Etage 5) prüfen die Läufe oben; hier geht es um die Enden
+  Object.assign(st.flags, { mineLeute: 1, mineLied: 1, minenwyrm: 1, tw1: 1, tw2: 1, tw3: 1, tw4: 1, tw5: 1, tafel: 1 }); st.tmax = Math.max(st.tmax || 1, 6);
   const f0 = B.fehler.length;
   const { page, ctx } = await neueSeite(sprache, label, { 'sonnensiegel-v1': JSON.stringify(st) });
   await warteAuf(page, "mode==='title'&&stack.length>0");
@@ -316,7 +318,7 @@ async function weiche(W) {
   let erg = { name: W.name, erwartet: W.ende };
   if (ok) {
     await ev(page, `__R.vorgabe=${JSON.stringify([...W.wahl, ...NEUTRAL])};run(bundFolgen);0`);
-    const r = await botSpielt(page, label, Math.max(MINUTEN, 12) * 60000, sprache);
+    const r = await botSpielt(page, label, Math.max(MINUTEN, 25) * 60000, sprache);
     const end = await ev(page, "JSON.stringify({bund:S.flags.bund||'',magnus:!!S.flags.magnus,tarekHilft:tarekHilft(),cassian:S.flags.cassianTreue,gruppe:S.party.map(m=>m.id)})").catch(() => '{}');
     erg = { ...erg, ende: r.ende || '—', karten: r.karten.length, niederlagen: r.niederlagen, hilfe: r.hilfe, ...JSON.parse(end), sekunden: r.sekunden };
   } else erg.ende = 'nicht geladen';
@@ -411,7 +413,7 @@ for (const [t, w] of B.deutschLaufzeit) md.push(`- „${t}“ (${[...w].join(', 
 md.push('', '## Deutsch im Englischen: laut Code', '', 'Texte aus dem Spielcode, die nach der Übersetzung noch deutsch aussehen. Datei und Zeilennummer, dann Original → Ergebnis. Manche sind Fehlalarme (z. B. Namen oder Texte, die nur im deutschen Spiel vorkommen).', '');
 for (const o of B.deutschStatisch.sort((a, b) => a.nr - b.nr || a.line - b.line)) md.push(`- ${o.datei} Zeile ${o.line}: „${o.s.slice(0, 160)}“ → „${o.en.slice(0, 160)}“`);
 if (B.ungetestet.length) md.push('', '## Nicht getestet', '', ...B.ungetestet.map(x => '- ' + x));
-fs.writeFileSync(path.join(OUT, 'bericht.md'), md.join('\n') + '\n');
+fs.writeFileSync(path.join(OUT, ARG.bericht || 'bericht.md'), md.join('\n') + '\n');
 fs.writeFileSync(path.join(OUT, 'bericht.json'), JSON.stringify({ ...B, deutschLaufzeit: [...B.deutschLaufzeit].map(([t, w]) => ({ t, wo: [...w] })) }, null, 1));
-log('Bericht:', path.join(OUT, 'bericht.md'));
+log('Bericht:', path.join(OUT, ARG.bericht || 'bericht.md'));
 process.exit(fehlerGruppen.size || B.weichen.some(w => !w.ok) ? 1 : 0);

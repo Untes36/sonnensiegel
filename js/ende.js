@@ -83,7 +83,7 @@ async function tarekRede(){
     f.tarekMit=1;joinMember('tarek');tarekVorne();
     if(has('wolf'))await No('*schnuppert an Tareks Hand und wedelt*','freundlich');
     if(has('lyra'))await Ly('Ein Siegelbrecher und ein Ritter ohne Siegel. Aurelian wird sich freuen.');
-    if(!f.h_tarek){f.h_tarek=1;await info('<h3>Tarek</h3><p>Tarek kämpft ab jetzt in deiner Gruppe. Er beherrscht den Klingenstoß, schwächt Gegner mit seinem zerbrochenen Siegel und schützt Verbündete mit dem Knappenschild.</p><p>Unter „Aufstellung“ legst du fest, wer kämpft.</p>')}
+    if(!f.h_tarek){f.h_tarek=1;await info(`<h3>Tarek</h3><p>${gT('Tarek kämpft ab jetzt in deiner Gruppe. Er beherrscht den Klingenstoß, schwächt Gegner mit seinem zerbrochenen Siegel und schützt Verbündete mit dem Knappenschild.')}</p><p>${gT('Unter „Aufstellung“ legst du fest, wer kämpft.')}</p>`)}
   }else{
     await K('Das ist mein Kampf, Tarek. Den kann mir keiner abnehmen.');
     await Ta('Dann stehe ich trotzdem da, wenn es zählt. Das habe ich dir schon einmal versprochen.');
@@ -278,7 +278,8 @@ Object.assign(I18N_D,{
  "...Ich habe lange darauf gewartet, dass du das sagst.":"...I've waited a long time for you to say that.",
  "*schnuppert an Tareks Hand und wedelt*":"*sniffs Tarek's hand and wags*",
  "Ein Siegelbrecher und ein Ritter ohne Siegel. Aurelian wird sich freuen.":"A sealbreaker and a knight without a seal. Aurelian will be thrilled.",
- "<h3>Tarek</h3><p>Tarek kämpft ab jetzt in deiner Gruppe. Er beherrscht den Klingenstoß, schwächt Gegner mit seinem zerbrochenen Siegel und schützt Verbündete mit dem Knappenschild.</p><p>Unter „Aufstellung“ legst du fest, wer kämpft.</p>":"<h3>Tarek</h3><p>Tarek now fights in your party. He knows Blade Thrust, weakens enemies with his broken seal and protects allies with Squire's Shield.</p><p>Under “Formation” you choose who fights.</p>",
+ "Tarek kämpft ab jetzt in deiner Gruppe. Er beherrscht den Klingenstoß, schwächt Gegner mit seinem zerbrochenen Siegel und schützt Verbündete mit dem Knappenschild.":"Tarek now fights in your party. He knows Blade Thrust, weakens enemies with his broken seal and protects allies with Squire's Shield.",
+ "Unter „Aufstellung“ legst du fest, wer kämpft.":"Under “Formation” you choose who fights.",
  "Das ist mein Kampf, Tarek. Den kann mir keiner abnehmen.":"This is my fight, Tarek. No one can fight it for me.",
  "Dann stehe ich trotzdem da, wenn es zählt. Das habe ich dir schon einmal versprochen.":"Then I'll still be there when it counts. I promised you that once already.",
  "Tarek geht voraus in die Nacht. Er dreht sich nicht um, aber er geht langsam.":"Tarek walks ahead into the night. He doesn't turn around, but he walks slowly.",

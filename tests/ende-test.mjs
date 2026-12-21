@@ -158,16 +158,17 @@ async function staerke() {
 }
 // Kapitel 3: Mine und Sternenturm (Etage 5) sind Pflicht, bevor es in die Klamm geht
 async function kapitel3() {
-  const f = { name: 'kapitel3-mine-turm', lang: 'en' }; log('Start', f.name);
+  const f = { name: 'kapitel3-mine-turm', lang: ARG.sprache || 'en' }; log('Start', f.name);
   const { ctx, page } = await seite(f);
   await ev(page, `(()=>{Object.assign(S.flags,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,gift2:1,archiv:1,koloss:1,ch3:1,stadt:1,wiegenlied:1});
     S.chap=3;S.seal=true;S.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette'];S.clk=20;
-    for(const m of S.party){m.lv=18;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}S.items.trank=20;S.map='burg';placePlayer(13,7);save();return 1})()`);
+    for(const m of S.party){m.lv=${+(ARG.lv||18)};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}S.items.trank=20;S.map='burg';placePlayer(13,7);save();return 1})()`);
   const vorher = await ev(page, "JSON.stringify({offen:ch3Open(),ziel:goalTgt()&&goalTgt().t})");
   const t0 = Date.now();
   while (Date.now() - t0 < 10 * 60000) {
     const r = await ev(page, '__bot()').catch(() => 'fehler');
     if (await ev(page, "ch3Open()&&mode==='walk'&&!stack.length&&!busy").catch(() => false)) break;
+    if (ARG.debug && (Date.now() - t0) % 15000 < 40) log('  stand', await ev(page, "S.map+' tf'+S.tf+' '+S.x+','+S.y+' '+mode+' '+JSON.stringify(S.flags.tq3||'')+' tw:'+[1,2,3,4,5].map(i=>S.flags['tw'+i]?1:0).join('')+' overs '+__R.overs+' '+(__R.cheats||[]).length").catch(() => '?'));
     await sleep(r === 'warten' ? 60 : 25);
   }
   await page.screenshot({ path: path.join(OUT, `ende-${f.name}.png`) });

@@ -206,11 +206,12 @@ async function endeLivia(art){
 }
 
 /* ---------- Zielhilfe für die neuen Pflichtschritte ---------- */
+const TREPPE={'Ziel: Die Spitze des Sternenturms am Bergpass':'Ziel: Die Spitze des Sternenturms am Bergpass – Treppe nach oben','Ziel: Sternenturm am Bergpass, Etage 5':'Ziel: Sternenturm am Bergpass, Etage 5 – Treppe nach oben'};
 function turmZiel(t){
   if(S.map!=='turm')return{map:'pass',id:'turmtor',t};
   const n=tfl(),T=TF[n];
   if(!S.flags['tw'+n])return{map:'turm',id:T.boss?'tb'+n:T.foe?'tf'+n:null,t};
-  return{map:'turm',x:9,y:1,t:t+' – Treppe nach oben'};
+  return{map:'turm',x:9,y:1,t:TREPPE[t]||t};
 }
 function mutterZiel(){
   const f=S.flags;

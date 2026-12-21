@@ -47,7 +47,7 @@ window.__bot = () => {
       // Läden, Gasthaus usw.: nicht endlos dasselbe kaufen
       const key = anyMenu.innerText;
       const n = R.menuSeen[key] = (R.menuSeen[key] || 0) + 1;
-      if (n > 2) { act('cancel'); return 'zurück'; }
+      if (n > 2 && !/Kristallkreis|Crystal/.test(key)) { act('cancel'); return 'zurück'; }
     }
     act('ok'); return 'ok';
   }
