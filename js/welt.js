@@ -802,11 +802,13 @@ async function onStep(){
   const encL=S.flags.endB?(S.flags.route?(S.map==='dom'?m.enc:ROUTE_ENC[S.map]):null):m.enc;
   const wasN=isNight();S.clk=(S.clk||0)+1;
   if(OUTDOOR.has(S.map)&&isNight()!==wasN)toast(isNight()?'Die Nacht bricht herein. Andere Kreaturen erwachen.':'Der Morgen graut.');
+  if(encL&&await nwNacht())return;
   if(encL){S.steps++;if(S.steps>7&&Math.random()<(isNight()&&OUTDOOR.has(S.map)?1/10:1/13)){S.steps=0;
     if(riderOk()&&Math.random()<RIDER_P*(1+ruf('kontakt_daemmerung')*DAEMMER_RIDER)){await riderAmbush()}
     else if(inqOk()&&Math.random()<INQ_P){await inqAmbush()}
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.chap>=2&&Math.random()<.12){await battle(pick([['kultist','schatten'],['kultistin','kultist'],['kultist','kultistin','schattenhund']]),{intro:'Dämmerkultisten tauchen aus der Dunkelheit auf!'})}
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
+    else if(nwTagOk())await nwTagKampf()
     else await battle(pick(encL))}}
 }
 const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','pass','moor','stadt','burg','kloster']);

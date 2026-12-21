@@ -30,7 +30,7 @@ const LK={
  jost:{hair:'#1a1a1a',hs:'short',beard:'#5a5a5a',skin:'#c99070',a:{t:'leder',c:'#2a2a2a',trim:'#a08030'},h:{t:'hut',c:'#1a1a1a'},w:{t:'krumm',c:'#e0e4ec'},cape:'#2a1a3a',legs:'#1a1a20'},
  urdrache:{mon:'wyrm',dog:1,body:'#8a2a2a',dark:'#4a1414'},
  golem:{mon:'golem',dog:1,body:'#8a8478',dark:'#5a5448'},golemb:{mon:'golem',dog:1,body:'#6a7a5a',dark:'#3a4a32',moss:1},skelett:{mon:'skelett',dog:1,body:'#e8e0c8',dark:'#a89c80'},
- schrat:{mon:'schrat',dog:1,body:'#6a4a2a',dark:'#3a2a1a'},harpyie:{mon:'harpyie',dog:1,body:'#7a5a4a',dark:'#4a3428'},sturmk:{mon:'sturmk',dog:1,body:'#2c3c84',dark:'#18204e'},kroete:{mon:'kroete',dog:1,body:'#5a7a3a',dark:'#34481e'},
+ schrat:{mon:'schrat',dog:1,body:'#6a4a2a',dark:'#3a2a1a'},harpyie:{mon:'harpyie',dog:1,body:'#8a3a6a',dark:'#4e1a3e',hair:'#a8283a'},sturmk:{mon:'sturmk',dog:1,body:'#2c3c84',dark:'#18204e'},kroete:{mon:'kroete',dog:1,body:'#5a7a3a',dark:'#34481e'},
  morla:{pid:'morla',hair:'#2a1a3a',hs:'long',fem:1,skin:'#ead2bc',legs:'#2a1a2a',boots:'#3a2a2a'},
  schleim:{mon:'schleim',dog:1,body:'#5ac85a',dark:'#2a7a3a'},schlick:{mon:'schleim',dog:1,body:'#6a7a3a',dark:'#3a4220'},
  spinne:{mon:'spinne',dog:1,body:'#3a2a2a',dark:'#1a1212'},flatter:{mon:'flatter',dog:1,body:'#4a3a5a',dark:'#2a1a34'},
@@ -475,11 +475,43 @@ function monMake(o,P,pose,fr,sw){
     A(3,5+q,3,8,d);A(18,4+(st?-2:0),3,9,d);A(1,1+q,7,5,lv,1);A(16,0+q,8,5,lv,1);A(8,3,9,6,lv,1);A(10,4,4,2,lv2);A(2,2+q,3,2,lv2);
     if(!bl&&!hu){A(10,15,2,2,'#ffe060');A(14,15,2,2,'#ffe060')}else{A(10,16,2,1,'#1a1008');A(14,16,2,1,'#1a1008')}
     A(11,20,4,2,'#1a1008');if(st)A(11,20,4,3,'#1a1008');return P}
-  if(o.mon==='harpyie'){const q=sw?-2:0,sk='#d8b090',up=fr===1;if(st)ox=2;
-    if(up){A(1,3+q,4,3,d);A(3,6+q,6,4,b);A(6,9+q,5,4,b)}else{A(1,17+q,6,3,d);A(3,14+q,7,4,b)}
-    A(11,12+q,7,9,b,1);A(12,13+q,3,5,l);A(12,21+q,2,5,'#c8a040');A(16,21+q,2,5,'#c8a040');A(11,26+q,4,1,'#8a6a20');A(15,26+q,4,1,'#8a6a20');
-    A(14,5+q,6,7,sk,1);A(13,4+q,8,3,'#3a2a3a');A(13,7+q,2,6,'#3a2a3a');
-    if(!bl){A(18,8+q,1,1,'#ff3030')}else A(17,8+q,2,1,'#3a2020');A(18,10+q,2,1,'#8a4a3a');return P}
+  // Harpyie: schöne Frau mit Flügeln statt Armen, langem wehendem Haar, Federmieder und Raubvogelbeinen
+  if(o.mon==='harpyie'){const q=sw?-1:0,up=fr===1,t=fr?1:0,ca=pose==='cast',
+      hr=o.hair||'#a8283a',hs=adj(hr,.7),hh=adj(hr,1.45),sk='#f4d2bc',skd='#dcae98',
+      wg=b,wd=d,wl=adj(b,1.35),wt=o.tip||'#f6e4ee',fb=o.bod||'#4a1840',fl=adj(fb,1.6),go='#e8b838',lg='#d8a838',lgd='#8a6420',ir=o.iris||'#e8a020';
+    if(st)ox=2;
+    // hinterer Flügel
+    const W=up||ca?[[0,0,7],[1,-1,9],[2,0,10],[3,1,11],[4,2,11],[5,4,10],[6,5,10],[7,7,8],[8,8,7],[9,9,6],[10,10,5],[11,11,3]]
+      :[[0,14,6],[1,12,9],[2,11,11],[3,10,12],[4,10,11],[5,10,10],[6,10,9],[7,11,8],[8,11,6],[9,12,4],[10,12,3]];
+    W.forEach(([x,y,h],i)=>{const c=i%3===2?wd:i%2?wg:wl;A(x,y+q,1,h,c);if(up||ca)A(x,y+q,1,2,wt);else A(x,y+q+h-2,1,2,wt)});
+    A(4,(up||ca?5:13)+q,6,1,wd);
+    // Haar hinten, lang und wehend
+    A(10,3+q,5,4,hr,1);A(9,6+q,5,8,hr,1);A(8-t,12+q,4,5,hr,1);A(7-t,16+q,3,3,hs);A(10,13+q,2,6,hs);A(6-t,18+q,2,2,hs);
+    A(10,7+q,1,6,hh);A(8-t,14+q,1,3,hh);
+    // vorderer Flügel (Arm) hängt hinter dem Körper; im Angriff nach vorn gerissen, beim Zauber erhoben
+    if(st){A(17,11,4,3,wg,1);A(20,9,4,3,wl,1);A(23,8,2,2,wt);A(21,12,3,1,wd)}
+    else if(ca){A(17,11+q,3,3,wg,1);A(19,6+q,3,6,wl,1);A(20,3+q,2,4,wg);A(21,2+q,1,2,wt);A(22,6+q,1,3,wt)}
+    else{A(11,12+q,4,5,wg,1);A(10,16+q,4,5,wl);A(10,20+q,3,3,wg);A(10,22+q,3,1,wt);A(12,17+q,1,4,wd)}
+    // Beine: gefiederte Schenkel, dann schlanke Vogelläufe mit Krallen
+    const lx=st?3:0;
+    A(14+lx,24,2,5,lg);A(17+lx,24,2,5,lg);A(15+lx,24,1,4,lgd);A(18+lx,24,1,4,lgd);
+    A(13+lx,29,3,1,lgd);A(16+lx,29,4,1,lgd);A(13+lx,30,1,1,'#f0f0f0');A(15+lx,30,1,1,'#f0f0f0');A(16+lx,30,1,1,'#f0f0f0');A(19+lx,30,1,1,'#f0f0f0');
+    // Federrock in Flügelfarbe mit hellen Spitzen
+    A(12,20+q,8,3,wg,1);[[12,3],[14,4],[16,3],[18,4]].forEach(([x,h],i)=>{A(x,22+q,2,h,i%2?wd:wl);A(x,21+q+h,2,1,wt)});A(12,20+q,8,1,go);
+    // schmale Taille
+    A(14,17+q,4,3,sk,1);A(15,18+q,1,1,skd);
+    // Federmieder mit goldenem Rand
+    A(13,12+q,5,5,fb,1);A(17,13+q,2,3,fb,1);A(18,14+q,1,1,fl);A(14,13+q,2,1,fl);A(13,16+q,6,1,go);A(17,12+q,1,1,go);A(13,12+q,1,1,go);
+    A(14,11+q,3,1,sk);A(15,12+q,1,1,'#c02a4a');
+    // Kopf: feines Gesicht, große Augen mit langen Wimpern, rote Lippen
+    A(15,10+q,2,2,sk);A(14,4+q,6,7,sk,1);A(19,6+q,1,3,sk);A(15,10+q,4,1,skd);
+    A(13,2+q,7,3,hr,1);A(13,4+q,2,6,hr);A(19,3+q,1,2,hr);A(15,3+q,3,1,hh);A(18,4+q,1,1,hs);
+    A(13,3+q,1,1,go);A(12,2+q,1,1,wt);A(11,1+q,1,1,wl);
+    if(hu||bl)A(17,7+q,2,1,'#5a2030');else{A(17,6+q,2,2,'#1a0c14');A(18,6+q,1,1,ir);A(17,6+q,1,1,'#ffffff');A(16,5+q,3,1,'#1a0c14');A(16,6+q,1,1,'#1a0c14')}
+    A(17,5+q-(bl||hu?0:1),2,0,'#000');A(17,4+q,2,1,hs);
+    A(17,9+q,1,1,'#f0a0a8');A(19,8+q,1,1,skd);
+    if(ca||st){A(18,9+q,2,1,'#c0183c');A(18,10+q,1,1,'#5a0a1a')}else{A(18,9+q,2,1,'#d0204a');A(19,9+q,1,1,'#f06a80')}
+    return P}
   if(o.mon==='kroete'){const q=sw?1:0;if(st){ox=2}
     A(2,26,5,5,d,1);A(15,27,5,4,d,1);A(3,19-q,18,10+q,b,1);A(5,17-q,14,2,b);A(15,15-q,8,8,b,1);A(6,25,12,4,l);
     A(15,12-q,3,4,b);A(20,12-q,3,4,b);if(!bl){A(16,13-q,1,2,'#ffd020');A(21,13-q,1,2,'#ffd020')}else{A(15,14-q,3,1,d);A(20,14-q,3,1,d)}
