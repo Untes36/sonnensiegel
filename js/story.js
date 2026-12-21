@@ -1494,11 +1494,12 @@ async function bossMagnus(){
   if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Gestalt in violetter Kutte.');await say('Ignacius','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
   await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
-  let foes=['magnus','kritter'];
+  let foes=['magnus','wolfsritter','kriegswolf'];
+  if(has('wolf'))await Nar('Neben Magnus knurrt ein grauer Kriegswolf in Rüstung. Nox knurrt zurück. Zum ersten Mal.');
   if(S.flags.tarek1||S.flags.tarek2||S.flags.tarek3){
     if(has('tarek')){await say('Tarek','Herr. Ich habe ihm versprochen, dass ich neben {ihm|ihr} stehe.');await say('Feldherr Magnus','Tarek. Mein eigener Knappe. Natürlich.');tarekVorne()}
     else if(tarekHilft()){await Nar('Ein Mann mit zerbrochenem Siegel tritt neben Kael. Es ist Tarek.');await say('Tarek','Ich habe gesagt, ich stehe neben dir. Heute kämpfe ich mit.');await say('Feldherr Magnus','Tarek. Mein eigener Knappe. Natürlich.');S.flags.tarekMit=1;joinMember('tarek');tarekVorne()}
-    else{await Nar('Hinter Magnus tritt ein Mann mit zerbrochenem Siegel hervor. Es ist Tarek.');await say('Tarek','Ich habe dir dreimal die Hand gereicht, Kael. Jetzt halte ich dich auf. Für die, die du nicht gesehen hast.');foes=['magnus','kritter','tarek']}}
+    else{await Nar('Hinter Magnus tritt ein Mann mit zerbrochenem Siegel hervor. Es ist Tarek.');await say('Tarek','Ich habe dir dreimal die Hand gereicht, Kael. Jetzt halte ich dich auf. Für die, die du nicht gesehen hast.');foes=['magnus','wolfsritter','tarek']}}
   await battle(foes,{boss:1,music:'final',intro:'Feldherr Magnus zieht sein Schwert!'});
   S.flags.magnus=1;
   await Nar('Magnus sinkt auf ein Knie. Sein Schwert klirrt auf den Marmor.');
