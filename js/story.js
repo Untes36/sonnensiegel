@@ -1797,7 +1797,7 @@ async function endingB(){
   await K('Ich habe es getragen, seit ich ein Kind war. Es hat mir nicht nur die Augen genommen. Auch alles, was vorher war.');
   await cassianEntscheidet(rcC);
   await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
-  await Nar('Am Ausgang wirst du wählen: über die Berge fliehen – oder nach Aurenhall gehen und Aurelian zur Rede stellen.');
+  await Nar(S.flags.hsFin==='k'?'Hedda wartet auf euch. Am Ausgang entscheidest du, wohin es geht.':'Am Ausgang wirst du wählen: über die Berge fliehen – oder nach Aurenhall gehen und Aurelian zur Rede stellen.');
   save();
 }
 async function talkLyraEnd(){
