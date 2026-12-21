@@ -336,12 +336,12 @@ function extraEnts(){
 }
 
 /* ---------- Speicherstand-Vorschau beim Laden und Speichern ---------- */
-function svLook(m,st){const e=m.eq||DEF_EQ[m.id]||{};return{...LK[m.id==='kael'&&st.fem?'kaela':m.id],seal:m.id==='kael'&&!!st.seal,w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
+function svLook(m,st){const e=m.eq||DEF_EQ[m.id]||{};return{...LK[m.id==='kael'&&st.fem?'kaela':m.id],...stoff(e.a),seal:m.id==='kael'&&!!st.seal,w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
 function svVorschau(st){
   if(!st)return`<p class="hint">${esc(gT('Leerer Platz'))}</p>`;
   const f=st.flags||{},rc=Math.min((st.riss||[]).length,RISS_CAP[st.chap]??RISS_N);
   const siegel=st.seal?gT(`Risse im Siegel: ${rc}/${RISS_N}`):gT('Siegel abgelegt');
-  const bd=f.bund?gT('Bund: '+BUND_N[f.bund]):gT('Neutral');
+  const bd=bundZeile(st);
   const por=st.party.map(m=>{let h='';try{h=portImg(svLook(m,st))}catch(e){}return`<span class="svm">${h}<b>${esc(m.n)}</b><small>${esc(gT('Stufe'))} ${m.lv}</small></span>`}).join('');
   return`<p class="svk">${esc(gT(CHAP[st.chap]||''))}</p><p>${esc(MAPS[st.map]?tr(MAPS[st.map].name):'')} · ${esc(fmtPT(st.pt))}${st.ng?' · NG+'+st.ng:''}</p><p class="svr"><span>${esc(siegel)}</span><span>${esc(bd)}</span></p><div class="svp">${por}</div>`;
 }

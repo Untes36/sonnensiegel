@@ -140,6 +140,8 @@ function weapon(A,w){
       if(w.cv)A(12+tw,top,1,3,w.c);if(w.rune)for(let y=top+2;y<15;y+=3)A(14,y,1,1,w.rune);
       if(gs==='wide'){A(11,16,6,1,g,1);A(11,15,1,1,g);A(16,15,1,1,g)}else if(gs==='sun'){A(11,15,5,2,g,1);A(13,14,1,1,adj(g,1.3))}else{A(12,16,4,1,g)}
       if(gs==='ring')A(15,17,1,3,g);
+      if(w.mond){A(10,14,2,3,g);A(9,12,1,3,g);A(16,14,2,3,g);A(17,12,1,3,g)}
+      if(w.dorn){for(let y=top+1;y<15;y+=4){A(12,y,1,1,w.dorn);A(13+tw,y+2,1,1,w.dorn)}A(11,15,2,1,'#5a9a3a');A(15,15,2,1,'#5a9a3a')}
       A(13,17,1,3,w.grip||wood);A(13,20,1,1,w.gem||g);break}
     case 'stab':{A(13,3,1,21,w.c);const o=w.o,oD=adj(o,.7);
       switch(w.h){
@@ -238,7 +240,8 @@ function sideWeapon(A,w){
     case 'sonne':A(3,15,1,3,'#7a4a20');A(0,12,4,3,'#e0a92c');diag(1,11,12,'#fff4c0');diag(2,11,11,'#f4d060',1);A(-10,0,1,1,'#ffffff');break;
     case 'klinge':{const ls=Math.round((w.L||12)*.72),g=w.g||'#c8a040',tw=(w.th||3)>=3?2:1;
       A(3,15,1,2,w.grip||wood);A(3,17,1,1,w.gem||g);A(w.gs==='wide'?0:1,13,w.gs==='wide'?5:3,2,g);
-      for(let i=0;i<ls;i++){const o=w.cv?Math.round(w.cv*.6*(i/ls)**2):w.wave?((i>>1)%2):0;A(1-i+o,12-i,tw,1,w.c);A(1-i+o,12-i,1,1,adj(w.c,1.25));if(w.rune&&i%3===1&&tw>1)A(2-i+o,12-i,1,1,w.rune)}break}
+      for(let i=0;i<ls;i++){const o=w.cv?Math.round(w.cv*.6*(i/ls)**2):w.wave?((i>>1)%2):0;A(1-i+o,12-i,tw,1,w.c);A(1-i+o,12-i,1,1,adj(w.c,1.25));if(w.rune&&i%3===1&&tw>1)A(2-i+o,12-i,1,1,w.rune);if(w.dorn&&i%3===1)A((i%2?-i:1+tw-i)+o,12-i,1,1,w.dorn)}
+      if(w.mond){A(-2,13,3,1,g);A(-3,10,1,3,g);A(3,11,1,3,g);A(1,9,2,1,g)}break}
     case 'stab':{A(2,3,1,21,w.c);const o=w.o,oD=adj(o,.7);
       switch(w.h){
         case 'mond':A(0,-1,1,4,o);A(1,-2,2,1,o);A(1,2,2,1,o);break;
@@ -356,7 +359,12 @@ function hdWeapon(A,w){
       if(gs==='sun'){A(-1,15,7,3,g,1);A(1,14,3,1,adj(g,1.3));A(-2,16,1,1,g);A(6,16,1,1,g);A(2,13,1,1,adj(g,1.3))}
       if(w.gem)A(2,16,1,1,w.gem);
       for(let i=0;i<L;i++){const o=w.cv?Math.round(w.cv*(i/L)**2):w.wave?((i>>1)%2):0,x=1-i+o,y=15-i,t2=i>L-3?Math.max(1,th-(i-(L-3))):th;
-        A(x,y,t2,1,c);A(x,y,1,1,ed);if(t2>2)A(x+t2-1,y,1,1,dk);if(w.rune&&i%3===1&&i<L-2&&t2>2)A(x+1,y,1,1,w.rune)}
+        A(x,y,t2,1,c);A(x,y,1,1,ed);if(t2>2)A(x+t2-1,y,1,1,dk);if(w.rune&&i%3===1&&i<L-2&&t2>2)A(x+1,y,1,1,w.rune);
+        if(w.dorn&&i%4===2&&i<L-2){A(x-1,y,1,1,w.dorn);A(x-1,y-1,1,1,w.dorn);A(x+t2,y+1,1,1,w.dorn);A(x+t2+1,y+1,1,1,w.dorn)}}
+      // Sichelmond um die Parierstange, offen zur Klinge
+      if(w.mond){const m=w.mond,hl=adj(m,1.35);for(const[x,y]of[[-6,12],[-6,13],[-5,14],[-5,15],[-4,16],[-3,17],[-2,17],[-1,17],[2,15],[3,14],[3,13],[3,12],[2,11],[2,10],[1,9],[0,8]])A(x,y,2,1,m);for(const[x,y]of[[-6,12],[-6,13],[-5,14],[2,10],[1,9],[0,8]])A(x,y,1,1,hl)}
+      // Blätter und Ranke am Griff
+      if(w.dorn){A(-3,14,3,2,'#5a9a3a');A(-3,14,1,1,'#a8e07a');A(4,18,3,2,'#4a8a3a');A(6,19,1,1,'#a8e07a');A(4,20,1,1,'#5a9a3a');A(5,21,1,1,'#5a9a3a')}
       break}
     case 'stab':{A(3,1,2,31,w.c,1);A(3,12,2,1,adj(w.c,.6));A(3,13,2,1,adj(w.c,1.3));const o=w.o,oL=adj(o,1.3),oD=adj(o,.7);
       switch(w.h){
@@ -645,6 +653,8 @@ function wolfMake(o,A,P,pose,fr,sw){
   if(ac){const aL=adj(ac,1.3),aD=adj(ac,.68);
     A(9,14+low,10,4,ac,1);A(9,14+low,10,1,aL);A(9,17+low,10,1,tr);A(12,15+low,1,1,aL);A(16,15+low,1,1,aL);
     A(5,16+low,4,6,ac,1);A(5,16+low,1,6,aL);A(5,21+low,4,1,tr);
+    if(ar.mond){A(6,17+low,2,1,tr);A(6,18+low,1,2,tr);A(6,20+low,2,1,tr);A(10,12+low,1,2,tr);A(14,12+low,1,2,tr);A(18,12+low,1,2,tr)}
+    if(ar.blatt){for(const x of[9,12,15]){A(x,12+low,3,2,'#4a8a3a',1);A(x,12+low,1,1,'#a8e07a')}A(6,17+low,2,2,'#5a9a3a');A(7,19+low,1,1,'#a8e07a')}
     if(ar.tab){A(11,18+low,6,5,ar.tab);A(11,22+low,6,1,tr)}}
   // Kopf (beim Angriff nach vorn, beim Sieg Schnauze hoch)
   const hx=pose==='strike'?-2:0,hy=(howl?-2:0)+low;
@@ -825,6 +835,9 @@ function hdMake(o){
     if(hv.t==='mitra'){A(8,-3,8,7,hc,1);A(11,-4,2,1,hc);A(11,-2,2,6,'#ffffff')}
   }
   if(HEADK>1){const pv=[12+UX,14+UY];const a=headScale(P.splice(ih0),pv);P.push(...a);const b=headScale(P.splice(ib0,ib1-ib0),pv);P.splice(ib0,0,...b)}
+  // Zeichen der Fraktion auf der Schulter: Sichelmond oder Blätter
+  const zeichen=()=>{if(ar.mond){A(11,13,3,1,ar.mond);A(10,14,2,2,ar.mond);A(11,16,3,1,ar.mond);A(13,14,1,1,'#ffffff')}
+    if(ar.blatt){A(9,12,7,2,'#4a8a3a',1);A(10,14,2,2,'#5a9a3a');A(14,14,2,2,'#5a9a3a');A(10,12,1,1,'#a8e07a');A(13,12,1,1,'#a8e07a');A(15,14,1,1,'#a8e07a')}};
   const H=PS.h;
   if(!H){
     if(robe){A(8,15,5,6,c,1);A(4,19,6,4,c,1);A(4,22,6,1,ar.trim||d);A(2,19,3,3,sk,1)}
@@ -837,12 +850,14 @@ function hdMake(o){
       if(ar.t==='schuppe'){A(5,18,2,1,d);A(8,17,2,1,d)}
       if(o.hero)A(5,18,1,3,'#e0a92c');
     }
+    zeichen();
     if(wv){ox=0;oy=0;const W=[];hdWeapon((x,y,w,h,c,s)=>W.push([x+UX,y+UY,w,h,c,s]),wv);P.push(...W)}
   }else{
     const sx=11,sy=17,hx=H[0],hy=H[1],n=Math.max(Math.abs(hx-sx),Math.abs(hy-sy)),th=robe?4:3,col=robe?c:armC;
     for(let i=0;i<=n;i++){const x=Math.round(sx+(hx-sx)*i/n),y=Math.round(sy+(hy-sy)*i/n);A(x-1,y-1,th,th,col,0)}
     if(robe){const tx=Math.round(sx+(hx-sx)*.82),ty=Math.round(sy+(hy-sy)*.82);A(tx-1,ty-1,4,1,ar.trim||d)}
     if(plate){A(10,13,6,5,c,1);A(10,13,6,1,l);A(10,17,6,1,ar.trim)}
+    zeichen();
     A(hx-1,hy-1,3,3,plate?d:sk,1);
     if(wv){const W=[];hdWeapon((x,y,w,h,c,s)=>W.push([x,y,w,h,c,s]),wv);
       const vert=['stab','gabel','speer','krumm','stock'].includes(wv.t),base=vert?-90:-135;

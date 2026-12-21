@@ -100,7 +100,7 @@ async function fall(f) {
   log('Start', f.name);
   const { ctx, page } = await seite(f);
   await ev(page, VOR_ENDE);
-  await ev(page, `Object.assign(S.flags,${JSON.stringify({ ruf_orden: 0, ruf_kreis: 0, kontakt_daemmerung: 0, ...(f.ruf || {}), ...f.tarek, ...(f.extra || {}), bund: f.bund || '' })});0`);
+  await ev(page, `Object.assign(S.flags,${JSON.stringify({ ruf_orden: 0, ruf_kreis: 0, kontakt_daemmerung: 0, ...(f.ruf || {}), ...f.tarek, ...(f.extra || {}), bund: f.bund || ARG.bund || '' })});0`);
   await ev(page, `__R.vorgabe=${JSON.stringify(f.wahl)};run(hoehleExit);0`);
   let shot = false;
   const t0 = Date.now(); let ende = '';

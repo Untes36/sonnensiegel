@@ -104,7 +104,9 @@ const accFx=(m,f)=>!!(m&&m.eq&&m.eq.r&&EQ[m.eq.r]&&EQ[m.eq.r].fx===f);
 for(const k in EQ){const w=EQ[k].who;if(EQ[k].s!=='w'&&w.includes('kael')&&!w.includes('cassian'))w.push('cassian');if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(EQ[k].s==='r'&&w.includes('kael')&&!w.includes('wolf'))w.push('wolf');if(EQ[k].s!=='w'&&w.includes('sigrun')&&!w.includes('serana'))w.push('serana');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla');if(w.includes('sigrun')&&!w.includes('tarek'))w.push('tarek');}
 const DEF_EQ={tarek:{w:'bruchklinge',a:'wanderleder',h:null},serana:{w:'diebesdolch',a:'diebesleder',h:null},wolf:{w:'wolfkrallen',a:'wolfsharnisch',h:null},cassian:{w:'hauptmannsspeer',a:'kettenhemd',h:null},morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf',r:'Schmuck'};
-function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
+// Manche Rüstungen bringen einen eigenen Umhang und Schal mit
+function stoff(k){const v=EQ[k]&&EQ[k].v,r={};if(v&&v.cape)r.cape=v.cape;if(v&&v.scarf)r.scarf=v.scarf;return r}
+function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],...stoff(e.a),seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:EQ[e.h]&&EQ[e.h].v}}
 const LEARN={tarek:[['klingenstoss',1],['siegelbruch',1],['knappenschild',1],['kesselschwur',1]],serana:[['stehlen',1],['giftklinge',3],['blendpulver',5],['hinterhalt',8],['dolchregen',12]],wolf:[['biss',1],['heulen',3],['faehrte',4],['reissen',6],['lecken',7],['treuschutz',9],['rudel',10],['nachtjagd',13]],cassian:[['lanze',1],['wacht',3],['ansturm',6],['banner',10],['sonnenlanze',14]],morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
 const BOND={cassian:'schulter',morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
 const TGT={self:'Selbst',en:'1 Gegner',all:'Alle Gegner',ally:'1 Verbündeter',party:'Ganze Gruppe',dead:'1 Gefallener'};
@@ -287,7 +289,7 @@ const LORE={
 };
 const ELN={feuer:'Feuer',eis:'Eis',licht:'Licht'},ELC={feuer:'#ff8a40',eis:'#8ad8ff',licht:'#ffe07a'};
 const LB={tarek:{n:'Für die Vergessenen'},serana:{n:'Goldener Schnitt'},wolf:{n:'Mondgeheul'},cassian:{n:'Königsschwur'},morla:{n:'Walpurgisnacht'},kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
-const STN={gift:'Gift',schlaf:'Schlaf',blind:'Blind'};
+const STN={gift:'Gift',schlaf:'Schlaf',blind:'Blind',fessel:'Gefesselt'};
 function bes(id){S.bes=S.bes||{};return S.bes[id]=S.bes[id]||{}}
 const MEMO={
  vogel:{n:'Holzvogel',a:'Ein Götzenbild der Schatten. Kael hat einen Flügel abgebrochen, damit es keine Macht mehr hat.',b:'Ein geschnitzter Vogel. Kinderspielzeug. Der Flügel brach, als Kael darauf trat.'},

@@ -270,13 +270,13 @@ function portMake(o,ex,talk,blink){
   const coll=()=>{for(let y=48;y<60;y++){const w=Math.max(0,6-(y-48));R(cx-w,y,w*2,1,sk)}};
   switch(ar.t){
     case 'platte':E(13,54,10,6,ac);E(51,54,10,6,ac);E(12,52,6,2,aL);E(50,52,6,2,aL);R(4,57,18,1,trim);R(42,57,18,1,trim);
-      R(24,47,16,5,adj(ac,.9));R(24,47,16,1,aL);R(31,52,2,8,aD);R(26,53,4,5,aL);if(ar.gold){R(24,51,16,1,'#e0a92c');R(30,54,4,4,'#e0a92c')}break;
+      R(24,47,16,5,adj(ac,.9));R(24,47,16,1,aL);R(31,52,2,8,aD);R(26,53,4,5,aL);if(ar.gold){R(24,51,16,1,'#e0a92c');R(30,54,4,4,'#e0a92c')}if(ar.mond)for(const x of[11,50]){R(x,51,4,1,ar.mond);R(x-1,52,2,3,ar.mond);R(x,55,4,1,ar.mond)}break;
     case 'kette':for(let y=49;y<60;y+=2)for(let x=cx-sw(y)+((y>>1)&1);x<cx+sw(y);x+=2)P(x,y,aD);
       if(ar.tab){for(let y=51;y<60;y++)R(25,y,14,1,ar.tab);R(25,51,1,9,trim);R(38,51,1,9,trim);R(25,51,14,1,trim);R(25,52,1,8,adj(ar.tab,1.25))}
       R(23,47,18,4,adj(ac,.85));R(23,47,18,1,aL);break;
     case 'leder':coll();R(cx-7,48,2,12,aD);R(cx+5,48,2,12,aD);for(let y=50;y<60;y+=2){P(cx-9,y,aL);P(cx+8,y,aL)}
       if(ar.studs)for(const[x,y]of[[12,54],[18,52],[44,52],[50,54],[16,57],[48,57]])P(x,y,'#e8e8f0');R(cx-1,56,2,2,'#c0a050');break;
-    case 'schuppe':for(let y=49;y<60;y+=2)for(let x=cx-sw(y)+((y>>1)&1)*2;x<cx+sw(y);x+=4){R(x,y,3,1,aL);R(x,y+1,3,1,aD)}R(24,47,16,3,'#c0a050');break;
+    case 'schuppe':for(let y=49;y<60;y+=2)for(let x=cx-sw(y)+((y>>1)&1)*2;x<cx+sw(y);x+=4){R(x,y,3,1,aL);R(x,y+1,3,1,aD)}R(24,47,16,3,'#c0a050');if(ar.blatt)for(const[x,y]of[[6,53],[12,50],[18,49],[41,49],[47,50],[53,53]]){R(x,y,5,3,'#4a8a3a');R(x+1,y,2,1,'#a8e07a')}break;
     case 'robe':{coll();const t=trim;for(let y=48;y<60;y++){const w=Math.max(0,6-(y-48));P(cx-w-1,y,t);P(cx-w-2,y,t);P(cx+w,y,t);P(cx+w+1,y,t)}
       R(cx-sw(52),52,4,8,adj(ac,.9));if(ar.sash){R(cx-1,57,2,3,ar.sash)}break}
     default:coll();R(cx-sw(50),50,sw(50)*2,1,aL);

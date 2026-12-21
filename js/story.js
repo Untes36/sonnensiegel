@@ -1015,7 +1015,7 @@ async function bundFolgen(){
   const cGeht=b==='daemmerung'||(b==='kreis'&&((S.bond&&S.bond.cassian)||0)<CASSIAN_VERTRAUEN);
   if(cGeht&&has('cassian')){
     await say('Cassian',b==='kreis'?'Der Alte Kreis? Kael, das sind Ketzer. Ich kann nicht mit Euch gehen. Nicht dorthin.':'Die Dämmerung? Die rufen die Schatten, die wir jagen! Nein. Hier trennen sich unsere Wege.');
-    await say('Cassian','Wenn Ihr zurückfindet, wartet ich in der Sonnenburg.');awayLeave('cassian');await Nar('Cassian geht.')}
+    await say('Cassian','Wenn Ihr zurückfindet, warte ich in der Sonnenburg.');awayLeave('cassian');await Nar('Cassian geht.')}
   else if(!cGeht&&S.away&&S.away.cassian){S.flags.cassianWarte=1}
   const bGeht=b==='orden'&&S.chap>=3&&riss()<11;
   if(bGeht&&has('brann')){
@@ -1024,22 +1024,7 @@ async function bundFolgen(){
   else if(!bGeht&&S.away&&S.away.brann){S.flags.brannWarte=1}
   save();
 }
-async function bundWahl(fac,wer){
-  const b=bund(),rk=BUND_RUF[fac];
-  if(b===fac){const r=await ask(`Kael gehört zum ${gT(BUND_N[fac])}.`,['Den Bund lösen','Dabei bleiben']);
-    if(r===0){S.flags.bund='';addRuf(rk,-1);await Nar('Kael löst den Bund. Von jetzt an steht {er|sie} für sich allein.');await bundFolgen()}return}
-  if(ruf(rk)<BUND_MIN)return;
-  const r=await ask(`${wer} bietet Kael an, sich dem ${gT(BUND_N[fac])} anzuschließen.`,['Anschließen','Neutral bleiben']);
-  if(r!==0)return;
-  if(fac==='daemmerung'){await say('Ignacius','Dann brich das hier. Ein Ordenssiegel, gesegnet in Aurenhall. Zerbrich es, und du gehörst der Nacht.');await Nar('Das fremde Siegel zerspringt in Kaels Hand. Die Splitter sind kalt.');addRuf('ruf_orden',-2)}
-  if(fac==='kreis'){await say('Mutter Hedda','Dann trag das hier. Wurzelgarn. Es macht dich nicht unsichtbar. Aber es erinnert dich.');addRuf('ruf_orden',-1)}
-  if(fac==='orden'){await say('Bruder Benedikt','Kniet nieder, Kael. Schwört dem Licht, dem König und dem Orden.');await K('Ich schwöre.');addRuf('ruf_kreis',-1)}
-  S.flags.bund=fac;addRuf(rk,1);sfx('lvl');
-  await Nar(`Kael gehört jetzt zum ${gT(BUND_N[fac])}.`);
-  if(has('serana'))await seranaBund(fac);
-  if(!S.flags.h_bund){S.flags.h_bund=1;await info(`<h3>Bund</h3><p>Kael kann sich dem Sonnenorden, dem Alten Kreis oder der Letzten Dämmerung anschließen. Das ist freiwillig. Wer sich nicht entscheidet, bleibt neutral.</p><p>Ein Bund stärkt den Ruf bei dieser Seite für das Ende. Aber nicht jeder Gefährte geht jeden Weg mit. Den Bund kannst du dort wieder lösen, wo du ihn geschlossen hast.</p>`)}
-  await bundFolgen();
-}
+// Beitritt, Titel, Fähigkeiten und Ausrüstung der Fraktionen: js/bund.js (bundWahl)
 /* ---------- Das Königreich Regnum Solis Ortūs ---------- */
 // Erlasse des Königs, je Kapitel
 const ERLASS=[null,
@@ -2119,7 +2104,7 @@ function sealBox(){
   if(!S)return null;const st=SEAL_STATE(),n=Math.min(riss(),RISS_N);
   const t=st===2?gT('Gebrochen'):st===1?gT(`Risse ${n}/${RISS_N}`):gT('Unversehrt');
   const rf=Object.keys(RUF).map(k=>`<i title="${esc(gT(RUF[k][1]))}"><img class="sym" src="${symURL(RUF[k][0])}" alt="">${ruf(k)}</i>`).join('');
-  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}<em class="ruf">${rf}</em><small class="bund">${esc(gT(bund()?'Bund: '+BUND_N[bund()]:'Neutral'))}</small></span>`);
+  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}<em class="ruf">${rf}</em><small class="bund">${esc(bundZeile(S))}</small></span>`);
   sealIcon(d.querySelector('canvas'),n,st);return d;
 }
 function goalBox(){
@@ -2277,7 +2262,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3><p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>`:''}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){

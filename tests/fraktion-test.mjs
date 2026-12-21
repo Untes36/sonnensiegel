@@ -58,9 +58,10 @@ async function seite(f) {
   return { ctx, page };
 }
 const frei = "mode==='walk'&&!stack.length&&!busy&&!B";
+// Hier geht es nur um die Aufträge: Beitritte werden abgelehnt (dafür gibt es bund-test.mjs)
 // Eine Figur ansprechen und alles spielen lassen, bis wieder Ruhe ist
 async function rede(page, map, id, vorgabe = []) {
-  const da = await ev(page, `(()=>{S.map=${JSON.stringify(map)};GPc=null;const e=ents().find(e=>e.id===${JSON.stringify(id)});if(!e)return false;__R.vorgabe=${JSON.stringify(vorgabe)};run(()=>e.talk());return true})()`);
+  const da = await ev(page, `(()=>{S.map=${JSON.stringify(map)};GPc=null;const e=ents().find(e=>e.id===${JSON.stringify(id)});if(!e)return false;__R.vorgabe=${JSON.stringify([['\\|.*(Anschließen|Join)', 1], ['Weiter dienen|Keep serving', 0], ...vorgabe])};run(()=>e.talk());return true})()`);
   if (!da) return false;
   const t0 = Date.now(); let ruhig = 0;
   while (Date.now() - t0 < 180000) {
