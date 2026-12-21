@@ -1426,6 +1426,7 @@ async function bossAurelian(){
   await say('Aurelian','Wer im Weg steht, ist Schatten. So war es immer. So hält das Licht zusammen.');
   await K('Dann ist dein Licht nichts wert.');
   if(has('morla')){await say('Aurelian','Und du bringst eine Hexe in mein Haus.');await say('Morla','Viel Licht für einen alten Mann. Mal sehen, wie gut es brennt.')}
+  if(typeof saatAurelian==='function')await saatAurelian();
   await say('Aurelian','Du enttäuschst mich. Dann richte ich dich selbst.');
   await battle(['aurelian'],{boss:1,music:'final',intro:'Aurelian erhebt den Sonnenstab!'});
   S.flags.aurelBoss=1;

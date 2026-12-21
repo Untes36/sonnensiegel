@@ -124,8 +124,10 @@ const andere = () => lauf({ name: 'andere-wege-de', lang: 'de' }, [
 const bundTest = () => lauf({ name: 'bund-orden', lang: 'de', extra: "S.flags.bund='orden'" }, [['garten', 'hedda', [A]]],
   s => [s.k[0] !== 0 && 'Hedda gab trotz Orden-Bund einen Auftrag'].filter(Boolean));
 
+const saat = () => lauf({ name: 'saat-en', lang: 'en', extra: "S.flags.archiv=1;S.chap=3" }, [['archiv', 'saatbuch'], ['thron', 'saatbrief']],
+  s => [!['saat', 'kasse'].every(r => s.riss.includes(r)) && 'Risse saat/kasse fehlen: ' + s.riss].filter(Boolean));
 const nur = ARG.nur ? String(ARG.nur).split(',') : null;
-const alle = { 'orden-de': orden, 'kreis-en': kreis, 'daemmerung-en-kaela': daemmerung, 'andere-wege-de': andere, 'bund-orden': bundTest };
+const alle = { 'orden-de': orden, 'kreis-en': kreis, 'daemmerung-en-kaela': daemmerung, 'andere-wege-de': andere, 'bund-orden': bundTest, 'saat-en': saat };
 await Promise.all(Object.entries(alle).filter(([n]) => !nur || nur.includes(n)).map(([, f]) => f()));
 const md = ['# Test: Aufträge der drei Seiten', ''];
 for (const e of ergebnisse) { md.push(`## ${e.ok ? '✓' : '✗'} ${e.name}`); for (const a of e.abw) md.push(`- ${a}`); md.push('', '<details><summary>Texte</summary>', '', ...e.texte.map(t => `- ${t}`), '', '</details>', ''); }
