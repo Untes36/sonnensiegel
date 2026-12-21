@@ -9,7 +9,7 @@ const LK={
  cassian:{pid:'cassian',hair:'#4a2e1c',hs:'short',skin:'#f0caa4',cape:'#8a1a2a',legs:'#4a3a40',boots:'#2a1e16'},
  kultist:{hair:'#1a1a1a',hs:'short',skin:'#d8b8a0',a:{t:'robe',c:'#1a0c22',trim:'#5a2a7a',sash:'#d02040'},h:{t:'kapuze',c:'#120818'},w:{t:'stab',c:'#2a1a2a',o:'#d02040'},legs:'#1a1020'},
  kultistin:{hair:'#3a1a2a',hs:'long',fem:1,skin:'#e8c8b0',a:{t:'robe',c:'#22102c',trim:'#7a3a9a',sash:'#d02040'},h:{t:'kapuze',c:'#160a1e'},w:{t:'stab',c:'#2a1a2a',o:'#ff4a5a'}},
- tarek:{hair:'#d6dae2',hs:'long',skin:'#d8a882',a:{t:'leder',c:'#5a5048'},cape:'#4a4a52',w:{t:'schwert',c:'#9aa0aa'},legs:'#2a2420',boots:'#1a1410'},
+ tarek:{pid:'tarek',hair:'#d6dae2',hs:'long',skin:'#d8a882',a:{t:'leder',c:'#5a5048'},cape:'#4a4a52',w:{t:'schwert',c:'#9aa0aa'},legs:'#2a2420',boots:'#1a1410'},
  praediger:{hair:'#c8c8c8',hs:'short',beard:'#c8c8c8',skin:'#c8a890',a:{t:'robe',c:'#2a1238',trim:'#d02040',sash:'#d02040'},h:{t:'kapuze',c:'#1a0a24'},w:{t:'stab',c:'#1a0a1a',o:'#ff2a4a',wing:1},legs:'#1a1020'},
  hedda:{hair:'#d8d0c0',hs:'long',fem:1,skin:'#d8b090',a:{t:'robe',c:'#4a6a3a',trim:'#8a6a3a',sash:'#7a5030'},h:{t:'kapuze',c:'#3a5a2a'},w:{t:'stock'}},
  wurzelh:{hair:'#5a3a1a',hs:'short',beard:'#5a3a1a',skin:'#d9a37a',a:{t:'tunic',c:'#6a5030'},cape:'#3a5a2a',legs:'#4a3a2a',h:{t:'hut',c:'#4a6a3a'}},

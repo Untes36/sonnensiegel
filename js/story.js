@@ -570,6 +570,7 @@ async function campfire(){
   await Nar(ok?'Die Gruppe ist erholt. Spielstand gespeichert.':'Die Gruppe ist erholt. Speichern ist in diesem Browser nicht möglich.');
   if(ok&&await ask('Zusätzlich in einen festen Speicherplatz schreiben?',['Nein, weiter','Platz wählen'])===1)await saveMenu();
   if(await seranaFeuer())return;
+  if(S.flags.route&&!S.flags.vorNacht&&!S.flags.aurelBoss){await vorNacht();return}
   await campTalk();
   const rb=rbNext();if(rb&&mode==='walk')await rbFrage(rb);
 }
@@ -651,6 +652,7 @@ async function onEnter(){
   if(S.map==='dom'&&!f.domIn){f.domIn=1;
     await Nar('Die Kathedrale des Lichts. Hunderte Siegel glänzen an den Wänden.');
     await K('Jedes davon hat jemandem die Augen verbunden.');}
+  if(S.map==='dom'&&f.route&&!f.domHilfe)await domHelfer();
   if(S.map==='klamm'&&!f.klamm){f.klamm=1;
     await Nar('Die Dornenklamm. Steile Felswände, wilde Dornen und irgendwo das Plätschern eines Bachs.');
     if(has('brann'))await Br('Hier unten gibt’s keine Bauern, {Kleiner|Kleine}. Nur Biester. Echte.');
@@ -1382,6 +1384,7 @@ async function talkMaraRoute(){
   if(!S.flags.maraBrief)await K('...Ja. Ich erzähle Euch alles, wenn es vorbei ist.');
 }
 async function hoehleExit(){
+  if(!S.flags.tarekRede&&!S.flags.route&&tarekGetroffen())await tarekRede();
   const r=await ask('Der Ausgang der Höhle. Wohin jetzt?',['Mit Lyra und den Kindern über die Berge (Ende)','Nach Aurenhall: Aurelian zur Rede stellen','Noch bleiben']);
   if(r===0)return endingB2();
   if(r===2){placePlayer(S.x,S.y+1);return}
@@ -1392,6 +1395,7 @@ async function hoehleExit(){
   S.flags.route=1;
   if(bund()==='daemmerung'){await Ly('Aber nicht neben der Dämmerung. Nicht neben denen, die die Schatten rufen. Ich gehe allein vor.');}
   else if(!has('lyra')){const m=S.lyraM||mkMember('lyra',joinLv());S.lyraM=null;for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.splice(1,0,m);toast('Lyra schließt sich an!')}
+  await vorNacht();
   await Nar('Ziel: die Kathedrale des Lichts in Aurenhall. Westlich der Sonnenburg.');
   save();await go('feld',22,18);
 }
@@ -1466,7 +1470,7 @@ async function tarekGarten(){
     if(res==='win')await Nar('Tarek flieht mit den Kindern in den Nebel. Er dreht sich nicht mehr um.')}
   save();
 }
-const tarekHilft=()=>(S.flags.tarekG||0)>=TAREK_HILFE;
+const tarekHilft=()=>!S.flags.tarekWeg&&((S.flags.tarekG||0)>=TAREK_HILFE||!!S.flags.tarekVers||!!S.flags.tarekMit);
 async function bossMagnus(){
   await Nar('Schwere Schritte auf dem Marmor. Rot und Gold füllen das Portal: die Garde des Königs.');
   await say('Feldherr Magnus','Aurelian am Boden. Und das Siegel... abgelegt. Ich hätte es wissen müssen.');
@@ -1484,13 +1488,15 @@ async function bossMagnus(){
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
   let foes=['magnus','kritter'];
   if(S.flags.tarek1||S.flags.tarek2||S.flags.tarek3){
-    if(tarekHilft()){await Nar('Ein Mann mit zerbrochenem Siegel tritt neben Kael. Es ist Tarek.');await say('Tarek','Ich habe gesagt, ich stehe neben dir. Den Ritter übernehme ich.');await say('Feldherr Magnus','Tarek. Mein eigener Knappe. Natürlich.');foes=['magnus']}
+    if(has('tarek')){await say('Tarek','Herr. Ich habe ihm versprochen, dass ich neben {ihm|ihr} stehe.');await say('Feldherr Magnus','Tarek. Mein eigener Knappe. Natürlich.');tarekVorne()}
+    else if(tarekHilft()){await Nar('Ein Mann mit zerbrochenem Siegel tritt neben Kael. Es ist Tarek.');await say('Tarek','Ich habe gesagt, ich stehe neben dir. Heute kämpfe ich mit.');await say('Feldherr Magnus','Tarek. Mein eigener Knappe. Natürlich.');S.flags.tarekMit=1;joinMember('tarek');tarekVorne()}
     else{await Nar('Hinter Magnus tritt ein Mann mit zerbrochenem Siegel hervor. Es ist Tarek.');await say('Tarek','Ich habe dir dreimal die Hand gereicht, Kael. Jetzt halte ich dich auf. Für die, die du nicht gesehen hast.');foes=['magnus','kritter','tarek']}}
   await battle(foes,{boss:1,music:'final',intro:'Feldherr Magnus zieht sein Schwert!'});
   S.flags.magnus=1;
   await Nar('Magnus sinkt auf ein Knie. Sein Schwert klirrt auf den Marmor.');
   await say('Feldherr Magnus','Zwanzig Jahre... und ich habe nie hingesehen. Du schon.');
   if(S.flags.cassianTreue===0){await say('Cassian','Ich... kann das nicht mehr.');await Nar('Cassian lässt seinen Speer fallen und nimmt sein Siegel ab. Lange starrt er auf die Gesichter der Garde.')}
+  await nachMagnus();
 }
 // Ende „Der Wandel“: nur wer alle Risse gefunden und mindestens einmal den unbequemen Weg gewählt hat
 const WANDEL_RISSE=RISS_N;
@@ -1511,7 +1517,8 @@ async function endingW(){
   await Nar('Die Überlebenden kehrten nach Weidenau zurück. Einige Siedler blieben trotzdem und bauten neben ihnen, nicht an ihrer Stelle.');
   if(S.flags.maraBrot||S.flags.maraBrief)await Nar('Kael erzählte Mara von Jorin. Sie weinte, und dann gab sie {ihm|ihr} Brot.');
   if(S.flags.cassianTreue===2)await Nar('Cassian trug das erste neue Siegel. Er sagt, es tue weh. Er nimmt es trotzdem nicht ab.');
-  if(S.flags.magnus)await Nar('Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
+  if(S.flags.magnus)await Nar(S.flags.magnusW===3?'Magnus bat darum, das zweite zu tragen. Kael gab es ihm, ohne ein Wort.':'Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
+  await endeTarek('wandel');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
   if(rufE('ruf_kreis')>=WANDEL_KREIS)await Nar('Mutter Hedda flocht um jedes neue Siegel einen Kreis aus Wurzeln. Tag und Nacht, sagte sie. Nicht das eine ohne das andere.');
   await Nar('Kael schlief nie wieder eine Nacht durch. {Er|Sie} sagt, das sei gerecht.');
@@ -1533,7 +1540,8 @@ async function endingC(){
   await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
   if(rufE('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
-  if(S.flags.magnus)await Nar('Magnus legte sein Amt nieder. Man sagt, er besuche jeden Herbst Weidenau und spreche mit niemandem.');
+  if(S.flags.magnus)await endeMagnus();
+  await endeTarek('urteil');
   if(S.flags.cassianTreue===2)await Nar('Cassian blieb an Kaels Seite. Er trägt keinen Rang mehr, nur noch seinen Namen.');
   else if(S.flags.cassian)await Nar('Cassian verließ die Garde. Er schrieb Kael einen Brief, den er nie abschickte.');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
@@ -1691,6 +1699,7 @@ async function endingA(){
   await Br('Nichts. Feier schön.');
   await say('Feldherr Magnus','Gut gemacht, Kael. Du trägst es, wie ich es getragen habe. Mein Kind.');
   if(has('cassian'))await Nar('Am selben Abend schlug König Severus Hauptmann Cassian zum Ritter. Er sah dabei nur Kael an.');
+  if(tarekGetroffen())await Nar('Im Frühjahr fing der Orden einen Siegelbrecher mit silbernem Haar. Kael war dabei. {Er|Sie} sah nur einen Schatten, der etwas von einem Apfelbaum murmelte.');
   if(rufE('ruf_orden')>=BEWAHREN_ORDEN)await Nar('Im Winter zog Kael gegen den Alten Kreis und die Letzte Dämmerung. Danach gab es in den Grenzlanden keine Wurzeln mehr an den Türen.');
   await K('Das Licht hat gesiegt.');
   const rc=riss();
@@ -1737,6 +1746,7 @@ async function endingB2(){
   await Nar('Man sagt, in den Bergen lebe {ein Mann|eine Frau}, {der|die} Gräber pflegt und Kindern Holzvögel schnitzt.');
   await Nar('{Er|Sie} trägt kein Siegel mehr.');
   if(has('morla'))await Nar('Morla zog mit in die Berge. Ihr Kessel ist nie leer, und jeder, der an ihre Tür klopft, bekommt Haferbrei.');
+  await endeTarek('wahrheit');
   await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.','wahrheit');
 }
 // Enden-Galerie und Neues Spiel+ (geräteweit gespeichert)
