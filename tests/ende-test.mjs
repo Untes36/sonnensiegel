@@ -168,8 +168,6 @@ async function kapitel3() {
   while (Date.now() - t0 < 10 * 60000) {
     const r = await ev(page, '__bot()').catch(() => 'fehler');
     if (await ev(page, "ch3Open()&&mode==='walk'&&!stack.length&&!busy").catch(() => false)) break;
-    // Kristallrätsel im Turm gibt es schon seit Langem; hier nur abkürzen (der Bot probiert sonst endlos)
-    await ev(page, "(S.map==='turm'&&TF[tfl()].puz&&!S.flags['tw'+tfl()]&&(S.flags['tw'+tfl()]=1),0)").catch(() => 0);
     await sleep(r === 'warten' ? 60 : 25);
   }
   await page.screenshot({ path: path.join(OUT, `ende-${f.name}.png`) });

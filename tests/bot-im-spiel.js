@@ -115,7 +115,23 @@ window.__bot = () => {
   if (R[rk + 'n'] != null && litN < R[rk + 'n']) R[rk + 'v'] = (R[rk + 'v'] || 0) + 1;
   R[rk + 'n'] = litN;
   let ziel = null;
-  if (runen.length) ziel = [runen[(R[rk + 'v'] || 0) % runen.length]];
+  const alleRunen = es.filter(e => e.rune && e.talk);
+  if (runen.length && alleRunen.length && !es.some(e => e.lever)) {
+    // Kristallrätsel: richtige Reihenfolge Stück für Stück finden (bekannter Anfang + nächster Versuch)
+    const k = rk + (S.map === 'turm' ? ':' + S.tf : ''), st = R[k] = R[k] || { pre: [], i: 0, want: null };
+    const talks = id => R.talks[S.map + ':' + id] || 0;
+    if (st.want) {
+      const lit = alleRunen.filter(e => e.lit).length;
+      if (lit === st.wantN + 1) { if (st.want === 'neu') { st.pre.push(st.wantId); st.i = 0; } st.want = null; }
+      else if (talks(st.wantId) > st.wantT) { if (st.want === 'neu') st.i++; st.want = null; }
+    }
+    const lit = alleRunen.filter(e => e.lit).length;
+    let z;
+    if (lit < st.pre.length) z = alleRunen.find(e => e.id === st.pre[lit]);
+    else { const kand = runen.filter(e => !st.pre.includes(e.id)); z = kand[st.i % Math.max(1, kand.length)] || runen[0]; }
+    if (!st.want) { st.want = lit < st.pre.length ? 'pre' : 'neu'; st.wantId = z.id; st.wantN = lit; st.wantT = talks(z.id); }
+    ziel = [z];
+  } else if (runen.length) ziel = [runen[(R[rk + 'v'] || 0) % runen.length]];
   else ziel = es.filter(e => e.talk && !e.foe && !R.talks[S.map + ':' + (e.id || e.x + ',' + e.y)]);
   let path = ziel.length ? bfs((x, y) => ziel.some(e => e.x === x && e.y === y)) : null;
   if (!path) path = bfs((x, y) => free(x, y) && !vis[x + ',' + y]);
