@@ -311,9 +311,9 @@ function hsWelt(a){
   if(m==='wacht'&&(w==='d'&&f.hd||f.hdF1)){a=a.filter(e=>e.id!=='signal');
     a.push(f.hdF1?{id:'signal',x:10,y:1,brazier:1,talk:()=>Nar('Eine kalte Feuerschale. Es riecht nach nasser Asche.')}:{id:'signal',x:10,y:1,fire:1,talk:hsFeuer1});
     const r=f.hdF1&&a.find(e=>e.id==='rudger');if(r&&!f.wk===false){const t=r.talk;r.talk=async()=>{if(!f.hdR){f.hdR=1;await say('Rudger','Drei Wagen sind nachts vom Weg abgekommen. Zwei haben wir gefunden.');save();return}return t()}}}
-  if(m==='burg'&&(w==='d'&&f.hd||f.hdF2)){a=a.filter(e=>!(e.x===9&&e.y===6));a.push({id:'hdF2',x:9,y:6,prop:'sonnenlicht',aus:!!f.hdF2,talk:hsFeuer2});
+  if(m==='burg'&&(w==='d'&&f.hd||f.hdF2)){a.push({id:'hdF2',x:18,y:5,prop:'sonnenlicht',aus:!!f.hdF2,talk:hsFeuer2});
     const t0=f.hdF2&&!f.route&&a.find(e=>e.id==='tobi');if(t0)t0.talk=()=>say('Knappe Tobi','Ohne das Altarlicht haben sie mich vom Dienst genommen. Ich sage nicht, dass Ihr es wart. Ich sage es niemandem.')}
-  if(m==='archiv'&&(w==='d'&&f.hd||f.hdF3)){a=a.filter(e=>!(e.x===16&&e.y===2));a.push({id:'hdF3',x:16,y:2,prop:'sonnenlicht',aus:!!f.hdF3,talk:hsFeuer3})}
+  if(m==='archiv'&&(w==='d'&&f.hd||f.hdF3)){a.push({id:'hdF3',x:16,y:2,prop:'sonnenlicht',aus:!!f.hdF3,talk:hsFeuer3})}
   if(m==='hoehle'){
     if(w==='d')a.push({id:'hsig',x:9,y:12,look:'praediger'},{id:'hsny',x:7,y:13,look:'nyra'});
     if(w==='k'&&f.hsBene)a.push({id:'hsbe',x:13,y:12,look:'benedikt'})}

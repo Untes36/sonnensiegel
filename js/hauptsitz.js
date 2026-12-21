@@ -149,7 +149,7 @@ const HS_LICHT={leuchtpilz:[30,.8],kochkessel:[38,.9],erstewurzel:[70,.75,32,-14
   for(let i=0;i<16;i++){const k=(now/9000+i*.137)%1,x=(i*61+Math.sin(now/1500+i)*9+i*i*7)%W,y=H-k*H;g.globalAlpha=.55*Math.sin(k*Math.PI);g.fillStyle=glas?(i%3?'#a884ff':'#ffffff'):(i%3?'#8affc0':'#e8ffd0');g.fillRect(Math.round(x),Math.round(y),1,1)}g.globalAlpha=1;
 }}
 {const alt=music;music=function(name){return alt(name==='wurzelgrund'?'garten':name==='glashalle'?'kessel':name)}}
-WM.wurzelgrund=[272,22];WM.glashalle=[352,197];
+WM.wurzelgrund=[288,17];WM.glashalle=[350,181];
 WMN.wurzelgrund='Wurzelgrund';WMN.glashalle='Glashalle';
 TRAVEL.push(['wurzelgrund',12,15],['glashalle',9,15]);
 SVC_ID.hswurzel='a';SVC_ID.hsglas='h';

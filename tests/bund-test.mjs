@@ -94,11 +94,13 @@ async function lauf(f, tun) {
   const R = await ev(page, '[...__R.texts]'); if (f.lang === 'en') for (const t of R) if (deutsch(t)) deutschReste.set(t, f.name);
   ergebnisse.push({ name: f.name, ok: !abw.length, abw, texte: R.slice(0, 80) }); log('Ende', f.name, abw.join('; ') || 'ok'); await ctx.close();
 }
+// Beitritt gibt es seit v75 nur noch im Hauptsitz
+const HQ = "Object.assign(S.flags,{hexe:1,ch3:1,hs_kreis:1,hs_daemmerung:1,hsDa_k:1,hsDa_d:1});0";
 const alle = {
   // Kaela wird bei Nyra Mondritterin, Cassian geht, Nox bleibt; danach zurück zum Orden
   'mond-en-kaela': () => lauf({ name: 'mond-en-kaela', lang: 'en', fem: 1 }, async (page, soll) => {
     await ev(page, start(FQ3)); let s = await stand(page); soll(s.bund === null && /Sun Knight/.test(s.zeile), 'Anfang nicht im Orden: ' + s.zeile);
-    await rede(page, 'kessel', 'nyra', [['Join|Equip', 0]]); s = await stand(page);
+    await ev(page, HQ); await rede(page, 'glashalle', 'ignacius', [['Join|Equip', 0]]); s = await stand(page);
     soll(s.bund === 'daemmerung' && /Moon Knight/.test(s.zeile), 'nicht beigetreten ' + JSON.stringify(s));
     soll(s.k.w === 'mondsichelklinge' && s.k.a === 'mondharnisch' && s.k.h === 'mondhelm' && s.w.h === 'mondstirn' && s.w && s.w.w === 'mondkrallen' && s.w.a === 'nachtharnisch', 'Ausrüstung ' + JSON.stringify([s.k, s.w]));
     soll(s.party.includes('wolf') && s.away.includes('cassian'), 'Gruppe ' + s.party);
@@ -109,11 +111,11 @@ const alle = {
   }),
   'hain-de': () => lauf({ name: 'hain-de', lang: 'de' }, async (page, soll) => {
     await ev(page, start(FQ3)); await rede(page, 'burg', 'benedikt', [['Weiter dienen', 1]]); let s = await stand(page); soll(s.bund === '' && s.zeile === 'Neutral', 'Austritt ' + JSON.stringify(s));
-    await rede(page, 'garten', 'hedda', [['Anschließen|Anlegen', 0]]); s = await stand(page);
+    await ev(page, HQ); await rede(page, 'wurzelgrund', 'hedda', [['Anschließen|Anlegen', 0]]); s = await stand(page);
     soll(s.bund === 'kreis' && s.zeile.startsWith('Hainwächter ·'), 'Beitritt ' + JSON.stringify(s)); soll(s.k.w === 'dornenklinge' && s.k.h === 'geweihhelm' && s.w.a === 'wurzelharnisch', 'Ausrüstung');
     const l = await kampf(page, ['dornenfessel', 'rindenschild', 'wurzelheilung'], ['golem'], 'bund-hain.png'); soll(l.filter(x => x === 'gefesselt').length === 2, 'Fessel nicht genau 2 Runden ' + l);
     const l2 = await kampf(page, ['rindenschild', 'rindenschild', 'rindenschild'], ['golem', 'golem', 'golem']); soll(l2.includes('rinde fängt ab'), 'Rinde ohne Wirkung ' + l2);
-    await rede(page, 'garten', 'hedda', [['Dabei bleiben', 0]]); s = await stand(page); soll(s.bund === 'kreis', 'Bund verloren');
+    await rede(page, 'wurzelgrund', 'hedda', [['Dabei bleiben', 0]]); s = await stand(page); soll(s.bund === 'kreis', 'Bund verloren');
   }),
   // Kapitel 2: Benedikt bietet keinen Beitritt mehr an
   'orden-kap2-de': () => lauf({ name: 'orden-kap2-de', lang: 'de' }, async (page, soll) => {
