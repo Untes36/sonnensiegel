@@ -24,9 +24,13 @@ Object.assign(EQ,{
   mondkrallen:{n:'Mondkrallen',s:'w',who:['wolf'],get atk(){return jeKap(11,15,20)},get mag(){return jeKap(2,3,4)},spd:2,v:{t:'kralle',c:'#c8ccf0',fx:'#c8b8ff'}},
   nachtharnisch:{n:'Nachtharnisch',s:'a',who:['wolf'],get def(){return jeKap(8,11,14)},spd:2,v:{t:'wolf',c:'#4a4478',trim:'#d8dcff',tab:'#5a2f96',mond:1}},
   dornenkrallen:{n:'Dornenkrallen',s:'w',who:['wolf'],get atk(){return jeKap(10,14,18)},get def(){return jeKap(1,2,3)},spd:1,v:{t:'kralle',c:'#a8804a',fx:'#a8e07a'}},
-  wurzelharnisch:{n:'Wurzelharnisch',s:'a',who:['wolf'],get def(){return jeKap(10,13,17)},v:{t:'wolf',c:'#7a5632',trim:'#8ad06a',tab:'#2f5a2c',blatt:1}}
+  wurzelharnisch:{n:'Wurzelharnisch',s:'a',who:['wolf'],get def(){return jeKap(10,13,17)},v:{t:'wolf',c:'#7a5632',trim:'#8ad06a',tab:'#2f5a2c',blatt:1}},
+  mondhelm:{n:'Mondhelm',s:'h',who:['kael'],get def(){return jeKap(4,6,8)},get mag(){return jeKap(2,3,4)},v:{t:'helm',c:'#3a3658',wings:'#c8ccf0',mond:1}},
+  geweihhelm:{n:'Geweihhelm',s:'h',who:['kael'],get def(){return jeKap(5,7,9)},get mag(){return jeKap(1,2,3)},v:{t:'helm',c:'#7a5632',wings:'#6aa04a',geweih:'#dcc8a0'}},
+  mondstirn:{n:'Mondstirnplatte',s:'h',who:['wolf'],get def(){return jeKap(3,5,7)},spd:1,v:{t:'stirn',c:'#5a5488',mond:'#d8dcff'}},
+  geweihstirn:{n:'Geweihstirnplatte',s:'h',who:['wolf'],get def(){return jeKap(4,6,8)},v:{t:'stirn',c:'#7a5632',geweih:'#dcc8a0'}}
 });
-const BUND_EQ={kreis:{kael:['dornenklinge','rindenpanzer'],wolf:['dornenkrallen','wurzelharnisch']},daemmerung:{kael:['mondsichelklinge','mondharnisch'],wolf:['mondkrallen','nachtharnisch']}};
+const BUND_EQ={kreis:{kael:['dornenklinge','rindenpanzer','geweihhelm'],wolf:['dornenkrallen','wurzelharnisch','geweihstirn']},daemmerung:{kael:['mondsichelklinge','mondharnisch','mondhelm'],wolf:['mondkrallen','nachtharnisch','mondstirn']}};
 for(const b in BUND_EQ)for(const id in BUND_EQ[b])for(const k of BUND_EQ[b][id])RZ_NO.add(k);
 const hatStueck=k=>S.gear[k]>0||S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
 const bundEqOffen=()=>{const b=bund(),L=BUND_EQ[b];return L?Object.keys(L).find(id=>has(id)&&!S.flags['ausr_'+b+'_'+id]):null};
@@ -37,8 +41,8 @@ async function bundAusruestung(){
     const neu=BUND_EQ[b][id].filter(k=>!hatStueck(k));if(!neu.length)continue;
     for(const k of neu)S.gear[k]=1;
     sfx('lvl');
-    await Nar(id==='wolf'?(b==='kreis'?'Auch für Nox ist etwas dabei: Dornenkrallen und ein Harnisch aus geflochtenen Wurzeln.':'Auch für Nox ist etwas dabei: silberne Mondkrallen und ein Harnisch, dunkel wie die Nacht.')
-      :(b==='kreis'?'Der Kreis übergibt Kael die Dornenklinge und den Rindenpanzer.':'Die Dämmerung übergibt Kael die Mondsichelklinge und den Mondharnisch.'));
+    await Nar(id==='wolf'?(b==='kreis'?'Auch für Nox ist etwas dabei: Dornenkrallen, ein Harnisch aus geflochtenen Wurzeln und eine Stirnplatte mit kleinem Geweih.':'Auch für Nox ist etwas dabei: silberne Mondkrallen, ein Harnisch, dunkel wie die Nacht, und eine Stirnplatte mit Sichelmond.')
+      :(b==='kreis'?'Der Kreis übergibt Kael die Dornenklinge, den Rindenpanzer und den Geweihhelm.':'Die Dämmerung übergibt Kael die Mondsichelklinge, den Mondharnisch und den Mondhelm.'));
     const r=await ask(id==='wolf'?'Nox die neue Ausrüstung anlegen?':'Die neue Ausrüstung gleich anlegen?',['Anlegen','Später']);
     if(r===0)for(const k of neu)equip(m,EQ[k].s,k);
     save();
@@ -164,11 +168,11 @@ const BUND_PSK={
 /* ---------- Englisch ---------- */
 Object.assign(I18N_D,{
   'Sonnenritter':'Sun Knight','Sonnenritterin':'Sun Knight','Hainwächter':'Grove Warden','Hainwächterin':'Grove Warden','Mondritter':'Moon Knight','Mondritterin':'Moon Knight',
-  'Mondsichelklinge':'Crescent Blade','Mondharnisch':'Moon Armor','Dornenklinge':'Thornblade','Rindenpanzer':'Bark Armor','Mondkrallen':'Moon Claws','Nachtharnisch':'Night Barding','Dornenkrallen':'Thorn Claws','Wurzelharnisch':'Root Barding',
-  'Auch für Nox ist etwas dabei: Dornenkrallen und ein Harnisch aus geflochtenen Wurzeln.':'There’s something for Nox, too: thorn claws and a harness of woven roots.',
-  'Auch für Nox ist etwas dabei: silberne Mondkrallen und ein Harnisch, dunkel wie die Nacht.':'There’s something for Nox, too: silver moon claws and a harness as dark as the night.',
-  'Der Kreis übergibt Kael die Dornenklinge und den Rindenpanzer.':'The Circle gives Kael the Thornblade and the Bark Armor.',
-  'Die Dämmerung übergibt Kael die Mondsichelklinge und den Mondharnisch.':'The Dusk gives Kael the Crescent Blade and the Moon Armor.',
+  'Mondsichelklinge':'Crescent Blade','Mondharnisch':'Moon Armor','Dornenklinge':'Thornblade','Rindenpanzer':'Bark Armor','Mondkrallen':'Moon Claws','Nachtharnisch':'Night Barding','Dornenkrallen':'Thorn Claws','Wurzelharnisch':'Root Barding','Mondhelm':'Moon Helm','Geweihhelm':'Antler Helm','Mondstirnplatte':'Moon Headplate','Geweihstirnplatte':'Antler Headplate',
+  'Auch für Nox ist etwas dabei: Dornenkrallen, ein Harnisch aus geflochtenen Wurzeln und eine Stirnplatte mit kleinem Geweih.':'There’s something for Nox, too: thorn claws, a harness of woven roots, and a headplate with small antlers.',
+  'Auch für Nox ist etwas dabei: silberne Mondkrallen, ein Harnisch, dunkel wie die Nacht, und eine Stirnplatte mit Sichelmond.':'There’s something for Nox, too: silver moon claws, a harness as dark as the night, and a headplate with a crescent moon.',
+  'Der Kreis übergibt Kael die Dornenklinge, den Rindenpanzer und den Geweihhelm.':'The Circle gives Kael the Thornblade, the Bark Armor and the Antler Helm.',
+  'Die Dämmerung übergibt Kael die Mondsichelklinge, den Mondharnisch und den Mondhelm.':'The Dusk gives Kael the Crescent Blade, the Moon Armor and the Moon Helm.',
   'Nox die neue Ausrüstung anlegen?':'Put the new gear on Nox?','Die neue Ausrüstung gleich anlegen?':'Put on the new gear now?','Anlegen':'Equip',
   'Neue Techniken: Dornenfessel, Rindenschild und Wurzelheilung.':'New techniques: Thorn Snare, Bark Shield and Root Mending.',
   'Neue Techniken: Mondsichel, Nachtmantel und Schwarzer Mond.':'New techniques: Crescent Cut, Night Cloak and Black Moon.',

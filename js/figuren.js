@@ -219,7 +219,9 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
     if(hv.t==='reif'){A(4,4,8,1,c);A(7,4,2,1,'#6ad0ff')}
     if(hv.t==='krone'){A(4,3,8,2,c);A(4,1,1,2,c);A(7,1,2,2,c);A(11,1,1,2,c);A(7,3,2,1,'#c8342c')}
     if(hv.t==='helm'){const gw=hv.wings,hL=adj(c,1.3);
-      if(gw){A(1,0,3,3,gw,1);A(2,3,2,2,adj(gw,.8));A(12,0,3,3,gw,1);A(12,3,2,2,adj(gw,.8));A(0,-1,2,1,adj(gw,1.25));A(14,-1,2,1,adj(gw,1.25))}
+      if(hv.mond){A(4,-3,1,2,gw);A(5,-2,1,2,gw);A(6,-1,4,1,gw);A(10,-2,1,2,gw);A(11,-3,1,2,gw)}
+      if(hv.geweih){const h=hv.geweih;A(3,0,2,1,h);A(2,-3,1,4,h);A(0,-2,2,1,h);A(3,-3,1,1,h);A(1,-4,1,1,h);A(11,0,2,1,h);A(13,-3,1,4,h);A(14,-2,2,1,h);A(12,-3,1,1,h);A(14,-4,1,1,h)}
+      if(gw&&!hv.mond&&!hv.geweih){A(1,0,3,3,gw,1);A(2,3,2,2,adj(gw,.8));A(12,0,3,3,gw,1);A(12,3,2,2,adj(gw,.8));A(0,-1,2,1,adj(gw,1.25));A(14,-1,2,1,adj(gw,1.25))}
       A(5,0,6,1,c);A(4,1,8,5,c,1);A(3,5,10,1,gw||d);A(4,6,1,3,c);A(11,6,1,3,c);A(4,8,1,1,d);A(11,8,1,1,d);
       if(back){A(4,6,8,3,c,1);A(4,8,8,1,d)}else{A(7,6,2,2,c);A(7,7,2,1,d)}
       A(5,1,2,2,hL);A(5,1,1,1,'#ffffff');A(8,0,1,5,d);
@@ -330,7 +332,9 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
     if(hv.t==='reif'){A(5,4,7,1,hc);A(5,4,1,1,'#6ad0ff')}
     if(hv.t==='krone'){A(5,3,7,2,hc);A(5,1,1,2,hc);A(8,1,1,2,hc);A(11,1,1,2,hc)}
     if(hv.t==='helm'){const gw=hv.wings;
-      if(gw){A(10,-1,2,4,gw,1);A(12,-2,2,3,gw,1);A(11,2,3,2,adj(gw,.8))}
+      if(hv.mond){A(5,-3,1,2,gw);A(6,-2,1,2,gw);A(7,-1,3,1,gw);A(10,-2,1,2,gw);A(11,-3,1,2,gw)}
+      if(hv.geweih){const h=hv.geweih;A(9,-1,1,2,h);A(10,-3,1,3,h);A(11,-4,1,2,h);A(8,-3,2,1,h);A(12,-2,2,1,h);A(11,-1,1,1,h)}
+      if(gw&&!hv.mond&&!hv.geweih){A(10,-1,2,4,gw,1);A(12,-2,2,3,gw,1);A(11,2,3,2,adj(gw,.8))}
       A(6,0,5,1,hc);A(5,1,7,4,hc,1);A(9,5,3,5,hc,1);A(9,9,3,1,hdk);A(4,4,8,1,gw||hdk);A(4,5,1,2,hc);A(8,5,1,3,hc);
       A(6,1,2,1,adj(hc,1.3));A(5,2,1,2,adj(hc,1.3));A(10,1,1,3,hdk);if(gw){A(6,2,2,2,gw);A(6,2,1,1,'#fff4c0')}}
     if(hv.t==='hut'){A(3,2,10,1,hc,1);A(5,0,6,2,hc,1);A(5,1,6,1,adj(hc,.6))}
@@ -665,7 +669,9 @@ function wolfMake(o,A,P,pose,fr,sw){
   if(pose==='strike'){A(-2+hx,18+hy,5,2,'#5a1a1a');A(-1+hx,18+hy,1,1,'#ffffff');A(2+hx,18+hy,1,1,'#ffffff')}
   if(o.eye==='hurt'||o.eye==='closed')A(3+hx,14+hy,2,1,'#05040a');else{A(3+hx,13+hy,2,2,'#ffc83a');A(3+hx,13+hy,1,1,'#fff6c0')}
   // Stirnplatte mit kleinem Kamm
-  if(hv){const hc=hv.c||'#b8bcc8';A(3+hx,11+hy,6,2,hc,1);A(3+hx,11+hy,6,1,adj(hc,1.3));A(1+hx,13+hy,2,2,hc);A(5+hx,9+hy,1,2,tr)}
+  if(hv){const hc=hv.c||'#b8bcc8';A(3+hx,11+hy,6,2,hc,1);A(3+hx,11+hy,6,1,adj(hc,1.3));A(1+hx,13+hy,2,2,hc);A(5+hx,9+hy,1,2,tr);
+    if(hv.mond){A(2+hx,8+hy,1,2,hv.mond);A(3+hx,10+hy,3,1,hv.mond);A(6+hx,8+hy,1,2,hv.mond)}
+    if(hv.geweih){const g=hv.geweih;A(3+hx,7+hy,1,4,g);A(1+hx,6+hy,2,1,g);A(2+hx,4+hy,1,2,g);A(9+hx,6+hy,1,5,g);A(10+hx,6+hy,2,1,g);A(11+hx,4+hy,1,2,g)}}
   return P;
 }
 function hdMake(o){
@@ -823,14 +829,19 @@ function hdMake(o){
     if(hv.t==='reif'){A(7,5,10,1,hc);A(7,5,2,1,'#6ad0ff');A(7,5,1,1,'#ffffff')}
     if(hv.t==='krone'){A(7,3,10,3,hc,1);A(7,0,1,3,hc);A(11,-1,2,4,hc);A(16,0,1,3,hc);A(11,4,2,1,'#c8342c');A(8,4,1,1,'#6ad0ff');A(15,4,1,1,'#6ad0ff')}
     if(hv.t==='helm'){const gw=hv.wings,rim=gw||hk;
-      if(gw){A(16,-1,3,5,gw,1);A(18,-3,3,5,gw,1);A(20,-4,2,3,adj(gw,1.25));A(17,3,4,2,adj(gw,.8),1)}
+      if(hv.mond){const l=adj(gw,1.35);A(7,-6,2,2,gw);A(7,-4,3,2,gw);A(9,-3,6,2,gw);A(14,-4,3,2,gw);A(15,-6,2,2,gw);A(7,-6,1,3,l);A(9,-2,3,1,l);A(12,-5,1,2,'#b070ff')}
+      if(hv.geweih){const h=hv.geweih,b=adj(h,.68),l=adj(h,1.3);
+        A(16,-3,2,4,b);A(17,-6,2,4,b);A(19,-5,2,1,b);A(20,-7,1,2,b);A(16,-8,2,2,b);
+        A(9,-2,2,2,h);A(8,-5,2,4,h);A(6,-7,2,3,h);A(5,-9,1,2,h);A(10,-6,2,2,h);A(11,-8,1,2,h);A(5,-4,3,1,h);A(8,-5,1,3,l);A(6,-7,1,2,l)}
+      if(gw&&!hv.mond&&!hv.geweih){A(16,-1,3,5,gw,1);A(18,-3,3,5,gw,1);A(20,-4,2,3,adj(gw,1.25));A(17,3,4,2,adj(gw,.8),1)}
       A(9,-1,6,1,hc);A(7,0,10,2,hc,1);A(6,2,12,4,hc,1);          // Kuppel
       A(14,6,4,6,hc,1);A(14,11,4,1,hk);                            // Nackenschutz
       A(12,6,2,5,hc,1);A(12,10,2,1,hk);                            // Wangenschutz
       A(6,6,12,1,rim);for(const x of[9,12,15])A(x,6,1,1,gw?'#fff4c0':hL); // Randband mit Nieten
       A(6,6,1,4,hc);A(6,9,1,1,hk);                                 // Nasenschutz
       A(9,-1,4,1,hL);A(8,1,4,1,hL);A(7,2,1,3,hL);A(9,1,1,1,'#ffffff');A(15,0,1,5,hk);
-      if(gw){A(9,3,3,2,gw);A(10,3,1,1,'#fff4c0');A(10,2,1,1,gw);A(10,5,1,1,gw)}}
+      if(gw){A(9,3,3,2,gw);A(10,3,1,1,'#fff4c0');A(10,2,1,1,gw);A(10,5,1,1,gw)}
+      if(hv.geweih){A(13,4,3,2,'#4a8a3a');A(15,3,2,2,'#5a9a3a');A(13,4,1,1,'#a8e07a');A(16,5,2,1,'#4a8a3a')}}
     if(hv.t==='hut'){A(4,3,16,2,hc,1);A(8,0,9,4,hc,1);A(8,3,9,1,hk)}
     if(hv.t==='mitra'){A(8,-3,8,7,hc,1);A(11,-4,2,1,hc);A(11,-2,2,6,'#ffffff')}
   }

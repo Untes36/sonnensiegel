@@ -100,7 +100,7 @@ const alle = {
     await ev(page, start(FQ3)); let s = await stand(page); soll(s.bund === null && /Sun Knight/.test(s.zeile), 'Anfang nicht im Orden: ' + s.zeile);
     await rede(page, 'kessel', 'nyra', [['Join|Equip', 0]]); s = await stand(page);
     soll(s.bund === 'daemmerung' && /Moon Knight/.test(s.zeile), 'nicht beigetreten ' + JSON.stringify(s));
-    soll(s.k.w === 'mondsichelklinge' && s.k.a === 'mondharnisch' && s.w && s.w.w === 'mondkrallen' && s.w.a === 'nachtharnisch', 'Ausrüstung ' + JSON.stringify([s.k, s.w]));
+    soll(s.k.w === 'mondsichelklinge' && s.k.a === 'mondharnisch' && s.k.h === 'mondhelm' && s.w.h === 'mondstirn' && s.w && s.w.w === 'mondkrallen' && s.w.a === 'nachtharnisch', 'Ausrüstung ' + JSON.stringify([s.k, s.w]));
     soll(s.party.includes('wolf') && s.away.includes('cassian'), 'Gruppe ' + s.party);
     const l = await kampf(page, ['nachtmantel', 'mondsichel', 'schwarzmond'], ['golem', 'golem'], 'bund-mond.png'); soll(l.includes('nutzt schwarzmond') && l.includes('nutzt mondsichel'), 'Techniken ' + l); soll(l.includes('daneben'), 'Nachtmantel ohne Wirkung ' + l);
     await ev(page, "S.flags.ruf_orden=0;0"); await rede(page, 'burg', 'benedikt', [['Return', 0], ['Keep serving', 0]]); s = await stand(page);
@@ -110,7 +110,7 @@ const alle = {
   'hain-de': () => lauf({ name: 'hain-de', lang: 'de' }, async (page, soll) => {
     await ev(page, start(FQ3)); await rede(page, 'burg', 'benedikt', [['Weiter dienen', 1]]); let s = await stand(page); soll(s.bund === '' && s.zeile === 'Neutral', 'Austritt ' + JSON.stringify(s));
     await rede(page, 'garten', 'hedda', [['Anschließen|Anlegen', 0]]); s = await stand(page);
-    soll(s.bund === 'kreis' && s.zeile.startsWith('Hainwächter ·'), 'Beitritt ' + JSON.stringify(s)); soll(s.k.w === 'dornenklinge' && s.w.a === 'wurzelharnisch', 'Ausrüstung');
+    soll(s.bund === 'kreis' && s.zeile.startsWith('Hainwächter ·'), 'Beitritt ' + JSON.stringify(s)); soll(s.k.w === 'dornenklinge' && s.k.h === 'geweihhelm' && s.w.a === 'wurzelharnisch', 'Ausrüstung');
     const l = await kampf(page, ['dornenfessel', 'rindenschild', 'wurzelheilung'], ['golem'], 'bund-hain.png'); soll(l.filter(x => x === 'gefesselt').length === 2, 'Fessel nicht genau 2 Runden ' + l);
     const l2 = await kampf(page, ['rindenschild', 'rindenschild', 'rindenschild'], ['golem', 'golem', 'golem']); soll(l2.includes('rinde fängt ab'), 'Rinde ohne Wirkung ' + l2);
     await rede(page, 'garten', 'hedda', [['Dabei bleiben', 0]]); s = await stand(page); soll(s.bund === 'kreis', 'Bund verloren');
@@ -123,7 +123,7 @@ const alle = {
   // Alter Spielstand mit Bund, aber ohne Titel und Ausrüstung: wird beim ersten Schritt nachgereicht
   'alt-kreis-de': () => lauf({ name: 'alt-kreis-de', lang: 'de' }, async (page, soll) => {
     await ev(page, start(FQ3 + ",bund:'kreis'")); await ev(page, "S=fixState(JSON.parse(JSON.stringify(S)));__R.vorgabe=[['Anlegen',0]];run(onStep);0"); await ruhe(page); let s = await stand(page);
-    soll(s.k.a === 'rindenpanzer' && s.w.w === 'dornenkrallen', 'nicht nachgereicht ' + JSON.stringify([s.k, s.w]));
+    soll(s.k.a === 'rindenpanzer' && s.k.h === 'geweihhelm' && s.w.h === 'geweihstirn' && s.w.w === 'dornenkrallen', 'nicht nachgereicht ' + JSON.stringify([s.k, s.w]));
     await ev(page, 'run(onStep);0'); await ruhe(page); soll(await ev(page, "(S.gear.rindenpanzer||0)===0"), 'doppelt vergeben');
   }),
   'alt-orden-de': () => lauf({ name: 'alt-orden-de', lang: 'de' }, async (page, soll) => {
