@@ -249,3 +249,9 @@ body.rb.rbn #cv{filter:sepia(.6) saturate(.6) brightness(.78) contrast(1.08) hue
 .svm{display:flex;flex-direction:column;align-items:center;font-size:.75em;line-height:1.15}
 .svm img{width:3.2em;image-rendering:pixelated;border-radius:.35em;background:radial-gradient(circle at 50% 35%,#4a3a7a,#17112e 75%)}
 .svm small{opacity:.75}
+/* Abspann: ein Bild pro Tafel, darunter der Text */
+.panel.abspann{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.25em;overflow:hidden}
+.panel.abspann .abk{font-size:.8em;letter-spacing:.12em;opacity:.7;text-transform:uppercase}
+.panel.abspann canvas{height:56%;width:auto;max-width:100%;image-rendering:pixelated;border:.12em solid var(--gold);border-radius:.3em;background:#000}
+.panel.abspann h3{margin:.2em 0 0;background:none;padding:0}
+.panel.abspann p.nt{margin:.1em 0;min-height:3.2em;max-width:36em;line-height:1.3;font-size:.94em}

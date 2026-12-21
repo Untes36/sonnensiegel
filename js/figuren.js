@@ -30,7 +30,7 @@ const LK={
  jost:{hair:'#1a1a1a',hs:'short',beard:'#5a5a5a',skin:'#c99070',a:{t:'leder',c:'#2a2a2a',trim:'#a08030'},h:{t:'hut',c:'#1a1a1a'},w:{t:'krumm',c:'#e0e4ec'},cape:'#2a1a3a',legs:'#1a1a20'},
  urdrache:{mon:'wyrm',dog:1,body:'#8a2a2a',dark:'#4a1414'},
  golem:{mon:'golem',dog:1,body:'#8a8478',dark:'#5a5448'},golemb:{mon:'golem',dog:1,body:'#6a7a5a',dark:'#3a4a32',moss:1},skelett:{mon:'skelett',dog:1,body:'#e8e0c8',dark:'#a89c80'},
- schrat:{mon:'schrat',dog:1,body:'#6a4a2a',dark:'#3a2a1a'},harpyie:{mon:'harpyie',dog:1,body:'#7a5a4a',dark:'#4a3428'},sturmk:{mon:'sturmk',dog:1,body:'#2c3c84',dark:'#18204e'},kroete:{mon:'kroete',dog:1,body:'#5a7a3a',dark:'#34481e'},
+ schrat:{mon:'schrat',dog:1,body:'#6a4a2a',dark:'#3a2a1a'},harpyie:{mon:'harpyie',dog:1,body:'#8a3a6a',dark:'#4e1a3e',hair:'#a8283a'},sturmk:{mon:'sturmk',dog:1,body:'#2c3c84',dark:'#18204e'},kroete:{mon:'kroete',dog:1,body:'#5a7a3a',dark:'#34481e'},
  morla:{pid:'morla',hair:'#2a1a3a',hs:'long',fem:1,skin:'#ead2bc',legs:'#2a1a2a',boots:'#3a2a2a'},
  schleim:{mon:'schleim',dog:1,body:'#5ac85a',dark:'#2a7a3a'},schlick:{mon:'schleim',dog:1,body:'#6a7a3a',dark:'#3a4220'},
  spinne:{mon:'spinne',dog:1,body:'#3a2a2a',dark:'#1a1212'},flatter:{mon:'flatter',dog:1,body:'#4a3a5a',dark:'#2a1a34'},
@@ -165,7 +165,7 @@ function weapon(A,w){
     case 'korb':A(11,15,5,4,'#b08a4a',1);A(11,16,5,1,'#8a6a3a');A(12,13,1,2,'#8a6a3a');A(14,13,1,2,'#8a6a3a');A(12,14,3,1,'#5a9a4a');break;
   }
 }
-const HS0={braid:'long',wild:'short',back:'short',tail:'short',curl:'short'};
+const HS0={braid:'long',wild:'short',back:'short',tail:'short',curl:'short',tied:'short'};
 function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   const P=[],A=(x,y,w,h,c,s)=>P.push([x,y,w,h,c,s]);
   if(o.dog){const b=o.body,d=o.dark;A(1,13,2,1,b);A(0,12,1,1,b);A(3,13,9,6,b,1);A(5,14,5,2,adj(b,1.2));A(11,10,5,5,b,1);A(15,13,1,2,d);A(11,9,1,2,d);A(14,9,1,2,d);A(4,19,2,4,d);A(7,19,1,4,d);A(9,19,1,4,d);A(11,19,2,4,d);A(13,11,1,1,'EYE');return P}
@@ -475,11 +475,43 @@ function monMake(o,P,pose,fr,sw){
     A(3,5+q,3,8,d);A(18,4+(st?-2:0),3,9,d);A(1,1+q,7,5,lv,1);A(16,0+q,8,5,lv,1);A(8,3,9,6,lv,1);A(10,4,4,2,lv2);A(2,2+q,3,2,lv2);
     if(!bl&&!hu){A(10,15,2,2,'#ffe060');A(14,15,2,2,'#ffe060')}else{A(10,16,2,1,'#1a1008');A(14,16,2,1,'#1a1008')}
     A(11,20,4,2,'#1a1008');if(st)A(11,20,4,3,'#1a1008');return P}
-  if(o.mon==='harpyie'){const q=sw?-2:0,sk='#d8b090',up=fr===1;if(st)ox=2;
-    if(up){A(1,3+q,4,3,d);A(3,6+q,6,4,b);A(6,9+q,5,4,b)}else{A(1,17+q,6,3,d);A(3,14+q,7,4,b)}
-    A(11,12+q,7,9,b,1);A(12,13+q,3,5,l);A(12,21+q,2,5,'#c8a040');A(16,21+q,2,5,'#c8a040');A(11,26+q,4,1,'#8a6a20');A(15,26+q,4,1,'#8a6a20');
-    A(14,5+q,6,7,sk,1);A(13,4+q,8,3,'#3a2a3a');A(13,7+q,2,6,'#3a2a3a');
-    if(!bl){A(18,8+q,1,1,'#ff3030')}else A(17,8+q,2,1,'#3a2020');A(18,10+q,2,1,'#8a4a3a');return P}
+  // Harpyie: schöne Frau mit Flügeln statt Armen, langem wehendem Haar, Federmieder und Raubvogelbeinen
+  if(o.mon==='harpyie'){const q=sw?-1:0,up=fr===1,t=fr?1:0,ca=pose==='cast',
+      hr=o.hair||'#a8283a',hs=adj(hr,.7),hh=adj(hr,1.45),sk='#f4d2bc',skd='#dcae98',
+      wg=b,wd=d,wl=adj(b,1.35),wt=o.tip||'#f6e4ee',fb=o.bod||'#4a1840',fl=adj(fb,1.6),go='#e8b838',lg='#d8a838',lgd='#8a6420',ir=o.iris||'#e8a020';
+    if(st)ox=2;
+    // hinterer Flügel
+    const W=up||ca?[[0,0,7],[1,-1,9],[2,0,10],[3,1,11],[4,2,11],[5,4,10],[6,5,10],[7,7,8],[8,8,7],[9,9,6],[10,10,5],[11,11,3]]
+      :[[0,14,6],[1,12,9],[2,11,11],[3,10,12],[4,10,11],[5,10,10],[6,10,9],[7,11,8],[8,11,6],[9,12,4],[10,12,3]];
+    W.forEach(([x,y,h],i)=>{const c=i%3===2?wd:i%2?wg:wl;A(x,y+q,1,h,c);if(up||ca)A(x,y+q,1,2,wt);else A(x,y+q+h-2,1,2,wt)});
+    A(4,(up||ca?5:13)+q,6,1,wd);
+    // Haar hinten, lang und wehend
+    A(10,3+q,5,4,hr,1);A(9,6+q,5,8,hr,1);A(8-t,12+q,4,5,hr,1);A(7-t,16+q,3,3,hs);A(10,13+q,2,6,hs);A(6-t,18+q,2,2,hs);
+    A(10,7+q,1,6,hh);A(8-t,14+q,1,3,hh);
+    // vorderer Flügel (Arm) hängt hinter dem Körper; im Angriff nach vorn gerissen, beim Zauber erhoben
+    if(st){A(17,11,4,3,wg,1);A(20,9,4,3,wl,1);A(23,8,2,2,wt);A(21,12,3,1,wd)}
+    else if(ca){A(17,11+q,3,3,wg,1);A(19,6+q,3,6,wl,1);A(20,3+q,2,4,wg);A(21,2+q,1,2,wt);A(22,6+q,1,3,wt)}
+    else{A(11,12+q,4,5,wg,1);A(10,16+q,4,5,wl);A(10,20+q,3,3,wg);A(10,22+q,3,1,wt);A(12,17+q,1,4,wd)}
+    // Beine: gefiederte Schenkel, dann schlanke Vogelläufe mit Krallen
+    const lx=st?3:0;
+    A(14+lx,24,2,5,lg);A(17+lx,24,2,5,lg);A(15+lx,24,1,4,lgd);A(18+lx,24,1,4,lgd);
+    A(13+lx,29,3,1,lgd);A(16+lx,29,4,1,lgd);A(13+lx,30,1,1,'#f0f0f0');A(15+lx,30,1,1,'#f0f0f0');A(16+lx,30,1,1,'#f0f0f0');A(19+lx,30,1,1,'#f0f0f0');
+    // Federrock in Flügelfarbe mit hellen Spitzen
+    A(12,20+q,8,3,wg,1);[[12,3],[14,4],[16,3],[18,4]].forEach(([x,h],i)=>{A(x,22+q,2,h,i%2?wd:wl);A(x,21+q+h,2,1,wt)});A(12,20+q,8,1,go);
+    // schmale Taille
+    A(14,17+q,4,3,sk,1);A(15,18+q,1,1,skd);
+    // Federmieder mit goldenem Rand
+    A(13,12+q,5,5,fb,1);A(17,13+q,2,3,fb,1);A(18,14+q,1,1,fl);A(14,13+q,2,1,fl);A(13,16+q,6,1,go);A(17,12+q,1,1,go);A(13,12+q,1,1,go);
+    A(14,11+q,3,1,sk);A(15,12+q,1,1,'#c02a4a');
+    // Kopf: feines Gesicht, große Augen mit langen Wimpern, rote Lippen
+    A(15,10+q,2,2,sk);A(14,4+q,6,7,sk,1);A(19,6+q,1,3,sk);A(15,10+q,4,1,skd);
+    A(13,2+q,7,3,hr,1);A(13,4+q,2,6,hr);A(19,3+q,1,2,hr);A(15,3+q,3,1,hh);A(18,4+q,1,1,hs);
+    A(13,3+q,1,1,go);A(12,2+q,1,1,wt);A(11,1+q,1,1,wl);
+    if(hu||bl)A(17,7+q,2,1,'#5a2030');else{A(17,6+q,2,2,'#1a0c14');A(18,6+q,1,1,ir);A(17,6+q,1,1,'#ffffff');A(16,5+q,3,1,'#1a0c14');A(16,6+q,1,1,'#1a0c14')}
+    A(17,5+q-(bl||hu?0:1),2,0,'#000');A(17,4+q,2,1,hs);
+    A(17,9+q,1,1,'#f0a0a8');A(19,8+q,1,1,skd);
+    if(ca||st){A(18,9+q,2,1,'#c0183c');A(18,10+q,1,1,'#5a0a1a')}else{A(18,9+q,2,1,'#d0204a');A(19,9+q,1,1,'#f06a80')}
+    return P}
   if(o.mon==='kroete'){const q=sw?1:0;if(st){ox=2}
     A(2,26,5,5,d,1);A(15,27,5,4,d,1);A(3,19-q,18,10+q,b,1);A(5,17-q,14,2,b);A(15,15-q,8,8,b,1);A(6,25,12,4,l);
     A(15,12-q,3,4,b);A(20,12-q,3,4,b);if(!bl){A(16,13-q,1,2,'#ffd020');A(21,13-q,1,2,'#ffd020')}else{A(15,14-q,3,1,d);A(20,14-q,3,1,d)}
@@ -539,6 +571,28 @@ function monMake(o,P,pose,fr,sw){
     A(21,4+q+ry,1,23,go);A(22,5+q+ry,1,21,gs);A(20,26+q+ry,3,1,gs);A(20,3+q+ry,3,1,go);A(19,2+q+ry,1,1,go);A(23,2+q+ry,1,1,go);
     A(20,-1+q+ry,3,3,ca?'#c8ffff':orb,1);A(21,0+q+ry,1,1,'#ffffff');
     if(ca){A(23,-2+q+ry,1,2,zz);A(22,-3+q+ry,1,1,zz);A(19,-3+q+ry,1,1,zz);A(23,4+q+ry,1,2,zz)}
+    return P}
+  if(o.mon==='mondlose'){const q=sw?-1:0,t=fr?1:0,hr='#2c2042',hs='#463a6a',hh='#8a7ac0',sk='#cfc4e8',skd='#9a8ec0',gw='#2a1e48',gd='#140c26',gt='#7a6ab8',
+      pale='#f0ecff',ca=st||pose==='cast';if(st)ox=1;
+    // schwarzer Mond mit fahlem Kranz hinter dem Kopf
+    for(let y=-6;y<=12;y++){const w=Math.round(Math.sqrt(Math.max(0,81-(y-3)**2)));if(w>0){A(13-w,y+q,w*2,1,'#b8a8f0');if(w>1)A(14-w,y+q,w*2-2,1,'#4a3c80');if(w>2)A(15-w,y+q,w*2-4,1,'#06030c')}}
+    A(9,-5+q,3,1,'#ffffff');A(5,1+q,1,2,'#ffffff');
+    // die Toten hinter ihr: blasse Gesichter im Dunkel
+    [[0,5,0],[-1,13,1],[1,20,0]].forEach(([x,y,k])=>{const b=(fr+k)%2;A(x+1,y+b,3,1,'#6a6298');A(x,y+1+b,5,3,'#6a6298');A(x+1,y+4+b,3,1,'#4a4278');A(x+2-b,y+5+b,2,2,'#3a3466');A(x+1,y+2+b,1,1,'#f0ecff');A(x+3,y+2+b,1,1,'#f0ecff');A(x+2,y+3+b,1,1,'#1a1428')});
+    // langes Haar, weht nach hinten
+    A(10,1+q,6,4,hr);A(8,3+q,6,8,hr);A(6-t,8+q,5,8,hr,1);A(5-t,15+q,4,7,hs,1);A(4,21+q,3,5,hs);A(7,10+q,3,10,hr);A(9,4+q,2,1,hh);A(7-t,10+q,1,5,hh);A(6-t,17+q,1,3,hh);A(5,22+q,1,2,hh);
+    // Kleid aus Schatten mit fahlen Borten, unten in Fetzen
+    A(10,11+q,7,8,gw,1);A(9,18+q,9,5,gw,1);A(8,22,11,4,gw,1);A(7,24,13,2,gw);A(18,20+q,1,4,gd);A(11,12+q,1,10,gt);A(16,13+q,1,8,gd);A(10,11+q,7,1,gt);A(9,22,9,1,gt);A(13,15+q,2,1,pale);
+    for(let i=0;i<6;i++){const l=2+((i+fr)%3);A(7+i*2,26,2,l,i%2?gd:gw);A(7+i*2+(i%2),26+l,1,1,gt)}
+    // Hals und Kopf (Blick nach rechts)
+    A(13,9+q,2,2,sk);A(12,2+q,6,8,sk,1);A(11,1+q,7,2,hr);A(11,2+q,2,8,hr);A(13,3+q,1,1,hh);A(17,8+q,1,1,skd);
+    if(hu||bl)A(15,5+q,2,1,'#3a2a5a');else{A(15,5+q,2,1,'#a8f0ff');A(16,5+q,1,1,'#ffffff')}
+    A(15,6+q,1,3,'#24183a');A(16,8+q,1,1,'#7a4a7a');
+    // Stirnreif mit Mondsichel
+    A(11,1+q,7,1,'#e8e4f4');A(14,-1+q,3,2,pale);A(15,-1+q,2,1,'#06030c');
+    // Arm nach vorn, eine kalte Mondflamme in der Hand
+    const ry=st?-3:ca?-5:0;A(16,12+q,2,3,gw,1);A(18,13+q+ry,3,2,gw);A(21,13+q+ry,1,2,sk);
+    A(21,10+q+ry,2,3,ca?'#ffffff':'#c8f4ff',1);A(22,9+q+ry,1,1,pale);if(ca){A(23,8+q+ry,1,1,pale);A(20,8+q+ry,1,1,hh);A(23,12+q+ry,1,1,hh)}
     return P}
   if(o.mon==='kraehe'){const q=sw?-2:0,up=fr===1,bk='#d8a040';if(st)ox=2;
     if(up){A(2,4+q,4,3,d);A(4,6+q,6,4,b);A(7,9+q,5,4,b);A(3,5+q,2,1,l)}else{A(1,18+q,6,3,d);A(3,15+q,8,4,b);A(2,19+q,3,2,d)}
@@ -650,6 +704,7 @@ function hdMake(o){
   const ib0=P.length;
   if(hv&&hv.t==='kapuze')A(9,1,11,15,hv.c,1);
   if(o.hs==='long'){const L=o.hmid?11:18;A(13+sw,4,7,L,hair,1);A(14+sw,L+2,5,3,hd)}
+  if(o.hs==='tied'){A(15+sw,7,3,4,hair,1);A(16+sw,10,3,8,hair,1);A(17+sw,17,2,3,hd);A(15+sw,8,3,1,'#5a3a2a');A(17+sw,11,1,5,hl)}
   if(o.hs==='braid'){A(13,4,6,10,hair,1);for(let i=0;i<4;i++){A(16+sw+(i>1?1:0),13+i*2,3,2,i%2?hd:hair,1);A(16+sw+(i>1?1:0),13+i*2,1,1,hl)}A(17+sw,21,3,1,'#4f9b62');A(18+sw,22,2,2,hair)}
   const ib1=P.length;
   if(cape){const fl=pose==='run'||pose==='strike'?2:sw;A(14,14,6,13,cape,1);A(16+fl,25,6,4,cape,1);A(15,15,1,10,adj(cape,1.25));A(20+fl,26,2,2,adj(cape,.75));if(o.hero){A(16+fl,28,6,1,'#e0a92c')}}
@@ -716,6 +771,7 @@ function hdMake(o){
   A(11,12,3,3,skD);
   if(o.scarf){A(9,12,7,3,o.scarf,1);A(9,12,7,1,adj(o.scarf,1.25));A(10,14,5,1,adj(o.scarf,.7))}
   if(o.seal){A(12,19,3,3,'SEAL')}
+  if(o.bseal){A(12,18,2,1,'#e0a82c');A(12,19,3,2,'#e0a82c');A(12,20,1,1,'#b07a14');A(13,19,1,1,'#fff0a0');A(14,18,1,1,'#5a3a08');A(11,16,1,2,'#5a3a2a');A(15,16,1,2,'#5a3a2a')}
   const ih0=P.length;
   A(7,3,10,10,sk,1);A(8,13,6,1,sk);A(6,8,1,2,sk);A(7,4,2,8,skL);
   A(13,8,2,3,skD);A(13,9,1,1,adj(sk,.65));
@@ -748,6 +804,7 @@ function hdMake(o){
     if(hs==='short')A(16,5,2,4,hair);
     if(hs==='back'){A(14,0,4,2,hair);A(16,1,3,3,hair);A(18,3,2,3,hair);A(17,6,2,4,hair);A(16,9,2,2,hd);A(19,4,1,2,hd);A(10,0,4,1,hl);A(15,1,2,1,hl);A(8,5,1,2,hair);A(8,5,1,1,hl);A(16,5,1,2,hd)}
     if(hs==='braid'){A(6,5,1,3,hair);A(15,9,3,4,hair,1);A(7,1,3,1,hd);A(11,1,1,3,hd)}
+    if(hs==='tied'){A(14,0,4,2,hair);A(16,1,3,3,hair);A(17,4,2,4,hair);A(10,0,4,1,hl);A(15,1,2,1,hl);A(7,4,2,1,hair);A(7,5,1,4,hair);A(8,5,1,2,hd);A(16,5,1,2,hd)}
     if(hs==='wild'){A(6,1,2,2,hair);A(8,-1,2,2,hair);A(11,-1,2,2,hair);A(14,0,2,2,hair);A(17,2,2,2,hair);A(18,6,2,2,hair);A(16,9,3,2,hair);A(5,3,2,1,hair);
       A(8,-1,1,1,hl);A(11,-1,1,1,hl);A(15,1,1,1,hd);A(18,3,1,1,hd);A(17,10,1,1,hd);A(10,2,1,2,hd)}
   }
