@@ -231,6 +231,12 @@ function mkTracks(){
   // Bosskampf gegen Menschen, die das Siegel als Schatten zeigt: das Dorflied in Moll
   c=chs('Dm:8 Gm:8 Dm:8 A:8 Dm:8 F:8 A:8 Dm:8');
   const tl='A4:2 D5:2 F5:2 E5:1 D5:1 Bb4:2 D5:2 G4:2 Bb4:2 A4:6 .:2 A4:2 C#5:2 E5:2 G5:2 F5:3 E5:1 D5:2 F5:2 A5:4 G5:2 F5:2 E5:2 D5:2 C#5:2 E5:2 D5:6 .:2';
+  // Endkampf gegen die Mondlose, zweite Hälfte: das Wiegenlied als Spieluhr über dunklem Grund, D-Moll im Dreiertakt
+  c=chs('Dm:6 Bb:6 Gm:6 A7:6 Dm:6 F:6 Gm:3 A7:3 Dm:6');
+  T.wiegenlied={bpm:132,loop:1,v:[
+    V('lead',{w:'sine',vol:.13,fx:1},sq(LIEDTON.join(' '),12)),V('lead',{w:'triangle',vol:.06,fx:1,vib:1},sq(LIEDTON.join(' '))),
+    V('pad',{vol:.02,cut:700,fx:1,slow:1},padV(c)),V('bass',{w:'triangle',vol:.17},bassV(c,'0:2 7:1 0:2 7:1')),
+    V('arp',{w:'sine',vol:.035,fx:1},arpV(c,'0 1 2 3 2 1',4)),V('drum',{vol:.7},drV('K..k..S..k..K..k..S..k.s'))]};
   T.trauer={bpm:132,loop:1,v:[
     V('lead',{w:'triangle',vol:.13,fx:1,vib:1},sq(tl)),V('brass',{vol:.022,cut:1100},sq(tl,-12)),
     V('pad',{vol:.013,cut:900,fx:1},padV(c)),V('bass',{w:'sawtooth',vol:.06,cut:500},bassV(c,'0 0 12 0 7 0 12 7')),
@@ -314,6 +320,19 @@ function music(name){
   MU=null;if(!name||!TR[name])return;
   const dry=AC.createGain(),wet=AC.createGain();dry.connect(MB);wet.connect(ECHO);
   MU={name,tr:TR[name],t0:AC.currentTime+.15,out:{dry,wet},p:TR[name].v.map(()=>({i:0,b:0}))};mTick();
+}
+// Das Wiegenlied: drei Verse. Dieselbe Melodie spielt auch die Musik in der zweiten Hälfte des Endkampfs.
+const LIEDTON=['A4:2 D5:1 F5:2 E5:1 D5:4 Bb4:2 G4:2 Bb4:1 D5:2 Bb4:1','A4:4 .:2 A4:2 D5:1 F5:2 G5:1 A5:4 F5:2','G5:2 F5:1 E5:2 C#5:1 D5:4 .:2'];
+// Singt einen Vers (0–2) und dämpft solange die Musik; gibt die Dauer in Millisekunden zurück
+function singLied(n){
+  const v=sq(LIEDTON[n%3]),e=60/132/2*1.35,ms=v.len*e*1000;
+  if(muted||!OPT.sfx||!audio()||AC.state!=='running')return ms;
+  const t0=AC.currentTime+.05,dry=AC.createGain(),wet=AC.createGain();dry.gain.value=VOL[OPT.sfx];wet.gain.value=VOL[OPT.sfx]*.6;dry.connect(AC.destination);
+  const d=AC.createDelay(1);d.delayTime.value=.28;wet.connect(d).connect(dry);
+  if(MU){const m=MU.out;for(const x of[m.dry,m.wet]){x.gain.setTargetAtTime(.15,AC.currentTime,.1);x.gain.setTargetAtTime(1,t0+ms/1000,.4)}}
+  for(const ev of v.ev)for(const no of ev.n){tone({type:'lead',w:'triangle',vol:.2,fx:1,vib:1},mf(no),t0+ev.t*e,ev.d*e*.95,{dry,wet});tone({type:'lead',w:'sine',vol:.08},mf(no+12),t0+ev.t*e,ev.d*e*.6,{dry,wet})}
+  setTimeout(()=>{dry.disconnect();wet.disconnect();d.disconnect()},ms+1500);
+  return ms;
 }
 function wantMusic(){
   if(BGM)return BGM;
