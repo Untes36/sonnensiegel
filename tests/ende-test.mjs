@@ -39,25 +39,25 @@ const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 
 // Spielstand kurz vor dem Höhlenausgang: Siegel ab, Lyra und Kinder befreit
-const VOR_ENDE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,brannBack:0});
+const VOR_ENDE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,brannBack:0,turmTop:1,schmiede:1,tw5:1,minenwyrm:1,riss22:1});
   S.chap=4;S.seal=false;S.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];
   for(const id of ['lyra','cassian'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=30;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
   S.items.trank=20;S.items.aether=10;S.map='hoehle';placePlayer(S.x,S.y);save();return 1})()`;
 
 const FAELLE = [
-  { name: 'freund-de', lang: 'de', tarek: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 3 }, ruf: { ruf_kreis: 2, kontakt_daemmerung: 1 },
-    wahl: [['Ausgang der Höhle', 1], ['Was fragt Kael', 0], ['klopft sich den Staub', 0], ['Magnus sieht zu Kael', 1], ['gesprungen auf dem Altar', 0]],
-    pruefe: "({tarekRede:!!S.flags.tarekRede,tarekMit:!!S.flags.tarekMit,vorNacht:!!S.flags.vorNacht,domHilfe:!!S.flags.domHilfe,df1:!!S.flags.df1,df2:!!S.flags.df2,magnusW:S.flags.magnusW,tarekInGruppe:has('tarek'),ende:(JSON.parse(localStorage.getItem('sunseal-meta')||'{}').ends||[]).join(',')})",
-    soll: { tarekRede: true, tarekMit: true, vorNacht: true, domHilfe: true, df1: true, df2: true, magnusW: 2, tarekInGruppe: true } },
+  { name: 'freund-de', lang: 'de', extra: { wiegenlied: 1 }, tarek: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 3 }, ruf: { ruf_kreis: 2, kontakt_daemmerung: 1 },
+    wahl: [['Ausgang der Höhle', 1], ['Was fragt Kael', 0], ['klopft sich den Staub', 0], ['Magnus sieht zu Kael', 1], ['kennt, ohne es zu kennen', 0], ['gesprungen auf dem Altar', 0]],
+    pruefe: "({livGrab:!!S.flags.livGrab,livia:S.flags.livia,tarekRede:!!S.flags.tarekRede,tarekMit:!!S.flags.tarekMit,vorNacht:!!S.flags.vorNacht,domHilfe:!!S.flags.domHilfe,df1:!!S.flags.df1,df2:!!S.flags.df2,magnusW:S.flags.magnusW,tarekInGruppe:has('tarek'),ende:(JSON.parse(localStorage.getItem('sunseal-meta')||'{}').ends||[]).join(',')})",
+    soll: { livGrab: true, livia: 1, tarekRede: true, tarekMit: true, vorNacht: true, domHilfe: true, df1: true, df2: true, magnusW: 2, tarekInGruppe: true } },
   { name: 'feind-en-kaela', lang: 'en', fem: 1, tarek: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 0, tarekB: 3 }, ruf: { ruf_orden: 3 }, bund: 'orden',
     wahl: [['mouth of the cave', 1], ['hand is held out', 1], ['waiting for a verdict', 2], ['cracked upon the altar', 0]],
     pruefe: "({tarekRede:!!S.flags.tarekRede,tarekWeg:!!S.flags.tarekWeg,tarekFort:!!S.flags.tarekFort,df3:!!S.flags.df3,magnusW:S.flags.magnusW,tarekInGruppe:has('tarek'),ende:(JSON.parse(localStorage.getItem('sunseal-meta')||'{}').ends||[]).join(',')})",
     soll: { tarekRede: true, tarekWeg: true, tarekFort: true, df3: true, magnusW: 3, tarekInGruppe: false } },
   { name: 'versoehnt-en', lang: 'en', tarek: { tarek1: 1, tarek2: 1, tarekG: 0, tarekB: 2 },
     wahl: [['mouth of the cave', 1], ['hand is held out', 0], ['What does Kael ask', 3], ['brushes the dust', 1], ['waiting for a verdict', 0], ['cracked upon the altar', 0]],
-    pruefe: "({tarekVers:!!S.flags.tarekVers,tarekMit:!!S.flags.tarekMit,magnusW:S.flags.magnusW,tarekInGruppe:has('tarek'),ende:(JSON.parse(localStorage.getItem('sunseal-meta')||'{}').ends||[]).join(',')})",
-    soll: { tarekVers: true, magnusW: 1, tarekInGruppe: true } },
+    pruefe: "({livia:S.flags.livia,tarekVers:!!S.flags.tarekVers,tarekMit:!!S.flags.tarekMit,magnusW:S.flags.magnusW,tarekInGruppe:has('tarek'),ende:(JSON.parse(localStorage.getItem('sunseal-meta')||'{}').ends||[]).join(',')})",
+    soll: { livia: 2, tarekVers: true, magnusW: 1, tarekInGruppe: true } },
   { name: 'wahrheit-de', lang: 'de', tarek: { tarek1: 1, tarek2: 1, tarek3: 1, tarekG: 3 },
     wahl: [['Was fragt Kael', 0], ['klopft sich den Staub', 0], ['Ausgang der Höhle', 0]],
     pruefe: "({tarekMit:!!S.flags.tarekMit,ende:(JSON.parse(localStorage.getItem('sunseal-meta')||'{}').ends||[]).join(',')})",
@@ -100,7 +100,7 @@ async function fall(f) {
   log('Start', f.name);
   const { ctx, page } = await seite(f);
   await ev(page, VOR_ENDE);
-  await ev(page, `Object.assign(S.flags,${JSON.stringify({ ruf_orden: 0, ruf_kreis: 0, kontakt_daemmerung: 0, ...(f.ruf || {}), ...f.tarek, bund: f.bund || '' })});0`);
+  await ev(page, `Object.assign(S.flags,${JSON.stringify({ ruf_orden: 0, ruf_kreis: 0, kontakt_daemmerung: 0, ...(f.ruf || {}), ...f.tarek, ...(f.extra || {}), bund: f.bund || '' })});0`);
   await ev(page, `__R.vorgabe=${JSON.stringify(f.wahl)};run(hoehleExit);0`);
   let shot = false;
   const t0 = Date.now(); let ende = '';
@@ -156,10 +156,54 @@ async function staerke() {
   log('Ende', f.name, t);
   await ctx.close();
 }
+// Kapitel 3: Mine und Sternenturm (Etage 5) sind Pflicht, bevor es in die Klamm geht
+async function kapitel3() {
+  const f = { name: 'kapitel3-mine-turm', lang: 'en' }; log('Start', f.name);
+  const { ctx, page } = await seite(f);
+  await ev(page, `(()=>{Object.assign(S.flags,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,gift2:1,archiv:1,koloss:1,ch3:1,stadt:1,wiegenlied:1});
+    S.chap=3;S.seal=true;S.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette'];S.clk=20;
+    for(const m of S.party){m.lv=18;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}S.items.trank=20;S.map='burg';placePlayer(13,7);save();return 1})()`);
+  const vorher = await ev(page, "JSON.stringify({offen:ch3Open(),ziel:goalTgt()&&goalTgt().t})");
+  const t0 = Date.now();
+  while (Date.now() - t0 < 10 * 60000) {
+    const r = await ev(page, '__bot()').catch(() => 'fehler');
+    if (await ev(page, "ch3Open()&&mode==='walk'&&!stack.length&&!busy").catch(() => false)) break;
+    // Kristallrätsel im Turm gibt es schon seit Langem; hier nur abkürzen (der Bot probiert sonst endlos)
+    await ev(page, "(S.map==='turm'&&TF[tfl()].puz&&!S.flags['tw'+tfl()]&&(S.flags['tw'+tfl()]=1),0)").catch(() => 0);
+    await sleep(r === 'warten' ? 60 : 25);
+  }
+  await page.screenshot({ path: path.join(OUT, `ende-${f.name}.png`) });
+  const R = await ev(page, '({texte:[...__R.texts]})');
+  for (const t of R.texte) if (deutsch(t)) deutschReste.set(t, f.name);
+  const erg = JSON.parse(await ev(page, "JSON.stringify({offen:ch3Open(),leute:!!S.flags.mineLeute,lied:!!S.flags.mineLied,wyrm:!!S.flags.minenwyrm,tw5:!!S.flags.tw5,tafel:!!S.flags.tafel,risse:S.riss.slice(9),ziel:goalTgt()&&goalTgt().t,karte:S.map})"));
+  const abw = [];
+  if (JSON.parse(vorher).offen) abw.push('Klamm war vor Mine und Turm schon offen');
+  for (const k of ['offen', 'leute', 'lied', 'wyrm', 'tw5', 'tafel']) if (!erg[k]) abw.push(k + ' fehlt (' + JSON.stringify(erg) + ')');
+  ergebnisse.push({ name: f.name, ok: !abw.length, ende: '—', abw, texte: [vorher, JSON.stringify(erg), ...R.texte.filter(t => /mine|Miner|tablet|ledger|seal|lullaby|Sleep/i.test(t)).slice(0, 40)] });
+  log('Ende', f.name, abw.join('; ') || 'ok');
+  await ctx.close();
+}
+// Alter Spielstand (vor diesem Stand): Kapitel 4 mit 12 Rissen darf weiterhin die Wahrheit sehen; wer in der Klamm war, muss nicht zurück
+async function altstand() {
+  const f = { name: 'altstand', lang: 'de' }; log('Start', f.name);
+  const { ctx, page } = await seite(f);
+  const erg = await ev(page, `(()=>{const a=JSON.parse(JSON.stringify(S));a.flags={intro:1,hirte:1,hexe:1,klamm:1,stein:1,hoehle:1,ch3:1};a.chap=4;a.seal=true;a.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];
+    const b=JSON.parse(JSON.stringify(a));b.chap=3;b.flags={intro:1,hirte:1,hexe:1,bericht3:1,archiv:1,koloss:1};b.riss=['vogel'];
+    const A=fixState(a),Bs=fixState(b);S=A;const r1=riss();S=Bs;const o2=ch3Open();return JSON.stringify({risseKap4:r1,ch3Alt:!!A.flags.ch3Alt,kap3OhneMineOffen:o2})})()`);
+  const e = JSON.parse(erg), abw = [];
+  if (e.risseKap4 !== 22) abw.push('Kapitel-4-Stand hat ' + e.risseKap4 + ' statt 22 Risse');
+  if (!e.ch3Alt) abw.push('Klamm-Stand muss Mine/Turm nicht nachholen: fehlt');
+  if (e.kap3OhneMineOffen) abw.push('Kapitel-3-Stand vor der Klamm: Klamm schon offen');
+  ergebnisse.push({ name: f.name, ok: !abw.length, ende: '—', abw, texte: [erg] });
+  log('Ende', f.name, abw.join('; ') || 'ok');
+  await ctx.close();
+}
 const nur = ARG.nur ? String(ARG.nur).split(',') : null;
 const jobs = [];
 if (!nur || nur.includes(NACHT.name)) jobs.push(nacht());
 if (!nur || nur.includes('schwierigkeit')) jobs.push(staerke());
+if (!nur || nur.includes('kapitel3-mine-turm')) jobs.push(kapitel3());
+if (!nur || nur.includes('altstand')) jobs.push(altstand());
 for (const f of FAELLE) if (!nur || nur.includes(f.name)) jobs.push(fall(f));
 await Promise.all(jobs);
 const md = ['# Test: Weg zum Ende', ''];

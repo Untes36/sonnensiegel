@@ -5,7 +5,7 @@
    Einträge entstehen von selbst, sobald ein Abschnitt der Geschichte geschafft ist.
    Wie Kael schreibt, hängt von den Rissen im Siegel ab, als er schrieb: 0 = sicher, 1 = unruhig, 2 = zweifelnd.
    Hat das Siegel später mehr Risse (oder ist es abgelegt), steht neben alten Einträgen eine Randnotiz. */
-const tbStufe=()=>!S.seal?3:riss()>=7?2:riss()>=3?1:0;
+const tbStufe=()=>!S.seal?3:riss()>=13?2:riss()>=6?1:0;
 const TB=[
  {k:'aufbruch',w:f=>f.intro||f.koenig,n:'Der Auftrag',t:[
   'Heute hat mir Hohepriester Aurelian das Sonnensiegel angelegt. Es ist warm wie eine Hand auf der Brust. Durch das Siegel sehe ich die Schatten, wie sie wirklich sind. Ich werde die Grenzlande reinigen.',
@@ -327,6 +327,7 @@ function extraEnts(){
   if(S.map==='bucht'&&f.tq===1)a.push({id:'tfam',x:12,y:15,look:'fischerin',shadow:S.seal,talk:tarekFamilie});
   if(typeof seranaEnts==='function')a.push(...seranaEnts());
   if(typeof endeEnts==='function')a.push(...endeEnts());
+  if(typeof mutterEnts==='function')a.push(...mutterEnts());
   return a;
 }
 

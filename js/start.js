@@ -11,6 +11,7 @@ function flick(id){
 function goalTgt(){
   const f=S.flags;
   if(S.rb)return rbGoal();
+  {const mz=typeof mutterZiel==='function'&&mutterZiel();if(mz)return mz}
   if(f.final&&!f.route)return null;
   if(f.route)return{map:'dom',id:'aurel',t:'Ziel: Aurelian in der Kathedrale von Aurenhall'};
   if(f.endB)return{map:'klamm',t:'Ziel: Mit Lyra sprechen, dann zum Höhlenausgang'};
@@ -39,7 +40,7 @@ function goalTgt(){
 }
 function goalPoint(){
   const g0=goalTgt();if(!g0)return null;
-  if(S.map===g0.map){if(!g0.id)return{t:g0.t};const e=ents().find(e=>e.id===g0.id);return e?{x:e.x,y:e.y,t:g0.t}:{t:g0.t}}
+  if(S.map===g0.map){if(g0.x!=null)return{x:g0.x,y:g0.y,t:g0.t};if(!g0.id)return{t:g0.t};const e=ents().find(e=>e.id===g0.id);return e?{x:e.x,y:e.y,t:g0.t}:{t:g0.t}}
   const seen={[S.map]:1},q=[[S.map,null]];
   while(q.length){const[m,first]=q.shift();for(const ex of MAPS[m].exits||[]){if(seen[ex.to]||!MAPS[ex.to])continue;seen[ex.to]=1;const fx=first||ex;if(ex.to===g0.map)return{x:fx.x,y:fx.y,t:g0.t,exit:1};q.push([ex.to,fx])}}
   return{t:g0.t};

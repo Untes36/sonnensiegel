@@ -31,9 +31,9 @@ const eqN=id=>EQ[id]?EQ[id].n+(upOf(id)?' +'+upOf(id):''):'—';
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}const ac=EQ[e.r];if(ac&&ac.fx==='lp')s.mhp=Math.round(s.mhp*1.15);if(ac&&ac.fx==='mp')s.mmp=Math.round(s.mmp*1.2);return s}
 // So viele Risse braucht das Siegel, bevor Kael es abnehmen kann (vorher 6, war zu schnell erreicht)
-const RISS_N=12;
+const RISS_N=22;// David: mindestens 22 Risse, bis Kael die Wahrheit sehen kann
 // Pro Kapitel kann das Siegel nur so weit springen. Mehr Zweifel schiebt Kael weg, sie zählen im nächsten Kapitel.
-const RISS_CAP=[0,3,6,9,12];
+const RISS_CAP=[0,5,11,17,22];
 function rissRaw(){return(S.riss||[]).length}
 function rissCap(){return RISS_CAP[S&&S.chap]??RISS_N}
 function riss(){return Math.min(rissRaw(),rissCap())}
@@ -104,7 +104,7 @@ async function sealGlimpse(lk,text){
 function fixState(st){st.riss=st.riss||[];if(st.map==='rueck'||st.rb){const r=st.rbRet||{map:'burg',x:13,y:7,dir:0};st.map=r.map;st.x=r.x;st.y=r.y;st.dir=r.dir||0;st.rb=0;st.rbF=null;st.rbRet=null}if(typeof document!=='undefined')document.body.classList.remove('rb','rbn');for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.fog){st.fog={};if(st.pt>0||st.chap>1)st.fogOld=1}if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};if((st.memo||[]).includes('gebet')&&!st.flags.odaStab){st.flags.odaStab=1;const w=[...st.party,st.lyraM].filter(Boolean).some(m=>m.eq&&m.eq.w==='morgensternstab');if(!w&&!st.gear.morgensternstab)st.gear.morgensternstab=1}if(!st.flags.wolf&&st.flags.intro&&!st.flags.wolfNein){st.flags.wolf=1;st.flags.wolfNeu=1;const lv=Math.max(1,(st.party[0]&&st.party[0].lv||2)-1),m={id:'wolf',n:BASE.wolf.n,lv,xp:0,eq:{...DEF_EQ.wolf}},s=stats(m);m.hp=s.mhp;m.mp=s.mmp;st.party.push(m)}return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const ng=S&&S.ngLv;if(ng&&ng[id])lv=Math.max(lv,ng[id]);const m={id,n:BASE[id].n,lv,xp:0,eq:{...((S&&S.ngEq&&S.ngEq[id])||DEF_EQ[id])}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
-function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
+function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{riss22:1},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
 const has=id=>S.party.some(m=>m.id===id);
 const addMemo=k=>{if(!S.memo.includes(k))S.memo.push(k)};
 function healAll(){for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}}
@@ -713,7 +713,7 @@ function ents0(){
       {id:'khaus',x:4,y:8,spot:1,talk:kHaus},
       {id:'kgrab',x:12,y:13,spot:1,talk:kGrab},
       {id:'kdaem',x:17,y:3,emblem:'daemmerung',talk:kDaemmer},
-      S.away&&S.away.brann&&!(bund()==='orden'&&riss()<6)&&{id:'brannW',x:10,y:8,lk:lookOf(S.away.brann),talk:async()=>{await Br('Na endlich. Ich dachte schon, ich müsste die Ruinen allein bewachen.');awayBack('brann');save()}},
+      S.away&&S.away.brann&&!(bund()==='orden'&&riss()<11)&&{id:'brannW',x:10,y:8,lk:lookOf(S.away.brann),talk:async()=>{await Br('Na endlich. Ich dachte schon, ich müsste die Ruinen allein bewachen.');awayBack('brann');save()}},
       f.kdaem&&!f.ef4&&{id:'ef4',x:14,y:5,look:'kultist',foe:['kultist','kultistin','schatten'],flag:'ef4'},
       {id:'kbrunnen',x:11,y:6,spot:1,talk:kBrunnen},
       !f.tarek2&&{id:'tarek2',x:8,y:11,look:'tarek',shadow:sl,talk:tarekKessel},
@@ -899,7 +899,10 @@ function drawGrade(){
   if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)/RISS_N*.15})`;g.fillRect(0,0,W,H)}
   g.drawImage(VG,0,0);drawRissFx();
 }
-const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']]};
+const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']],dorf:[['ritter'],['inquis','ritter'],['schatten','schatten']],stadt:[['ritter'],['inquis']]};
+// Auf dem Weg zum Ende: Hügelgräber, Pass und Turm haben ihre eigenen Gegner
+for(const k of ['grab','pass','mine'])Object.defineProperty(ROUTE_ENC,k,{get:()=>MAPS[k].enc,enumerable:true});
+Object.defineProperty(ROUTE_ENC,'turm',{get:()=>MAPS.turm.enc,enumerable:true});
 async function stepBack(){placePlayer(P.fx,P.fy)}
 async function go(map,x,y){
   await fadeTo(1,220);

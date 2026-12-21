@@ -61,6 +61,8 @@ async function talkAurel(){
     await say('Aurelian','Die Brut flieht nach Süden, in die Dornenklamm. Dort gibt es Höhlen, älter als der Orden. Welche, steht im Landbuch.');
     await say('Aurelian','Geh nach Aurenhall. Das Landbuch liegt im Archiv unter der Kathedrale. Der Erzbischof lässt dich ein.');
     await say('Aurelian','Und noch etwas. Unten im Kerker tobt der Kettenkoloss. Bann ihn, bevor du aufbrichst. Ich dulde keine Schatten in meinem Haus, während du fort bist.');
+    await say('Aurelian','Die Mine am Grenzweg liefert kein Mondsilber mehr. Ohne Silber keine neuen Siegel. Sieh nach, was dort unten haust.');
+    await say('Aurelian','Und vom Sternenturm am Pass aus sieht man den Weg in die Klamm. Steig bis zur fünften Etage. Dort steht eine Tafel, die den Weg beschreibt.');
     if(has('ivette'))await say('Ivette','Das Archiv... Dort durfte ich nie hinein.');
     save();
   }else await say('Aurelian',ch3Open()?'Vollende dein Werk in der alten Höhle, Kael.':'Das Landbuch und der Koloss, Kael. Dann die Höhle.');
@@ -900,12 +902,14 @@ async function kesselKiste(){
 /* ---------- Kapitel 3: Spuren der Kinder, Bericht, Archiv, Kerker ---------- */
 const SPUR=['gs1','gs2','gs3'];
 const spuren=()=>S.flags.hexe?3:SPUR.filter(k=>S.flags[k]).length;
-function ch3Open(){const f=S.flags;return !!(f.klamm||f.stein||f.hoehle||f.route||f.endB||((f.bericht3||f.gift2)&&f.archiv&&f.koloss))}
+function ch3Open(){const f=S.flags;return !!(f.klamm||f.stein||f.hoehle||f.route||f.endB||((f.bericht3||f.gift2)&&f.archiv&&f.koloss&&mineOk()&&turm5Ok()))}
 async function ch3Block(){
   const f=S.flags;
   if(!f.bericht3&&!f.gift2){if(has('brann'))await Br('Erst zur Burg, {Kleiner|Kleine}. Aurelian wartet auf Bericht.');else await Nar('Erst Aurelian in der Sonnenburg Bericht erstatten.');return}
   if(!f.archiv){await Nar('Dichter Nebel. Ohne das Landbuch aus dem Archiv von Aurenhall findet ihr die alte Höhle nie.');return}
-  await Nar('Aurelians Befehl: erst den Kettenkoloss im Kerker der Sonnenburg bannen.');
+  if(!f.koloss){await Nar('Aurelians Befehl: erst den Kettenkoloss im Kerker der Sonnenburg bannen.');return}
+  if(!mineOk()){await Nar('Aurelians Befehl: Die Mine am Grenzweg liefert kein Mondsilber mehr. Sieh nach, was dort haust.');return}
+  await Nar('Dichter Nebel. Im Landbuch steht: Den Weg zur alten Höhle zeigt nur der Sternenturm. Etage fünf, die Steintafel.');
 }
 async function spurDone(){
   const n=spuren();if(n<3){toast(`Spuren der Kinder: ${n}/3`);save();return}
@@ -994,7 +998,7 @@ async function bundFolgen(){
     await say('Cassian',b==='kreis'?'Der Alte Kreis? Kael, das sind Ketzer. Ich kann nicht mit Euch gehen. Nicht dorthin.':'Die Dämmerung? Die rufen die Schatten, die wir jagen! Nein. Hier trennen sich unsere Wege.');
     await say('Cassian','Wenn Ihr zurückfindet, wartet ich in der Sonnenburg.');awayLeave('cassian');await Nar('Cassian geht.')}
   else if(!cGeht&&S.away&&S.away.cassian){S.flags.cassianWarte=1}
-  const bGeht=b==='orden'&&S.chap>=3&&riss()<6;
+  const bGeht=b==='orden'&&S.chap>=3&&riss()<11;
   if(bGeht&&has('brann')){
     await Br('Du schwörst denen die Treue? Denen, die Kessel angezündet haben?');
     await Br('Ich hab dir lange genug den Rücken freigehalten, {Kleiner|Kleine}. Such mich in Kessel, wenn du wieder klar siehst.');awayLeave('brann');await Nar('Brann geht, ohne sich umzudrehen.')}
@@ -1396,6 +1400,7 @@ async function hoehleExit(){
   if(bund()==='daemmerung'){await Ly('Aber nicht neben der Dämmerung. Nicht neben denen, die die Schatten rufen. Ich gehe allein vor.');}
   else if(!has('lyra')){const m=S.lyraM||mkMember('lyra',joinLv());S.lyraM=null;for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.splice(1,0,m);toast('Lyra schließt sich an!')}
   await vorNacht();
+  await routeHinweis();
   await Nar('Ziel: die Kathedrale des Lichts in Aurenhall. Westlich der Sonnenburg.');
   save();await go('feld',22,18);
 }
@@ -1425,6 +1430,7 @@ async function bossAurelian(){
   await battle(['aurelian'],{boss:1,music:'final',intro:'Aurelian erhebt den Sonnenstab!'});
   S.flags.aurelBoss=1;
   await bossMagnus();
+  await mondlose();
   if(wandelOk()){const r=await ask('Das große Siegel liegt gesprungen auf dem Altar.',['Das Siegel zerschlagen','Das Siegel neu weihen']);if(r===1)return endingW()}
   await endingC();
 }
@@ -1519,6 +1525,7 @@ async function endingW(){
   if(S.flags.cassianTreue===2)await Nar('Cassian trug das erste neue Siegel. Er sagt, es tue weh. Er nimmt es trotzdem nicht ab.');
   if(S.flags.magnus)await Nar(S.flags.magnusW===3?'Magnus bat darum, das zweite zu tragen. Kael gab es ihm, ohne ein Wort.':'Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
   await endeTarek('wandel');
+  await endeLivia('wandel');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
   if(rufE('ruf_kreis')>=WANDEL_KREIS)await Nar('Mutter Hedda flocht um jedes neue Siegel einen Kreis aus Wurzeln. Tag und Nacht, sagte sie. Nicht das eine ohne das andere.');
   await Nar('Kael schlief nie wieder eine Nacht durch. {Er|Sie} sagt, das sei gerecht.');
@@ -1542,6 +1549,7 @@ async function endingC(){
   if(rufE('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
   if(S.flags.magnus)await endeMagnus();
   await endeTarek('urteil');
+  await endeLivia('urteil');
   if(S.flags.cassianTreue===2)await Nar('Cassian blieb an Kaels Seite. Er trägt keinen Rang mehr, nur noch seinen Namen.');
   else if(S.flags.cassian)await Nar('Cassian verließ die Garde. Er schrieb Kael einen Brief, den er nie abschickte.');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
@@ -1584,9 +1592,9 @@ async function talkAusrufer(){
 }
 function goalHTML(){
   const f=S.flags,side=[];let main;
-  if(f.route)main='Stelle Aurelian in der Kathedrale des Lichts in Aurenhall zur Rede.';
+  if(f.route)main=!f.livGrab?'Finde Grab sieben in den Hügelgräbern bei Weidenau (Eingang im Norden des Dorfs).':!f.turmTop?'Steig auf die Spitze des Sternenturms am Bergpass.':'Stelle Aurelian in der Kathedrale des Lichts in Aurenhall zur Rede.';
   else if(f.endB)main='Sprich mit Lyra und den Kindern. Am Ausgang im Norden entscheidest du, wohin es geht.';
-  else if(f.hexe&&!ch3Open())main=!f.bericht3&&!f.gift2?'Erstatte Aurelian in der Sonnenburg Bericht.':!f.archiv?'Hol das Landbuch aus dem Archiv unter der Kathedrale von Aurenhall. Der Erzbischof lässt dich ein.':'Banne den Kettenkoloss im Kerker unter der Sonnenburg.';
+  else if(f.hexe&&!ch3Open())main=!f.bericht3&&!f.gift2?'Erstatte Aurelian in der Sonnenburg Bericht.':!f.archiv?'Hol das Landbuch aus dem Archiv unter der Kathedrale von Aurenhall. Der Erzbischof lässt dich ein.':!f.koloss?'Banne den Kettenkoloss im Kerker unter der Sonnenburg.':!mineOk()?'Sieh in der Mine am Grenzweg nach, was dort haust (Eingang im Norden).':'Steig im Sternenturm am Bergpass bis zur fünften Etage und lies die Steintafel.';
   else if(f.hexe)main=!f.klamm?'Folge den Spuren nach Süden in die Dornenklamm.':!f.stein?'Durchquere die Dornenklamm. Ein Steinwächter versperrt den Weg zur Höhle.':'Betritt die alte Höhle am Grund der Klamm.';
   else if(f.hirte){
     if(ch2Open())main=spuren()<3?`Durchsuche den Kräutergarten im Westen des Nebelwalds nach Spuren (${spuren()}/3).`:'Geh zur Lichtung im Norden des Nebelwalds.';
@@ -1661,7 +1669,7 @@ async function finale(){
   if(r===0)await endingB();else await endingA();
 }
 // Ab so vielen Rissen bleibt Cassian bei Kael, wenn das Siegel fällt
-const CASSIAN_RISSE=7;
+const CASSIAN_RISSE=13;
 const CASSIAN_VERTRAUEN=4;
 async function cassianEntscheidet(rc){
   if(!has('cassian'))return;
@@ -1699,6 +1707,7 @@ async function endingA(){
   await Br('Nichts. Feier schön.');
   await say('Feldherr Magnus','Gut gemacht, Kael. Du trägst es, wie ich es getragen habe. Mein Kind.');
   if(has('cassian'))await Nar('Am selben Abend schlug König Severus Hauptmann Cassian zum Ritter. Er sah dabei nur Kael an.');
+  await Nar('Im Winter zog Kael gegen die Herrin der echten Schatten und erschlug sie. Sie summte ein Lied, bis zuletzt. Kael hörte nicht hin.');
   if(tarekGetroffen())await Nar('Im Frühjahr fing der Orden einen Siegelbrecher mit silbernem Haar. Kael war dabei. {Er|Sie} sah nur einen Schatten, der etwas von einem Apfelbaum murmelte.');
   if(rufE('ruf_orden')>=BEWAHREN_ORDEN)await Nar('Im Winter zog Kael gegen den Alten Kreis und die Letzte Dämmerung. Danach gab es in den Grenzlanden keine Wurzeln mehr an den Türen.');
   await K('Das Licht hat gesiegt.');
@@ -1747,6 +1756,7 @@ async function endingB2(){
   await Nar('{Er|Sie} trägt kein Siegel mehr.');
   if(has('morla'))await Nar('Morla zog mit in die Berge. Ihr Kessel ist nie leer, und jeder, der an ihre Tür klopft, bekommt Haferbrei.');
   await endeTarek('wahrheit');
+  if(S.flags.wiegenlied)await Nar('Nachts summen die Schatten in den Bergen ein Lied. Kael summt mit. {Er|Sie} weiß nicht, warum, und {er|sie} hört nie damit auf.');
   await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.','wahrheit');
 }
 // Enden-Galerie und Neues Spiel+ (geräteweit gespeichert)

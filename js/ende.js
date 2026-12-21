@@ -21,7 +21,7 @@ async function tarekNacht(){
   await Nar(S.seal?'Vor der Tür einer Siedlerfamilie steht die Schattenklinge. Sie hebt ihr Schwert gegen die Nacht.':'Vor der Tür einer Siedlerfamilie steht Tarek. Er hebt sein Schwert gegen die Nacht.');
   await say('Siedlerin','Hilfe! Die Nacht hat Zähne! Bitte, Ritter!');
   await tSay('Kael. Das sind Ordensleute. Sie schlafen in den Betten der Toten. Und trotzdem lasse ich sie nicht fressen.');
-  if(S.seal)await K('Ein Schatten, der Menschen gegen Schatten verteidigt? Das Siegel... flackert.');
+  if(S.seal){await K('Ein Schatten, der Menschen gegen Schatten verteidigt? Das Siegel... flackert.');await addRiss('nacht')}
   const r=await ask('Echte Schatten umzingeln das Haus.',['An seiner Seite kämpfen','Zusehen','Die Schattenklinge angreifen'].map((x,i)=>i===2&&!S.seal?'Tarek angreifen':x));
   if(r===0){
     await K('Rücken an Rücken. Wie früher?');await tSay('Wie früher.');
@@ -170,8 +170,8 @@ async function nachMagnus(){
     f.tarekFort=1;
   }
   await K('Warum hast du mich fortgegeben? Die Wahrheit. Nur dieses eine Mal.');
-  await say('Feldherr Magnus','Weil ich gesehen habe, was das Siegel aus mir gemacht hat. Ich habe nachts geschrien, Kael. Jede Nacht nach Kessel.');
-  await say('Feldherr Magnus','Ich dachte, wenn du es von klein auf trägst, tut es nicht so weh. Dann weißt du nie, wie die Welt ohne es aussieht.');
+  await magnusLivia();
+  await say('Feldherr Magnus','Und ich dachte, wenn du das Siegel von klein auf trägst, tut es nicht so weh. Dann weißt du nie, wie die Welt ohne es aussieht.');
   await K('Du wolltest mich schützen. Indem du mich blind gemacht hast.');
   await say('Feldherr Magnus','Ja. Und es hat funktioniert. Bis heute.');
   const r=await ask('Magnus sieht zu Kael auf. Er wartet auf ein Urteil.',['„Ich vergebe dir.“','„Du wirst dich verantworten.“','Schweigen']);
@@ -329,8 +329,7 @@ Object.assign(I18N_D,{
  "Du hast gewonnen, Kael. Schon wieder. Mach wenigstens diesmal etwas Gutes daraus.":"You won, Kael. Again. At least this time, make something good of it.",
  "Tarek wischt sich das Blut von der Lippe und geht. Diesmal sieht er sich noch einmal um.":"Tarek wipes the blood from his lip and leaves. This time he looks back once.",
  "Warum hast du mich fortgegeben? Die Wahrheit. Nur dieses eine Mal.":"Why did you give me away? The truth. Just this once.",
- "Weil ich gesehen habe, was das Siegel aus mir gemacht hat. Ich habe nachts geschrien, Kael. Jede Nacht nach Kessel.":"Because I saw what the seal made of me. I screamed at night, Kael. Every night after Kessel.",
- "Ich dachte, wenn du es von klein auf trägst, tut es nicht so weh. Dann weißt du nie, wie die Welt ohne es aussieht.":"I thought if you wore it from childhood, it wouldn't hurt so much. Then you'd never know what the world looks like without it.",
+ "Und ich dachte, wenn du das Siegel von klein auf trägst, tut es nicht so weh. Dann weißt du nie, wie die Welt ohne es aussieht.":"And I thought if you wore the seal from childhood, it wouldn't hurt so much. Then you'd never know what the world looks like without it.",
  "Du wolltest mich schützen. Indem du mich blind gemacht hast.":"You wanted to protect me. By making me blind.",
  "Ja. Und es hat funktioniert. Bis heute.":"Yes. And it worked. Until today.",
  "Magnus sieht zu Kael auf. Er wartet auf ein Urteil.":"Magnus looks up at Kael. He's waiting for a verdict.",

@@ -128,7 +128,7 @@ const MAPS={
   "#ffffffffFfff,,fffFfffffff##",
   "#FFfffffffffffffffffffffFF##",
   "############################"],
-  exits:[{x:27,y:8,to:'burg',tx:1,ty:8},{x:0,y:8,to:'pass',tx:24,ty:17,deny:async()=>{if(S.flags.route)return false;if(S.flags.hirte)return c2Deny();await say('Wache','Der Bergpass ist gesperrt, bis Weidenau gesäubert ist. Befehl des Hohepriesters.');await stepBack();return true}},{x:13,y:5,to:'dom',tx:10,ty:18,deny:async()=>{if(S.flags.route)return false;await stepBack();return true}},{x:24,y:4,to:'thron',tx:9,ty:13,deny:async()=>{if(S.chap>=3||S.flags.route)return false;await say('Palastwache','Der Palast des Königs. Ohne Ruf Seiner Majestät kommt hier niemand hinein.');await stepBack();return true}}]},
+  exits:[{x:27,y:8,to:'burg',tx:1,ty:8},{x:0,y:8,to:'pass',tx:24,ty:17,deny:async()=>{if(S.flags.route)return false;if(S.flags.hirte)return c2Deny();await say('Wache','Der Bergpass ist gesperrt, bis Weidenau gesäubert ist. Befehl des Hohepriesters.');await stepBack();return true}},{x:13,y:5,to:'dom',tx:10,ty:18,deny:async()=>{if(S.flags.route)return routeDeny();await stepBack();return true}},{x:24,y:4,to:'thron',tx:9,ty:13,deny:async()=>{if(S.chap>=3||S.flags.route)return false;await say('Palastwache','Der Palast des Königs. Ohne Ruf Seiner Majestät kommt hier niemand hinein.');await stepBack();return true}}]},
  kerker:{name:'Kerker der Sonnenburg',bg:'kerker',rows:["KKKKKKKKKKKKKKKKKKKKKKKK",
   "KKKKKKKKKKKKSKKKKKKKKKKK",
   "KkkkKkkkKKKkkkKKkkkKkkkK",
