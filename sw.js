@@ -1,6 +1,6 @@
 // Offline-Cache für Sunseal
 // Bei jedem Release beide Zahlen hochzählen: C hier und ?v= in index.html (Spielteile und stil.css)
-const C='sonnensiegel-v89',V='?v=89';
+const C='sonnensiegel-v90',V='?v=90';
 const TEILE=['grundlagen','texte','klang','figuren','daten','waffen','karten','welt','kampf','faehigkeiten','story','tagebuch','gefaehrten','ende','mutter','fraktion','saat','aurelian','tarektag','neufiguren','nachtwesen','wolfsritter','abspann','grossfiguren','gegnerbilder','helden','kaela','werwolf','orte','bund','wolfsgestalt','bundrede','hauptsitz','hauptziel','landschaft','gebaeude','finalhoehle','menue','verfolgen','nebenfiguren','auftritt','herkunft','start'].map(n=>'js/'+n+'.js'+V);
 const FILES=['./','index.html','stil.css'+V,...TEILE,'manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','fonts.css','fonts/CHylV-3HFUT7aC4iv1TxGDR9Jn0Eiw.woff2','fonts/CHylV-3HFUT7aC4iv1TxGDR9JnMEi1lR.woff2','fonts/CHylV-3HFUT7aC4iv1TxGDR9JnkEi1lR.woff2','fonts/XRXV3I6Li01BKofINeaB.woff2','fonts/XRXV3I6Li01BKofIO-aBXso.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
