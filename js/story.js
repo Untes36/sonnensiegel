@@ -205,7 +205,7 @@ async function shop(who,greet,o={}){
         .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:EQ[k].p,who:EQ[k].who.filter(id=>has(id)).map(id=>BASE[id].n).join('/')}));
       const inf=el('shopi'),info=i=>{const x=list[i];if(!x){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=shopInfo(x);
         const it=x.gear&&EQ[x.k],m=it&&it.v&&S.party.find(m=>it.who.includes(m.id)); // so sieht das Stück an der Figur aus
-        if(m){const c=document.createElement('canvas');c.width=150;c.height=166;c.className='shopfig';drawPrev(c,{...m,eq:{...m.eq,[it.s]:x.k}});inf.append(c)}};
+        if(m){const c=document.createElement('canvas');c.width=150;c.height=166;c.className='shopfig';drawPrev(c,{...m,zeigH:it.s==='h',eq:{...m.eq,[it.s]:x.k}});inf.append(c)}};
       const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,move:info});
       inf.remove();
       if(r<0||r===list.length)break;
@@ -1837,10 +1837,10 @@ function saveMeta(M){try{localStorage.setItem(METAKEY,JSON.stringify(M))}catch(e
 function endsHTML(M){const e=M.ends||[];return `<div class="ends">${ENDS.map(([k,n])=>`<span class="${e.includes(k)?'got':''}">${e.includes(k)?'◆ '+tr(n):'◇ ???'}</span>`).join('')}</div>`}
 function mkCarry(){
   const lv={},eq={};for(const m of [...S.party,S.lyraM,S.brannM].filter(Boolean)){if(!lv[m.id]||m.lv>lv[m.id]){lv[m.id]=m.lv;eq[m.id]={...m.eq}}}
-  return{ng:(S.ng||0)+1,lv,eq,gear:{...S.gear},gold:S.gold,fem:S.fem?1:0,bes:S.bes||{},up:S.up||{},mat:S.mat||{},diff:S.diff==null?1:S.diff};
+  return{ng:(S.ng||0)+1,lv,eq,gear:{...S.gear},gold:S.gold,fem:S.fem?1:0,bes:S.bes||{},up:S.up||{},mat:S.mat||{},diff:S.diff==null?1:S.diff,helmAus:{...(S.helmAus||{})}};
 }
 async function startNG(c,fem){
-  S=newState();S.ng=c.ng;S.ngLv=c.lv;S.ngEq=c.eq;S.gear={...c.gear};S.gold=Math.max(60,c.gold);S.bes=JSON.parse(JSON.stringify(c.bes||{}));S.up={...(c.up||{})};S.mat={...(c.mat||{})};S.diff=c.diff==null?1:c.diff;
+  S=newState();S.ng=c.ng;S.ngLv=c.lv;S.ngEq=c.eq;S.gear={...c.gear};S.gold=Math.max(60,c.gold);S.bes=JSON.parse(JSON.stringify(c.bes||{}));S.up={...(c.up||{})};S.mat={...(c.mat||{})};S.diff=c.diff==null?1:c.diff;S.helmAus={...(c.helmAus||{})};
   if(fem){S.fem=1}S.party=[mkMember('kael')];if(S.fem)S.party[0].n='Kaela';
   await fadeTo(1,300);await fadeTo(0,10);toast('Neues Spiel+ · Durchgang '+(c.ng+1));setTimeout(()=>toast('Zufallsfunde aktiv: Truhen enthalten bessere Ausrüstung'),2600);await intro();
 }
@@ -2238,17 +2238,19 @@ function drawPrev(c,m){
   fig({...lookOf(m),pose:'idle',eye:'open'},c.width-72-20,c.height-32*3-5,3,{ctx:x,hd:1});
 }
 async function equipMember(m){
-  const slots=['w','a','h','r'];
+  const slots=['w','a','h','r'];let pos=0;
   while(true){
     const d=el('panel eqp','<div class="eqg"><canvas class="eqpor" width="64" height="60"></canvas><canvas class="eqfig" width="150" height="166"></canvas><div><h3></h3><div class="est"></div></div></div>');
     const cvs=d.querySelector('.eqfig'),pc=d.querySelector('.eqpor'),est=d.querySelector('.est');d.querySelector('h3').textContent=m.n+' · Stufe '+m.lv;
     let pl=null,pex='neutral',bk=0;const bl=setInterval(()=>{bk++;if(pl&&(bk%26===0||bk%26===1))drawPort(pc,pl,pex,0,bk%26===0);},120);
     const shut=()=>{clearInterval(bl);d.remove()};
-    const show=trial=>{const tm={...m,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
+    const show=trial=>{const tm={...m,zeigH:!!trial.h,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
       pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)};
     show({});
-    const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k])})).concat([{l:'Fertig'}]),{host:d});
-    if(r<0||r===slots.length){shut();return}
+    const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k])})).concat(m.eq.h?[{l:'Kopfschutz anzeigen',r:S.helmAus&&S.helmAus[m.id]?'Aus':'An'}]:[],[{l:'Fertig'}]),{host:d,start:pos});
+    if(r<0||r===slots.length+(m.eq.h?1:0)){shut();return}
+    pos=r;
+    if(r===slots.length){S.helmAus=S.helmAus||{};if(S.helmAus[m.id])delete S.helmAus[m.id];else S.helmAus[m.id]=1;shut();continue}
     const k=slots[r];
     const opts=Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id].s===k&&EQ[id].who.includes(m.id)).map(id=>({l:eqN(id)+(S.gear[id]>1?' ×'+S.gear[id]:''),r:diffTxt(m,{[k]:id}),id}));
     if((k==='h'||k==='r')&&m.eq[k])opts.push({l:'Ablegen',r:diffTxt(m,{[k]:null}),id:null});
