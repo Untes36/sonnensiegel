@@ -192,6 +192,13 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 .svp .svb{display:flex;gap:.5em;flex-wrap:wrap}.svp .svb button{font:inherit;font-weight:700;color:#f6f1e4;background:#2a45a8;border:.1em solid #8aa6f0;border-radius:.5em;padding:.35em .9em;cursor:pointer}
 .lbcut b{display:block;font-size:2.15em;line-height:1;background:linear-gradient(#ffffff,var(--uf) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 .06em 0 #3a1a04)}
 .lbcut.out{opacity:0;translate:20% 0}
+/* Boss: dunkler, gespiegelt, kommt von der anderen Seite */
+.lbcut.boss{flex-direction:row-reverse;clip-path:polygon(0 0,100% 14%,100% 100%,0 86%);animation-name:cutinb;filter:saturate(1.15)}
+.lbcut.boss::before{animation-direction:reverse}
+.lbcut.boss .por{width:10.6em}
+.lbcut.boss b{filter:drop-shadow(0 .06em 0 #12040c)}
+.lbcut.boss.out{translate:-20% 0}
+@keyframes cutinb{from{translate:40% 0;opacity:0}}
 @keyframes cutin{from{translate:-40% 0;opacity:0}}
 .besg{display:flex;gap:.9em;align-items:flex-start}
 .besg canvas{width:7em;height:auto;flex:none;image-rendering:pixelated;border-radius:.5em;border:.1em solid #e8bf5a66;background:radial-gradient(#3a56b8,#0e1850)}

@@ -12,6 +12,7 @@
 //  st    [Zustand, Chance, Runden]; b: [Wirkung, Runden] auf Helden (schwach, mark) bzw. bei selbst/freunde auf Gegner (atk, def)
 //  alle/freunde  gilt für alle Helden bzw. alle Gegner; sauge: heilt sich um diesen Anteil; mp: zieht MP ab; weg: nimmt Stärkungen; raub: stiehlt Gold
 //  h     Heilung als Anteil der LP; max: so oft je Kampf; wer: gerufene Gegner; ph: erst ab dieser Bossphase
+//  Die großen Szenen der Bosse für gross:1 stehen in js/bossangriffe.js.
 //  g     Gewicht bei der Auswahl (Standard 1); c Farben; fx Bild; v Ankündigung [deutsch, englisch]
 const FAEH={
   /* ---------- Weidenau und das Umland ---------- */
@@ -401,7 +402,7 @@ function fZiel(f){
 }
 async function fMach(e,f,t){
   e.fN=e.fN||{};e.fN[f.n[0]]=(e.fN[f.n[0]]||0)+1;const b=bes(e.id);b.f=b.f||{};b.f[f.n[0]]=1;
-  note(`${eName(e)}: ${fName(e,f)}!`);await FA[f.a](e,f,t,f.c||['#ff9a9a']);quiet();await alleKo();
+  note(`${eName(e)}: ${fName(e,f)}!`);const bild=bossBild(e,f);if(bild)await bossZeig(e,f,t,bild);else await FA[f.a](e,f,t,f.c||['#ff9a9a']);quiet();await alleKo();
 }
 async function angriffE(e,t){
   const{d,c}=phys(e,t,1);note(`${eName(e)} greift ${t.n} an.`);

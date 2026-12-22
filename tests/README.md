@@ -60,3 +60,8 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Ultimates
 
 `node ultimates-test.mjs` zeigt alle zehn Ultimates in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
+
+
+## Boss-Angriffe
+
+`node bossangriffe-test.mjs` zeigt jeden angekündigten Angriff aller Bosse in zwei Sprachen und Tempi, gegen eine Gruppe, gegen einen einzelnen Helden und mit tödlichem Treffer. Er prüft auch, dass kein Boss ohne eigene Szene bleibt, und lädt einen alten Spielstand.
