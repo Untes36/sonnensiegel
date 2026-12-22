@@ -62,14 +62,14 @@ function drawWalk(){
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
   landZeichnen(ox,oy);
   ortTick();
-  const list=ents().map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
+  const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push(...gebaeudeListe());
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
   for(const e of list){
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){
-      const st=P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=P.moving&&st===0?-1:0,px_=Math.round(P.px-ox),py_=Math.round(P.py-oy);
+      const kw=auKael(),st=kw?kw.st:P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=(kw||P.moving)&&st===0?-1:0,px_=Math.round(P.px-ox+(kw?kw.x:0)),py_=Math.round(P.py-oy+(kw?kw.y:0));
       gshadow(px_,py_);
       fig({...(S.rb?rbLook():lookOf(S.party[0])),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1});
       continue;
@@ -121,13 +121,14 @@ function drawWalk(){
     const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog&&!e.geh;
     const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,schritt=e.geh?[1,0,2,0][Math.floor(now/110)%4]:0;
     const ph=(e.x*131+e.y*71)%3000;
-    gshadow(sx,sy);
-    if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T,e.y*T-8);else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
-    if(lk.mon){fig({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1});continue}
-    fig({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts});
+    const al=e.alpha==null?1:e.alpha;
+    if(al>.5)gshadow(sx,sy);
+    if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T+(e.wx||0),e.y*T-8+(e.wy||0));else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
+    if(lk.mon){fig({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1,alpha:al});continue}
+    fig({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   // Schilder über Händlern, Schmiede, Gasthaus usw.
-  for(const e of list){const k=!e.player&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
+  for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
     svcBubble(g,k,sx+8,e.board?sy:sy-8)}
   drawWisps(ox,oy);
   drawWeather(ox,oy,FDT);
