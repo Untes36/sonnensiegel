@@ -104,6 +104,10 @@ const MI={
  'Speichern':['kkkkkkkkkkk.','kBbssssSbBkk','kBbsskkSbbBk','kBbsskkSbbBk','kBbssssSbbBk','kBbbbbbbbbBk','kBbwwwwwwbBk','kBbwSSSSwbBk','kBbwwwwwwbBk','kBbwSSSSwbBk','kBbwwwwwwbBk','kkkkkkkkkkkk'],
  'Laden':['.....kk.....','....keek....','...keeeek...','..keeeeeek..','..kkkeekkk..','....keek....','kkkkkeekkkkk','knnnkeeknnnk','knnnkkkknnnk','kNnnnnnnnnNk','kNNNNNNNNNNk','kkkkkkkkkkkk'],
  'Einstellungen':['....kkkk....','.kkkksskkkk.','.ksskssksSk.','.kssssssssk.','kkkssSSsskkk','ksssSkkSsssk','ksssSkkSsSSk','kkkssSSsSkkk','.kssssssSSk.','.ksSkssksSk.','.kkkksSkkkk.','....kkkk....'],
+ // Reiter im Technik-Menü: Schwert, Herz mit Kreuz, Schild
+ art_angriff:['.........kkk','........kwsk','.......kwssk','......kwssk.','.....kwssk..','.kk.kwssk...','.kgkwssk....','..kggsk.....','..kGggk.....','.kNkkGgk....','kNk..kkk....','.k..........'],
+ art_heilung:['............','.kkk...kkk..','keeek.keeek.','keeeekeeeeek','keeewwweeeEk','kewwwwwwweEk','kewwwwwwweEk','.keewwweeEk.','..keeeeeEk..','...keeeEk...','....keEk....','.....kk.....'],
+ art_hilfe:['.kkkkkkkkkk.','kyyyyyyyyyyk','kybbbbyBBBgk','kybbbbyBBBgk','kybbbyyyBBgk','kyyyyyyyyygk','kyBBByyybbgk','kgBBBBybbbgk','.kgBBBybbgk.','..kgBBybgk..','...kggggk...','....kkkk....'],
  'Schließen':['............','.kkk....kkk.','.krrk..krrk.','.kkrrkkrrkk.','..kkrrrrkk..','...kkrrkk...','...kkrrkk...','..kkrrrrkk..','.kkrrkkrrkk.','.kRRk..kRRk.','.kkk....kkk.','............']
 };
 const MI_URL={};

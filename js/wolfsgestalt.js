@@ -88,10 +88,12 @@ Object.assign(SK,{
   wildesblut:{n:'Wildes Blut',mp:6,t:'self',d:'Die Wunden schließen sich. Nimmt auch Gift, Schlaf und Blindheit.'},
   wolfsruf:{n:'Rudelruf',mp:9,t:'party',d:'Der Angriff der Gruppe steigt für 3 Runden. Kämpft Nox mit, beißt er sofort zu.'},
   vollmond:{n:'Vollmond',mp:18,t:'all',d:'Der Mond geht auf, und riesige Pranken treffen alle Gegner.'},
+  dickesfell:{n:'Dickes Fell',mp:7,t:'self',d:'Die Abwehr steigt stark, und 3 Runden lang schließen sich Wunden.'},
+  rudelwaerme:{n:'Rudelwärme',mp:12,t:'party',d:'Heilt die ganze Gruppe. Nox bekommt doppelt so viel.'},
   menschengestalt:{n:'Rückwandlung',mp:0,t:'self',d:'Kael wird wieder zum Menschen und nimmt die Waffe in die Hand.'}
 });
 SK.wolfsgestalt.d='Kael wird zum Halbwolf: mehr Angriff und Tempo, Klauen statt Waffe und ein eigenes Menü mit Wolfskünsten.';
-const WG_LERN=[['mondklaue',1],['blutrausch',1],['wolfsprung',4],['wildesblut',6],['wolfsruf',8],['vollmond',12]];
+const WG_LERN=[['mondklaue',1],['blutrausch',1],['wolfsprung',4],['dickesfell',5],['wildesblut',6],['wolfsruf',8],['rudelwaerme',10],['vollmond',12]];
 function wolfsKuenste(m){return WG_LERN.filter(([,l])=>m.lv>=l).map(([k])=>k).concat('menschengestalt')}
 Object.assign(NW_PSK,{
   // Verwandlung: Der Mond steigt auf, ein riesiger Wolf erscheint hinter dem Helden und fährt in ihn hinein
@@ -130,6 +132,10 @@ Object.assign(NW_PSK,{
     quiet();await afterHit(t)},
   async wildesblut(u){await castP(u,'#ff8a5a');const[x,y]=pC(u);for(let i=0;i<3;i++){fxRing(x,y,i%2?'#ffd080':'#ff6a4a');wgFell(x,y,8);await sleep(130)}
     const v=Math.min(u.st.mhp-u.hp,Math.round(u.st.mhp*.35+u.lv));if(v>0)u.hp+=v;delete u.sts;fxHeal(x,y,'#ffb08a');healFx(u,Math.max(0,v));await sleep(420);await uncastP(u);quiet()},
+  async dickesfell(u){await castP(u,'#d8a850');const[x,y]=pC(u);wgFell(x,y,20);u.flash=now+90;setBuf(u,'def',3);setBuf(u,'quell',3);fx(x,y-20,'Abwehr ↑ Regeneration','#ffd890');sfx('ok');await sleep(550);await uncastP(u);quiet()},
+  async rudelwaerme(u){await castP(u,'#ffb060');
+    for(const m of alivePa()){const s=stats(m),v=Math.min(s.mhp-m.hp,Math.round((s.mhp*.2+u.lv)*(m.id==='wolf'?2:1)));if(v>0)m.hp+=v;healFx(m,Math.max(0,v));await sleep(90)}
+    await sleep(500);await uncastP(u);quiet()},
   async wolfsruf(u){fxMond(1700);await castP(u,'#f0d080');const[x,y]=pC(u);sfx('blip');for(let i=0;i<3;i++){fxWave(x-6,y-6,'#f0d080');shake(2+i,160);await sleep(170)}
     for(const m of alivePa()){const[a,b]=pC(m);m.buf=m.buf||{};m.buf.atk=3;fxRing(a,b,'#f0d080');fx(a,b-20,'Angriff ↑','#ffd080');await sleep(80)}
     await sleep(300);await uncastP(u);quiet();
@@ -152,6 +158,7 @@ Object.assign(NW_PSK,{
   if(!m.wolfG||(m.lb||0)>=100&&LB[lbId(m)])return alt(m);
   const ks=wolfsKuenste(m),kann=k=>ks.includes(k)&&m.mp>=SK[k].mp,t=aliveEn().sort((a,b)=>a.hp-b.hp)[0];
   if(m.hp<m.st.mhp*.4&&kann('wildesblut'))return{type:'sk',k:'wildesblut',t:m};
+  if(alivePa().filter(x=>x.hp<x.st.mhp*.5).length>1&&kann('rudelwaerme'))return{type:'sk',k:'rudelwaerme'};
   if(aliveEn().length>1&&kann('blutrausch'))return{type:'sk',k:'blutrausch'};
   if(kann('mondklaue'))return{type:'sk',k:'mondklaue',t};
   return alt(m)}}

@@ -265,7 +265,7 @@ function hurt(t,dmg,isEnemy,o={}){
   if(t.sts&&t.sts.schlaf&&!o.poison){delete t.sts.schlaf;if(!Object.keys(t.sts).length)delete t.sts}
   if(!isEnemy&&dmg>0)t.lb=Math.min(100,(t.lb||0)+Math.max(4,dmg/(t.st?t.st.mhp:stats(t).mhp)*120));
   if(tag){const[x,y]=isEnemy?eC(t):pC(t);setTimeout(()=>B&&fx(x,y-t.s*12-4,tag[0],tag[1]),120)}
-  t.hp=Math.max(0,t.hp-dmg);if(isEnemy&&!o.poison)planTreffer(t,lp0-t.hp,o.el&&t.d.wk===o.el);t.flash=T0()+170;t.hurtT=T0()+340;t.jit=T0()+260;sfx('hit');
+  t.hp=Math.max(0,t.hp-dmg);if(!isEnemy&&t.hp<=0&&t.buf&&t.buf.engel)engelRettet(t);if(isEnemy&&!o.poison)planTreffer(t,lp0-t.hp,o.el&&t.d.wk===o.el);t.flash=T0()+170;t.hurtT=T0()+340;t.jit=T0()+260;sfx('hit');
   if(o.crit){shake(5,280);B.flashAll=T0()+90}
   if(isEnemy){
     const[x,y]=eC(t);fx(x,y-t.s*4,dmg,o.crit?'#ffe07a':'#ffffff',o.crit);knock(t,-(o.heavy?14:8));fxStar(x+t.s*3,y-t.s*2,o.crit||o.heavy);
@@ -286,7 +286,7 @@ function addSt(t,k,n,isEnemy){
   const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*10:20),STN[k],k==='gift'?'#9aff6a':k==='schlaf'?'#a0c0ff':k==='fessel'?'#8ad06a':'#c8b0e0');updPanel();return true;
 }
 function stVis(u,cx,ty){
-  if(u.buf&&u.hp>0&&Math.random()<.22){const b=u.buf,col=b.atk?'#ff9a6a':b.def?'#9ad0ff':b.quell?'#9fff9f':'#b0a0c0';B.parts.push({x:cx+rnd(-8,8),y:ty+rnd(8,26),vx:0,vy:b.schwach?14:-22,g:0,t0:T0(),life:600,col,sz:1})}
+  if(u.buf&&u.hp>0&&Math.random()<.22){const b=u.buf,col=b.engel?'#fff0c0':b.huelle?'#a8e0ff':b.atk?'#ff9a6a':b.def?'#9ad0ff':b.quell?'#9fff9f':'#b0a0c0';B.parts.push({x:cx+rnd(-8,8),y:ty+rnd(8,26),vx:0,vy:b.schwach?14:-22,g:0,t0:T0(),life:600,col,sz:1})}
   if(!u.sts||u.hp<=0)return;const tt=now/1000;
   if(u.sts.schlaf){for(let i=0;i<2;i++){const k=(tt*.7+i*.5)%1;Z.globalAlpha=1-k;zText('z',cx+6+k*8,ty-k*10,10,'#cfe0ff')}Z.globalAlpha=1}
   if(u.sts.fessel)for(let i=0;i<4;i++){const y=ty+(u.s||1)*(12+i*5),b=(u.s||1)*7;g.fillStyle=i%2?'#5a8a3a':'#6a4a2a';g.fillRect(Math.round(cx-b),Math.round(y+(i%2)),Math.round(b*2),2);g.fillStyle='#a8e07a';g.fillRect(Math.round(cx-b+3+i*4),Math.round(y-1),1,2)}
@@ -319,7 +319,7 @@ async function roundEnd(){
 function note(t){if(B){B.msgEl.textContent=tr(t);B.msgEl.style.visibility='visible'}}
 function quiet(){if(B)B.msgEl.style.visibility='hidden'}
 const crit=()=>Math.random()<.08;
-function bufM(u,t,mag){let f=1;const a=u.buf,b=t.buf;if(a){if(a.atk&&!mag)f*=1.35;if(a.schwach)f*=.65}if(b&&b.def)f*=mag?.75:.6;if(b&&b.mark)f*=1.3;return f}
+function bufM(u,t,mag){let f=1;const a=u.buf,b=t.buf;if(a){if(a.atk&&!mag)f*=1.35;if(a.zauber&&mag)f*=1.25;if(a.schwach)f*=.65}if(b&&b.def)f*=mag?.75:.6;if(b&&b.mark)f*=1.3;return f}
 function phys(u,t,mult){if(u.sts&&u.sts.blind&&Math.random()<.5)return{d:0,c:false};let d=u.st.atk*mult*rnd(.9,1.1)-t.st.def*.5;if(t.guard)d*=.5;d*=bufM(u,t);let c=crit();if(c)d*=1.5;return{d:Math.max(1,Math.round(d)),c}}
 function magi(u,t,mult){let d=u.st.mag*mult*rnd(.9,1.1)-t.st.def*.25;if(t.guard)d*=.6;d*=bufM(u,t,1);return Math.max(1,Math.round(d))}
 const aliveEn=()=>B.en.filter(e=>e.hp>0),alivePa=()=>B.pa.filter(m=>m.hp>0);
@@ -330,8 +330,8 @@ async function pickEnemy(){
   const r=await menu(al.map(e=>({l:eName(e)+(e.suf||'')})),{cls:'tgt',move:i=>{B.hl=al[i];tip(al[i])}});quiet();
   B.hl=null;return r<0?null:al[r];
 }
-async function pickAlly(dead){
-  const r=await menu(B.pa.map(m=>{const s=stats(m);return{l:m.n,r:`${m.hp}/${s.mhp}`,dis:dead?m.hp>0:m.hp<=0}}),{cls:'tgt',move:i=>{B.hlp=i}});
+async function pickAlly(dead,ohne){
+  const r=await menu(B.pa.map(m=>{const s=stats(m);return{l:m.n,r:`${m.hp}/${s.mhp}`,dis:m===ohne||(dead?m.hp>0:m.hp<=0)}}),{cls:'tgt',move:i=>{B.hlp=i}});
   B.hlp=-1;return r<0?null:B.pa[r];
 }
 // Auto-Kampf: Heiler heilen bei Not, sonst Spezialangriff oder Angriff auf den schwächsten Gegner
@@ -349,9 +349,12 @@ function autoCmd(m){
   const ks=skillsOf(m);
   const dead=B.pa.find(x=>x.hp<=0);
   if(dead&&ks.includes('auferst')&&m.mp>=SK.auferst.mp)return{type:'sk',k:'auferst',t:dead};
+  if(dead&&ks.includes('weckruf')&&m.mp>=SK.weckruf.mp)return{type:'sk',k:'weckruf',t:dead};
   const low=alivePa().filter(x=>x.hp<x.st.mhp*.4).sort((a,b)=>a.hp/a.st.mhp-b.hp/b.st.mhp)[0];
   if(low){
     if(ks.includes('segen')&&SK.segen&&m.mp>=SK.segen.mp&&alivePa().filter(x=>x.hp<x.st.mhp*.55).length>1)return{type:'sk',k:'segen'};
+    // Fehlt viel mehr, als eine einfache Heilung schafft, hilft nur die große
+    if(ks.includes('grossheil')&&m.mp>=SK.grossheil.mp+SK.heil.mp&&low.st.mhp-low.hp>(m.st.mag*2.4+12)*1.4)return{type:'sk',k:'grossheil',t:low};
     if(ks.includes('heil')&&m.mp>=SK.heil.mp)return{type:'sk',k:'heil',t:low};
     if(low===m&&S.items.trank>0&&!ks.includes('heil'))return{type:'it',k:'trank',t:m};
   }
@@ -378,11 +381,9 @@ async function chooseCmd(m){
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1||r==='wolf'){
       const wk=r==='wolf',ks=wk?wolfsKuenste(m):skillsOf(m).filter(k=>k!=='wolfsgestalt');
-      const s=await menu(ks.map(k=>({l:SK[k].n,r:SK[k].mp+' MP',dis:m.mp<SK[k].mp})),{cls:'sub',title:wk?'Wolfskünste':'Technik',move:i=>{const sk=SK[ks[i]];B.msgEl.textContent=gT(sk.n)+': '+gT(tgtTxt(sk.t))+(sk.d?' · '+gT(sk.d):'');B.msgEl.style.visibility='visible'}});
-      B.msgEl.style.visibility='hidden';
-      if(s<0)continue;const k=ks[s],tt=SK[k].t;
+      const k=await technikMenu(m,ks,wk?'Wolfskünste':'Technik');if(!k)continue;const tt=SK[k].t;
       if(tt==='en'){const t=await pickEnemy();if(!t)continue;return{type:'sk',k,t}}
-      if(tt==='ally'){const t=await pickAlly(false);if(!t)continue;return{type:'sk',k,t}}
+      if(tt==='ally'){const t=await pickAlly(false,SK[k].nichtSelbst&&m);if(!t)continue;return{type:'sk',k,t}}
       if(tt==='self')return{type:'sk',k,t:m};
       if(tt==='dead'){if(!B.pa.some(x=>x.hp<=0)){await bmsg('Niemand ist gefallen.',700);continue}const t=await pickAlly(true);if(!t)continue;return{type:'sk',k,t}}
       return{type:'sk',k};

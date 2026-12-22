@@ -72,3 +72,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Techniken
 
 `node techniken-test.mjs` führt alle Techniken aller Helden aus (rund vier Minuten): in zwei Sprachen und Tempi, gegen eine Gruppe, einen Boss und mit tödlichem Treffer, dazu ein alter Spielstand. Eine neue Technik braucht einen Eintrag in `TK` (js/techniken.js), sonst meldet der Test sie.
+
+## Heiler-Techniken und Technik-Menü
+
+`node heilkunst-test.mjs` (etwa 20 Sekunden) prüft die Reiter Angriff, Heilung und Unterstützung (Tasten und Antippen), die neuen Techniken von Lyra und Ivette und die Wolfskünste, auf Deutsch und Englisch mit einem alten Spielstand.

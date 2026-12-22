@@ -507,18 +507,21 @@ function menu(items,o={}){
   return new Promise(res=>{
     const d=o.host?(()=>{const x=document.createElement('div');x.className='box menu';o.host.appendChild(x);return x})():el('menu '+cls);
     let i=o.start!=null?o.start:Math.max(0,items.findIndex(x=>!x.dis));
+    // Reiter (o.reiter=[{a,l,items}], o.ri): links/rechts oder Antippen wechselt die Liste
+    const reiter=n=>{const R=o.reiter;if(R.length<2||n===o.ri)return;o.ri=(n+R.length)%R.length;items=R[o.ri].items;i=Math.max(0,items.findIndex(x=>!x.dis));d.scrollTop=0;draw();sfx('blip')};
     const draw=()=>{const st=d.scrollTop,B0=items[0]&&items[0].ic&&d.querySelectorAll('button');
       if(B0&&B0.length)B0.forEach((b,j)=>b.classList.toggle('on',j===i));// Symbole stehen lassen, sonst flackern sie
-      else d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+items.map((x,j)=>`${x.kopf?`<div class="mk">${esc(x.kopf)}</div>`:''}<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}">${x.ic?`<img class="mi" src="${x.ic}" alt="">`:''}<span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;const on=d.querySelector('button.on');if(on&&d.scrollHeight>d.clientHeight){const t=on.offsetTop,b=t+on.offsetHeight;if(t<d.scrollTop)d.scrollTop=t-4;else if(b>d.scrollTop+d.clientHeight)d.scrollTop=b-d.clientHeight+4}o.move&&o.move(i)};
+      else d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+(o.reiter?`<div class="mr" role="tablist">${o.reiter.map((x,j)=>`<button role="tab" data-r="${j}" aria-label="${esc(x.l)}" aria-selected="${j===o.ri}"${j===o.ri?' class="on"':''}><img src="${miURL('art_'+x.a)}" alt="">${j===o.ri?`<b>${esc(x.l)}</b>`:''}</button>`).join('')}</div>`:'')+items.map((x,j)=>`${x.kopf?`<div class="mk">${esc(x.kopf)}</div>`:''}<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}">${x.ic?`<img class="mi" src="${x.ic}" alt="">`:''}<span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;const on=d.querySelector('button.on[data-j]');if(on&&d.scrollHeight>d.clientHeight){const t=on.offsetTop-(o.reiter?d.querySelector('.mr').offsetHeight:0),b=on.offsetTop+on.offsetHeight;if(t<d.scrollTop)d.scrollTop=t-4;else if(b>d.scrollTop+d.clientHeight)d.scrollTop=b-d.clientHeight+4}o.move&&o.move(i)};
     draw();
     const h={on(a){
       if(a==='up'||a==='down'){const n=items.length;let k=i;for(let s=0;s<n;s++){k=(k+(a==='up'?-1:1)+n)%n;if(!items[k].dis||o.allowDis)break}i=k;draw();sfx('blip')}
+      else if((a==='left'||a==='right')&&o.reiter)reiter(o.ri+(a==='right'?1:-1));
       else if((a==='left'||a==='right')&&o.lr){if(o.lr(i,a==='right'?1:-1)!==false){draw();sfx('blip')}}
       else if(a==='ok'){if(items[i].dis&&!o.allowDis){sfx('no');return}if(o.lr&&o.lr(i,1)!==false){draw();sfx('ok');return}done(i)}
       else if(a==='cancel'&&cancel)done(-1);
     }};
-    d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;if(items[j].dis&&!o.allowDis){sfx('no');return}i=j;if(o.lr&&o.lr(j,1)!==false){draw();sfx('ok');return}done(j)});
-    d.addEventListener('pointermove',e=>{const b=e.target.closest('button');if(b&&+b.dataset.j!==i){i=+b.dataset.j;draw()}});
+    d.addEventListener('click',e=>{const q=o.reiter&&e.target.closest('[data-r]');if(q){reiter(+q.dataset.r);return}const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;if(items[j].dis&&!o.allowDis){sfx('no');return}i=j;if(o.lr&&o.lr(j,1)!==false){draw();sfx('ok');return}done(j)});
+    d.addEventListener('pointermove',e=>{const b=e.target.closest('button[data-j]');if(b&&+b.dataset.j!==i){i=+b.dataset.j;draw()}});
     function done(r){stack.splice(stack.indexOf(h),1);d.remove();sfx(r<0?'back':'ok');res(r)}
     stack.push(h);
   });

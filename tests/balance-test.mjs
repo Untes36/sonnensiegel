@@ -71,7 +71,7 @@ window.__ruest=(m,ch)=>{const best=(s,f)=>{let b=null;for(const k in EQ){const q
   m.eq={...alt};for(const[s,k]of[['w',w],['a',a],['h',h]])if(wert(k)>wert(alt[s]))m.eq[s]=k};
 /* ---------- Kluge Spielweise ---------- */
 const EIN={licht:1.7,sonnenspeer:['m',2.2],sturm:1.9,wucht:1.72,glut:1.6,lanze:1.65,sonnenlanze:2.6,klingenstoss:1.8,biss:1.6,reissen:2.2,nachtjagd:3.2,schulter:1.7,schwur:3.1,frostklinge:1.6,hinterhalt:2.4,giftklinge:1.4,laeut:['m',1.9],frost:['m',2.1],feuerball:['m',2],seelenraub:['m',1.2]},
- ALLE={urteil:['m',1.6],sonnenzorn:['m',2.1],wirbel:.85,erdstoss:1,rudel:1.1,ansturm:.95,dolchregen:1.5,kesselschwur:1.05,hexenkessel:['m',1.5],kettenblitz:['m',1.2],sternlicht:['m',1.4]};
+ ALLE={urteil:['m',1.6],sonnenzorn:['m',2.1],wirbel:.85,erdstoss:1,rudel:1.1,ansturm:.95,dolchregen:1.5,kesselschwur:1.05,hexenkessel:['m',1.5],kettenblitz:['m',1.2],sternlicht:['m',1.4],lichtregen:['m',1.15]};
 const wert=(m,t,x,el)=>{let d=Array.isArray(x)?m.st.mag*x[1]-t.st.def*.25:m.st.atk*x-t.st.def*.5;if(el){if(t.d.wk===el)d*=1.6;else if(t.d.rs===el)d*=.5}return Math.max(1,d*bufM(m,t,Array.isArray(x)))};
 const besteTat=(m,ziel,boss)=>{const ks=skillsOf(m).filter(k=>SK[k].mp<=m.mp),en=aliveEn(),z=ziel||en.slice().sort((a,b)=>(a.d.boss?1:0)-(b.d.boss?1:0)||a.hp-b.hp)[0];let b={d:wert(m,z,1),c:{type:'atk',t:z}};
   if(!boss&&m.mp<m.st.mmp*.4)return b;
@@ -82,22 +82,27 @@ const besteTat=(m,ziel,boss)=>{const ks=skillsOf(m).filter(k=>SK[k].mp<=m.mp),en
   return b};
 window.__klug=m=>{const it=S.items,ks=skillsOf(m),kann=k=>ks.includes(k)&&m.mp>=SK[k].mp,al=alivePa(),en=aliveEn(),boss=en.some(e=>e.d.boss),plan=(B.cmds||[]).map(x=>x.c),schon=f=>plan.some(f),tot=B.pa.find(x=>x.hp<=0&&!schon(c=>c.t===x));
   if(ks.includes('wiegenlied')&&(B.lied||0)<3)return{type:'sk',k:'wiegenlied'};
-  if(tot){if(kann('hoffnung'))return{type:'sk',k:'hoffnung'};if(kann('auferst'))return{type:'sk',k:'auferst',t:tot};if(it.feder>0)return{type:'it',k:'feder',t:tot}}
+  if(tot){if(kann('hoffnung'))return{type:'sk',k:'hoffnung'};for(const k of['auferst','weckruf'])if(kann(k))return{type:'sk',k,t:tot};if(it.feder>0)return{type:'it',k:'feder',t:tot}}
   const pl=en.find(e=>e.plan&&B.runde>e.plan.r),trifft=x=>pl&&(pl.plan.f.a==='alle'||pl.plan.t===x),grenze=x=>trifft(x)?.7:.45;
   const tief=al.filter(x=>x.hp<x.st.mhp*grenze(x)&&!schon(c=>c.k==='segen'||c.k==='hoffnung'||c.heilt===x)).sort((a,b)=>a.hp/a.st.mhp-b.hp/b.st.mhp);
   if(tief.length){const l=tief[0];
     if(tief.length>1)for(const k of['hoffnung','segen'])if(kann(k))return{type:'sk',k};
+    if(kann('grossheil')&&l.st.mhp-l.hp>(m.st.mag*2.4+12)*1.3)return{type:'sk',k:'grossheil',t:l,heilt:l};
     for(const k of['heil','heilhand','lecken'])if(kann(k)&&(k!=='heilhand'||l.hp<l.st.mhp*.35||l===m))return{type:'sk',k,t:l,heilt:l};
     if(it.trank>0&&l.hp<l.st.mhp*.35)return{type:'it',k:'trank',t:l,heilt:l}}
   if(m.st.mmp>40&&m.mp<14&&it.aether>0&&boss)return{type:'it',k:'aether',t:m};
   if(pl){// Lässt sich der Angriff noch unterbrechen? Sonst wehren die Getroffenen ab
     const rest=pl.plan.max-pl.plan.d,kraft=al.reduce((a,x)=>a+besteTat(x,pl,1).d,0);
     if(kraft>=rest*1.1){if((m.lb||0)>=100)return{type:'lb'};return besteTat(m,pl,1).c}
+    const ziel=al.find(x=>trifft(x)&&!(x.buf&&(x.buf.engel||x.buf.huelle))&&!schon(c=>c.schuetzt===x));
+    if(ziel)for(const k of['schutzengel','lichthuelle'])if(kann(k))return{type:'sk',k,t:ziel,schuetzt:ziel};
     if(trifft(m))return{type:'def'}}
   if((m.lb||0)>=100&&LB[m.id])return{type:'lb'};
   if(boss){const z=en.find(e=>e.d.boss),ohne=b=>al.filter(x=>!(x.buf&&x.buf[b])).length>=3;
     if(kann('banner')&&ohne('atk')&&!schon(c=>c.k==='banner'||c.k==='kriegsschrei'))return{type:'sk',k:'banner'};
     if(kann('kriegsschrei')&&ohne('atk')&&!schon(c=>c.k==='banner'||c.k==='kriegsschrei'))return{type:'sk',k:'kriegsschrei'};
+    if(kann('mutlied')&&ohne('atk')&&!schon(c=>['banner','kriegsschrei','mutlied'].includes(c.k)))return{type:'sk',k:'mutlied'};
+    if(kann('heiligerboden')&&ohne('def')&&!schon(c=>['banner','heiligerboden','schild'].includes(c.k)))return{type:'sk',k:'heiligerboden'};
     if(kann('faehrte')&&!(z.buf&&z.buf.mark)&&z.hp>z.mhp*.2)return{type:'sk',k:'faehrte',t:z};
     if(kann('heulen')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='bann'))return{type:'sk',k:'heulen'};
     if(kann('bann')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='heulen'))return{type:'sk',k:'bann',t:z};
