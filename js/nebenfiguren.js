@@ -310,7 +310,7 @@ const NF={
   halbwolf:{f:'wirr',auge:'schmal',iris:'#f0b020',stoppel:1,pelz:'#5a4030'},halbwoelfin:{f:'offen',auge:'schmal',iris:'#f0b020',pelz:'#9a9aa8'},
   // Kinder
   kind:{f:'wirr',auge:'rund',iris:'#6a5a3a'},tomek:{f:'kurz',auge:'rund',iris:'#5a7a4a',freck:1},mila:{f:'zoepfe',auge:'rund',iris:'#5a90c0'},hanne:{f:'lockig',auge:'rund',iris:'#5a9a5a',freck:1},
-  sjunge:{f:'locken',auge:'rund',iris:'#5a7aa0'},smaedchen:{f:'pferd',auge:'rund',iris:'#7a5a3a'},knappe:{f:'kurz',auge:'rund',iris:'#6a5a3a'},kaelkind:{f:'kurz',auge:'rund',iris:'#3f6fd8'},kaelakind:{f:'offen',auge:'rund',iris:'#3f6fd8'}
+  sjunge:{f:'locken',auge:'rund',iris:'#5a7aa0'},smaedchen:{f:'pferd',auge:'rund',iris:'#7a5a3a'},knappe:{f:'kurz',auge:'rund',iris:'#6a5a3a'},kaelkind:{f:'kurz',auge:'rund',iris:'#3f6fd8'},kaelakind:{f:'offen',auge:'rund',iris:'#38c0dc'}
 };
 // Ragna: silbernes Haar, streng nach hinten gebunden
 NF_HAAR.glattw={...NF_HAAR.pferd,karte:{l:9,schweif:1,glatt:1}};

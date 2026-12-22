@@ -195,7 +195,7 @@ const PEYE={
 };
 const PFACE={
  kael: {eye:'sharp',iris:'#3f6fd8',hs:'back',ey:28,ex:7},
- kaela:{eye:'lash',iris:'#3f6fd8',hs:'sweep',ey:28,ex:7,fem:1},
+ kaela:{eye:'lash',iris:'#38c0dc',hs:'sweep',ey:28,ex:7,fem:1},
  lyra: {eye:'round',iris:'#3f9a5a',hs:'braid',ey:27,ex:7,fem:1,freck:1},
  brann:{eye:'small',iris:'#7a4a24',hs:'wild',ey:30,ex:8,jaw:2,scar:1},
  ivette:{eye:'round',iris:'#6a84b0',hs:'bob',ey:28,ex:7,fem:1},
