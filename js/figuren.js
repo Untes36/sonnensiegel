@@ -131,44 +131,6 @@ function armor(A,ar,o,back){
   ERD(ar,'v',A,ar,back);
   if(ar.shield&&!back){A(0,13,5,7,ar.shield,1);A(1,14,3,5,adj(ar.shield,1.2));A(2,14,1,5,'#f4d060');A(1,16,3,1,'#f4d060')}
 }
-function weapon(A,w){
-  const wood='#6a4426',st='#b0b0b8';
-  switch(w.t){
-    case 'schwert':A(13,8,2,8,w.c,1);A(13,7,1,1,w.c);A(12,16,4,1,'#c8a040');A(13,17,1,3,wood);A(13,20,1,1,'#c8a040');break;
-    case 'lang':A(13,2,2,14,w.c,1);A(13,1,1,1,w.c);A(11,16,5,1,'#8a8c98',1);A(13,17,1,3,wood);A(13,20,1,1,'#8a8c98');break;
-    case 'sonne':A(13,1,2,15,'#fff4c0',1);A(13,0,1,1,'#ffffff');A(14,3,1,10,'#f4d060');A(11,15,5,2,'#e0a92c',1);A(12,14,3,1,'#f4d060');A(13,17,1,3,'#7a4a20');A(13,20,1,1,'#e0a92c');break;
-    case 'klinge':{const lf=Math.min(16,Math.round((w.L||12)*.72)),top=16-lf,tw=(w.th||3)>=3?2:1,g=w.g||'#c8a040',gs=w.gs||'cross';
-      A(13,top,tw,lf,w.c,1);A(13,top-1,1,1,w.c);A(13,top,1,lf,adj(w.c,1.2));if(w.wave)for(let y=top;y<16;y+=3)A(13+tw,y,1,1,w.c);
-      if(w.cv)A(12+tw,top,1,3,w.c);if(w.rune)for(let y=top+2;y<15;y+=3)A(14,y,1,1,w.rune);
-      if(gs==='wide'){A(11,16,6,1,g,1);A(11,15,1,1,g);A(16,15,1,1,g)}else if(gs==='sun'){A(11,15,5,2,g,1);A(13,14,1,1,adj(g,1.3))}else{A(12,16,4,1,g)}
-      if(gs==='ring')A(15,17,1,3,g);
-      if(w.mond){A(10,14,2,3,g);A(9,12,1,3,g);A(16,14,2,3,g);A(17,12,1,3,g)}
-      if(w.dorn){for(let y=top+1;y<15;y+=4){A(12,y,1,1,w.dorn);A(13+tw,y+2,1,1,w.dorn)}A(11,15,2,1,'#5a9a3a');A(15,15,2,1,'#5a9a3a')}
-      A(13,17,1,3,w.grip||wood);A(13,20,1,1,w.gem||g);break}
-    case 'stab':{A(13,3,1,21,w.c);const o=w.o,oD=adj(o,.7);
-      switch(w.h){
-        case 'mond':A(12,-1,1,4,o);A(13,-2,2,1,o);A(13,2,2,1,o);A(14,0,1,1,'#ffffff');break;
-        case 'kristall':A(13,-3,1,6,o);A(12,0,1,3,oD);A(14,-1,1,4,oD);A(13,-3,1,2,'#ffffff');break;
-        case 'ring':A(11,-1,5,1,o);A(11,-1,1,4,o);A(15,-1,1,4,o);A(11,2,5,1,o);A(13,0,1,2,o);break;
-        case 'bluete':A(12,0,3,3,o,1);A(13,1,1,1,'#ffe07a');A(11,2,1,1,'#5aa04a');A(15,3,1,1,'#5aa04a');break;
-        case 'stern':A(13,-3,1,6,o);A(11,0,5,1,o);A(12,-1,3,3,o);A(13,0,1,1,'#ffffff');break;
-        case 'baum':A(11,-1,5,4,o,1);A(12,-2,3,1,adj(o,1.3));A(12,0,1,1,'#ffe07a');break;
-        default:A(12,0,3,3,o,1);A(13,1,1,1,'#ffffff');if(w.wing){A(11,1,1,2,w.c);A(15,1,1,2,w.c)}
-      }break}
-    case 'beil':A(13,9,1,13,wood);A(14,9,2,4,w.c,1);A(15,9,1,4,adj(w.c,1.3));break;
-    case 'doppel':A(13,6,1,16,wood);A(14,5,2,7,w.c,1);A(11,5,2,7,w.c,1);A(13,7,1,2,'#c0a050');break;
-    case 'kolben':A(13,8,1,14,wood);A(12,3,3,5,w.c,1);A(11,4,1,3,w.c);A(15,4,1,3,w.c);A(13,2,1,1,w.c);break;
-    case 'morgen':A(13,8,1,14,wood);A(12,3,3,4,w.c,1);A(13,1,1,2,'#e0e2ea');A(11,4,1,1,'#e0e2ea');A(15,4,1,1,'#e0e2ea');A(11,6,1,1,'#e0e2ea');A(15,6,1,1,'#e0e2ea');break;
-    case 'helle':A(13,0,1,23,wood);A(13,-3,1,3,'#c8ccd8');A(13,-4,1,1,'#ffffff');A(14,2,2,6,w.c,1);A(11,2,2,2,w.c);A(13,8,1,1,'#2b49b8');break;
-    case 'axt':A(13,7,1,15,wood);if(w.big){A(14,5,2,9,w.c,1);A(12,7,1,4,w.c);A(15,5,1,9,adj(w.c,1.3))}else{A(14,7,2,5,w.c,1);A(12,8,1,3,w.c)}break;
-    case 'hammer':if(w.big){A(13,7,1,15,'#4a2e18');A(9,1,9,6,w.c,1);A(9,1,9,1,adj(w.c,1.3));A(11,7,5,1,'#c0a050')}else{A(13,6,1,16,wood);A(10,3,6,4,w.c,1);A(10,3,6,1,adj(w.c,1.3));A(12,7,3,1,'#c0a050')}break;
-    case 'gabel':A(13,3,1,20,wood);A(12,0,1,4,st);A(14,0,1,4,st);A(13,1,1,2,st);A(12,3,3,1,st);break;
-    case 'speer':A(13,2,1,21,wood);A(13,0,1,2,st);A(12,1,3,1,st);A(12,4,3,1,'#2b49b8');break;
-    case 'krumm':A(13,4,1,19,wood);A(13,1,3,1,wood);A(15,2,1,3,wood);A(12,1,1,1,wood);break;
-    case 'stock':A(13,14,1,9,wood);A(12,14,2,1,wood);break;
-    case 'korb':A(11,15,5,4,'#b08a4a',1);A(11,16,5,1,'#8a6a3a');A(12,13,1,2,'#8a6a3a');A(14,13,1,2,'#8a6a3a');A(12,14,3,1,'#5a9a4a');break;
-  }
-}
 const HS0={braid:'long',wild:'short',back:'short',tail:'short',curl:'short',tied:'short'};
 function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   const P=[],A=(x,y,w,h,c,s)=>P.push([x,y,w,h,c,s]);
@@ -237,41 +199,6 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   }
   if(wv&&!back)weapon(A,wv);
   return P;
-}
-function sideWeapon(A,w){
-  const wood='#6a4426',st='#b0b0b8';
-  const diag=(x,y,n,c,th=2)=>{for(let i=0;i<n;i++)A(x-i,y-i,th,1,c)};
-  switch(w.t){
-    case 'schwert':A(3,15,1,2,wood);A(1,13,3,2,'#c8a040');diag(1,12,8,w.c);diag(2,12,7,adj(w.c,.75),1);break;
-    case 'lang':A(3,15,1,3,wood);A(0,13,4,2,'#8a8c98');diag(1,12,11,w.c);diag(2,12,10,adj(w.c,.75),1);break;
-    case 'sonne':A(3,15,1,3,'#7a4a20');A(0,12,4,3,'#e0a92c');diag(1,11,12,'#fff4c0');diag(2,11,11,'#f4d060',1);A(-10,0,1,1,'#ffffff');break;
-    case 'klinge':{const ls=Math.round((w.L||12)*.72),g=w.g||'#c8a040',tw=(w.th||3)>=3?2:1;
-      A(3,15,1,2,w.grip||wood);A(3,17,1,1,w.gem||g);A(w.gs==='wide'?0:1,13,w.gs==='wide'?5:3,2,g);
-      for(let i=0;i<ls;i++){const o=w.cv?Math.round(w.cv*.6*(i/ls)**2):w.wave?((i>>1)%2):0;A(1-i+o,12-i,tw,1,w.c);A(1-i+o,12-i,1,1,adj(w.c,1.25));if(w.rune&&i%3===1&&tw>1)A(2-i+o,12-i,1,1,w.rune);if(w.dorn&&i%3===1)A((i%2?-i:1+tw-i)+o,12-i,1,1,w.dorn)}
-      if(w.mond){A(-2,13,3,1,g);A(-3,10,1,3,g);A(3,11,1,3,g);A(1,9,2,1,g)}break}
-    case 'stab':{A(2,3,1,21,w.c);const o=w.o,oD=adj(o,.7);
-      switch(w.h){
-        case 'mond':A(0,-1,1,4,o);A(1,-2,2,1,o);A(1,2,2,1,o);break;
-        case 'kristall':A(1,-3,2,5,o);A(0,0,1,2,oD);A(3,-1,1,3,oD);A(1,-3,1,2,'#ffffff');break;
-        case 'ring':A(0,-1,4,1,o);A(0,-1,1,4,o);A(3,-1,1,4,o);A(0,2,4,1,o);break;
-        case 'bluete':A(1,0,3,3,o,1);A(2,1,1,1,'#ffe07a');A(0,2,1,1,'#5aa04a');break;
-        case 'stern':A(2,-2,1,5,o);A(0,0,5,1,o);A(2,0,1,1,'#ffffff');break;
-        case 'baum':A(0,-2,5,4,o,1);A(1,-3,3,1,adj(o,1.3));break;
-        default:A(1,0,3,3,o,1);A(2,1,1,1,'#ffffff');if(w.wing){A(0,1,1,2,w.c);A(4,1,1,2,w.c)}
-      }break}
-    case 'beil':diag(2,14,6,wood,1);A(-5,6,3,4,w.c,1);A(-6,7,1,2,adj(w.c,1.3));break;
-    case 'doppel':diag(2,14,8,wood,1);A(-9,4,3,6,w.c,1);A(-4,2,3,4,w.c,1);break;
-    case 'kolben':diag(2,14,7,wood,1);A(-8,4,4,5,w.c,1);A(-7,3,2,1,w.c);break;
-    case 'morgen':diag(2,14,7,wood,1);A(-8,3,5,5,w.c,1);A(-6,1,1,2,'#e0e2ea');A(-9,5,1,1,'#e0e2ea');A(-3,5,1,1,'#e0e2ea');break;
-    case 'helle':diag(2,14,12,wood,1);diag(-10,2,3,'#c8ccd8',1);A(-13,4,3,5,w.c,1);break;
-    case 'axt':diag(2,14,8,wood,1);if(w.big){A(-7,3,4,7,w.c,1);A(-8,4,1,5,adj(w.c,1.3))}else{A(-6,4,3,5,w.c,1);A(-7,5,1,3,adj(w.c,1.3))}break;
-    case 'hammer':if(w.big){diag(2,14,10,'#4a2e18',1);A(-12,-1,9,7,w.c,1);A(-12,-1,9,1,adj(w.c,1.3))}else{diag(2,14,9,wood,1);A(-9,2,6,5,w.c,1);A(-9,2,6,1,adj(w.c,1.3));A(-7,7,2,1,'#c0a050')}break;
-    case 'gabel':A(2,1,1,22,wood);A(1,-3,1,4,st);A(3,-3,1,4,st);A(2,-2,1,2,st);A(1,0,3,1,st);break;
-    case 'speer':A(2,0,1,23,wood);A(2,-3,1,3,st);A(1,-1,3,1,st);A(1,2,3,1,'#2b49b8');break;
-    case 'krumm':A(2,2,1,21,wood);A(0,1,3,1,wood);A(0,2,1,2,wood);break;
-    case 'stock':A(2,16,1,7,wood);break;
-    case 'korb':A(0,16,5,4,'#b08a4a',1);A(0,17,5,1,'#8a6a3a');A(1,15,3,1,'#5a9a4a');break;
-  }
 }
 function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   const P=[],A=(x,y,w,h,c,s)=>P.push([x,y,w,h,c,s]);
@@ -357,53 +284,6 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
 }
 const SH=['#170823','#26103b','#381753','#4b206b'],shC={};
 function shade(c){if(shC[c])return shC[c];const n=parseInt(c.slice(1),16),l=((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)/255;return shC[c]=SH[Math.min(3,Math.floor(l*4.2))]}
-function hdWeapon(A,w){
-  const wood='#6a4426',st='#b8bcc8';
-  const diag=(x,y,n,c,th=2)=>{for(let i=0;i<n;i++)A(x-i,y-i,th,1,c)};
-  switch(w.t){
-    case 'schwert':A(4,20,2,3,wood);A(6,22,1,1,'#c8a040');A(0,16,5,2,'#c8a040',1);diag(1,15,11,w.c,3);diag(3,15,10,adj(w.c,.7),1);diag(1,15,11,'#ffffff',1);break;
-    case 'lang':A(4,20,2,3,wood);A(6,22,1,1,'#8a8c98');A(-1,16,6,2,'#8a8c98',1);diag(1,15,15,w.c,3);diag(3,15,14,adj(w.c,.7),1);diag(1,15,15,'#ffffff',1);break;
-    case 'sonne':A(4,20,2,3,'#7a4a20');A(6,22,1,1,'#e0a92c');A(-1,15,7,3,'#e0a92c',1);A(1,14,3,1,'#f4d060');diag(1,14,16,'#fff4c0',3);diag(3,14,15,'#f4d060',1);diag(1,14,16,'#ffffff',1);break;
-    case 'klinge':{const L=w.L||12,th=w.th||3,c=w.c,dk=adj(c,.68),ed=w.edge||'#ffffff',g=w.g||'#c8a040',gr=w.grip||wood,gs=w.gs||'cross';
-      A(4,20,2,3,gr);A(4,21,2,1,adj(gr,1.35));A(6,22,1,1,w.gem||g);
-      if(gs==='cross')A(0,16,5,2,g,1);
-      if(gs==='wide'){A(-1,16,7,2,g,1);A(-2,15,2,2,g);A(5,17,2,2,g);A(1,16,2,1,adj(g,1.3))}
-      if(gs==='ring'){A(0,16,5,2,g,1);A(5,18,2,1,g);A(6,19,1,3,g);A(4,22,3,1,g)}
-      if(gs==='sun'){A(-1,15,7,3,g,1);A(1,14,3,1,adj(g,1.3));A(-2,16,1,1,g);A(6,16,1,1,g);A(2,13,1,1,adj(g,1.3))}
-      if(w.gem)A(2,16,1,1,w.gem);
-      for(let i=0;i<L;i++){const o=w.cv?Math.round(w.cv*(i/L)**2):w.wave?((i>>1)%2):0,x=1-i+o,y=15-i,t2=i>L-3?Math.max(1,th-(i-(L-3))):th;
-        A(x,y,t2,1,c);A(x,y,1,1,ed);if(t2>2)A(x+t2-1,y,1,1,dk);if(w.rune&&i%3===1&&i<L-2&&t2>2)A(x+1,y,1,1,w.rune);
-        if(w.dorn&&i%4===2&&i<L-2){A(x-1,y,1,1,w.dorn);A(x-1,y-1,1,1,w.dorn);A(x+t2,y+1,1,1,w.dorn);A(x+t2+1,y+1,1,1,w.dorn)}}
-      // Sichelmond um die Parierstange, offen zur Klinge
-      if(w.mond){const m=w.mond,hl=adj(m,1.35);for(const[x,y]of[[-6,12],[-6,13],[-5,14],[-5,15],[-4,16],[-3,17],[-2,17],[-1,17],[2,15],[3,14],[3,13],[3,12],[2,11],[2,10],[1,9],[0,8]])A(x,y,2,1,m);for(const[x,y]of[[-6,12],[-6,13],[-5,14],[2,10],[1,9],[0,8]])A(x,y,1,1,hl)}
-      // Blätter und Ranke am Griff
-      if(w.dorn){A(-3,14,3,2,'#5a9a3a');A(-3,14,1,1,'#a8e07a');A(4,18,3,2,'#4a8a3a');A(6,19,1,1,'#a8e07a');A(4,20,1,1,'#5a9a3a');A(5,21,1,1,'#5a9a3a')}
-      break}
-    case 'stab':{A(3,1,2,31,w.c,1);A(3,12,2,1,adj(w.c,.6));A(3,13,2,1,adj(w.c,1.3));const o=w.o,oL=adj(o,1.3),oD=adj(o,.7);
-      switch(w.h){
-        case 'mond':A(0,-7,2,6,o,1);A(1,-8,4,1,o);A(1,-1,4,1,o);A(0,-6,1,4,oL);A(3,-5,2,2,oL);A(3,-5,1,1,'#ffffff');A(3,0,2,1,adj(w.c,.7));break;
-        case 'kristall':A(0,-5,2,5,oD,1);A(4,-6,2,6,oD,1);A(2,-9,2,9,o,1);A(2,-9,1,4,'#ffffff');A(4,-6,1,2,oL);A(1,0,4,1,adj(w.c,.7));break;
-        case 'ring':A(0,-7,7,1,o);A(0,-7,1,7,o);A(6,-7,1,7,o);A(0,-1,7,1,o);A(1,-7,2,1,oL);A(-1,-1,1,3,oD);A(7,-1,1,3,oD);A(-1,2,1,1,o);A(7,2,1,1,o);A(3,-6,1,5,o);A(3,-4,1,1,'#ffffff');break;
-        case 'bluete':A(0,-2,2,2,'#5aa04a');A(5,-1,2,2,'#4a8a3a');A(2,-5,3,3,o,1);A(1,-4,1,1,o);A(5,-4,1,1,o);A(3,-6,1,1,o);A(3,-2,1,1,o);A(3,-4,1,1,'#ffe07a');break;
-        case 'stern':A(3,-10,1,10,o);A(-1,-5,9,1,o);A(2,-6,3,3,o,1);A(1,-7,1,1,o);A(5,-7,1,1,o);A(1,-3,1,1,o);A(5,-3,1,1,o);A(3,-5,1,1,'#ffffff');A(3,-10,1,2,'#ffffff');break;
-        case 'baum':A(2,-3,3,4,w.c);A(0,-4,2,1,w.c);A(5,-4,2,1,w.c);A(-1,-8,5,4,o,1);A(3,-9,5,5,o,1);A(1,-10,4,3,oL,1);A(0,-6,1,1,'#ffe07a');A(5,-7,1,1,'#ff9ac0');A(2,-9,1,1,'#ffffff');break;
-        default:A(1,-3,5,5,o,1);A(2,-2,2,2,'#ffffff');if(w.wing){A(0,-1,1,3,w.c);A(6,-1,1,3,w.c)}
-      }break}
-    case 'beil':diag(4,20,9,wood,2);A(-8,6,4,6,w.c,1);A(-9,7,1,4,adj(w.c,1.35));A(-4,8,2,2,w.c);break;
-    case 'doppel':diag(4,20,12,wood,2);A(-13,3,5,10,w.c,1);A(-14,4,1,8,adj(w.c,1.35));A(-5,1,4,8,w.c,1);A(-2,2,1,6,adj(w.c,1.35));A(-8,6,3,3,'#c0a050');A(-7,6,1,1,'#fff4c0');break;
-    case 'kolben':diag(4,20,11,wood,2);A(-11,4,6,7,w.c,1);A(-12,5,1,5,adj(w.c,.75));A(-5,5,1,5,adj(w.c,.75));A(-9,3,2,1,w.c);A(-9,11,2,1,w.c);A(-10,5,2,2,adj(w.c,1.35));A(-6,10,2,1,'#c0a050');break;
-    case 'morgen':diag(4,20,11,wood,2);A(-12,3,7,7,w.c,1);A(-11,4,2,2,adj(w.c,1.35));for(const[x,y]of[[-9,1],[-9,10],[-14,6],[-5,6],[-13,2],[-5,2],[-13,10],[-5,10],[-9,0]])A(x,y,1,1,'#e0e2ea');A(-6,10,2,1,'#c0a050');break;
-    case 'helle':diag(4,20,18,wood,2);diag(-14,2,5,st,2);A(-19,-3,1,1,'#ffffff');A(-19,3,4,8,w.c,1);A(-20,4,1,6,adj(w.c,1.35));A(-11,-1,2,3,w.c);A(-13,5,3,1,'#2b49b8');break;
-    case 'axt':diag(4,20,12,wood,2);if(w.big){A(-12,2,6,12,w.c,1);A(-13,3,1,10,adj(w.c,1.35));A(-6,5,2,5,w.c)}else{A(-11,4,5,9,w.c,1);A(-12,5,1,7,adj(w.c,1.35));A(-6,7,2,3,w.c)}break;
-    case 'hammer':if(w.big){diag(4,20,15,'#4a2e18',2);A(-19,-4,14,10,w.c,1);A(-19,-4,14,1,adj(w.c,1.35));A(-19,-3,1,8,adj(w.c,1.2));A(-14,6,5,1,'#c0a050');A(-13,0,3,2,'#c0a050')}
-      else{diag(4,20,13,wood,2);A(-14,1,10,7,w.c,1);A(-14,1,10,1,adj(w.c,1.35));A(-11,8,3,1,'#c0a050')}break;
-    case 'gabel':A(3,0,2,32,wood);A(1,-5,1,6,st);A(5,-5,1,6,st);A(3,-4,2,4,st);A(1,0,5,1,st);break;
-    case 'speer':A(3,-1,2,33,wood);A(3,-6,2,5,st);A(2,-3,4,1,st);A(2,3,4,1,'#2b49b8');break;
-    case 'krumm':A(3,2,2,30,wood);A(0,0,5,2,wood);A(0,2,2,3,wood);break;
-    case 'stock':A(3,20,2,12,wood);break;
-    case 'korb':A(0,21,7,6,'#b08a4a',1);A(0,23,7,1,'#8a6a3a');A(1,20,5,1,'#5a9a4a');A(2,19,3,1,'#8a6a3a');break;
-  }
-}
 // Posen: Handposition, Waffenwinkel (Grad, absolut), Oberkörper-Versatz
 const POSE={run:{h:[4,19],a:-112,dx:-1},wind:{h:[14,10],a:-38,dx:1},strike:{h:[1,19],a:165,dx:-2},cast:{h:[3,12],a:-100,dx:-1},
   victory:{h:[4,6],a:-90},guard:{h:[5,16],a:-90},hurt:{h:[7,21],a:-168,dx:2},kneel:{h:[3,24],a:132,dy:4}};
