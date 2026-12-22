@@ -59,4 +59,4 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 ## Ultimates
 
-`node ultimates-test.mjs` zeigt alle zehn Ultimates in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
+`node ultimates-test.mjs` zeigt alle zehn Ultimates und die der Wolfsgestalt (dazu den Menüpunkt) in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
