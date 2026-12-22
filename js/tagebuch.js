@@ -55,7 +55,7 @@ const TB=[
  {k:'bund',w:f=>!!f.bund,n:'Ein Schwur',b:{
   orden:'Ich habe dem Orden die Treue geschworen. Bruder Benedikt sagt, jetzt stehe ich ganz im Licht. Es fühlt sich an wie Heimkommen.',
   kreis:'Mutter Hedda hat mir Wurzelgarn um das Handgelenk gebunden. Ein Ordensritter im Alten Kreis. Aurelian würde mich dafür verbrennen.',
-  daemmerung:'Ich habe für Ignacius ein Ordenssiegel zerbrochen. Die Splitter waren kalt. Ich weiß nicht, ob ich die Nacht gewählt habe oder nur gegen den Tag.'},
+  daemmerung:'Ich habe für Imperia ein Ordenssiegel zerbrochen. Die Splitter waren kalt. Ich weiß nicht, ob ich die Nacht gewählt habe oder nur gegen den Tag.'},
   r:'Ein Schwur ist leicht. Danach weiterzugehen ist schwer.'},
  {k:'wald',w:f=>f.hexe,n:'Die Hexe im Nebel',t:[
   'Die Nebelhexe ist besiegt. Sie hat Gift für die Brut gekocht. Lyra ist seit dem Kampf seltsam still.',
@@ -396,7 +396,7 @@ Object.assign(I18N_D,{
  "Ihre Namen habe ich erst nach den Kämpfen erfahren.":"I only learned their names after the fighting.",
  "Ein Schwur":"An Oath","Ich habe dem Orden die Treue geschworen. Bruder Benedikt sagt, jetzt stehe ich ganz im Licht. Es fühlt sich an wie Heimkommen.":"I swore loyalty to the Order. Brother Benedikt says I stand fully in the Light now. It feels like coming home.",
  "Mutter Hedda hat mir Wurzelgarn um das Handgelenk gebunden. Ein Ordensritter im Alten Kreis. Aurelian würde mich dafür verbrennen.":"Mother Hedda tied root-thread around my wrist. An Order knight in the Old Circle. Aurelian would burn me for it.",
- "Ich habe für Ignacius ein Ordenssiegel zerbrochen. Die Splitter waren kalt. Ich weiß nicht, ob ich die Nacht gewählt habe oder nur gegen den Tag.":"I broke an Order seal for Ignacius. The shards were cold. I don't know if I chose the night, or just turned against the day.",
+ "Ich habe für Imperia ein Ordenssiegel zerbrochen. Die Splitter waren kalt. Ich weiß nicht, ob ich die Nacht gewählt habe oder nur gegen den Tag.":"I broke an Order seal for Imperia. The shards were cold. I don't know if I chose the night, or just turned against the day.",
  "Ein Schwur ist leicht. Danach weiterzugehen ist schwer.":"Swearing is easy. Walking on afterwards is hard.",
  "Die Hexe im Nebel":"The Witch in the Mist","Die Nebelhexe ist besiegt. Sie hat Gift für die Brut gekocht. Lyra ist seit dem Kampf seltsam still.":"The Mist Witch is defeated. She brewed poison for the brood. Lyra has been strangely quiet since the fight.",
  "Die Hexe hatte nur Kräuter in ihrem Korb. Lyra hat geweint. Ich habe gesagt, das sei der Schattenzauber. Ich weiß nicht, wen ich trösten wollte.":"The witch only had herbs in her basket. Lyra cried. I told her it was the shadow magic. I don't know which of us I was trying to comfort.",

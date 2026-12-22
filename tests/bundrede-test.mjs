@@ -35,7 +35,7 @@ const ev = (page, code) => page.evaluate(c => window.__ev(c), code);
 async function warteAuf(page, code, ms = 15000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await ev(page, code).catch(() => false)) return true; await sleep(100); } return false; }
 
 const DE = /[äöüßÄÖÜ]|\b(und|der|das|nicht|ist|mit|ein|eine|ich|du|wir|auf|für|zu|von|aber|noch|schon|wenn|auch|nach|sich|sind|haben|wird|kann|doch|nur|hier|jetzt|mehr|wie|dein|mein|kein)\b/;
-const NAMEN = ['Nyra', 'Emmerich', 'Gesa', 'Cassian', 'Serana', 'Lind', 'Livia', 'Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Ignacius'];
+const NAMEN = ['Nyra', 'Emmerich', 'Gesa', 'Cassian', 'Serana', 'Lind', 'Livia', 'Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia'];
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 const fehler = [], deutschReste = new Map(), ergebnisse = [];
 async function seite(f) {

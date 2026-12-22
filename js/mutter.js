@@ -54,15 +54,15 @@ const LIED='Schlaf, mein Licht, die Nacht ist lang. Ich halt dich fest, bis zum 
   return r;
 }}
 
-/* ---------- Ignacius betet zur Mondlosen ---------- */
+/* ---------- Imperia betet zur Mondlosen ---------- */
 {const alt=talkPrediger;talkPrediger=async function(){
   const k0=ruf('kontakt_daemmerung');
   await alt();
   const f=S.flags;
   if(ruf('kontakt_daemmerung')>k0&&!f.mondPredigt){f.mondPredigt=1;
-    await say('Ignacius','Wisst Ihr, zu wem wir beten, Ritter? Zur Mondlosen. Zur Mutter der Nacht.');
-    await say('Ignacius','Sie war einmal eine Frau. Dann nahm man ihr das Kind. Jetzt weint sie für jeden, um den keiner weint. Und die Toten folgen ihr.');
-    await say('Ignacius','Manchmal, in klaren Nächten, singt sie. Ein Wiegenlied. Für ein Kind, das sie nie wiedersah.');
+    await say('Imperia','Wisst Ihr, zu wem wir beten, Ritter? Zur Mondlosen. Zur Mutter der Nacht.');
+    await say('Imperia','Sie war einmal eine Frau. Dann nahm man ihr das Kind. Jetzt weint sie für jeden, um den keiner weint. Und die Toten folgen ihr.');
+    await say('Imperia','Manchmal, in klaren Nächten, singt sie. Ein Wiegenlied. Für ein Kind, das sie nie wiedersah.');
     if(S.flags.wiegenlied)await K('...');
     await addRiss('ignacius');save()}
 }}
@@ -201,7 +201,7 @@ async function mondlose(){
   const f=S.flags;if(f.mondlose)return;
   await Nar('Das große Siegel auf dem Altar zerspringt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.');
   await Nar('In der Dunkelheit wird es kalt. Raureif kriecht über den Marmor. Und jemand summt.');
-  if(ruf('kontakt_daemmerung')>=1)await say('Ignacius','Sie kommt! Die Mutter der Nacht! Endlich!');
+  if(ruf('kontakt_daemmerung')>=1)await say('Imperia','Sie kommt! Die Mutter der Nacht! Endlich!');
   await Nar('Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten, um die keiner weint.');
   if(S.flags.magnus)await say('Feldherr Magnus','Livia...');
   await say('Die Mondlose','Mein Licht. Du bist groß geworden. Komm zu mir. Ich bringe dich dorthin, wo keiner mehr Siegel trägt.');

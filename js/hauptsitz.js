@@ -222,14 +222,14 @@ szNeu({
   ['K','Und du hast eine Zahnlücke.','And you’ve got a gap in your teeth.'],
   ['Mädchen','Die ist neu.','It’s new.']],
  // --- Halle unter Kessel ---
- wache1:[['Mondwache','Die Halle öffnet sich nur für Geladene. Sprich mit dem Prediger. Oben am Fenster.','The hall opens only to those who are invited. Speak with the preacher. Up by the window.',()=>bund()!=='daemmerung'],
+ wache1:[['Mondwache','Die Halle öffnet sich nur für Geladene. Sprich mit der Predigerin. Oben am Fenster.','The hall opens only to those who are invited. Speak with the preacher. Up by the window.',()=>bund()!=='daemmerung'],
   ['Mondwache','{Mondritter|Mondritterin}. Die Nacht ist lang. Zum Glück.','Moon Knight. The night is long. Fortunately.',()=>bund()==='daemmerung']],
  wache1b:[['Mondwache','Früher war ich Türsteher in Aurenhall. Hier frieren mir wenigstens nicht die Füße.','I used to guard doors in Aurenhall. At least my feet don’t freeze down here.']],
  adela:[['Witwe Adela','Nummer hundertvierundvierzig. Korbmacher Wieland. Er hat beim Arbeiten gesungen, immer falsch.','Number one hundred and forty-four. Wieland the basket maker. He sang while he worked, always off key.'],
   ['Witwe Adela','Zweihundertzwölf Namen, {Ritter|Ritterin}. Ich schreibe sie jeden Monat neu, damit das Glas sie nicht vergisst.','Two hundred and twelve names, knight. I write them anew every month, so the glass won’t forget them.'],
   ['K','Wen haben Sie in Kessel verloren?','Whom did you lose in Kessel?'],
   ['Witwe Adela','Nummer eins bis sechs.','Numbers one through six.']],
- adela2:[['Witwe Adela','Ignacius will, dass die Sonne dafür bezahlt. Ich will nur, dass jemand die Namen liest.','Ignacius wants the sun to pay for it. I just want somebody to read the names.']],
+ adela2:[['Witwe Adela','Imperia will, dass die Sonne dafür bezahlt. Ich will nur, dass jemand die Namen liest.','Imperia wants the sun to pay for it. I just want somebody to read the names.']],
  adela3:[['Witwe Adela','Jetzt ist es überall dunkel. Ich dachte, es würde sich leichter anfühlen.','It’s dark everywhere now. I thought it would feel lighter than this.']],
  till:[['Junge Till','Ich bin der Jüngste, der je das schwarze Glas berührt hat. Es hat nicht mal wehgetan. Fast nicht.','I’m the youngest ever to touch the black glass. It didn’t even hurt. Hardly.'],
   ['Junge Till','Wenn ich groß bin, zünde ich Aurenhall an. Alle Häuser. Auch die mit den Kindern drin.','When I grow up, I’ll burn Aurenhall down. Every house. Even the ones with children in them.'],
@@ -250,7 +250,7 @@ szNeu({
   ['Gefangene Siedlerin','Seid Ihr einer von denen? Oder seid Ihr hier, um uns zu holen?','Are you one of them? Or have you come to get us out?',hsSieht],
   ['Gefangener Siedler','Wir wollten nur Land. Man hat uns gesagt, es gehört niemandem. Und dann kamen nachts die Kutten.','All we wanted was land. They told us it belonged to nobody. And then the robes came in the night.'],
   ['K','Wozu halten sie euch fest?','What are they holding you for?'],
-  ['Gefangener Siedler','Der Prediger sagt, die Nacht hat Hunger.','The preacher says the night is hungry.']],
+  ['Gefangener Siedler','Die Predigerin sagt, die Nacht hat Hunger.','The preacher says the night is hungry.']],
  siedlerFrei:[['','Kael lässt das Gitter offen und zeigt ihnen die Treppe. Sie laufen, ohne sich umzudrehen.','Kael leaves the grate open and shows them the stairs. They run without looking back.'],
   ['Gefangene Siedlerin','Wir gehen nicht nach Weidenau. Nirgendwohin, wo schon ein Bett gemacht war.','We’re not going to Weidenau. We’re not going anywhere the beds were already made.']],
  siedlerBleib:[['','Kael zieht das Gitter wieder zu. Niemand ruft {ihm|ihr} nach. Das ist das Schlimmste daran.','Kael pulls the grate shut again. Nobody calls after {him|her}. That is the worst part.']]
@@ -308,7 +308,7 @@ function hsEnts(){
      {id:'hsfeuer',x:4,y:15,fire:1,talk:campfire},
      f.hsKammer?null:{id:'hsgitter',x:17,y:6,prop:'glasgitter',talk:hsKammer});
     if(!f.hsSiedlerFrei)a.push({id:'hssied1',x:18,y:3,look:'siedlerin',talk:hsSiedler},{id:'hssied2',x:17,y:2,look:'siedler',talk:hsSiedler},{id:'hssied3',x:19,y:4,look:'kind',talk:hsSiedler});
-    if(!tot)a.push({id:'ignacius',x:9,y:4,look:'praediger',talk:hsIgnacius});
+    if(!tot)a.push({id:'ignacius',x:9,y:4,look:'imperia',talk:hsImperia});
     a.push({id:'nyra',x:12,y:5,look:'nyra',talk:hsNyra})}
   const L=HS_DEKO[m];if(L){const da=new Set(a.filter(Boolean).map(e=>e.x+','+e.y));dekoEnts(L.filter(d=>!da.has(d[1]+','+d[2])),a)}
   return a.filter(Boolean);

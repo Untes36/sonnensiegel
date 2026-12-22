@@ -124,7 +124,7 @@ const BR={
       ['Schreib: auf der Durchreise.','Write: passing through.',1]]},
   hehler:{w:'Hehler',vor:1,
    k:[['Ah, {ein Wurzelfreund|eine Wurzelfreundin}. Geweihe, Garn, alte Lieder: kaufe ich alles. Lieder allerdings schlecht bezahlt.','Ah, a root lover. Antlers, yarn, old songs: I buy it all. Songs don’t pay well, though.']],
-   d:[['Euer Prediger schuldet mir noch zwölf Flaschen schwarzes Glas. Richtet ihm das aus. Freundlich.','Your preacher still owes me for twelve bottles of black glass. Tell him that. Nicely.']],
+   d:[['Eure Predigerin schuldet mir noch zwölf Flaschen schwarzes Glas. Richtet ihr das aus. Freundlich.','Your preacher still owes me for twelve bottles of black glass. Tell her that. Nicely.']],
    n:[['Raus aus dem Orden? Willkommen im freien Gewerbe.','Out of the Order? Welcome to the free trade.']]}},
  feld:{
   bauerS:{w:'Bauer',r:1,
@@ -213,7 +213,7 @@ const BR={
  bucht:{
   altf:{w:'Alter Fischer',vor:1,r:1,
    k:[['Kreisgarn. Es riecht nach Salz und nach Erde. Dann betet wieder jemand für die Ebbe. Gut.','Circle yarn. It smells of salt and earth. So somebody is praying for the ebb again. Good.']],
-   d:[['Das Meer nimmt auch, wen es will. Aber es prahlt nicht damit. Sagt das Eurem Prediger.','The sea takes whomever it wants, too. But it doesn’t brag about it. Tell your preacher that.']],
+   d:[['Das Meer nimmt auch, wen es will. Aber es prahlt nicht damit. Sagt das Eurer Predigerin.','The sea takes whomever it wants, too. But it doesn’t brag about it. Tell your preacher that.']],
    n:[['Ein Boot ohne Hafen treibt. Das ist nicht schlimm, solange einer rudert.','A boat without a harbor drifts. There’s no harm in that as long as somebody’s rowing.']]},
   enno:{w:'Siedler Enno',
    k:[['In Aurenhall habe ich Listen über Euren Kreis geschrieben. Lange Listen. Ich schäme mich ein bisschen.','Back in Aurenhall I used to write lists about your Circle. Long lists. I’m a little ashamed.']],

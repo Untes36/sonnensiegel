@@ -89,7 +89,7 @@ const FQ_ANGEBOT={
   if(has('cassian'))await say('Cassian','Kael, das ist Diebstahl am Orden. Das könnt Ihr nicht ernst meinen.')},
  d3:async()=>{await Ny('Bei Neumond rufen wir sie. Die Mondlose. Die Herrin der Toten, um die keiner weint.');
   await Ny('Komm ins Irrmoor, in die Mitte. Sieh es dir an. Oder halt uns auf. Hauptsache, du siehst hin.');
-  if(has('lyra'))await Ly('Kael... die Mondlose. Ignacius hat auch zu ihr gebetet.')}
+  if(has('lyra'))await Ly('Kael... die Mondlose. Imperia hat auch zu ihr gebetet.')}
 };
 
 /* ---------- Die Aufträge selbst ---------- */
@@ -415,7 +415,7 @@ Object.assign(I18N_D,{
  'Kael, das ist Diebstahl am Orden. Das könnt Ihr nicht ernst meinen.':'Kael, that’s stealing from the Order. You can’t be serious.',
  'Bei Neumond rufen wir sie. Die Mondlose. Die Herrin der Toten, um die keiner weint.':'At the new moon we call her. The Moonless One. Lady of the dead nobody mourns.',
  'Komm ins Irrmoor, in die Mitte. Sieh es dir an. Oder halt uns auf. Hauptsache, du siehst hin.':'Come to the middle of the Misty Bog. Watch. Or stop us. As long as you look.',
- 'Kael... die Mondlose. Ignacius hat auch zu ihr gebetet.':'Kael... the Moonless One. Ignacius prayed to her too.',
+ 'Kael... die Mondlose. Imperia hat auch zu ihr gebetet.':'Kael... the Moonless One. Imperia prayed to her too.',
  'Ein Wagenzug steht schief am Wegrand. Ein Rad ist gebrochen. Siedler drängen sich um ein kleines Feuer.':'A wagon train stands crooked at the roadside. A wheel is broken. Settlers huddle around a small fire.',
  'Siedlerin':'Settler','Ritter! Dem Licht sei Dank. Sie kommen jede Nacht. Kalt wie Brunnenwasser.':'Knight! Thank the Light. They come every night. Cold as well water.',
  'Echte Schatten fallen über den Wagenzug her!':'Real shadows fall upon the wagon train!',

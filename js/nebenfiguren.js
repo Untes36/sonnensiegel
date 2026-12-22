@@ -4,7 +4,7 @@
 //
 // Eine neue Nebenfigur braucht nur einen Eintrag in NF (Schlüssel = Name in LK):
 //   f Frisur (NF_HAAR), auge klar|klein|weich|schmal|rund, iris Augenfarbe, bart (NF_BART), alt 1|2 Falten, breit 1|2 Kiefer,
-//   hut Form der Kopfbedeckung (NF_HUT), dazu Kleidung: schuerze, pelz, hermelin, stola, schal, kette, krause
+//   hut Form der Kopfbedeckung (NF_HUT), dazu Kleidung: schuerze, pelz, hermelin, stola, schal, kette, krause, kragen
 
 /* ---------- Bärte: k = Kampffigur, p = Porträt ---------- */
 const NF_BART={
@@ -127,6 +127,40 @@ const NF_HAAR={
 };
 {const k=NF_HAAR;for(const n in k){k[n].kh=k[n].kh||(()=>{})}}
 
+/* ---------- Imperia ----------
+   Langes, glattes Haar: am Ansatz rotbraun, zu den Spitzen korallenrot. Fransiger Pony, zwei lange Seitensträhnen,
+   im Nacken ein lockerer, tief sitzender Zopf, der über die Schulter nach vorn fällt. */
+const IMP_H=(()=>{const o=heRamp('#8e3a2e','#360e18','#ee806a'),m=heRamp('#c04e3e','#56181e','#ffa08a'),l=heRamp('#ee7664','#8a2c2a','#ffccb8');return{o,m,l}})();
+// ein lockerer Zopf aus überlappenden Gliedern entlang der Punkte
+function impZopf(M,pt,r,h=.56){const n=pt.length;pt.forEach(([x,y],i)=>{const k=i/(n-1),q=k<.35?IMP_H.o:k<.7?IMP_H.m:IMP_H.l,b=r*(1-k*.3),e=i&1?1:-1;
+  M.s([[x+e*b*.9,y-b*.75,b*.5],[x+e*b*.2,y,b*.8],[x-e*b*.7,y+b*.7,b*.45]],q,{rand:1,h:h+(i&1?.03:-.04),bis:k>.5?IMP_H.l:IMP_H.m,glanz:[.4,.2,.2]})})}
+NF_HAAR.imperia={karte:{l:8,glatt:1,pony:1,farbe:()=>IMP_H.m,
+    mehr(M,o,art){const w=o.fr?.5:0,{o:a,m,l}=IMP_H,Z=(P)=>P.forEach(([x,y],i)=>M.k(x,y,1.5-i*.08,1.2,i<2?m:l,{rand:1,h:.56}));
+      if(art==='seite'){M.s([[6.4,5,.7],[6,9,.7],[5.8+w*.5,13.4,.5]],m,{rand:1,h:.58,bis:l});Z([[11.6,10],[12.4,12],[12.4+w,14],[12+w,16]]);M.p(11+w,17,'#d02040',2,1);M.s([[12+w,18.4,.8],[12.4+w,20,.5]],l)}
+      else if(art==='rücken'){Z([[7.5,10],[7.9,12],[7.3+w*.5,14],[7.8+w,16]]);M.p(7+w,17,'#d02040',2,1);M.s([[7.6+w,18.4,.8],[7.6+w,20,.5]],l)}
+      else{for(const d of[-1,1])M.s([[7.5+d*3.9,5,.7],[7.5+d*4.3,9,.7],[7.5+d*4.1,13.6,.5]],m,{rand:1,h:d<0?.6:.5,bis:l});Z([[11.4,12],[11.8,14],[11.4+w*.5,16]]);M.p(11,17,'#d02040',2,1);M.s([[11.6+w*.5,18.2,.7],[11.4+w,19.8,.5]],l)}}},
+  kh(M,{w,z}){M.k(15,6.4,4.2,6,IMP_H.o,{h:.42});
+    impZopf(M,[[17.4,11.6],[19+z*.4,14],[20+z*.8+w*.2,16.6],[20.4+z*1.2+w*.4,19.2],[20.6+z*1.6+w*.6,21.8]],2.3);
+    M.p(19+z*1.8+w*.7,24,'#d02040',3,1);M.s([[20.6+z*1.9+w*.7,25.4,1.3],[20.8+z*2.2+w,27.6,1],[21.8+z*2.5+w*1.3,29.4,.5]],IMP_H.l,{rand:1,h:.56})},
+  kv(M,{w}){const{o,m,l}=IMP_H,S=(p,k,q=o,b=m)=>M.s(p,q,{rand:1,h:k,bis:b,glanz:[.38,.26,.18]});
+    M.k(13.2,3.8,5.4,5.4,o,{h:.48});
+    S([[12,-.8,1.6],[16.4,1.4,2],[18,6,1.7],[17,11.4,1]],.56);S([[12.4,0,1.5],[15.4,4,1.7],[15.6,9,1.3],[16.6,12.4,.8]],.54);
+    // fransiger Pony, ungleich lang
+    S([[12.6,.2,1.2],[11.8,3,1],[11.6,6,.5]],.58);S([[12,-.4,1.3],[10,2,1.1],[9.4,5.4,.5]],.6);S([[11.6,-.8,1.3],[8.4,1.4,1.1],[7.4,4.4,.5]],.6);S([[11,-1,1.4],[7,.8,1.2],[5.4,3.6,.8],[5.2,5.4,.5]],.62);
+    // lange Seitensträhnen
+    S([[13.4,1.6,1],[13.8,7,1],[13.4+w*.2,12.6,.9],[13+w*.4,17.6,.5]],.6,m,l);S([[6.4,1.6,.8],[4.6,6,.8],[4.4,11,.7],[4.8+w*.4,15.4,.5]],.62,m,l)},
+  ph(M){const{o,m}=IMP_H;M.k(32,21,17.2,15,o,{h:.36});nfPaar(M,o,(e,k)=>M.s([[32+e*14,18,3.4],[32+e*16,29,3.2],[32+e*13,40,3],[32+e*8,46,2]],o,{h:k-.08,bis:m,glanz:[.4,.14,.14]}))},
+  pv(M){const{o,m,l}=IMP_H,S=(p,k,q=o,b=m,g=.24)=>M.s(p,q,{rand:2,h:k,bis:b,glanz:[.4,g,.13]});
+    // glatter Oberkopf, seitlich nach hinten gelegt
+    S([[33,6.8,2.6],[41,9.6,3.6],[46.6,18,2.8],[48,29,1.8],[46.6,39,.8]],.48);S([[31,6.8,2.6],[23,9.6,3.6],[17.4,18,2.8],[16,29,1.8],[17.4,39,.8]],.56,o,m,.32);
+    // Pony aus einzelnen Fransen
+    for(const[a,x,y,b]of[[37.4,46,25.6,1.7],[36.4,42.6,21,1.6],[26.6,18,25.6,1.7],[27.6,21.6,21.4,1.6],[35.2,40,25.8,1.8],[28.8,24.4,26.4,1.8],[34,36.4,21.6,1.7],[30.2,28,22,1.7],[33.2,33.8,24,1.6],[31.6,30.4,28.4,1.7]])S([[a,7.4,1.8],[a+(x-a)*.5,12.4,b+.5],[a+(x-a)*.86,18,b*.7],[x,y,.5]],a>32?.52:.6,o,l);
+    for(const[a,b,c,d]of[[31,8,28,17],[34,8,37,17],[28,9,23,17],[36,9,41,17]])M.ln(a,b,c,d,o[2]);
+    // zwei lange Seitensträhnen vor den Ohren bis auf die Brust
+    S([[21,10,1.6],[16.4,20,2.3],[15.4,32,2.3],[17.4,44,2],[16.4,55,1.3],[17.6,62,.6]],.6,m,l,.3);S([[43,10,1.6],[47.6,20,2.3],[48.6,32,2.3],[46.6,44,2],[47.4,53,1.3],[46.4,60,.6]],.52,m,l);
+    // der Zopf kommt tief aus dem Nacken über die Schulter
+    impZopf(M,[[51,44],[53.6,47.6],[54.4,51.6],[53.6,55.6],[53,59.6]],4,.54)}};
+
 /* ---------- Kopfbedeckungen: k Kampf, p Porträt, m Karte ----------
    Hüte liegen über dem Haar (haar:1), Tücher und Kapuzen verdecken es (haar:0) */
 const nfRand=(M,q,x,y,rx,ry)=>{M.k(x,y,rx,ry,q,{rand:1,h:.58});M.k(x+.6,y+ry*.55,rx*.76,ry*.55,q[0])};
@@ -195,20 +229,22 @@ const NF_HUT={
 const NF_SONNE=(M,x,y,r,g)=>{for(let i=0;i<8;i++)M.p(x+Math.cos(i*.785)*(r+1.7),y+Math.sin(i*.785)*(r+1.7),g[4]);M.k(x,y,r,r,g,{rand:1,h:.62});M.p(x-1,y-1,'#fffbe0')};
 const NF_PELZTX=(x,y)=>gbZ(x,y)>.7?-.18:gbZ(x,y)<.2?.12:0;
 function nfLeibKampf(N){
-  if(!['schuerze','pelz','hermelin','stola','schal','kette','krause'].some(k=>N[k]))return null;
+  if(!['schuerze','pelz','hermelin','stola','schal','kette','krause','kragen'].some(k=>N[k]))return null;
   return(M,c)=>{const g=c.gold,un=c.kneel?27:28.6;
     if(N.schuerze){const q=heRamp(N.schuerze);M.v([[8.6,16.4],[13,16.4],[13.4,22],[14.4,un],[7,un],[8.2,22]],q,{rand:1,h:.62,tx:(x,y)=>y>22?Math.sin(x*1.4)*.1:0});M.ln(9,14,9.4,16,q[2]);M.ln(13,14,13,16,q[2]);M.ln(8,22,17,22,q[1])}
     if(N.stola){const q=heRamp(N.stola,'#4a2010','#fffbe0');for(const[a,b]of[[9.4,7.6],[13.4,13.4]])M.s([[a,14,.6],[a-.2,20,.6],[b,un,.7]],q,{h:.62});M.p(8,un-3,'#ffffff');M.p(13,un-3,'#ffffff')}
+    if(N.kragen){const q=heRamp(N.kragen);M.v([[8.8,11.6],[11,13],[14.6,10.6],[17,8.8],[16.6,14.6],[12,16],[9,15]],q,{rand:1,h:.6});M.ln(9,12,11,13,'#d02040');M.ln(12,13,17,9,'#d02040')}
     if(N.kette){M.ln(9,14,11,17,g[4]);M.ln(15,14,12,17,g[3]);M.k(11.6,18,1.4,1.4,heRamp(N.kette,'#1a1034','#ffffff'),{rand:1,h:.64})}
     if(N.schal){const q=heRamp(N.schal);M.s([[8.8,13,1.2],[11.8,14.4,1.7],[16.4,13,1.6]],q,{rand:1,h:.58});M.s([[15,14,1.2],[15.6,18,1.1],[15.4,20.4,.8]],q,{rand:1,h:.52})}
     if(N.pelz)M.s([[8,13.6,1.6],[11.6,15.4,2.1],[17.6,13.8,2.4]],heRamp(N.pelz),{rand:1,h:.56,tx:NF_PELZTX});
     if(N.hermelin){M.s([[7.6,14,1.9],[12,15.6,2.3],[18.4,14.4,2.6]],heRamp('#f6f2ea','#4a4468'),{rand:1,h:.62});for(const[x,y]of[[8,14],[10,16],[13,15],[15,17],[17,14],[19,16]])M.p(x,y,'#241c22');NF_SONNE(M,11.6,17.6,1.3,g)}
     if(N.krause)for(let i=0;i<5;i++)M.k(8.6+i*2,14+(i===2?.8:0),1.4,1.2,heRamp(i&1?N.krause:'#f8f4ec','#4a4468'),{rand:1,h:.62})}}
 function nfLeibPort(N){
-  if(!['schuerze','pelz','hermelin','stola','schal','kette','krause'].some(k=>N[k]))return null;
+  if(!['schuerze','pelz','hermelin','stola','schal','kette','krause','kragen'].some(k=>N[k]))return null;
   return(M,{o,gold:g})=>{const hals=[[18,48.4],[24,51.6],[32,53.4],[40,51.6],[46,48.4]];
     if(N.schuerze){const q=heRamp(N.schuerze);M.v([[21.6,54],[42.4,54],[44,62],[20,62]],q,{rand:1,h:.62});for(const e of[-1,1])M.s([[32+e*15,47.6,1.2],[32+e*12,51,1.3],[32+e*9,55,1.2]],q,{rand:1,h:e<0?.62:.5});M.ln(22,55,41,55,q[5])}
     if(N.stola){const q=heRamp(N.stola,'#4a2010','#fffbe0');for(const e of[-1,1]){M.s([[32+e*11,46.4,2.2],[32+e*13,52,2.9],[32+e*13.4,62,3]],q,{rand:1,h:e<0?.62:.5});NF_SONNE(M,32+e*13.2,56,1.6,heRamp('#fff0b0','#7a3a10','#ffffff'))}}
+    if(N.kragen){const q=heRamp(N.kragen);for(const e of[-1,1]){M.v([[32+e*5,54],[32+e*8,46],[32+e*17,36],[32+e*19,48],[32+e*13,56]],q,{rand:1,h:e<0?.62:.5});M.s([[32+e*17,36.4,.6],[32+e*8.4,46,.6],[32+e*5,54,.6]],'#d02040')}}
     if(N.kette){for(const e of[-1,1])M.s([[32+e*9,47,.6],[32+e*7,52,.6],[32+e*1.4,55,.6]],g,{h:.62});M.k(32,56.6,2.4,2.6,heRamp(N.kette,'#1a1034','#ffffff'),{rand:1,h:.64});M.p(31,55,'#ffffff')}
     if(N.schal){const q=heRamp(N.schal);M.s([[18.4,46,2.4],[25,50,3],[33,51,3.1],[41,49,2.9],[45.6,45.6,2.2]],q,{rand:1,h:.57,glanz:[.35,.12,.14]});M.s([[39,51,2.4],[41,57,2.4],[40,62,2]],q,{rand:1,h:.5});M.s([[21,48.6,.6],[29,51.6,.7],[38,51.4,.6]],q[1])}
     if(N.pelz){const q=heRamp(N.pelz);for(const e of[-1,1])for(let i=0;i<6;i++){const x=32+e*(5+i*4.6),y=54.4-i*.7+(i>3?(i-3)*1.8:0);M.s([[x-e*1.4,y-3.4,2.6],[x,y,2.8],[x+e*1.6,y+4,.7]],q,{rand:1,h:e<0?.58:.46,tx:NF_PELZTX})}}
@@ -222,8 +258,6 @@ const NF_EXTRA={
     kopf(M,c){const g=c.gold;M.s([[6.4,2.6,.7],[11,1.6,.8],[17.6,3,.8]],g,{rand:1,h:.64});M.k(7.6,1,1.5,1.7,g,{rand:1,h:.66});M.p(7,0,'#fffbe0');M.p(7,-2,g[5]);M.s([[14,5.6,.9],[14.8,8.6,.7]],heRamp('#8e8a86'),{h:.5})},
     post(M,D){const g=heRamp('#e0a92c','#4a2010','#fffbe0');M.s([[14.6,17.4,.9],[23,15.4,1.1],[32,14.8,1.2],[41,15.4,1.1],[49.4,17.4,.9]],g,{rand:1,h:.64});NF_SONNE(M,32,13.6,2.8,g);M.s([[31,24,.5],[31,27,.5]],D.skD);M.s([[33,24,.5],[33,27,.5]],D.skD)}},
   severus:{post(M,D){for(const e of[-1,1])M.ln(32+e*5,34,32+e*9,34.6,D.skD)}},
-  // Ignacius: rot unterlaufene Augen, Brandmal
-  praediger:{haut(M,{s,ey}){const n=gbMix(s[3],'#7a1420',.5);M.ln(22,ey-7,24,ey-2,n);M.ln(24,ey+6,26,ey+12,n);M.ln(23,ey-7,25,ey-3,s[5]);for(const e of[-1,1])M.s([[32+e*4,ey+6,.6],[32+e*8,ey+7,.8],[32+e*12,ey+5,.5]],gbMix(s[2],'#8a1430',.35))}},
   // Nyra: roter Farbstreifen über den Augen, Anhänger aus schwarzem Glas
   nyra:{haut(M,{ey,hw}){const r=heRamp('#a01c38','#2a0818');for(let y=ey-2;y<=ey+6;y++){const w=hw(y);for(let x=Math.ceil(32-w);x<=32+w-.5;x++)M.p(x,y,y===ey-2||y===ey+6?r[4]:x>42?r[2]:r[3])}M.p(31,ey+2,r[5],1,4);M.ln(33,ey+2,33,ey+6,r[1])},
     kgesicht(M){M.p(5,7,'#a01c38');M.p(7,7,'#a01c38',2,1);M.p(12,7,'#a01c38',3,1);M.p(7,8,'#8a1830',2,1);M.p(12,8,'#8a1830',3,1)},
@@ -270,7 +304,7 @@ const NF={
   zoellner:{f:'glatt',auge:'klein',iris:'#6a6a5a',bart:'backen',beard:'#4a4a4a',alt:1,hut:'feder',feder:'#d8c8a0',band:'#e0a92c'},
   schreiber:{f:'seite',auge:'klar',iris:'#5a5a8a'},
   // Letzte Dämmerung
-  praediger:{f:'glatt',bart:'voll',auge:'schmal',iris:'#d02040',alt:2,breit:1,kette:'#ff2a4a'},
+  imperia:{f:'imperia',auge:'schmal',iris:'#e0304a',lippe:'#8e1c38',spott:1,kragen:'#3c1c50',kette:'#ff2a4a'},
   kultist:{f:'glatt',auge:'schmal',iris:'#c03050',kette:'#d02040',stoppel:1},kultistin:{f:'mittel',auge:'schmal',iris:'#c03050',lippe:'#8a2040',kette:'#d02040'},
   nyra:{f:'schief',auge:'schmal',iris:'#f0a050',lippe:'#7a1830',spott:1},livia:{f:'mittel',auge:'weich',iris:'#9aa8c8'},
   mondlose:{f:'mittel',auge:'weich',iris:'#d8ccff',lippe:'#5a3a78'},

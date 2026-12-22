@@ -156,7 +156,7 @@ async function domHelfer(){
     f.df1=1;S.items.trank=(S.items.trank||0)+2;await Nar('Erhalten: 2 Heiltränke.')}
   if(rufE('kontakt_daemmerung')>=1){n++;
     await Nar('Irgendwo im Seitenschiff zerspringt Glas. Violetter Rauch steigt auf, und die Wächter rennen los.');
-    await say('Ignacius','Ich halte euch die Wächter vom Hals, Kael. Nicht aus Freundschaft. Wer Aurelian stürzt, macht mir die Nacht leichter.');
+    await say('Imperia','Ich halte euch die Wächter vom Hals, Kael. Nicht aus Freundschaft. Wer Aurelian stürzt, macht mir die Nacht leichter.');
     f.df2=1}
   if(rufE('ruf_orden')>=BEWAHREN_ORDEN||bund()==='orden'){n++;
     await Nar('Im Mittelgang steht Bruder Benedikt vor den Inquisitoren. Er hält eine Kerze in beiden Händen.');

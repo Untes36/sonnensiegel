@@ -35,7 +35,7 @@ const ev = (page, code) => page.evaluate(c => window.__ev(c), code);
 async function warteAuf(page, code, ms = 15000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await ev(page, code).catch(() => false)) return true; await sleep(100); } return false; }
 
 const DE = /[äöüßÄÖÜ]|\b(und|der|das|nicht|ist|mit|ein|eine|ich|du|wir|auf|für|zu|von|aber|noch|schon|wenn|auch|nach|sich|sind|haben|wird|kann|doch|nur|hier|jetzt|mehr|wie|dein|mein|kein)\b/;
-const NAMEN = ['Nyra', 'Emmerich', 'Gesa', 'Cassian', 'Serana', 'Lind', 'Livia', 'Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Ignacius'];
+const NAMEN = ['Nyra', 'Emmerich', 'Gesa', 'Cassian', 'Serana', 'Lind', 'Livia', 'Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia'];
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 const fehler = [], deutschReste = new Map(), ergebnisse = [];
 async function seite(f) {
@@ -156,13 +156,13 @@ const alle = {
     await spiele(page, "placePlayer(17,12);await trig(17,12)", [['Break the ritual', 0]]); soll(await F(page, "f.endB===1&&f.hsIgn===1&&!S.seal"), 'Siegel nicht abgenommen');
     soll(!await ev(page, "S.map='feld',S.clk=20,isNight()"), 'Nacht bleibt trotz gebrochenem Ritual');
     await spiele(page, "S.map='hoehle';placePlayer(11,0);await hoehleExit()", [['Aurenhall', 1]]); soll(await F(page, "f.route===1&&S.map==='feld'"), 'Weg nach Aurenhall fehlt');
-    soll(await rede(page, 'glashalle', 'nyra'), 'Nyra fehlt'); soll(!await ev(page, "ents().some(e=>e.id==='ignacius')"), 'Ignacius lebt noch'); const g = await ZIEL(page); soll(/Grave|Barrow/i.test(g.t + g.h), 'Ziel danach: ' + g.t); }),
+    soll(await rede(page, 'glashalle', 'nyra'), 'Nyra fehlt'); soll(!await ev(page, "ents().some(e=>e.id==='ignacius')"), 'Imperia lebt noch'); const g = await ZIEL(page); soll(/Grave|Barrow/i.test(g.t + g.h), 'Ziel danach: ' + g.t); }),
   // Orden: alles wie vorher
   orden: () => lauf({ name: 'orden', lang: 'de' }, async (page, soll) => {
     await ev(page, start(FQ3 + LAGE, 3)); soll(await ev(page, "hsWeg()===''&&!ch3Open()"), 'Orden: Klamm offen'); let g = await ZIEL(page); soll(/Aurelian/.test(g.h) && /Bericht/.test(g.t), 'Orden: Ziel ' + g.t);
     await ev(page, "S.flags.bericht3=S.flags.archiv=S.flags.koloss=S.flags.mineLeute=S.flags.mineLied=S.flags.minenwyrm=S.flags.turm5=1;S.tmax=6;S.flags.klamm=S.flags.stein=1;" + stark + "0");
     await rede(page, 'burg', 'benedikt', [['Weiter dienen', 0]]); await spiele(page, "S.map='hoehle';placePlayer(17,11);await onEnter();placePlayer(17,12);await trig(17,12)");
-    soll(await F(page, 'f.lichtWeg===1&&!f.hsFin'), 'Orden: altes Finale fehlt'); soll(!await ev(page, "[...__R.texts].some(x=>/Hedda schickt mich|Ignacius/.test(x))"), 'Orden: fremde Szene'); }),
+    soll(await F(page, 'f.lichtWeg===1&&!f.hsFin'), 'Orden: altes Finale fehlt'); soll(!await ev(page, "[...__R.texts].some(x=>/Hedda schickt mich|Imperia/.test(x))"), 'Orden: fremde Szene'); }),
   // Echter alter Spielstand, schon beigetreten: einmal vor der Klamm, einmal mitten darin
   alt: () => lauf({ name: 'alt', lang: 'de', fem: 1 }, async (page, soll) => {
     const st = fs.readFileSync(path.join(HIER, 'stand-kap3.json'), 'utf8');

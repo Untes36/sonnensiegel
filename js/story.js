@@ -1181,28 +1181,28 @@ const nachtNr=()=>Math.floor((S.clk||0)/DAYN);
 const predigerDa=()=>isNight()&&S.chap>=2&&!S.flags.route&&(S.flags.predigK||0)<PREDIGER_MAX&&S.flags.predigN!==nachtNr();
 async function talkPrediger(){
   const f=S.flags;
-  await Nar('In einer dunklen Gasse steht eine Gestalt in schwarz-violetter Kutte. Auf ihrer Brust glimmt ein rotes Auge.');
+  await Nar('In einer dunklen Gasse steht eine Frau in schwarz-violetter Kutte. Ein lockerer Zopf, rot wie Korallen, liegt über ihrer Schulter. Auf ihrer Brust glimmt ein rotes Auge.');
   if(!f.predig){f.predig=1;
-    await say('Ignacius','Ritter des Lichts. Endlich. Ich warte jede Nacht auf einen wie Euch.');
-    await say('Ignacius','Ich bin Ignacius. Prediger der Letzten Dämmerung. Ich spreche für die, die nachts wach sind.');
-    await say('Ignacius','Der Orden sagt, die Schatten gehen jetzt am Tag. Lüge. Die echten Schatten gehören der Nacht. Und die Nacht gehört uns.');
-    await say('Ignacius','Der Kreis will Frieden mit ihr. Wir wollen, dass sie die Sonne frisst. Sie hat lange genug gebrannt.');
-    if(has('cassian'))await say('Cassian','Kael, das ist der Anführer dieser Kultisten! Wir müssen ihn fassen!')}
-  const r=await ask('Ignacius hält Kael eine schwarze Hand hin.',['Zuhören','Ihn angreifen','Gehen']);
+    await say('Imperia','Ritter des Lichts. Endlich. Ich warte jede Nacht auf einen wie Euch.');
+    await say('Imperia','Ich bin Imperia. Predigerin der Letzten Dämmerung. Ich spreche für die, die nachts wach sind.');
+    await say('Imperia','Der Orden sagt, die Schatten gehen jetzt am Tag. Lüge. Die echten Schatten gehören der Nacht. Und die Nacht gehört uns.');
+    await say('Imperia','Der Kreis will Frieden mit ihr. Wir wollen, dass sie die Sonne frisst. Sie hat lange genug gebrannt.');
+    if(has('cassian'))await say('Cassian','Kael, das ist die Anführerin dieser Kultisten! Wir müssen sie fassen!')}
+  const r=await ask('Imperia hält Kael eine schwarze Hand hin.',['Zuhören','Sie angreifen','Gehen']);
   if(r===2)return;
   const n=(f.predigK||0)+1,last=n>=PREDIGER_MAX;
   if(r===0){addRuf('kontakt_daemmerung',1);
-    await say('Ignacius','Euer Siegel hat Risse. Ich sehe es. Wenn es bricht, kommt zu uns. Wir zeigen Euch, was wirklich in der Dunkelheit wartet.');
+    await say('Imperia','Euer Siegel hat Risse. Ich sehe es. Wenn es bricht, kommt zu uns. Wir zeigen Euch, was wirklich in der Dunkelheit wartet.');
     if(has('lyra'))await Ly('Kael. Das gefällt mir nicht. Gar nicht.');
-    if(S.chap>=3)await bundWahl('daemmerung','Ignacius');
+    if(S.chap>=3)await bundWahl('daemmerung','Imperia');
     f.predigK=n;f.predigN=nachtNr();
-    await Nar(last?'Ignacius nickt Kael zu und tritt in die Dunkelheit. Diesmal hört man keine Schritte mehr. Er wird nicht wiederkommen.':'Ignacius tritt zurück in die Dunkelheit. Die Gasse ist leer.');save()}
+    await Nar(last?'Imperia nickt Kael zu und tritt in die Dunkelheit. Diesmal hört man keine Schritte mehr. Sie wird nicht wiederkommen.':'Imperia tritt zurück in die Dunkelheit. Die Gasse ist leer.');save()}
   else{
-    await say('Ignacius',n===1?'Wie schade. Kinder der Nacht, zu mir!':last?'Genug. Wenn ich falle, steht die Nacht trotzdem auf. Kinder, ein letztes Mal!':'Schon wieder, Ritter? Die Nacht hat Geduld. Kinder, zu mir!');
+    await say('Imperia',n===1?'Wie schade. Kinder der Nacht, zu mir!':last?'Genug. Wenn ich falle, steht die Nacht trotzdem auf. Kinder, ein letztes Mal!':'Schon wieder, Ritter? Die Nacht hat Geduld. Kinder, zu mir!');
     const foes=['kultist','kultistin','kultist'];if(n>=2)foes.push('schatten');if(last)foes[3]='schattenhund';
     const res=await battle(foes,{intro:'Die Letzte Dämmerung greift an!'});
     if(res==='win'){addRuf('ruf_orden',1);f.predigK=n;f.predigN=nachtNr();
-      await Nar(last?'Als die Kultisten fallen, zerspringt Ignacius’ schwarzes Glas am Boden. Er selbst ist fort. Diesmal für immer.':'Als die Kultisten fallen, ist Ignacius fort. Nur ein Geruch nach verbranntem Glas bleibt.');
+      await Nar(last?'Als die Kultisten fallen, zerspringt Imperias schwarzes Glas am Boden. Sie selbst ist fort. Diesmal für immer.':'Als die Kultisten fallen, ist Imperia fort. Nur ein Geruch nach verbranntem Glas bleibt.');
       if(last){S.items.aether=(S.items.aether||0)+2;toast('2 Äther gefunden')}
       save()}}
 }
@@ -1229,7 +1229,7 @@ async function talkFischer(){
 }
 async function talkKapuze(){
   await say('Kapuzengestalt','Schöne Nacht, nicht wahr? Die echten Schatten sind wach. Habt Ihr sie gesehen? Sie sind nicht wie die, die Ihr tötet.');
-  if(ruf('kontakt_daemmerung')>=1)await say('Kapuzengestalt','Ignacius, der Prediger, wartet in Aurenhall. In der Gasse, wenn es dunkel ist.');
+  if(ruf('kontakt_daemmerung')>=1)await say('Kapuzengestalt','Imperia, die Predigerin, wartet in Aurenhall. In der Gasse, wenn es dunkel ist.');
   else await say('Kapuzengestalt','Fragt in Aurenhall nach der Dämmerung. Nachts.');
 }
 
@@ -1537,7 +1537,7 @@ async function bossMagnus(){
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
   else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');
   if(ruf('ruf_kreis')>=1){await Nar('Am Rand der Halle stehen Leute in grünen und braunen Mänteln. Der Alte Kreis ist gekommen.');await say('Mutter Hedda','Diesmal sehen wir nicht weg, Kael. Wir auch nicht.')}
-  if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Gestalt in violetter Kutte.');await say('Ignacius','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
+  if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Frau in violetter Kutte.');await say('Imperia','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
   await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
   let foes=['magnus','wolfsritter','kriegswolf'];

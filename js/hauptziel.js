@@ -30,12 +30,12 @@ szNeu({
   ['Mutter Hedda','Geh zur Lichtung im Norden des Nebelwalds. Dort, wo sie stand, öffnet sich jetzt die Erde für dich. Der Ort heißt Wurzelgrund. Ich warte unten.','Go to the clearing in the north of the Mistwood. Where she stood, the earth will open for you now. The place is called Rootdeep. I’ll be waiting below.']],
  dSpaeter:[['','Ein violetter Blick streift Kaels Siegel.','A violet gaze brushes across Kael’s seal.'],
   ['K','Ihr redet von einer Halle. Zeigt sie mir.','You keep speaking of a hall. Show it to me.']],
- dSpaeterI:[['Ignacius','Die Halle öffnet sich nur für Augen, die schon müde sind vom Licht. Euer Krieg ist noch zu jung. Kommt wieder, wenn er Euch etwas gekostet hat.','The hall opens only to eyes that have grown weary of the light. Your war is still too young. Come back when it has cost you something.']],
+ dSpaeterI:[['Imperia','Die Halle öffnet sich nur für Augen, die schon müde sind vom Licht. Euer Krieg ist noch zu jung. Kommt wieder, wenn er Euch etwas gekostet hat.','The hall opens only to eyes that have grown weary of the light. Your war is still too young. Come back when it has cost you something.']],
  dSpaeterN:[['Schwester Nyra','Die Halle öffnet sich nur für Augen, die schon müde sind vom Licht. Deine sind es noch nicht. Komm wieder.','The hall opens only to eyes that have grown weary of the light. Yours haven’t, not yet. Come back later.']],
- dEinladungI:[['Ignacius','Eure Heilerin ist fort, nicht wahr? Man sieht es an der Art, wie Ihr Euch umdreht.','Your healer has left you, hasn’t she? One can tell by the way you keep glancing back.'],
-  ['Ignacius','Kommt nach Kessel. Im Nordosten der Ruinen ist das Glas gebrochen. Darunter führt eine Treppe in unsere Halle. Heute Nacht ist sie für Euch offen.','Come to Kessel. In the northeast of the ruins, the glass has split. Beneath it, a stair leads down to our hall. Tonight it stands open for you.']],
- dEinladungN:[['Schwester Nyra','Eure Heilerin ist fort. Der Prediger hat davon gehört. Er will dich sehen, unten in der Halle.','Your healer is gone. The preacher heard about it. He wants to see you, down in the hall.'],
-  ['Schwester Nyra','Im Nordosten der Ruinen, wo das Glas gebrochen ist. Die Treppe ist jetzt offen. Und Kael: Hör ihm genau zu. Auch auf das, was er auslässt.','In the northeast of the ruins, where the glass has split. The stair is open now. And Kael: listen to him carefully. Listen to what he leaves out, too.']],
+ dEinladungI:[['Imperia','Eure Heilerin ist fort, nicht wahr? Man sieht es an der Art, wie Ihr Euch umdreht.','Your healer has left you, hasn’t she? One can tell by the way you keep glancing back.'],
+  ['Imperia','Kommt nach Kessel. Im Nordosten der Ruinen ist das Glas gebrochen. Darunter führt eine Treppe in unsere Halle. Heute Nacht ist sie für Euch offen.','Come to Kessel. In the northeast of the ruins, the glass has split. Beneath it, a stair leads down to our hall. Tonight it stands open for you.']],
+ dEinladungN:[['Schwester Nyra','Eure Heilerin ist fort. Die Predigerin hat davon gehört. Sie will dich sehen, unten in der Halle.','Your healer is gone. The preacher heard about it. She wants to see you, down in the hall.'],
+  ['Schwester Nyra','Im Nordosten der Ruinen, wo das Glas gebrochen ist. Die Treppe ist jetzt offen. Und Kael: Hör ihr genau zu. Auch auf das, was sie auslässt.','In the northeast of the ruins, where the glass has split. The stair is open now. And Kael: listen to her carefully. Listen to what she leaves out, too.']],
  zuFest:[['','Der Nebel über der Dornenklamm ist schon offen. Für einen anderen Weg ist es zu spät. Kael geht diesen zu Ende.','The mist over the Thorn Gorge has already parted. It is too late for another road. Kael will walk this one to its end.']],
 
  // --- Alter Kreis ---
@@ -112,16 +112,16 @@ szNeu({
   ['','Leises Gebet. Violette Kerzen. Und an der Wand Namen, so viele, dass das Glas davon grau ist.','Soft prayers. Violet candles. And names on the wall, so many that they have turned the glass gray.'],
   ['K','Das ist kein Hexennest. Das ist ein Friedhof.','This is no nest of witches. This is a graveyard.'],
   ['Brann','Mira steht da. Siebte Reihe. Die haben ihren Namen richtig geschrieben. Der Orden hat sich nicht mal die Mühe gemacht.','Mira’s up there. Seventh row. They spelled her name right. The Order never even bothered.',()=>has('brann')]],
- dFremd:[['Ignacius','Seht Euch um, Ritter. Hier lügt nichts. Glas kann das nicht. Wenn Ihr bereit seid, sprecht mich an.','Look around, knight. Nothing here lies. Glass cannot. When you are ready, speak to me.']],
- dWenig:[['Ignacius','Ihr seid neugierig, aber noch nicht traurig genug. Helft Nyra. Dann reden wir weiter.','You are curious, but not yet sorrowful enough. Help Nyra. Then we shall talk again.']],
- dAuftrag:[['Ignacius','{Mondritter|Mondritterin}. Jetzt sollt Ihr wissen, wofür wir beten.','Moon Knight. Now you shall know what we pray for.'],
-  ['Ignacius','Es gibt eine Frau in der Dunkelheit. Der Orden nahm ihr das Kind, das Haus und den Namen. Seitdem wandert sie. Die Leute nennen sie die Mondlose.','There is a woman in the darkness. The Order took her child, her home and her name. She has wandered ever since. People call her the Moonless One.'],
+ dFremd:[['Imperia','Seht Euch um, Ritter. Hier lügt nichts. Glas kann das nicht. Wenn Ihr bereit seid, sprecht mich an.','Look around, knight. Nothing here lies. Glass cannot. When you are ready, speak to me.']],
+ dWenig:[['Imperia','Ihr seid neugierig, aber noch nicht traurig genug. Helft Nyra. Dann reden wir weiter.','You are curious, but not yet sorrowful enough. Help Nyra. Then we shall talk again.']],
+ dAuftrag:[['Imperia','{Mondritter|Mondritterin}. Jetzt sollt Ihr wissen, wofür wir beten.','Moon Knight. Now you shall know what we pray for.'],
+  ['Imperia','Es gibt eine Frau in der Dunkelheit. Der Orden nahm ihr das Kind, das Haus und den Namen. Seitdem wandert sie. Die Leute nennen sie die Mondlose.','There is a woman in the darkness. The Order took her child, her home and her name. She has wandered ever since. People call her the Moonless One.'],
   ['','Etwas in Kaels Brust zieht sich zusammen, unter dem Siegel, wo {er|sie} nicht hinkommt.','Something tightens in Kael’s chest, beneath the seal, where {he|she} cannot reach.'],
-  ['Ignacius','Drei Sonnenfeuer halten sie gefangen. Eines brennt auf dem Wachturm. Eines am Altar der Sonnenburg. Und das ewige Licht im Archiv unter der Kathedrale. Löscht sie, und sie ist frei.','Three sun fires hold her captive. One burns atop the watchtower. One on the altar at Sunhold Castle. And the Eternal Lamp, in the archive beneath the cathedral. Put them out, and she is free.'],
+  ['Imperia','Drei Sonnenfeuer halten sie gefangen. Eines brennt auf dem Wachturm. Eines am Altar der Sonnenburg. Und das ewige Licht im Archiv unter der Kathedrale. Löscht sie, und sie ist frei.','Three sun fires hold her captive. One burns atop the watchtower. One on the altar at Sunhold Castle. And the Eternal Lamp, in the archive beneath the cathedral. Put them out, and she is free.'],
   ['K','Die, die Kessel verbrannt haben, sitzen in ihrem Schein und singen. Es ist gerecht, wenn sie einmal im Dunkeln sitzen.','The people who burned Kessel sit in that glow and sing. It’s only fair that they should sit in the dark for once.'],
   ['Schwester Nyra','Gerecht. Das Wort höre ich hier oft.','Fair. I hear that word a lot down here.'],
-  ['Ignacius','Schwester. Nicht jetzt.','Sister. Not now.']],
- dNoch:[['Ignacius','Der Wachturm, der Altar in der Sonnenburg, die Lampe im Archiv. Jede Flamme weniger ist ein Atemzug mehr für sie.','The watchtower, the altar at Sunhold Castle, the lamp in the archive. Every flame you put out lets her draw one more breath.']],
+  ['Imperia','Schwester. Nicht jetzt.','Sister. Not now.']],
+ dNoch:[['Imperia','Der Wachturm, der Altar in der Sonnenburg, die Lampe im Archiv. Jede Flamme weniger ist ein Atemzug mehr für sie.','The watchtower, the altar at Sunhold Castle, the lamp in the archive. Every flame you put out lets her draw one more breath.']],
  dFeuer1:[['Rudger','Kael? Was macht Ihr da oben mit dem Eimer?','Kael? What are you doing up there with that bucket?'],
   ['K','Das Feuer muss aus. Fragt nicht.','The fire has to go out. Don’t ask.'],
   ['Rudger','Ihr habt es selbst angezündet. Die Wagen finden nachts nur danach den Weg durchs Moor.','You lit it yourself. It’s all the wagons have to guide them past the moor at night.',()=>S.flags.wsignal],
@@ -141,29 +141,29 @@ szNeu({
   ['Inquisitor','{Der Verräter|Die Verräterin}. Der Erzbischof hat gesagt, dass Ihr kommt.','The traitor. The archbishop said you would come.']],
  dFeuer3b:[['','Kael löscht die Lampe mit der bloßen Hand. In der Dunkelheit hört {er|sie} jemanden summen. Ein Lied, das {er|sie} kennt und nicht kennt.','Kael puts out the lamp with {his|her} bare hand. In the darkness {he|she} hears someone humming. A song {he|she} knows, and doesn’t know.'],
   ['K','Ich habe sie freigelassen. Oder etwas anderes.','I set her free. Or something else.']],
- dRitual:[['Ignacius','Drei Schalen, drei violette Flammen. Seht nach oben, {Mondritter|Mondritterin}.','Three bowls, three violet flames. Look up, Moon Knight.'],
+ dRitual:[['Imperia','Drei Schalen, drei violette Flammen. Seht nach oben, {Mondritter|Mondritterin}.','Three bowls, three violet flames. Look up, Moon Knight.'],
   ['','Hinter dem Fenster schiebt sich etwas Schwarzes vor den Mond. Und draußen, über der Erde, geht die Sonne unter. Mitten am Tag.','Behind the window, something black slides across the moon. And outside, above the earth, the sun goes down. In the middle of the day.'],
   ['K','Ist sie jetzt frei?','Is she free now?'],
-  ['Ignacius','Beinahe. Die Tür steht offen. Es fehlt nur noch, was man an einer Tür immer braucht. Jemand, der hindurchgeht.','Almost. The door stands open. All that is missing is what every door needs. Someone to walk through it.'],
+  ['Imperia','Beinahe. Die Tür steht offen. Es fehlt nur noch, was man an einer Tür immer braucht. Jemand, der hindurchgeht.','Almost. The door stands open. All that is missing is what every door needs. Someone to walk through it.'],
   ['Schwester Nyra','Davon hast du nie gesprochen.','You never spoke of that.'],
-  ['Ignacius','In der alten Höhle unter der Dornenklamm verstecken sich drei Schatten. Die letzten aus Weidenau. Der Orden nennt sie Brut. Ich nenne sie einen Schlüssel.','Three shadows are hiding in the old cave beneath the Thorn Gorge. The last of Weidenau. The Order calls them spawn. I call them a key.'],
+  ['Imperia','In der alten Höhle unter der Dornenklamm verstecken sich drei Schatten. Die letzten aus Weidenau. Der Orden nennt sie Brut. Ich nenne sie einen Schlüssel.','Three shadows are hiding in the old cave beneath the Thorn Gorge. The last of Weidenau. The Order calls them spawn. I call them a key.'],
   ['K','Schatten, die zu Schatten gehen. Das klingt nicht falsch.','Shadows going back to the shadows. That doesn’t sound wrong.'],
-  ['Ignacius','Nicht wahr? Wir gehen voraus.','Doesn’t it? We shall go on ahead.'],
-  ['','Er lächelt. Weit im Süden reißt über der Dornenklamm der Nebel auf.','He smiles. Far to the south, the mist tears open above the Thorn Gorge.']],
- dGeh:[['Ignacius','Die alte Höhle, am Grund der Dornenklamm. Ich warte dort auf Euch. Die Nacht hat alle Zeit der Welt.','The old cave, at the bottom of the Thorn Gorge. I will be waiting for you there. The night has all the time in the world.']],
+  ['Imperia','Nicht wahr? Wir gehen voraus.','Doesn’t it? We shall go on ahead.'],
+  ['','Sie lächelt. Weit im Süden reißt über der Dornenklamm der Nebel auf.','She smiles. Far to the south, the mist tears open above the Thorn Gorge.']],
+ dGeh:[['Imperia','Die alte Höhle, am Grund der Dornenklamm. Ich warte dort auf Euch. Die Nacht hat alle Zeit der Welt.','The old cave, at the bottom of the Thorn Gorge. I will be waiting for you there. The night has all the time in the world.']],
  nyraHalle:[['Schwester Nyra','Hier unten bin ich zum ersten Mal wieder eingeschlafen, nach Kessel. Es ist kein schöner Ort. Aber er ist still.','This is where I first fell asleep again, after Kessel. It’s not a beautiful place. But it’s quiet.']],
- nyraZweifel:[['Schwester Nyra','Kael. Er sagt, sie wird frei, wenn die Feuer aus sind. Früher hat er gesagt, sie wird satt.','Kael. He says she’ll be free once the fires are out. He used to say she’d be fed.'],
+ nyraZweifel:[['Schwester Nyra','Kael. Imperia sagt, die Mondlose wird frei, wenn die Feuer aus sind. Früher hat sie gesagt, die Mondlose wird satt.','Kael. Imperia says the Moonless One will be free once the fires are out. She used to say the Moonless One would be fed.'],
   ['K','Das ist ein Unterschied.','That’s not the same thing.'],
   ['Schwester Nyra','Ja. Ich habe zu lange gebraucht, um ihn zu hören.','No. It took me too long to hear the difference.']],
  nyraWarnung:[['Schwester Nyra','Ich habe die Höhle gesehen, Kael. Ich war dort, bevor du kamst. Ich trage kein Siegel.','I’ve seen that cave, Kael. I was there before you came. I don’t wear a seal.'],
   ['K','Was hast du gesehen?','What did you see?'],
-  ['Schwester Nyra','Frag dich, warum er dir nicht sagt, wie groß sie sind.','Ask yourself why he won’t tell you how small they are.']],
- nyraNach:[['Schwester Nyra','Ich habe die Kerzen brennen lassen. Für die Namen, nicht für ihn. Morgen lese ich sie Till vor.','I left the candles burning. For the names, not for him. Tomorrow I’ll read them to Till.']],
- dHoehle:[['Ignacius','Da seid Ihr ja. Und da sind sie. Genau, wie ich es versprochen habe.','There you are. And there they are. Just as I promised.'],
-  ['Lyra','Kael? Du kommst mit ihm?','Kael? You came with him?'],
-  ['Ignacius','Drei Schatten, {Mondritter|Mondritterin}. Führt sie durch die Tür. Dann ist die Nacht vollkommen, und sie ist frei.','Three shadows, Moon Knight. Lead them through the door. Then the night is complete, and she is free.'],
-  ['Schwester Nyra','Sag es {ihm|ihr}. Sag {ihm|ihr}, was du siehst, Ignacius. Du trägst auch kein Siegel.','Tell {him|her}. Tell {him|her} what you see, Ignacius. You don’t wear a seal, either.'],
-  ['Ignacius','Ich sehe, was nötig ist.','I see what is necessary.'],
+  ['Schwester Nyra','Frag dich, warum Imperia dir nicht sagt, wie groß sie sind.','Ask yourself why Imperia won’t tell you how small they are.']],
+ nyraNach:[['Schwester Nyra','Ich habe die Kerzen brennen lassen. Für die Namen, nicht für Imperia. Morgen lese ich sie Till vor.','I left the candles burning. For the names, not for Imperia. Tomorrow I’ll read them to Till.']],
+ dHoehle:[['Imperia','Da seid Ihr ja. Und da sind sie. Genau, wie ich es versprochen habe.','There you are. And there they are. Just as I promised.'],
+  ['Lyra','Kael? Du kommst mit ihr?','Kael? You came with her?'],
+  ['Imperia','Drei Schatten, {Mondritter|Mondritterin}. Führt sie durch die Tür. Dann ist die Nacht vollkommen, und sie ist frei.','Three shadows, Moon Knight. Lead them through the door. Then the night is complete, and she is free.'],
+  ['Schwester Nyra','Sag es {ihm|ihr}. Sag {ihm|ihr}, was du siehst, Imperia. Du trägst auch kein Siegel.','Tell {him|her}. Tell {him|her} what you see, Imperia. You don’t wear a seal, either.'],
+  ['Imperia','Ich sehe, was nötig ist.','I see what is necessary.'],
   ['Lyra','Es sind Kinder! Sie heißen Mila, Tomek und Hanne! Kael, es sind Kinder!','They’re children! Their names are Mila, Tomek and Hanne! Kael, they’re children!'],
   ['','Das Siegel zeigt drei Schatten. Aber es hat {ihm|ihr} auch Kessel nie gezeigt.','The seal shows three shadows. But then, it never showed {him|her} Kessel, either.'],
   ['K','Notwendig. So hat Aurelian auch immer geredet.','Necessary. That’s how Aurelian always talked, too.']],
@@ -173,11 +173,11 @@ szNeu({
   ['','Kael führt drei Schatten durch das Dunkel. Einer davon hält {ihn|sie} an der Hand. Die Hand ist sehr klein.','Kael leads three shadows through the dark. One of them is holding {his|her} hand. It is a very small hand.'],
   ['','Schwester Nyra sieht nicht hin. Dann doch. Dann nie wieder weg.','Sister Nyra does not look. Then she does. Then she can never look away again.']],
  dBruch:[['K','Nein. Ich habe Aurelian geglaubt, weil er ruhig gesprochen hat. Ihr sprecht genauso ruhig.','No. I believed Aurelian because he spoke so calmly. You speak just as calmly.'],
-  ['Ignacius','Wie schade. Eure Mutter hat auch gezögert.','What a pity. Your mother hesitated, too.'],
+  ['Imperia','Wie schade. Eure Mutter hat auch gezögert.','What a pity. Your mother hesitated, too.'],
   ['K','...Was habt Ihr gesagt?','...What did you say?'],
-  ['Ignacius','Nichts, was Ihr noch erfahren werdet.','Nothing you will live to understand.']],
- dBruch2:[['Ignacius','Die Nacht... braucht mich nicht... Sie kommt auch so...','The night... does not need me... It will come regardless...'],
-  ['','Das schwarze Glas um seinen Hals zerspringt.','The black glass around his neck shatters.']],
+  ['Imperia','Nichts, was Ihr noch erfahren werdet.','Nothing you will live to understand.']],
+ dBruch2:[['Imperia','Die Nacht... braucht mich nicht... Sie kommt auch so...','The night... does not need me... It will come regardless...'],
+  ['','Das schwarze Glas um ihren Hals zerspringt.','The black glass around her neck shatters.']],
  dBruchHell:[['','Durch einen Spalt in der Decke fällt graues Licht. Es ist nicht viel. Es ist ein Morgen.','Gray light falls through a crack in the ceiling. It isn’t much. It is a morning.'],
   ['Lyra','Du hast dich vor sie gestellt. Und du siehst sie nicht einmal. Oder?','You stood in front of them. And you can’t even see them. Can you?'],
   ['K','Nein. Aber da ist etwas an diesem Siegel, das ich gleich herausfinden werde.','No. But there’s something about this seal I’m about to find out.']],
@@ -200,9 +200,9 @@ szNeu({
 });
 Object.assign(I18N_D,{
  'Hedda wartet auf euch. Am Ausgang entscheidest du, wohin es geht.':'Hedda is waiting for you. At the way out, you will decide where to go.',
- 'Das Ritual vollenden':'Complete the ritual','Das Ritual brechen':'Break the ritual','Ignacius hält Kael die Hand hin. Lyra stellt sich vor die Kinder.':'Ignacius holds out his hand to Kael. Lyra steps in front of the children.',
+ 'Das Ritual vollenden':'Complete the ritual','Das Ritual brechen':'Break the ritual','Imperia hält Kael die Hand hin. Lyra stellt sich vor die Kinder.':'Imperia holds out her hand to Kael. Lyra steps in front of the children.',
  'Bis zur Nacht warten und das Licht löschen':'Wait for nightfall and put out the light','Bruder Benedikt und die Inquisition greifen an!':'Brother Benedikt and the Inquisition attack!',
- 'Ignacius ruft die Nacht herbei!':'Ignacius calls down the night!','Lyra stellt sich ein zweites Mal vor die Kinder!':'Lyra stands before the children a second time!','Die Inquisition bewacht das ewige Licht!':'The Inquisition guards the Eternal Lamp!',
+ 'Imperia ruft die Nacht herbei!':'Imperia calls down the night!','Lyra stellt sich ein zweites Mal vor die Kinder!':'Lyra stands before the children a second time!','Die Inquisition bewacht das ewige Licht!':'The Inquisition guards the Eternal Lamp!',
  'Das Licht löschen':'Put out the light','Noch nicht':'Not yet','Das Signalfeuer lodert hoch über dem Grenzweg.':'The signal fire blazes high above the Border Road.',
  'Eine kalte Feuerschale. Es riecht nach nasser Asche.':'A cold fire bowl. It smells of wet ash.','Das Altarlicht der Sonnenburg. Es ist noch nie ausgegangen.':'The altar light of Sunhold Castle. It has never gone out.','Der Docht ist kalt. Jemand hat frische Blumen danebengelegt.':'The wick is cold. Someone has laid fresh flowers beside it.',
  'Das ewige Licht. Es flackert, wenn Kael näher kommt.':'The Eternal Lamp. It flickers when Kael comes near.','Das ewige Licht ist erloschen. Das Buch darunter kann man jetzt nicht mehr lesen.':'The Eternal Lamp has gone out. The book beneath it can no longer be read.',
@@ -214,22 +214,22 @@ Object.assign(I18N_D,{
  'Steine der ersten Siegel':'Stones of the first seals','Gelöschte Sonnenfeuer':'Sun fires put out','Einladung erhalten':'Invitation received',
  'Benedikt':'Benedikt','Bruder Benedikt':'Brother Benedikt','Zurück in den Wurzelgrund, mit Lyra und den Kindern (Ende)':'Back to Rootdeep, with Lyra and the children (Ending)',
  'Allein gegen Aurelian? Dafür hast du zu lange weggesehen, Kael. Komm erst einmal mit uns.':'Alone against Aurelian? You looked away for too long for that, Kael. Come with us first.',
- 'Dichter Nebel. Hedda kennt den Weg hindurch. Erst die drei Steine.':'Thick mist. Hedda knows the way through. The three stones come first.','Dichter Nebel. Ignacius sagt, er weicht, wenn die drei Sonnenfeuer aus sind.':'Thick mist. Ignacius says it will part once the three sun fires are out.',
+ 'Dichter Nebel. Hedda kennt den Weg hindurch. Erst die drei Steine.':'Thick mist. Hedda knows the way through. The three stones come first.','Dichter Nebel. Imperia sagt, er weicht, wenn die drei Sonnenfeuer aus sind.':'Thick mist. Imperia says it will part once the three sun fires are out.',
  'Dichter Nebel. Wer den Weg kennt, wartet im Wurzelgrund.':'Thick mist. The one who knows the way is waiting in Rootdeep.','Dichter Nebel. Wer den Weg kennt, wartet in der Halle unter Kessel.':'Thick mist. The one who knows the way is waiting in the hall beneath Kessel.',
  'Aurelian schreibt nichts von Euch. Aber wer bin ich, einem Siegel die Tür zu weisen? Geht hinunter. Ich will es nicht gewusst haben.':'Aurelian has written nothing of you. But who am I to turn a seal away? Go down. I never knew about it.',
  'Ohne das Altarlicht haben sie mich vom Dienst genommen. Ich sage nicht, dass Ihr es wart. Ich sage es niemandem.':'They took me off duty over the altar light. I won’t say it was you. I won’t tell anyone.',
  'Drei Wagen sind nachts vom Weg abgekommen. Zwei haben wir gefunden.':'Three wagons lost the road at night. We found two of them.',
  // Ziele
  'Ziel: Zu Hedda in den Wurzelgrund – Tor auf der Lichtung im Norden des Nebelwalds':'Goal: Hedda in Rootdeep – gate in the clearing, north Mistwood','Ziel: Mit Hedda im Wurzelgrund sprechen':'Goal: Speak with Hedda in Rootdeep',
- 'Ziel: Zu Ignacius in die Halle unter Kessel – Treppe im Nordosten der Ruinen':'Goal: Ignacius in the hall beneath Kessel – stairs in the northeast ruins','Ziel: Mit Ignacius in der Halle sprechen':'Goal: Speak with Ignacius in the hall',
+ 'Ziel: Zu Imperia in die Halle unter Kessel – Treppe im Nordosten der Ruinen':'Goal: Imperia in the hall beneath Kessel – stairs in the northeast ruins','Ziel: Mit Imperia in der Halle sprechen':'Goal: Speak with Imperia in the hall',
  'Ziel: Den Stein aus dem Archiv holen – Kathedrale in Aurenhall':'Goal: Recover the stone from the archive – cathedral in Aurenhall','Ziel: Den Stein im Kerker der Sonnenburg holen':'Goal: Recover the stone from the dungeon of Sunhold Castle','Ziel: Den Stein aus der Mine am Grenzweg holen':'Goal: Recover the stone from the mine on the Border Road',
  'Ziel: Das Signalfeuer auf dem Wachturm löschen':'Goal: Put out the signal fire on the watchtower','Ziel: Das Altarlicht in der Sonnenburg löschen, bei Nacht':'Goal: Put out the altar light at Sunhold Castle, by night','Ziel: Das ewige Licht im Archiv löschen – Kathedrale in Aurenhall':'Goal: Put out the Eternal Lamp in the archive – cathedral in Aurenhall',
- 'Sprich mit Hedda im Wurzelgrund. Das Tor liegt auf der Lichtung im Norden des Nebelwalds.':'Speak with Hedda in Rootdeep. The gate lies in the clearing in the north of the Mistwood.','Sprich mit Ignacius in der Halle unter Kessel. Die Treppe liegt im Nordosten der Ruinen.':'Speak with Ignacius in the hall beneath Kessel. The stairs lie in the northeast of the ruins.',
- 'Bring die drei Steine zu Hedda in den Wurzelgrund.':'Take the three stones to Hedda in Rootdeep.','Alle drei Sonnenfeuer sind aus. Kehr zu Ignacius in die Halle unter Kessel zurück.':'All three sun fires are out. Return to Ignacius in the hall beneath Kessel.',
+ 'Sprich mit Hedda im Wurzelgrund. Das Tor liegt auf der Lichtung im Norden des Nebelwalds.':'Speak with Hedda in Rootdeep. The gate lies in the clearing in the north of the Mistwood.','Sprich mit Imperia in der Halle unter Kessel. Die Treppe liegt im Nordosten der Ruinen.':'Speak with Imperia in the hall beneath Kessel. The stairs lie in the northeast of the ruins.',
+ 'Bring die drei Steine zu Hedda in den Wurzelgrund.':'Take the three stones to Hedda in Rootdeep.','Alle drei Sonnenfeuer sind aus. Kehr zu Imperia in die Halle unter Kessel zurück.':'All three sun fires are out. Return to Imperia in the hall beneath Kessel.',
  'Durch die Dornenklamm zur alten Höhle: Komm Benedikt zuvor und schütze die Kinder, auch wenn du sie nicht sehen kannst.':'Through the Thorn Gorge to the old cave: get there before Benedikt and protect the children, even if you cannot see them.',
- 'Durch die Dornenklamm zur alten Höhle. Ignacius und Nyra warten dort auf dich.':'Through the Thorn Gorge to the old cave. Ignacius and Nyra are waiting for you there.',
+ 'Durch die Dornenklamm zur alten Höhle. Imperia und Nyra warten dort auf dich.':'Through the Thorn Gorge to the old cave. Imperia and Nyra are waiting for you there.',
  'Der Alte Kreis vertraut dir. Sprich mit Mutter Hedda im Kräutergarten.':'The Old Circle trusts you. Speak with Mother Hedda in the Herb Garden.','Die Letzte Dämmerung vertraut dir. Sprich mit Schwester Nyra in den Ruinen von Kessel.':'The Last Dusk trusts you. Speak with Sister Nyra in the ruins of Kessel.',
- 'Hedda hat dich in den Wurzelgrund eingeladen (Nebelwald, Lichtung im Norden).':'Hedda has invited you to Rootdeep (Mistwood, northern clearing).','Ignacius hat dich in die Halle unter Kessel eingeladen (Ruinen, im Nordosten).':'Ignacius has invited you to the hall beneath Kessel (ruins, northeast).',
+ 'Hedda hat dich in den Wurzelgrund eingeladen (Nebelwald, Lichtung im Norden).':'Hedda has invited you to Rootdeep (Mistwood, northern clearing).','Imperia hat dich in die Halle unter Kessel eingeladen (Ruinen, im Nordosten).':'Imperia has invited you to the hall beneath Kessel (ruins, northeast).',
  'Mutter Hedda im Wurzelgrund':'Mother Hedda in Rootdeep','Schwester Nyra in der Halle unter Kessel':'Sister Nyra in the hall beneath Kessel'
 });
 
@@ -241,7 +241,7 @@ Object.assign(I18N_D,{
   if(f.klamm||f.hsKlamm){if(b===fac)await bundAusruestung();else if(hier)await sz('zuFest');return}
   if(hier||b===fac&&dort)return alt(fac,wer);
   if(b!==fac&&ruf(BUND_RUF[fac])<BUND_MIN)return;
-  const reif=S.chap>=3&&f.hexe,ig=wer==='Ignacius';
+  const reif=S.chap>=3&&f.hexe,ig=wer==='Imperia';
   if(!reif){if(f['hsW_'+fac])return;f['hsW_'+fac]=1;await sz(fac==='kreis'?'hSpaeter':ig?'dSpaeterI':'dSpaeterN');return}
   if(b===fac)await bundAusruestung();
   await hsLaden(fac,ig);
@@ -270,7 +270,7 @@ szNeu({
  kBote:[['','Das Wurzelgarn an Kaels Handgelenk zieht sich zusammen, sanft wie eine Kinderhand. Es zeigt zum Nebelwald.','The root yarn around Kael’s wrist tightens, gentle as a child’s hand. It points toward the Mistwood.'],
   ['','Auf der Lichtung im Norden hat sich ein Tor geöffnet. Hedda wartet im Wurzelgrund.','A gate has opened in the northern clearing. Hedda is waiting in Rootdeep.']],
  dBote:[['','Das schwarze Glas an Kaels Gürtel wird kalt. Darin steht für einen Augenblick eine Treppe.','The black glass on Kael’s belt turns cold. For a moment, a stairway appears in it.'],
-  ['','Im Nordosten der Ruinen von Kessel ist der Weg in die Halle offen. Ignacius wartet.','In the northeast of the ruins of Kessel, the way down to the hall stands open. Ignacius is waiting.']]
+  ['','Im Nordosten der Ruinen von Kessel ist der Weg in die Halle offen. Imperia wartet.','In the northeast of the ruins of Kessel, the way down to the hall stands open. Imperia is waiting.']]
 });
 
 /* ---------- Eingänge ---------- */
@@ -296,7 +296,7 @@ Object.defineProperty(FQ_ORT,'daemmerung',{enumerable:true,get:()=>S&&S.flags.hs
 /* ---------- Was in der alten Welt dazukommt ---------- */
 function hsWelt(a){
   const f=S.flags,m=S.map,w=hsWeg();
-  // Benedikt ist zur Höhle unterwegs, der Prediger bleibt in seiner Halle
+  // Benedikt ist zur Höhle unterwegs, Imperia bleibt in ihrer Halle
   if(m==='burg'&&f.hsKlamm==='k')a=a.filter(e=>e.id!=='benedikt');
   if(m==='stadt'&&f.hsDa_d)a=a.filter(e=>e.id!=='praed');
   hsReden(m,a);
@@ -315,7 +315,7 @@ function hsWelt(a){
     const t0=f.hdF2&&!f.route&&a.find(e=>e.id==='tobi');if(t0)t0.talk=()=>say('Knappe Tobi','Ohne das Altarlicht haben sie mich vom Dienst genommen. Ich sage nicht, dass Ihr es wart. Ich sage es niemandem.')}
   if(m==='archiv'&&(w==='d'&&f.hd||f.hdF3)){a.push({id:'hdF3',x:16,y:2,prop:'sonnenlicht',aus:!!f.hdF3,talk:hsFeuer3})}
   if(m==='hoehle'){
-    if(w==='d')a.push({id:'hsig',x:9,y:12,look:'praediger'},{id:'hsny',x:7,y:13,look:'nyra'});
+    if(w==='d')a.push({id:'hsig',x:9,y:12,look:'imperia'},{id:'hsny',x:7,y:13,look:'nyra'});
     if(w==='k'&&f.hsBene)a.push({id:'hsbe',x:13,y:12,look:'benedikt'})}
   return a;
 }
@@ -383,19 +383,19 @@ SZ.kRitual2A=[SZ.kRitual2.shift()];
 }}
 
 /* ---------- Letzte Dämmerung: die drei Sonnenfeuer ---------- */
-async function hsIgnacius(){
+async function hsImperia(){
   const f=S.flags;
   if(bund()!=='daemmerung'){
     if(f.klamm)return sz('zuFest');
     if(ruf('kontakt_daemmerung')<BUND_MIN)return sz('dWenig');
     if(!f.hdGast){f.hdGast=1;await sz('dFremd')}
-    await bundWahl('daemmerung','Ignacius',1);if(bund()!=='daemmerung')return}
+    await bundWahl('daemmerung','Imperia',1);if(bund()!=='daemmerung')return}
   if(f.hsKlamm==='d')return sz('dGeh');
   if(f.klamm)return sz('dFremd');
   if(!f.hd){await sz('dAuftrag');f.hd=1;sfx('ok');toast(`${gT('Gelöschte Sonnenfeuer')}: 0/3`);save();return}
   if(hsFeuerN()>=3){await sz('dRitual');sfx('hit');f.hd=2;f.hsKlamm='d';GL=now+600;save();return}
   await sz('dNoch');toast(`${gT('Gelöschte Sonnenfeuer')}: ${hsFeuerN()}/3`);
-  await bundWahl('daemmerung','Ignacius',1);
+  await bundWahl('daemmerung','Imperia',1);
 }
 async function hsNyra(){
   const f=S.flags;
@@ -432,7 +432,7 @@ async function hsFeuer3(){
 /* ---------- Ziele ---------- */
 {const alt=ch3Open;ch3Open=function(){const w=hsWeg();return w&&!S.flags.klamm?!!S.flags.hsKlamm:alt()}}
 {const alt=ch3Block;ch3Block=async function(){const w=hsWeg(),f=S.flags;if(!w)return alt();
-  return Nar(w==='k'?(f.hk?'Dichter Nebel. Hedda kennt den Weg hindurch. Erst die drei Steine.':'Dichter Nebel. Wer den Weg kennt, wartet im Wurzelgrund.'):f.hd?'Dichter Nebel. Ignacius sagt, er weicht, wenn die drei Sonnenfeuer aus sind.':'Dichter Nebel. Wer den Weg kennt, wartet in der Halle unter Kessel.')}}
+  return Nar(w==='k'?(f.hk?'Dichter Nebel. Hedda kennt den Weg hindurch. Erst die drei Steine.':'Dichter Nebel. Wer den Weg kennt, wartet im Wurzelgrund.'):f.hd?'Dichter Nebel. Imperia sagt, er weicht, wenn die drei Sonnenfeuer aus sind.':'Dichter Nebel. Wer den Weg kennt, wartet in der Halle unter Kessel.')}}
 function hsZiel(){
   const w=hsWeg(),f=S&&S.flags;if(!w||f.final||f.hsKlamm)return null;
   const archiv=(id,t)=>S.map==='archiv'?{map:'archiv',id,t}:{map:'stadt',id:'bischof',t};
@@ -441,7 +441,7 @@ function hsZiel(){
     if(!f.hkS1)return archiv(f.archivar?'hkS1':'archivar','Ziel: Den Stein aus dem Archiv holen – Kathedrale in Aurenhall');
     if(!f.hkS2)return{map:'kerker',id:f.koloss?'hkS2':f.kgate?'koloss':'kins',t:'Ziel: Den Stein im Kerker der Sonnenburg holen'};
     return{map:'mine',id:f.minenwyrm?'hkS3':'minenwyrm',t:'Ziel: Den Stein aus der Mine am Grenzweg holen'}}
-  if(!f.hd||hsFeuerN()>=3)return S.map==='glashalle'?{map:'glashalle',id:'ignacius',t:'Ziel: Mit Ignacius in der Halle sprechen'}:{map:'glashalle',t:'Ziel: Zu Ignacius in die Halle unter Kessel – Treppe im Nordosten der Ruinen'};
+  if(!f.hd||hsFeuerN()>=3)return S.map==='glashalle'?{map:'glashalle',id:'ignacius',t:'Ziel: Mit Imperia in der Halle sprechen'}:{map:'glashalle',t:'Ziel: Zu Imperia in die Halle unter Kessel – Treppe im Nordosten der Ruinen'};
   if(!f.hdF1)return{map:'wacht',id:'signal',t:'Ziel: Das Signalfeuer auf dem Wachturm löschen'};
   if(!f.hdF2)return{map:'burg',id:'hdF2',t:'Ziel: Das Altarlicht in der Sonnenburg löschen, bei Nacht'};
   return archiv('hdF3','Ziel: Das ewige Licht im Archiv löschen – Kathedrale in Aurenhall');
@@ -451,10 +451,10 @@ function hsZiel(){
 function hsHaupt(){
   const w=hsWeg(),f=S.flags;if(!w||f.final)return'';
   const st=(L)=>L.filter(x=>!x[0]).map(x=>gT(x[1])).join(' · ');
-  if(f.hsKlamm)return gT(w==='k'?'Durch die Dornenklamm zur alten Höhle: Komm Benedikt zuvor und schütze die Kinder, auch wenn du sie nicht sehen kannst.':'Durch die Dornenklamm zur alten Höhle. Ignacius und Nyra warten dort auf dich.');
+  if(f.hsKlamm)return gT(w==='k'?'Durch die Dornenklamm zur alten Höhle: Komm Benedikt zuvor und schütze die Kinder, auch wenn du sie nicht sehen kannst.':'Durch die Dornenklamm zur alten Höhle. Imperia und Nyra warten dort auf dich.');
   if(w==='k'){if(!f.hk)return gT('Sprich mit Hedda im Wurzelgrund. Das Tor liegt auf der Lichtung im Norden des Nebelwalds.');if(hsSteinN()>=3)return gT('Bring die drei Steine zu Hedda in den Wurzelgrund.');
     return`${gT('Hol die drei Steine der ersten Siegel zurück')} (${hsSteinN()}/3): `+st([[f.hkS1,'Archiv unter der Kathedrale von Aurenhall'],[f.hkS2,'Kerker der Sonnenburg'],[f.hkS3,'Mine am Grenzweg']])}
-  if(!f.hd)return gT('Sprich mit Ignacius in der Halle unter Kessel. Die Treppe liegt im Nordosten der Ruinen.');if(hsFeuerN()>=3)return gT('Alle drei Sonnenfeuer sind aus. Kehr zu Ignacius in die Halle unter Kessel zurück.');
+  if(!f.hd)return gT('Sprich mit Imperia in der Halle unter Kessel. Die Treppe liegt im Nordosten der Ruinen.');if(hsFeuerN()>=3)return gT('Alle drei Sonnenfeuer sind aus. Kehr zu Imperia in die Halle unter Kessel zurück.');
   return`${gT('Lösche die drei Sonnenfeuer des Ordens')} (${hsFeuerN()}/3): `+st([[f.hdF1,'Signalfeuer auf dem Wachturm'],[f.hdF2,'Altarlicht in der Sonnenburg, nur bei Nacht'],[f.hdF3,'Ewiges Licht im Archiv unter der Kathedrale']]);
 }
 Object.assign(I18N_D,{'Hol die drei Steine der ersten Siegel zurück':'Recover the three stones of the first seals','Archiv unter der Kathedrale von Aurenhall':'Archive beneath the cathedral of Aurenhall','Kerker der Sonnenburg':'Dungeon of Sunhold Castle','Mine am Grenzweg':'Mine on the Border Road',
@@ -462,14 +462,15 @@ Object.assign(I18N_D,{'Hol die drei Steine der ersten Siegel zurück':'Recover t
 {const alt=fqSide;fqSide=function(){const a=alt(),f=S.flags;
   if(f.hexe&&S.chap>=3&&!f.klamm&&!f.route&&!f.endB)for(const[k,zu,frei,ein]of[
     ['kreis',hsKreisZu(),'Der Alte Kreis vertraut dir. Sprich mit Mutter Hedda im Kräutergarten.','Hedda hat dich in den Wurzelgrund eingeladen (Nebelwald, Lichtung im Norden).'],
-    ['daemmerung',f.dEnde,'Die Letzte Dämmerung vertraut dir. Sprich mit Schwester Nyra in den Ruinen von Kessel.','Ignacius hat dich in die Halle unter Kessel eingeladen (Ruinen, im Nordosten).']]){
+    ['daemmerung',f.dEnde,'Die Letzte Dämmerung vertraut dir. Sprich mit Schwester Nyra in den Ruinen von Kessel.','Imperia hat dich in die Halle unter Kessel eingeladen (Ruinen, im Nordosten).']]){
     if(zu||bund()===k)continue;if(f['hs_'+k])a.unshift(nz('hs_'+k,ein,k==='kreis'?{map:'wurzelgrund',id:'hedda'}:{map:'glashalle',id:'ignacius'}));else if(ruf(BUND_RUF[k])>=BUND_MIN)a.unshift(nz('hs_'+k,frei,FQ_ZURUECK[k]))}
   return a}}
 {const alt=goalTeile;goalTeile=function(){const g=alt(),m=hsHaupt();if(m)g.main=m;return g}}
 
 /* ---------- Bosse ---------- */
 EN.benedikt={fac:'orden',boss:1,human:1,n:'Bruder Benedikt',tn:'Bruder Benedikt',look:'benedikt',hp:760,atk:17,def:12,mag:27,spd:10,xp:340,g:200,rs:'licht',lines:['Ich habe Euch das erste Sonnengebet beigebracht!','Tretet zur Seite, Kael. Bitte. Ich will Euch nicht wehtun.','Was das Licht nicht sieht, soll nicht sein!']};
-EN.ignacius={boss:1,human:1,n:'Ignacius',tn:'Ignacius',look:'praediger',hp:900,atk:18,def:12,mag:29,spd:11,xp:380,g:240,wk:'licht',lines:['Zweihundertzwölf Namen, und Ihr zögert wegen dreien?','Ich habe die Sonne sterben sehen. Es war das Schönste, was ich je gesehen habe.','Sie nennt keinen mehr beim Namen. Auch Euch nicht.']};
+// Die Kennung bleibt „ignacius“ (so hieß die Figur früher), damit alte Spielstände weiter passen
+EN.ignacius={boss:1,human:1,n:'Imperia',tn:'Imperia',look:'imperia',hp:900,atk:18,def:12,mag:29,spd:11,xp:380,g:240,wk:'licht',lines:['Zweihundertzwölf Namen, und Ihr zögert wegen dreien?','Ich habe die Sonne sterben sehen. Es war das Schönste, was ich je gesehen habe.','Sie nennt keinen mehr beim Namen. Auch Euch nicht.']};
 Object.assign(I18N_D,{'Ich habe Euch das erste Sonnengebet beigebracht!':'I taught you your very first Sun Prayer!','Tretet zur Seite, Kael. Bitte. Ich will Euch nicht wehtun.':'Step aside, Kael. Please. I don’t want to hurt you.','Was das Licht nicht sieht, soll nicht sein!':'What the Light does not see shall not be!',
  'Zweihundertzwölf Namen, und Ihr zögert wegen dreien?':'Two hundred and twelve names, and you hesitate over three?','Ich habe die Sonne sterben sehen. Es war das Schönste, was ich je gesehen habe.':'I have watched the sun die. It was the most beautiful thing I have ever seen.','Sie nennt keinen mehr beim Namen. Auch Euch nicht.':'She calls no one by name anymore. Not even you.',
  'Das Licht... Kael, ich sehe das Licht nicht mehr...':'The Light... Kael, I can’t see the Light anymore...','Noch ein Gebet. Nur noch eines.':'One more prayer. Just one more.','Kinder der Nacht, haltet mich.':'Children of the night, hold me.','Es wird dunkel. Endlich.':'It is getting dark. At last.',
@@ -488,9 +489,9 @@ async function hsFinaleKreis(){
 }
 async function hsFinaleNacht(){
   const f=S.flags;await sz('dHoehle');
-  const r=await ask('Ignacius hält Kael die Hand hin. Lyra stellt sich vor die Kinder.',['Das Ritual brechen','Das Ritual vollenden'],'');
+  const r=await ask('Imperia hält Kael die Hand hin. Lyra stellt sich vor die Kinder.',['Das Ritual brechen','Das Ritual vollenden'],'');
   if(r!==1){
-    await sz('dBruch');await battle(['ignacius'],{boss:1,intro:'Ignacius ruft die Nacht herbei!'});
+    await sz('dBruch');await battle(['ignacius'],{boss:1,intro:'Imperia ruft die Nacht herbei!'});
     f.final=1;f.hsFin='d';await sz('dBruch2');
     if(riss()>=RISS_N){f.hsIgn=1;save();await sz('dBruchHell');return endingB()}
     await sz('dBruchNacht');return endingNacht(1)}
@@ -568,6 +569,6 @@ const HS_ABS={
   ['Unter dem Nebelwald leben die Leute aus Weidenau. Ich saß an ihrem Tisch und habe sie Schatten genannt, ins Gesicht.','The people of Weidenau live beneath the Mistwood. I sat at their table and called them shadows, to their faces.']]},
  {k:'hsNacht',w:f=>f.hsDa_d,n:'Die Halle unter Kessel',t:[
   ['Sie schreiben dort die Namen der Toten auf. Ich lösche die Feuer derer, die sie umgebracht haben. Das ist gerecht. Ich habe es dreimal nachgerechnet.','They write down the names of the dead there. I put out the fires of those who killed them. That is justice. I have done the sums three times.'],
-  ['Ich bin von einem alten Mann, der ruhig sprach, zu einem anderen gelaufen, der ruhig sprach. Dazwischen lagen drei gelöschte Feuer.','I ran from one old man who spoke calmly to another old man who spoke calmly. Between them lay three fires I put out.']]}];
+  ['Ich bin von einem alten Mann, der ruhig sprach, zu einer Frau gelaufen, die genauso ruhig sprach. Dazwischen lagen drei gelöschte Feuer.','I ran from an old man who spoke calmly to a woman who spoke just as calmly. Between them lay three fires I put out.']]}];
  for(const e of T){for(const[d,x]of e.t)I18N_D[d]=x;TB.push({...e,t:e.t.map(x=>x[0])})}
  I18N_D['Die Halle unter Kessel']='The Hall Beneath Kessel'}

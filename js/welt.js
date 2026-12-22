@@ -55,7 +55,7 @@ function hintLater(html){const f=()=>info(html);if(busy){const o=pending;pending
 // Wer gehört zu welcher Glaubensrichtung (für das Zeichen am Namen)
 const FAC_OF={Aurelian:'orden','Aurelian, der Hohepriester':'orden',Erzbischof:'orden',Ordensritter:'orden',Inquisitor:'orden','Bruder Benedikt':'orden','Inquisitor Kasimir':'orden',Ausrufer:'orden',
  'Mutter Hedda':'kreis','Wurzelhändler':'kreis',
- 'Novizin Clara':'orden','Knappe Tobi':'orden','Wäscherin Ute':'kreis','Witwe Gesa':'kreis','Kapuzengestalt':'daemmerung','König Severus':'orden',Palastwache:'orden','Ignacius':'daemmerung','Dämmerprediger':'daemmerung','Dämmerkultist':'daemmerung','Dämmerkultistin':'daemmerung'};
+ 'Novizin Clara':'orden','Knappe Tobi':'orden','Wäscherin Ute':'kreis','Witwe Gesa':'kreis','Kapuzengestalt':'daemmerung','König Severus':'orden',Palastwache:'orden','Imperia':'daemmerung','Dämmerkultist':'daemmerung','Dämmerkultistin':'daemmerung'};
 function symTag(name){const k=FAC_OF[name];return k?`<img class="sym" src="${symURL(k)}" alt="">`:''}
 let RISSFX=0;
 async function addRiss(k){
@@ -217,7 +217,7 @@ const PFACE={
  severus:{eye:'sharp',iris:'#5a6a8a',hs:'short',ey:28,ex:7,jaw:1},
  oda:{eye:'round',iris:'#6a8ac8',hs:'part',ey:29,ex:7,fem:1,old:1},
  tarek:{eye:'sharp',iris:'#6a8a5a',hs:'sweep',ey:28,ex:7,jaw:1,scar:1,stub:1},
- praediger:{eye:'sly',iris:'#d02040',hs:'short',ey:29,ex:7,jaw:1,old:1,scar:1,smirk:1},
+ imperia:{eye:'sly',iris:'#d02040',hs:'long',ey:28,ex:7,fem:1,smirk:1},
  wolf:{wolf:1},
  serana:{eye:'sly',iris:'#3f7fe0',hs:'part',ey:28,ex:7,fem:1,smirk:1}
 };
@@ -467,7 +467,7 @@ function exprOf(t){
   return'neutral';
 }
 const SHADOW_NAMES=new Set(['Schatten','Schattenkind','Schattenklinge']);
-const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'gesa','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Imperia:'imperia','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'gesa','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -647,7 +647,7 @@ function ents0(){
       !f.route&&{id:'ausrufer',x:9,y:7,look:'ausrufer',talk:talkAusrufer},{id:'em1',x:11,y:3,emblem:'orden'},{id:'em2',x:16,y:3,emblem:'orden'},
       {id:'clara',x:10,y:5,look:'nonne',talk:talkNovizin},
       {id:'ute',x:7,y:13,look:'baeuerin',talk:talkWaescherin},
-      predigerDa()&&{id:'praed',x:2,y:9,look:'praediger',talk:talkPrediger},
+      predigerDa()&&{id:'praed',x:2,y:9,look:'imperia',talk:talkPrediger},
       {id:'markt',x:19,y:9,look:'haendlerin',talk:talkMarktfrau},
       {id:'s1',x:7,y:9,look:'siedler',talk:talkSiedler},
       {id:'s2',x:20,y:10,look:'siedlerin',talk:talkSiedlerin},
