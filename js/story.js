@@ -303,7 +303,7 @@ const PQ={
    await Br('Die ist aus Kessel. Aus der Schmiede meines Vaters. Ich dachte, die gibt es nicht mehr.');
    await gainGear('kesselglut','Erhalten');
    await Br('Danke, {Kleiner|Kleine}. Dass du mitgekommen bist. Und dass du mich hast entscheiden lassen.')}},
- sigrun:{t:'Das zweite Feuer',map:'moor',x:3,y:10,look:'skelett',where:'Irrmoor, am Westrand',
+ sigrun:{t:'Das zweite Feuer',map:'moor',x:3,y:10,look:'knochenbanner',where:'Irrmoor, am Westrand',
   start:async()=>{await say('Sigrun','Erinnerst du dich an meine Einheit? Die Zwölf?');await K('Die dein Fürst vergessen hat.');
    await say('Sigrun','Sie liegen im Irrmoor. Unsere letzte Schlacht war dort, bevor es ein Moor wurde. Man sagt, ihre Knochen wandern nachts.');
    await say('Sigrun','Ich will das zweite Feuer für sie anzünden. Dort, wo sie gefallen sind. Am Westrand. Hilfst du mir?');await K('Zeig mir den Weg.')},
@@ -334,7 +334,7 @@ const PQ={
    await say('Schwester Agnes','Ivette, nimm das. Ein Stab aus unserer alten Sternwarte. Unter seinem Licht sieht man den echten Himmel.');
    await gainGear('himmelsstab','Erhalten');
    await say('Ivette','Gemalte Sterne brauche ich nicht mehr.')}},
- morla:{t:'Mutters Buch',map:'wald',x:22,y:12,look:'schrat',where:'Nebelwald, Lichtung im Osten',
+ morla:{t:'Mutters Buch',map:'wald',x:22,y:12,look:'dornmutter',where:'Nebelwald, Lichtung im Osten',
   start:async()=>{await say('Morla','Ritterlein. Ich muss dir was beichten. Mein Kessel ist nicht meiner.');await K('Wessen dann?');
    await say('Morla','Der meiner Mutter. Aber ihr Buch fehlt. Sie hat es im Nebelwald vergraben, unter der alten Eiche auf der östlichen Lichtung. Kurz bevor der Orden sie holte.');
    await say('Morla','Ich hab mich nie hingetraut. Dort wächst jetzt etwas. Etwas mit Dornen.');await say('Morla','Mit dir trau ich mich. Ein bisschen.')},
@@ -2158,7 +2158,11 @@ async function besMenu(){
     if(r<0||r===ids.length)return;st=r;
     const id=ids[r],pr=info(besHTML(id));
     const c=UI.querySelector('canvas.bes');if(c){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const sh=S.seal&&!bes(id).tr&&riss()<RISS_N&&!trueF(EN[id]);
-      const lk=id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[EN[id].look];fig({...lk,pose:'idle',eye:'open'},EN[id].boss?24:36,0,3,{ctx:x,hd:1,shadow:sh})}
+      const lk=id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[EN[id].look];
+      if(lk.dog){ // breite Tiere und Ungeheuer: feineres Bild, ganz hineingepasst
+        c.width=240;c.height=192;const k=gbKasten(lk),z=Math.max(1,Math.min(5,Math.floor(Math.min(232/k.w,184/k.h))));
+        fig({...lk,pose:'idle',eye:'open'},Math.round(120-(k.x+k.w/2)*z),Math.round(96-(k.y+k.h/2)*z),z,{ctx:x,hd:1,shadow:sh})}
+      else fig({...lk,pose:'idle',eye:'open'},EN[id].boss?24:36,0,3,{ctx:x,hd:1,shadow:sh})}
     await pr;
   }
 }
