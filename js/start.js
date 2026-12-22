@@ -76,6 +76,7 @@ function drawWalk(){
     }
     const sx=Math.round(e.x*T-ox+(e.wx||0)),sy=Math.round(e.y*T-oy+(e.wy||0));
     if(e.prop){ortProp(e,sx,sy);continue}
+    if(e.fire){feuerZeichnen(e,sx,sy);continue}
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
     if(e.item){const k=Math.floor(now/250)%2;g.fillStyle='#f4e8c0';g.fillRect(sx+6,sy+9,4,4);g.fillStyle='#fff';g.fillRect(sx+(k?3:11),sy+(k?5:4),1,1);g.fillRect(sx+(k?12:4),sy+(k?3:11),1,1);continue}
     if(e.spot)continue;
@@ -115,7 +116,6 @@ function drawWalk(){
       g.fillStyle='#1a1020';g.fillRect(sx+4,sy-6,9,11);g.fillStyle='#d8b860';g.fillRect(sx+5,sy-5,7,9);g.fillStyle='#b89840';g.fillRect(sx+5,sy+1,7,1);g.fillRect(sx+6,sy-3,1,7);
       g.fillStyle='#2a2020';g.fillRect(sx+6,sy-3,1,1);g.fillRect(sx+9,sy-3,1,1);g.fillRect(sx+7,sy,3,1);continue}
     if(e.chest){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+5,12,10);g.fillStyle='#8a5a2a';g.fillRect(sx+3,sy+6,10,8);g.fillStyle='#e0a92c';g.fillRect(sx+3,sy+9,10,1);g.fillRect(sx+7,sy+8,2,3);continue}
-    if(e.fire){const k=Math.floor(now/120)%3;g.fillStyle='#5b3a22';g.fillRect(sx+3,sy+12,10,2);g.fillStyle='#ff8a2a';g.fillRect(sx+5,sy+6+k,6,6-k);g.fillStyle='#ffe07a';g.fillRect(sx+7,sy+9,2,3);continue}
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];
     // Figuren drehen sich zu Kael, wenn er nah ist
     const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog&&!e.geh;

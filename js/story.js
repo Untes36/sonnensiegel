@@ -579,10 +579,15 @@ async function bossStein(){
   if(has('brann'))await Br('Das war mal ein echtes Monster. Fühlt sich gut an, oder?');
 }
 async function campfire(){
-  const out=OUTDOOR.has(S.map)&&!IMMER_NACHT.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Weitergehen');
-  const r=await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts);
-  if(r<0||r===opts.length-1)return;
-  if(r===1){const c=(S.clk||0)%DAYN,base=(S.clk||0)-c;S.clk=isNight()?base+DAYN:base+245}
+  const out=OUTDOOR.has(S.map)&&!IMMER_NACHT.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Reisen','Weitergehen');
+  let wahl;
+  while(true){
+    wahl=opts[await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts)];
+    if(!wahl||wahl==='Weitergehen')return;
+    if(wahl!=='Reisen')break;
+    if(await travelMenu())return;// abgebrochen oder hier nicht möglich: zurück ans Feuer
+  }
+  if(wahl!==opts[0]){const c=(S.clk||0)%DAYN,base=(S.clk||0)-c;S.clk=isNight()?base+DAYN:base+245}
   await fadeTo(1,400);healAll();const ok=save();await sleep(400);await fadeTo(0,400);
   // Kurze, deutliche Bestätigung; auf Wunsch zusätzlich in einen festen Platz (der automatische wird beim nächsten Gebietswechsel überschrieben)
   if(ok){sfx('ok');toast('✓ Spielstand gespeichert')}
