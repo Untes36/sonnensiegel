@@ -88,24 +88,4 @@ LS_LEBEN.hoehle=(ox,oy)=>{for(const[x,y,n]of FH_KRISTALL){const a=x-ox-14,b=y-oy
   for(let i=0;i<20;i++){const k=(now/11000+i*.137)%1,x=lx-24*(1-k)+Math.sin(now/1700+i*2.3)*(12+k*24),y=ly-104+k*100;g.globalAlpha=.75*Math.sin(k*Math.PI);g.fillStyle=i%4?'#fff0c0':'#ffffff';g.fillRect(Math.round(x),Math.round(y),1,1)}
   for(let i=0;i<9;i++){const k=(now/5200+i*.173)%1;g.globalAlpha=.8*Math.sin(k*Math.PI);g.fillStyle=f[2];g.fillRect(Math.round(100+(i*37)%58-ox+Math.sin(now/900+i)*3),Math.round(108-k*26-oy),1,1)}
   g.globalAlpha=1}}
-
-/* ---------- Kampf in der Höhle ---------- */
-MAPS.hoehle.bg='urhoehle';BBG.urhoehle=['#0e1024','#434868','#535770','#2c2f46'];
-BG_MEHR.urhoehle=({R,grad,ell,layer,ground,ctx})=>{
-  const r=(a,b)=>lsRnd(a,b,451);
-  grad(0,84,['#14162a','#2a2e4c','#363a5c']);
-  // Rückwand aus runden Felslagen
-  for(let y=0;y<82;y+=2)for(let x=0;x<320;x+=2){const n=lsRausch(x,y*1.8,26,452)*.7+lsRausch(x,y*2,8,453)*.3;R(x,y,2,2,n<.36?'#22253c':n<.5?'#30344f':n<.66?'#3c4162':'#4a5076')}
-  // Malerei quer über die Wand, doppelt so groß
-  const t=ctx();t.save();t.translate(26,30);t.scale(1.25,1.9);fhMalerei((x,y,w,h,c)=>{t.fillStyle=c;t.globalAlpha=.8;t.fillRect(x,y,w,h)},0,0);t.restore();
-  R(0,80,320,4,'#1a1c30');
-  ground(83,['#535770','#474a62','#62678a','#393c54']);
-  ell(170,142,122,20,'#3a3e58');ell(170,141,118,18,'#767c9a');ell(170,142,108,15,'#5a5f7a');
-  for(let i=0;i<150;i++){const a=r(i,1)*6.28,d=Math.sqrt(r(i,2)),x=170+Math.cos(a)*d*100,y=142+Math.sin(a)*d*13;R(x|0,y|0,3,1,i%3?'#4e8a5c':'#6aa870');if(i%12===0){R(x|0,(y|0)-3,1,3,'#3f7a4c');R((x|0)-1,(y|0)-4,3,1,'#f4f0e0');R(x|0,(y|0)-5,1,3,'#f4f0e0')}}
-  // Wurzeln und Tropfsteine von der Decke
-  for(const[x,l,d,s]of[[8,86,10,1],[24,60,6,2],[44,34,4,3],[300,90,10,4],[284,58,6,5],[262,32,4,6],[150,20,4,7],[180,24,4,8]])fhWurzel(R,x,-4,x<160?.12:-.12,1,l,d,s+20);
-  for(const[x,h]of[[70,22],[98,14],[124,26],[206,20],[232,28],[250,13]])for(let j=0;j<h;j++){const w=Math.max(1,Math.round((h-j)*.3));R(x-w-1,j,w*2+2,1,'#0e0f1c');R(x-w,j,w*2,1,'#30344f');R(x-w,j,w,1,'#565d88')}
-  // Kristalle: ihre Farbe hängt am Siegel, darum eine eigene Schicht je Zustand
-  for(const mit of[true,false])layer({nur:()=>!!S.seal===mit},()=>{const c=ctx(),k0=S.seal;S.seal=mit;c.imageSmoothingEnabled=false;
-    for(const[x,y,n,z]of[[34,90,3,2],[66,88,2,1],[290,92,3,2],[258,88,2,1],[312,110,2,2],[8,118,2,2],[142,84,1,1],[200,84,1,1]]){const q=26*z,G=fhSchein(fhFarbe()[4],42);c.drawImage(G,x-q,y-10*z-q,q*2,q*2);c.drawImage(fhKristall(n),x-14*z,y-29*z,28*z,30*z)}S.seal=k0});
-  layer({pulse:[.55,1],ps:5600},()=>{const c=ctx();for(const[a,b,k]of[[26,96,.12],[14,60,.1],[6,30,.08]]){const G=c.createLinearGradient(0,0,0,160);G.addColorStop(0,`rgba(255,244,206,${k*1.4})`);G.addColorStop(1,'rgba(255,238,190,0)');c.fillStyle=G;c.beginPath();c.moveTo(150-a,0);c.lineTo(150+a,0);c.lineTo(178+b,160);c.lineTo(178-b,160);c.fill()}})};
+// Der Kampfhintergrund (urhoehle) steht in js/kampforte.js
