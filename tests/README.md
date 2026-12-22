@@ -72,3 +72,5 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Techniken
 
 `node techniken-test.mjs` führt alle Techniken aller Helden aus (rund vier Minuten): in zwei Sprachen und Tempi, gegen eine Gruppe, einen Boss und mit tödlichem Treffer, dazu ein alter Spielstand. Eine neue Technik braucht einen Eintrag in `TK` (js/techniken.js), sonst meldet der Test sie.
+
+`node schmiede-test.mjs` zieht jeder Figur jedes Stück an, das sie tragen darf (rund eine Minute): Kampf, Karte und Porträt, dazu Laden, alter Spielstand und ein Kampf in zwei Sprachen. Eine neue Waffe braucht eine Zeichnung in `SW_BILD` oder eine Grundform aus `SW_ART` (js/schmiede.js).

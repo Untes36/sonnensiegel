@@ -343,7 +343,9 @@ HELD.kampf=function(o,P,pose,fr,sw){
   if(kap&&!HA.hut){const q=(o.nf?heTuch:heRamp)(hv.c);M.s([[6.6,4,1.1],[9,.6,1.9],[13.4,-1,2.4],[17,2,2.6],[17.8,7.4,2.4],[16.4,12,2]],q,{rand:1,h:.56,glanz:[.3,.14,.18]});M.s([[17,4,1.6],[20,6.4+w*.4,1.2],[21.4,9.4+w*.6,.5]],q,{rand:1,h:.5});M.s([[7,5,.6],[10,3.2,.6],[13.6,4.4,.6],[14.6,8,.6],[13.8,12,.6]],q[1])}
   if(HA.kopf)HA.kopf(M,HC);
   M.leeren();
-  if(hv&&!wh&&!kap&&!HA.hut)heHut(P,hv,UX,UY);
+  if(hv&&kap&&!HA.hut)smOhren(M,hv);
+  if(hv&&!wh&&!kap&&!HA.hut&&!smKopf(M,hv,o))heHut(P,hv,UX,UY);
+  M.leeren();
   /* Schulter, vorderer Arm, Waffe */
   const schulter=()=>{
     if(plate){M.k(13,15.4,3.8,3.2,r,{rand:1,h:.62});M.ln(10,17,16,17.4,ar.trim);M.p(11,13,'#ffffff',2,1);M.p(13,15,r[1]);M.p(10,15,r[5])}
@@ -389,7 +391,7 @@ HELD.wolf=function(o,A0,P,pose,fr,sw){
     if(hinten)M.s([[hx,20+y,3],[kx+1.4,24.6+y*.5,1.9],[kx+2.2,27.4+y*.2,1.2],[px+.8,30,1.2]],q,{rand:vorn?1:0,h:.54,tx:fell});
     else M.s([[hx,20+y,2.3],[kx,25.4+y*.4,1.6],[px+.6,30,1.3]],q,{rand:vorn?1:0,h:.56});
     M.k(px,30.6,2.2,1.2,q,{h:.62});M.p(px-2,31,'#d8d4e8');M.p(px,31,'#d8d4e8');
-    if(wv){const c=heRamp(wv.c||'#b8bcc8');M.s([[(kx+px)/2-.7,27,.9],[(kx+px)/2+1.8,27.4,.9]],c,{h:.62});M.p(px-3,31,c[6]);M.p(px-1,31,c[6]);M.p(px+1,31,c[5])}};
+    if(wv){const c=heRamp(wv.c||'#b8bcc8');M.s([[(kx+px)/2-.7,27,.9],[(kx+px)/2+1.8,27.4,.9]],c,{h:.62});for(const e of[-3,-1,1]){M.p(px+e,30,c[4]);M.p(px+e-1,31,c[6],2,1)}if(wv.glow)M.p((kx+px)/2,27,wv.glow)}};
   const G=lauf?(g?[[19,22,24],[9,5,2]]:[[18,16,13],[9,11,13]]):[[19.4,20.4,20],[9.6,10,9.4]],V=lauf?(g?[[17.4,20,22],[7,3,0]]:[[17,14.4,11],[7,9,11]]):[[17,17.4,16.6],[6.6,6.6,5.4]];
   bein(G[0][0],G[0][1],G[0][2],d,1);bein(G[1][0],G[1][1],G[1][2],d,0);
   // Rumpf: tiefe Brust, schlanke Flanke
@@ -402,6 +404,7 @@ HELD.wolf=function(o,A0,P,pose,fr,sw){
     for(const[x,q]of[[18.4,2.8],[15,3.2],[11.4,3.6]]){M.k(x,15.8+y,q,2.8,ac,{rand:1,h:.64});M.ln(x-q+1,18+y,x+q-1,18+y,tr[3]);M.p(x-1,14+y,ac[6])}
     M.ln(14,18+y,14.6,22.6+y,'#4a2e1c');M.p(14,20+y,tr[5]);
     if(ar.mond)for(const x of[11,15,18]){M.p(x,11+y,tr[5],1,2);M.p(x+1,12+y,tr[3],1,2)}
+    if(SM_NOX[ar.k])SM_NOX[ar.k](M,y,ar);
     if(ar.blatt)for(const x of[10,13.4,16.8]){const l=heRamp('#4a8a3a');M.s([[x+2,14+y,.9],[x+.4,12.4+y,1.1],[x-1.4,12+y,.5]],l,{rand:1,h:.6});M.p(x,12+y,'#a8e07a')}
   }
   // Kopf: beim Angriff vorn, beim Heulen im Nacken
@@ -423,6 +426,7 @@ HELD.wolf=function(o,A0,P,pose,fr,sw){
   // Auge mit hellem Brauenfleck
   M.p(4,9,b[4],2,1);if(zu)M.ln(4,11,6,11,'#05040a');else{M.p(4,10,'#05040a',3,1);M.p(3,11,'#05040a');M.p(4,11,'#ffb428',2,1);M.p(6,11,'#05040a');M.p(4,11,'#ffe48a');M.p(5,12,'#05040a')}
   if(hv){const c=heRamp(hv.c||'#b8bcc8');M.v([[2.4,7.6],[6.4,6],[9.6,8],[6,9.6],[3,9.6]],c,{rand:1,h:.66});M.s([[1.4,10.6,.8],[-.6,12,.6]],c,{h:.62});M.ln(3,9,8,9,tr[4]);M.p(5,7,'#ffe07a');
+    if(SM_STIRN[hv.k])SM_STIRN[hv.k](M);
     if(hv.mond){const m=hv.mond;M.p(3,3,m,1,3);M.p(4,5,m,2,2);M.p(6,5,m);M.p(8,2,m,1,3);M.p(7,4,m,1,2)}
     if(hv.geweih){const q=heRamp(hv.geweih);M.s([[5,7,.7],[4,3,.8],[2,.4,.5]],q,{rand:1});M.s([[4,3.4,.6],[1.4,3,.5]],q);M.s([[8.4,7,.7],[10,3,.8],[11,-.6,.5]],q,{rand:1});M.s([[10,3.4,.6],[12.6,2,.5]],q)}}
   M.leeren();return P;
