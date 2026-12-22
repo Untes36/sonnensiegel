@@ -2108,7 +2108,7 @@ function sealBox(){
   if(!S)return null;const st=SEAL_STATE(),n=Math.min(riss(),RISS_N);
   const t=st===2?gT('Gebrochen'):st===1?gT(`Risse ${n}/${RISS_N}`):gT('Unversehrt');
   const rf=Object.keys(RUF).map(k=>`<i title="${esc(gT(RUF[k][1]))}"><img class="sym" src="${symURL(RUF[k][0])}" alt="">${ruf(k)}</i>`).join('');
-  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}<em class="ruf">${rf}</em><small class="bund">${esc(bundZeile(S))}</small></span>`);
+  const d=el('sealm',`<canvas width="32" height="32"></canvas><span><b>${esc(gT('Sonnensiegel'))}</b>${esc(t)}<em class="ruf">${rf}</em><small class="bund">${esc(bundZeile(S))}</small></span><span class="sgo"><b>${S.gold} ${esc(gT('Gold'))}</b><small>${fmtPT(S.pt)}</small></span>`);
   sealIcon(d.querySelector('canvas'),n,st);return d;
 }
 function goalBox(){
@@ -2118,12 +2118,13 @@ function goalBox(){
   return el('goalm',`<b>${esc(gT('Nächstes Ziel'))}</b><span>${esc(t)}</span>`);
 }
 async function mainMenu(){
+  let st=0;
   while(true){
     if(S.rb||S.tt){toast('In einer Erinnerung gibt es kein Menü');return}
     const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
-    const gb=goalBox();const sb=sealBox();
-    const r=await menu(L.map(l=>({l})),{cls:'side',title:`${S.gold} Gold · ${fmtPT(S.pt)}`});
-    if(gb)gb.remove();if(sb)sb.remove();
+    const d=menueRahmen();
+    const r=await menu(L.map(l=>({l,ic:miURL(l)})),{host:d,start:st});
+    d.remove();if(r>=0)st=r;
     const k=L[r];
     if(r<0||k==='Schließen')return;
     if(k==='Ziele')await info(goalHTML());
@@ -2244,7 +2245,7 @@ function diffTxt(m,trial){
 }
 function drawPrev(c,m){
   const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
-  x.fillStyle='#1d1440';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2a1d55';x.fillRect(0,c.height-14,c.width,14);
+  x.fillStyle='#16246e';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22358f';x.fillRect(0,c.height-14,c.width,14);
   fig({...lookOf(m),pose:'idle',eye:'open'},c.width-72-20,c.height-32*3-5,3,{ctx:x,hd:1});
 }
 async function equipMember(m){

@@ -239,7 +239,7 @@ function fxSheen(x,y){
 function fxEmbers(ms=1200){
   eff(ms,k=>{const a=Math.sin(k*Math.PI);g.save();g.fillStyle=`rgba(80,20,10,${a*.25})`;g.fillRect(0,0,W,H);for(let i=0;i<24;i++){const x=(i*37+k*60)%200,y=((i*53)%150)+k*60-30;g.globalAlpha=a*(i%3?.9:.5);g.fillStyle=i%2?'#ffb060':'#ff6a2a';g.fillRect(Math.round(x),Math.round(y),i%4?1:2,i%4?1:2)}g.restore()});
 }
-function fx(x,y,txt,col,big){B.fx.push({x,y,txt:tr(String(txt)),col,t:T0(),big})}
+function fx(x,y,txt,col,big){txt=tr(String(txt));const f={x,y,txt,col,t:T0(),big,px:zZahl(txt)?big?18:13:12};zPlatz(f);B.fx.push(f)}
 function knock(t,dist){anim(80,k=>t.kx=dist*k,EASE.o).then(()=>anim(220,k=>t.kx=dist*(1-k)))}
 function hurt(t,dmg,isEnemy,o={}){
   if(!B)return;
@@ -276,7 +276,7 @@ function addSt(t,k,n,isEnemy){
 function stVis(u,cx,ty){
   if(u.buf&&u.hp>0&&Math.random()<.22){const b=u.buf,col=b.atk?'#ff9a6a':b.def?'#9ad0ff':b.quell?'#9fff9f':'#b0a0c0';B.parts.push({x:cx+rnd(-8,8),y:ty+rnd(8,26),vx:0,vy:b.schwach?14:-22,g:0,t0:T0(),life:600,col,sz:1})}
   if(!u.sts||u.hp<=0)return;const tt=now/1000;
-  if(u.sts.schlaf){g.font='bold 8px "Pixelify Sans",monospace';g.fillStyle='#cfe0ff';for(let i=0;i<2;i++){const k=(tt*.7+i*.5)%1;g.globalAlpha=1-k;g.fillText('z',Math.round(cx+4+k*8),Math.round(ty-k*10))}g.globalAlpha=1}
+  if(u.sts.schlaf){for(let i=0;i<2;i++){const k=(tt*.7+i*.5)%1;Z.globalAlpha=1-k;zText('z',cx+6+k*8,ty-k*10,10,'#cfe0ff')}Z.globalAlpha=1}
   if(u.sts.fessel)for(let i=0;i<4;i++){const y=ty+(u.s||1)*(12+i*5),b=(u.s||1)*7;g.fillStyle=i%2?'#5a8a3a':'#6a4a2a';g.fillRect(Math.round(cx-b),Math.round(y+(i%2)),Math.round(b*2),2);g.fillStyle='#a8e07a';g.fillRect(Math.round(cx-b+3+i*4),Math.round(y-1),1,2)}
   if(u.sts.gift&&Math.random()<.18)B.parts.push({x:cx+rnd(-6,6),y:ty+rnd(6,22),vx:0,vy:-18,g:0,t0:T0(),life:700,col:pick(['#7ad04a','#b0ff7a','#4a9a2a']),sz:1});
   if(u.sts.blind){g.fillStyle='#4a3a5a';for(let i=0;i<3;i++){const a=tt*4+i*2.1;g.fillRect(Math.round(cx+Math.cos(a)*7),Math.round(ty-2+Math.sin(a)*2),2,2)}}
@@ -880,14 +880,13 @@ function drawBossBars(){
   const h=Math.round(30*B.lbk);g.fillStyle='#000';g.fillRect(0,0,W,h);g.fillRect(0,180-h,W,H-180+h);
   const n=B.bname;if(!n)return;
   const k=Math.min(1,(now-n.t0)/450),e=1-(1-k)**3,a=1-(n.out||0);
-  g.save();g.globalAlpha=a;g.textBaseline='middle';g.lineJoin='round';
+  g.save();g.globalAlpha=Z.globalAlpha=a;
   // Ort oben rechts, klein
-  g.font='bold 8px "Pixelify Sans",monospace';g.textAlign='right';g.fillStyle='#b8a8d8';g.fillText(n.loc,W-10+Math.round((1-e)*40),h/2+1);
+  zText(n.loc,W-10+(1-e)*40,h/2+1,9,'#c8bce8',{titel:1,al:'right',bl:'middle',rand:0});
   // Name unten links, gleitet herein, goldene Linie darunter
   const x=12-Math.round((1-e)*120),y=180-h/2-2;
-  g.font='bold 15px "Pixelify Sans",monospace';g.textAlign='left';
-  g.lineWidth=3;g.strokeStyle='#2a1806';g.strokeText(n.n,x,y);g.fillStyle='#ffe07a';g.fillText(n.n,x,y);
-  const tw=Math.round(g.measureText(n.n).width*e);g.fillStyle='#e8bf5a';g.fillRect(x,y+9,tw+20,1);g.fillStyle='#fff6c0';g.fillRect(x+tw+18,y+8,3,3);
+  zText(n.n,x,y,15,'#ffe07a',{titel:1,al:'left',bl:'middle',rand:3,rc:'#2a1806'});
+  const tw=Math.round(Z.measureText(n.n).width*e);Z.globalAlpha=1;g.fillStyle='#e8bf5a';g.fillRect(x,y+9,tw+20,1);g.fillStyle='#fff6c0';g.fillRect(x+tw+18,y+8,3,3);
   g.restore();
 }
 function endBattleUI(){if(!B)return;if(B.autoEl)B.autoEl.remove();if(B.spdEl)B.spdEl.remove();B.enEl.parentNode.remove();B.msgEl.remove();B=null}

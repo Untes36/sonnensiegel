@@ -405,20 +405,7 @@ function drawBattle(){
   g.restore();
   if(B.flashAll>now){g.fillStyle='rgba(255,245,200,.35)';g.fillRect(0,0,W,H)}
   drawBossBars();
-  g.textAlign='center';g.lineJoin='round';
-  B.fx=B.fx.filter(f=>now-f.t<1050);
-  for(const f of B.fx){
-    const k=Math.max(0,(now-f.t)/1050);
-    const dy=k<.18?-k/.18*16:k<.36?-16+(k-.18)/.18*12:k<.46?-4-Math.sin((k-.36)/.1*Math.PI)*4:-4-(k-.46)*8;
-    const sz=(f.big?15:11)*(k<.12?1+(.12-k)*4:1);
-    g.font=`bold ${Math.round(sz)}px "Pixelify Sans",monospace`;
-    g.globalAlpha=k>.75?1-(k-.75)/.25:1;g.lineWidth=3;g.strokeStyle='#000000';
-    {const cw=sz*.62,n=f.txt.length;g.textAlign='center';
-     for(let j=0;j<n;j++){const kk=Math.max(0,(now-f.t-j*45)/1050),dj=kk<.18?-kk/.18*16:kk<.36?-16+(kk-.18)/.18*12:kk<.46?-4-Math.sin((kk-.36)/.1*Math.PI)*4:-4-(kk-.46)*8;
-       const cx=f.x+(j-(n-1)/2)*cw,cy=f.y+(kk>0?dj:0);g.strokeText(f.txt[j],cx,cy);g.fillStyle=f.col;g.fillText(f.txt[j],cx,cy)}}
-    if(f.big&&k<.5){g.font='bold 8px "Pixelify Sans",monospace';g.strokeText(tr('KRITISCH'),f.x,f.y+dy-13);g.fillStyle='#ffe07a';g.fillText(tr('KRITISCH'),f.x,f.y+dy-13)}
-    g.globalAlpha=1;
-  }
+  zahlenZeichnen();
 }
 // Titelbild: Morgengrauen über den Grenzlanden. Das Siegel geht wie eine Sonne auf,
 // Kael steht links auf dem Felsen, rechts warten die "Schatten". Manchmal flackert das
@@ -433,16 +420,16 @@ function drawTitle(){
   // Sterne, die langsam blinken
   for(let i=0;i<70;i++){const x=(i*71+13)%W,y=(i*43+7)%110,a=((i*37%10)/12)*(.55+.45*Math.sin(t*1.3+i*1.7));g.fillStyle=`rgba(255,240,210,${Math.max(0,a)*(1-y/130)})`;g.fillRect(x,y,1,1);if(i%17===0&&a>.5){g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3)}}
   // Das Siegel als aufgehende Sonne hinter dem Schriftzug
-  const cx=160,cy=50;
+  const cx=160,cy=40;
   const halo=g.createRadialGradient(cx,cy,10,cx,cy,120);halo.addColorStop(0,'rgba(255,220,140,.45)');halo.addColorStop(.35,'rgba(232,150,90,.18)');halo.addColorStop(1,'rgba(232,150,90,0)');
   g.fillStyle=halo;g.fillRect(0,0,W,H);
   g.save();g.translate(cx,cy);
-  g.rotate(t/7);g.fillStyle='rgba(232,191,90,.55)';for(let i=0;i<16;i++){g.rotate(Math.PI/8);g.fillRect(-1,-62,2,(i%2?10:18))}
-  g.rotate(-t/7*2.6);g.fillStyle='#e8bf5a';for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.fillRect(-2,-46,4,12)}
+  g.rotate(t/7);g.fillStyle='rgba(232,191,90,.55)';for(let i=0;i<16;i++){g.rotate(Math.PI/8);g.fillRect(-1,-54,2,(i%2?8:14))}
+  g.rotate(-t/7*2.6);g.fillStyle='#e8bf5a';for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.fillRect(-2,-41,4,10)}
   g.restore();
   g.globalAlpha=.8;
   g.fillStyle='#8a5a1c';g.beginPath();g.arc(cx,cy,29,0,7);g.fill();
-  const sd=g.createRadialGradient(cx,cy-6,2,cx,cy,28);sd.addColorStop(0,'#ffe9a8');sd.addColorStop(.6,'#d89a40');sd.addColorStop(1,'#a8682a');
+  const sd=g.createRadialGradient(cx,cy-6,2,cx,cy,28);sd.addColorStop(0,'#c8743a');sd.addColorStop(.6,'#a04c30');sd.addColorStop(1,'#7a3428');
   g.fillStyle=sd;g.beginPath();g.arc(cx,cy,27,0,7);g.fill();
   g.strokeStyle='#8a5a1c';g.lineWidth=2;g.beginPath();g.arc(cx,cy,20,0,7);g.stroke();
   g.globalAlpha=1;
@@ -478,7 +465,7 @@ function drawTitle(){
 }
 function draw(){
   g.imageSmoothingEnabled=false;
-  g.fillStyle='#000';g.fillRect(0,0,W,H);
+  g.fillStyle='#000';g.fillRect(0,0,W,H);zStart();rahmenTick();
   if(mode!=='walk')goalOff();
   if(mode==='walk'&&S)drawWalk();
   else if(mode==='battle'&&B){drawBattle();if(B.rev){const gr=g.createRadialGradient(W/2,H/2,40,W/2,H/2,220);gr.addColorStop(0,'rgba(255,236,190,0)');gr.addColorStop(1,'rgba(255,220,150,.22)');g.fillStyle=gr;g.fillRect(0,0,W,H)}}
@@ -493,6 +480,7 @@ function draw(){
     for(let i=0;i<n;i++){const a=i*Math.PI*2/n+rot;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R_,a,a+Math.PI*2/n*Math.min(1,k*1.15));g.closePath();g.fill()}
     if(k>.55){g.fillStyle=`rgba(0,0,0,${(k-.55)/.45})`;g.fillRect(0,0,W,H)}
   }
+  zEnde();
 }
 let SW=null;
 function swirl(ms){SW={t0:performance.now(),ms};return sleep(ms+30).then(()=>{fade=1;SW=null})}
