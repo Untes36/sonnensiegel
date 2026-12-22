@@ -197,7 +197,7 @@ HELD.haar={
 
 /* ---------- Kampffigur ---------- */
 function heGesicht(M,o,pose,es){
-  const s=heHaut(o.skin),HA=HELD.haar[heId(o)],fem=HA.fem,K='#24121e',hd=heRamp(o.hair)[1],br=o.pid==='brann';
+  const s=heHaut(o.skin),HA=HELD.haar[heId(o)],fem=HA.fem,K=HA.ruest?'#4a1c1c':'#24121e',hd=heRamp(o.hair)[1],br=o.pid==='brann';
   // Schädel mit Stupsnase, Kinn leicht vorgezogen
   const Z=[[3,6,15],[4,5,15],[5,5,15],[6,5,15],[7,5,15],[8,5,15],[9,4,15],[10,5,14],[11,5,13],[12,fem?6:5,12],[13,fem?8:7,fem?10:11]];
   for(const[y,a,b]of Z)for(let x=a;x<=b;x++){let k=.56-(x-9)*.035-(y>10?(y-10)*.06:0);if(x===a)k+=.08;if(y===5)k-=.12;if(y<5)k-=.16;M.p(x,y,heTon(s,k))}
@@ -211,8 +211,8 @@ function heGesicht(M,o,pose,es){
   else if(es==='hurt'){M.p(6,7,K);M.p(9,8,K,2,1);M.p(11,7,K);M.p(10,7,s[2])}
   else if(es==='happy'){M.p(6,7,K);M.p(9,8,K);M.p(10,7,K);M.p(11,8,K)}
   else{const f=es==='focus';
-    M.p(6,6,K);M.p(9,6,K,2,1);M.p(11,fem?6:7,K);if(fem)M.p(12,5,K);
-    if(!f){M.p(6,7,'IRI');M.p(6,8,'EYE');M.p(9,7,'HL');M.p(10,7,'IRI');M.p(9,8,'IRI');M.p(10,8,'EYE')}
+    M.p(6,6,K);M.p(9,6,K,2,1);M.p(11,fem?6:7,K);if(fem&&!HA.ruest)M.p(12,5,K);
+    if(!f){M.p(6,7,'IRI');M.p(6,8,'EYE');M.p(9,7,'HL');M.p(10,7,'IRI');M.p(9,8,HA.ruest?'#9ae8ee':'IRI');M.p(10,8,'EYE')}
     else{M.p(6,7,'IRI');M.p(9,7,K,2,1);M.p(9,8,'IRI');M.p(10,8,'EYE')}
     if(!f&&!br)M.p(11,8,'#f4ece8')}
   // Brauen
@@ -519,7 +519,7 @@ function heKarteWolf(o){
    Haare: hinten = hinter Hals und Schultern, vorn = über dem Gesicht. Gesicht x 18..46, Augen etwa Zeile 28 */
 const HE_AUGE={ // innerer Augenwinkel links; K Wimper, k Lidfalte, W Augapfel, w Schatten darauf, D/I/L Iris, P Pupille, l unteres Lid
   weich:['...KKKKK..','.KKKKKKKKK','KKDDDDDKKK','.WDPPDDWK.','.WDPPIIW..','..WIILLw..','...kllk...'],
-  gross:['...KKKKKK.','.KKKKKKKKK','KKWDDDDDKK','K.WDPPDDWK','..WDPPIDWK','..WIPPIIw.','..wILLLIw.','...wLLLw..','....KKK...'],
+  fein:['....kkkk..','..KKKKKKK.','.KKRRRRKKK','.WRDPPDRWK','.WRIPPIRw.','..RJIIJw..','..wRJLRw..','...luuul..'], // R Rand der Iris, J heller Ring, u zarte untere Wimpern
   klar: ['.KKKKKKKK.','KKDDDDDKKK','.WDPPDDWK.','.WIPPIIw..','..WILLw...','...kkkk...'],
   klein:['KKKKKKKK..','.KDDDDKKK.','.wIPPIwK..','.wILLIw...','..kkkk....'],
   rund:  ['..KKKKK...','.KKKKKKKK.','KKDDDDDKK.','.WDPPDDWK.','.WDPPIIW..','.WIPPILW..','..WILLw...','...lll....'],
@@ -670,16 +670,16 @@ HELD.port=function(o,ex,talk,blink){
   if(HG.stoppel)for(let y=38;y<=46;y++)for(let x=18;x<46;x++)if((x+y)%2===0&&Math.abs(x-cx)<hw(y)-1&&(y>42||Math.abs(x-cx)>8))P(x,y,gbMix(G[y][x]||o.skin,'#6a6470',.26));
   /* Augen */
   const tpl=HE_AUGE[HG.auge],ir=o.seal&&!HG.augfest?'#d08a18':F.iris,K=heHell(o.hair)>.6?'#3a1c1c':'#1e101c',H=tpl.length,lw=H-(HG.auge==='klein'||HG.auge==='klar'?1:2)-1;
-  const C={K,k:s[1],l:s[1],W:'#fbf6f4',w:'#d0c4d4',D:gbMix(ir,'#0c0818',.55),I:ir,L:gbMix(ir,'#fff8d8',.42),P:o.seal&&!HG.augfest?'#4a2004':HG.augfest?'#0c3a5c':'#0c0814'};
-  const wt=HG.auge==='gross'||HG.auge==='weich'||HG.auge==='rund'||HG.auge==='schmal'?2:1; // so viele Zeilen gehören zum oberen Lid
+  const C={K,k:s[1],l:s[1],W:'#fbf6f4',w:'#d0c4d4',D:gbMix(ir,'#0c0818',.55),I:ir,L:gbMix(ir,'#fff8d8',HG.auge==='fein'?.62:.42),R:gbMix(ir,'#0c1838',.6),u:gbMix(K,o.skin,.36),J:gbMix(ir,'#e8fff8',.3),P:o.seal&&!HG.augfest?'#4a2004':HG.augfest?'#0c3a5c':'#0c0814'};
+  const wt=HG.auge==='fein'||HG.auge==='weich'||HG.auge==='rund'||HG.auge==='schmal'?2:1; // so viele Zeilen gehören zum oberen Lid
   const lid=q=>ex==='ernst'?1:ex==='wuetend'?(q<3?2:1):ex==='traurig'?(q>4?1:0):0;
   for(const e of[1,-1]){const ax=e>0?cx+3:cx-4,y0=ey-1;
     if(blink){for(let q=0;q<9;q++)P(ax+e*q,y0+H-3+(q===0||q>6?-1:0),K);for(let q=2;q<7;q++)P(ax+e*q,y0+H-2,s[2]);if(fem)P(ax+e*9,y0+H-5,K);continue}
     for(let q=0;q<10;q++){const l=lid(q),u=ex==='freundlich'?1:0;
       for(let y=wt;y<H;y++){const ch=tpl[y][q];if(ch==='.'||y<wt+l)continue;if(u&&y===H-2&&ch!=='K'){P(ax+e*q,y0+y,C.k);continue}if(u&&y===H-1)continue;P(ax+e*q,y0+y,C[ch])}
-      for(let y=0;y<wt;y++){const ch=tpl[y][q];if(ch==='K'){if(l&&y===wt-1)for(let i=1;i<=l;i++)P(ax+e*q,y0+y+i-(i<l?1:0),i<l?s[2]:K);P(ax+e*q,y0+y+l,K)}}}
+      for(let y=0;y<wt;y++){const ch=tpl[y][q];if(ch==='k'&&!l)P(ax+e*q,y0+y,C.k);if(ch==='K'){if(l&&y===wt-1)for(let i=1;i<=l;i++)P(ax+e*q,y0+y+i-(i<l?1:0),i<l?s[2]:K);P(ax+e*q,y0+y+l,K)}}}
     // Glanzlicht liegt in beiden Augen links oben
-    const gx=e>0?ax+(HG.auge==='klein'?3:3):ax-4,gy=y0+wt+1+(ex==='wuetend'?1:0);P(gx,gy,'#ffffff');if(HG.auge!=='klein'&&ex!=='wuetend'&&ex!=='ernst'){P(gx,gy-1,'#ffffff');P(gx+3,gy+1,C.L)}
+    const gx=e>0?ax+(HG.auge==='klein'?3:3):ax-4,gy=y0+wt+1+(ex==='wuetend'?1:0);P(gx,gy,'#ffffff');if(HG.auge==='fein'){if(ex!=='wuetend')P(gx+2,gy+2,C.L)}else if(HG.auge!=='klein'&&ex!=='wuetend'&&ex!=='ernst'){P(gx,gy-1,'#ffffff');P(gx+3,gy+1,C.L)}
     if(ex==='traurig'&&e<0){P(ax-2,y0+H,'#bfe8ff');P(ax-2,y0+H+1,'#7ac0f0');P(ax-2,y0+H+2,'#ffffff')}
   }
   /* Mund */

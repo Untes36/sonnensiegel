@@ -112,7 +112,7 @@ HE_KARTE.kaela={l:17,pony:1,farbe:c=>kaHaar(c).m,
     Z(3,11,'qpp....ppP');Z(2,12,'pPp......pPp');M.p(6,11,f.bahn[5],4,1)}};
 
 /* ---------- Porträt ---------- */
-HELD.gesicht.kaela={fem:1,auge:'gross',ey:28,schmal:.7,augfest:1,brauF:'#a84a1c',
+HELD.gesicht.kaela={fem:1,auge:'fein',ey:28,schmal:.7,augfest:1,brauF:'#a84a1c',
   hinten(M,f,o){const h=kaHaar(o.hair);M.k(32,22,18.6,15.4,h.o,{h:.4});
     HE_LOCKE(M,h.m,[]);const L=(pt,q,g,k,b)=>M.s(pt,q,{rand:1,h:k,bis:b,glanz:g?[g[0],g[1],.12]:null});
     // nach links weht das Haar im Wind, rechts fällt es über die Schulter
