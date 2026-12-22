@@ -362,6 +362,53 @@ AUREL_NACHT.nf='aurel';Object.assign(AUREL_NACHT.h={...AUREL_NACHT.h},{tuch:'#3a
 for(const id in NF)nfAnmelden(id);
 {const alt=rbLook;rbLook=function(){return{...alt(),nf:S.fem?'kaelakind':'kaelkind'}}}
 
+/* ---------- Rückblende: die kleine Kaela und Nox als Welpe ---------- */
+// Kaela als Kind: dasselbe Kupferhaar wie die große (kaela.js), aber nur schulterlang, dazu ein blaues Kleidchen
+Object.assign(HE_KARTE.kaelakind={l:8,pony:1,farbe:c=>kaHaar(c).m},{mehr(M,o,art){
+  const h=kaHaar(o.hair),w=o.fr?.5:0,r=heRamp(o.a.c),Z=(x,y,c)=>[...c].forEach((e,i)=>{const n={d:r[2],b:r[3],l:r[4],D:r[1],u:'#f4eef4',U:'#c8bcd0',z:'#e8b440',s:o.skin,w:'#d8d0dc',W:'#a89cb4'}[e];if(n)M.p(x+i,y,n)});
+  if(art==='seite'){
+    Z(5,15,'ubbd');Z(5,16,'lbbd');Z(5,17,'zzzz');Z(5,18,'lbbdD');Z(4,19,'lbbbdD');Z(4,20,'uUuUuU');Z(5,21,'w..W');
+    M.p(6,15,r[4],2,2);M.p(5,17,r[4],2,1);M.p(4,18,o.skin);
+    M.s([[10,9,1.6],[11.4,12.6,1.6],[13+w,15.6,.6]],h.m,{rand:1,h:.54,bis:h.s,glanz:[.4,.18,.15]});M.s([[9.4,11,1],[9.6,14,.9],[10.4+w,16.4,.5]],h.o,{h:.5,bis:h.l})}
+  else{const b=art==='rücken';
+    Z(4,15,b?'lbbbbbbd':'lbuUUubd');Z(4,16,b?'lbbbbbbd':'lbbuubbd');Z(4,17,'lzzzzzzd');Z(4,18,'slbbbbds');Z(4,19,'lblbbdbD');Z(3,20,'uUuUuUuUuU');Z(6,21,'w..W');
+    if(b)for(const x of[-3,-1,1,3])M.s([[7.5+x,9,1.2],[7.5+x*1.1,13,1.1],[7.5+x*1.2+w,16.6-Math.abs(x)*.3,.5]],h.m,{rand:2,h:.55-x*.02,bis:h.s});
+    else for(const d of[-1,1])M.s([[7.5+d*4,9,.9],[7.5+d*4.6,12.4,.9],[7.5+d*5.6+w,15.6,.5]],h.m,{rand:2,h:d<0?.6:.5,bis:h.s})}
+  // die abstehende Strähne am Scheitel hat sie schon als Kind
+  const x=art==='seite'?8:7;M.p(x,5,h.o[2]);M.p(x,4,h.o[2]);M.p(x+1,3,h.o[3],2,1)}});
+Object.assign(HELD.gesicht.kaelakind,{brauF:'#a84a1c',
+  hinten(M,f,o){const h=kaHaar(o.hair),L=(pt,q,k,b)=>M.s(pt,q,{rand:1,h:k,bis:b,glanz:[.4,.18,.12]});M.k(32,22,18.4,15.4,h.o,{h:.4});
+    L([[46,20,4.6],[50.4,31,4.4],[49.6,41,3.4],[53,49,.8]],h.o,.44,h.m);L([[18,20,4.6],[13.4,31,4.4],[12.6,41,3.4],[7,48,.8]],h.m,.52,h.l);
+    L([[17,30,2.4],[15.6,40,2.4],[12.6,51,.6]],h.o,.46,h.l);L([[47,30,2.4],[48,40,2.4],[49.4,51,.6]],h.o,.4,h.l)},
+  vorn(M,f,o){const h=kaHaar(o.hair),L=(pt,k,b=h.l,q=h.o)=>M.s(pt,q,{rand:2,h:k,bis:b,glanz:[.42,k>.55?.3:.22,.12]});
+    L([[37,8,3],[46,12,4],[49.6,21,3],[48.6,32,2],[50.6,42,.7]],.5,h.l,h.m);L([[27,8,3],[18.6,12,4],[14.4,21,3],[15,32,2],[12.6,42,.7]],.58);
+    L([[35,8,2.4],[42,13,2.8],[45.4,20,1.7],[46,27,.5]],.52);L([[34.6,8,2.4],[39.4,13.6,2.7],[41.4,20,1.6],[40.6,26,.5]],.54);
+    L([[29,8,2.4],[22.6,13,2.8],[19.2,20,1.7],[18.4,27,.5]],.6);L([[30,8,2.4],[26.4,14,2.7],[24,20.4,1.6],[22.4,26,.5]],.6);
+    L([[34,8,2.2],[36.8,14,2.5],[36.4,20.6,1.5],[35,26,.5]],.55);L([[32,7.6,2.4],[31.4,14,2.8],[30.6,21,1.7],[29.4,28,.5]],.58);
+    M.s([[32,8,1],[30.6,4.4,.9],[33.4,1.6,.7],[37.6,1.4,.5]],h.o,{rand:1,h:.46});M.s([[33,8,.9],[34,5,.7],[38.6,4,.5]],h.o,{rand:1,h:.6})}});
+// Nox als Welpe: großer Kopf, ein Schlappohr, kurze dicke Beine; schaut wie die anderen Tiere nach rechts
+LK.wolfjung.welpe=1;
+function heKarteWelpe(o){
+  const key='welpe'+JSON.stringify(o);let r=HE_KC.get(key);if(r)return r;
+  const L=[],M=heBlatt(L),f=heRamp('#332e46','#08060e','#a8a4dc'),d=heRamp('#1e1a2a','#07060c','#7a76a8'),br=heRamp('#4c4664','#14101e','#d0ccf4'),g=o.fr===1?1:o.fr===2?-1:0;
+  // buschige Rute, hochgestellt
+  M.s([[11.6,17,1.2],[14,15,1.5],[14.6+g*.5,12.4,1.1],[13.8+g,10.8,.5]],f,{h:.56});M.p(14+g*.5,12,br[4]);
+  // Beine der hinteren Seite, Leib, Beine vorn
+  M.s([[10.6,19,1.2],[10.8-g,22.4,1]],d);M.s([[6.6,19,1.2],[6.4+g,22.4,1]],d);
+  M.s([[6.6,17.4,2.5],[9.4,17.6,2.3],[11.2,18,2.1]],f,{h:.56});
+  M.s([[11.8,19,1.4],[12+g,22.2,1]],f,{rand:1,h:.56});M.s([[5.4,19,1.4],[5-g,22.2,1]],f,{rand:1,h:.6});
+  M.p(11+g,23,br[4],2,1);M.p(4-g,23,br[4],2,1);
+  // helles Brustfell, Kopf und Schnauze
+  M.s([[5,16,1.5],[4.4,18.2,1],[4.6,19.4,.5]],br,{h:.58});
+  M.v([[7,10],[9.4,10.6],[9.6,6.6]],d);M.k(5.2,12.2,3.7,3.2,f,{rand:1,h:.6});
+  M.s([[3,13.8,1.3],[1.6,14,1]],br,{h:.62});M.p(0,13,'#07060c',2,1);M.p(1,15,'#d86a80',2,1);
+  M.v([[2.4,10.4],[6.6,9.8],[4.4,5.4]],f,{rand:1,h:.64});M.p(4,8,'#7a4a60',1,2);
+  M.s([[7.6,9.6,1.1],[9.4,11,1.2],[9.4,13,.6]],d,{rand:1,h:.66});
+  if(o.eye==='blink')M.p(3,12,'#07060c',2,1);else{M.p(3,11,'#ffc030',2,2);M.p(3,12,'#2a1408');M.p(4,11,'#fff4c0')}
+  M.leeren();r=L.map(([x,y,w,h,c])=>[16-x-w,y,w,h,c]);HE_KC.set(key,r);return r;
+}
+{const alt=build;build=function(o,back){return o.welpe?heKarteWelpe(o):alt(o,back)}}
+
 /* ---------- Schattenporträt: unter dem Siegel sieht Kael nur einen Umriss mit roten Augen ---------- */
 const NF_SCHATTEN=['#120620','#1c0a2e','#28103e','#361850','#472466'];
 function nfSchattenPort(c,o,ex,talk,blink){
