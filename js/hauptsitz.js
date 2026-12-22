@@ -165,7 +165,7 @@ Object.assign(LK,{
  glashaendler:{hair:'#1c1c24',hs:'short',beard:'#1c1c24',skin:'#caa080',a:{t:'robe',c:'#3a2458',trim:'#c0a0ff'},h:{t:'hut',c:'#241840'}},
  mondwache:{hair:'#d8d8e8',hs:'short',skin:'#d8c0b0',a:{t:'platte',c:'#3a3654',tab:'#1a1028',trim:'#a890e8',mond:'#c8b8ff'},h:{t:'helm',c:'#2e2a48'},cape:'#2a1440',w:{t:'speer',c:'#c8b8ff'},legs:'#1c1828'}
 });
-Object.assign(PORT,{'Wächterin Runa':'hainwacht','Wächter Odo':'hainwart','Heilerin Iris':'hainheilerin','Steinhauer Veit':'steinhauer','Witwe Adela':'witwe','Junge Till':'rachejunge','Glashändler':'glashaendler','Mondwache':'mondwache','Bäuerin':'baeuerin','Alter Mann':'alter','Mädchen':'kind','Gefangener Siedler':'siedler','Gefangene Siedlerin':'siedlerin'});
+Object.assign(PORT,{'Wächterin Runa':'hainwacht','Wächter Odo':'hainwart','Heilerin Iris':'hainheilerin','Steinhauer Ruprecht':'steinhauer','Witwe Adela':'witwe','Junge Till':'rachejunge','Glashändler':'glashaendler','Mondwache':'mondwache','Bäuerin':'baeuerin','Alter Mann':'alter','Mädchen':'kind','Gefangener Siedler':'siedler','Gefangene Siedlerin':'siedlerin'});
 
 /* Kurze Szenen: Reihen aus [Figur, deutsch, englisch, Bedingung]. '' erzählt, 'K' ist Kael. */
 const SZ={};
@@ -194,12 +194,12 @@ szNeu({
   ['K','Ich sehe hier nur Schatten auf den Lagern.','All I see are shadows on those beds.',hsBlind],
   ['Heilerin Iris','Dann hör zu. Schatten husten nicht.','Then listen. Shadows don’t cough.',hsBlind]],
  iris2:[['Heilerin Iris','Setz dich. Ihr kommt alle hierher und tut, als hättet ihr nichts. Zeig den Arm.','Sit down. You all come in here pretending nothing’s wrong. Show me that arm.']],
- veit:[['Steinhauer Veit','Ich habe die ersten Siegel noch gekannt. Grauer Stein, faustgroß, kein Gold daran.','I knew the first seals. Gray stone, the size of a fist, no gold on them.'],
-  ['Steinhauer Veit','Man legte die Hand darauf und sah seine Toten. Nicht, um sie zu fürchten. Um ihnen gute Nacht zu sagen.','You laid your hand on one and saw your dead. Not to fear them. To wish them good night.'],
+ veit:[['Steinhauer Ruprecht','Ich habe die ersten Siegel noch gekannt. Grauer Stein, faustgroß, kein Gold daran.','I knew the first seals. Gray stone, the size of a fist, no gold on them.'],
+  ['Steinhauer Ruprecht','Man legte die Hand darauf und sah seine Toten. Nicht, um sie zu fürchten. Um ihnen gute Nacht zu sagen.','You laid your hand on one and saw your dead. Not to fear them. To wish them good night.'],
   ['K','Und der Orden hat daraus das hier gemacht.','And the Order turned them into this.'],
-  ['Steinhauer Veit','Der Orden hat sie umgedreht. Jetzt siehst du die Lebenden und hältst sie für tot.','The Order turned them around. Now you look at the living and take them for dead.']],
- veit2:[['Steinhauer Veit','Drei Steine fehlen dem Kreis. Drei Löcher im Boden. Ich fege sie jeden Morgen aus, falls einer zurückkommt.','The circle is missing three stones. Three holes in the ground. I sweep them out every morning, in case one comes back.',()=>!(S.flags.hk>=2)],
-  ['Steinhauer Veit','Hörst du? Sie summen wieder. Den Ton hat mein Vater gepfiffen, wenn er den Meißel ansetzte.','Hear that? They’re humming again. My father used to whistle that note when he set his chisel.',()=>S.flags.hk>=2]],
+  ['Steinhauer Ruprecht','Der Orden hat sie umgedreht. Jetzt siehst du die Lebenden und hältst sie für tot.','The Order turned them around. Now you look at the living and take them for dead.']],
+ veit2:[['Steinhauer Ruprecht','Drei Steine fehlen dem Kreis. Drei Löcher im Boden. Ich fege sie jeden Morgen aus, falls einer zurückkommt.','The circle is missing three stones. Three holes in the ground. I sweep them out every morning, in case one comes back.',()=>!(S.flags.hk>=2)],
+  ['Steinhauer Ruprecht','Hörst du? Sie summen wieder. Den Ton hat mein Vater gepfiffen, wenn er den Meißel ansetzte.','Hear that? They’re humming again. My father used to whistle that note when he set his chisel.',()=>S.flags.hk>=2]],
  // Flüchtlinge
  fl1:[['Schatten','...ist das {der Ritter|die Ritterin}? Der mit dem Feuer?','...is that the knight? The one with the fire?'],
   ['','Der Schatten drückt sich an die Wand. In seinen Armen hält er etwas Kleines, das leise wimmert.','The shadow presses itself against the wall. In its arms it holds something small that whimpers softly.'],
@@ -256,7 +256,7 @@ szNeu({
  siedlerBleib:[['','Kael zieht das Gitter wieder zu. Niemand ruft {ihm|ihr} nach. Das ist das Schlimmste daran.','Kael pulls the grate shut again. Nobody calls after {him|her}. That is the worst part.']]
 });
 Object.assign(I18N_D,{'Wurzelgrund':'Rootdeep','Halle unter Kessel':'Hall Beneath Kessel','Glashalle':'Glass Hall',
- 'Wächterin Runa':'Warden Runa','Wächter Odo':'Warden Odo','Heilerin Iris':'Healer Iris','Steinhauer Veit':'Veit the Stonecutter','Witwe Adela':'Widow Adela','Junge Till':'Till','Glashändler':'Glass Merchant','Mondwache':'Moon Guard','Alter Mann':'Old Man','Mädchen':'Girl','Bäuerin':'Farmer','Gefangener Siedler':'Captive Settler','Gefangene Siedlerin':'Captive Settler',
+ 'Wächterin Runa':'Warden Runa','Wächter Odo':'Warden Odo','Heilerin Iris':'Healer Iris','Steinhauer Ruprecht':'Rupert the Stonecutter','Witwe Adela':'Widow Adela','Junge Till':'Till','Glashändler':'Glass Merchant','Mondwache':'Moon Guard','Alter Mann':'Old Man','Mädchen':'Girl','Bäuerin':'Farmer','Gefangener Siedler':'Captive Settler','Gefangene Siedlerin':'Captive Settler',
  'Alles, was der Orden nicht findet. Nimm dir Zeit.':'Everything the Order can’t find. Take your time.',
  'Die Gruppe ist geheilt.':'The party has been healed.',
  'Kael steht vor den Gefangenen.':'Kael stands before the captives.','Sie freilassen':'Set them free','Das Gitter schließen':'Close the grate',

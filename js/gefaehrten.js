@@ -27,13 +27,13 @@ async function wolfCassian(){
 async function wolfRitter(){
   await say('Königlicher Ritter','Ein Wolf in Rüstung, an der Seite einer Ordensklinge. So etwas habe ich noch nicht gesehen.');
   await say('Königlicher Ritter','Bei uns tragen nur die Wolfsritter solche Tiere. Die Elite des Königs. Ein Wolf folgt einem einzigen Menschen, sein Leben lang.');
-  await say('Königlicher Ritter','Feldherr Magnus führt sie. Er hat die Zucht selbst begonnen, heißt es.');
+  await say('Königlicher Ritter','Feldherr Magnus führt sie. So große Wölfe gibt es erst, seit er sich um die Zucht kümmert.');
   if(S.flags.rbSeen||(S.rbSeen||[]).length)await K('...Der Mann im roten Mantel hatte einen Wolf an seiner Seite.');
   save();
 }
 async function wolfMagnus(){
   await Nar('Nox stellt sich vor Kael. Sein Nackenfell sträubt sich.');
-  await say('Feldherr Magnus','Der Wolf lebt noch. Ich habe ihn dir selbst aus dem Zwinger geholt, an deinem sechsten Geburtstag.');
+  await say('Feldherr Magnus','Der Wolf lebt noch. Ich habe ihn dir selbst aus dem Zwinger geholt, an deinem fünften Geburtstag.');
   await say('Feldherr Magnus','Er sollte dich lehren, was Treue ist. Wie ich sehe, hat er nur dich gelernt.');
   await No('*Grrrrr...*','wuetend');
   await Nar('Nox knurrt. Zum ersten Mal knurrt er einen Menschen an.');
@@ -301,10 +301,10 @@ Object.assign(I18N_D,{
  'Dann muss Euch jemand sehr wichtig gewesen sein.':'Then someone must have thought a great deal of you.',
  'Ein Wolf in Rüstung, an der Seite einer Ordensklinge. So etwas habe ich noch nicht gesehen.':'A wolf in armor, beside a blade of the Order. Never seen the like.',
  'Bei uns tragen nur die Wolfsritter solche Tiere. Die Elite des Königs. Ein Wolf folgt einem einzigen Menschen, sein Leben lang.':'Only the Wolf Knights keep beasts like that. The King\'s elite. A wolf follows one person, for life.',
- 'Feldherr Magnus führt sie. Er hat die Zucht selbst begonnen, heißt es.':'Lord Marshal Magnus leads them. They say he started the breeding himself.',
+ 'Feldherr Magnus führt sie. So große Wölfe gibt es erst, seit er sich um die Zucht kümmert.':'Lord Marshal Magnus leads them. The wolves have only grown this big since he took over the breeding.',
  '...Der Mann im roten Mantel hatte einen Wolf an seiner Seite.':'...The man in the red cloak had a wolf at his side.',
  'Nox stellt sich vor Kael. Sein Nackenfell sträubt sich.':'Nox steps in front of Kael. His hackles rise.',
- 'Der Wolf lebt noch. Ich habe ihn dir selbst aus dem Zwinger geholt, an deinem sechsten Geburtstag.':'The wolf still lives. I took him from the kennels for you myself, on your sixth birthday.',
+ 'Der Wolf lebt noch. Ich habe ihn dir selbst aus dem Zwinger geholt, an deinem fünften Geburtstag.':'The wolf still lives. I took him from the kennels for you myself, on your fifth birthday.',
  'Er sollte dich lehren, was Treue ist. Wie ich sehe, hat er nur dich gelernt.':'He was meant to teach you loyalty. I see he only learned you.',
  'Nox knurrt. Zum ersten Mal knurrt er einen Menschen an.':'Nox growls. For the first time, he growls at a person.',
  'Nox winselt. Er schnuppert an der Asche, wo eben noch ein Schatten stand, und legt sich flach auf den Boden.':'Nox whimpers. He sniffs the ash where a shadow stood a moment ago and lies flat on the ground.',

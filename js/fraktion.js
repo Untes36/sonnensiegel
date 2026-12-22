@@ -109,7 +109,7 @@ async function fqDeserteur(){
   await Nar('Zwischen den Binsen kauert ein junger Mann in einer verschlammten Ordensrüstung. Er zittert.');
   if(S.seal)await Nar('Das Siegel zeigt ihn als Schatten. Aber der Schatten hält die Hände über den Kopf.');
   await say('Emmerich','Bitte nicht! Ich gehe nicht zurück. Ich kann nicht.');
-  await say('Emmerich','Ich habe meinen Bruder im Siegel gesehen. In Kessel. Als Schatten. Er war Bäcker, Kael. Er hat Brot gebacken.');
+  await say('Emmerich','Ich habe meinen Bruder im Siegel gesehen. Bei den Geflohenen im Nebelwald. Als Schatten. Er war Bäcker, Kael. Er hat Brot gebacken.');
   await say('Emmerich','Ich habe auf ihn gezielt. Erst als er meinen Namen gerufen hat, habe ich verstanden. Da war es zu spät.');
   const r=await ask('Was geschieht mit Emmerich?',['Zurück nach Aurenhall bringen','Laufen lassen']);
   if(r===0){
@@ -195,6 +195,7 @@ async function fqHain(){
   await He('Wer sie sieht, kann um sie weinen. Und wer beweint wird, findet Ruhe. So war es gedacht.');
   await He('Dann hat der Orden die Steine neu geweiht. Jetzt zeigen sie nicht mehr die Toten. Sondern jeden, den der Orden tot sehen will.');
   await He('Eine Frau kam früher oft hierher. Sie hat hier gesungen. Livia hieß sie. Sie hatte deine Augen.');
+  await He('Sie war die Letzte, die noch für die Toten gesungen hat. Die Toten hatten sie gern. Zu gern. Eines Tages kam sie nicht mehr.');
   if(!f.wiegenlied){await He('Ihr Lied geht so:');await say('Mutter Hedda',LIED);f.wiegenlied=1;await K('...Das kenne ich. Ich weiß nicht, woher. Aber ich kenne es.')}
   else await K('Das Lied. Sie hat das Lied gesungen.');
   if(S.seal)await addRiss('hain');
@@ -425,7 +426,7 @@ Object.assign(I18N_D,{
  'Zwischen den Binsen kauert ein junger Mann in einer verschlammten Ordensrüstung. Er zittert.':'Among the reeds crouches a young man in muddy Order armor. He is shaking.',
  'Das Siegel zeigt ihn als Schatten. Aber der Schatten hält die Hände über den Kopf.':'The seal shows him as a shadow. But the shadow holds its hands over its head.',
  'Bitte nicht! Ich gehe nicht zurück. Ich kann nicht.':'Please, no! I’m not going back. I can’t.',
- 'Ich habe meinen Bruder im Siegel gesehen. In Kessel. Als Schatten. Er war Bäcker, Kael. Er hat Brot gebacken.':'I saw my brother through the seal. In Kessel. As a shadow. He was a baker, Kael. He baked bread.',
+ 'Ich habe meinen Bruder im Siegel gesehen. Bei den Geflohenen im Nebelwald. Als Schatten. Er war Bäcker, Kael. Er hat Brot gebacken.':'I saw my brother through the seal. Among the refugees in Mistwood. As a shadow. He was a baker, Kael. He baked bread.',
  'Ich habe auf ihn gezielt. Erst als er meinen Namen gerufen hat, habe ich verstanden. Da war es zu spät.':'I took aim at him. Only when he called my name did I understand. By then it was too late.',
  'Was geschieht mit Emmerich?':'What happens to Emmerich?','Zurück nach Aurenhall bringen':'Take him back to Aurenhall','Laufen lassen':'Let him go',
  'Dann nicht ohne Kampf. Lieber sterbe ich hier im Moor!':'Then not without a fight. I’d rather die here in the moor!',
