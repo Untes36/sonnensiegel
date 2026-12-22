@@ -4,7 +4,9 @@
 
 /* ---------- Bausteine ---------- */
 // Leuchtfarbe und dunkle Farbe für den Einschub
-const UL_FARBE={kael:['#ffe07a','#9a4a08'],lyra:['#ffb090','#8a2c3c'],ivette:['#c0d8ff','#24387c'],morla:['#c890ff','#4a1468'],brann:['#ffb060','#6a3010'],sigrun:['#bfe8ff','#1e4a68'],cassian:['#ffd060','#7a1818'],wolf:['#c8c0ff','#28225c'],serana:['#ffd84a','#3a1420'],tarek:['#dce8ff','#2c3a68']};
+const UL_FARBE={halbwolf:['#ff6a4a','#6a0c18'],kael:['#ffe07a','#9a4a08'],lyra:['#ffb090','#8a2c3c'],ivette:['#c0d8ff','#24387c'],morla:['#c890ff','#4a1468'],brann:['#ffb060','#6a3010'],sigrun:['#bfe8ff','#1e4a68'],cassian:['#ffd060','#7a1818'],wolf:['#c8c0ff','#28225c'],serana:['#ffd84a','#3a1420'],tarek:['#dce8ff','#2c3a68']};
+// In der Wolfsgestalt haben Kael und Kaela eine eigene Ultimate
+const lbId=m=>m.wolfG&&m.id==='kael'?'halbwolf':m.id;
 const UL_BODEN=86;// Höhe des Horizonts
 // Wie eff(), folgt aber dem Kampftempo. hinten=1 zeichnet hinter die Figuren.
 function ulBild(ms,draw,hinten,warten=0){if(B)B.eff.push({t0:T0()+warten*spdF(),ms:ms*spdF(),draw,h:hinten?1:0})}
@@ -54,7 +56,7 @@ function ulTruemmer(x,y,n,cols,st=1){burst(x,y,n,cols,{vmin:70*st,vmax:240*st,an
 // Leuchtende Risse im Boden, von einem Punkt aus
 function ulRisse(x,y,ms,glut,n=11,r=120){
   const Z=Array.from({length:n},(_,i)=>{const w=i/n*Math.PI*2+rnd(-.2,.2),L=[[x,y]];let R=0,a=w;const m=r*rnd(.6,1);while(R<m){R+=rnd(9,18);a+=rnd(-.22,.22);L.push([x+Math.cos(a)*R,y+Math.sin(a)*R*.36])}return L});
-  ulBild(ms,k=>{const q=Math.min(1,k*7),a=ulA(k,.02,.25);g.save();g.lineJoin='round';
+  ulBild(ms,k=>{const q=Math.min(1,k*7),a=ulA(k,.02,.25);g.save();g.beginPath();g.rect(-60,UL_BODEN,W+120,H);g.clip();g.lineJoin='round';
     for(const[c,l,al]of[['#0c0608',6,1],[glut,3,1],['#fff0b0',1,.6+.4*Math.sin(now/90)]]){g.globalAlpha=a*al;g.strokeStyle=c;for(const L of Z){const m=Math.max(2,Math.ceil(L.length*q));g.beginPath();for(let i=0;i<m;i++){g.lineWidth=l*(1-i/L.length*.7);i?g.lineTo(...L[i]):g.moveTo(...L[i])}g.stroke()}}
     g.restore()},1);
 }
@@ -113,7 +115,7 @@ function ulMitte(ens){return[ens.reduce((a,e)=>a+eF(e)[0],0)/ens.length,ens.redu
 
 /* ---------- Einschub mit Porträt ---------- */
 async function lbCut(u){
-  const[c,d2]=UL_FARBE[u.id]||UL_FARBE.kael,d=el('lbcut',`<canvas class="por" width="64" height="60"></canvas><div><small>${esc(u.n)}</small><b>${esc(tr(LB[u.id].n))}</b></div>`);
+  const[c,d2]=UL_FARBE[lbId(u)]||UL_FARBE.kael,d=el('lbcut',`<canvas class="por" width="64" height="60"></canvas><div><small>${esc(gT(u.n))}</small><b>${esc(gT(LB[lbId(u)].n))}</b></div>`);
   d.style.setProperty('--uf',c);d.style.setProperty('--ud',d2);
   drawPortrait(d.querySelector('canvas'),{o:lookOf(u)},0,'wuetend');sfx('lvl');buzzL();ulBlitz(260,c,.6);
   await sleep(1150);d.classList.add('out');setTimeout(()=>d.remove(),260);
@@ -131,13 +133,15 @@ function schattenWolf(x,y,t,s=1){const a=Math.sin(t)*3|0;g.save();g.translate(Ma
   for(const[d,c]of[[1,'#a89cff'],[0,'#1c1638']]){g.fillStyle=c;g.fillRect(0,-10-d,18,6);g.fillRect(-5,-14-d,8,6);g.fillRect(-9,-11-d,5,3);g.fillRect(-3,-17-d,2,4);g.fillRect(1,-16-d,2,3);g.fillRect(17,-13-d,7,3)}
   for(const[o,q]of[[1,a],[4,-a],[12,-a],[15,a]])g.fillRect(o+q,-5,2,5);g.fillStyle='#ffd84a';g.fillRect(-4,-13,2,1);g.restore()}
 // Riesiger Geisterwolf: Kopf im Profil nach links, das Maul öffnet sich um den Winkel m
-function ulWolfskopf(x,y,s,m,a){
+// Farben: Rand, Kopf, Ohr, Wange, Schnauze, Auge
+const UL_WOLF_NACHT=['#b8b0ff','#1c1640','#4a3f8c','#2c2460','#3a3074','#ffd84a'],UL_WOLF_GOLD=['#ffc850','#3a1810','#a85a20','#5a2814','#7a3c18','#ff4a2a'];
+function ulWolfskopf(x,y,s,m,a,F=UL_WOLF_NACHT){
   g.save();g.globalAlpha=a;g.translate(x,y);g.scale(s,s);
   const oben=[[112,-20],[86,-24],[62,-30],[52,-54],[38,-34],[16,-28],[-2,-17],[-34,-10],[-42,-4],[-40,3],[-10,5],[12,9],[70,24],[98,30],[86,16],[116,12],[92,2],[122,-6],[92,-12]],unten=[[14,6],[-8,8],[-32,9],[-35,14],[-10,20],[18,30],[60,40],[92,46],[80,32],[104,28],[78,10]];
-  const teil=(P,r)=>{g.save();g.translate(14,6);g.rotate(r);g.translate(-14,-6);g.lineJoin='round';g.strokeStyle='#b8b0ff';g.lineWidth=3;g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();ulVieleck(P,'#1c1640');};
+  const teil=(P,r)=>{g.save();g.translate(14,6);g.rotate(r);g.translate(-14,-6);g.lineJoin='round';g.strokeStyle=F[0];g.lineWidth=3;g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();ulVieleck(P,F[1]);};
   teil(unten,-m);for(let i=0;i<5;i++)ulVieleck([[-31+i*8,10],[-26+i*8,10],[-29+i*8,i?3:-1]],'#f4f0ff');g.restore();
-  teil(oben,m*.4);ulVieleck([[52,-46],[42,-32],[56,-28]],'#4a3f8c');ulVieleck([[60,-20],[80,-10],[84,14],[40,0]],'#2c2460');ulVieleck([[-34,-9],[-2,-15],[14,-24],[4,-12],[-30,-5]],'#3a3074');
-  for(let i=0;i<5;i++)ulVieleck([[-38+i*8,2],[-32+i*8,2],[-36+i*8,i?9:14]],'#ffffff');ulVieleck([[6,-18],[20,-19],[12,-12]],'#ffd84a');g.fillStyle='#ffffff';g.fillRect(11,-18,3,3);g.fillStyle='#0a0618';g.fillRect(-43,-6,6,4);g.restore();
+  teil(oben,m*.4);ulVieleck([[52,-46],[42,-32],[56,-28]],F[2]);ulVieleck([[60,-20],[80,-10],[84,14],[40,0]],F[3]);ulVieleck([[-34,-9],[-2,-15],[14,-24],[4,-12],[-30,-5]],F[4]);
+  for(let i=0;i<5;i++)ulVieleck([[-38+i*8,2],[-32+i*8,2],[-36+i*8,i?9:14]],'#ffffff');ulVieleck([[6,-18],[20,-19],[12,-12]],F[5]);g.fillStyle='#ffffff';g.fillRect(11,-18,3,3);g.fillStyle='#0a0618';g.fillRect(-43,-6,6,4);g.restore();
   g.restore();
 }
 // Ritterbanner mit Krone
@@ -182,6 +186,38 @@ const LBK={
     for(const t of aliveEn())hurt(t,Math.round((u.st.atk*1.6+u.st.mag*1.6)*rnd(.95,1.05)),1,{heavy:1,el:'licht',crit:1});
     ulBlitz(520);ulWelle(mx,my,'#ffc040',210,900);ulWucht(mx,my-20,16,900);ulTruemmer(mx,my,34,['#ffffff','#ffe07a','#ffb040','#ff7a20']);
     await sleep(750);await uncastP(u);await sleep(520)},
+  // Blutmond (Wolfsgestalt): Ein Sprung vor den roten Mond, ein Geheul, dann jagt der Halbwolf durch die Reihen
+  // und reißt mit einem Hieb das ganze Bild auf. Ein Teil des Schadens heilt.
+  async halbwolf(u){
+    const ens=aliveEn(),[mx,my]=ulMitte(ens),[px,py]=pPos(B.pa.indexOf(u)),bei=(x,y)=>[x-(px+12),y-(py+32)],D=ens.map(t=>[t,lbd(u,t,2.2)]);let sum=0;
+    const zu=async(x,y,ms,e)=>{const[tx,ty]=bei(x,y),x0=u.ox||0,y0=u.oy||0;u.back=tx>x0;await anim(ms,k=>{u.ox=x0+(tx-x0)*k;u.oy=y0+(ty-y0)*k},e||EASE.io)};
+    const treffer=(t,d,o)=>{if(t.hp<=0)return;const h=t.hp;hurt(t,Math.max(1,Math.round(d)),1,o);sum+=h-t.hp};
+    ulBuehne(5900,['#080204','#4a0812','#b82a1c'],['#4a1014','#0c0406'],(k,a)=>{const r=20+EASE.o(ulK(k,.02,.3))*30+Math.sin(now/240)*1.2;
+      g.save();g.globalCompositeOperation='lighter';g.translate(166,50);g.rotate(now/7000);for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.globalAlpha=a*.13;ulVieleck([[0,0],[-24,-280],[24,-280]],'#ff3a28')}g.restore();
+      ulMond(166,50,r,a,['#ff5a40','#b01c20','#ff3020']);for(let i=0;i<6;i++){const x=(i*79+now/26)%430-55;g.globalAlpha=a*.55;g.fillStyle='#160308';g.beginPath();g.ellipse(x,14+i*13,48,3.5,0,0,7);g.fill()}
+      ulBerge('#200509',34,.9,a);g.globalAlpha=a;ulVieleck([[-60,UL_BODEN+2],[-60,58],[18,66],[36,78],[52,UL_BODEN+2]],'#120306');ulVieleck([[270,UL_BODEN+2],[286,70],[312,60],[380,50],[380,UL_BODEN+2]],'#120306')});
+    const GL=Array.from({length:60},()=>[rnd(-10,330),rnd(0,1),rnd(.6,1.5)]);
+    ulBild(5700,k=>{const a=ulA(k,.1,.12);g.save();for(const[x,d,v]of GL){const q=(d+now/2600*v)%1;g.globalAlpha=a*Math.sin(q*Math.PI);g.fillStyle=v>1?'#ffb050':'#ff4a28';g.fillRect(Math.round(x+Math.sin(q*7+x)*8),Math.round(178-q*180),v>1.2?2:1,2)}g.restore()});
+    ulAura(u,'#ff5a30',1000);u.pose='wind';await sleep(700);
+    // Sprung vor den Mond
+    fxImpact(px+12,py+30,'#ff8a40',true);ulWelle(px+12,py+32,'#ff5a30',90,500);shake(5,240);u.run=1;u.pose=null;await zu(166,70,380,EASE.o);u.run=0;u.back=0;u.pose='cast';
+    const rufe=x=>ulBild(900,k=>{g.save();g.globalAlpha=(1-k)*.85;g.strokeStyle=x%2?'#ffd080':'#ff5a40';g.lineWidth=5*(1-k)+.5;g.beginPath();g.arc(162,46,8+k*220,0,7);g.stroke();g.restore()},0,x*150);
+    for(let i=0;i<5;i++)rufe(i);shake(7,900*spdF());sfx('blip');await sleep(850);
+    // Jagd: von Seite zu Seite durch die Reihen, dreimal
+    ulBlitz(240,'#ff5a30',.55);u.pose='strike';
+    for(let n=0;n<6;n++){const t=ens[n%ens.length],[x,y]=eC(t),li=n%2,Y=Math.max(70,Math.min(176,my+[-34,14,-10,26,-26,6][n]));
+      await zu(li?mx+92:mx-84,Y,95,EASE.l);ulSchnitt(mx,Y-14,(li?-1:1)*rnd(.08,.4),n%2?'#ffb040':'#ff3a28',4,300);fxPranke(x,y,n%2?'#f0b020':'#ff3a28',li?-1:1,1+t.s*.25);wgFell(x,y,10);
+      if(n%2)for(const[e,d]of D){const[ex,ey]=eC(e);if(e.hp>0)burst(ex,ey,8,['#ff3a28','#ffb040','#ffffff'],{vmin:50,vmax:160});treffer(e,d*.15,{})}shake(5,140);await sleep(45)}
+    // Stille, zwei Augen im Dunkeln, dann der letzte Hieb
+    u.pose='wind';await zu(mx+104,Math.min(150,my),150);u.back=0;
+    ulBild(620,k=>{g.save();g.globalAlpha=ulA(k,.18,.06)*.95;ulVoll('#050102');const q=EASE.o(ulK(k,.2,.5));g.globalAlpha=ulA(k,.25,.06);for(const s of[-1,1]){g.save();g.translate(178+s*62,72);g.scale(s*1.7,1.7);ulVieleck([[-26,9*q],[-8,-4*q],[24,-15*q],[14,6*q],[-6,11*q]],'#ff3a18');ulVieleck([[-18,6*q],[-4,-3*q],[18,-10*q],[10,4*q]],'#ffc040');ulVieleck([[-2,-7*q],[3,0],[-1,8*q],[-5,0]],'#200404');g.restore()}g.restore()});
+    await sleep(600);u.pose='strike';await zu(Math.max(18,mx-88),Math.min(172,my+8),90,EASE.l);
+    ulKlauenriss(Math.max(110,mx+16),82,1350,'#ff2a18');ulBlitz(360,'#ffe0c0',.9);ulRisse(mx,my,1500,'#ff3a20',12,130);
+    for(const[t,d]of D){const[x,y]=eC(t);wgFell(x,y,16);treffer(t,d*.55,{heavy:1,crit:1})}
+    ulWelle(mx,my,'#ff5a30',230,900);ulWucht(mx,my-20,18,1000,.2);ulTruemmer(mx,my-10,40,['#ff3a28','#ffb040','#ffffff','#7a0c18']);
+    await sleep(950);u.pose=null;await lbHeim(u);
+    const v=Math.min(u.st.mhp-u.hp,Math.round(sum*.15));if(u.hp>0&&v>0){u.hp+=v;const[x,y]=pC(u);fxHeal(x,y,'#ff9aa8');healFx(u,v)}
+    await sleep(450)},
   // Morgenröte: Die Nacht reißt auf, die Sonne steigt über den Bergen, Lyra breitet Flügel aus Licht aus.
   async lyra(u){
     ulBuehne(4700,['#3a2a6a','#d85a72','#ffd890'],['#a05048','#3a1c34'],(k,a)=>{const q=EASE.o(ulK(k,.06,.5)),y=UL_BODEN+30-q*42;g.globalAlpha=a*(1-q);g.fillStyle='#0a0820';g.fillRect(-60,-60,W+120,H);ulSternhimmel(a*(1-q));
@@ -340,6 +376,16 @@ const LBK={
     ulBlitz(500);ulWelle(mx,my,'#a8c8ff',210,900);ulWucht(mx,my-20,16,900);ulTruemmer(mx,my-8,32,['#dce8ff','#ffffff','#ffe9a0','#8ab0ff']);
     await sleep(1000);await uncastP(u)}
 };
+// Vier riesige Klauenrisse reißen das ganze Bild auf, dahinter glüht es
+function ulKlauenriss(x,y,ms,glut){
+  const R=[-54,-18,18,54].map((d,i)=>{const L=[],Z=[];for(let j=0;j<=16;j++){L.push(rnd(-2.2,2.2));Z.push(rnd(-2.2,2.2))}return{d,l:i%3?1:.82,L,Z}});
+  ulBild(ms,k=>{const auf=EASE.o(ulK(k,0,.13)),br=(1-EASE.i(ulK(k,.5,1)))*(1+.1*Math.sin(now/45));g.save();g.lineJoin='round';
+    for(const{d,l,L,Z}of R){const n=Math.max(2,Math.round(16*auf)),P=[],Q=[];for(let j=0;j<=n;j++){const t=j/16,b=Math.sin(Math.min(1,t+.02)*Math.PI)*11*br,X=x+d+(92-184*t)*l+Math.sin(t*Math.PI)*16,Y=y+(-104+208*t)*l;P.push([X-b+L[j]*br,Y-b*.4]);Q.unshift([X+b+Z[j]*br,Y+b*.4])}
+      const G=P.concat(Q);g.globalAlpha=.45;g.strokeStyle=glut;g.lineWidth=9*br+1;g.beginPath();G.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke();
+      g.globalAlpha=1;g.strokeStyle='#fff0c8';g.lineWidth=2.5;g.stroke();ulVieleck(G,k<.12?'#ffffff':'#5a0410');
+      g.save();g.beginPath();G.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.clip();for(let i=0;i<14;i++){const q=(now/900+i*.37)%1;g.globalAlpha=1-q;g.fillStyle=i%2?'#ff8a30':'#ff3a28';g.fillRect(x+d+Math.sin(i*4.1)*80,y+90-q*190,5,12)}g.restore()}
+    g.restore()});
+}
 // Lichtfedern über das ganze Bild
 function ulFedern(col,n,ms){const F=Array.from({length:n},()=>[rnd(0,W),rnd(0,.5),rnd(0,6)]);ulBild(ms,k=>{g.save();for(const[x,d,p]of F){const q=(k-d)/.5;if(q<0||q>1)continue;const X=Math.round(x+Math.sin(q*6+p)*9),Y=Math.round(q*175-6);g.globalAlpha=Math.sin(q*Math.PI);g.fillStyle=col;g.fillRect(X,Y,2,6);g.fillRect(X-1,Y+1,4,3);g.fillStyle='#ffffff';g.fillRect(X,Y,1,4)}g.restore()})}
 // Volle Heilung für alle (Morgenröte und Sternenmantel)
@@ -349,7 +395,7 @@ async function lbSegen(u,funken,col,rand){
 }
 async function doLB(u){
   u.lb=0;updPanel();B.dimT=1;quiet();await lbCut(u);
-  if(LBK[u.id])await LBK[u.id](u);
+  if(LBK[lbId(u)])await LBK[lbId(u)](u);
   B.dimT=0;quiet();
   for(const t of B.en)if(t.hp<=0&&!t.dMsg){t.dMsg=1}
 }
