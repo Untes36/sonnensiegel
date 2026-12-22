@@ -176,12 +176,12 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   if(o.child){
     const c=(o.a&&o.a.c)||'#888888',lg=o.legs||'#4a3a2a';
     A(6,20,1,2,lg);A(9,20,1,2,lg);A(5,22,2,2,'#3a2618');A(9,22,2,2,'#3a2618');
-    if(o.hs==='long'&&!back)A(4,9,8,8,hair,1);
+    P.haar=P.length;if(o.hs==='long'&&!back)A(4,9,8,8,hair,1);
     A(5,15,6,5,c,1);A(4,15,1,4,c);A(11,15,1,4,c);A(4,19,1,1,sk);A(11,19,1,1,sk);A(5,19,6,1,adj(c,.7));
     A(5,9,6,6,sk,1);
-    if(back)A(4,8,8,6,hair,1);
-    else{A(4,8,8,2,hair,1);A(6,8,2,1,hl);A(4,10,1,2,hair);A(11,10,1,2,hair);A(6,11,1,2,'EYE');A(9,11,1,2,'EYE');A(7,13,2,1,adj(sk,.7));A(5,13,1,1,'#f0a0a0');A(10,13,1,1,'#f0a0a0')}
-    return P;
+    if(back){if(o.hs!=='bald')A(4,8,8,6,hair,1)}
+    else{if(o.hs!=='bald'){A(4,8,8,2,hair,1);A(6,8,2,1,hl);A(4,10,1,2,hair);A(11,10,1,2,hair)}A(6,11,1,2,'EYE');A(9,11,1,2,'EYE');A(7,13,2,1,adj(sk,.7));A(5,13,1,1,'#f0a0a0');A(10,13,1,1,'#f0a0a0')}
+    P.kopf=P.length;return P;
   }
   const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
   const cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null);
@@ -278,11 +278,11 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   if(o.child){
     const c=(o.a&&o.a.c)||'#888888',lg=o.legs||'#4a3a2a';
     A(8,20,2,2,adj(lg,.8));A(8,22,3,2,'#2a1a10');A(5,20,2,2,lg);A(4,22,3,2,'#3a2618');
-    if(o.hs==='long')A(8,8,4,8,hair,1);
+    P.haar=P.length;if(o.hs==='long')A(8,8,4,8,hair,1);
     A(8,15,2,4,adj(c,.8));A(5,14,5,6,c,1);A(5,15,2,3,c);A(4,18,2,1,sk);
     A(5,8,6,6,sk,1);A(4,11,1,1,sk);A(6,10,1,2,'EYE');A(6,13,1,1,'#f0a0a0');A(9,11,1,1,skD);
-    A(5,7,6,2,hair,1);A(9,8,2,4,hair);A(5,9,2,1,hair);A(6,7,2,1,hl);
-    return P;
+    if(o.hs!=='bald'){A(5,7,6,2,hair,1);A(9,8,2,4,hair);A(5,9,2,1,hair);A(6,7,2,1,hl)}
+    P.kopf=P.length;return P;
   }
   const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w,cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null);
   const plate=ar.t==='platte',legC=plate?ar.c:(o.legs||'#4a3a2a'),boot=plate?adj(ar.c,.75):(o.boots||'#3a2618');
@@ -713,7 +713,7 @@ function hdMake(o){
   const pose=o.pose||'idle',fr=o.fr||0,sw=o.sw||0;
   if(o.mon)return monMake(o,P,pose,fr,sw);
   if(o.wolf)return(HELD.wolf||wolfMake)(o,A,P,pose,fr,sw);
-  if(HELD.kampf&&HELD.haar[o.pid])return HELD.kampf(o,P,pose,fr,sw);
+  if(HELD.kampf&&HELD.haar[heId(o)])return(o.child?HELD.kind:HELD.kampf)(o,P,pose,fr,sw); // helden.js, nebenfiguren.js
   if(o.dog){const b=o.body,d=o.dark,l=adj(b,1.25),run=pose==='run'||pose==='strike',f=run?fr:0;
     A(0,13+sw,2,2,b);A(1,15,3,2,b);
     A(4-(run?f*2:0),24,3,7,d,1);A(13+(run?f*2:0),24,3,7,d,1);
@@ -928,7 +928,7 @@ function fig(o,x,y,s,opt={}){
     if(c==='EYE'){c2.fillStyle=sh?'#ff3a5c':o.seal?'#8a5208':'#1c1424';R(p[0],p[1],p[2],p[3]);continue}
     if(c==='SEAL'){c2.fillStyle=opt.tint||'#e8a820';R(p[0],p[1],p[2],p[3]);c2.fillStyle=opt.tint||'#fff6c0';R(p[0]+(p[2]>2?1:0),p[1]+(p[3]>2?1:0),1,1);seal=p;continue}
     if(c==='HL'){c2.fillStyle=sh?'#ffd0dc':'#ffffff';R(p[0],p[1],p[2],p[3]);continue}
-    if(c==='IRI'){c2.fillStyle=sh?'#ff3a5c':o.seal?'#d08a18':(PFACE[o.pid]||{}).iris||'#3a4a8a';R(p[0],p[1],p[2],p[3]);continue}
+    if(c==='IRI'){c2.fillStyle=sh?'#ff3a5c':o.seal?'#d08a18':(PFACE[o.pid||o.nf]||{}).iris||'#3a4a8a';R(p[0],p[1],p[2],p[3]);continue}
     c2.fillStyle=opt.tint||(sh?shade(c):c);R(p[0],p[1],p[2],p[3]);
     if(p[5]&&!opt.tint&&p[2]>1&&p[3]>1){
       if(!sh){c2.fillStyle=adj(c,1.16);R(p[0],p[1],1,p[3]);if(hd||p[2]>2&&p[3]>2){c2.fillStyle=adj(c,1.1);R(p[0],p[1],p[2],1)}}
@@ -944,8 +944,8 @@ function fig(o,x,y,s,opt={}){
     if(!o.dog){c2.fillStyle=opt.tint||'#5b2a80';for(const h of horns)R(...h)}
     c2.fillStyle='rgba(255,58,92,.35)';
     for(const p of P)if(p[4]==='EYE'){R(p[0]-1,p[1],p[2]+2,p[3]);if(hd){c2.fillStyle='rgba(255,58,92,.18)';R(p[0]-2,p[1]-1,p[2]+4,p[3]+2);c2.fillStyle='rgba(255,58,92,.35)'}}
-    const k=Math.floor(now/140);c2.fillStyle=SH[2];
-    const n=hd?8:5;for(let i=0;i<n;i++)R(3+i*2+((k+i)%2),gh-1+((k+i)%3),1,1);
+    if(!opt.still){const k=Math.floor(now/140);c2.fillStyle=SH[2];
+    const n=hd?8:5;for(let i=0;i<n;i++)R(3+i*2+((k+i)%2),gh-1+((k+i)%3),1,1)}
   }
   c2.restore();
 }

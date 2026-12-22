@@ -65,7 +65,7 @@ hdMake=function(o){
     // spitze Ohren
     wgOhren(A,f);
     // gelbe Augen (der Kopf ist schon vergrößert, darum nur umfärben) und Fänge
-    for(const p of P)if(p[4]==='IRI'||p[4]==='EYE'&&!o.pid)p[4]=ir;
+    for(const p of P)if(p[4]==='IRI'||p[4]==='EYE'&&!o.pid&&!o.nf)p[4]=ir;
     A(7,12,1,1,'#ffffff');A(9,12,1,1,'#f4f0f0');
     if(W.klaue)wgKlauen(A,f,pose);
   }
