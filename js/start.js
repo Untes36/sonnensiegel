@@ -297,12 +297,6 @@ function trail(a,x,y,on,_,lk,s,opt,col,rot){
   const n=a.tr.length;for(let i=n-5;i<n-1;i+=2){const t=a.tr[i];if(t&&Math.abs(t.x-x)+Math.abs(t.y-y)>3)drawActor(t.lk,t.x,t.y,s,{...opt,tint:col,alpha:.1+.05*(i-n+5)},t.rot)}
 }
 function zoom(x,y,z=.12,ms=420){if(B)B.zm={t0:T0(),ms,z,x,y}}
-function fxArc(x,y,col,big,dir=1){
-  const r=big?22:16;
-  eff(230,k=>{const t=Math.min(1,k*2.2),a0=-1.9,a1=a0-2.9*t*dir;g.save();g.globalAlpha=k<.5?1:2-2*k;g.lineCap='round';
-    g.strokeStyle=col;g.lineWidth=big?6:4;g.beginPath();g.arc(x+4,y,r,a0,a1,dir>0);g.stroke();
-    g.strokeStyle='#ffffff';g.lineWidth=big?3:2;g.beginPath();g.arc(x+4,y,r-1,a0-(a1-a0)*-.35,a1,dir>0);g.stroke();g.restore()});
-}
 // Stall mit Schafherde hinter dem Schattenhirten
 const SHEEP=['..wwwwwww.....','.wWWwwwwwwhh..','wWwwwwwwwwHHh.','wwwwwwwwwwHeHh','swwwwwwwwwhHH.','.sswwwwwwss.h.','..l.l...l.l...','..l.l...l.l...'];
 function drawPen(){
