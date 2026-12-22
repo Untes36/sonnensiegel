@@ -77,4 +77,6 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node heilkunst-test.mjs` (etwa 20 Sekunden) prüft die Reiter Angriff, Heilung und Unterstützung (Tasten und Antippen), die neuen Techniken von Lyra und Ivette und die Wolfskünste, auf Deutsch und Englisch mit einem alten Spielstand.
 
+## Waffen und Rüstungen
+
 `node schmiede-test.mjs` zieht jeder Figur jedes Stück an, das sie tragen darf (rund eine Minute): Kampf, Karte und Porträt, dazu Laden, alter Spielstand und ein Kampf in zwei Sprachen. Eine neue Waffe braucht eine Zeichnung in `SW_BILD` oder eine Grundform aus `SW_ART` (js/schmiede.js).
