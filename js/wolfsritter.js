@@ -135,6 +135,7 @@ const RA=t=>say('Zwingermeisterin Ragna',t);
 async function talkRagna(){
   const f=S.flags;
   if(f.zwinger){
+    if(!f.kaefig)return ragnaKaefig();
     if(f.route)return RA('Ich füttere Wölfe, keine Könige. Geh deiner Wege, Kind. Und pass auf den Kleinen auf.');
     return RA(has('wolf')?'Asche wird alt. Bring den Kleinen wieder vorbei, bevor sie geht.':'Fleisch kostet. Zuschauen nicht.');
   }

@@ -221,6 +221,7 @@ async function mondlose(){
     await K(LIED);
     await Nar('Die Mondlose summt mit. Der Schatten fällt von ihr wie ein nasser Mantel. Darunter ist eine Frau mit grauen Augen.');
     await say('Livia','Mein Licht... Du hast es nicht vergessen.');
+    await say('Livia','Die Toten haben mich nicht aus Hass geholt. Ich war die Letzte, die für sie gesungen hat. Sie wollten nur, dass das Lied nicht aufhört.');
     if(S.flags.magnus)await say('Feldherr Magnus','Livia. Verzeih mir. Ich habe nicht hingesehen. Zwanzig Jahre lang nicht.');
     await say('Livia','Bring sie nach Hause, mein Kind. Alle, um die keiner weint. Dann kann ich auch gehen.');
     await Nar('Livia legt Kael die Hand an die Wange. Sie ist kalt, und dann warm. Dann ist sie fort, und mit ihr die Toten. Sie gehen nicht. Sie gehen heim.');
@@ -234,7 +235,8 @@ async function mondlose(){
 async function endeLivia(art){
   const w=S.flags.livia;
   if(w===1)await Nar(art==='wandel'?'Die neuen Siegel zeigten nicht nur die Wahrheit. In jeder Mittwinternacht zeigen sie für einen Atemzug die, um die keiner weint, damit jemand an sie denkt.':'Seit jener Nacht gibt es in den Grenzlanden keine echten Schatten mehr. Wer stirbt, bekommt einen Namen auf einem Stein. Kael besteht darauf.');
-  else if(w===2)await Nar('Die echten Schatten kamen nie wieder. Aber in klaren Nächten summt der Wind über den Hügelgräbern ein Lied, und Kael kann nicht schlafen.');
+  if(w===1)await Nar('Nur die alten Kinder der Nacht blieben. Bei Vollmond heulte es noch immer am Hain, und in Aurenhall gab es Fenster, hinter denen nie eine Kerze brannte.');
+  if(w===2)await Nar('Die echten Schatten kamen nie wieder. Aber in klaren Nächten summt der Wind über den Hügelgräbern ein Lied, und Kael kann nicht schlafen.');
 }
 
 /* ---------- Zielhilfe für die neuen Pflichtschritte ---------- */

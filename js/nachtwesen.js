@@ -85,18 +85,18 @@ lookOf=function(m){const l=lookOf0_nw(m);if(m&&m.id==='kael'&&m.wolfG)return{...
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
   werwolf:{real:1,lvS:1,noEsc:1,big:1,n:'Werwolf',tn:'Werwolf',look:'werwolf',hp:330,atk:26,def:9,mag:6,spd:13,xp:95,g:40,wk:'feuer',lines:['*Ein Heulen, das die Grillen verstummen lässt*','*Gelbe Augen im Unterholz*','*Krallen kratzen über Stein*']},
-  werwolfalt:{real:1,lvS:1,noEsc:1,big:1,n:'Grauer Werwolf',tn:'Grauer Werwolf',look:'werwolfalt',hp:400,atk:28,def:11,mag:6,spd:12,xp:120,g:55,wk:'feuer',lines:['*Ein altes, tiefes Knurren*','*Narben unter grauem Fell*','*Er wartet. Er hat Zeit.*']},
-  vampir:{real:1,lvS:1,noEsc:1,n:'Vampir',tn:'Vampir',look:'vampir',hp:210,atk:21,def:7,mag:24,spd:16,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein höfliches Lächeln mit zu langen Zähnen*','*Der Umhang verschluckt das Mondlicht*','„Welch warmes Blut ihr habt.“']},
-  vampirin:{real:1,lvS:1,noEsc:1,n:'Vampirin',tn:'Vampirin',look:'vampirin',hp:185,atk:18,def:6,mag:26,spd:18,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein Lachen wie Glas*','„Komm näher, Ritter. Ich beiße nur ein bisschen.“','*Ihre Augen glühen rot*']},
+  werwolfalt:{real:1,lvS:1,noEsc:1,big:1,n:'Grauer Werwolf',tn:'Grauer Werwolf',look:'werwolfalt',hp:400,atk:28,def:11,mag:6,spd:12,xp:120,g:55,wk:'feuer',lines:['*Ein altes, tiefes Knurren*','*Narben unter grauem Fell*','*Er wartet. Er hat Zeit.*','„Das war unser Hain.“']},
+  vampir:{real:1,lvS:1,noEsc:1,n:'Vampir',tn:'Vampir',look:'vampir',hp:210,atk:21,def:7,mag:24,spd:16,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein höfliches Lächeln mit zu langen Zähnen*','*Der Umhang verschluckt das Mondlicht*','„Welch warmes Blut ihr habt.“','„Das Sonnensiegel? Ich trug es zuerst.“']},
+  vampirin:{real:1,lvS:1,noEsc:1,n:'Vampirin',tn:'Vampirin',look:'vampirin',hp:185,atk:18,def:6,mag:26,spd:18,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein Lachen wie Glas*','„Komm näher, Ritter. Ich beiße nur ein bisschen.“','*Ihre Augen glühen rot*','„Mein Bild hängt in eurer Kathedrale.“']},
   halbwolf:{real:1,lvS:1,noEsc:1,n:'Halbwolf',tn:'Halbwolf',look:'halbwolf',hp:135,atk:21,def:7,mag:4,spd:16,xp:40,g:22,wk:'feuer',lines:['*Er schnuppert in die Luft*','„Ihr riecht nach Orden.“','*Ein Knurren hinter gefletschten Zähnen*']},
   halbwoelfin:{real:1,lvS:1,noEsc:1,n:'Halbwölfin',tn:'Halbwölfin',look:'halbwoelfin',hp:120,atk:19,def:6,mag:6,spd:19,xp:40,g:22,wk:'feuer',lines:['*Sie lacht mit spitzen Zähnen*','„Am Tag sind wir fast wie ihr.“','*Ihr Schweif peitscht durchs Gras*']}
 });
 Object.assign(EN.harpyie,{lines:['*Ein lockendes Lachen*','*Ein süßes, fremdes Lied*','*Sie wirft dir einen Blick zu*']});
 Object.assign(LORE,{
   harpyie:['Halb Frau, halb Raubvogel. Ihr Lied lockt Wanderer vom Weg, ihre Krallen tun den Rest.','Halb Frau, halb Raubvogel. Wer ihrem Lied folgt, wacht ohne Geldbeutel auf. Oder gar nicht.'],
-  werwolf:['Ein Mensch, den der Mond zum Tier macht. Der Orden sagt, sie seien die Hunde der Schatten.','Ein Mensch, den der Mond zum Tier macht. Sie jagen nur nachts, und sie jagen alles.'],
-  werwolfalt:['Ein alter Werwolf mit grauem Fell. Je älter, desto stärker.','Ein alter Werwolf mit grauem Fell. Man sagt, er hat mehr Ordensritter gefressen als Schafe.'],
-  vampir:['Ein Blutsauger in edlem Gewand. Licht verbrennt ihn.','Ein Blutsauger in edlem Gewand. Er trinkt, um zu heilen. Licht verbrennt ihn.'],
+  werwolf:['Ein Mensch, den der Mond zum Tier macht. Der Orden sagt, sie seien die Hunde der Schatten.','Ein Mensch, den der Mond zum Tier macht. Manche tragen noch einen Kreis aus Wurzeln um den Hals.'],
+  werwolfalt:['Ein alter Werwolf mit grauem Fell. Je älter, desto stärker.','Ein alter Werwolf mit grauem Fell. Nachts steht er am alten Hain, als müsste er dort noch wachen.'],
+  vampir:['Ein Blutsauger in edlem Gewand. Licht verbrennt ihn.','Ein Blutsauger in edlem Gewand. Am Finger trägt er einen Ring mit der Sonne des Ordens, uralt. Licht verbrennt ihn.'],
   vampirin:['Eine Vampirin. Ihr Blick macht Männer schläfrig und willig.','Eine Vampirin. Ihr Blick lässt Wache und Willen einschlafen. Licht verbrennt sie.'],
   halbwolf:['Ein Halbwesen: halb Mensch, halb Wolf. Sie wandern nur am Tag.','Ein Halbwesen: halb Mensch, halb Wolf. Nachts verstecken sie sich vor ihren großen Brüdern.'],
   halbwoelfin:['Eine Halbwölfin. Schnell, wachsam und stolz auf ihr Erbe.','Eine Halbwölfin. Schnell, wachsam und stolz auf ihr Erbe. Sie lässt sich nicht zähmen.']
@@ -154,6 +154,7 @@ async function nwAngebot(){
     await W('Ruhig, {Siegelträger|Siegelträgerin}. Ich bin nicht zum Kämpfen gekommen.');
     if(S.seal)await K('Ein Ungeheuer, das spricht. Das Licht hat mich vor euresgleichen gewarnt.');
     await W('Dein Licht warnt dich vor vielem. Ich rieche Angst an dir. Und Wut. Das gefällt mir.');
+    await W('Wir waren einmal Wächter. Bei Tag mit dem Speer, bei Nacht mit den Zähnen. Dann wollte uns keiner mehr, und wir haben vergessen, was wir bewacht haben.');
     await W('Ich biete dir mein Blut. Am Tag bleibst du, wer du bist. Im Kampf wirst du, was du sein willst: halb Mensch, halb Wolf.');
     await W('Krallen, die durch Stahl gehen. Ein Rausch, der deine Wunden schließt. Und niemand, der dich je wieder jagt.');
   }else{
@@ -161,6 +162,7 @@ async function nwAngebot(){
     await W('Der Mond fragt noch einmal, {Kleiner|Kleine}. Mein Blut gegen deine Angst.');
   }
   if(has('wolf'))await say('Nox','*legt die Ohren an und winselt leise*');
+  if(!zweit&&has('wolf'))await W('Der Kleine riecht nach dem Käfig in Aurenhall. Und ein wenig nach mir.');
   if(!zweit){
     if(has('lyra'))await Ly('Kael, nein. Was immer er verspricht, es hat einen Preis.');
     if(has('cassian'))await say('Cassian','Tierblut in einem Streiter des Lichts? Das ist Ketzerei!');
@@ -202,11 +204,11 @@ Object.assign(I18N_D,{
   'Halb Frau, halb Raubvogel. Ihr Lied lockt Wanderer vom Weg, ihre Krallen tun den Rest.':'Half woman, half bird of prey. Her song lures travellers off the road. Her talons do the rest.',
   'Halb Frau, halb Raubvogel. Wer ihrem Lied folgt, wacht ohne Geldbeutel auf. Oder gar nicht.':'Half woman, half bird of prey. Follow her song and you wake up without your purse. Or not at all.',
   'Ein Mensch, den der Mond zum Tier macht. Der Orden sagt, sie seien die Hunde der Schatten.':'A person the moon turns into a beast. The Order calls them the hounds of the shadows.',
-  'Ein Mensch, den der Mond zum Tier macht. Sie jagen nur nachts, und sie jagen alles.':'A person the moon turns into a beast. They hunt only at night, and they hunt everything.',
+  'Ein Mensch, den der Mond zum Tier macht. Manche tragen noch einen Kreis aus Wurzeln um den Hals.':'A person the moon turns into a beast. Some still wear a circle of roots around their necks.',
   'Ein alter Werwolf mit grauem Fell. Je älter, desto stärker.':'An old werewolf with grey fur. The older, the stronger.',
-  'Ein alter Werwolf mit grauem Fell. Man sagt, er hat mehr Ordensritter gefressen als Schafe.':'An old werewolf with grey fur. They say he has eaten more Order knights than sheep.',
+  'Ein alter Werwolf mit grauem Fell. Nachts steht er am alten Hain, als müsste er dort noch wachen.':'An old werewolf with grey fur. At night he stands by the old grove, as if he were still on guard.',
   'Ein Blutsauger in edlem Gewand. Licht verbrennt ihn.':'A bloodsucker in fine clothes. Light burns him.',
-  'Ein Blutsauger in edlem Gewand. Er trinkt, um zu heilen. Licht verbrennt ihn.':'A bloodsucker in fine clothes. He drinks to heal. Light burns him.',
+  'Ein Blutsauger in edlem Gewand. Am Finger trägt er einen Ring mit der Sonne des Ordens, uralt. Licht verbrennt ihn.':'A bloodsucker in fine clothes. On his finger is a ring with the Order’s sun, ancient. Light burns him.',
   'Eine Vampirin. Ihr Blick macht Männer schläfrig und willig.':'A vampire lady. Her gaze makes men drowsy and willing.',
   'Eine Vampirin. Ihr Blick lässt Wache und Willen einschlafen. Licht verbrennt sie.':'A vampire lady. Her gaze puts guards and willpower to sleep. Light burns her.',
   'Ein Halbwesen: halb Mensch, halb Wolf. Sie wandern nur am Tag.':'A half-blood: half human, half wolf. They only roam by day.',

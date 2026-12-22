@@ -1486,7 +1486,7 @@ async function tarekWarumKessel(){
 async function tarekKessel(){
   const f=S.flags;
   await Nar(S.seal?'Zwischen den verkohlten Mauern wartet die Schattenklinge. Diesmal läuft sie nicht weg.':'Zwischen den verkohlten Mauern wartet der Mann aus Weidenau. Diesmal läuft er nicht weg.');
-  await tSay('Kessel. Hier hat es angefangen, Kael. Hier hat dein Vater das erste Siegel getragen.');
+  await tSay('Kessel. Hier hat es angefangen, Kael. Hier hat dein Vater gekämpft.');
   if(!S.seal)await say('Tarek','Ich bin Tarek. Ich war Magnus\u2019 Knappe. Wir haben als Kinder hinter der Kaserne Äpfel gestohlen, du und ich.');
   if(has('brann'))await Br('Wenn der was über Kessel weiß, will ich es hören.');
   const res=await battle(['tarek'],{boss:1,intro:S.seal?'Die Schattenklinge greift an!':'Tarek zieht sein Schwert!'});
@@ -1592,7 +1592,7 @@ async function endingC(){
   if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
   await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
-  if(rufE('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
+  if(!S.flags.livia&&rufE('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
   if(S.flags.magnus)await endeMagnus();
   await endeTarek('urteil');
   await endeLivia('urteil');
