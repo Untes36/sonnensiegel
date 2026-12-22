@@ -84,14 +84,14 @@ lookOf=function(m){const l=lookOf0_nw(m);if(m&&m.id==='kael'&&m.wolfG)return{...
 
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
-  werwolf:{real:1,lvS:1,noEsc:1,big:1,n:'Werwolf',tn:'Werwolf',look:'werwolf',hp:330,atk:26,def:9,mag:6,spd:13,xp:95,g:40,sk:'werwolf',wk:'feuer',lines:['*Ein Heulen, das die Grillen verstummen lässt*','*Gelbe Augen im Unterholz*','*Krallen kratzen über Stein*']},
-  werwolfalt:{real:1,lvS:1,noEsc:1,big:1,n:'Grauer Werwolf',tn:'Grauer Werwolf',look:'werwolfalt',hp:400,atk:28,def:11,mag:6,spd:12,xp:120,g:55,sk:'werwolf',wk:'feuer',lines:['*Ein altes, tiefes Knurren*','*Narben unter grauem Fell*','*Er wartet. Er hat Zeit.*']},
-  vampir:{real:1,lvS:1,noEsc:1,n:'Vampir',tn:'Vampir',look:'vampir',hp:210,atk:21,def:7,mag:24,spd:16,xp:70,g:60,sk:'vampir',wk:'licht',rs:'eis',lines:['*Ein höfliches Lächeln mit zu langen Zähnen*','*Der Umhang verschluckt das Mondlicht*','„Welch warmes Blut ihr habt.“']},
-  vampirin:{real:1,lvS:1,noEsc:1,n:'Vampirin',tn:'Vampirin',look:'vampirin',hp:185,atk:18,def:6,mag:26,spd:18,xp:70,g:60,sk:'vampir',wk:'licht',rs:'eis',lines:['*Ein Lachen wie Glas*','„Komm näher, Ritter. Ich beiße nur ein bisschen.“','*Ihre Augen glühen rot*']},
-  halbwolf:{real:1,lvS:1,noEsc:1,n:'Halbwolf',tn:'Halbwolf',look:'halbwolf',hp:135,atk:21,def:7,mag:4,spd:16,xp:40,g:22,sk:'halbwolf',wk:'feuer',lines:['*Er schnuppert in die Luft*','„Ihr riecht nach Orden.“','*Ein Knurren hinter gefletschten Zähnen*']},
-  halbwoelfin:{real:1,lvS:1,noEsc:1,n:'Halbwölfin',tn:'Halbwölfin',look:'halbwoelfin',hp:120,atk:19,def:6,mag:6,spd:19,xp:40,g:22,sk:'halbwolf',wk:'feuer',lines:['*Sie lacht mit spitzen Zähnen*','„Am Tag sind wir fast wie ihr.“','*Ihr Schweif peitscht durchs Gras*']}
+  werwolf:{real:1,lvS:1,noEsc:1,big:1,n:'Werwolf',tn:'Werwolf',look:'werwolf',hp:330,atk:26,def:9,mag:6,spd:13,xp:95,g:40,wk:'feuer',lines:['*Ein Heulen, das die Grillen verstummen lässt*','*Gelbe Augen im Unterholz*','*Krallen kratzen über Stein*']},
+  werwolfalt:{real:1,lvS:1,noEsc:1,big:1,n:'Grauer Werwolf',tn:'Grauer Werwolf',look:'werwolfalt',hp:400,atk:28,def:11,mag:6,spd:12,xp:120,g:55,wk:'feuer',lines:['*Ein altes, tiefes Knurren*','*Narben unter grauem Fell*','*Er wartet. Er hat Zeit.*']},
+  vampir:{real:1,lvS:1,noEsc:1,n:'Vampir',tn:'Vampir',look:'vampir',hp:210,atk:21,def:7,mag:24,spd:16,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein höfliches Lächeln mit zu langen Zähnen*','*Der Umhang verschluckt das Mondlicht*','„Welch warmes Blut ihr habt.“']},
+  vampirin:{real:1,lvS:1,noEsc:1,n:'Vampirin',tn:'Vampirin',look:'vampirin',hp:185,atk:18,def:6,mag:26,spd:18,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein Lachen wie Glas*','„Komm näher, Ritter. Ich beiße nur ein bisschen.“','*Ihre Augen glühen rot*']},
+  halbwolf:{real:1,lvS:1,noEsc:1,n:'Halbwolf',tn:'Halbwolf',look:'halbwolf',hp:135,atk:21,def:7,mag:4,spd:16,xp:40,g:22,wk:'feuer',lines:['*Er schnuppert in die Luft*','„Ihr riecht nach Orden.“','*Ein Knurren hinter gefletschten Zähnen*']},
+  halbwoelfin:{real:1,lvS:1,noEsc:1,n:'Halbwölfin',tn:'Halbwölfin',look:'halbwoelfin',hp:120,atk:19,def:6,mag:6,spd:19,xp:40,g:22,wk:'feuer',lines:['*Sie lacht mit spitzen Zähnen*','„Am Tag sind wir fast wie ihr.“','*Ihr Schweif peitscht durchs Gras*']}
 });
-Object.assign(EN.harpyie,{sk:'harpyie',lines:['*Ein lockendes Lachen*','*Ein süßes, fremdes Lied*','*Sie wirft dir einen Blick zu*']});
+Object.assign(EN.harpyie,{lines:['*Ein lockendes Lachen*','*Ein süßes, fremdes Lied*','*Sie wirft dir einen Blick zu*']});
 Object.assign(LORE,{
   harpyie:['Halb Frau, halb Raubvogel. Ihr Lied lockt Wanderer vom Weg, ihre Krallen tun den Rest.','Halb Frau, halb Raubvogel. Wer ihrem Lied folgt, wacht ohne Geldbeutel auf. Oder gar nicht.'],
   werwolf:['Ein Mensch, den der Mond zum Tier macht. Der Orden sagt, sie seien die Hunde der Schatten.','Ein Mensch, den der Mond zum Tier macht. Sie jagen nur nachts, und sie jagen alles.'],
@@ -108,37 +108,7 @@ const NW_TAG_P=.12;
 const nwTagOk=()=>S&&!isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.flags.intro&&Math.random()<NW_TAG_P;
 async function nwTagKampf(){await battle(pick(NW_TAG),{intro:'Halbwölfe stellen sich euch in den Weg!'})}
 
-/* ---------- Techniken der Gegner ---------- */
-const NW_ESK={
-  async harpyie(e,t,r){const nm=eName(e);
-    if(r<.3){note(`${nm}: Lockgesang!`);await castE(e,'#ff9ac8');fxNotes(eC(e),pC(t),'#ffb0d8',4,900);await sleep(900);const[x,y]=pC(t);burst(x,y,10,['#ffb0d8','#ffffff'],{vmax:30,g:-30});
-      if(!addSt(t,'schlaf',2,0))fx(x,y-20,'Wirkt nicht','#b0b0c0');else fx(x,y-30,'Betört','#ffb0d8');await sleep(400);quiet();return 1}
-    if(r<.5){note(`${nm}: Krallenhieb!`);const{d}=phys(e,t,1.35);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#ffb0d8');hurt(t,d,0)},{jump:16});quiet();return 2}
-  },
-  async werwolf(e,t,r){const nm=eName(e);
-    if(r<.28){note(`${nm}: Zerfleischen!`);const{d}=phys(e,t,1.7);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#ff4a3a');fxClaw(x+4,y+3,'#ff8a6a');shake(7,360);hurt(t,d,0,{heavy:1});if(t.hp>0&&Math.random()<.4)addSt(t,'gift',1,0)},{jump:14});quiet();return 2}
-    if(r<.42&&!(e.buf&&e.buf.atk)){note(`${nm}: Blutmondgeheul!`);await castE(e,'#ff6a4a');shake(4,500);const[x,y]=eC(e);fxRing(x,y,'#ff6a4a');e.buf=e.buf||{};e.buf.atk=3;fx(x,y-e.s*10-8,'Angriff ↑','#ff9a6a');
-      for(const m of alivePa())if(Math.random()<.3){m.buf=m.buf||{};m.buf.schwach=2;const[px,py]=pC(m);fx(px,py-20,'Angst','#d0c0ff')}await sleep(500);quiet();return 1}
-  },
-  async vampir(e,t,r){const nm=eName(e),fem=e.id==='vampirin';
-    if(r<.28){note(`${nm}: Blutbiss!`);const{d}=phys(e,t,1.3);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#c0102a');burst(x,y,14,['#c0102a','#ff4a5a','#5a0010'],{vmax:70});hurt(t,d,0)},{jump:6});
-      if(d>0){const v=Math.min(e.mhp-e.hp,Math.round(d*.8));if(v>0){e.hp+=v;const[x,y]=eC(e);fxHeal(x,y,'#ff6a7a');fx(x,y-10,'+'+v,'#ff9aa8')}}quiet();return 2}
-    if(r<(fem?.48:.4)){note(`${nm}: Bezaubernder Blick!`);await castE(e,'#ff3a5a');const[x,y]=pC(t);burst(x,y-6,12,['#ff3a5a','#ffffff'],{vmax:30,g:-20});
-      if(!addSt(t,'schlaf',2,0))fx(x,y-20,'Wirkt nicht','#b0b0c0');await sleep(450);quiet();return 1}
-    if(r<.55){note(`${nm}: Fledermausschwarm!`);await castE(e,'#5a3a6a');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#2a1a34','#5a3a6a','#ff3a5a'],{vmax:100});hurt(m,magi(e,m,.6),0);if(Math.random()<.25)addSt(m,'blind',2,0);await sleep(70)}await sleep(400);quiet();return 3}
-  },
-  async halbwolf(e,t,r){const nm=eName(e);
-    if(r<.3){note(`${nm}: Krallenwirbel!`);await lungeE(e,t,async()=>{for(let i=0;i<2;i++){const[x,y]=pC(t);fxClaw(x+i*3,y+i*2,'#ffd080');hurt(t,phys(e,t,.85).d,0);await sleep(160)}},{jump:12});quiet();return 2}
-    if(r<.4&&!(e.buf&&e.buf.atk)){note(`${nm}: Wittern!`);await castE(e,'#ffd080');const[x,y]=eC(e);fxRing(x,y,'#ffd080');e.buf=e.buf||{};e.buf.atk=3;fx(x,y-e.s*10-8,'Angriff ↑','#ff9a6a');await sleep(400);quiet();return 1}
-  }
-};
-const enemyTurn0_nw=enemyTurn;
-enemyTurn=async function(e){
-  const h=e&&e.d&&NW_ESK[e.d.sk];
-  if(h&&B){const al=alivePa();if(!al.length)return;const t=pick(al);const r=await h(e,t,Math.random());
-    if(r){if(r===2&&t.hp<=0)await bmsg(`${t.n} geht zu Boden!`,700);if(r===3)for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}}
-  return enemyTurn0_nw(e);
-};
+// Ihre Techniken stehen wie bei allen Gegnern in js/faehigkeiten.js
 
 /* ---------- Kael als Halbwolf ---------- */
 Object.assign(SK,{

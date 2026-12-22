@@ -468,8 +468,8 @@ Object.assign(I18N_D,{'Hol die drei Steine der ersten Siegel zurück':'Recover t
 {const alt=goalHTML;goalHTML=function(){const h=alt(),m=hsHaupt();return m?h.replace(/(<h3>[^<]*<\/h3><p>)[^<]*(<\/p>)/,(_,a,b)=>a+esc(m)+b):h}}
 
 /* ---------- Bosse ---------- */
-EN.benedikt={fac:'orden',boss:1,human:1,n:'Bruder Benedikt',tn:'Bruder Benedikt',look:'benedikt',hp:760,atk:17,def:12,mag:27,spd:10,xp:340,g:200,sk:'benedikt',rs:'licht',lines:['Ich habe Euch das erste Sonnengebet beigebracht!','Tretet zur Seite, Kael. Bitte. Ich will Euch nicht wehtun.','Was das Licht nicht sieht, soll nicht sein!']};
-EN.ignacius={boss:1,human:1,n:'Ignacius',tn:'Ignacius',look:'praediger',hp:900,atk:18,def:12,mag:29,spd:11,xp:380,g:240,sk:'ignacius',wk:'licht',lines:['Zweihundertzwölf Namen, und Ihr zögert wegen dreien?','Ich habe die Sonne sterben sehen. Es war das Schönste, was ich je gesehen habe.','Sie nennt keinen mehr beim Namen. Auch Euch nicht.']};
+EN.benedikt={fac:'orden',boss:1,human:1,n:'Bruder Benedikt',tn:'Bruder Benedikt',look:'benedikt',hp:760,atk:17,def:12,mag:27,spd:10,xp:340,g:200,rs:'licht',lines:['Ich habe Euch das erste Sonnengebet beigebracht!','Tretet zur Seite, Kael. Bitte. Ich will Euch nicht wehtun.','Was das Licht nicht sieht, soll nicht sein!']};
+EN.ignacius={boss:1,human:1,n:'Ignacius',tn:'Ignacius',look:'praediger',hp:900,atk:18,def:12,mag:29,spd:11,xp:380,g:240,wk:'licht',lines:['Zweihundertzwölf Namen, und Ihr zögert wegen dreien?','Ich habe die Sonne sterben sehen. Es war das Schönste, was ich je gesehen habe.','Sie nennt keinen mehr beim Namen. Auch Euch nicht.']};
 Object.assign(I18N_D,{'Ich habe Euch das erste Sonnengebet beigebracht!':'I taught you your very first Sun Prayer!','Tretet zur Seite, Kael. Bitte. Ich will Euch nicht wehtun.':'Step aside, Kael. Please. I don’t want to hurt you.','Was das Licht nicht sieht, soll nicht sein!':'What the Light does not see shall not be!',
  'Zweihundertzwölf Namen, und Ihr zögert wegen dreien?':'Two hundred and twelve names, and you hesitate over three?','Ich habe die Sonne sterben sehen. Es war das Schönste, was ich je gesehen habe.':'I have watched the sun die. It was the most beautiful thing I have ever seen.','Sie nennt keinen mehr beim Namen. Auch Euch nicht.':'She calls no one by name anymore. Not even you.',
  'Das Licht... Kael, ich sehe das Licht nicht mehr...':'The Light... Kael, I can’t see the Light anymore...','Noch ein Gebet. Nur noch eines.':'One more prayer. Just one more.','Kinder der Nacht, haltet mich.':'Children of the night, hold me.','Es wird dunkel. Endlich.':'It is getting dark. At last.',
@@ -477,18 +477,6 @@ Object.assign(I18N_D,{'Ich habe Euch das erste Sonnengebet beigebracht!':'I taug
 BOSS_LV.benedikt=14;BOSS_LV.ignacius=15;SOLL_LV.wurzelgrund=12;SOLL_LV.glashalle=12;
 BOSSRUF.benedikt=['Noch ein Gebet. Nur noch eines.','Das Licht... Kael, ich sehe das Licht nicht mehr...'];
 BOSSRUF.ignacius=['Kinder der Nacht, haltet mich.','Es wird dunkel. Endlich.'];
-Object.assign(NW_ESK,{
-  async benedikt(e,t,r){const nm=eName(e);
-    if(r<.24){note(`${nm}: ${gT('Zwölftes Gebet')}!`);await castE(e,'#ffd060');for(const m of alivePa()){const[x,y]=pC(m);fxPillar(x,y+10,'#ffe07a',10);hurt(m,magi(e,m,.75),0,{el:'licht'});await sleep(70)}await sleep(420);quiet();return 3}
-    if(r<.42){note(`${nm}: ${gT('Heilige Kette')}!`);await castE(e,'#fff0a0');await fxOrb(eC(e),pC(t),'#ffe07a',360,6);const[x,y]=pC(t);fxRing(x,y,'#ffe07a');hurt(t,magi(e,t,1.25),0,{el:'licht'});if(t.hp>0&&Math.random()<.4)addSt(t,'blind',2,0);await sleep(420);quiet();return 2}
-    if(r<.54&&e.hp<e.mhp*.7&&(e.heals||0)<3){e.heals=(e.heals||0)+1;note(`${nm}: ${gT('Segen des Morgens')}!`);await castE(e,'#a0ffb0');for(const q of B.en)if(q.hp>0){const v=Math.min(q.mhp-q.hp,Math.round(q.mhp*.08));q.hp+=v;const[x,y]=eC(q);fxHeal(x,y,'#a0ffb0');if(v)fx(x,y-10,'+'+v,'#a0ffb0')}updPanel();await sleep(500);quiet();return 1}
-  },
-  async ignacius(e,t,r){const nm=eName(e);
-    if(r<.2){note(`${nm}: ${gT('Ewige Nacht')}!`);await castE(e,'#5a4a90');fxEclipse();await sleep(800);shake(8,500);for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#1e1830','#5a4a90','#d02040'],{vmax:95});hurt(m,magi(e,m,.75),0,{heavy:1})}await sleep(480);quiet();return 3}
-    if(r<.44){note(`${nm}: ${gT('Schwarzes Glas')}!`);await castE(e,'#8a5af0');for(let i=0;i<2;i++){await fxOrb(eC(e),pC(t),'#8a5af0',260,5);const[x,y]=pC(t);burst(x,y,12,['#c8b0ff','#4a2f88','#ffffff'],{vmax:90});hurt(t,magi(e,t,.7),0);if(t.hp<=0)break}await sleep(400);quiet();return 2}
-    if(r<.6&&B.en.filter(x=>x.hp>0).length<3){note(`${nm}: ${gT('Ruf der Halle')}!`);await castE(e,'#d02040');const n=helferPlatz(mkEnemy(pick(['schatten','schattenhund']),B.en.length%4,4));B.en.push(n);bes(n.id).s=1;const[x,y]=eC(n);burst(x,y,24,['#1e1830','#5a4a90','#d02040'],{vmax:90});updPanel();await sleep(500);quiet();return 1}
-  }
-});
 
 /* ---------- In der Höhle ---------- */
 {const alt=finale;finale=async function(){const w=hsWeg();return w==='k'?hsFinaleKreis():w==='d'?hsFinaleNacht():alt()}}

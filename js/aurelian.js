@@ -179,7 +179,7 @@ async function aurelRuf(e){
 }
 {const alt=bossPhase;bossPhase=async function(e,n){
   if(e.id!=='aurelian')return alt(e,n);
-  const[x,y]=eC(e);
+  const[x,y]=eC(e);planWeg(e);
   quiet();sfx('lvl');B.flashAll=T0()+600;shake(12,900);zoom(x,y,.15,700);
   fxRing(x,y,'#d02040');burst(x,y,60,['#1e1830','#5a4a90','#d02040','#ffe07a'],{vmax:200,g:-30});
   e.lk=AUREL_NACHT;e.wut=1;if(e.buf)delete e.buf;if(e.sts)delete e.sts;
@@ -205,8 +205,6 @@ async function aurelRuf(e){
   if(e.id!=='aurelian')return alt(e);
   const al=alivePa();if(!al.length)return;
   const t=pick(al),r=Math.random();
-  const ko=async()=>{if(t.hp<=0)await bmsg(`${t.n} geht zu Boden!`,700)};
-  const allKo=async()=>{for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}};
   if(!e.wut){
     // Phase 1: heilen, schützen, schwächen. Er will niemanden töten.
     if(e.hp<e.mhp*.7&&e.heals<AUREL_HEILE&&r<.45){e.heals++;note('Aurelian: Gebet der Sonne!');await castE(e,'#ffe07a');const[x,y]=eC(e);fxHeal(x,y,'#ffe07a');
@@ -222,12 +220,8 @@ async function aurelRuf(e){
     hurt(t,Math.max(1,Math.min(magi(e,t,.7),t.hp-1)),0,{el:'licht'});await sleep(450);quiet();return;
   }
   // Phase 2: er ruft die Nacht und schlägt hart zu
-  if(aurelSchatten()<AUREL_SCHATTEN&&B.en.length<6&&r<.3){note('Aurelian ruft die Nacht!');await castE(e,'#d02040');await aurelRuf(e);quiet();return}
-  if(r<.6){note('Aurelian: Schwarzes Urteil!');await castE(e,'#5a4a90');fxRays('#5a4a90');await sleep(200);
-    for(const m of alivePa()){const[x,y]=pF(m);fxPillar(x,y-8,'#3a2a5a',16)}B.flashAll=T0()+200;shake(8,500);
-    await sleep(250);for(const m of alivePa())hurt(m,magi(e,m,1.15),0,{heavy:1});await sleep(500);quiet();return allKo()}
-  note('Aurelian: Speer der Nacht!');await castE(e,'#d02040');await fxOrb(eC(e),pC(t),'#d02040',380,6);const[x,y]=pC(t);fxImpact(x,y,'#d02040',true);burst(x,y,24,['#1e1830','#d02040'],{vmax:140});
-  hurt(t,magi(e,t,2),0,{heavy:1});await sleep(450);quiet();return ko();
+  if(!e.plan&&aurelSchatten()<AUREL_SCHATTEN&&B.en.length<6&&r<.3){note('Aurelian ruft die Nacht!');await castE(e,'#d02040');await aurelRuf(e);quiet();return}
+  return alt(e);// Schwarzes Urteil (angekündigt), Speer der Nacht und Dunkle Glut: js/faehigkeiten.js
 }}
 
 Object.assign(I18N_D,{
