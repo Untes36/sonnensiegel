@@ -67,7 +67,6 @@ const LS_FLUR=new Set(['gras','stein','sand','schnee','schlamm','asche','hoehlen
 const LS_KARTE={};// {Kachel: Bodenart, nass: [[x, y], …]}
 const LS_NACH={};// (Leinwand, Bild, Rechteck-Funktion), einmal beim Malen
 const LS_LEBEN={};// (ox, oy), in jedem Bild
-const BG_MEHR={};// zusätzliche Kampfhintergründe, gemalt von battleBG in start.js
 
 /* ---------- Bewegtes Wasser ---------- */
 const LS_WASSER={teich:['#2c5fb0','#2857a4','#3a70c4','#7fb0f0'],see:['#1e4a8a','#1b4480','#2c60a6','#86b2ea'],moor:['#24453f','#1f3c38','#30574c','#7f9e78'],glut:['#0f4a52','#0c3f48','#1a6a6c','#8af0e0'],quell:['#16506e','#124460','#23769a','#9af0ff']};

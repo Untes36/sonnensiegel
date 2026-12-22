@@ -61,6 +61,14 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node ultimates-test.mjs` zeigt alle zehn Ultimates und die der Wolfsgestalt (dazu den Menüpunkt) in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
 
+## Boss-Angriffe
+
+`node bossangriffe-test.mjs` zeigt jeden angekündigten Angriff aller Bosse in zwei Sprachen und Tempi, gegen eine Gruppe, gegen einen einzelnen Helden und mit tödlichem Treffer. Er prüft auch, dass kein Boss ohne eigene Szene bleibt, und lädt einen alten Spielstand.
+
+## Kampfhintergründe
+
+`node kampfgrund-test.mjs` (etwa anderthalb Minuten) führt auf jeder Karte einen Kampf, draußen auch nachts, einmal am PC und einmal am Handy, und lädt dafür einen alten Spielstand. Mit einem Ordner als Zusatz (`node kampfgrund-test.mjs /tmp/bilder`) legt er von jedem Kampf ein Bild ab.
+
 ## Techniken
 
 `node techniken-test.mjs` führt alle Techniken aller Helden aus (rund vier Minuten): in zwei Sprachen und Tempi, gegen eine Gruppe, einen Boss und mit tödlichem Treffer, dazu ein alter Spielstand. Eine neue Technik braucht einen Eintrag in `TK` (js/techniken.js), sonst meldet der Test sie.
