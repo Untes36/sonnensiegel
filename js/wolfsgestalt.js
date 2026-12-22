@@ -94,12 +94,17 @@ SK.wolfsgestalt.d='Kael wird zum Halbwolf: mehr Angriff und Tempo, Klauen statt 
 const WG_LERN=[['mondklaue',1],['blutrausch',1],['wolfsprung',4],['wildesblut',6],['wolfsruf',8],['vollmond',12]];
 function wolfsKuenste(m){return WG_LERN.filter(([,l])=>m.lv>=l).map(([k])=>k).concat('menschengestalt')}
 Object.assign(NW_PSK,{
+  // Verwandlung: Der Mond steigt auf, ein riesiger Wolf erscheint hinter dem Helden und fährt in ihn hinein
   async wolfsgestalt(u){
-    fxMond(1900);await castP(u,'#f0b020');sfx('blip');
-    for(let i=0;i<5;i++){u.wolfG=i%2?0:1;u.flash=now+70;const[x,y]=pC(u);wgFell(x,y,8);shake(2+i,120);await sleep(150-i*15)}
-    const[x,y]=pC(u);u.wolfG=1;u.wolfVor={atk:u.st.atk,spd:u.st.spd,def:u.st.def};u.st.atk=Math.round(u.st.atk*1.35);u.st.spd+=4;u.st.def=Math.round(u.st.def*1.1);
-    B.flashAll=T0()+90;sfx('lvl');shake(7,420);burst(x,y,34,['#f0b020','#5e524a','#ffffff'],{vmax:130});fxRing(x,y,'#f0b020');fxWave(x-6,y-6,'#f0d080');fx(x,y-24,'Halbwolf','#f0b020');
-    await sleep(650);await uncastP(u);quiet();
+    ulBuehne(3000,['#080410','#3a1a20','#c07028'],['#4a2818','#120810'],(k,a)=>{ulSternhimmel(a);ulMond(214,72-EASE.o(ulK(k,0,.35))*34,30,a,['#ffe8a8','#e0b45c','#ffb040']);ulBerge('#180a12',28,1.4,a)});
+    ulAura(u,'#f0b020',1500);await castP(u,'#f0b020');sfx('blip');
+    ulBild(1250,k=>{const[x,y]=pC(u),q=EASE.i(ulK(k,.6,1)),s=1.25*(1-q)+.12;ulWolfskopf(x-14*(1-q),y-26*(1-q),s,.42*Math.sin(Math.min(1,k*1.8)*Math.PI/2),.9*ulA(k,.25,.06),UL_WOLF_GOLD)},1);
+    shake(3,700*spdF());await sleep(420);
+    for(let i=0;i<7;i++){u.wolfG=i%2?0:1;u.flash=now+70;const[x,y]=pC(u);wgFell(x,y,10);shake(2+i,120);await sleep(150-i*13)}
+    const[x,y]=pC(u),[fx_,fy]=pF(u);u.wolfG=1;u.wolfVor={atk:u.st.atk,spd:u.st.spd,def:u.st.def};u.st.atk=Math.round(u.st.atk*1.35);u.st.spd+=4;u.st.def=Math.round(u.st.def*1.1);
+    ulBlitz(420,'#fff0c0',.85);ulSaeule(fx_,fy,26,'#ffc040','#c85a10',800,.6);ulWelle(fx_,fy,'#f0b020',200,800);ulRisse(fx_,fy,1200,'#ffa030',9,80);
+    sfx('lvl');ulWucht(x,y,11,600,.16);burst(x,y,50,['#f0b020','#5e524a','#ffffff'],{vmin:50,vmax:190});fxWave(x-6,y-6,'#f0d080');fx(x,y-24,'Halbwolf','#f0b020');
+    await sleep(800);await uncastP(u);quiet();
     if(!S.flags.wolfG1){S.flags.wolfG1=1;await bmsg(`${u.n}s Augen werden gelb. Krallen brechen aus den Fingern.`,1600)}},
   async menschengestalt(u){await castP(u,'#ffe9a0');const[x,y]=pC(u);wgFell(x,y,24);u.flash=now+120;delete u.wolfG;if(u.wolfVor){Object.assign(u.st,u.wolfVor);delete u.wolfVor}
     fxRing(x,y,'#ffe9a0');sfx('ok');await sleep(400);await uncastP(u);quiet()},
@@ -144,7 +149,7 @@ Object.assign(NW_PSK,{
   quiet();await afterHit(t)}}
 // Auto-Kampf in Wolfsgestalt
 {const alt=autoCmd;autoCmd=function(m){
-  if(!m.wolfG||(m.lb||0)>=100&&LB[m.id])return alt(m);
+  if(!m.wolfG||(m.lb||0)>=100&&LB[lbId(m)])return alt(m);
   const ks=wolfsKuenste(m),kann=k=>ks.includes(k)&&m.mp>=SK[k].mp,t=aliveEn().sort((a,b)=>a.hp-b.hp)[0];
   if(m.hp<m.st.mhp*.4&&kann('wildesblut'))return{type:'sk',k:'wildesblut',t:m};
   if(aliveEn().length>1&&kann('blutrausch'))return{type:'sk',k:'blutrausch'};
@@ -153,7 +158,7 @@ Object.assign(NW_PSK,{
 
 /* ---------- Englisch ---------- */
 Object.assign(I18N_D,{
-  'Wolfskünste':'Wolf Arts','Krallen':'Claws','Wolfssprung':'Wolf Leap','Wildes Blut':'Wild Blood','Rudelruf':'Pack Call','Vollmond':'Full Moon','Rückwandlung':'Turn Back',
+  'Blutmond':'Blood Moon','Wolfskünste':'Wolf Arts','Krallen':'Claws','Wolfssprung':'Wolf Leap','Wildes Blut':'Wild Blood','Rudelruf':'Pack Call','Vollmond':'Full Moon','Rückwandlung':'Turn Back',
   'Ein Sprung aus großer Höhe. Durchbricht die Abwehr des Gegners.':'A leap from high above. Breaks through the enemy’s defence.',
   'Die Wunden schließen sich. Nimmt auch Gift, Schlaf und Blindheit.':'Wounds close. Also cures poison, sleep and blindness.',
   'Der Angriff der Gruppe steigt für 3 Runden. Kämpft Nox mit, beißt er sofort zu.':'Raises the party’s attack for 3 rounds. If Nox is fighting, he bites at once.',

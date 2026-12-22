@@ -288,7 +288,7 @@ const LORE={
  aurelian:['Aurelian, Hohepriester des Sonnenordens.','Aurelian. Er gab dir das Siegel und nannte dich Sohn.']
 };
 const ELN={feuer:'Feuer',eis:'Eis',licht:'Licht'},ELC={feuer:'#ff8a40',eis:'#8ad8ff',licht:'#ffe07a'};
-const LB={tarek:{n:'Für die Vergessenen'},serana:{n:'Goldener Schnitt'},wolf:{n:'Mondgeheul'},cassian:{n:'Königsschwur'},morla:{n:'Walpurgisnacht'},kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
+const LB={halbwolf:{n:'Blutmond'},tarek:{n:'Für die Vergessenen'},serana:{n:'Goldener Schnitt'},wolf:{n:'Mondgeheul'},cassian:{n:'Königsschwur'},morla:{n:'Walpurgisnacht'},kael:{n:'Sonnenurteil'},lyra:{n:'Morgenröte'},brann:{n:'Bergbrecher'},ivette:{n:'Sternenmantel'},sigrun:{n:'Klingensturm'}};
 const STN={gift:'Gift',schlaf:'Schlaf',blind:'Blind',fessel:'Gefesselt'};
 function bes(id){S.bes=S.bes||{};return S.bes[id]=S.bes[id]||{}}
 const MEMO={

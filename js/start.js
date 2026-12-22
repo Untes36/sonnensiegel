@@ -391,7 +391,7 @@ function drawBattle(){
   zahlenZeichnen();
 }
 // Titelbild: Morgengrauen über den Grenzlanden. Das Siegel geht wie eine Sonne auf,
-// Kael steht links auf dem Felsen, rechts warten die "Schatten". Manchmal flackert das
+// Kaela steht links auf dem Felsen, rechts warten die "Schatten". Manchmal flackert das
 // Siegel und zeigt kurz, wer sie wirklich sind.
 const TTL={crowd:null,em:[]};
 function ttlHill(x,base,amp,f1,f2,ph){return base-amp*(Math.sin(x*f1+ph)*.6+Math.sin(x*f2+ph*2.3)*.4)}
@@ -438,8 +438,9 @@ function drawTitle(){
   if(truth){g.fillStyle=`rgba(255,236,190,${.18*(1-Math.abs(cyc-8.95)/.35)})`;g.fillRect(0,0,W,H)}
   const pos=[[214,170],[236,174],[258,169],[280,175],[300,171],[226,182],[270,184],[294,186]];
   pos.forEach(([x,y],i)=>{const o=TTL.crowd[i%TTL.crowd.length];if(o)fig(o,x-8,y-12+Math.round(Math.sin(t*1.1+i)*.6),1,{shadow:!truth,flip:true})});
-  // Kael auf dem Felsen, von hinten, mit wehender Glut
-  fig(lookOf(mkMember('kael')),26,138,2,{side:true,flip:true});
+  // Die Hauptfigur auf dem Felsen, mit wehender Glut
+  // Auf dem Startbildschirm steht immer Kaela, nach einem Ende oder einer Niederlage die gespielte Figur
+  {const l=lookOf(mkMember('kael'));fig(mode==='title'||S&&S.fem?{...l,...LK.kaela}:l,26,138,2,{side:true,flip:true})}
   // Glutfunken steigen auf
   if(TTL.em.length<26)TTL.em.push({x:Math.random()*W,y:H+Math.random()*20,v:6+Math.random()*10,p:Math.random()*6});
   for(const e of TTL.em){e.y-=e.v*FDT/1000;if(e.y<70){e.y=H+4;e.x=Math.random()*W}const a=Math.min(1,(e.y-70)/60);g.fillStyle=`rgba(255,${180+((e.p*20)|0)},110,${a*.75})`;g.fillRect((e.x+Math.sin(t+e.p)*4)|0,e.y|0,1,1)}

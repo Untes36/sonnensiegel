@@ -366,17 +366,18 @@ function autoCmd(m){
 async function chooseCmd(m){
   while(true){
     const pt=planText();if(pt)note(pt);else quiet();
-    const lbOk=(m.lb||0)>=100&&LB[m.id];
-    const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:m.wolfG?'Krallen':'Angriff',k:0});if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});its.push({l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
+    const its=[];if(lbOk)its.push({l:'✦ '+LB[lbId(m)].n,k:'lb'});its.push({l:m.wolfG?'Krallen':'Angriff',k:0});if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(skillsOf(m).includes('wolfsgestalt'))its.push({l:SK.wolfsgestalt.n,r:SK.wolfsgestalt.mp+' MP',k:'verwandeln',dis:m.mp<SK.wolfsgestalt.mp});its.push({l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
     if(r==='lb')return{type:'lb'};
+    if(r==='verwandeln')return{type:'sk',k:'wolfsgestalt',t:m};
     if(r==='auto'){autoOn();return autoCmd(m)}
     if(r==='swap'){const rs=swapRes(m);const s=await menu(rs.map(x=>{const st=stats(x);return{l:x.n,r:`${x.hp}/${st.mhp}`}}),{cls:'sub',title:'Wer kommt herein?'});if(s<0)continue;return{type:'swap',r:rs[s]}}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1||r==='wolf'){
-      const wk=r==='wolf',ks=wk?wolfsKuenste(m):skillsOf(m);
+      const wk=r==='wolf',ks=wk?wolfsKuenste(m):skillsOf(m).filter(k=>k!=='wolfsgestalt');
       const s=await menu(ks.map(k=>({l:SK[k].n,r:SK[k].mp+' MP',dis:m.mp<SK[k].mp})),{cls:'sub',title:wk?'Wolfskünste':'Technik',move:i=>{const sk=SK[ks[i]];B.msgEl.textContent=gT(sk.n)+': '+gT(tgtTxt(sk.t))+(sk.d?' · '+gT(sk.d):'');B.msgEl.style.visibility='visible'}});
       B.msgEl.style.visibility='hidden';
       if(s<0)continue;const k=ks[s],tt=SK[k].t;
