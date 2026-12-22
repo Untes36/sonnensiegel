@@ -324,6 +324,7 @@ function drawPen(){
   for(let x=0;x<184;x+=14){R(x,87,3,15,wd);R(x,86,1,14,wl);R(x,85,3,1,wk)}
   R(0,92,184,2,wd);R(0,92,184,1,wl);R(0,98,184,2,wd);R(0,98,184,1,wl);R(0,100,184,1,wk);
 }
+function effZeichnen(h){B.eff=B.eff.filter(f=>{if(!f.h!==!h)return true;const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true})}
 function drawBattle(){
   drawBG(MAPS[S.map].bg||'feld');
   if(B.en.some(e=>e.id==='hirte'))drawPen();
@@ -334,6 +335,8 @@ function drawBattle(){
   g.save();
   if(B.shk){const k=(now-B.shk.t0)/B.shk.ms;if(k<1){const m=B.shk.mag*(1-k);g.translate(Math.round(rnd(-m,m)),Math.round(rnd(-m,m)))}else B.shk=null}
   if(B.zm){const z=B.zm,k=(now-z.t0)/z.ms;if(k<1&&k>=0){const q=1+z.z*Math.sin(Math.min(1,k*3)*Math.PI/2)*(1-Math.max(0,k-.5)*2);g.translate(z.x,z.y);g.scale(q,q);g.translate(-z.x,-z.y)}else if(k>=1)B.zm=null}
+  // Bühnenbilder der Ultimates liegen hinter den Figuren (h), alle anderen Effekte davor
+  effZeichnen(1);
   const ens=B.en.slice().sort((a,b)=>a.y-b.y);
   for(const e of ens){
     let a=1,sink=0;
@@ -378,7 +381,7 @@ function drawBattle(){
     if(B.hlp===i){g.fillStyle='#ffe07a';const k=Math.floor(now/200)%2;g.fillRect(x-8-k,y+14,4,4)}
   });
   if(B.orb){const o=B.orb;g.save();g.fillStyle=o.col;g.globalAlpha=.35;g.beginPath();g.arc(o.x,o.y,o.size+4,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(o.x,o.y,o.size,0,7);g.fill();g.fillStyle='#ffffff';g.fillRect(o.x-1,o.y-1,2,2);g.restore()}
-  B.eff=B.eff.filter(f=>{const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true});
+  effZeichnen(0);
   B.parts=B.parts.filter(p=>{
     const t=(now-p.t0)/1000;if(t<0)return true;if(t*1000>p.life)return false;
     const x=p.x+p.vx*t,y=p.y+p.vy*t+.5*p.g*t*t;

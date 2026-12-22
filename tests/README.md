@@ -56,3 +56,7 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 - `--json=datei` Ergebnisse speichern
 
 Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im Test). Die Stellschrauben stehen oben in `js/kampf.js` (`GRAD`, `BOSS_GRAD`, `GRAD_ALLEIN`) und in `js/faehigkeiten.js` (`PLAN_BALKEN`).
+
+## Ultimates
+
+`node ultimates-test.mjs` zeigt alle zehn Ultimates in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
