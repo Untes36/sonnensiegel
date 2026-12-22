@@ -1,7 +1,7 @@
 // Offline-Cache für Sunseal
 // Bei jedem Release beide Zahlen hochzählen: C hier und ?v= in index.html (Spielteile und stil.css)
-const C='sonnensiegel-v76',V='?v=76';
-const TEILE=['grundlagen','texte','klang','figuren','daten','waffen','karten','welt','kampf','faehigkeiten','story','tagebuch','gefaehrten','ende','mutter','fraktion','saat','aurelian','tarektag','neufiguren','nachtwesen','wolfsritter','abspann','grossfiguren','orte','bund','wolfsgestalt','bundrede','hauptsitz','hauptziel','start'].map(n=>'js/'+n+'.js'+V);
+const C='sonnensiegel-v78',V='?v=78';
+const TEILE=['grundlagen','texte','klang','figuren','daten','waffen','karten','welt','kampf','faehigkeiten','story','tagebuch','gefaehrten','ende','mutter','fraktion','saat','aurelian','tarektag','neufiguren','nachtwesen','wolfsritter','abspann','grossfiguren','gegnerbilder','orte','bund','wolfsgestalt','bundrede','hauptsitz','hauptziel','landschaft','gebaeude','finalhoehle','start'].map(n=>'js/'+n+'.js'+V);
 const FILES=['./','index.html','stil.css'+V,...TEILE,'manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','fonts.css','fonts/CHylV-3HFUT7aC4iv1TxGDR9Jn0Eiw.woff2','fonts/CHylV-3HFUT7aC4iv1TxGDR9JnMEi1lR.woff2','fonts/CHylV-3HFUT7aC4iv1TxGDR9JnkEi1lR.woff2','fonts/XRXV3I6Li01BKofINeaB.woff2','fonts/XRXV3I6Li01BKofIO-aBXso.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
