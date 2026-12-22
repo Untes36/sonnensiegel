@@ -75,16 +75,14 @@ function drawWalk(){
   const m=MAPS[S.map],mw=m.rows[0].length,mh=m.rows.length;
   const cxp=Math.max(0,Math.min(mw*T-W,P.px+8-W/2)),cyp=Math.max(0,Math.min(mh*T-H,P.py+8-H/2));
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
-  const x0=Math.floor(ox/T),y0=Math.floor(oy/T),wv=Math.floor(now/400)%4;
-  for(let y=y0;y<=y0+15&&y<mh;y++)for(let x=x0;x<=x0+20&&x<mw;x++){
-    const ch=tileAt(m,x,y);
-    g.drawImage(tileImg(ch,ch==='~'||ch==='w'||ch==='p'?wv:(x*7+y*13)%3),x*T-ox,y*T-oy);
-  }
+  landZeichnen(ox,oy);
   ortTick();
-  const list=ents().map(e=>({...e,py:e.flach?-1:e.y*T+(e.wy||0)}));
+  const list=ents().map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
+  list.push(...gebaeudeListe());
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
   for(const e of list){
+    if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){
       const st=P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=P.moving&&st===0?-1:0,px_=Math.round(P.px-ox),py_=Math.round(P.py-oy);
       gshadow(px_,py_);
@@ -274,14 +272,16 @@ function battleBG(kind){
       for(let y=85;y<180;y+=10)for(let x=(y/10%2)*10-20;x<320;x+=20){R(x,y,10,10,'#d8d0c0');R(x+10,y,10,10,'#a89c88')}
       R(110,85,100,95,'#8a1a2a');R(112,85,2,95,'#e0a92c');R(206,85,2,95,'#e0a92c');
       break;
+    default:if(BG_MEHR[kind])BG_MEHR[kind]({R,grad,ell,layer,ground,ctx:()=>t});
   }
   return bgC[key]=c;
 }
 // Kampfhintergrund: festes Grundbild plus bewegte Schichten und Schwebeteilchen
-const AMB={pass:{n:40,col:['#ffffff','#e8f0ff'],vy:[14,26],vx:[4,10],sz:[1,2]},hoehle:{n:16,col:['#b8a890','#8a7a66'],vy:[-3,3],vx:[-4,4],sz:[1,1]},dom:{n:18,col:['#fff0c0','#ffe8a0'],vy:[-4,2],vx:[-3,3],sz:[1,1]},kerker:{n:10,col:['#8a8a96'],vy:[-3,3],vx:[-3,3],sz:[1,1]},moor:{n:10,col:['#c8ffa0','#a8e080'],vy:[-6,-1],vx:[-4,4],sz:[1,1]}};
+const AMB={urhoehle:{n:22,col:['#fff0c0','#c8f4ee'],vy:[-4,2],vx:[-3,3],sz:[1,1]},pass:{n:40,col:['#ffffff','#e8f0ff'],vy:[14,26],vx:[4,10],sz:[1,2]},hoehle:{n:16,col:['#b8a890','#8a7a66'],vy:[-3,3],vx:[-4,4],sz:[1,1]},dom:{n:18,col:['#fff0c0','#ffe8a0'],vy:[-4,2],vx:[-3,3],sz:[1,1]},kerker:{n:10,col:['#8a8a96'],vy:[-3,3],vx:[-3,3],sz:[1,1]},moor:{n:10,col:['#c8ffa0','#a8e080'],vy:[-6,-1],vx:[-4,4],sz:[1,1]}};
 function drawBG(kind){
   g.drawImage(battleBG(kind),0,0);
   for(const l of bgL[kind]||[]){
+    if(l.nur&&!l.nur())continue;
     let a=1,x=0,y=0;const h=l.h||180;
     if(l.pulse){const w=Math.sin(now/l.ps*6.283)+(l.fl?Math.sin(now/83)*.5+Math.sin(now/131)*.4:0);a=l.pulse[0]+(l.pulse[1]-l.pulse[0])*Math.max(0,Math.min(1,.5+.5*w))}
     if(l.bob)y=Math.round(Math.sin(now/900)*l.bob);
