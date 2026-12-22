@@ -467,7 +467,7 @@ function exprOf(t){
   return'neutral';
 }
 const SHADOW_NAMES=new Set(['Schatten','Schattenkind','Schattenklinge']);
-const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'alter','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Ignacius:'praediger','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'gesa','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerprediger':'praediger','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -600,7 +600,7 @@ function ents0(){
       !f.hirte&&!f.tarek1&&{id:'tarek1',x:20,y:15,look:'tarek',shadow:sl,talk:tarekWeidenau},
       !f.hirte&&!f.tarek1&&{id:'tarek1a',x:21,y:15,look:'kind',shadow:sl,talk:tarekWeidenau},
       !f.hirte&&!f.tarek1&&{id:'tarek1b',x:20,y:16,look:'kind',shadow:sl,talk:tarekWeidenau},
-      f.hirte&&{id:'gesa',x:13,y:4,look:'alter',talk:talkWitwe},
+      f.hirte&&{id:'gesa',x:13,y:4,look:'gesa',talk:talkWitwe},
       S.chap>=3&&{id:'dsied',x:9,y:8,look:'siedler',talk:talkDorfSiedler},S.chap>=3&&{id:'dsied2',x:18,y:15,look:'siedlerin',talk:talkDorfSiedler},
       S.chap>=3&&{id:'dfah1',x:5,y:3,emblem:'orden',torn:S.chap>=4},S.chap>=3&&{id:'dfah2',x:16,y:12,emblem:'orden',torn:S.chap>=4},f.hirte&&{id:'em4',x:15,y:3,emblem:'kreis'}].filter(Boolean);
     case 'wald':return[

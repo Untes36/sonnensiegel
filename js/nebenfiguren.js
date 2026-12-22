@@ -297,6 +297,7 @@ const NF={
   raeuber:{f:'langm',bart:'voll',auge:'klein',iris:'#4a3a2a',breit:2,hut:'filz',band:'#8a2a2a',braue:1.4},
   // Volk
   bauer:{f:'kurz',auge:'klar',iris:'#6a7a3a',stoppel:1},baeuerin:{f:'zoepfe',auge:'weich',iris:'#7a5a3a',schuerze:'#e8dcc8'},buerger:{f:'seite',auge:'klar',iris:'#4a7a8a'},
+  gesa:{f:'dutt',auge:'weich',iris:'#6a8a5a',alt:2,hut:'kopftuch',punkt:'#9a86b0',schal:'#8a7a94',schuerze:'#d8ccc0'},
   alter:{f:'glatze',bart:'voll',auge:'klein',iris:'#7a8a9a',alt:2},sammlerin:{f:'offen',auge:'rund',iris:'#5a7a3a',schal:'#a0b070'},gabel:{f:'wirr',bart:'kurz',auge:'klein',iris:'#5a4a2a'},
   torf:{f:'stoppel',auge:'klein',iris:'#5a4a3a',breit:1,stoppel:1},korb:{f:'kranzzopf',auge:'weich',iris:'#6a6a3a',schal:'#a09060'},holzfaeller:{f:'kurz',bart:'voll',auge:'klein',iris:'#5a7a4a',breit:2},
   fluechtling:{f:'wirr',auge:'klar',iris:'#6a7a8a',stoppel:1,schal:'#5a5a6a'},fluechtlingin:{f:'offen',auge:'weich',iris:'#7a7a9a',schal:'#5a5a6a'},gefangener:{f:'langm',bart:'voll',auge:'klein',iris:'#6a5a4a',alt:1},

@@ -9,16 +9,27 @@ const WG_SCHWEIF={
   hoch:[[[17,22,1],[20,22,2],[23,19,3],[25,14,3],[26,9,3],[27,4,2],[29,0,1]],[[17,22,1],[20,22,2],[23,19,3],[26,14,3],[28,9,3],[30,4,2],[32,1,1]]],
   tief:[[[17,24,1],[19,26,2],[22,28,2],[25,29,2],[28,30,1]]]
 };
-function wgSchweif(A,f,pose,wag){
+// Fellfarben: m Grundton, l Längen, s helle Spitzen; Kaela behält die Töne ihres Haars
+const wgFarben=(o,f)=>o.pid==='kaela'?kaHaar(f):{o:heHaar(gbMix(f,'#2a1420',.2)),m:heHaar(f),l:heHaar(gbMix(f,'#fff0d0',.25)),s:heRamp(gbMix(f,'#fff6e4',.72),'#6a4a3a','#ffffff')};
+function wgSchweif(M,q,pose,wag){
   const L=pose==='run'||pose==='strike'?WG_SCHWEIF.lauf:pose==='cast'||pose==='victory'||pose==='wind'?WG_SCHWEIF.hoch:pose==='hurt'||pose==='kneel'||pose==='ko'?WG_SCHWEIF.tief:WG_SCHWEIF.steh;
-  const n=L.length,w=n<3?wag%n:[0,1,2,1][wag%4],p=L[w],d=adj(f,.66),l=adj(f,1.3),sp=adj(f,1.75),m=new Map();
-  for(let i=0;i<p.length-1;i++)for(let k=0;k<6;k++){const q=k/6,x=p[i][0]+(p[i+1][0]-p[i][0])*q,y=p[i][1]+(p[i+1][1]-p[i][1])*q,r=p[i][2]+(p[i+1][2]-p[i][2])*q,s=(i+q)/(p.length-1);
-    for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const e=Math.hypot(a,b);if(e>r+.3)continue;
-      const X=Math.round(x+a),Y=Math.round(y+b),c=s>.72?(e>r-.8&&a+b>0?l:sp):a+b>r*.7?d:a+b<-r*.7?l:f;m.set(X+','+Y,c)}}
-  for(const[k,c]of m){const[x,y]=k.split(',').map(Number);A(x,y,1,1,c)}
+  const n=L.length,p=L[n<3?wag%n:[0,1,2,1][wag%4]],z=p.length-1;
+  // hinten dunkler als das Haar, damit sich die Rute davon abhebt; erst die Spitze wird hell
+  const du=q.o.map(c=>gbMix(c,'#3a1020',.22));
+  M.s(p.map(([x,y,r],i)=>[x,y,i===z?.7:r]),du,{rand:1,h:.54});
+  M.s(p.slice(1).map(([x,y,r],i)=>[x-.5,y-.4,i===z-1?.5:r*.55]),q.m,{h:.58,bis:q.l});
+  // Fellbüschel an den Außenseiten, jedes zweite Glied
+  for(let i=1;i<z;i++){const[x,y,r]=p[i],dx=p[i+1][0]-p[i-1][0],dy=p[i+1][1]-p[i-1][1],d=Math.hypot(dx,dy)||1,u=dx/d,v=dy/d,e=i&1?1:-1,ra=i>z*.7?q.l:q.o;
+    M.s([[x-u,y-v,r*.55],[x+u*1.6-v*e*r*.6,y+v*1.6+u*e*r*.6,r*.42],[x+u*4-v*e*(r+.6),y+v*4+u*e*(r+.6),.5]],ra,{rand:1,h:.54})}
+  const[a,b]=p[z],[c,d]=p[z-1],[k,l]=p[z-2];M.s([[(c+k)/2,(d+l)/2,1.1],[c,d,1.7],[a,b,1.1],[a+(a-c)*.5,b+(b-d)*.5,.5]],q.s,{h:.6,rand:3});
+  M.leeren();
 }
-// Spitze Ohren über dem Haar oder Helm
-function wgOhren(A,f){const d=adj(f,.66),l=adj(f,1.3);for(const[x,c]of[[14,d],[7,f]]){A(x,-4,5,4,c,1);A(x+1,-6,3,2,c);A(x+1,-8,2,2,c);A(x+1,-9,1,1,l);A(x+2,-5,1,4,'#d88a8a');A(x+1,-8,1,4,l)}}
+// Wolfsohren mit hellem Fell in der Muschel und Büscheln am Ansatz
+function wgOhren(M,q){
+  M.v([[13,1.6],[17.6,2.6],[17.8,-5.6]],q.o,{rand:1,h:.5});M.v([[14.8,1],[16.8,1.4],[17,-2.8]],'#a8605c');M.s([[13.4,1.6,.8],[15.6,-.4,.5]],q.l);
+  M.v([[5.8,2.8],[11,1.4],[7.4,-6.4]],q.m,{rand:1,h:.7});M.v([[7,1.8],[9.6,1],[7.6,-3.4]],'#d88a80');M.p(7,-6,q.s[4],1,2);
+  M.s([[10,2,.9],[8.8,0,.5]],q.s);M.s([[6.4,2.8,.8],[7,.4,.5]],q.s,{h:.6});M.leeren();
+}
 // Klauen statt Schwert: Pranke an der vorderen Hand, dazu Pfoten
 // (Pixel mit s=2 bekommen in fig() keinen dunklen Rand, so bleiben die Krallen fein.)
 const WG_KRALLE={ // je Kralle: Pixel [dx, dy] ab der Handmitte, von der Wurzel zur Spitze
@@ -26,26 +37,32 @@ const WG_KRALLE={ // je Kralle: Pixel [dx, dy] ab der Handmitte, von der Wurzel 
   vor:[[[-2,-1],[-3,-2],[-4,-2],[-5,-2],[-6,-1]],[[-2,0],[-3,0],[-4,0],[-5,0],[-6,0],[-7,1]],[[-2,1],[-3,2],[-4,2],[-5,2],[-6,3]]],
   hoch:[[[-2,-1],[-2,-2],[-2,-3],[-3,-4]],[[0,-2],[0,-3],[-1,-4],[-1,-5]],[[2,-1],[2,-2],[2,-3],[1,-4]]]
 };
-function wgKlauen(A,f,pose){
-  const H=(POSE[pose]||{}).h,d=adj(f,.78),l=adj(f,1.3),[x,y]=H||[3,19];
+function wgKlauen(A,M,q,pose,fr){
+  const H=(POSE[pose]||{}).h,[x,y]=H||[3.4,19.4],sx=12.4,sy=16.4;
   const art=pose==='strike'?'vor':['cast','victory','guard','wind'].includes(pose)?'hoch':'tief';
-  // schmale Pranke mit Fellbüscheln am Handgelenk
-  A(x-1,y-1,3,3,f);A(x-1,y-1,2,1,l);A(x+1,y+1,1,1,d);
-  if(art==='vor'){A(x+2,y-1,2,3,f);A(x+4,y-1,1,1,l);A(x+4,y+1,1,1,d)}
-  else if(art==='hoch'){A(x-1,y+2,3,1,f);A(x,y+3,1,1,d);A(x+2,y+2,1,1,d)}
-  else{A(x+2,y-2,1,3,f);A(x+3,y-2,1,2,l);A(x+3,y,1,1,d)}
-  for(const k of WG_KRALLE[art])k.forEach(([a,b],i)=>A(x+a,y+b,1,1,i===0?'#b8a888':i<k.length-1?'#efe6d2':'#ffffff',2));
-  // Pfote: Fell über dem Fuß, drei kleine Krallen
-  const L=pose==='kneel'||pose==='run'?null:(LEGS[pose==='hurt'?'wind':pose]||LEGS.idle)[1];
-  if(L){A(L[4],29,4,2,f);A(L[4]+1,29,2,1,l);A(L[4]-1,30,5,1,f);A(L[4]-1,31,5,1,d);for(let j=0;j<3;j++)A(L[4]-1+j*2,31,1,1,'#efe6d2',2)}
+  // Fell vom Ellbogen bis zur Pranke, mit abstehenden Büscheln
+  const ex=H?(sx+x)/2+(y<sy-3?1.2:.4):8.8,ey=H?(sy+y)/2+(y<sy-3?1.4:1.2):19.8,d=Math.hypot(x-ex,y-ey)||1,u=(x-ex)/d,v=(y-ey)/d,s=u<0?-1:1;
+  for(const[k,l]of[[0,3],[.4,2.6]]){const a=ex+(x-ex)*k,b=ey+(y-ey)*k;M.s([[a+u,b+v,1.4],[a-v*s*1.6-u,b+u*s*1.6-v,1],[a-v*s*l-u*1.8,b+u*s*l-v*1.8,.5]],q.l,{rand:1,h:.5,bis:q.s})}
+  M.s([[ex,ey,1.9],[(ex+x)/2,(ey+y)/2,1.8],[x,y,1.7]],q.m,{rand:1,h:.6,bis:q.o});M.k(x,y,2.1,1.9,q.m,{rand:1,h:.62});
+  M.s([[ex-.4,ey-1,.6],[(ex+x)/2,(ey+y)/2-1.2,.5]],q.s[3]);M.leeren();
+  const X=Math.round(x),Y=Math.round(y);for(const k of WG_KRALLE[art])k.forEach(([a,b],i)=>A(X+a,Y+b,1,1,i===0?'#b8a888':i<k.length-1?'#efe6d2':'#ffffff',2));
+  // Hinterläufe: Fell am Schienbein, breite Pfoten mit drei kleinen Krallen
+  if(pose==='kneel'||pose==='ko')return;
+  (LEGS[pose==='run'?'run'+fr:pose==='hurt'?'wind':pose]||LEGS.idle).forEach((L,i)=>{const F=i?q.m:q.o,a=L[4];
+    M.s([[L[2]+1.6,25.6,1.7],[a+2.6,28.6,1.5]],F,{rand:1,h:i?.6:.42});M.s([[a+3.6,26.4,1],[a+5,28.6,.5]],i?q.l:q.m,{h:.5});M.k(a+1.4,30.2,2.9,1.7,F,{rand:1,h:i?.64:.46});if(i)M.p(a,29,q.s[3],2,1);M.leeren();
+    for(let j=0;j<3;j++)A(a-1+j*2,31,1,1,i?'#efe6d2':'#b8a888',2)});
 }
 // Im Kampf: kein Schwert, dafür Klauen; der Schweif wedelt
 {const alt=lookOf;lookOf=function(m){const l=alt(m);if(!l.wolfX||!m||m.id!=='kael')return l;
   return{...l,w:{t:'klaue',c:'#fff4dc'},wolfX:{...l.wolfX,klaue:1,wag:Math.floor(now/170)%4}}}}
 // Porträt (Ultimate): Wolfsohren und Fänge
 {const alt=portMake;portMake=function(o,...r){const G=alt(o,...r);if(!o.wolfX||!G)return G;
-  const f=o.wolfX.fell,d=adj(f,.34),P=(x,y,c)=>{if(x>=0&&x<64&&y>=0&&y<60)G[y][x]=c};
-  for(const s of[-1,1])for(let y=0;y<17;y++){const w=y*.42,cx=31.5+s*(20-y*.32);for(let x=Math.floor(cx-w-1);x<=cx+w+1;x++){const e=Math.abs(x-cx);P(x,y,e>w?d:e<w*.45&&y>5?'#d88a8a':x<cx?adj(f,1.25):f)}}
+  const q=wgFarben(o,o.wolfX.fell),M=hePinsel((x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<64&&y>=0&&y<60)G[y][x]=c},(x,y)=>!!(G[Math.round(y)]&&G[Math.round(y)][Math.round(x)]));
+  for(const s of[-1,1]){const X=x=>32+s*x,h=s<0?.62:.5;
+    M.v([[X(8),11],[X(20),18],[X(19.4),0]],q.m,{rand:1,h:h+.04,vy:.1});M.v([[X(11.6),11.6],[X(18.2),15.4],[X(18),4.4]],heRamp('#d08078','#5a2030'),{h:.5});
+    // Fell in der Muschel und Büschel am Ansatz
+    M.s([[X(11),13,1.4],[X(13.4),9.4,1],[X(16.4),6.4,.5]],q.s,{rand:2,h:h});M.s([[X(13.6),14.6,1.3],[X(15.6),11.4,.8],[X(17.4),9.4,.5]],q.l,{rand:2,h:h});
+    M.s([[X(7),11.6,1.5],[X(10),13.6,1.3],[X(12),17,.5]],q.o,{rand:2,h:h});M.s([[X(20),18,1.6],[X(20.6),14,1],[X(22.6),10.6,.5]],q.l,{rand:2,h:h});M.ln(X(19),1,X(20),5,q.s[4])}
   return G}}
 
 /* ---------- Effekte ---------- */
