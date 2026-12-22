@@ -509,15 +509,19 @@ LK.dornmutter={mon:'schrat',dog:1,body:'#5e3c4a',dark:'#2e1a26',laub:'#3e5a3a',g
 function gbKasten(lk){let x=99,y=99,r=-99,u=-99;for(const p of hdBuild({...lk,pose:'idle',eye:'open',fr:0,sw:0})){x=Math.min(x,p[0]);y=Math.min(y,p[1]);r=Math.max(r,p[0]+p[2]);u=Math.max(u,p[1]+p[3])}return{x,y,w:r-x,h:u-y}}
 {const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);if(!e.lk||!GB_BILD[e.lk.mon])return e;
   if(e.lk.mon==='reiter'&&n>1){e.s=1;[e.x,e.y]=(n===2?[[48,64],[102,108]]:[[44,48],[116,82],[48,118]])[i]||[e.x,e.y]}
+  // Der Werwolf ist breit gebaut und wirkte in voller Größe zu wuchtig (David); er steht dabei weiter auf dem Kampfplatz
+  if(e.lk.mon==='werwolf'&&e.s===2){e.s=1.5;e.x+=6;e.y+=26}
   if(e.s>1){const k=gbKasten(e.lk);e.y+=Math.max(0,Math.min(20-(e.y+k.y*e.s),156-(e.y+32*e.s)));e.x+=Math.max(0,6-(e.x+k.x*e.s))}
   return e}}
 // Fein gemalte Figuren bestehen aus sehr vielen Bildpunkten. Damit der Kampf auf dem Handy flüssig bleibt,
 // wird jede Haltung nur einmal gemalt und danach als fertiges Bild eingesetzt.
 const GB_FERTIG=new WeakMap();
 {const alt=fig;fig=function(o,x,y,s,opt={}){
-  if(!opt.hd||!o.mon||opt.shadow||s!==Math.round(s))return alt(o,x,y,s,opt);
+  if(!opt.hd||!o.mon||opt.shadow)return alt(o,x,y,s,opt);
+  // krumme Größen: einfach gemalt und beim Einsetzen gestreckt
+  const f=s===Math.round(s)?1:s;s/=f;
   const P=hdBuild(o),key=s+(opt.flip?'f':'')+(opt.tint||'');let m=GB_FERTIG.get(P);if(!m)GB_FERTIG.set(P,m={});
   let b=m[key];if(!b){let x0=0,y0=0,x1=24,y1=32;for(const p of P){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]+p[2]);y1=Math.max(y1,p[1]+p[3])}
     if(opt.flip)[x0,x1]=[24-x1,24-x0];x0-=2;y0-=2;x1+=2;y1+=2;
     const c=document.createElement('canvas');c.width=(x1-x0)*s;c.height=(y1-y0)*s;alt(o,-x0*s,-y0*s,s,{hd:1,flip:opt.flip,tint:opt.tint,ctx:c.getContext('2d')});b=m[key]={c,x:x0*s,y:y0*s}}
-  const z=opt.ctx||g;z.save();if(opt.alpha!=null)z.globalAlpha=opt.alpha;z.imageSmoothingEnabled=false;z.drawImage(b.c,Math.round(x+b.x),Math.round(y+b.y));z.restore()}}
+  const z=opt.ctx||g;z.save();if(opt.alpha!=null)z.globalAlpha=opt.alpha;z.imageSmoothingEnabled=false;z.drawImage(b.c,Math.round(x+b.x*f),Math.round(y+b.y*f),b.c.width*f,b.c.height*f);z.restore()}}

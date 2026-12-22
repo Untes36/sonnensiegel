@@ -255,7 +255,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
   const legC=heRamp(plate?gbMix(c,'#1a1034',.12):(o.legs||'#4a3a2a')),boot=heRamp(plate?gbMix(c,'#1a1034',.28):(o.boots||'#3a2618'));
   const bar=ar.t==='leder'||ar.bare,armC=HA.ruest?HA.ruest.stoff(ar).arm:bar?sk:r,schnell=pose==='run'||pose==='strike',z=schnell?2.2:pose==='wind'?.8:0,w=schnell?fr:sw;
   const M=heBlatt(P,UX,UY),kap=hv&&hv.t==='kapuze',cap=hv&&['helm','kapuze','mitra'].includes(hv.t),wh=hv&&hv.t==='hut'&&!hv.k&&!HA.hut;
-  const HC={h:hr,w,z,o,s:sk,r,gold,schnell,kneel,H:PS.h};
+  const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell,kneel,H:PS.h};
   /* hinter dem Körper */
   if(kap)M.k(14.4,8,6,8.6,(o.nf?heTuch:heRamp)(hv.c),{h:.36});
   HA.hinten(M,HC);
