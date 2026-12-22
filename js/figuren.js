@@ -55,6 +55,7 @@ const LK={
  haendler:{hair:'#2a2a2a',hs:'short',beard:'#2a2a2a',skin:'#d8a880',a:{t:'tunic',c:'#8a5a9a'},h:{t:'hut',c:'#6a3a7a'},legs:'#4a3a4a'},
  bauer:{hair:'#6b4a2a',hs:'short',skin:'#e8b890',a:{t:'tunic',c:'#8a9a5a'},legs:'#5a4a3a'},
  baeuerin:{hair:'#a0703a',hs:'long',fem:1,skin:'#f0c8a0',a:{t:'robe',c:'#9a5a6a',trim:'#c8a070'}},
+ gesa:{hair:'#c8c4cc',hs:'long',fem:1,skin:'#e4c0a4',a:{t:'robe',c:'#3a3450',trim:'#8a6a9a',sash:'#5a4a70'},h:{t:'hut',c:'#4a3a5c'},w:{t:'stock'}},
  alter:{hair:'#d0d0d0',hs:'short',beard:'#d0d0d0',skin:'#e0b898',a:{t:'tunic',c:'#6a6a8a'},legs:'#4a4a5a',w:{t:'stock'}},
  sammlerin:{hair:'#5a3a2a',hs:'long',fem:1,skin:'#e8c0a0',a:{t:'robe',c:'#6a8a4a',trim:'#a0b070'},w:{t:'korb'}},
  gabel:{hair:'#4a3a2a',hs:'short',beard:'#4a3a2a',skin:'#d8a880',a:{t:'tunic',c:'#7a6a4a',bare:1},legs:'#4a3a2a',w:{t:'gabel'}},

@@ -61,13 +61,13 @@ hdMake=function(o){
   const pose=o.pose||'idle',fr=o.fr||0,sw=o.sw||0,zu=o.eye==='blink'||o.eye==='closed'||o.eye==='hurt'||pose==='ko';
   if(o.wolfX){const W=o.wolfX,f=W.fell||o.hair,fd=adj(f,.72),fl=adj(f,1.35),ir=W.iris||'#f0b020';
     // buschiger Schweif vor dem Umhang, damit man ihn gut sieht
-    wgSchweif(A,f,pose,W.wag==null?sw:W.wag);
+    const M=heBlatt(P,ux,uy),q=wgFarben(o,f);wgSchweif(M,q,pose,W.wag==null?sw:W.wag);
     // spitze Ohren
-    wgOhren(A,f);
+    wgOhren(M,q);
     // gelbe Augen (der Kopf ist schon vergrößert, darum nur umfärben) und Fänge
-    for(const p of P)if(p[4]==='IRI'||p[4]==='EYE'&&!o.pid&&!o.nf)p[4]=ir;
-    A(7,12,1,1,'#ffffff');A(9,12,1,1,'#f4f0f0');
-    if(W.klaue)wgKlauen(A,f,pose);
+    for(const p of P)if(p[4]==='IRI'||p[4]==='EYE'&&!o.pid&&!o.nf)p[4]=ir;else if(p[4]==='#9ae8ee')p[4]='#ffe68a';
+    A(7,12,1,1,'#ffffff');
+    if(W.klaue)wgKlauen(A,M,q,pose,fr);
   }
   if(o.vamp){const V=o.vamp;
     // hoher Kragen am Umhang
