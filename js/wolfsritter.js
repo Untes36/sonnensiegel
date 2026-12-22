@@ -86,10 +86,10 @@ monMake=function(o,P,pose,fr,sw){
 
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
-  wolfsritter:{human:1,lvS:1,n:'Wolfsritter',tn:'Wolfsritter',look:'wolfsritter',hp:300,atk:25,def:12,mag:8,spd:11,xp:90,g:60,sk:'wolfsritter',lines:['Im Namen des Sonnenkönigs!','Lauf ruhig. Mein Wolf mag es, wenn sie laufen.','Ein Ritter, ein Wolf. Ein Leben lang.']},
-  wolfsritterin:{human:1,lvS:1,n:'Wolfsritterin',tn:'Wolfsritterin',look:'wolfsritterin',hp:270,atk:23,def:10,mag:10,spd:14,xp:90,g:60,sk:'wolfsritter',lines:['Für Severus!','Mein Wolf hat deine Spur seit Tagen.','Steh still, dann geht es schneller.']},
-  kriegswolf:{real:1,lvS:1,n:'Kriegswolf',tn:'Kriegswolf',look:'kriegswolf',hp:210,atk:23,def:9,mag:4,spd:16,xp:60,g:10,sk:'kriegswolf',wk:'feuer',lines:['*Ein tiefes, geduldiges Knurren*','*Stahl klirrt bei jedem Schritt*','*Er sieht zu seinem Ritter, dann zu dir*']},
-  wulfhart:{boss:1,big:1,sz:2.4,human:1,lvS:1,n:'Marschall Wulfhart',tn:'Marschall Wulfhart',look:'wulfhart',hp:1250,atk:31,def:14,mag:12,spd:13,xp:900,g:400,sk:'wulfhart',lines:['Ich habe dich auf Magnus\' Knien sitzen sehen. Steh auf, Kind.','Grau! Halt sie fest!','Ich jage seit vierzig Jahren. Du bist nicht die schwerste Beute.']}
+  wolfsritter:{human:1,lvS:1,n:'Wolfsritter',tn:'Wolfsritter',look:'wolfsritter',hp:300,atk:25,def:12,mag:8,spd:11,xp:90,g:60,lines:['Im Namen des Sonnenkönigs!','Lauf ruhig. Mein Wolf mag es, wenn sie laufen.','Ein Ritter, ein Wolf. Ein Leben lang.']},
+  wolfsritterin:{human:1,lvS:1,n:'Wolfsritterin',tn:'Wolfsritterin',look:'wolfsritterin',hp:270,atk:23,def:10,mag:10,spd:14,xp:90,g:60,lines:['Für Severus!','Mein Wolf hat deine Spur seit Tagen.','Steh still, dann geht es schneller.']},
+  kriegswolf:{real:1,lvS:1,n:'Kriegswolf',tn:'Kriegswolf',look:'kriegswolf',hp:210,atk:23,def:9,mag:4,spd:16,xp:60,g:10,wk:'feuer',lines:['*Ein tiefes, geduldiges Knurren*','*Stahl klirrt bei jedem Schritt*','*Er sieht zu seinem Ritter, dann zu dir*']},
+  wulfhart:{boss:1,big:1,sz:2.4,human:1,lvS:1,n:'Marschall Wulfhart',tn:'Marschall Wulfhart',look:'wulfhart',hp:1250,atk:31,def:14,mag:12,spd:13,xp:900,g:400,lines:['Ich habe dich auf Magnus\' Knien sitzen sehen. Steh auf, Kind.','Grau! Halt sie fest!','Ich jage seit vierzig Jahren. Du bist nicht die schwerste Beute.']}
 });
 BOSS_LV.wulfhart=19;
 Object.assign(LORE,{
@@ -103,34 +103,6 @@ Object.assign(LORE,{
 const WR_WOLF_S=1.4;
 const mkEnemy0_wr=mkEnemy;
 mkEnemy=function(id,i,n){const e=mkEnemy0_wr(id,i,n);if(id==='kriegswolf'&&e.s===1){e.s=WR_WOLF_S;e.y-=Math.round(32*(WR_WOLF_S-1));e.x-=Math.round(12*(WR_WOLF_S-1))}return e};
-const WR_ESK={
-  async wolfsritter(e,t,r){const nm=eName(e);
-    if(r<.26){note(`${nm}: Wolfsklinge!`);const{d}=phys(e,t,1.55);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxSlash(x,y,'#e8ecf4',true);shake(5,300);hurt(t,d,0,{heavy:1})},{jump:6});quiet();return 2}
-    if(r<.38&&!(e.buf&&e.buf.def)){note(`${nm}: Schildwall!`);await castE(e,WR_SILBER);const[x,y]=eC(e);fxRing(x,y,WR_SILBER);e.buf=e.buf||{};e.buf.def=3;fx(x,y-e.s*10-8,'Abwehr ↑','#c0d8ff');
-      const w=B.en.find(x=>x.hp>0&&x.id==='kriegswolf');if(w){w.buf=w.buf||{};w.buf.atk=2;const[wx,wy]=eC(w);fx(wx,wy-14,'Angriff ↑','#ff9a6a')}
-      await sleep(400);quiet();return 1}
-  },
-  async kriegswolf(e,t,r){const nm=eName(e),rudel=B.en.some(x=>x!==e&&x.hp>0&&(x.id==='wolfsritter'||x.id==='wolfsritterin'||x.id==='wulfhart'||x.id==='kriegswolf'));
-    if(r<.3){note(`${nm}: Reißen!`);const{d}=phys(e,t,1.25);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#ff6a5a');hurt(t,d,0);if(t.hp>0&&Math.random()<.45)addSt(t,'gift',1,0)},{jump:14});quiet();return 2}
-    if(r<.5&&rudel){note(`${nm}: Rudelbiss!`);await lungeE(e,t,async()=>{for(let i=0;i<2;i++){const[x,y]=pC(t);fxClaw(x+i*3,y+i*2,'#ffd080');hurt(t,phys(e,t,.8).d,0);await sleep(150)}},{jump:14});quiet();return 2}
-    note(`${nm} beißt zu.`);const{d}=phys(e,t,1);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#ff9a9a');hurt(t,d,0)},{jump:14});quiet();return 2;
-  },
-  async wulfhart(e,t,r){const nm=eName(e);
-    if(r<.24){note(`${nm}: Wolfsansturm!`);const{d}=phys(e,t,1.8);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#e8ecf4',true);fxClaw(x+4,y+2,'#ff6a5a');shake(8,420);hurt(t,d,0,{heavy:1})},{jump:12});quiet();return 2}
-    if(r<.38&&B.en.filter(x=>x.hp>0).length<3){note(`${nm}: Ruf des Rudels!`);await castE(e,'#ffd23a');shake(4,400);
-      const n=mkEnemy('kriegswolf',B.en.length%4,4);B.en.push(n);const[x,y]=eC(n);burst(x,y,20,['#6a6a74','#c0c8d4','#ffd23a'],{vmax:90});updPanel();await sleep(500);quiet();return 1}
-    if(r<.52&&!e.heul){e.heul=1;note(`${nm}: Graus Geheul!`);await castE(e,'#ffd23a');shake(5,500);const[x,y]=eC(e);fxRing(x,y,'#ffd23a');e.buf=e.buf||{};e.buf.atk=3;fx(x,y-e.s*10-8,'Angriff ↑','#ff9a6a');
-      for(const m of alivePa())if(Math.random()<.4){m.buf=m.buf||{};m.buf.schwach=2;const[px,py]=pC(m);fx(px,py-20,'Angst','#d0c0ff')}await sleep(500);quiet();return 1}
-    if(r<.64){note(`${nm}: Lanzenkreis!`);await castE(e,WR_SILBER);for(const m of alivePa()){const[x,y]=pC(m);fxSlash(x,y,'#e8ecf4');hurt(m,phys(e,m,.75).d,0);await sleep(90)}await sleep(350);quiet();return 3}
-  }
-};
-const enemyTurn0_wr=enemyTurn;
-enemyTurn=async function(e){
-  const h=e&&e.d&&WR_ESK[e.d.sk];
-  if(h&&B){const al=alivePa();if(!al.length)return;const t=pick(al);const r=await h(e,t,Math.random());
-    if(r){if(r===2&&t.hp<=0)await bmsg(`${t.n} geht zu Boden!`,700);if(r===3)for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}}
-  return enemyTurn0_wr(e);
-};
 
 /* ---------- Kapitel 3: Palastwachen und der Zwinger in Aurenhall ---------- */
 const WR_GARDE=['wolfsritter','kriegswolf'];

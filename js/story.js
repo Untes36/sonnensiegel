@@ -2147,7 +2147,7 @@ function besHTML(id){
    (S.seal&&tr?`<p class="hint">Durch die Risse im Siegel sieht Kael ihr wahres Gesicht.</p>`:'')+
    `<p>${esc(tr?L[1]:L[0])}</p></div></div>`+
    (b.an?`<p>Lebenspunkte: <b>${d.hp}</b>${d.lvS?' (wächst mit der Gruppe)':''}</p>`:'')+`<p>Schwäche: <b style="color:${d.wk&&b.wk?ELC[d.wk]:'#c9c0e6'}">${d.wk?(b.wk?ELN[d.wk]:'???'):'keine'}</b>`+(d.rs&&b.rs?` · Widerstand: <b>${ELN[d.rs]}</b>`:'')+`</p>`+
-   `<p>Besiegt: ${b.k||0}</p>`;
+   (()=>{const l=(FAEH[id]||[]).filter(f=>b.f&&b.f[f.n[0]]).map(f=>gT((tr&&f.w||f.n)[0]));return l.length?`<p>${esc(gT(`Fähigkeiten: ${l.join(', ')}`))}</p>`:''})()+`<p>Besiegt: ${b.k||0}</p>`;
 }
 async function besMenu(){
   const ids=Object.keys(EN).filter(id=>S.bes&&S.bes[id]&&S.bes[id].s);

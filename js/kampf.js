@@ -77,7 +77,7 @@ function updPanel(){
   if(!B)return;
   const alive=B.en.filter(e=>e.hp>0);
   const stB=u=>u.sts?Object.keys(u.sts).map(k=>`<i class="sd ${k}" title="${STN[k]}"></i>`).join(''):'';
-  B.enEl.innerHTML=alive.map(e=>`<div>${esc(eName(e))}${e.suf||''}<em class="lv${e.lv>avgLv()+4?' hi':''}">Lv ${e.lv}</em>${stB(e)}</div>`).join('');
+  B.enEl.innerHTML=alive.map(e=>`<div>${esc(eName(e))}${e.suf||''}<em class="lv${e.lv>avgLv()+4?' hi':''}">Lv ${e.lv}</em>${stB(e)}${e.plan?'<em class="lv hi">!</em>':''}</div>`).join('');
   B.paEl.innerHTML='<div class="pr ph"><span></span><span>LP</span><span>MP</span></div>'+B.pa.map((m,i)=>{const s=stats(m);return`<div class="pr${i===B.act?' on':''}${m.hp<=0?' ko':''}"><span class="nm${(m.lb||0)>=100?' lbf':''}">${esc(m.n)}<em class="lv">Lv ${m.lv}</em>${stB(m)}<i class="gb lb"><i style="width:${Math.round(m.lb||0)}%"></i></i></span><span><b class="${m.hp<s.mhp/4?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${m.hp<s.mhp/4?'lo':m.hp<s.mhp/2?'md':''}"><i style="width:${Math.max(0,Math.min(100,m.hp/s.mhp*100))}%"></i></i></span><span>${m.mp}<i class="gb mp"><i style="width:${Math.max(0,Math.min(100,m.mp/Math.max(1,s.mmp)*100))}%"></i></i></span></div>`}).join('');
 }
 /* ---------- Kampfanimation ---------- */
@@ -244,12 +244,12 @@ function hurt(t,dmg,isEnemy,o={}){
     if(w){const h=Math.floor(dmg/2);dmg-=h;hurt(w,Math.max(1,Math.round(h*.7)),0,{treu:1});if(!B)return}}
   if(!isEnemy&&dmg>0&&!o.poison)t.hitT=B.tid;
   if(dmg===0&&!o.poison){const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*4:12),'Daneben','#c0c0d0');return}
-  let tag=null;
+  let tag=null;const lp0=t.hp;
   if(isEnemy&&o.el){const b=bes(t.id);if(t.d.wk===o.el){dmg=Math.round(dmg*1.6);b.wk=1;tag=['Schwäche!',ELC[o.el]]}else if(t.d.rs===o.el){dmg=Math.max(1,Math.round(dmg*.5));b.rs=1;tag=['Widerstand','#b0b0c0']}}
   if(t.sts&&t.sts.schlaf&&!o.poison){delete t.sts.schlaf;if(!Object.keys(t.sts).length)delete t.sts}
   if(!isEnemy&&dmg>0)t.lb=Math.min(100,(t.lb||0)+Math.max(4,dmg/(t.st?t.st.mhp:stats(t).mhp)*120));
   if(tag){const[x,y]=isEnemy?eC(t):pC(t);setTimeout(()=>B&&fx(x,y-t.s*12-4,tag[0],tag[1]),120)}
-  t.hp=Math.max(0,t.hp-dmg);t.flash=T0()+170;t.hurtT=T0()+340;t.jit=T0()+260;sfx('hit');
+  t.hp=Math.max(0,t.hp-dmg);if(isEnemy&&!o.poison)planTreffer(t,lp0-t.hp,o.el&&t.d.wk===o.el);t.flash=T0()+170;t.hurtT=T0()+340;t.jit=T0()+260;sfx('hit');
   if(o.crit){shake(5,280);B.flashAll=T0()+90}
   if(isEnemy){
     const[x,y]=eC(t);fx(x,y-t.s*4,dmg,o.crit?'#ffe07a':'#ffffff',o.crit);knock(t,-(o.heavy?14:8));fxStar(x+t.s*3,y-t.s*2,o.crit||o.heavy);
@@ -266,7 +266,7 @@ function addSt(t,k,n,isEnemy){
   if(!B||t.hp<=0)return false;
   if(!isEnemy&&((k==='gift'&&accFx(t,'gift'))||((k==='schlaf'||k==='blind')&&accFx(t,'wach')))){const[x,y]=pC(t);fx(x,y-20,'Immun','#b0b0c0');return false}
   if(k==='schlaf'&&t.d&&t.d.boss){const[x,y]=eC(t);fx(x,y-t.s*10,'Immun','#b0b0c0');return false}
-  t.sts=t.sts||{};t.sts[k]=k==='gift'?1:n;
+  t.sts=t.sts||{};t.sts[k]=k==='gift'?1:n;if(isEnemy&&(k==='schlaf'||k==='fessel'))planWeg(t);
   const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*10:20),STN[k],k==='gift'?'#9aff6a':k==='schlaf'?'#a0c0ff':k==='fessel'?'#8ad06a':'#c8b0e0');updPanel();return true;
 }
 function stVis(u,cx,ty){
@@ -444,13 +444,16 @@ function autoCmd(m){
     if(low===m&&S.items.trank>0&&!ks.includes('heil'))return{type:'it',k:'trank',t:m};
   }
   if((m.lb||0)>=100&&LB[m.id])return{type:'lb'};
-  const t=aliveEn().sort((a,b)=>a.hp-b.hp)[0];
+  const pl=aliveEn().find(e=>e.plan&&B.runde>e.plan.r);
+  // Wer dem angekündigten Angriff nicht mehr standhält, geht in Abwehr; die anderen versuchen, ihn zu unterbrechen
+  if(pl&&(pl.plan.f.a==='alle'||pl.plan.t===m)&&m.hp<m.st.mhp*.45)return{type:'def'};
+  const t=pl||aliveEn().sort((a,b)=>a.hp-b.hp)[0];
   if(m.id==='morla'&&m.mp>=SK.feuerball.mp+4)return{type:'sk',k:aliveEn().length>2&&ks.includes('hexenkessel')&&m.mp>=SK.hexenkessel.mp?'hexenkessel':'feuerball',t};
   return{type:'atk',t};
 }
 async function chooseCmd(m){
-  B.msgEl.style.visibility='hidden';
   while(true){
+    const pt=planText();if(pt)note(pt);else quiet();
     const lbOk=(m.lb||0)>=100&&LB[m.id];
     const its=[];if(lbOk)its.push({l:'✦ '+LB[m.id].n,k:'lb'});its.push({l:m.wolfG?'Krallen':'Angriff',k:0});if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});its.push({l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
@@ -765,7 +768,7 @@ async function phaseCheck(){
   }
 }
 async function bossPhase(e,n){
-  const fin=e.ph===3,col=fin?'#ffe07a':'#ff5a5a',[x,y]=eC(e);
+  planWeg(e);const fin=e.ph===3,col=fin?'#ffe07a':'#ff5a5a',[x,y]=eC(e);
   quiet();sfx('lvl');B.flashAll=T0()+(fin?600:350);shake(fin?12:8,fin?900:600);zoom(x,y,.15,700);
   fxRing(x,y,col);burst(x,y,fin?60:40,[col,'#ffffff',fin?'#ffb040':'#a02040'],{vmax:200,g:-30});if(fin)fxRays('#fff0c0');
   const txt=(PHASE[e.id]||[])[e.ph-2]||`${eName(e)} rafft sich noch einmal auf!`;
@@ -777,148 +780,7 @@ async function bossPhase(e,n){
   if(fin){const v=Math.round(e.mhp*.12);e.hp=Math.min(e.mhp,e.hp+v);fx(x,y-12,'+'+v,'#ffe07a',true);await bmsg(`${eName(e)} handelt jetzt zweimal pro Runde!`,1300)}
   updPanel();quiet();
 }
-async function enemyTurn(e){
-  const al=alivePa();if(!al.length)return;
-  const t=pick(al);const sk=e.d.sk,r=Math.random();
-  const ko=async()=>{if(t.hp<=0)await bmsg(`${t.n} geht zu Boden!`,700)};
-  if(sk==='lyra'&&e.hp<e.mhp*.4&&e.heals<3&&r<.6){
-    e.heals++;note('Lyra: Heilung!');await castE(e,'#9fff9f');const[x,y]=eC(e);fxHeal(x,y);
-    e.hp=Math.min(e.mhp,e.hp+80);fx(x,y-10,'+80','#9fff9f');sfx('heal');await sleep(700);quiet();return;
-  }
-  if(sk==='lyra'&&r<.3){
-    note('Lyra: Heiliges Licht!');await castE(e,'#ffe07a');const[x,y]=pF(t);fxPillar(x,y-8,'#fff0a0',18);await sleep(200);B.flashAll=T0()+150;
-    hurt(t,magi(e,t,1.6),0,{heavy:1});await sleep(500);quiet();return ko();
-  }
-  if(sk==='hexe'&&e.hp<e.mhp*.5&&e.heals<2&&r<.35){
-    e.heals++;note(`${eName(e)} trinkt einen Kräutertrank.`);await anim(300,k=>e.rot=-.2*Math.sin(k*Math.PI));const[x,y]=eC(e);fxHeal(x,y);
-    e.hp=Math.min(e.mhp,e.hp+60);fx(x,y-10,'+60','#9fff9f');sfx('heal');await sleep(700);quiet();return;
-  }
-  if(sk==='hexe'&&r<.35){
-    note(`${eName(e)}: ${S.seal?'Dornenranken!':'Brennnesselstaub!'}`);await castE(e,S.seal?'#b05aff':'#8ad07a');
-    for(const m of alivePa()){const[x,y]=pF(m);fxThorns(x,y,S.seal?'#3a1a50':'#4a7a3a')}
-    await sleep(260);for(const m of alivePa())hurt(m,magi(e,m,.95),0);await sleep(500);quiet();
-    for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return;
-  }
-  if(sk==='fluch'&&r<.3){
-    note(`${eName(e)} ${S.seal?'spricht einen Fluch.':'verflucht euch mit zitternder Stimme.'}`);await castE(e,'#b05aff');
-    await fxOrb(eC(e),pC(t),'#a040ff',420,5);const[x,y]=pC(t);burst(x,y,16,['#a040ff','#3a1a50','#ff3a5c'],{vmax:90});
-    hurt(t,magi(e,t,1.3),0);await sleep(450);quiet();return ko();
-  }
-  if((sk==='stab'||sk==='stoss')&&r<.3){
-    note(`${eName(e)}: ${sk==='stab'?'Hirtenstab-Hieb':e.id==='krabbe'?'Scherenzwick':e.d.person?'Klingenstoß':trueF(e.d)?'Wuchtiger Hieb':'Mistgabelstoß'}!`);const{d}=phys(e,t,1.6);
-    await lungeE(e,t,async()=>{const[x,y]=pC(t);if(sk==='stab'){fxImpact(x,y+10,'#e0c080',true);shake(6,300)}else{fxSlash(x,y,'#ff8080',true);shake(3,200)}hurt(t,d,0,{heavy:1})},{jump:10});
-    quiet();return ko();
-  }
-  const nm=eName(e),sh=S.seal&&!unveil()&&!trueF(e.d);
-  if(sk==='lawine'&&r<.35){
-    note(`${nm}: ${sh?'Eislawine!':'tritt eine Schneewehe los!'}`);await castE(e,'#cff0ff');shake(8,600);
-    for(const m of alivePa()){const[x,y]=pC(m);burst(x,y-6,22,['#ffffff','#cff0ff','#8ad8ff'],{vmax:110,g:200});fxImpact(x,y,'#cff0ff')}
-    await sleep(300);for(const m of alivePa()){hurt(m,magi(e,m,1.05),0,{el:'eis'});if(m.hp>0&&Math.random()<.25)addSt(m,'blind',2,0)}await sleep(500);quiet();
-    for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return;
-  }
-  if(sk==='moor'&&e.hp<e.mhp*.4&&e.heals<2&&r<.4){
-    e.heals++;note(`${nm} ${sh?'saugt Kraft aus dem Moor.':'trinkt aus einer Feldflasche.'}`);await castE(e,'#9fff9f');const[x,y]=eC(e);fxHeal(x,y);
-    e.hp=Math.min(e.mhp,e.hp+90);fx(x,y-10,'+90','#9fff9f');sfx('heal');await sleep(700);quiet();return;
-  }
-  if(sk==='moor'&&r<.4){
-    note(`${nm}: ${sh?'Faulgas!':'schwenkt die Laterne – Sumpfgas!'}`);await castE(e,'#9aff6a');
-    for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,16,['#7ad04a','#b0ff7a','#3a6a1a'],{vmax:70,g:-40})}
-    await sleep(300);for(const m of alivePa()){hurt(m,magi(e,m,.75),0);if(m.hp>0&&Math.random()<.5)addSt(m,'gift',1,0)}await sleep(500);quiet();
-    for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return;
-  }
-  if(sk==='aurel'){
-    if(e.hp<e.mhp*.3&&e.heals<1&&r<.5){e.heals++;note('Aurelian: Gebet der Sonne!');await castE(e,'#ffe07a');const[x,y]=eC(e);fxHeal(x,y,'#ffe07a');
-      e.hp=Math.min(e.mhp,e.hp+220);fx(x,y-10,'+220','#ffe07a');sfx('heal');await sleep(700);quiet();return}
-    if(r<.32){note('Aurelian: Urteil des Lichts!');await castE(e,'#ffe07a');fxRays('#ffe9a0');await sleep(200);
-      for(const m of alivePa()){const[x,y]=pF(m);fxPillar(x,y-8,'#fff0a0',16)}B.flashAll=T0()+200;shake(7,500);
-      await sleep(250);for(const m of alivePa())hurt(m,magi(e,m,1.05),0,{el:'licht',heavy:1});await sleep(500);quiet();
-      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
-    if(r<.5){note('Aurelian: Blendendes Siegel!');await castE(e,'#ffffff');B.flashAll=T0()+300;
-      for(const m of alivePa()){if(Math.random()<.6)addSt(m,'blind',2,0)}await sleep(500);quiet();return}
-    if(r<.68){note('Aurelian: Sonnenspeer!');await castE(e,'#ffe07a');await fxOrb(eC(e),pC(t),'#fff0a0',380,6);const[x,y]=pC(t);fxImpact(x,y,'#ffe07a',true);burst(x,y,24,['#ffffff','#ffe07a'],{vmax:140});
-      hurt(t,magi(e,t,1.9),0,{heavy:1,el:'licht'});await sleep(450);quiet();return ko()}
-  }
-  if(sk==='drache'){
-    if(r<.28){note(`${nm}: Feueratem!`);await castE(e,'#ff6a2a');B.flashAll=T0()+150;shake(8,500);
-      for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,22,['#ff8a40','#ffd060','#ff4020'],{vmax:120,g:-40})}
-      await sleep(250);for(const m of alivePa())hurt(m,magi(e,m,1),0,{el:'feuer',heavy:1});await sleep(450);quiet();
-      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
-    if(r<.48){note(`${nm}: Schwanzhieb!`);const{d}=phys(e,t,1.7);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#ff8a40',true);shake(8,400);hurt(t,d,0,{heavy:1})},{jump:16});quiet();return ko()}
-    if(r<.6){note(`${nm}: Flügelsturm!`);await castE(e,'#d0d0e0');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#ffffff','#d0d0e0'],{vmax:90});hurt(m,phys(e,m,.6).d,0);if(Math.random()<.4)addSt(m,'blind',2,0)}await sleep(450);quiet();
-      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
-    if((e.ph||1)>=3&&r<.72){note(`${nm}: Urfeuer!`);await castE(e,'#ffd060');await fxOrb(eC(e),pC(t),'#ffb040',380,8);const[x,y]=pC(t);fxPillar(x,y+10,'#ff8a40',18);shake(9,500);hurt(t,magi(e,t,2.2),0,{el:'feuer',heavy:1});await sleep(450);quiet();return ko()}
-  }
-  if(sk==='dammruf'&&r<.28&&B.en.filter(x=>x.hp>0).length<4){
-    note(`${nm} ruft die Nacht!`);await castE(e,'#d02040');const n=mkEnemy(pick(['schatten','schatten','schattenhund']),B.en.length%4,4);B.en.push(n);bes(n.id).s=1;const[x,y]=eC(n);burst(x,y,24,['#1e1830','#5a4a90','#d02040'],{vmax:90});updPanel();await sleep(500);quiet();return}
-  if(sk==='magnus'){
-    if(r<.28){note(`${nm}: Feldherrnhieb!`);const{d}=phys(e,t,1.9);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#ffe07a',true);shake(8,420);hurt(t,d,0,{heavy:1})},{jump:8});quiet();return ko()}
-    if(r<.46){note(`${nm}: Siegelglut!`);await castE(e,'#ffd060');for(const m of alivePa()){const[x,y]=pC(m);fxPillar(x,y+10,'#ffe07a',10);hurt(m,magi(e,m,.8),0,{el:'licht'});if(Math.random()<.25)addSt(m,'blind',2,0)}await sleep(450);quiet();
-      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
-  }
-  if(sk==='reiter'){
-    if(r<.3){note(`${nm}: Lanzenansturm!`);const{d}=phys(e,t,1.7);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#d8f4ff',true);shake(7,380);hurt(t,d,0,{heavy:1})},{jump:10});quiet();return ko()}
-    if(r<.48){note(`${nm}: Nachtsturm!`);await castE(e,'#5a4a90');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#1e1830','#5a4a90','#d8f4ff'],{vmax:90});hurt(m,magi(e,m,.75),0);if(Math.random()<.3)addSt(m,'blind',2,0)}await sleep(450);quiet();
-      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
-  }
-  if(sk==='mond'){
-    const kos=async()=>{for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}};
-    if(r<.2){note(`${nm}: Wiegenlied der Nacht!`);await castE(e,'#c8c0ff');for(const m of alivePa())fxNotes(eC(e),pC(m),'#d8d0ff',3,1000);await sleep(900);
-      for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,8,['#c8d8ff','#ffffff'],{vmax:30,g:-30});if(Math.random()<.4)addSt(m,'schlaf',2,0);await sleep(80)}await sleep(400);quiet();return}
-    if(r<.42){note(`${nm}: Hände der Vergessenen!`);await castE(e,'#8a84b8');const[x,y]=pF(t);fxHands(x,y-2);await sleep(380);shake(6,360);hurt(t,phys(e,t,1.5).d,0,{heavy:1});if(t.hp>0&&Math.random()<.3)addSt(t,'blind',2,0);await sleep(500);quiet();return ko()}
-    if(r<.58){note(`${nm}: Schwarzer Mond!`);await castE(e,'#5a4a90');fxEclipse();await sleep(800);shake(9,600);B.flashAll=T0()+90;
-      for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,16,['#1e1830','#5a4a90','#e8e0ff'],{vmax:100});hurt(m,magi(e,m,.85),0,{heavy:1})}await sleep(500);quiet();return kos()}
-  }
-  if(sk==='sturm'){
-    if(r<.3){note(`${nm}: Zepterblitz!`);await castE(e,'#7af0ff');await fxOrb(eC(e),pC(t),'#c8ffff',380,6);const[x,y]=pC(t);fxPillar(x,y+10,'#fff6a0',14);shake(7,400);hurt(t,magi(e,t,1.6),0,{heavy:1});await sleep(450);quiet();return ko()}
-    if(r<.5){note(`${nm}: Orkan!`);await castE(e,'#d0d8f0');for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#ffffff','#a8b8e0'],{vmax:90});hurt(m,magi(e,m,.7),0);if(Math.random()<.3)addSt(m,'blind',2,0)}await sleep(450);quiet();
-      for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return}
-  }
-  if(sk==='biss'&&r<.4){
-    note(`${nm} beißt ${t.n}.`);const{d}=phys(e,t,1);
-    await lungeE(e,t,async()=>{const[x,y]=pC(t);fxClaw(x,y,'#9aff6a');hurt(t,d,0);if(d&&Math.random()<.5)addSt(t,'gift',1,0)},{jump:14});quiet();return ko();
-  }
-  if(sk==='gift'&&r<.35){
-    note(`${nm}: ${e.d.real?'spuckt Gift!':sh?'Faulender Hauch!':'wirft etwas Giftiges!'}`);await castE(e,'#7ad04a');await fxOrb(eC(e),pC(t),'#9aff6a',420,4);
-    const[x,y]=pC(t);burst(x,y,18,['#7ad04a','#b0ff7a','#3a6a1a'],{vmax:80});hurt(t,magi(e,t,.8),0);addSt(t,'gift',1,0);await sleep(450);quiet();return ko();
-  }
-  if(sk==='schlaf'&&r<.35){
-    note(`${nm} ${e.d.real?'verstreut Schlafpollen.':sh?'flüstert in einer fremden Zunge.':'summt ein Wiegenlied.'}`);await castE(e,'#a0c0ff');
-    for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,8,['#c8d8ff','#ffffff'],{vmax:30,g:-30});if(Math.random()<.45)addSt(m,'schlaf',2,0);await sleep(80)}
-    await sleep(400);quiet();return;
-  }
-  if(sk==='blind'&&r<.35){
-    note(`${nm}: ${sh?'Gleißender Schein!':e.id==='gischt'?'wirft eine Handvoll Salz!':trueF(e.d)?'wirft Sand in die Augen!':'hält die Kerze hoch!'}`);await castE(e,'#ffffff');
-    const[x,y]=pC(t);B.flashAll=T0()+120;burst(x,y-6,20,['#ffffff','#fff6c0','#d0d0e0'],{vmax:90});hurt(t,magi(e,t,.6),0);addSt(t,'blind',3,0);await sleep(450);quiet();return ko();
-  }
-  if(sk==='netz'&&r<.3){
-    note(`${nm} wirft ein Netz über ${t.n}!`);const{d}=phys(e,t,.8);
-    await lungeE(e,t,async()=>{const[x,y]=pC(t);burst(x,y,16,['#c8a040','#8a6a2a'],{vmax:50,g:40});hurt(t,d,0);if(d){addSt(t,'schlaf',1,0);await bmsg(`${t.n} hängt im Netz fest.`,700)}},{jump:8});quiet();return ko();
-  }
-  if(sk==='kette'&&e.d.boss&&r<.22){
-    note(`${nm}: Kettenschwung!`);await castE(e,'#9aa0ac');
-    for(const m of alivePa()){const[x,y]=pC(m);fxSlash(x,y,'#c0c4d0',true);hurt(m,phys(e,m,.85).d,0,{heavy:1});await sleep(110)}
-    shake(8,400);await sleep(400);quiet();for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return;
-  }
-  if(sk==='kette'&&r<.35){
-    note(`${nm}: Kettenhieb!`);const{d}=phys(e,t,1.5);
-    await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y+6,'#c0c4d0',true);shake(5,260);hurt(t,d,0,{heavy:1})},{jump:6});quiet();return ko();
-  }
-  if(sk==='anker'&&r<.25){
-    note(`${nm}: ${sh?'Flutwelle!':'reißt die Hafenwinde los!'}`);await castE(e,'#4a9ad8');
-    B.eff.push({t0:T0(),ms:900,draw(k){g.save();g.globalAlpha=.5*(1-k);g.fillStyle='#4a9ad8';g.fillRect(0,H*(1-k*.8),W,H);g.restore()}});
-    for(const m of alivePa()){const[x,y]=pC(m);burst(x,y+10,18,['#4a9ad8','#cff0ff','#ffffff'],{vmax:90,g:80});hurt(m,magi(e,m,1),0)}
-    shake(6,420);await sleep(500);quiet();for(const m of B.pa)if(m.hp<=0&&!m.koMsg){m.koMsg=1;await bmsg(`${m.n} geht zu Boden!`,600)}return;
-  }
-  if(sk==='anker'&&r<.5){
-    note(`${nm}: Ankerwurf!`);const{d}=phys(e,t,1.7);
-    await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y+6,'#8a8c98',true);shake(7,300);hurt(t,d,0,{heavy:1})},{jump:10});quiet();return ko();
-  }
-  const{d,c}=phys(e,t,1);
-  note(`${eName(e)} greift ${t.n} an.`);
-  await lungeE(e,t,async()=>{const[x,y]=pC(t);if(e.lk&&e.lk.dog)fxClaw(x,y,'#ff6a6a');else fxSlash(x,y,'#ff9a9a',c);hurt(t,d,0,{crit:c})},{jump:e.lk&&e.lk.dog?14:5});
-  if(c)await bmsg('Volltreffer!',500);
-  quiet();return ko();
-}
+// Der Zug eines Gegners (enemyTurn) und alle seine Fähigkeiten stehen in js/faehigkeiten.js
 const BOSS_TRAUER=new Set(['hirte','hexe','hauke','gunnar','bertold','koloss','lyra']),BOSS_ORDEN=new Set(['veit','kasimir']);
 function bossMus(ids){return ids.some(i=>BOSS_TRAUER.has(i))?'trauer':ids.some(i=>BOSS_ORDEN.has(i))?'orden':'boss'}
 async function battle(ids,o={}){
@@ -943,8 +805,9 @@ async function battle(ids,o={}){
   B.pa.forEach(m=>{m.ox=0;m.run=0});
   if(o.boss)await bossIntro(pan);
   await bmsg(o.intro||(en.every(e=>trueF(e.d))?(en.some(e=>e.d.real)?'Wilde Biester greifen an!':'Räuber versperren den Weg!'):S.seal?'Die Schatten greifen an!':'Sie stellen sich euch in den Weg.'),900);
-  let res=null;
+  let res=null;B.runde=0;
   while(!res){
+    B.runde++;
     const cmds=[];B.cmds=cmds;const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false;
     while(j<order.length){
       B.act=order[j];updPanel();
@@ -967,6 +830,7 @@ async function battle(ids,o={}){
       if(t.w.hp<=0)continue;
       if(!t.p&&t.w.sts&&t.w.sts.schlaf){t.w.sts.schlaf--;if(!t.w.sts.schlaf){delete t.w.sts.schlaf;if(!Object.keys(t.w.sts).length)delete t.w.sts;updPanel();await bmsg(`${eName(t.w)} wacht auf.`,600)}else await bmsg(`${eName(t.w)} schläft.`,500);continue}
       if(!t.p&&t.w.sts&&t.w.sts.fessel){if(--t.w.sts.fessel<=0){delete t.w.sts.fessel;if(!Object.keys(t.w.sts).length)delete t.w.sts;updPanel()}await bmsg(`${eName(t.w)} hängt in den Dornen fest.`,700);continue}
+      if(!t.p&&t.w.taumel){delete t.w.taumel;await bmsg(`${eName(t.w)} taumelt und verliert den Zug.`,700);continue}
       if(t.p){if(t.c.type!=='def')await doCmd(t.w,t.c)}else{B.tid=(B.tid||0)+1;await enemyTurn(t.w);await konter(t.w)}
       await phaseCheck();
       if(!aliveEn().length){res='win';break}
@@ -1028,7 +892,7 @@ async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
   const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
-  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp*(1+XP_LV*Math.max(0,(e.lv||1)-1)),0)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1));
+  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp*(1+XP_LV*Math.max(0,(e.lv||1)-1)),0)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1))+B.en.reduce((a,e)=>a+(e.beute||0),0);
   if(B.night)S.nw=(S.nw||0)+1;
   S.kills=S.kills||{};for(const e of B.en)S.kills[e.id]=(S.kills[e.id]||0)+1;
   S.bw=(S.bw||0)+1;

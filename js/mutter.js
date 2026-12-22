@@ -162,7 +162,7 @@ async function magnusLivia(){
 
 /* ---------- Die Mondlose: letzte Gegnerin nach Magnus ---------- */
 LK.livia={hair:'#2a1e3a',hs:'long',fem:1,skin:'#9a8ab0',a:{t:'robe',c:'#140c22',trim:'#8a6ad0',sash:'#3a2a5a'},cape:'#0a0614',h:{t:'krone',c:'#5a4a7a'},legs:'#140c22',w:{t:'stab',c:'#2a1e3a',o:'#cfc0ff'}};
-EN.mondlose={boss:1,real:1,lvS:1,noEsc:1,n:'Die Mondlose',tn:'Die Mondlose',look:'livia',hp:4800,atk:44,def:15,mag:44,spd:11,xp:0,g:0,sk:'schlaf',wk:'licht',
+EN.mondlose={boss:1,real:1,lvS:1,noEsc:1,n:'Die Mondlose',tn:'Die Mondlose',look:'livia',hp:4800,atk:44,def:15,mag:44,spd:11,xp:0,g:0,wk:'licht',
  lines:['*Ein Wiegenlied, rückwärts gesungen*','Mein Licht... warum trägst du ein Schwert?','*Hundert Stimmen weinen mit ihr*']};
 LORE.mondlose=['Die Herrin der echten Schatten. Wo sie geht, folgen ihr die Toten, um die keiner weint.','Livia, Kaels Mutter. Man nahm ihr das Kind, und ihre Trauer wurde größer als die Nacht.'];
 PHASE.mondlose=['Die Schatten um sie werden dichter. Das Wiegenlied wird lauter.'];
@@ -184,7 +184,7 @@ const mondE=()=>B&&B.en.find(e=>e.id==='mondlose'&&e.hp>0);
   if(!B)return;
   fxRing(ex,ey,'#ffe9a0');e.buf=e.buf||{};
   if(n===1){e.still=1;e.buf.schwach=3;fx(ex,ey-e.s*10-8,'Angriff ↓','#ffe9a0');await bmsg('Die Mondlose hält inne. Sie kennt diese Stimme.',1500)}
-  else if(n===3){e.still=1;e.sanft=1;e.d={...e.d,sk:null};e.buf.mark=4;fxRays('#ffe9a0');await bmsg('Die Toten hinter ihr summen mit. Ihre Schatten gehorchen ihr nicht mehr.',1700)}
+  else if(n===3){e.still=1;e.sanft=1;e.buf.mark=4;fxRays('#ffe9a0');await bmsg('Die Toten hinter ihr summen mit. Ihre Schatten gehorchen ihr nicht mehr.',1700)}
   else if(n>3&&Math.random()<.4)e.still=1;
   if(n!==1&&n!==3){
     for(const m of alivePa()){const s=stats(m),h=Math.min(Math.round(s.mhp*(v===2?.35:.15)),s.mhp-m.hp),[x,y]=pC(m);delete m.sts;fxFeathers(x,y,'#ffe9a0');if(h>0){m.hp+=h;healFx(m,h)}await sleep(70)}
@@ -192,7 +192,7 @@ const mondE=()=>B&&B.en.find(e=>e.id==='mondlose'&&e.hp>0);
   await uncastP(u);B.stepI=-1;quiet();updPanel();
 }}
 {const alt=enemyTurn;enemyTurn=async function(e){
-  if(e.id==='mondlose'&&e.still){e.still=0;const[x,y]=eC(e);fxNotes([x,y],[x+20,y-40],'#d8d0ff',3,1100);await bmsg('Die Mondlose lauscht. Sie greift nicht an.',1100);return}
+  if(e.id==='mondlose'&&e.still){e.still=0;planWeg(e);const[x,y]=eC(e);fxNotes([x,y],[x+20,y-40],'#d8d0ff',3,1100);await bmsg('Die Mondlose lauscht. Sie greift nicht an.',1100);return}
   return alt(e);
 }}
 // In der zweiten Phase übernimmt das Wiegenlied die Musik

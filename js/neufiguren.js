@@ -113,4 +113,4 @@ PORT.Livia='livia';PORT['Die Mondlose']='mondlose';PORT['Schwester Nyra']='nyra'
 
 /* ---------- Die Mondlose im Kampf: eigenes, großes Kampfbild ---------- */
 LK.mondloseK={mon:'mondlose',dog:1,body:'#120a1e',dark:'#07040e'};
-Object.assign(EN.mondlose,{look:'mondloseK',sz:3,sk:'mond'});
+Object.assign(EN.mondlose,{look:'mondloseK',sz:3});
