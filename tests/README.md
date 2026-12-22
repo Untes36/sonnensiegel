@@ -59,10 +59,8 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 ## Ultimates
 
-`node ultimates-test.mjs` zeigt alle zehn Ultimates in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
+`node ultimates-test.mjs` zeigt alle zehn Ultimates und die der Wolfsgestalt (dazu den Menüpunkt) in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
 
 ## Kampfhintergründe
 
 `node kampfgrund-test.mjs` (etwa anderthalb Minuten) führt auf jeder Karte einen Kampf, draußen auch nachts, einmal am PC und einmal am Handy, und lädt dafür einen alten Spielstand. Mit einem Ordner als Zusatz (`node kampfgrund-test.mjs /tmp/bilder`) legt er von jedem Kampf ein Bild ab.
-
-`node ultimates-test.mjs` zeigt alle zehn Ultimates und die der Wolfsgestalt (dazu den Menüpunkt) in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
