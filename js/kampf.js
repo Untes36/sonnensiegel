@@ -11,11 +11,16 @@ const avgLv=()=>S.party.reduce((a,m)=>a+m.lv,0)/S.party.length;
 function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')return .7+.1*(S.tf||1);return 1}
 // Gegner etwas zäher und stärker (nur normale Kämpfe, nicht Arena/Nacht/Turm).
 // Kapitel 1–2 seit v40; Kapitel 3–4 etwas sanfter, weil dort die Gegner schon von Haus aus stärker sind und Bosse Phasen haben.
-// Bosse ab Schwierigkeit Normal deutlich zäher (David: Bosse waren auf Normal zu leicht)
+// Bosse zäher und stärker, je Schwierigkeit [LP, Angriff und Magie] (David: Bosse waren auf Normal zu leicht).
+// Leicht: nur mehr LP, damit ein Boss seine Angriffe überhaupt zeigen kann. Gemessen mit tests/balance-test.mjs.
 const HUMAN_BOSS_S=1.5;// Menschen als Bosse nicht riesig (David)
-const BOSS_NORMAL=[1.7,1.25];
+const BOSS_GRAD=[[1.5,1],[1.7,1.25],[1.8,1.4]];
+// Grundstärke aller Gegner je Schwierigkeit [LP, Angriff und Magie]
+const GRAD=[[.7,.8],[1,1],[1.7,1.4]];
+// Wer allein kämpft (Tareks Zwischenspiel), hat niemanden zum Heilen: auf Schwer nur etwas stärkere Gegner, kein Aufschlag für fehlende Stufen
+const GRAD_ALLEIN=[1.2,1.08],allein=()=>!!S&&S.party.length===1;
 function chapBoost(d){if(!S||ESC||d.noEsc)return[1,1];const r=S.chap<=2?(d.boss?[1.2,1.1]:[1.3,1.15]):(d.boss?[1.15,1.08]:[1.25,1.12]);
-  if(d.boss&&(S.diff??1)>=1){r[0]*=BOSS_NORMAL[0];r[1]*=BOSS_NORMAL[1]}return r}
+  if(d.boss){const b=BOSS_GRAD[S.diff??1];r[0]*=b[0];r[1]*=b[1]}return r}
 // Mindeststufe je Gebiet (David: auf Mittel mit Stufe 12 durchgespielt, viel zu leicht).
 // Liegt die Gruppe darunter, werden die Gegner ab Mittel pro fehlender Stufe zäher und stärker.
 const SOLL_LV={feld:2,wacht:3,dorf:4,kessel:6,bucht:7,pass:8,moor:8,mine:12,wald:9,garten:9,kloster:8,archiv:11,kerker:11,grab:16,klamm:13,hoehle:15,stadt:10,burg:10,thron:16,dom:20};
@@ -25,7 +30,7 @@ const XP_LV=.05;
 // Der Sternenturm hat je Etage eine eigene Stufe (Etage 5: 14, Etage 10: 22)
 const turmLv=()=>6+Math.round(tfl()*1.6);
 function sollLv(){if(!S||ESC)return 0;if(S.map==='turm')return turmLv();if(S.flags.route)return S.map==='dom'?SOLL_DOM:SOLL_ROUTE;return Math.max(SOLL_LV[S.map]||0,SOLL_CH[S.chap]||0)}
-function unterStufe(){const d=S&&S.diff!=null?S.diff:1;if(d<1)return[1,1];const gap=Math.max(0,Math.min(SOLL_MAX,sollLv()-avgLv()));const k=d>=2?1.3:1;return[1+.07*gap*k,1+.045*gap*k]}
+function unterStufe(){const d=S&&S.diff!=null?S.diff:1;if(d<1||allein())return[1,1];const gap=Math.max(0,Math.min(SOLL_MAX,sollLv()-avgLv()));const k=d>=2?1.3:1;return[1+.07*gap*k,1+.045*gap*k]}
 // Mitwachsen nach oben: Ist die Gruppe stärker als das Gebiet (oder der Boss), ziehen die Gegner zum größten Teil nach.
 // So bleiben alte Gebiete und Bosse ein Kampf, aufleveln lohnt sich aber weiterhin.
 const MITWACHS=[.4,.8,1],MITWACHS_MAX=15;
@@ -37,7 +42,7 @@ function skala(id){const u=unterStufe(),x=ueberLv(id);if(!x)return u;const n=gru
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,((S.diff??1)>=1?Math.max(avgLv(),sollLv()):avgLv())/24)):1),us=skala(id),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*us[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]*us[1]);
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=S&&S.diff===2&&allein()?GRAD_ALLEIN:GRAD[S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,((S.diff??1)>=1?Math.max(avgLv(),sollLv()):avgLv())/24)):1),us=skala(id),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*us[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]*us[1]);
   const pp=pos[i]||[[30,62],[118,18],[118,22],[104,116]][i%4];return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pp[0],y:pp[1],s:d.sz||(d.boss&&(d.human||d.person)?HUMAN_BOSS_S:d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 // Ein einzelner Gegner steht mittig vor der Gruppe. Ruft er Helfer, stellen sie sich neben ihn statt auf ihn.

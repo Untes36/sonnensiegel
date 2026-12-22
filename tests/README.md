@@ -45,3 +45,14 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 ## Ziele, Pfeil und Weltkarte
 
 `node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Verfolgen von Nebenzielen, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.
+
+## Balance auf Leicht, Normal und Schwer
+
+`node balance-test.mjs` (etwa 20 Sekunden) kämpft alle Bosse, Gebiete und besonderen Kämpfe viele Male durch, im echten Spielcode ohne Bilder und Wartezeiten. Die Tabelle zeigt je Schwierigkeit Siege, Runden, übrige LP und Gefallene, einmal mit dem Auto-Knopf und einmal klug gespielt (Techniken, Heilung, Abwehr), dazu drei Stufen zu niedrig und vier Stufen darüber.
+
+- `--n=100` mehr Kämpfe je Zeile (Standard 30)
+- `--grad=2` nur eine Schwierigkeit (0 Leicht, 1 Normal, 2 Schwer)
+- `--nur=benedikt,tarek*` nur bestimmte Kämpfe
+- `--json=datei` Ergebnisse speichern
+
+Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im Test). Die Stellschrauben stehen oben in `js/kampf.js` (`GRAD`, `BOSS_GRAD`, `GRAD_ALLEIN`) und in `js/faehigkeiten.js` (`PLAN_BALKEN`).

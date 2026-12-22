@@ -1,0 +1,141 @@
+// Schnelle Probekämpfe für die Balance auf Leicht, Normal und Schwer
+// Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2] [--nur=benedikt,hexe] [--json=datei]
+// Die Kämpfe laufen im echten Spielcode, nur ohne Bilder und Wartezeiten.
+// Zwei Spielweisen: „auto“ (Auto-Knopf im Spiel) und „klug“ (nutzt Techniken, heilt, wehrt angekündigte Angriffe ab).
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const HIER = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(HIER, '..');
+const ARG = Object.fromEntries(process.argv.slice(2).map(a => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.length ? v.join('=') : true]; }));
+const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2').split(',').map(Number), NUR = ARG.nur ? String(ARG.nur).split(',') : null;
+const NAME = ['Leicht', 'Normal', 'Schwer'];
+
+const EINSTIEG = 'window.claude?.hot?.ready';
+const haken = t => { const i = t.lastIndexOf(EINSTIEG); return i < 0 ? t : t.slice(0, i) + 'window.__ev=c=>eval(c);' + t.slice(i); };
+const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((q, r) => {
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
+  const f = path.join(REPO, p);
+  if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+  if (f.endsWith('.js') && path.dirname(f) === path.join(REPO, 'js')) { r.writeHead(200, { 'content-type': TYP['.js'] }); r.end(haken(fs.readFileSync(f, 'utf8')).replace('const sleep=', 'let sleep=')); return; }
+  r.writeHead(200, { 'content-type': TYP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const URL_ = `http://127.0.0.1:${server.address().port}/`;
+
+/* Kämpfe: lv = übliche Stufe an dieser Stelle; g = Gruppe; r = Weg ohne Siegel; kette = mehrere Kämpfe ohne Pause */
+const A = ['kael', 'lyra', 'brann', 'wolf'], C3 = ['kael', 'ivette', 'brann', 'wolf'], C3C = ['kael', 'cassian', 'brann', 'wolf'], R = ['kael', 'lyra', 'morla', 'wolf'];
+const F = [
+  { k: 'kraehenkoenigin', map: 'wacht', ch: 1, lv: 4, g: A }, { k: 'jost', map: 'feld', ch: 1, lv: 4, g: A, en: ['bandit', 'jost', 'banditin'] },
+  { k: 'hirte', map: 'dorf', ch: 1, lv: 5, g: A }, { k: 'aschwurm', map: 'kessel', ch: 2, lv: 7, g: A }, { k: 'hauke', map: 'bucht', ch: 2, lv: 8, g: A },
+  { k: 'gunnar', map: 'pass', ch: 2, lv: 9, g: A }, { k: 'bertold', map: 'moor', ch: 2, lv: 9, g: A }, { k: 'koloss', map: 'kerker', ch: 2, lv: 10, g: A },
+  { k: 'hexe', map: 'wald', ch: 2, lv: 10, g: A },
+  { k: 'archivar', map: 'archiv', ch: 3, lv: 12, g: C3 }, { k: 'minenwyrm', map: 'mine', ch: 3, lv: 14, g: C3 }, { k: 'tarek', map: 'feld', ch: 3, lv: 12, g: C3 },
+  { k: 'veit', map: 'dorf', ch: 3, lv: 13, g: C3 }, { k: 'kasimir', map: 'stadt', ch: 3, lv: 13, g: C3 }, { k: 'knochenbanner', map: 'moor', ch: 3, lv: 13, g: C3 }, { k: 'dornmutter', map: 'garten', ch: 3, lv: 13, g: C3 },
+  { k: 'steinwaechter', map: 'klamm', ch: 3, lv: 14, g: C3 }, { k: 'huegelkoenig', map: 'grab', ch: 3, lv: 18, g: C3 },
+  { k: 'lyra', map: 'hoehle', ch: 4, lv: 15, g: C3 }, { k: 'benedikt', map: 'hoehle', ch: 4, lv: 15, g: C3, en: ['benedikt', 'inquis'] }, { k: 'benedikt-ohne-heilerin', map: 'hoehle', ch: 4, lv: 15, g: C3C, en: ['benedikt', 'inquis'] },
+  { k: 'ignacius', map: 'hoehle', ch: 4, lv: 15, g: C3 }, { k: 'ignacius-ohne-heilerin', map: 'hoehle', ch: 4, lv: 15, g: C3C, en: ['ignacius'] },
+  { k: 'wulfhart', map: 'feld', ch: 4, lv: 17, g: R, r: 1 }, { k: 'aurelian', map: 'dom', ch: 4, lv: 19, g: R, r: 1 },
+  { k: 'magnus', map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['magnus', 'wolfsritter', 'kriegswolf'] }, { k: 'mondlose', map: 'dom', ch: 4, lv: 20, g: R, r: 1 },
+  { k: 'sternkoloss', map: 'turm', tf: 5, ch: 4, lv: 16, g: R, r: 1 }, { k: 'sturmkoenigin', map: 'turm', tf: 10, ch: 4, lv: 22, g: R, r: 1 }, { k: 'urdrache', map: 'klamm', ch: 4, lv: 25, g: R, r: 1 },
+  // Gruppen und normale Kämpfe
+  { k: 'w-feld', map: 'feld', ch: 1, lv: 2, g: A, enc: 1 }, { k: 'w-wacht', map: 'wacht', ch: 1, lv: 3, g: A, enc: 1 }, { k: 'w-kessel', map: 'kessel', ch: 2, lv: 6, g: A, enc: 1 },
+  { k: 'w-bucht', map: 'bucht', ch: 2, lv: 7, g: A, enc: 1 }, { k: 'w-pass', map: 'pass', ch: 2, lv: 8, g: A, enc: 1 }, { k: 'w-moor', map: 'moor', ch: 2, lv: 8, g: A, enc: 1 }, { k: 'w-kerker', map: 'kerker', ch: 2, lv: 9, g: A, enc: 1 }, { k: 'w-wald', map: 'wald', ch: 2, lv: 9, g: A, enc: 1 },
+  { k: 'w-archiv', map: 'archiv', ch: 3, lv: 11, g: C3, enc: 1 }, { k: 'w-mine', map: 'mine', ch: 3, lv: 12, g: C3, enc: 1 }, { k: 'w-klamm', map: 'klamm', ch: 3, lv: 13, g: C3, enc: 1 }, { k: 'w-grab', map: 'grab', ch: 3, lv: 17, g: C3, enc: 1 }, { k: 'w-hoehle', map: 'hoehle', ch: 4, lv: 15, g: C3, enc: 1 }, { k: 'w-dom', map: 'dom', ch: 4, lv: 19, g: R, r: 1, enc: 1 },
+  { k: 'inquisition', map: 'stadt', ch: 3, lv: 13, g: C3, en: ['inquis', 'ritter', 'inquis'] }, { k: 'halbwoelfe', map: 'wald', ch: 3, lv: 12, g: C3, en: ['halbwolf', 'halbwoelfin'] }, { k: 'werwolf', map: 'wald', ch: 3, lv: 12, g: C3 }, { k: 'vampire', map: 'wald', ch: 3, lv: 12, g: C3, en: ['vampir', 'vampirin'] },
+  { k: 'reiter', map: 'feld', ch: 3, lv: 13, g: C3, en: ['schattenreiter'] }, { k: 'wolfsjagd', map: 'feld', ch: 4, lv: 17, g: R, r: 1, en: ['wolfsritter', 'wolfsritterin', 'kriegswolf'] },
+  { k: 'zu-zweit', map: 'feld', ch: 4, lv: 15, g: ['kael', 'lyra'], r: 1, en: ['ritter', 'inquis'] }, { k: 'tarek-allein-2', map: 'tt_bucht', ch: 3, lv: 12, g: ['tarek'], en: ['ritter', 'ritter'] }, { k: 'tarek-allein-3', map: 'tt_pass', ch: 3, lv: 12, g: ['tarek'], en: ['ritter', 'ritter', 'ritter'] },
+  { k: 'tarek-allein-schatten', map: 'tt_moor', ch: 3, lv: 12, g: ['tarek'], en: ['schatten', 'schatten'] },
+  { k: 'arena-silber', map: 'stadt', ch: 3, lv: 18, g: C3, esc: 1.5, alv: 20, kette: [['schrat', 'spinne', 'spinne'], ['krabbe', 'krabbe', 'harpyie'], ['wyrm', 'skelett', 'skelett'], ['steinwaechter']] },
+  { k: 'finale-kette', map: 'dom', ch: 4, lv: 19, g: R, r: 1, kette: [['aurelian'], ['magnus', 'wolfsritter', 'kriegswolf'], ['mondlose']] },
+].filter(f => !NUR || NUR.some(n => f.k === n || n.endsWith('*') && f.k.startsWith(n.slice(0, -1))));
+
+const SIM = `
+window.setTimeout=()=>0;
+const leer=async()=>{};
+sleep=leer;anim=leer;bmsg=leer;swirl=leer;fadeTo=leer;bossIntro=leer;winBattle=leer;lbCut=leer;fxOrb=leer;lungeE=async(e,t,hit)=>{await hit()};
+meleeP=async(u,t,hit)=>{await hit()};castP=leer;uncastP=leer;castE=leer;realTalk=leer;firstFightTalk=leer;singLied=()=>0;
+for(const f of ['eff','burst','shake','zoom','fx','sfx','music','updPanel','note','quiet','healFx','knock','achCheck','spdBtn','toast','save','buzzL'])try{eval(f+'=()=>{}')}catch(e){}
+try{rnd}catch(e){}
+S=newState();S.flags.planTipp=1;S.flags.fb=1;
+// Ausrüstung, die man bis hierhin kaufen kann; kn: ein Kapitel hinterher
+window.__ruest=(m,ch)=>{const best=(s,f)=>{let b=null;for(const k in EQ){const q=EQ[k];if(q.s!==s||!q.p||!q.who.includes(m.id)||(q.ch||1)>ch||q.p>[0,130,270,430,620][ch])continue;if(!b||f(q)>f(EQ[b]))b=k}return b};
+  const mag=['lyra','ivette','morla'].includes(m.id),w=best('w',q=>mag?(q.mag||0):(q.atk||0)+(q.mag||0)*.3),a=best('a',q=>q.def+(mag?(q.mag||0):0)),h=best('h',q=>(q.def||0)+(mag?(q.mag||0)*1.5:0));
+  const alt={...DEF_EQ[m.id]},wert=k=>k&&EQ[k]?mag?(EQ[k].mag||0)+(EQ[k].def||0)*.5:(EQ[k].atk||0)+(EQ[k].def||0):-1;
+  m.eq={...alt};for(const[s,k]of[['w',w],['a',a],['h',h]])if(wert(k)>wert(alt[s]))m.eq[s]=k};
+/* ---------- Kluge Spielweise ---------- */
+const EIN={licht:1.7,sonnenspeer:['m',2.2],sturm:1.9,wucht:1.72,glut:1.6,lanze:1.65,sonnenlanze:2.6,klingenstoss:1.8,biss:1.6,reissen:2.2,nachtjagd:3.2,schulter:1.7,schwur:3.1,frostklinge:1.6,hinterhalt:2.4,giftklinge:1.4,laeut:['m',1.9],frost:['m',2.1],feuerball:['m',2],seelenraub:['m',1.2]},
+ ALLE={urteil:['m',1.6],sonnenzorn:['m',2.1],wirbel:.85,erdstoss:1,rudel:1.1,ansturm:.95,dolchregen:1.5,kesselschwur:1.05,hexenkessel:['m',1.5],kettenblitz:['m',1.2],sternlicht:['m',1.4]};
+const wert=(m,t,x,el)=>{let d=Array.isArray(x)?m.st.mag*x[1]-t.st.def*.25:m.st.atk*x-t.st.def*.5;if(el){if(t.d.wk===el)d*=1.6;else if(t.d.rs===el)d*=.5}return Math.max(1,d*bufM(m,t,Array.isArray(x)))};
+const besteTat=(m,ziel,boss)=>{const ks=skillsOf(m).filter(k=>SK[k].mp<=m.mp),en=aliveEn(),z=ziel||en.slice().sort((a,b)=>(a.d.boss?1:0)-(b.d.boss?1:0)||a.hp-b.hp)[0];let b={d:wert(m,z,1),c:{type:'atk',t:z}};
+  if(!boss&&m.mp<m.st.mmp*.4)return b;
+  const heiler=ks.some(k=>k==='heil'||k==='segen');
+  for(const k of ks){if(heiler&&m.mp-SK[k].mp<m.st.mmp*.3)continue;
+    if(EIN[k]){const d=wert(m,z,EIN[k],SK[k].el);if(d>b.d*1.12)b={d,c:{type:'sk',k,t:z}}}
+    else if(ALLE[k]){const d=en.reduce((a,t)=>a+Math.min(t.hp,wert(m,t,ALLE[k],SK[k].el)),0);if(d>b.d*1.12)b={d,c:{type:'sk',k}}}}
+  return b};
+window.__klug=m=>{const it=S.items,ks=skillsOf(m),kann=k=>ks.includes(k)&&m.mp>=SK[k].mp,al=alivePa(),en=aliveEn(),boss=en.some(e=>e.d.boss),plan=(B.cmds||[]).map(x=>x.c),schon=f=>plan.some(f),tot=B.pa.find(x=>x.hp<=0&&!schon(c=>c.t===x));
+  if(ks.includes('wiegenlied')&&(B.lied||0)<3)return{type:'sk',k:'wiegenlied'};
+  if(tot){if(kann('hoffnung'))return{type:'sk',k:'hoffnung'};if(kann('auferst'))return{type:'sk',k:'auferst',t:tot};if(it.feder>0)return{type:'it',k:'feder',t:tot}}
+  const pl=en.find(e=>e.plan&&B.runde>e.plan.r),trifft=x=>pl&&(pl.plan.f.a==='alle'||pl.plan.t===x),grenze=x=>trifft(x)?.7:.45;
+  const tief=al.filter(x=>x.hp<x.st.mhp*grenze(x)&&!schon(c=>c.k==='segen'||c.k==='hoffnung'||c.heilt===x)).sort((a,b)=>a.hp/a.st.mhp-b.hp/b.st.mhp);
+  if(tief.length){const l=tief[0];
+    if(tief.length>1)for(const k of['hoffnung','segen'])if(kann(k))return{type:'sk',k};
+    for(const k of['heil','heilhand','lecken'])if(kann(k)&&(k!=='heilhand'||l.hp<l.st.mhp*.35||l===m))return{type:'sk',k,t:l,heilt:l};
+    if(it.trank>0&&l.hp<l.st.mhp*.35)return{type:'it',k:'trank',t:l,heilt:l}}
+  if(m.st.mmp>40&&m.mp<14&&it.aether>0&&boss)return{type:'it',k:'aether',t:m};
+  if(pl){// Lässt sich der Angriff noch unterbrechen? Sonst wehren die Getroffenen ab
+    const rest=pl.plan.max-pl.plan.d,kraft=al.reduce((a,x)=>a+besteTat(x,pl,1).d,0);
+    if(kraft>=rest*1.1){if((m.lb||0)>=100)return{type:'lb'};return besteTat(m,pl,1).c}
+    if(trifft(m))return{type:'def'}}
+  if((m.lb||0)>=100&&LB[m.id])return{type:'lb'};
+  if(boss){const z=en.find(e=>e.d.boss),ohne=b=>al.filter(x=>!(x.buf&&x.buf[b])).length>=3;
+    if(kann('banner')&&ohne('atk')&&!schon(c=>c.k==='banner'||c.k==='kriegsschrei'))return{type:'sk',k:'banner'};
+    if(kann('kriegsschrei')&&ohne('atk')&&!schon(c=>c.k==='banner'||c.k==='kriegsschrei'))return{type:'sk',k:'kriegsschrei'};
+    if(kann('faehrte')&&!(z.buf&&z.buf.mark)&&z.hp>z.mhp*.2)return{type:'sk',k:'faehrte',t:z};
+    if(kann('heulen')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='bann'))return{type:'sk',k:'heulen'};
+    if(kann('bann')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='heulen'))return{type:'sk',k:'bann',t:z};
+    if(m.id==='kael'&&kann('schild')&&ohne('def')&&B.runde%2===1&&!schon(c=>c.k==='banner'))return{type:'sk',k:'schild'}}
+  return besteTat(m,null,boss).c};
+window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Error('keine Zufallskämpfe: '+f.map);const o={n,win:0,rd:0,hp:0,ko:0,min:0,gross:0,br:0,mg:0,fehler:0,wo:0};const auto=autoCmd;let wucht=0,wn=0,wmax=0;
+  for(let i=0;i<n;i++){
+    S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;
+    const lv=Math.max(1,f.lv+off),ch=Math.max(1,off<0?f.ch-1:f.ch);S.party=f.g.map((id,j)=>{const m=mkMember(id,Math.max(1,lv-(j?j%2:0)));__ruest(m,ch);const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m});
+    S.items={trank:3+f.ch,aether:1+(f.ch>2?1:0),feder:f.ch>1?2:1};
+    const kette=f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;
+    chooseCmd=async m=>art==='klug'?__klug(m):auto(m);
+    for(const ids of kette){let r=0;const q=roundEnd;let tiefst=1;
+      roundEnd=async()=>{r++;tiefst=Math.min(tiefst,B.pa.reduce((a,m)=>a+m.hp/m.st.mhp,0)/B.pa.length);if(r>=70)return'lose';return q()};
+      const ps=planStart,pb=planBruch;planStart=(...a)=>{o.gross++;return ps(...a)};planBruch=(...a)=>{o.br++;return pb(...a)};
+      const fs=fSchaden;fSchaden=(e,f,m)=>{const x=fs(e,f,m);if(f.gross&&!m.guard){const w=x.d/m.st.mhp;wucht+=w;wn++;wmax=Math.max(wmax,w)}return x};const eb=endBattleUI;endBattleUI=()=>{if(B){o.ko+=B.pa.filter(m=>m.hp<=1).length;window.__ende=B.pa.reduce((a,m)=>a+m.hp/stats(m).mhp,0)/B.pa.length}return eb()};
+      try{ESC=f.esc||null;ARENA_LV=f.alv||null;mode='title';res=await battle(ids,{boss:1,safe:1})}catch(e){o.fehler++;o.msg=String(e.stack||e).slice(0,300);res='fehler';if(B)eb()}
+      roundEnd=q;fSchaden=fs;planStart=ps;planBruch=pb;endBattleUI=eb;o.rd+=r+1;o.min+=tiefst;if(res!=='win')break;o.wo++}
+    if(res==='win'){o.win++;o.hp+=window.__ende}
+    B=null;ESC=null;ARENA_LV=null}
+  return{win:Math.round(100*o.win/n),rd:+(o.rd/n).toFixed(1),hp:o.win?Math.round(100*o.hp/o.win):0,min:Math.round(100*o.min/n),ko:+(o.ko/n).toFixed(1),gr:+(o.gross/n).toFixed(1),br:o.gross?Math.round(100*o.br/o.gross):0,wo:+(o.wo/n).toFixed(1),wu:wn?Math.round(100*wucht/wn):0,wm:Math.round(100*wmax),f:o.fehler,msg:o.msg}};
+0`;
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/opt/pw-browsers/chromium' });
+const erg = {}, gemeldet = new Set();
+await Promise.all(GRADE.map(async d => {
+  const ctx = await browser.newContext({ viewport: { width: 500, height: 400 }, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: 'de', lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0 })); localStorage.setItem('sonnensiegel-mute', '1'); });
+  const page = await ctx.newPage(); await page.goto(URL_); await page.waitForFunction(() => window.__ev);
+  await page.evaluate(c => window.__ev(c), SIM);
+  for (const f of F) for (const [off, art] of [[-3, 'auto'], [0, 'auto'], [-3, 'klug'], [0, 'klug'], [4, 'klug']]) {
+    const r = await page.evaluate(c => window.__ev(c), `__sim(${JSON.stringify(f)},${d},${off},'${art}',${N})`);
+    if (r.f && !gemeldet.has(f.k)) { gemeldet.add(f.k); console.log('FEHLER', f.k, r.msg); }
+    ((erg[f.k] ??= {})[d] ??= {})[art + off] = r;
+  }
+}));
+await browser.close(); server.close();
+const zelle = r => `${String(r.win).padStart(3)}% ${String(r.rd).padStart(4)}R ${String(r.hp).padStart(3)}LP ${r.ko}†`.padEnd(23);
+console.log('Kampf'.padEnd(24) + 'Grad   ' + ['auto −3', 'auto', 'klug −3', 'klug', 'klug +4'].map(s => s.padEnd(23)).join('') + 'angekündigt/unterbrochen, Schaden davon in % der LP (Schnitt/höchstens)');
+for (const f of F) for (const d of GRADE) { const e = erg[f.k][d]; console.log(f.k.padEnd(24) + NAME[d].padEnd(7) + ['auto-3', 'auto0', 'klug-3', 'klug0', 'klug4'].map(k => zelle(e[k])).join('') + `${e.klug0.gr}/${e.klug0.br}%  Wucht ${e.auto0.wu}/${e.auto0.wm}%` + (f.kette ? ` geschafft ${e.auto0.wo}/${e.klug0.wo}` : '')); }
+if (ARG.json) fs.writeFileSync(ARG.json, JSON.stringify(erg));

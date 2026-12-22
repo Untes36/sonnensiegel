@@ -271,13 +271,13 @@ Object.assign(I18N_D,{'alle':'everyone','Unterbrochen!':'Interrupted!','Abgewehr
 const PLAN_ERST=2,PLAN_PAUSE=3;// frühestens ab dieser Runde, danach so viele Runden Pause
 const PLAN_CH=[.16,.4],KOENNEN_CH=[.38,.5];// Chance je Zug: [normal, Boss]
 const PLAN_ABWEHR=.55;// wer abwehrt, erleidet zusätzlich zur normalen Abwehr nur diesen Anteil
-const PLAN_BALKEN=1.15,PLAN_HP=.45;// Balken: so viel wie eine Runde normaler Angriffe der Gruppe, höchstens dieser Anteil der LP
+const PLAN_BALKEN=[.95,1.15,1.7],PLAN_HP=.45;// Balken je Schwierigkeit: so viel wie eine Runde normaler Angriffe der Gruppe, höchstens dieser Anteil der LP
 // Unter dem Siegel sieht Kael nur den Dämon, sonst das, was wirklich geschieht
 const fName=(e,f)=>(f.w&&!(S.seal&&!unveil()&&!trueF(e.d))?f.w:f.n)[0];
 const planZiel=p=>p.f.a==='alle'?'alle':p.t.n;
 function planStart(e,f,t){
   const kraft=alivePa().reduce((a,m)=>a+Math.max(1,m.st.atk-e.st.def*.5),0);
-  e.plan={f,t,r:B.runde,d:0,max:Math.max(1,Math.round(Math.min(e.mhp*PLAN_HP,kraft*PLAN_BALKEN)))};
+  e.plan={f,t,r:B.runde,d:0,max:Math.max(1,Math.round(Math.min(e.mhp*PLAN_HP,kraft*PLAN_BALKEN[S.diff??1])))};
 }
 function planWeg(e){if(e.plan){e.plan=null;e.planAb=B.runde+PLAN_PAUSE;updPanel()}}
 function planBruch(e){
@@ -338,6 +338,8 @@ function eHeil(e,v,c){v=Math.min(e.mhp-e.hp,Math.round(v));if(v<=0)return;const[
 // Schaden eines Treffers; angekündigte Angriffe lassen sich viel besser abwehren
 function fSchaden(e,f,m){
   let d,c=false;if(f.mag)d=magi(e,m,f.m);else({d,c}=phys(e,m,f.m));
+  // Angekündigte Angriffe sind stark genug: kein Volltreffer obendrauf
+  if(f.gross&&c){d=Math.max(1,Math.round(d/1.5));c=false}
   if(f.gross&&m.guard&&d>0){d=Math.max(1,Math.round(d*PLAN_ABWEHR));const[x,y]=pC(m);fx(x,y-24,'Abgewehrt','#8ac8ff')}
   return{d,c};
 }
