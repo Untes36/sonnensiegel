@@ -221,6 +221,7 @@ const EPISCH={
 };
 Object.assign(EQ,EPISCH);
 Object.assign(I18N_D,{
+ 'Kopfschutz anzeigen':'Show headgear',
  'Falkenspeer':'Falcon Spear','Sturmdreizack':'Storm Trident','Wyrmstachel':'Wyrm Fang','Letzte Wache':'Last Watch','Schwarze Sonne':'Black Sun','Himmelsspalter':'Skysplitter','Walkürenschwinge':'Valkyrie Wing',
  'Licht von Kessel':'Light of Kessel','Mondsichel':'Crescent Moon','Vulkanspalter':'Volcano Cleaver','Phönixstab':'Phoenix Staff','Kometenstab':'Comet Staff','Rabenstab':'Raven Staff',
  'Nachtstahlrüstung':'Nightsteel Armor','Schattenmantel':'Shadow Cloak','Drachenpanzer':'Dragon Mail','Rüstung der Königsgarde':'Royal Guard Armor','Walkürenpanzer':'Valkyrie Armor','Bärenfellpanzer':'Bearskin Armor',

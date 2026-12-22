@@ -28,15 +28,17 @@ function ulBuehne(ms,himmel,boden,mal){
 function ulBlitz(ms=420,col='#ffffff',st=.95){ulBild(ms,k=>{g.save();g.globalAlpha=st*(1-k)*(1-k);ulVoll(col);g.restore()})}
 // Einschlag: erst nach hurt() aufrufen, sonst überschreibt der Volltreffer das Beben
 function ulWucht(x,y,st=14,ms=800,z=.2){shake(st,ms*spdF());zoom(x,y,z,ms*.9*spdF())}
-// Kraft sammeln: Funken strömen zum Helden, eine Flamme aus Licht steigt auf
+// Mitte und Fußpunkt einer Figur, egal ob Held oder Gegner (js/bossangriffe.js nutzt die Bausteine mit)
+const ulPC=u=>{if(!B.en.includes(u))return pC(u);const[x,y]=eC(u);return[x+(u.ox||0),y+(u.oy||0)]},ulPF=u=>B.en.includes(u)?eF(u):pF(u);
+// Kraft sammeln: Funken strömen zur Figur, eine Flamme aus Licht steigt auf
 function ulAura(u,col,ms=900){
   const P=Array.from({length:46},()=>[rnd(0,7),rnd(34,92),rnd(0,.6),rnd(1,2.6)]);
-  ulBild(ms,k=>{const[x,y]=pC(u),a=ulA(k,.15,.2);g.save();g.globalCompositeOperation='lighter';
-    for(let i=0;i<7;i++){const h=(26+18*Math.abs(Math.sin(now/70+i*2.1)))*a,X=x-15+i*5;g.globalAlpha=a*.34;ulVieleck([[X-5,y+17],[X+5,y+17],[X+Math.sin(now/90+i)*3,y+15-h]],col)}
-    ulKreis(x,y,24+Math.sin(now/60)*3,col,a*.22);
+  ulBild(ms,k=>{const[x,y]=ulPC(u),a=ulA(k,.15,.2),s=u.s||1;g.save();g.globalCompositeOperation='lighter';
+    for(let i=0;i<7;i++){const h=(26+18*Math.abs(Math.sin(now/70+i*2.1)))*a*s,X=x+(i*5-15)*s;g.globalAlpha=a*.34;ulVieleck([[X-5*s,y+17*s],[X+5*s,y+17*s],[X+Math.sin(now/90+i)*3,y+15*s-h]],col)}
+    ulKreis(x,y,24*s+Math.sin(now/60)*3,col,a*.22);
     for(const[w,r,d,s]of P){const q=(k-d)/.4;if(q<0||q>1)continue;const R=r*(1-q*q);g.globalAlpha=q;g.fillStyle=s>2?'#ffffff':col;g.fillRect(Math.round(x+Math.cos(w+q)*R),Math.round(y+Math.sin(w+q)*R*.8),s>2?2:1,s>2?2:1)}
     g.restore()});
-  ulBild(ms,k=>{const[x,y]=pF(u),a=ulA(k,.15,.2);g.save();g.strokeStyle=col;for(let i=0;i<3;i++){const q=(k*2.4+i/3)%1;g.globalAlpha=a*(1-q);g.lineWidth=2;g.beginPath();g.ellipse(x+(u.ox||0),y,10+q*34,3+q*9,0,0,7);g.stroke()}g.restore()},1);
+  ulBild(ms,k=>{const[x,y]=ulPF(u),a=ulA(k,.15,.2);g.save();g.strokeStyle=col;for(let i=0;i<3;i++){const q=(k*2.4+i/3)%1;g.globalAlpha=a*(1-q);g.lineWidth=2;g.beginPath();g.ellipse(x+(u.ox||0),y,10+q*34,3+q*9,0,0,7);g.stroke()}g.restore()},1);
 }
 // Lichtsäule vom Himmel bis zum Boden, mit Glut am Fuß und aufsteigenden Ringen
 function ulSaeule(x,y,w0,col,rand,ms=1000,st=1){
