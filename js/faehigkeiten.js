@@ -271,7 +271,7 @@ Object.assign(I18N_D,{'alle':'everyone','Unterbrochen!':'Interrupted!','Abgewehr
 const PLAN_ERST=2,PLAN_PAUSE=3;// frühestens ab dieser Runde, danach so viele Runden Pause
 const PLAN_CH=[.16,.4],KOENNEN_CH=[.38,.5];// Chance je Zug: [normal, Boss]
 const PLAN_ABWEHR=.55;// wer abwehrt, erleidet zusätzlich zur normalen Abwehr nur diesen Anteil
-const PLAN_BALKEN=[.95,1.15,1.7],PLAN_HP=.45;// Balken je Schwierigkeit: so viel wie eine Runde normaler Angriffe der Gruppe, höchstens dieser Anteil der LP
+const PLAN_BALKEN=[.95,1.4,1.7],PLAN_HP=.45;// Balken je Schwierigkeit: so viel wie eine Runde normaler Angriffe der Gruppe, höchstens dieser Anteil der LP
 // Unter dem Siegel sieht Kael nur den Dämon, sonst das, was wirklich geschieht
 const fName=(e,f)=>(f.w&&!(S.seal&&!unveil()&&!trueF(e.d))?f.w:f.n)[0];
 const planZiel=p=>p.f.a==='alle'?'alle':p.t.n;
