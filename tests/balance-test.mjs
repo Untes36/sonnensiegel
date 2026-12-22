@@ -1,5 +1,5 @@
 // Schnelle Probekämpfe für die Balance auf Leicht, Normal und Schwer
-// Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2] [--nur=benedikt,hexe] [--json=datei]
+// Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2] [--nur=benedikt,hexe] [--json=datei] [--bund=kreis|daemmerung]
 // Die Kämpfe laufen im echten Spielcode, nur ohne Bilder und Wartezeiten.
 // Zwei Spielweisen: „auto“ (Auto-Knopf im Spiel) und „klug“ (nutzt Techniken, heilt, wehrt angekündigte Angriffe ab).
 import http from 'node:http';
@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HIER, '..');
 const ARG = Object.fromEntries(process.argv.slice(2).map(a => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.length ? v.join('=') : true]; }));
-const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2').split(',').map(Number), NUR = ARG.nur ? String(ARG.nur).split(',') : null;
+const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2').split(',').map(Number), BUND = ARG.bund || '', NUR = ARG.nur ? String(ARG.nur).split(',') : null;
 const NAME = ['Leicht', 'Normal', 'Schwer'];
 
 const EINSTIEG = 'window.claude?.hot?.ready';
@@ -70,8 +70,8 @@ window.__ruest=(m,ch)=>{const best=(s,f)=>{let b=null;for(const k in EQ){const q
   const alt={...DEF_EQ[m.id]},wert=k=>k&&EQ[k]?mag?(EQ[k].mag||0)+(EQ[k].def||0)*.5:(EQ[k].atk||0)+(EQ[k].def||0):-1;
   m.eq={...alt};for(const[s,k]of[['w',w],['a',a],['h',h]])if(wert(k)>wert(alt[s]))m.eq[s]=k};
 /* ---------- Kluge Spielweise ---------- */
-const EIN={licht:1.7,sonnenspeer:['m',2.2],sturm:1.9,wucht:1.72,glut:1.6,lanze:1.65,sonnenlanze:2.6,klingenstoss:1.8,biss:1.6,reissen:2.2,nachtjagd:3.2,schulter:1.7,schwur:3.1,frostklinge:1.6,hinterhalt:2.4,giftklinge:1.4,laeut:['m',1.9],frost:['m',2.1],feuerball:['m',2],seelenraub:['m',1.2]},
- ALLE={urteil:['m',1.6],sonnenzorn:['m',2.1],wirbel:.85,erdstoss:1,rudel:1.1,ansturm:.95,dolchregen:1.5,kesselschwur:1.05,hexenkessel:['m',1.5],kettenblitz:['m',1.2],sternlicht:['m',1.4],lichtregen:['m',1.15]};
+const EIN={licht:1.7,schattenhieb:1.7,rankenhieb:1.7,mondsichel:2.2,mondspeer:['m',2.2],wurzelspeer:['m',2.2],sonnenspeer:['m',2.2],sturm:1.9,wucht:1.72,glut:1.6,lanze:1.65,sonnenlanze:2.6,klingenstoss:1.8,biss:1.6,reissen:2.2,nachtjagd:3.2,schulter:1.7,schwur:3.1,frostklinge:1.6,hinterhalt:2.4,giftklinge:1.4,laeut:['m',1.9],frost:['m',2.1],feuerball:['m',2],seelenraub:['m',1.2]},
+ ALLE={schattenflut:['m',1.6],dornensturm:['m',1.6],schwarzmond:['m',1.7],waldzorn:['m',2.1],urteil:['m',1.6],sonnenzorn:['m',2.1],wirbel:.85,erdstoss:1,rudel:1.1,ansturm:.95,dolchregen:1.5,kesselschwur:1.05,hexenkessel:['m',1.5],kettenblitz:['m',1.2],sternlicht:['m',1.4],lichtregen:['m',1.15]};
 const wert=(m,t,x,el)=>{let d=Array.isArray(x)?m.st.mag*x[1]-t.st.def*.25:m.st.atk*x-t.st.def*.5;if(el){if(t.d.wk===el)d*=1.6;else if(t.d.rs===el)d*=.5}return Math.max(1,d*bufM(m,t,Array.isArray(x)))};
 const besteTat=(m,ziel,boss)=>{const ks=skillsOf(m).filter(k=>SK[k].mp<=m.mp),en=aliveEn(),z=ziel||en.slice().sort((a,b)=>(a.d.boss?1:0)-(b.d.boss?1:0)||a.hp-b.hp)[0];let b={d:wert(m,z,1),c:{type:'atk',t:z}};
   if(!boss&&m.mp<m.st.mmp*.4)return b;
@@ -86,9 +86,9 @@ window.__klug=m=>{const it=S.items,ks=skillsOf(m),kann=k=>ks.includes(k)&&m.mp>=
   const pl=en.find(e=>e.plan&&B.runde>e.plan.r),trifft=x=>pl&&(pl.plan.f.a==='alle'||pl.plan.t===x),grenze=x=>trifft(x)?.7:.45;
   const tief=al.filter(x=>x.hp<x.st.mhp*grenze(x)&&!schon(c=>c.k==='segen'||c.k==='hoffnung'||c.heilt===x)).sort((a,b)=>a.hp/a.st.mhp-b.hp/b.st.mhp);
   if(tief.length){const l=tief[0];
-    if(tief.length>1)for(const k of['hoffnung','segen'])if(kann(k))return{type:'sk',k};
+    if(tief.length>1)for(const k of['hoffnung','segen','wurzelheilung'])if(kann(k))return{type:'sk',k};
     if(kann('grossheil')&&l.st.mhp-l.hp>(m.st.mag*2.4+12)*1.3)return{type:'sk',k:'grossheil',t:l,heilt:l};
-    for(const k of['heil','heilhand','lecken'])if(kann(k)&&(k!=='heilhand'||l.hp<l.st.mhp*.35||l===m))return{type:'sk',k,t:l,heilt:l};
+    for(const k of['heil','heilhand','mondtau','bluetenhand','lecken'])if(kann(k)&&(!['heilhand','mondtau','bluetenhand'].includes(k)||l.hp<l.st.mhp*.35||l===m))return{type:'sk',k,t:l,heilt:l};
     if(it.trank>0&&l.hp<l.st.mhp*.35)return{type:'it',k:'trank',t:l,heilt:l}}
   if(m.st.mmp>40&&m.mp<14&&it.aether>0&&boss)return{type:'it',k:'aether',t:m};
   if(pl){// Lässt sich der Angriff noch unterbrechen? Sonst wehren die Getroffenen ab
@@ -106,11 +106,12 @@ window.__klug=m=>{const it=S.items,ks=skillsOf(m),kann=k=>ks.includes(k)&&m.mp>=
     if(kann('faehrte')&&!(z.buf&&z.buf.mark)&&z.hp>z.mhp*.2)return{type:'sk',k:'faehrte',t:z};
     if(kann('heulen')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='bann'))return{type:'sk',k:'heulen'};
     if(kann('bann')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='heulen'))return{type:'sk',k:'bann',t:z};
+    if(kann('nachtmantel')&&ohne('nacht')&&B.runde%2===1)return{type:'sk',k:'nachtmantel'};
     if(m.id==='kael'&&kann('schild')&&ohne('def')&&B.runde%2===1&&!schon(c=>c.k==='banner'))return{type:'sk',k:'schild'}}
   return besteTat(m,null,boss).c};
 window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Error('keine Zufallskämpfe: '+f.map);const o={n,win:0,rd:0,hp:0,ko:0,min:0,gross:0,br:0,mg:0,fehler:0,wo:0};const auto=autoCmd;let wucht=0,wn=0,wmax=0;
   for(let i=0;i<n;i++){
-    S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;
+    S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;if('${BUND}'&&f.ch>=3)S.flags.bund='${BUND}';
     const lv=Math.max(1,f.lv+off),ch=Math.max(1,off<0?f.ch-1:f.ch);S.party=f.g.map((id,j)=>{const m=mkMember(id,Math.max(1,lv-(j?j%2:0)));__ruest(m,ch);const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m});
     S.items={trank:3+f.ch,aether:1+(f.ch>2?1:0),feder:f.ch>1?2:1};
     const kette=f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;

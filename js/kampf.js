@@ -601,7 +601,7 @@ async function doCmd(u,c){
       updPanel();await sleep(650);await uncastP(u);quiet()}
     if(k==='schulter'){const t=retarget(c.t);if(t){const kael=B.pa.find(x=>x.id==='kael'&&x.hp>0);
       await meleeP(u,t,async()=>{const[x,y]=eC(t);fxImpact(x,y,'#ffd080',true);shake(5,260);hurt(t,phys(u,t,1.7).d,1,{heavy:1});
-        if(kael&&t.hp>0){await sleep(160);kael.pose='strike';fxSlash(x,y-4,'#ffe07a',true);fxArc(x,y,'#ffe07a',true);zoom(x,y,.15,420);hurt(t,phys(kael,t,1.6).d,1,{heavy:1,el:'licht'});await sleep(200);kael.pose=null}},{jump:1});
+        if(kael&&t.hp>0){await sleep(160);kael.pose='strike';const kc=KUNST_FARBE[kunstVon(kael)]||'#ffe07a';fxSlash(x,y-4,kc,true);fxArc(x,y,kc,true);zoom(x,y,.15,420);hurt(t,phys(kael,t,1.6).d,1,{heavy:1,el:kunstVon(kael)?undefined:'licht'});await sleep(200);kael.pose=null}},{jump:1});
       quiet();await afterHit(t)}}
     if(k==='schwur'){const t=retarget(c.t);if(t){
       await meleeP(u,t,async()=>{const[x,y]=eC(t);for(let i=0;i<3;i++){if(t.hp<=0)break;fxSlash(x,y-6+i*6,i===2?'#ffffff':'#cfe8ff',true);if(i===2){zoom(x,y,.14,380);shake(5,240)}hurt(t,phys(u,t,.8+i*.25).d,1,{heavy:i===2});await sleep(170)}});
@@ -824,7 +824,7 @@ async function giveXP(xp){
       const a=stats(m);m.xp-=nextXp(m.lv);m.lv++;const b=stats(m);
       m.hp+=b.mhp-a.mhp;m.mp+=b.mmp-a.mmp;m.st=b;sfx('lvl');updPanel();
       await bmsg(`${m.n} erreicht Stufe ${m.lv}!`,1100);
-      for(const nw of LEARN[m.id].filter(([k,l])=>l===m.lv))await bmsg(`${m.n} lernt ${SK[nw[0]].n}!`,1100);
+      for(const nw of lernListe(m).filter(([k,l])=>l===m.lv))await bmsg(`${m.n} lernt ${SK[nw[0]].n}!`,1100);
     }
   }
 }

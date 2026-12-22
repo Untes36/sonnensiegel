@@ -23,7 +23,7 @@ const huelleWert=u=>Math.round(u.st.mag*1.2+20),ENGEL_LP=.35;
 /* ---------- Angriff, Heilung, Unterstützung ---------- */
 // Was hier nicht steht, ist ein Angriff.
 const SK_ART={
-  heilung:['heil','heilhand','segen','auferst','quell','hoffnung','lecken','wurzelheilung','grossheil','weckruf','wildesblut','rudelwaerme'],
+  heilung:['heil','heilhand','segen','auferst','quell','hoffnung','lecken','wurzelheilung','mondtau','bluetenhand','grossheil','weckruf','wildesblut','rudelwaerme'],
   hilfe:['schild','schlummer','bann','analyse','eisenhaut','kriegsschrei','wacht','banner','blendpulver','stehlen','heulen','faehrte','treuschutz','siegelbruch','knappenschild','nachtmantel','rindenschild','wiegenlied',
     'lichthuelle','mutlied','kraftgebet','schutzengel','heiligerboden','wolfsgestalt','wolfsruf','dickesfell','menschengestalt']};
 const skArt=k=>SK_ART.heilung.includes(k)?'heilung':SK_ART.hilfe.includes(k)?'hilfe':'angriff';

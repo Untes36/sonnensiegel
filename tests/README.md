@@ -54,12 +54,13 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 - `--grad=2` nur eine Schwierigkeit (0 Leicht, 1 Normal, 2 Schwer)
 - `--nur=benedikt,tarek*` nur bestimmte Kämpfe
 - `--json=datei` Ergebnisse speichern
+- `--bund=kreis` oder `--bund=daemmerung` ab Kapitel 3 mit den Techniken der Fraktion statt des Lichts
 
 Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im Test). Die Stellschrauben stehen oben in `js/kampf.js` (`GRAD`, `BOSS_GRAD`, `GRAD_ALLEIN`) und in `js/faehigkeiten.js` (`PLAN_BALKEN`).
 
 ## Ultimates
 
-`node ultimates-test.mjs` zeigt alle zehn Ultimates und die der Wolfsgestalt (dazu den Menüpunkt) in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
+`node ultimates-test.mjs` zeigt alle zehn Ultimates, die der beiden Fraktionen und die der Wolfsgestalt (dazu den Menüpunkt) in zwei Sprachen und Tempi, gegen eine Gruppe und einen Boss, auch mit tödlichem Treffer, und lädt einen alten Spielstand.
 
 ## Boss-Angriffe
 

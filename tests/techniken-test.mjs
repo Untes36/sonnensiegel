@@ -37,10 +37,10 @@ async function lauf(lang, fast, teil, teile) {
     window.__ende=0;busy=true;battle(['golem'],{safe:1}).then(r=>window.__ende=r).catch(e=>console.error(e.stack));0`);
   for (let i = 0; i < 40 && !(await ev('!!B&&!!__los')); i++) await vor(200);
   await ev('window.__pa=B.pa;0');
-  const liste = await ev(`(()=>{const L=[];for(const id in LEARN)for(const[k]of LEARN[id])L.push([id,k]);for(const id in BOND)L.push([id,BOND[id]]);for(const b in BUND_SK)for(const k of BUND_SK[b])L.push(['kael',k]);L.push(['kael','wolfsgestalt'],...WG_LERN.map(([k])=>['kael',k]),['kael','menschengestalt']);return L.filter(([,k])=>SK[k])})()`);
+  const liste = await ev(`(()=>{const L=[];for(const id in LEARN)for(const[k]of LEARN[id])L.push([id,k]);for(const id in BOND)L.push([id,BOND[id]]);for(const b in BUND_LERN)for(const[k]of BUND_LERN[b])if(k!=='analyse')L.push(['kael',k]);L.push(['kael','wolfsgestalt'],...WG_LERN.map(([k])=>['kael',k]),['kael','menschengestalt']);return L.filter(([,k])=>SK[k])})()`);
   const ohne = await ev(`(L=>[...new Set(L.map(l=>l[1]))].filter(k=>!TK[k]&&!['wolfsgestalt','menschengestalt'].includes(k)))(${JSON.stringify(liste)})`);
   soll(liste.length > 60 && !ohne.length, `${name}: alle ${liste.length} Techniken haben ein eigenes Bild${ohne.length ? ', es fehlen ' + ohne : ''}`);
-  const meine = liste.filter((_, i) => i % teile === teil), faelle = [[['golem', 'skelett', 'skelett', 'ratte'], 0], [['sturmkoenigin'], 0], [['skelett', 'ratte'], 1]]; let gut = 0;
+  const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6).split(',').filter(Boolean), meine = liste.filter((l, i) => i % teile === teil && (!nur.length || nur.includes(l[1]))), faelle = [[['golem', 'skelett', 'skelett', 'ratte'], 0], [['sturmkoenigin'], 0], [['skelett', 'ratte'], 1]]; let gut = 0;
   for (const [h, k] of meine) for (const [g, tot] of faelle) {
     await ev(`{const id='${h}',k='${k}',o=['kael',id,'lyra','brann'].filter((x,i,a)=>a.indexOf(x)===i);B.pa=o.map(q=>mkMember(q,20));for(const m of B.pa){m.lv=20;m.st=stats(m);m.hp=Math.ceil(m.st.mhp/2);m.mp=m.st.mmp=200;m.lb=0}
       const u=B.pa.find(m=>m.id===id);if(WG_LERN.some(l=>l[0]===k)||k==='menschengestalt'){u.wolfG=1}const T=SK[k].t,fr=B.pa.find(m=>m!==u);if(T==='dead'||k==='hoffnung')fr.hp=0;

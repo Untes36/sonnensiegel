@@ -19,6 +19,7 @@ const server = http.createServer((q, r) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/opt/pw-browsers/chromium' });
+const KAEL = ['halbwolf', 'weltenbaum', 'ewigenacht'];
 let schlecht = 0; const soll = (ok, t) => { console.log(ok ? '✓' : '✗', t); if (!ok) schlecht++; };
 
 async function lauf(lang, fast) {
@@ -38,16 +39,17 @@ async function lauf(lang, fast) {
   for (let i = 0; i < 40 && !(await ev('!!B&&!!__los')); i++) await vor(200);
   await ev('window.__pa=B.pa;0');
   const helden = await ev('Object.keys(LB)'), faelle = [['golem', 'skelett', 'skelett', 'ratte'], ['sturmkoenigin']];
-  soll(helden.length === 11 && await ev('Object.keys(LB).every(k=>LBK[k]&&UL_FARBE[k])'), `${name}: jeder Held hat sein eigenes Bild`);
+  soll(helden.length === 13 && await ev('Object.keys(LB).every(k=>LBK[k]&&UL_FARBE[k])'), `${name}: jeder Held hat sein eigenes Bild`);
   for (const h of helden) for (const g of faelle) for (const tot of [0, 1]) {
-    await ev(`{const wf='${h}'==='halbwolf',id=wf?'kael':'${h}',o=['kael',id,'lyra','brann'].filter((x,i,a)=>a.indexOf(x)===i);B.pa=o.map(k=>mkMember(k,20));for(const m of B.pa){m.lv=20;m.st=stats(m);m.hp=Math.ceil(m.st.mhp/2);m.lb=100}if(id!=='brann')B.pa[B.pa.length-1].hp=0;
-      B.en=${JSON.stringify(g)}.map((k,i,a)=>mkEnemy(k,i,a.length));for(const e of B.en)e.hp=e.mhp=${tot}?1:99999;B.eff=[];B.parts=[];window.__f=0;if(wf)B.pa[0].wolfG=1;doLB(B.pa.find(m=>m.id===id)).then(()=>window.__f=1).catch(e=>{window.__f=2;console.error(e.stack)})}0`);
+    await ev(`{const wf='${h}'==='halbwolf',bd={weltenbaum:'kreis',ewigenacht:'daemmerung'}['${h}'],id=wf||bd?'kael':'${h}',o=['kael',id,'lyra','brann'].filter((x,i,a)=>a.indexOf(x)===i);B.pa=o.map(k=>mkMember(k,20));for(const m of B.pa){m.lv=20;m.st=stats(m);m.hp=Math.ceil(m.st.mhp/2);m.lb=100}if(id!=='brann')B.pa[B.pa.length-1].hp=0;
+      B.en=${JSON.stringify(g)}.map((k,i,a)=>mkEnemy(k,i,a.length));for(const e of B.en)e.hp=e.mhp=${tot}?1:99999;B.eff=[];B.parts=[];window.__f=0;if(wf)B.pa[0].wolfG=1;if(bd)S.flags.bund=bd;else delete S.flags.bund;if(lbId(B.pa.find(m=>m.id===id))!=='${h}')console.error('falsche Ultimate');doLB(B.pa.find(m=>m.id===id)).then(()=>window.__f=1).catch(e=>{window.__f=2;console.error(e.stack)})}0`);
     let ms = 0; while (!(await ev('__f')) && ms < 12000) { await vor(200); ms += 200; }
-    const r = await ev(`(()=>{const u=B.pa.find(m=>m.id==='${h === 'halbwolf' ? 'kael' : h}');return{f:__f,ruhe:!u.ox&&!u.oy&&!u.rot&&!u.pose&&!u.cast&&!u.run&&!u.back&&!('schwebt'in u),lb:u.lb,dim:B.dimT,dmg:B.en.some(e=>e.hp<e.mhp),band:document.querySelectorAll('.lbcut').length}})()`);
+    const r = await ev(`(()=>{const u=B.pa.find(m=>m.id==='${KAEL.includes(h) ? 'kael' : h}');return{f:__f,ruhe:!u.ox&&!u.oy&&!u.rot&&!u.pose&&!u.cast&&!u.run&&!u.back&&!('schwebt'in u),lb:u.lb,dim:B.dimT,dmg:B.en.some(e=>e.hp<e.mhp),band:document.querySelectorAll('.lbcut').length}})()`);
     const heil = h === 'lyra' || h === 'ivette', ok = r.f === 1 && r.ruhe && r.lb === 0 && !r.dim && r.dmg !== heil && !r.band;
     if (!ok || fehler.length) soll(false, `${name}: ${h} gegen ${g.length} Gegner${tot ? ', tödlich' : ''}: ${JSON.stringify(r)}`);
-    await vor(1800); await ev("{const u=B.pa.find(m=>m.id==='" + (h === 'halbwolf' ? 'kael' : h) + "');if(u.ox||u.oy)console.error('verrutscht: '+u.id)}0");
+    await vor(1800); await ev("{const u=B.pa.find(m=>m.id==='" + (KAEL.includes(h) ? 'kael' : h) + "');if(u.ox||u.oy)console.error('verrutscht: '+u.id)}0");
   }
+  await ev('delete S.flags.bund;0');
   // Wolfsgestalt: eigener Punkt im Kampfmenü, nicht mehr unter Technik; danach steht „Blutmond“ bereit
   await ev("window.__wahl=null;S.flags.halbwolf=1;S.flags.wolfG1=1;{const u=mkMember('kael',20);u.lv=20;u.st=stats(u);u.hp=u.st.mhp;u.mp=u.st.mmp;u.lb=100;B.pa=[u];B.en=[mkEnemy('golem',0,1)];B.en[0].hp=B.en[0].mhp=99999;__alt(u).then(c=>window.__wahl=c)}0");
   const text = () => page.evaluate(() => document.querySelector('#ui').innerText), tief = lang === 'en' ? ['Wolf Form', 'Blood Moon'] : ['Wolfsgestalt', 'Blutmond'];

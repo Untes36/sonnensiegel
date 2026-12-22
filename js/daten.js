@@ -114,7 +114,9 @@ const LEARN={tarek:[['klingenstoss',1],['siegelbruch',1],['knappenschild',1],['k
 const BOND={cassian:'schulter',morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
 const TGT={self:'Selbst',en:'1 Gegner',all:'Alle Gegner',ally:'1 Verbündeter',party:'Ganze Gruppe',dead:'1 Gefallener'};
 function tgtTxt(t){return TGT[t]||''}
-function skillsOf(m){const ks=LEARN[m.id].filter(([k,l])=>m.lv>=l).map(([k])=>k);if(BOND[m.id]&&S.bond&&S.bond[m.id]>=3)ks.push(BOND[m.id]);return ks}
+// Was ein Held auf welcher Stufe lernt; bund.js tauscht die Liste von Kael je nach Fraktion
+function lernListe(m){return LEARN[m.id]}
+function skillsOf(m){const ks=lernListe(m).filter(([k,l])=>m.lv>=l).map(([k])=>k);if(BOND[m.id]&&S.bond&&S.bond[m.id]>=3)ks.push(BOND[m.id]);return ks}
 const SK={
  klingenstoss:{n:'Klingenstoß',mp:5,t:'en',d:'Ein gezielter Stoß, der jede Deckung durchbricht.'},siegelbruch:{n:'Zerbrochenes Siegel',mp:6,t:'en',d:'Tarek hält die Splitter seines Siegels hoch. Der Gegner wird schwächer und verliert seine Stärkungen.'},
  knappenschild:{n:'Knappenschild',mp:6,t:'ally',d:'Tarek stellt sich vor einen Verbündeten: Abwehr steigt für 3 Runden, dazu etwas Heilung.'},kesselschwur:{n:'Kesselschwur',mp:12,t:'all',d:'Ein Rundumschlag für die 212 von Kessel. Trifft alle Gegner.'},
