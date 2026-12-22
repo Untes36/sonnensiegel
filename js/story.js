@@ -1948,7 +1948,8 @@ async function mapView(mk){
     `<canvas class="mmap" width="${W*Z}" height="${H*Z}" style="display:block;width:100%;height:15.5em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas>`);
   const c=UI.querySelector('canvas.mmap');
   if(c){const g=c.getContext('2d');g.imageSmoothingEnabled=true;
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.drawImage(tileImg(tileAt(m,x,y),(x*7+y*13)%3),x*Z,y*Z,Z,Z);if(!seen(x,y)){g.fillStyle='#0c0a16';g.fillRect(x*Z,y*Z,Z,Z)}}
+    landKlein(g,mk,Z);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!seen(x,y)){g.fillStyle='#0c0a16';g.fillRect(x*Z,y*Z,Z,Z)}}
     const mark=(x,y,col,r=.32)=>{if(!seen(x,y))return;g.fillStyle='#000';g.fillRect((x+.5-r)*Z-1,(y+.5-r)*Z-1,2*r*Z+2,2*r*Z+2);g.fillStyle=col;g.fillRect((x+.5-r)*Z,(y+.5-r)*Z,2*r*Z,2*r*Z)};
     for(const e of (m.exits||[]))mark(e.x,e.y,'#ffffff',.26);
     for(const e of entsOf(mk)){if(e.chest)mark(e.x,e.y,'#ffd34a');else if(e.fire)mark(e.x,e.y,'#ff8a3a');else if(e.pq)mark(e.x,e.y,'#c080ff',.4)}
