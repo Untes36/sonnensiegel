@@ -7,7 +7,7 @@ function flick(id){
   return FL[id]>now;
 }
 
-/* ---------- Zielhilfe: Hinweiszeile und Pfeil zum nächsten Ziel ---------- */
+/* ---------- Zielhilfe: Hinweiszeile und nächstes Ziel (Pfeil und Nebenziele: verfolgen.js) ---------- */
 function goalTgt(){
   const f=S.flags;
   if(S.rb)return rbGoal();
@@ -41,34 +41,19 @@ function goalTgt(){
   return{map:'dorf',id:'hirte',t:'Ziel: Weidenau – über den Grenzweg nach Osten'};
 }
 function goalPoint(){
-  const g0=goalTgt();if(!g0)return null;
-  if(S.map===g0.map){if(g0.x!=null)return{x:g0.x,y:g0.y,t:g0.t};if(!g0.id)return{t:g0.t};const e=ents().find(e=>e.id===g0.id);return e?{x:e.x,y:e.y,t:g0.t}:{t:g0.t}}
+  const g0=zielTgt();if(!g0)return null;const t={t:g0.t,neben:g0.neben};
+  if(S.map===g0.map){if(g0.x!=null)return{x:g0.x,y:g0.y,...t};if(!g0.id)return{...t};const e=ents().find(e=>e.id===g0.id);return e?{x:e.x,y:e.y,...t}:{...t}}
   const seen={[S.map]:1},q=[[S.map,null]];
-  while(q.length){const[m,first]=q.shift();for(const ex of MAPS[m].exits||[]){if(seen[ex.to]||!MAPS[ex.to])continue;seen[ex.to]=1;const fx=first||ex;if(ex.to===g0.map)return{x:fx.x,y:fx.y,t:g0.t,exit:1};q.push([ex.to,fx])}}
-  return{t:g0.t};
+  while(q.length){const[m,first]=q.shift();for(const ex of MAPS[m].exits||[]){if(seen[ex.to]||!MAPS[ex.to])continue;seen[ex.to]=1;const fx=first||ex;if(ex.to===g0.map)return{x:fx.x,y:fx.y,...t,exit:1};q.push([ex.to,fx])}}
+  return{...t};
 }
 let GPc=null,GCel=null,GCt='';
-function goalChip(t){
+function goalChip(t,neben){
   if(!GCel){GCel=document.createElement('div');GCel.className='goalc nt';document.getElementById('screen').appendChild(GCel)}
   const show=!!t&&mode==='walk'&&!stack.length&&!busy;
   if(show&&t!==GCt){GCt=t;GCel.textContent=t}
+  if(show)GCel.classList.toggle('neben',!!neben);
   GCel.style.opacity=show?'1':'0';
-}
-function drawGoal(ox,oy){
-  if(!OPT.guide||!S||S.map==='turm'){goalOff();return}
-  if(!GPc||GPc.k!==S.map+'|'+JSON.stringify(S.flags).length+'|'+S.party.length){GPc={k:S.map+'|'+JSON.stringify(S.flags).length+'|'+S.party.length,p:goalPoint()}}
-  const p=GPc.p;if(!p)return;
-  goalChip(gT(p.t));g.save();
-  if(p.x!=null){
-    const tx=p.x*T+8-ox,ty=p.y*T-oy,b=Math.sin(now/180)*2,on=tx>-4&&tx<W+4&&ty>-4&&ty<H+4;
-    const ar=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(1.5,1.5);g.fillStyle='#1a1020';g.beginPath();g.moveTo(7,0);g.lineTo(-5,-6);g.lineTo(-2,0);g.lineTo(-5,6);g.closePath();g.fill();
-      g.fillStyle='#ffcf33';g.beginPath();g.moveTo(5,0);g.lineTo(-4,-4.5);g.lineTo(-1.5,0);g.lineTo(-4,4.5);g.closePath();g.fill();g.restore()};
-    if(on){if(Math.hypot(p.x-S.x,p.y-S.y)>1.5)ar(tx,ty-6+b,Math.PI/2)}
-    else{const px=P.px+8-ox,py=P.py+8-oy,a=Math.atan2(ty+8-py,tx-px);const m=14,ex=Math.max(m,Math.min(W-m,px+Math.cos(a)*400)),ey=Math.max(22,Math.min(H-m,py+Math.sin(a)*400));
-      const k=Math.min((ex-px)/Math.cos(a)||1e9,(ey-py)/Math.sin(a)||1e9);const qx=Math.max(m,Math.min(W-m,px+Math.cos(a)*Math.abs(k))),qy=Math.max(22,Math.min(H-m,py+Math.sin(a)*Math.abs(k)));
-      g.globalAlpha=.85+.15*Math.sin(now/200);ar(qx+Math.cos(a)*b,qy+Math.sin(a)*b,a)}
-  }
-  g.restore();
 }
 function drawWalk(){
   markFog();

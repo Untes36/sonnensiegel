@@ -319,11 +319,20 @@ function fraktionEnts(){
 }
 
 /* ---------- Ziele im Menü ---------- */
+// Wohin der Pfeil zeigt, wenn ein Auftrag verfolgt wird
+const FQ_ZURUECK={orden:{map:'burg',id:'benedikt'},kreis:{map:'garten',id:'hedda'},daemmerung:{map:'kessel',id:'nyra'}};
+function fqZiel(id){
+  const f=S.flags,n=p=>[1,2,3].find(i=>!f[p+i])||1;
+  return{o1:{map:'feld',id:'fqwagen'},o2:{map:'moor',id:'fqemmerich'},o3:{map:'dorf',id:'fqinquis'},k1:{map:'wald',id:'fqmw'+n('mw')},
+    k2:f.famMit?{map:'feld',id:'fqposten'}:{map:'garten',id:'fqlind'},k3:{map:'wald',id:'fqhain'},d1:{map:'kessel',id:'fqsg'+n('sg')},d2:archivZiel('fqkasten'),d3:{map:'moor',id:'fqritual'}}[id]||null;
+}
+// Ins Archiv kommt man nur über den Erzbischof in Aurenhall
+const archivZiel=id=>S.map==='archiv'?{map:'archiv',id}:{map:'stadt',id:'bischof'};
 function fqSide(){
   const s=[];if(!S||!fqAktiv())return s;
   for(const id in FQ){const q=FQ[id],st=fq(id);
-    if(st===1)s.push(`${BUND_N[q.fac]}: „${q.t}“ – ${q.wo}.`+(id==='k2'&&S.flags.famMit?' Die Familie folgt dir.':''));
-    else if(st===2)s.push(`${BUND_N[q.fac]}: „${q.t}“ erledigt – zurück zu ${FQ_ORT[q.fac]}.`)}
+    if(st===1)s.push(nz('fq_'+id,`${BUND_N[q.fac]}: „${q.t}“ – ${q.wo}.`+(id==='k2'&&S.flags.famMit?' Die Familie folgt dir.':''),fqZiel(id)));
+    else if(st===2)s.push(nz('fq_'+id,`${BUND_N[q.fac]}: „${q.t}“ erledigt – zurück zu ${FQ_ORT[q.fac]}.`,FQ_ZURUECK[q.fac]))}
   return s;
 }
 

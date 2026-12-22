@@ -463,9 +463,9 @@ Object.assign(I18N_D,{'Hol die drei Steine der ersten Siegel zurück':'Recover t
   if(f.hexe&&S.chap>=3&&!f.klamm&&!f.route&&!f.endB)for(const[k,zu,frei,ein]of[
     ['kreis',hsKreisZu(),'Der Alte Kreis vertraut dir. Sprich mit Mutter Hedda im Kräutergarten.','Hedda hat dich in den Wurzelgrund eingeladen (Nebelwald, Lichtung im Norden).'],
     ['daemmerung',f.dEnde,'Die Letzte Dämmerung vertraut dir. Sprich mit Schwester Nyra in den Ruinen von Kessel.','Ignacius hat dich in die Halle unter Kessel eingeladen (Ruinen, im Nordosten).']]){
-    if(zu||bund()===k)continue;if(f['hs_'+k])a.unshift(ein);else if(ruf(BUND_RUF[k])>=BUND_MIN)a.unshift(frei)}
+    if(zu||bund()===k)continue;if(f['hs_'+k])a.unshift(nz('hs_'+k,ein,k==='kreis'?{map:'wurzelgrund',id:'hedda'}:{map:'glashalle',id:'ignacius'}));else if(ruf(BUND_RUF[k])>=BUND_MIN)a.unshift(nz('hs_'+k,frei,FQ_ZURUECK[k]))}
   return a}}
-{const alt=goalHTML;goalHTML=function(){const h=alt(),m=hsHaupt();return m?h.replace(/(<h3>[^<]*<\/h3><p>)[^<]*(<\/p>)/,(_,a,b)=>a+esc(m)+b):h}}
+{const alt=goalTeile;goalTeile=function(){const g=alt(),m=hsHaupt();if(m)g.main=m;return g}}
 
 /* ---------- Bosse ---------- */
 EN.benedikt={fac:'orden',boss:1,human:1,n:'Bruder Benedikt',tn:'Bruder Benedikt',look:'benedikt',hp:760,atk:17,def:12,mag:27,spd:10,xp:340,g:200,rs:'licht',lines:['Ich habe Euch das erste Sonnengebet beigebracht!','Tretet zur Seite, Kael. Bitte. Ich will Euch nicht wehtun.','Was das Licht nicht sieht, soll nicht sein!']};

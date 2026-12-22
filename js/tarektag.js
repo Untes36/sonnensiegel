@@ -402,9 +402,9 @@ MEMO.tbuch={n:'Tareks Notizbuch',a:'Ein abgegriffenes Notizbuch voller Schattens
   }
   return a}}
 {const alt=fqSide;fqSide=function(){const s=alt(),f=S&&S.flags;if(!f||f.endB)return s;
-  if(f.tarek_buch&&!f.ttBuchGelesen&&S.chap>=3)s.push('In Weidenau, in Jorins Stall, liegt etwas für Kael.');
-  if((f.ttOffen||f.ttPflicht)&&!f.ttDone&&!ttBereit())s.push(`Ein Grenzgebiet fehlt noch: ${ttFehlt()[2]}.`);
-  else if(f.ttOffen&&!f.ttDone)s.push('Unter „Erinnerungen“ wartet ein Kapitel, das nicht Kaels ist: Einen Tag voraus.');
+  if(f.tarek_buch&&!f.ttBuchGelesen&&S.chap>=3)s.push(nz('tbuch','In Weidenau, in Jorins Stall, liegt etwas für Kael.',{map:'dorf',id:'tbuch'}));
+  if((f.ttOffen||f.ttPflicht)&&!f.ttDone&&!ttBereit())s.push(nz('ttfehlt',`Ein Grenzgebiet fehlt noch: ${ttFehlt()[2]}.`,{map:ttFehlt()[1],id:ttFehlt()[0]}));
+  else if(f.ttOffen&&!f.ttDone)s.push(nz('tttag','Unter „Erinnerungen“ wartet ein Kapitel, das nicht Kaels ist: Einen Tag voraus.'));
   return s}}
 TB.push({k:'tbuch',w:f=>f.ttBuchGelesen,n:'Tareks Notizbuch',t:[
   'Ein Notizbuch voller Schattenschrift lag in Jorins Stall. Zwei Spalten. Ich habe es eingesteckt, ich weiß nicht, warum.',

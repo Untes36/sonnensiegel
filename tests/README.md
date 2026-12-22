@@ -41,3 +41,7 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 - Das Spiel wird nicht verändert. Der Test fügt beim Ausliefern einen kleinen Haken in `js/start.js` ein (bei alten Versionen in `index.html`), über den der Bot das Spiel lenkt.
 - Die Entscheidungen im Spiel trifft der Bot einfach: erst die erste Antwort, kommt dieselbe Frage wieder, die nächste. Welches Ende er erreicht, ist also eher Zufall.
 - Die Textprüfung erkennt Deutsch an Umlauten und typischen Wörtern. Ein paar Treffer können Fehlalarme sein.
+
+## Ziele, Pfeil und Weltkarte
+
+`node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Verfolgen von Nebenzielen, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.

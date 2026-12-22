@@ -388,6 +388,8 @@ const QUESTS=[
  {id:'moor',t:'Was im Moor geht',d:'Moorleichen ziehen Wanderer in den Sumpf. Erlegt 4 von ihnen.',kill:'moorleiche',n:4,gold:220,it:{feder:2},need:'hirte'},
  {id:'gelehrt',t:'Für die Bibliothek',d:'Ein Gelehrter zahlt für Wissen: 20 Gegnerarten im Bestiarium.',bes:1,n:20,gold:300,it:{feder:2,aether:2}}
 ];
+// Wo die Aufträge spielen (erstes Gebiet ist das Ziel des Pfeils)
+const Q_ORT={schleimq:['feld'],kraut:['moor','pass'],wyrmq:['pass'],moor:['moor']};
 const qAvail=q=>!q.need||S.flags[q.need];
 function qProg(q){const st=(S.quest||{})[q.id];if(!st)return 0;
   if(q.kill)return Math.min(q.n,((S.kills||{})[q.kill]||0)-st.base);
@@ -1635,8 +1637,11 @@ async function talkAusrufer(){
     if(has('lyra'))await Ly('Die Schatten, die wir nachts gesehen haben, hatten keine Gesichter.');
     await K('Darum braucht man das Siegel. Ohne es sieht man nur die Maske.')}
 }
-function goalHTML(){
-  const f=S.flags,side=[];let main;
+// Ein Nebenziel: k = fester Name (steht im Spielstand, wenn es verfolgt wird), t = Text, z = Ort {map,id} oder {map,x,y}.
+// Ohne z ist es nur ein Hinweis und lässt sich nicht verfolgen.
+const nz=(k,t,z)=>({k,t,z:z||null});
+function goalTeile(){
+  const f=S.flags,side=[];let main;const s=(k,t,z)=>side.push(nz(k,t,z));
   if(f.route)main=!f.livGrab?'Finde Grab sieben in den Hügelgräbern bei Weidenau (Eingang im Norden des Dorfs).':!f.turmTop?'Steig auf die Spitze des Sternenturms am Bergpass.':'Stelle Aurelian in der Kathedrale des Lichts in Aurenhall zur Rede.';
   else if(f.endB)main='Sprich mit Lyra und den Kindern. Am Ausgang im Norden entscheidest du, wohin es geht.';
   else if(f.hexe&&!ch3Open())main=!f.bericht3&&!f.gift2?'Erstatte Aurelian in der Sonnenburg Bericht.':!f.archiv?'Hol das Landbuch aus dem Archiv unter der Kathedrale von Aurenhall. Der Erzbischof lässt dich ein.':!f.koloss?'Banne den Kettenkoloss im Kerker unter der Sonnenburg.':!mineOk()?'Sieh in der Mine am Grenzweg nach, was dort haust (Eingang im Norden).':'Steig im Sternenturm am Bergpass bis zur fünften Etage und lies die Steintafel.';
@@ -1647,37 +1652,45 @@ function goalHTML(){
       if(!f.bericht&&!f.gift1)st.push('Erstatte Aurelian in der Sonnenburg Bericht.');
       if(!f.kessel&&has('brann'))st.push('Begleite Brann nach Kessel, südlich des Grenzwegs.');
       main=st.length?st[0]:`Säubere die drei Grenzgebiete (${c2n()}/3): Möwenbucht, Bergpass und Irrmoor.`;
-      if(st.length)side.unshift(`Säubere die drei Grenzgebiete (${c2n()}/3): Möwenbucht, Bergpass und Irrmoor.`,...st.slice(1))}
+      if(st.length){const r=C2_REG.find(r=>!f[r[0]]);s('grenze',`Säubere die drei Grenzgebiete (${c2n()}/3): Möwenbucht, Bergpass und Irrmoor.`,r&&{map:r[1],id:r[0]});
+        if(st[1])s('kessel',st[1],{map:'kessel',id:!f.khaus?'khaus':!f.kgrab?'kgrab':!f.kbanner?'kbanner':'kbrunnen'})}}
   }
   else if(!f.dorf&&!f.wacht)main='Melde dich beim Wachturm im Südosten des Grenzwegs.';
   else if(!f.dorf&&!f.jost)main='Vertreibe die Räuber des Schwarzen Jost vom Grenzweg.';
   else main=(f.f1&&f.f2&&f.f3)?'Stelle den Schattenhirten in Weidenau.':'Säubere Weidenau von den Schatten. Ihr Anführer wartet in der Dorfmitte.';
   if(!f.endB){
-    if(!f.stadt)side.push('Besuche Aurenhall, die Hauptstadt – durch das Westtor der Sonnenburg.');
-    if(!has('sigrun'))side.push('In Aurenhall wartet eine Söldnerin auf Arbeit.');
-    if(has('brann')&&!f.hehler)side.push('Ein Hehler in Aurenhall handelt mit seltsamer Ware.');
-    if(f.hehler&&has('brann')&&!f.brannstory)side.push('Übernachte im Gasthaus der Sonnenburg. Brann will reden.');
+    if(!f.stadt)s('stadt','Besuche Aurenhall, die Hauptstadt – durch das Westtor der Sonnenburg.',{map:'stadt'});
+    if(!has('sigrun')&&!f.sigrunGone)s('sigrun','In Aurenhall wartet eine Söldnerin auf Arbeit.',{map:'stadt',id:'sigrun'});
+    if(has('brann')&&!f.hehler)s('hehler','Ein Hehler in Aurenhall handelt mit seltsamer Ware.',{map:'stadt',id:'hehler'});
+    if(f.hehler&&has('brann')&&!f.brannstory)s('brann','Übernachte im Gasthaus der Sonnenburg. Brann will reden.',{map:'burg',id:'wirt'});
     if(f.hirte){
-      if(!f.koloss)side.push('Kerker unter der Sonnenburg: Etwas rasselt in der Tiefe.');
-      if(!f.hauke)side.push('Möwenbucht, östlich von Weidenau: Der Fürst der Gezeiten.');
-      if(!f.oda)side.push('Bergpass, westlich von Aurenhall: Kloster Morgenstein'+(has('lyra')?' – Lyras Heimat.':'.'));
-      if(!f.bertold)side.push('Irrmoor, im Westen des Grenzwegs: Ein Licht im Sumpf.');
+      if(!f.koloss)s('koloss','Kerker unter der Sonnenburg: Etwas rasselt in der Tiefe.',{map:'kerker',id:f.kgate?'koloss':'kins'});
+      if(!f.hauke)s('hauke','Möwenbucht, östlich von Weidenau: Der Fürst der Gezeiten.',{map:'bucht',id:'hauke'});
+      if(!f.oda)s('oda','Bergpass, westlich von Aurenhall: Kloster Morgenstein'+(has('lyra')?' – Lyras Heimat.':'.'),{map:'kloster',id:'oda'});
+      if(!f.bertold)s('bertold','Irrmoor, im Westen des Grenzwegs: Ein Licht im Sumpf.',{map:'moor',id:'bertold'});
     }
-    if(f.stadt&&!f.smithTip&&Object.keys(S.mat||{}).length)side.push('Die Schmiedin in Aurenhall verbessert Ausrüstung mit Materialien von echten Monstern.');
-    if(f.stadt){const rd=qReady().length;if(rd)side.push(`Anschlagbrett in Aurenhall: ${rd} Auftrag${rd>1?'e':''} abgabebereit.`);else if(!f.brett)side.push('Am Anschlagbrett in Aurenhall hängen Aufträge.')}
-    if(f.klamm&&!has('morla'))side.push('In der Dornenklamm wohnt eine Hexe. Sie sucht Gesellschaft.');
-    if(f.hirte&&!f.turmTop)side.push(S.tmax?`Sternenturm am Bergpass: Etage ${Math.min(10,S.tmax)} von 10 erreicht.`:'Am Bergpass steht ein alter Sternenturm. Zehn Etagen bis zu den Sternen.');
-    if(f.stadt&&!(S.arena||{})[2])side.push('Die Arena in Aurenhall sucht Herausforderer.');
-    if(S.ng>0&&f.hexe&&!f.drache)side.push('Tief in der Dornenklamm, im Osten der oberen Wiese, schläft etwas Uraltes.');
-    if(S.seal)side.push(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
+    if(f.stadt&&!f.smithTip&&Object.keys(S.mat||{}).length)s('schmied','Die Schmiedin in Aurenhall verbessert Ausrüstung mit Materialien von echten Monstern.',{map:'stadt',id:'schmiedin'});
+    if(f.stadt&&!f.brett)s('brett','Am Anschlagbrett in Aurenhall hängen Aufträge.',{map:'stadt',id:'brett'});
+    // Angenommene Aufträge vom Brett: erst ins Gebiet der Gegner, dann zurück zum Brett
+    for(const q of QUESTS){const st=(S.quest||{})[q.id];if(!st||st.done||!S.seal)continue;const p=Math.max(0,qProg(q)),da=p>=q.n;
+      s('q_'+q.id,da?`Auftrag „${q.t}“ erledigt: Hol dir am Anschlagbrett in Aurenhall die Belohnung.`:`Auftrag „${q.t}“: ${p}/${q.n}`,da?{map:'stadt',id:'brett'}:Q_ORT[q.id]&&{map:Q_ORT[q.id].includes(S.map)?S.map:Q_ORT[q.id][0]})}
+    if(f.klamm&&!has('morla')&&!f.morlaGone)s('morla','In der Dornenklamm wohnt eine Hexe. Sie sucht Gesellschaft.',{map:'klamm',id:'morla'});
+    if(f.hirte&&!f.turmTop)s('turm',S.tmax?`Sternenturm am Bergpass: Etage ${Math.min(10,S.tmax)} von 10 erreicht.`:'Am Bergpass steht ein alter Sternenturm. Zehn Etagen bis zu den Sternen.',{map:'pass',id:'turmtor'});
+    if(f.stadt&&!(S.arena||{})[2])s('arena','Die Arena in Aurenhall sucht Herausforderer.',{map:'stadt',id:'arena'});
+    if(S.ng>0&&f.hexe&&!f.drache)s('drache','Tief in der Dornenklamm, im Osten der oberen Wiese, schläft etwas Uraltes.',{map:'klamm',id:'drache'});
+    if(S.seal)s('risse',`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
   }else if(f.route){
-    if(S.memo.includes('brief')&&!f.maraBrief)side.push('Bring Mara in der Sonnenburg den Brief ihres Sohnes.');
-    if(!has('sigrun'))side.push('Sigrun wartet vielleicht noch in Aurenhall.');
+    if(S.memo.includes('brief')&&!f.maraBrief)s('mara','Bring Mara in der Sonnenburg den Brief ihres Sohnes.',{map:'burg',id:'mara'});
+    if(!has('sigrun')&&!f.sigrunGone)s('sigrun','Sigrun wartet vielleicht noch in Aurenhall.',{map:'stadt',id:'sigrun'});
   }
-  if(f.tq===1&&!f.endB)side.push('Tareks Bitte: Drei Heiltränke zur Familie am Bootshaus in der Möwenbucht bringen.');
+  if(f.tq===1&&!f.endB)s('tarek','Tareks Bitte: Drei Heiltränke zur Familie am Bootshaus in der Möwenbucht bringen.',{map:'bucht',id:'tfam'});
   if(typeof fqSide==='function')side.push(...fqSide());
-  for(const id in PQ)if(S.pq&&S.pq[id]===1)side.push(`Begleiterquest „${PQ[id].t}“: ${PQ[id].where}.`+(has(id)?'':` ${PQN[id]} muss in der Gruppe sein.`));
-  return `<h3>Hauptziel</h3><p>${esc(gT(main))}</p>`+(side.length?`<h3>Nebenziele</h3>`+side.map(x=>`<p>• ${esc(gT(x))}</p>`).join(''):'');
+  for(const id in PQ)if(S.pq&&S.pq[id]===1)s('pq_'+id,`Begleiterquest „${PQ[id].t}“: ${PQ[id].where}.`+(has(id)?'':` ${PQN[id]} muss in der Gruppe sein.`),{map:PQ[id].map,x:PQ[id].x,y:PQ[id].y});
+  return{main,side};
+}
+function goalHTML(){
+  const{main,side}=goalTeile();
+  return `<h3>Hauptziel</h3><p>${esc(gT(main))}</p>`+(side.length?`<h3>Nebenziele</h3>`+side.map(x=>`<p>• ${esc(gT(x.t))}</p>`).join(''):'');
 }
 async function formMenu(){
   if(S.party.length<2)return say('','Noch keine Begleiter.');
@@ -1913,48 +1926,24 @@ async function svcOverview(){
   for(const c of UI.querySelectorAll('canvas.svci')){const x=c.getContext('2d');svcIcon(x,c.dataset.k,1,1)}
   await pr;
 }
-// Weltkarte: alle Gebiete auf einem Bild, mit "Hier bist du" und dem nächsten Ziel
-const WM={kloster:[50,20],pass:[50,60],stadt:[50,105],dom:[50,150],archiv:[50,195],garten:[135,25],moor:[150,68],burg:[135,105],kerker:[135,150],
- wald:[215,30],feld:[215,105],klamm:[215,150],hoehle:[215,195],wacht:[268,66],bucht:[342,66],dorf:[300,105],mine:[268,150],grab:[345,150],kessel:[300,195]};
+// Weltkarte: Lage der Orte (gezeichnet wird sie in verfolgen.js)
+const WM={kloster:[62,40],pass:[38,92],stadt:[66,142],dom:[100,96],archiv:[58,190],garten:[150,46],moor:[168,186],burg:[138,142],kerker:[112,190],
+ wald:[212,64],feld:[212,138],klamm:[252,212],hoehle:[302,248],wacht:[278,178],bucht:[336,140],dorf:[276,126],mine:[166,96],grab:[280,82],kessel:[200,226]};
 const WMN={kerker:'Kerker',wacht:'Wachturm',garten:'Kräutergarten',archiv:'Archiv',dom:'Kathedrale',kloster:'Kloster',kessel:'Kessel',mine:'Mine',grab:'Hügelgräber',hoehle:'Höhle'};
 function wmLinks(){const L=[];for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&a<b&&!L.some(([x,y])=>x===a&&y===b))L.push([a,b])}
   for(const a in WM)for(const e of (MAPS[a]&&MAPS[a].exits)||[]){const b=e.to;if(WM[b]&&b<a&&!L.some(([x,y])=>x===b&&y===a))L.push([b,a])}return L}
-async function worldMap(){
-  if(S.rb||S.tt)return toast('In einer Erinnerung gibt es keine Karte');
-  const vis=new Set([S.map,...(S.vis||[])]);const here={turm:'pass',thron:'stadt'}[S.map]||S.map;const gt=goalTgt();const goal=gt&&gt.map;
-  const pr=info(`<h3>${gT('Weltkarte')}</h3><canvas class="wmap" width="380" height="215" style="display:block;width:100%;height:16em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas><p class="hint" style="margin:.2em 0 0;font-size:.8em">${gT('Rot: hier bist du')} · ${gT('Stern: nächstes Ziel')}</p>`);
-  const c=UI.querySelector('canvas.wmap');
-  if(c){const x=c.getContext('2d');
-    x.fillStyle='#e8d8b0';x.fillRect(0,0,380,215);x.fillStyle='#d8c494';for(let i=0;i<260;i++)x.fillRect((i*97)%380,(i*53)%215,2,1);
-    x.strokeStyle='#5a3e22';x.lineWidth=3;x.strokeRect(2,2,376,211);
-    const known=k=>vis.has(k),near=k=>!known(k)&&wmLinks().some(([a,b])=>(a===k&&known(b))||(b===k&&known(a)));
-    x.lineWidth=2;
-    for(const [a,b] of wmLinks()){if(!(known(a)||known(b)))continue;x.strokeStyle=known(a)&&known(b)?'#7a5a32':'#b8a07a';x.setLineDash(known(a)&&known(b)?[]:[3,3]);x.beginPath();x.moveTo(...WM[a]);x.lineTo(...WM[b]);x.stroke()}
-    x.setLineDash([]);x.font='8px monospace';x.textAlign='center';
-    for(const k in WM){if(!known(k)&&!near(k))continue;const [px,py]=WM[k],cur=k===here;
-      x.fillStyle='#2a1a10';x.fillRect(px-5,py-5,10,10);x.fillStyle=cur?'#ff4a6a':known(k)?'#f4ecd8':'#a8987a';x.fillRect(px-4,py-4,8,8);
-      if(k===goal){x.fillStyle='#e0a92c';x.beginPath();for(let i=0;i<10;i++){const r=i%2?3:8,a=-Math.PI/2+i*Math.PI/5;x.lineTo(px+12+Math.cos(a)*r,py-8+Math.sin(a)*r)}x.closePath();x.fill();x.strokeStyle='#5a3e22';x.lineWidth=1;x.stroke()}
-      // Namen gut lesbar, auch wenn die Karte auf dem Handy klein ist: fette Schrift mit hellem Rand
-      const n=known(k)?tr(WMN[k]||MAPS[k].name):'???';x.font=known(k)?'bold 11px sans-serif':'9px sans-serif';x.lineJoin='round';x.lineWidth=3;x.strokeStyle='#f4ecd8';x.strokeText(n,px,py+17);x.fillStyle=known(k)?'#2a1a10':'#6a5a3a';x.fillText(n,px,py+17)}
-  }
-  await pr;
-}
 async function mapView(mk){
-  const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=8,f=(S.fog||{})[fogKey(mk)]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
+  const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=16,f=(S.fog||{})[fogKey(mk)]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
   const seen=(x,y)=>f[y*W+x]==='1',pct=Math.round(f.split('').filter(c=>c==='1').length/(W*H)*100);
   const [co,ct]=chestCnt(mk);
+  const ziel=mk===S.map&&!S.rb&&!S.tt?goalPoint():null;
   const dot=(c)=>`<i style="display:inline-block;width:.7em;height:.7em;border-radius:2px;background:${c};margin:0 .25em 0 .7em;vertical-align:-.05em"></i>`;
-  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${dot('#ffd34a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang${[...new Set(svcList(mk).map(e=>e.k))].map(k=>dot(SVC[k][1])+SVC[k][0]).join('')}</p>`+
+  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${ziel?dot(ziel.neben?'#5cc0ff':'#ffd44a')+'Ziel':''}${dot('#d08a3a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang${[...new Set(svcList(mk).map(e=>e.k))].map(k=>dot(SVC[k][1])+SVC[k][0]).join('')}</p>`+
     `<canvas class="mmap" width="${W*Z}" height="${H*Z}" style="display:block;width:100%;height:15.5em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas>`);
   const c=UI.querySelector('canvas.mmap');
   if(c){const g=c.getContext('2d');g.imageSmoothingEnabled=true;
     landKlein(g,mk,Z);
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!seen(x,y)){g.fillStyle='#0c0a16';g.fillRect(x*Z,y*Z,Z,Z)}}
-    const mark=(x,y,col,r=.32)=>{if(!seen(x,y))return;g.fillStyle='#000';g.fillRect((x+.5-r)*Z-1,(y+.5-r)*Z-1,2*r*Z+2,2*r*Z+2);g.fillStyle=col;g.fillRect((x+.5-r)*Z,(y+.5-r)*Z,2*r*Z,2*r*Z)};
-    for(const e of (m.exits||[]))mark(e.x,e.y,'#ffffff',.26);
-    for(const e of entsOf(mk)){if(e.chest)mark(e.x,e.y,'#ffd34a');else if(e.fire)mark(e.x,e.y,'#ff8a3a');else if(e.pq)mark(e.x,e.y,'#c080ff',.4)}
-    for(const e of svcList(mk)){const x0=(e.x+.5)*Z-6,y0=(e.y+.5)*Z-14;g.fillStyle='#1a1020';g.fillRect(x0-1,y0-1,13,13);g.fillStyle=SVC[e.k][1];g.fillRect(x0,y0,11,11);g.fillStyle='#f8f0dc';g.fillRect(x0+1,y0+1,9,9);svcIcon(g,e.k,x0+2,y0+2);g.fillStyle='#1a1020';g.fillRect((e.x+.5)*Z-1,(e.y+.5)*Z-3,3,4);g.fillStyle=SVC[e.k][1];g.fillRect((e.x+.5)*Z,(e.y+.5)*Z-2,1,2)}
-    if(mk===S.map){g.fillStyle='#fff';g.fillRect((S.x+.1)*Z-1,(S.y+.1)*Z-1,.8*Z+2,.8*Z+2);g.fillStyle='#ff4a6a';g.fillRect((S.x+.1)*Z,(S.y+.1)*Z,.8*Z,.8*Z)}}
+    kartenZeichen(g,mk,W,H,Z,seen,ziel)}
   await pr;
 }
 // Sternenturm: 10 Etagen am Bergpass
@@ -2112,10 +2101,10 @@ function sealBox(){
   sealIcon(d.querySelector('canvas'),n,st);return d;
 }
 function goalBox(){
-  let t;try{const g=goalTgt();t=g&&g.t}catch(e){t=null}
+  let t,n;try{const g=zielTgt();t=g&&g.t;n=g&&g.neben}catch(e){t=null}
   if(!t)return null;
   t=gT(t).replace(/^(Ziel|Goal):\s*/,'');
-  return el('goalm',`<b>${esc(gT('Nächstes Ziel'))}</b><span>${esc(t)}</span>`);
+  return el('goalm',`<b>${esc(gT(n?'Nebenziel':'Nächstes Ziel'))}</b><span>${esc(t)}</span>`);
 }
 async function mainMenu(){
   let st=0;
@@ -2127,7 +2116,7 @@ async function mainMenu(){
     d.remove();if(r>=0)st=r;
     const k=L[r];
     if(r<0||k==='Schließen')return;
-    if(k==='Ziele')await info(goalHTML());
+    if(k==='Ziele')await zieleMenu();
     if(k==='Karte')await mapMenu();
     if(k==='Status')await info(statusHTML());
     if(k==='Aufstellung')await formMenu();

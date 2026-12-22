@@ -302,3 +302,15 @@ body.titel .shell::before{content:none}
 @media(prefers-reduced-motion:reduce){.gmenu,.gmenu .menu button.on .mi{animation:none}}
 @container (max-width:335px){.gmenu{font-size:.86em}}
 .gmp.frei{justify-content:flex-start;gap:.6em;padding-top:.6em!important}
+
+/* Ziele verfolgen und Weltkarte (js/verfolgen.js) */
+#screen .goalc.neben{color:#d6f3ff;background:rgba(8,20,48,.82);border-color:rgba(120,205,255,.7)}
+.menu.zielm{width:88%;max-height:90%;box-sizing:border-box}
+.zielm .mk{color:var(--gold);font-weight:700;font-size:.8em;letter-spacing:.06em;padding:.35em .5em .1em}
+.zielm button{justify-content:flex-start;align-items:center;gap:.6em;padding:.22em .6em;line-height:1.25}
+.zielm button.on{padding-left:.6em}.zielm button.on::before{display:none}
+.zielm button span{flex:1 1 auto;font-size:.92em}.zielm button em{color:#ffe07a;font-weight:700;font-size:.85em;white-space:nowrap}
+.zielm button.dis{opacity:.62}
+.zielm .mi{width:1.5em;height:1.5em;flex:none;image-rendering:pixelated}
+.weltk{inset:1.2%;padding:0!important;overflow:hidden;cursor:pointer}
+.weltk canvas{display:block;width:100%;height:100%;object-fit:contain;background:#d8c394}

@@ -509,7 +509,7 @@ function menu(items,o={}){
     let i=o.start!=null?o.start:Math.max(0,items.findIndex(x=>!x.dis));
     const draw=()=>{const st=d.scrollTop,B0=items[0]&&items[0].ic&&d.querySelectorAll('button');
       if(B0&&B0.length)B0.forEach((b,j)=>b.classList.toggle('on',j===i));// Symbole stehen lassen, sonst flackern sie
-      else d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+items.map((x,j)=>`<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}">${x.ic?`<img class="mi" src="${x.ic}" alt="">`:''}<span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;const on=d.querySelector('button.on');if(on&&d.scrollHeight>d.clientHeight){const t=on.offsetTop,b=t+on.offsetHeight;if(t<d.scrollTop)d.scrollTop=t-4;else if(b>d.scrollTop+d.clientHeight)d.scrollTop=b-d.clientHeight+4}o.move&&o.move(i)};
+      else d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+items.map((x,j)=>`${x.kopf?`<div class="mk">${esc(x.kopf)}</div>`:''}<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}">${x.ic?`<img class="mi" src="${x.ic}" alt="">`:''}<span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;const on=d.querySelector('button.on');if(on&&d.scrollHeight>d.clientHeight){const t=on.offsetTop,b=t+on.offsetHeight;if(t<d.scrollTop)d.scrollTop=t-4;else if(b>d.scrollTop+d.clientHeight)d.scrollTop=b-d.clientHeight+4}o.move&&o.move(i)};
     draw();
     const h={on(a){
       if(a==='up'||a==='down'){const n=items.length;let k=i;for(let s=0;s<n;s++){k=(k+(a==='up'?-1:1)+n)%n;if(!items[k].dis||o.allowDis)break}i=k;draw();sfx('blip')}

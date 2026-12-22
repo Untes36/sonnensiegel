@@ -74,8 +74,8 @@ async function saatAurelian(){
 }}
 {const alt=fqSide;fqSide=function(){
   const s=alt(),f=S&&S.flags;if(!f||f.endB)return s;
-  if(S.chap>=3&&f.archiv&&!f.saatbuch)s.push('Im Archiv unter der Kathedrale liegt hinten links ein schwarzes Buch, das niemand lesen darf.');
-  if(S.chap>=3&&!f.kasse)s.push('Im Thronsaal von Aurenhall liegt ein Brief des Königs auf dem Seitentisch.');
+  if(S.chap>=3&&f.archiv&&!f.saatbuch)s.push(nz('saatbuch','Im Archiv unter der Kathedrale liegt hinten links ein schwarzes Buch, das niemand lesen darf.',archivZiel('saatbuch')));
+  if(S.chap>=3&&!f.kasse)s.push(nz('kasse','Im Thronsaal von Aurenhall liegt ein Brief des Königs auf dem Seitentisch.',{map:'thron',id:'saatbrief'}));
   return s;
 }}
 
