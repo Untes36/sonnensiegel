@@ -186,6 +186,7 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   const ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
   const cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null);
   if(hv&&hv.t==='kapuze')A(3,2,10,10,hv.c,1);
+  P.haar=P.length;
   if(o.hs==='long'&&!back)A(3,4,10,10,hair,1);
   if(cape&&!back)A(2,12,12,10,cape,1);
   const plate=ar.t==='platte',legC=plate?ar.c:(o.legs||'#4a3a2a'),boot=plate?adj(ar.c,.75):(o.boots||'#3a2618');
@@ -215,6 +216,7 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
     if(hs==='bald')A(5,4,6,1,adj(sk,1.15));
     if(!(hv&&hv.t==='helm'))A(6,6,1,1,hd),A(9,6,1,1,hd);
   }
+  P.kopf=P.length;
   if(hv){const c=hv.c,d=adj(c,.68);
     if(hv.t==='kapuze'){if(back){A(4,2,8,9,c,1);A(5,3,1,7,adj(c,1.2));A(7,4,2,6,d);A(5,10,6,1,d)}else{A(4,2,8,3,c,1);A(4,5,1,5,c);A(11,5,1,5,c);A(5,5,6,1,d);A(5,2,3,1,adj(c,1.3));if(hs!=='bald')A(5,6,3,1,hair)}}
     if(hv.t==='reif'){A(4,4,8,1,c);A(7,4,2,1,'#6ad0ff')}
@@ -287,6 +289,7 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   const c=ar.c||'#777777',d=adj(c,.68),l=adj(c,1.3);
   const armC=ar.t==='leder'||ar.bare?sk:c;
   if(hv&&hv.t==='kapuze')A(6,2,7,9,hv.c,1);
+  P.haar=P.length;
   if(o.hs==='long')A(8,3,5,12,hair,1);
   if(cape)A(9,11,4,11,cape,1);
   if(ar.shield){A(8,12,5,8,ar.shield,1);A(9,13,3,6,adj(ar.shield,1.2));A(10,13,1,6,'#f4d060');A(9,15,3,1,'#f4d060')}
@@ -329,6 +332,7 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
       if(o.hero){A(12+(fr?1:0),5,2,2,hair);A(4,4,1,2,hair);A(10,-1,1,2,hair);A(10,2,1,1,hl)}}
     if(hs==='long')A(10,4,3,10,hair,1);
   }
+  P.kopf=P.length;
   if(hv){const hc=hv.c,hdk=adj(hc,.6);
     if(hv.t==='kapuze'){A(5,2,7,2,hc,1);A(9,3,3,8,hc,1);A(5,4,1,1,hdk)}
     if(hv.t==='reif'){A(5,4,7,1,hc);A(5,4,1,1,'#6ad0ff')}
@@ -678,11 +682,38 @@ function wolfMake(o,A,P,pose,fr,sw){
     if(hv.geweih){const g=hv.geweih;A(3+hx,7+hy,1,4,g);A(1+hx,6+hy,2,1,g);A(2+hx,4+hy,1,2,g);A(9+hx,6+hy,1,5,g);A(10+hx,6+hy,2,1,g);A(11+hx,4+hy,1,2,g)}}
   return P;
 }
+// Die Helden (Kael, Kaela, Gefährten, Nox) werden in helden.js gezeichnet und tragen sich hier ein
+const HELD={};
+// Kopfbedeckungen der großen Kampffigur (auch für die Helden in helden.js)
+function hdHut(A,hv){
+  const hc=hv.c,hk=adj(hc,.6),hL=adj(hc,1.3);
+    if(hv.t==='kapuze'){A(7,1,11,5,hc,1);A(14,3,5,12,hc,1);A(6,4,2,2,hc);A(7,5,6,1,hk);A(8,2,4,1,hL);A(15,6,1,7,hk);A(17,4,1,8,hL)}
+    if(hv.t==='reif'){A(7,5,10,1,hc);A(7,5,2,1,'#6ad0ff');A(7,5,1,1,'#ffffff')}
+    if(hv.t==='krone'){A(7,3,10,3,hc,1);A(7,0,1,3,hc);A(11,-1,2,4,hc);A(16,0,1,3,hc);A(11,4,2,1,'#c8342c');A(8,4,1,1,'#6ad0ff');A(15,4,1,1,'#6ad0ff')}
+    if(hv.t==='helm'){const gw=hv.wings,rim=gw||hk;
+      if(hv.mond){const l=adj(gw,1.35);A(7,-6,2,2,gw);A(7,-4,3,2,gw);A(9,-3,6,2,gw);A(14,-4,3,2,gw);A(15,-6,2,2,gw);A(7,-6,1,3,l);A(9,-2,3,1,l);A(12,-5,1,2,'#b070ff')}
+      if(hv.geweih){const h=hv.geweih,b=adj(h,.68),l=adj(h,1.3);
+        A(16,-3,2,4,b);A(17,-6,2,4,b);A(19,-5,2,1,b);A(20,-7,1,2,b);A(16,-8,2,2,b);
+        A(9,-2,2,2,h);A(8,-5,2,4,h);A(6,-7,2,3,h);A(5,-9,1,2,h);A(10,-6,2,2,h);A(11,-8,1,2,h);A(5,-4,3,1,h);A(8,-5,1,3,l);A(6,-7,1,2,l)}
+      if(gw&&!hv.mond&&!hv.geweih){A(16,-1,3,5,gw,1);A(18,-3,3,5,gw,1);A(20,-4,2,3,adj(gw,1.25));A(17,3,4,2,adj(gw,.8),1)}
+      A(9,-1,6,1,hc);A(7,0,10,2,hc,1);A(6,2,12,4,hc,1);          // Kuppel
+      A(14,6,4,6,hc,1);A(14,11,4,1,hk);                            // Nackenschutz
+      A(12,6,2,5,hc,1);A(12,10,2,1,hk);                            // Wangenschutz
+      A(6,6,12,1,rim);for(const x of[9,12,15])A(x,6,1,1,gw?'#fff4c0':hL); // Randband mit Nieten
+      A(6,6,1,4,hc);A(6,9,1,1,hk);                                 // Nasenschutz
+      A(9,-1,4,1,hL);A(8,1,4,1,hL);A(7,2,1,3,hL);A(9,1,1,1,'#ffffff');A(15,0,1,5,hk);
+      if(gw){A(9,3,3,2,gw);A(10,3,1,1,'#fff4c0');A(10,2,1,1,gw);A(10,5,1,1,gw)}
+      if(hv.geweih){A(13,4,3,2,'#4a8a3a');A(15,3,2,2,'#5a9a3a');A(13,4,1,1,'#a8e07a');A(16,5,2,1,'#4a8a3a')}}
+    if(hv.t==='hut'){A(4,3,16,2,hc,1);A(8,0,9,4,hc,1);A(8,3,9,1,hk)}
+    if(hv.t==='mitra'){A(8,-3,8,7,hc,1);A(11,-4,2,1,hc);A(11,-2,2,6,'#ffffff')}
+    EHD(hv,'g',A,hv);
+}
 function hdMake(o){
   const P=[];let ox=0,oy=0;const A=(x,y,w,h,c,s)=>P.push([x+ox,y+oy,w,h,c,s]);
   const pose=o.pose||'idle',fr=o.fr||0,sw=o.sw||0;
   if(o.mon)return monMake(o,P,pose,fr,sw);
-  if(o.wolf)return wolfMake(o,A,P,pose,fr,sw);
+  if(o.wolf)return(HELD.wolf||wolfMake)(o,A,P,pose,fr,sw);
+  if(HELD.kampf&&HELD.haar[o.pid])return HELD.kampf(o,P,pose,fr,sw);
   if(o.dog){const b=o.body,d=o.dark,l=adj(b,1.25),run=pose==='run'||pose==='strike',f=run?fr:0;
     A(0,13+sw,2,2,b);A(1,15,3,2,b);
     A(4-(run?f*2:0),24,3,7,d,1);A(13+(run?f*2:0),24,3,7,d,1);
@@ -830,28 +861,7 @@ function hdMake(o){
     if(hs==='wild'){A(6,1,2,2,hair);A(8,-1,2,2,hair);A(11,-1,2,2,hair);A(14,0,2,2,hair);A(17,2,2,2,hair);A(18,6,2,2,hair);A(16,9,3,2,hair);A(5,3,2,1,hair);
       A(8,-1,1,1,hl);A(11,-1,1,1,hl);A(15,1,1,1,hd);A(18,3,1,1,hd);A(17,10,1,1,hd);A(10,2,1,2,hd)}
   }
-  if(hv){const hc=hv.c,hk=adj(hc,.6),hL=adj(hc,1.3);
-    if(hv.t==='kapuze'){A(7,1,11,5,hc,1);A(14,3,5,12,hc,1);A(6,4,2,2,hc);A(7,5,6,1,hk);A(8,2,4,1,hL);A(15,6,1,7,hk);A(17,4,1,8,hL)}
-    if(hv.t==='reif'){A(7,5,10,1,hc);A(7,5,2,1,'#6ad0ff');A(7,5,1,1,'#ffffff')}
-    if(hv.t==='krone'){A(7,3,10,3,hc,1);A(7,0,1,3,hc);A(11,-1,2,4,hc);A(16,0,1,3,hc);A(11,4,2,1,'#c8342c');A(8,4,1,1,'#6ad0ff');A(15,4,1,1,'#6ad0ff')}
-    if(hv.t==='helm'){const gw=hv.wings,rim=gw||hk;
-      if(hv.mond){const l=adj(gw,1.35);A(7,-6,2,2,gw);A(7,-4,3,2,gw);A(9,-3,6,2,gw);A(14,-4,3,2,gw);A(15,-6,2,2,gw);A(7,-6,1,3,l);A(9,-2,3,1,l);A(12,-5,1,2,'#b070ff')}
-      if(hv.geweih){const h=hv.geweih,b=adj(h,.68),l=adj(h,1.3);
-        A(16,-3,2,4,b);A(17,-6,2,4,b);A(19,-5,2,1,b);A(20,-7,1,2,b);A(16,-8,2,2,b);
-        A(9,-2,2,2,h);A(8,-5,2,4,h);A(6,-7,2,3,h);A(5,-9,1,2,h);A(10,-6,2,2,h);A(11,-8,1,2,h);A(5,-4,3,1,h);A(8,-5,1,3,l);A(6,-7,1,2,l)}
-      if(gw&&!hv.mond&&!hv.geweih){A(16,-1,3,5,gw,1);A(18,-3,3,5,gw,1);A(20,-4,2,3,adj(gw,1.25));A(17,3,4,2,adj(gw,.8),1)}
-      A(9,-1,6,1,hc);A(7,0,10,2,hc,1);A(6,2,12,4,hc,1);          // Kuppel
-      A(14,6,4,6,hc,1);A(14,11,4,1,hk);                            // Nackenschutz
-      A(12,6,2,5,hc,1);A(12,10,2,1,hk);                            // Wangenschutz
-      A(6,6,12,1,rim);for(const x of[9,12,15])A(x,6,1,1,gw?'#fff4c0':hL); // Randband mit Nieten
-      A(6,6,1,4,hc);A(6,9,1,1,hk);                                 // Nasenschutz
-      A(9,-1,4,1,hL);A(8,1,4,1,hL);A(7,2,1,3,hL);A(9,1,1,1,'#ffffff');A(15,0,1,5,hk);
-      if(gw){A(9,3,3,2,gw);A(10,3,1,1,'#fff4c0');A(10,2,1,1,gw);A(10,5,1,1,gw)}
-      if(hv.geweih){A(13,4,3,2,'#4a8a3a');A(15,3,2,2,'#5a9a3a');A(13,4,1,1,'#a8e07a');A(16,5,2,1,'#4a8a3a')}}
-    if(hv.t==='hut'){A(4,3,16,2,hc,1);A(8,0,9,4,hc,1);A(8,3,9,1,hk)}
-    if(hv.t==='mitra'){A(8,-3,8,7,hc,1);A(11,-4,2,1,hc);A(11,-2,2,6,'#ffffff')}
-    EHD(hv,'g',A,hv);
-  }
+  if(hv)hdHut(A,hv);
   if(HEADK>1){const pv=[12+UX,14+UY];const a=headScale(P.splice(ih0),pv);P.push(...a);const b=headScale(P.splice(ib0,ib1-ib0),pv);P.splice(ib0,0,...b)}
   // Zeichen der Fraktion auf der Schulter: Sichelmond oder Blätter
   const zeichen=()=>{if(ar.mond){A(11,13,3,1,ar.mond);A(10,14,2,2,ar.mond);A(11,16,3,1,ar.mond);A(13,14,1,1,'#ffffff')}
@@ -910,10 +920,10 @@ function fig(o,x,y,s,opt={}){
     const a0=opt.alpha!=null?opt.alpha:1;
     c2.globalAlpha=a0*(.2+.09*Math.sin(now/240+x*.07));c2.drawImage(glowC,Math.round(x-pd*s),Math.round(y-top*s));c2.globalAlpha=a0;
   }
-  for(const p of P){if(p[5]===2)continue;c2.fillStyle=oc(p[4]);R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}
+  if(!opt.nurPuls)for(const p of P){if(p[5]===2)continue;c2.fillStyle=oc(p[4]);R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}
   if(sh&&!o.dog){c2.fillStyle='#07020d';for(const h of horns){R(h[0]-1,h[1],h[2]+2,h[3]);R(h[0],h[1]-1,h[2],h[3]+2)}}
-  let seal=null;
-  for(const p of P){
+  let seal=opt.nurPuls&&P.find(p=>p[4]==='SEAL')||null;
+  if(!opt.nurPuls)for(const p of P){
     const c=p[4];
     if(c==='EYE'){c2.fillStyle=sh?'#ff3a5c':o.seal?'#8a5208':'#1c1424';R(p[0],p[1],p[2],p[3]);continue}
     if(c==='SEAL'){c2.fillStyle=opt.tint||'#e8a820';R(p[0],p[1],p[2],p[3]);c2.fillStyle=opt.tint||'#fff6c0';R(p[0]+(p[2]>2?1:0),p[1]+(p[3]>2?1:0),1,1);seal=p;continue}
@@ -926,10 +936,10 @@ function fig(o,x,y,s,opt={}){
       c2.fillStyle=sh?SH[0]:adj(c,.74);R(p[0]+p[2]-1,p[1],1,p[3]);R(p[0],p[1]+p[3]-1,p[2],1);
     }
   }
-  if(!sh&&!opt.tint)for(const v of[o.w,o.a,o.h])if(v&&v.glow){ // epische Ausrüstung: leuchtende Stellen pulsieren
+  if(!sh&&!opt.tint&&!opt.still)for(const v of[o.w,o.a,o.h])if(v&&v.glow){ // epische Ausrüstung: leuchtende Stellen pulsieren
     const n=parseInt(v.glow.slice(1),16),pu=.5+.5*Math.sin(now/300+x*.05);c2.fillStyle=`rgba(${n>>16},${(n>>8)&255},${n&255},${(.1+.2*pu).toFixed(3)})`;
     for(const p of P)if(p[4]===v.glow){R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}}
-  if(seal&&!opt.tint){const pu=.5+.5*Math.sin(now/260);c2.fillStyle=`rgba(255,214,110,${.18+.3*pu})`;R(seal[0]-1,seal[1]-1,seal[2]+2,seal[3]+2);if(hd){c2.fillStyle=`rgba(255,214,110,${.1*pu})`;R(seal[0]-3,seal[1]-3,seal[2]+6,seal[3]+6)}}
+  if(seal&&!opt.tint&&!opt.still){const pu=.5+.5*Math.sin(now/260);c2.fillStyle=`rgba(255,214,110,${.18+.3*pu})`;R(seal[0]-1,seal[1]-1,seal[2]+2,seal[3]+2);if(hd){c2.fillStyle=`rgba(255,214,110,${.1*pu})`;R(seal[0]-3,seal[1]-3,seal[2]+6,seal[3]+6)}}
   if(sh){
     if(!o.dog){c2.fillStyle=opt.tint||'#5b2a80';for(const h of horns)R(...h)}
     c2.fillStyle='rgba(255,58,92,.35)';

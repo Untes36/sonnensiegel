@@ -223,6 +223,7 @@ const PFACE={
 };
 const PEX=['neutral','freundlich','ernst','traurig','wuetend'];
 function portMake(o,ex,talk,blink){
+  if(HELD.port&&HELD.gesicht[o.pid||o.fid])return HELD.port(o,ex,talk,blink); // Helden: helden.js
   const F=PFACE[o.pid||o.fid],G=Array.from({length:60},()=>Array(64).fill(null)),cx=32;
   const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<64&&y>=0&&y<60)G[y][x]=c};
   const R=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)P(x+i,y+j,c)};
