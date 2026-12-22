@@ -40,6 +40,10 @@ function mkEnemy(id,i,n){
   const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[[.7,.8],[1,1],[1.35,1.18]][S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,((S.diff??1)>=1?Math.max(avgLv(),sollLv()):avgLv())/24)):1),us=skala(id),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*us[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]*us[1]);
   const pp=pos[i]||[[30,62],[118,18],[118,22],[104,116]][i%4];return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pp[0],y:pp[1],s:d.sz||(d.boss&&(d.human||d.person)?HUMAN_BOSS_S:d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
+// Ein einzelner Gegner steht mittig vor der Gruppe. Ruft er Helfer, stellen sie sich neben ihn statt auf ihn.
+let ALLEIN=false;const MITTE_X=116,MITTE_FUSS=128,HELFER=[[14,56],[18,110],[166,112],[58,122]];
+function mittig(e){e.x=Math.round(MITTE_X-e.s*12);e.y=Math.max(e.y,Math.round(MITTE_FUSS-e.s*32))}
+function helferPlatz(e){if(!ALLEIN)return e;const belegt=p=>B.en.some(x=>x.hp>0&&x.helfer===p),i=Math.max(0,HELFER.findIndex((_,k)=>!belegt(k)));e.helfer=i;e.x=HELFER[i][0];e.y=HELFER[i][1];return e}
 // Stufe der Gegner für die Kampfleiste: Gebietsstufe, je nach Stärke im Gebiet etwas darüber oder darunter.
 // Bosse haben eine feste Stufe, mitwachsende Gegner richten sich nach der Gruppe.
 const BOSS_LV={minenwyrm:15,huegelkoenig:21,kraehenkoenigin:4,jost:5,hirte:6,aschwurm:6,hauke:8,gunnar:9,bertold:9,hexe:10,koloss:12,archivar:11,lyra:13,steinwaechter:13,sternkoloss:16,aurelian:18,sturmkoenigin:26,arenawyrm:30,urdrache:35};
@@ -789,7 +793,7 @@ async function battle(ids,o={}){
   sfx('hit');
   await swirl(620);
   mode='battle';
-  const en=ids.map((id,i)=>mkEnemy(id,i,ids.length));
+  ALLEIN=false;const en=ids.map((id,i)=>mkEnemy(id,i,ids.length));if(en.length===1){ALLEIN=true;mittig(en[0])}
   const cnt={};en.forEach(e=>cnt[e.id]=(cnt[e.id]||0)+1);const seen={};
   en.forEach(e=>{if(cnt[e.id]>1){seen[e.id]=(seen[e.id]||0)+1;e.suf=' '+'ABCD'[seen[e.id]-1]}});
   for(const e of en)bes(e.id).s=1;

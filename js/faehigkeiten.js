@@ -373,7 +373,7 @@ const FA={
   async heil(e,f,t,c){await castE(e,c[0]);
     const ziele=f.freunde?aliveEn():[f.eigen?e:aliveEn().sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0]];for(const q of ziele)eHeil(q,q.mhp*f.h,c[0]);await sleep(600)},
   async ruf(e,f,t,c){await castE(e,c[0]);
-    const n=mkEnemy(pick(f.wer),B.en.length%4,4);n.gerufen=1;B.en.push(n);bes(n.id).s=1;const[x,y]=eC(n);burst(x,y,24,[...c,'#ffffff'],{vmax:90});updPanel();await sleep(300);await bmsg(`${eName(n)} kommt dazu!`,650)}
+    const n=helferPlatz(mkEnemy(pick(f.wer),B.en.length%4,4));n.gerufen=1;B.en.push(n);bes(n.id).s=1;const[x,y]=eC(n);burst(x,y,24,[...c,'#ffffff'],{vmax:90});updPanel();await sleep(300);await bmsg(`${eName(n)} kommt dazu!`,650)}
 };
 const verletzt=(q,k)=>q.hp<q.mhp*k;
 function fKann(e,f){

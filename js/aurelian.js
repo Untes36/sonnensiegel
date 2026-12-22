@@ -174,7 +174,7 @@ PHASE.aurelian=['Aurelian verliert die Fassung. Das Licht um ihn wird schwarz.']
 BOSSRUF.aurelian=['Siehst du? Es braucht sie.','Ich wollte dich doch nur... beschützen...'];
 const aurelSchatten=()=>B.en.filter(x=>x.hp>0&&x.d.real).length;
 async function aurelRuf(e){
-  const n=mkEnemy(pick(['schatten','schatten','schattenhund']),B.en.length%4,4);B.en.push(n);bes(n.id).s=1;
+  const n=helferPlatz(mkEnemy(pick(['schatten','schatten','schattenhund']),B.en.length%4,4));B.en.push(n);bes(n.id).s=1;
   const[x,y]=eC(n);burst(x,y,24,['#1e1830','#5a4a90','#d02040'],{vmax:90});updPanel();await sleep(400);
 }
 {const alt=bossPhase;bossPhase=async function(e,n){
