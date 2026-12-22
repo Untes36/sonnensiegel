@@ -1486,7 +1486,7 @@ async function tarekWarumKessel(){
 async function tarekKessel(){
   const f=S.flags;
   await Nar(S.seal?'Zwischen den verkohlten Mauern wartet die Schattenklinge. Diesmal läuft sie nicht weg.':'Zwischen den verkohlten Mauern wartet der Mann aus Weidenau. Diesmal läuft er nicht weg.');
-  await tSay('Kessel. Hier hat es angefangen, Kael. Hier hat dein Vater den Befehl gegeben.');
+  await tSay('Kessel. Hier hat es angefangen, Kael. Hier hat dein Vater gekämpft.');
   if(!S.seal)await say('Tarek','Ich bin Tarek. Ich war Magnus\u2019 Knappe. Wir haben als Kinder hinter der Kaserne Äpfel gestohlen, du und ich.');
   if(has('brann'))await Br('Wenn der was über Kessel weiß, will ich es hören.');
   const res=await battle(['tarek'],{boss:1,intro:S.seal?'Die Schattenklinge greift an!':'Tarek zieht sein Schwert!'});
