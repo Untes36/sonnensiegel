@@ -486,7 +486,7 @@ Object.assign(NW_ESK,{
   async ignacius(e,t,r){const nm=eName(e);
     if(r<.2){note(`${nm}: ${gT('Ewige Nacht')}!`);await castE(e,'#5a4a90');fxEclipse();await sleep(800);shake(8,500);for(const m of alivePa()){const[x,y]=pC(m);burst(x,y,14,['#1e1830','#5a4a90','#d02040'],{vmax:95});hurt(m,magi(e,m,.75),0,{heavy:1})}await sleep(480);quiet();return 3}
     if(r<.44){note(`${nm}: ${gT('Schwarzes Glas')}!`);await castE(e,'#8a5af0');for(let i=0;i<2;i++){await fxOrb(eC(e),pC(t),'#8a5af0',260,5);const[x,y]=pC(t);burst(x,y,12,['#c8b0ff','#4a2f88','#ffffff'],{vmax:90});hurt(t,magi(e,t,.7),0);if(t.hp<=0)break}await sleep(400);quiet();return 2}
-    if(r<.6&&B.en.filter(x=>x.hp>0).length<3){note(`${nm}: ${gT('Ruf der Halle')}!`);await castE(e,'#d02040');const n=mkEnemy(pick(['schatten','schattenhund']),B.en.length%4,4);B.en.push(n);bes(n.id).s=1;const[x,y]=eC(n);burst(x,y,24,['#1e1830','#5a4a90','#d02040'],{vmax:90});updPanel();await sleep(500);quiet();return 1}
+    if(r<.6&&B.en.filter(x=>x.hp>0).length<3){note(`${nm}: ${gT('Ruf der Halle')}!`);await castE(e,'#d02040');const n=helferPlatz(mkEnemy(pick(['schatten','schattenhund']),B.en.length%4,4));B.en.push(n);bes(n.id).s=1;const[x,y]=eC(n);burst(x,y,24,['#1e1830','#5a4a90','#d02040'],{vmax:90});updPanel();await sleep(500);quiet();return 1}
   }
 });
 

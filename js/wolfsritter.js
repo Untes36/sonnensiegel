@@ -118,7 +118,7 @@ const WR_ESK={
   async wulfhart(e,t,r){const nm=eName(e);
     if(r<.24){note(`${nm}: Wolfsansturm!`);const{d}=phys(e,t,1.8);await lungeE(e,t,async()=>{const[x,y]=pC(t);fxImpact(x,y,'#e8ecf4',true);fxClaw(x+4,y+2,'#ff6a5a');shake(8,420);hurt(t,d,0,{heavy:1})},{jump:12});quiet();return 2}
     if(r<.38&&B.en.filter(x=>x.hp>0).length<3){note(`${nm}: Ruf des Rudels!`);await castE(e,'#ffd23a');shake(4,400);
-      const n=mkEnemy('kriegswolf',B.en.length%4,4);B.en.push(n);const[x,y]=eC(n);burst(x,y,20,['#6a6a74','#c0c8d4','#ffd23a'],{vmax:90});updPanel();await sleep(500);quiet();return 1}
+      const n=helferPlatz(mkEnemy('kriegswolf',B.en.length%4,4));B.en.push(n);const[x,y]=eC(n);burst(x,y,20,['#6a6a74','#c0c8d4','#ffd23a'],{vmax:90});updPanel();await sleep(500);quiet();return 1}
     if(r<.52&&!e.heul){e.heul=1;note(`${nm}: Graus Geheul!`);await castE(e,'#ffd23a');shake(5,500);const[x,y]=eC(e);fxRing(x,y,'#ffd23a');e.buf=e.buf||{};e.buf.atk=3;fx(x,y-e.s*10-8,'Angriff ↑','#ff9a6a');
       for(const m of alivePa())if(Math.random()<.4){m.buf=m.buf||{};m.buf.schwach=2;const[px,py]=pC(m);fx(px,py-20,'Angst','#d0c0ff')}await sleep(500);quiet();return 1}
     if(r<.64){note(`${nm}: Lanzenkreis!`);await castE(e,WR_SILBER);for(const m of alivePa()){const[x,y]=pC(m);fxSlash(x,y,'#e8ecf4');hurt(m,phys(e,m,.75).d,0);await sleep(90)}await sleep(350);quiet();return 3}
