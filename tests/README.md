@@ -97,3 +97,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Kapitel der Gefährten
 
 `node gefaehrtenkapitel-test.mjs` (rund drei Minuten) spielt die fünf Kapitel (js/gefaehrtenkapitel.js) mit beiden Entscheidungen, auf Deutsch mit Kael und auf Englisch mit Kaela, prüft Wege, Pfeile, Belohnungen, die Nacht vor Aurenhall und die Tafeln im Abspann und lädt einen alten Spielstand. `--nur=bilder` legt Bilder aller neuen Figuren und Boss-Angriffe ab.
+
+## Orte, die sich durch Taten verändern
+
+`node ortswandel-test.mjs` (rund drei Minuten) spielt die sieben Aufgaben in Weidenau, der Möwenbucht und Aurenhall (js/ortswandel.js) mit beiden Entscheidungen, auf Deutsch mit Kael und auf Englisch mit Kaela. Geprüft werden Ankunftsszene, Pfeile, Wege, Nachtbedingung, Belohnungen, neue Sätze, die Tafeln im Abspann und ein alter Spielstand. `--nur=gut-de --wer=w1,a3` beschränkt den Lauf.
