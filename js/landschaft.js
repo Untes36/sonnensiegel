@@ -257,6 +257,8 @@ function landZeichnen(ox,oy){
   const L=landBild(S.map),f=Math.floor(now/400)%4,b=L.wasser[f];
   if(L.nass.size)for(let y=Math.floor(oy/T);y<=(oy+H)/T;y++)for(let x=Math.floor(ox/T);x<=(ox+W)/T;x++)if(L.nass.has(y*L.mw+x))g.drawImage(b,(x&1)*16,(y&1)*16,16,16,x*T-ox,y*T-oy,16,16);
   const sx=Math.max(0,ox),sy=Math.max(0,oy),sw=Math.min(W,L.w-sx),sh=Math.min(H,L.h-sy);
+  lichtWasser(ox,oy,L);
   if(L.schaum){g.globalAlpha=.55+.4*Math.sin(now/900);g.drawImage(L.schaum,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);g.globalAlpha=1}
   g.drawImage(L.c,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);
+  lichtBoden(ox,oy,L);
   if(LS_LEBEN[S.map])LS_LEBEN[S.map](ox,oy)}

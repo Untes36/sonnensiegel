@@ -66,20 +66,22 @@ function drawWalk(){
   list.push(...gebaeudeListe());
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
+  if(lichtAn())liAnfang(list,ox,oy);
   for(const e of list){
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){
       const kw=auKael(),st=kw?kw.st:P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=(kw||P.moving)&&st===0?-1:0,px_=Math.round(P.px-ox+(kw?kw.x:0)),py_=Math.round(P.py-oy+(kw?kw.y:0));
       gshadow(px_,py_);
-      fig({...(S.rb?rbLook():lookOf(S.party[0])),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1});
+      figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
       continue;
     }
     const sx=Math.round(e.x*T-ox+(e.wx||0)),sy=Math.round(e.y*T-oy+(e.wy||0));
-    if(e.prop){ortProp(e,sx,sy);continue}
+    if(e.prop){dingLicht(e,sx,sy);ortProp(e,sx,sy);continue}
     if(e.fire){feuerZeichnen(e,sx,sy);continue}
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
     if(e.item){const k=Math.floor(now/250)%2;g.fillStyle='#f4e8c0';g.fillRect(sx+6,sy+9,4,4);g.fillStyle='#fff';g.fillRect(sx+(k?3:11),sy+(k?5:4),1,1);g.fillRect(sx+(k?12:4),sy+(k?3:11),1,1);continue}
     if(e.spot)continue;
+    dingLicht(e,sx,sy);
     if(e.lager){// Lager der eingemauerten Bergleute: drei Decken nebeneinander, davor ein kalter Kessel
       const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(sx+x,sy+y,w,h)};
       [[-3,'#5a4a3a'],[3,'#4a5046'],[9,'#54424a']].forEach(([y,c])=>{R(-4,y-1,20,7,'#1a1020');R(-3,y,14,5,c);R(-3,y,14,1,'#7a6a58');R(2,y+1,1,4,'#2e2630');R(7,y+1,1,4,'#2e2630');R(11,y+1,4,4,'#a89888');R(11,y+1,4,1,'#3a2c24')});
@@ -124,8 +126,8 @@ function drawWalk(){
     const al=e.alpha==null?1:e.alpha;
     if(al>.5)gshadow(sx,sy);
     if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T+(e.wx||0),e.y*T-8+(e.wy||0));else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
-    if(lk.mon){fig({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
-    fig({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
+    if(lk.mon){figLicht({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
+    figLicht({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   // Schilder über Händlern, Schmiede, Gasthaus usw.
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
@@ -138,6 +140,7 @@ function drawWalk(){
       g.fillStyle='rgba(190,215,200,.07)';g.beginPath();g.ellipse(fx,fy,50,9,0,0,7);g.fill()}
   }
   drawNight(ox,oy);
+  lichtDrueber(ox,oy);
   drawGoal(ox,oy);
 }
 function goalOff(){if(GCel)GCel.style.opacity='0'}
@@ -176,7 +179,7 @@ function drawPen(){
 }
 function effZeichnen(h){B.eff=B.eff.filter(f=>{if(!f.h!==!h)return true;const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true})}
 function drawBattle(){
-  const ort=kgOrt();drawBG(ort);
+  const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
   // Beim Schattenhirten steht ein Stall davor: Die Fensterlichter kommen dann zuerst
   const stall=B.en.some(e=>e.id==='hirte');if(stall){drawBGLicht(ort);drawPen()}
   B.dimV=(B.dimV||0)+((B.dimT||0)-(B.dimV||0))*.12;
@@ -204,7 +207,7 @@ function drawBattle(){
     const elk={...e.lk,pose:ep,fr:Math.floor(now/85)%2,eye:ep==='hurt'?'hurt':(now+e.x*97)%3400<120?'blink':'open',sw:Math.floor(now/520+e.x*.03)%2};
     const eo={hd:1,flip:!e.lk.dog!==!!e.back,shadow:!human};
     trail(e,x,y,e.run||ep==='strike',lk2=>drawActor(lk2,x,y,e.s,eo,e.rot||0),elk,e.s,eo,human?'#ffffff':'#c060ff');
-    drawActor(elk,x,y,e.s,{...eo,alpha:a,tint:e.flash>now?(e.hp<=0&&!human?'#ff7aa0':'#ffffff'):null},e.rot||0);
+    actorLicht(elk,x,y,e.s,{...eo,alpha:a,tint:e.flash>now?(e.hp<=0&&!human?'#ff7aa0':'#ffffff'):null},e.rot||0,e.y+(e.oy>0?e.oy:0)+e.s*32);
     stVis(e,x+e.s*12,y+e.s*2);
     if(!human&&e.hp>0&&Math.random()<.12*e.s)B.parts.push({x:x+rnd(5,19)*e.s,y:y+rnd(6,30)*e.s,vx:rnd(-6,6),vy:rnd(-28,-14),g:-8,t0:T0(),life:rnd(600,1100),col:pick(['#2a1040','#4b206b','#170823','#6c3399']),sz:e.s});
     if((e.lk.mon==='schatten'||e.lk.mon==='reiter')&&e.hp>0&&Math.random()<.18*e.s)B.parts.push({x:x+rnd(4,22)*e.s,y:y+rnd(4,28)*e.s,vx:rnd(-5,5),vy:rnd(-24,-10),g:-6,t0:T0(),life:rnd(700,1200),col:pick(['#1e1830','#3e2e66','#0c0816','#5a4a90']),sz:e.s});
@@ -227,11 +230,12 @@ function drawBattle(){
     const po={hd:1,flip:!!m.back};
     trail(m,x,y,m.run&&(m.ox||0)!==0||mp==='strike',null,plk,1,po,'#9ad0ff',(m.rot||0)-ko*Math.PI/2);
     if(alive&&m.guard){const p=.5+.3*Math.sin(now/140);g.save();g.globalAlpha=p;g.strokeStyle='#8ac8ff';g.lineWidth=1.5;g.beginPath();g.ellipse(x+12,y+16,15,18,0,0,7);g.stroke();g.globalAlpha=p*.18;g.fillStyle='#8ac8ff';g.fill();g.restore()}
-    drawActor(plk,x,y,1,{...po,alpha:alive?null:.75,tint:m.flash>now?'#ffffff':null},(m.rot||0)-ko*Math.PI/2);
+    actorLicht(plk,x,y,1,{...po,alpha:alive?null:.75,tint:m.flash>now?'#ffffff':null},(m.rot||0)-ko*Math.PI/2,py+32+Math.max(0,m.oy||0));
     stVis(m,x+12,y);planMarke(m,x,y);
     if((m.lb||0)>=100&&alive&&Math.random()<.25)B.parts.push({x:x+rnd(4,20),y:y+rnd(8,30),vx:0,vy:-22,g:0,t0:T0(),life:600,col:pick(['#ffe07a','#ffb040','#fff6c0']),sz:1});
     if(B.hlp===i){g.fillStyle='#ffe07a';const k=Math.floor(now/200)%2;g.fillRect(x-8-k,y+14,4,4)}
   });
+  kampfLichtVorn(ort);
   if(B.orb){const o=B.orb;g.save();g.fillStyle=o.col;g.globalAlpha=.35;g.beginPath();g.arc(o.x,o.y,o.size+4,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(o.x,o.y,o.size,0,7);g.fill();g.fillStyle='#ffffff';g.fillRect(o.x-1,o.y-1,2,2);g.restore()}
   effZeichnen(0);
   B.parts=B.parts.filter(p=>{
@@ -307,7 +311,7 @@ function drawTitle(){
 }
 function draw(){
   g.imageSmoothingEnabled=false;
-  g.fillStyle='#000';g.fillRect(0,0,W,H);zStart();rahmenTick();
+  liVorab();g.fillStyle='#000';g.fillRect(0,0,W,H);zStart();rahmenTick();
   if(mode!=='walk')goalOff();
   if(mode==='walk'&&S)drawWalk();
   else if(mode==='battle'&&B){drawBattle();if(B.rev){const gr=g.createRadialGradient(W/2,H/2,40,W/2,H/2,220);gr.addColorStop(0,'rgba(255,236,190,0)');gr.addColorStop(1,'rgba(255,220,150,.22)');g.fillStyle=gr;g.fillRect(0,0,W,H)}}
