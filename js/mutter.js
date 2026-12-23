@@ -201,7 +201,7 @@ async function mondlose(){
   const f=S.flags;if(f.mondlose)return;
   await Nar('Das große Siegel auf dem Altar zerspringt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.');
   await Nar('In der Dunkelheit wird es kalt. Raureif kriecht über den Marmor. Und jemand summt.');
-  if(ruf('kontakt_daemmerung')>=1)await say('Imperia','Sie kommt! Die Mutter der Nacht! Endlich!');
+  if(ruf('kontakt_daemmerung')>=1&&!f.hsIgn)await say('Imperia','Sie kommt! Die Mutter der Nacht! Endlich!');
   await Nar('Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten, um die keiner weint.');
   if(S.flags.magnus)await say('Feldherr Magnus','Livia...');
   await say('Die Mondlose','Mein Licht. Du bist groß geworden. Komm zu mir. Ich bringe dich dorthin, wo keiner mehr Siegel trägt.');
@@ -223,12 +223,14 @@ async function mondlose(){
     await say('Livia','Mein Licht... Du hast es nicht vergessen.');
     await say('Livia','Die Toten haben mich nicht aus Hass geholt. Ich war die Letzte, die für sie gesungen hat. Sie wollten nur, dass das Lied nicht aufhört.');
     if(S.flags.magnus)await say('Feldherr Magnus','Livia. Verzeih mir. Ich habe nicht hingesehen. Zwanzig Jahre lang nicht.');
+    await ipNachMondlose();
     await say('Livia','Bring sie nach Hause, mein Kind. Alle, um die keiner weint. Dann kann ich auch gehen.');
     await Nar('Livia legt Kael die Hand an die Wange. Sie ist kalt, und dann warm. Dann ist sie fort, und mit ihr die Toten. Sie gehen nicht. Sie gehen heim.');
   }else{f.livia=2;
     await Nar('Kaels Klinge fährt herab. Die Mondlose schreit nicht. Sie summt, bis zuletzt.');
     await Nar('Die Schatten hinter ihr zerfallen. Sie gehen nicht heim. Sie sind einfach fort.');
     if(S.flags.magnus)await say('Feldherr Magnus','...Jetzt habe ich sie zweimal verloren.');
+    await ipNachMondlose();
   }
   save();
 }
