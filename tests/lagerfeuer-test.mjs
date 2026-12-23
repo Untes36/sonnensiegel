@@ -79,7 +79,7 @@ for (const [lang, viewport] of [['de', { width: 1000, height: 800 }], ['en', { w
 
   // Rasten, speichern, warten und das Gespräch am Feuer gehen weiter
   await zeit(10); await ans('feld', 6, 6);
-  await ev("(()=>{S.party[0].hp=1;S.bond={};S.bw=99;S.bondW=0;S.pq={};for(const id in PQ)S.pq[id]=2;S.flags.serana=1;S.flags.seranaFalle=1;S.rbSeen=[1,2,3,4];S.br={};window.__t0=S.clk;return 1})()");
+  await ev("(()=>{S.party[0].hp=1;S.bond={};S.bw=99;S.bondW=0;S.gkB=99;S.pq={};for(const id in PQ)S.pq[id]=2;S.flags.serana=1;S.flags.seranaFalle=1;S.rbSeen=[1,2,3,4];S.br={};window.__t0=S.clk;return 1})()");
   await ev("(()=>{run(campfire);return 1})()"); await sleep(400); await taste('ArrowDown'); await taste('Enter', 300);
   for (let i = 0; i < 90 && !await ev(frei); i++) await taste('Enter', 150);
   soll(await ev('S.party[0].hp>1'), lang + ': Rasten heilt'); soll(await ev('isNight()'), lang + ': Bis zur Nacht warten');
