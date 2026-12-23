@@ -98,7 +98,7 @@ const MI={
  'Gegenstände':['....kkkk....','....knnk....','....kwsk....','....kwsk....','...kwbbsk...','..kwbbbbsk..','.kwrrrrrrsk.','.kwrwrrrrsk.','.kwrrrrrRsk.','.kwrrrrRRsk.','..kssssssk..','...kkkkkk...'],
  'Erinnerungen':['...kkkkkk...','..kg....gk..','.kg......gk.','.kg......gk.','..kg....gk..','...kkggkk...','..kgyyyygk..','.kgyvvvvygk.','.kgyvwvVygk.','.kgyvvVVygk.','..kGyyyyGk..','...kkkkkk...'],
  'Tagebuch':['.kkkkkkkkk..','kNnnnnnnnnk.','kNnyyyyynnk.','kNnnnnnnnnk.','kNnnyyynnnk.','kNnnnnnnnnk.','kNnnnnnnnnk.','kNnnnnnnnnk.','kNkkkkkkkkk.','kNpppppppppk','kNNNNNNNNNk.','.kkkkkkkkk..'],
- 'Bestiarium':['.k........k.','kVk......kVk','kVVkkkkkkVVk','kVVvvvvvvVVk','.kvvvvvvvvk.','.kvyyvvyyvk.','.kvvyvvyvvk.','.kvvvvvvvvk.','.kvkwkkwkvk.','..kvwvvwvk..','...kvvvvk...','....kkkk....'],
+ 'Monsterbuch':['.k........k.','kVk......kVk','kVVkkkkkkVVk','kVVvvvvvvVVk','.kvvvvvvvvk.','.kvyyvvyyvk.','.kvvyvvyvvk.','.kvvvvvvvvk.','.kvkwkkwkvk.','..kvwvvwvk..','...kvvvvk...','....kkkk....'],
  'Erfolge':['..kkkkkkkk..','.kkyyyyygkk.','kykywyyygkgk','kykywyyygkgk','.kkywyyygkk.','..kyyyyygk..','...kyyygk...','....kggk....','.....gg.....','....kggk....','...kGGGGk...','...kkkkkk...'],
  'Reisen':['...kkkkkk...','..kssssssk..','.kswwrrwwsk.','kswwwrrwwwsk','kswwwrrwwwsk','kswwrrrrwwsk','kswwBBBBwwsk','kswwwBBwwwsk','kswwwBBwwwsk','.kswwBBwwsk.','..kssssssk..','...kkkkkk...'],
  'Speichern':['kkkkkkkkkkk.','kBbssssSbBkk','kBbsskkSbbBk','kBbsskkSbbBk','kBbssssSbbBk','kBbbbbbbbbBk','kBbwwwwwwbBk','kBbwSSSSwbBk','kBbwwwwwwbBk','kBbwSSSSwbBk','kBbwwwwwwbBk','kkkkkkkkkkkk'],

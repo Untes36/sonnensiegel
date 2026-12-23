@@ -386,7 +386,7 @@ const QUESTS=[
  {id:'kraut',t:'Mondkraut gesucht',d:'Die Apothekerin zahlt für 3 Bündel Mondkraut. Es wächst im Irrmoor und am Bergpass.',herb:1,n:3,gold:150,it:{aether:2},need:'hirte'},
  {id:'wyrmq',t:'Der Wyrm vom Pass',d:'Felswyrme fallen Händler am Bergpass an. Erlegt 3 von ihnen.',kill:'wyrm',n:3,gold:200,it:{feuerfl:2},need:'hirte'},
  {id:'moor',t:'Was im Moor geht',d:'Moorleichen ziehen Wanderer in den Sumpf. Erlegt 4 von ihnen.',kill:'moorleiche',n:4,gold:220,it:{feder:2},need:'hirte'},
- {id:'gelehrt',t:'Für die Bibliothek',d:'Ein Gelehrter zahlt für Wissen: 20 Gegnerarten im Bestiarium.',bes:1,n:20,gold:300,it:{feder:2,aether:2}}
+ {id:'gelehrt',t:'Für die Bibliothek',d:'Ein Gelehrter zahlt für Wissen: 20 Gegnerarten im Monsterbuch.',bes:1,n:20,gold:300,it:{feder:2,aether:2}}
 ];
 // Wo die Aufträge spielen (erstes Gebiet ist das Ziel des Pfeils)
 const Q_ORT={schleimq:['feld'],kraut:['moor','pass'],wyrmq:['pass'],moor:['moor']};
@@ -1178,7 +1178,7 @@ async function talkWaescherin(){
 }
 const PREDIGER_MAX=4;
 const nachtNr=()=>Math.floor((S.clk||0)/DAYN);
-const predigerDa=()=>isNight()&&S.chap>=2&&!S.flags.route&&(S.flags.predigK||0)<PREDIGER_MAX&&S.flags.predigN!==nachtNr();
+const predigerDa=()=>isNight()&&S.chap>=2&&!S.flags.route&&(S.flags.predigK||0)<PREDIGER_MAX&&S.flags.predigN!==nachtNr()||ipRuft();
 async function talkPrediger(){
   const f=S.flags;
   await Nar('In einer dunklen Gasse steht eine Frau in schwarz-violetter Kutte. Ein lockerer Zopf, rot wie Korallen, liegt über ihrer Schulter. Auf ihrer Brust glimmt ein rotes Auge.');
@@ -1537,7 +1537,7 @@ async function bossMagnus(){
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
   else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');
   if(ruf('ruf_kreis')>=1){await Nar('Am Rand der Halle stehen Leute in grünen und braunen Mänteln. Der Alte Kreis ist gekommen.');await say('Mutter Hedda','Diesmal sehen wir nicht weg, Kael. Wir auch nicht.')}
-  if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Frau in violetter Kutte.');await say('Imperia','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
+  if(ruf('kontakt_daemmerung')>=1&&!S.flags.hsIgn){await Nar('Aus den Schatten der Säulen tritt eine Frau in violetter Kutte.');await say('Imperia','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
   await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
   let foes=['magnus','wolfsritter','kriegswolf'];
@@ -2055,7 +2055,7 @@ const ACH=[
  {id:'wandel',n:'Der Wandel',d:'Erreiche das Ende „Der Wandel“.',t:M=>(M.ends||[]).includes('wandel')},
  {id:'schwer',n:'Eiserner Wille',d:'Beende das Spiel auf „Schwer“.',t:()=>S.flags.hardEnd},
  {id:'ng',n:'Noch einmal',d:'Beginne ein Neues Spiel+.',t:()=>(S.ng||0)>=1},
- {id:'bes',n:'Gelehrte Feder',d:'Trage 30 Gegnerarten ins Bestiarium ein.',t:()=>Object.values(S.bes||{}).filter(b=>b.s).length>=30},
+ {id:'bes',n:'Gelehrte Feder',d:'Trage 30 Gegnerarten ins Monsterbuch ein.',t:()=>Object.values(S.bes||{}).filter(b=>b.s).length>=30},
  {id:'schmied',n:'Meisterstück',d:'Schmiede ein Ausrüstungsteil auf +3.',t:()=>Object.values(S.up||{}).some(v=>v>=3)},
  {id:'bond',n:'Am Lagerfeuer',d:'Gewinne das volle Vertrauen von fünf Begleitern.',t:()=>Object.values(S.bond||{}).filter(v=>v>=3).length>=5},
  {id:'pq',n:'Treue Gefährten',d:'Schließe alle Begleiterquests ab.',t:()=>Object.keys(PQ).every(k=>(S.pq||{})[k]===2)},
@@ -2115,7 +2115,7 @@ async function mainMenu(){
   let st=0;
   while(true){
     if(S.rb||S.tt){toast('In einer Erinnerung gibt es kein Menü');return}
-    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Bestiarium','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
+    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Monsterbuch','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
     const d=menueRahmen();
     const r=await menu(L.map(l=>({l,ic:miURL(l)})),{host:d,start:st});
     d.remove();if(r>=0)st=r;
@@ -2129,7 +2129,7 @@ async function mainMenu(){
     if(k==='Gegenstände')await itemMenu();
     if(k==='Erinnerungen'&&await memoMenu()==='ende')return;
     if(k==='Tagebuch')await tagebuchMenu();
-    if(k==='Bestiarium')await besMenu();
+    if(k==='Monsterbuch')await besMenu();
     if(k==='Erfolge'){achCheck();await info(achHTML())}
     if(k==='Reisen'&&await travelMenu())return;
     if(k==='Speichern')await saveMenu();
@@ -2137,31 +2137,8 @@ async function mainMenu(){
     if(k==='Einstellungen')await optMenu();
   }
 }
-function besHTML(id){
-  const d=EN[id],b=bes(id),tr=!S.seal||b.tr||riss()>=RISS_N,L=LORE[id]||['',''];
-  return `<div class="besg"><canvas class="bes" width="120" height="96"></canvas><div><h3>${esc(tr?d.tn:d.n)}</h3>`+
-   (S.seal&&tr?`<p class="hint">Durch die Risse im Siegel sieht Kael ihr wahres Gesicht.</p>`:'')+
-   `<p>${esc(tr?L[1]:L[0])}</p></div></div>`+
-   (b.an?`<p>Lebenspunkte: <b>${d.hp}</b>${d.lvS?' (wächst mit der Gruppe)':''}</p>`:'')+`<p>Schwäche: <b style="color:${d.wk&&b.wk?ELC[d.wk]:'#c9c0e6'}">${d.wk?(b.wk?ELN[d.wk]:'???'):'keine'}</b>`+(d.rs&&b.rs?` · Widerstand: <b>${ELN[d.rs]}</b>`:'')+`</p>`+
-   (()=>{const l=(FAEH[id]||[]).filter(f=>b.f&&b.f[f.n[0]]).map(f=>gT((tr&&f.w||f.n)[0]));return l.length?`<p>${esc(gT(`Fähigkeiten: ${l.join(', ')}`))}</p>`:''})()+`<p>Besiegt: ${b.k||0}</p>`;
-}
-async function besMenu(){
-  const ids=Object.keys(EN).filter(id=>S.bes&&S.bes[id]&&S.bes[id].s);
-  if(!ids.length){await info('<h3>Bestiarium</h3><p>Noch keine Einträge.</p>');return}
-  let st=0;
-  while(true){
-    const r=await menu(ids.map(id=>{const b=bes(id),tr=!S.seal||b.tr||riss()>=RISS_N;return{l:tr?EN[id].tn:EN[id].n,r:(b.wk?'◆ ':'')+(b.k||0)+'×'}}).concat([{l:'Zurück'}]),{cls:'center shopm',title:`Bestiarium · ${ids.length} Einträge`,start:st});
-    if(r<0||r===ids.length)return;st=r;
-    const id=ids[r],pr=info(besHTML(id));
-    const c=UI.querySelector('canvas.bes');if(c){const x=c.getContext('2d');x.imageSmoothingEnabled=false;const sh=S.seal&&!bes(id).tr&&riss()<RISS_N&&!trueF(EN[id]);
-      const lk=id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[EN[id].look];
-      if(lk.dog){ // breite Tiere und Ungeheuer: feineres Bild, ganz hineingepasst
-        c.width=240;c.height=192;const k=gbKasten(lk),z=Math.max(1,Math.min(5,Math.floor(Math.min(232/k.w,184/k.h))));
-        fig({...lk,pose:'idle',eye:'open'},Math.round(120-(k.x+k.w/2)*z),Math.round(96-(k.y+k.h/2)*z),z,{ctx:x,hd:1,shadow:sh})}
-      else fig({...lk,pose:'idle',eye:'open'},EN[id].boss?24:36,0,3,{ctx:x,hd:1,shadow:sh})}
-    await pr;
-  }
-}
+// Monsterbuch: gefüllt in js/monsterbuch.js
+let besMenu=async()=>{};
 async function optMenu(){
   const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],guide:['Aus','An'],fsm:['Gestochen scharf','Bildschirm füllen']};
   const keys=['lang','voice','guide','mus','sfx','amb','txt','fast','vib','wx','fsm'],names=['Sprache / Language','Stimmen','Zielhilfe','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Vollbild-Bild'];
