@@ -48,14 +48,14 @@ const satz = async (wer, erwartet, t) => { await ev(`(()=>{window.__fertig=0;run
   await sleep(500); const vor = await ev('MU.name'); for (let i = 0; i < 6 && await ev('FM&&FM.n["' + wer + '"]<2'); i++) { await page.keyboard.press('Enter'); await sleep(250); }
   const da = await spielt(erwartet); for (let i = 0; i < 8 && !await ev('window.__fertig'); i++) { await page.keyboard.press('Enter'); await sleep(250); } return [vor, da]; };
 for (const [m, w, k] of [['glashalle', 'Imperia', 'imperia'], ['burg', 'Bruder Benedikt', 'benedikt']]) {
-  await setz(m); await spielt(m); const [vor, da] = await satz(w, k);
+  await setz(m); await spielt(m); await warte('!busy&&!stack.length'); const [vor, da] = await satz(w, k);
   soll(vor === m, `${w}: beim ersten Satz bleibt die Ortsmusik (${vor})`); soll(da, `${w}: ab dem zweiten Satz eigenes Stück`); soll(await spielt(m), `${w}: danach wieder ${m}`);
 }
-await setz('dom'); await spielt('dom'); const [, da] = await satz('Imperia', 'dom'); soll(da && await ev('!FM'), 'Kathedrale behält ihre Musik');
+await setz('dom'); await spielt('dom'); await warte('!busy&&!stack.length'); const [, da] = await satz('Imperia', 'dom'); soll(da && await ev('!FM'), 'Kathedrale behält ihre Musik');
 // Bosskämpfe
 soll(await ev("bossMus(['veit'])==='orden'&&bossMus(['lyra'])==='trauer'&&bossMus(['harpyie'])==='boss'"), 'andere Bosse unverändert');
 for (const [ids, k] of [[['benedikt', 'inquis'], 'benediktkampf'], [['ignacius'], 'imperiakampf']]) {
-  await setz('hoehle'); await ev(`(()=>{run(()=>battle(${JSON.stringify(ids)},{boss:1,intro:'Test'}));return 1})()`);
+  await setz('hoehle'); await warte('!busy&&!stack.length'); await ev(`(()=>{run(()=>battle(${JSON.stringify(ids)},{boss:1,intro:'Test'}));return 1})()`);
   soll(await spielt(k), `Kampf gegen ${ids[0]} spielt ${k}`); await warte("mode==='battle'&&!!B&&!!B.en"); await sleep(1500);
   soll(await ev(`MU.name==='${k}'&&mode==='battle'`), `${k} läuft im Kampf weiter`);
   await page.reload(); await page.waitForFunction(() => window.__ev); await sleep(500); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await warte("mode==='walk'&&!!S&&!!MU&&!busy&&!stack.length");

@@ -68,10 +68,8 @@ bossAurelian=async function(){
   await battle(['aurelian'],{boss:1,music:'final',intro:f.aurelGehen?'Aurelian hebt den Sonnenstab. Er kann nicht verlieren.':'Aurelian erhebt den Sonnenstab!'});
   f.aurelBoss=1;
   await nachAurelian();
-  await bossMagnus();
-  await mondlose();
-  if(wandelOk()){const r2=await ask('Das große Siegel liegt gesprungen auf dem Altar.',['Das Siegel zerschlagen','Das Siegel neu weihen']);if(r2===1)return endingW()}
-  await endingC();
+  // Weiter geht es in js/atempause.js: erst eine Rast, dann Magnus, noch eine Rast, dann die Mondlose
+  await Nar('In einer Feuerschale neben dem Altar brennt noch Licht. Für einen Moment ist es still.');
 };
 // Schweigend gehorchen: Kael setzt das Siegel wieder auf, das Ende „Das Licht“
 async function aurelGehorsam(){
