@@ -108,7 +108,9 @@ mkEnemy=function(id,i,n){const e=mkEnemy0_wr(id,i,n);if(id==='kriegswolf'&&e.s==
 const WR_GARDE=['wolfsritter','kriegswolf'];
 function wolfsritterEnts(){
   const f=S.flags,a=[];
-  if(S.map!=='stadt'||S.chap<3)return a;
+  if(S.map!=='stadt')return a;
+  // Vor Kapitel 3 stehen einfache Wachen am Palasttor, danach lösen die Wolfsritter sie ab
+  if(S.chap<3){if(!f.route)for(const[id,x]of[['pw1',23],['pw2',25]])a.push({id,x,y:4,look:'wache',talk:()=>say('Palastwache','Der Palast des Königs. Ohne Ruf Seiner Majestät kommt hier niemand hinein.')});return a}
   if(!f.route){
     a.push({id:'wrw1',x:23,y:4,look:'wolfsritter',talk:talkWolfswache},{id:'wrw2',x:25,y:4,look:'wolfsritterin',talk:talkWolfswache},{id:'wrwh',x:25,y:5,look:'kriegswolfK',talk:()=>Nar('Ein grauer Kriegswolf in Rüstung. Er lässt dich nicht aus den Augen.')});
   }else{

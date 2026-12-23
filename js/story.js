@@ -1319,7 +1319,7 @@ async function talkSigrun(){
 async function talkHehler(){
   if(!S.seal)return say('Hehler','Siegel? Will keiner mehr kaufen, seit es heißt, die Dinger lügen. Komisch, oder?');
   await say('Hehler','Pssst, Ritter. Ein Sonnensiegel gefällig? Kaum getragen. Fünfhundert Gold.');
-  await say('Hehler','Hat mir ein Söldner verkauft. Am ersten Abend des Feldzugs. Glatzkopf, große Axt.');
+  await say('Hehler','Hat mir ein Söldner verkauft. Am ersten Abend des Feldzugs. Struppiges Haar, Bart, große Axt.');
   if(has('brann')&&!S.flags.hehler){S.flags.hehler=1;
     await Br('...Lass gut sein, {Kleiner|Kleine}. Gehen wir.');
     await K('Brann? Warum verkauft jemand sein Siegel?');
