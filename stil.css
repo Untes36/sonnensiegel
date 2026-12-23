@@ -167,6 +167,9 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 .dlg.pt{padding-left:5.2em;min-height:30%}
 .dlg .por{position:absolute;left:.65em;top:.75em;width:4em;height:auto;image-rendering:pixelated;border-radius:.5em;border:.1em solid #e8bf5a88;background:radial-gradient(circle at 50% 35%,#4a6ad8,#0e1850 75%);box-shadow:inset 0 0 .5em #000a,0 .15em .4em #0008}
 .dlg.pt b{left:5.2em}
+/* gezeichnete Porträts (js/anime.js): weich statt gepixelt und im Gespräch etwas größer */
+canvas.fein,.spor{image-rendering:auto!important}
+.dlg.pt{padding-left:7.3em;min-height:6.9em}.dlg.pt b{left:7.3em}.dlg .por{width:6.2em}
 /* Querformat am Handy: Steuerung links und rechts neben dem Bild */
 @media (orientation:landscape) and (max-height:560px){
  header,.help{display:none}
