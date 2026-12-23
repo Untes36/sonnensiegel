@@ -202,7 +202,7 @@ async function textpruefung() {
 }
 
 // ---------- 2.–4. Durchspielen, Speichern/Laden, Menüs ----------
-const MENUE = ['Ziele', 'Karte', 'Status', 'Aufstellung', 'Ausrüstung', 'Gegenstände', 'Erinnerungen', 'Tagebuch', 'Bestiarium', 'Erfolge', 'Reisen', 'Speichern', 'Laden', 'Einstellungen'];
+const MENUE = ['Ziele', 'Karte', 'Status', 'Aufstellung', 'Ausrüstung', 'Gegenstände', 'Erinnerungen', 'Tagebuch', 'Monsterbuch', 'Erfolge', 'Reisen', 'Speichern', 'Laden', 'Einstellungen'];
 async function menuesOeffnen(page, label, sprache) {
   const erg = [];
   for (let i = 0; i < MENUE.length; i++) {
