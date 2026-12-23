@@ -218,7 +218,7 @@ ANIME.serana={haut:'#ffe4d2',auge:'blau',brauf:'#6a1a14',lippe:'#c42a34',offen:.
     aKappe(M,q,[[206,330],[190,230],[214,146],[264,84],[338,54],[412,84],[450,146],[466,236],[452,330],[436,262],[414,214],[352,176],[300,190],[246,230],[220,280]]);
     // tiefer Scheitel, langer Schwung zur Seite
     M.locks([[[314,58],[240,92],[200,170],[196,330],62],[[322,58],[416,84],[466,170],[468,320],64],[[312,64],[254,120],[224,200],[210,330],56],[[326,64],[404,112],[448,190],[452,320],60],[[312,70],[270,130],[244,206],[222,300],46],[[328,70],[386,124],[426,190],[444,290],56],[[326,72],[372,140],[408,204],[440,274],54],[[314,72],[284,136],[254,200],[238,276],44],[[322,74],[344,150],[374,206],[416,256],56],[[318,74],[304,140],[276,196],[252,244],44],[[320,72],[322,140],[344,198],[388,238],44]],q,{n:14,pr:M.PK});
-    M.glanz(q,{y:226});M.ink(A_UM,4);M.ink([[452,396],[454,414]],2.6,'#8a5410',1,()=>1);aKnopf(M,454,426,11)}};
+    M.glanz(q,{y:226});M.ink(A_UM,4);}};
 
 ANIME.tarek={mann:1,haut:'#e8bc96',auge:'gruen',brauf:'#80848e',ohren:1,q:aHaar('#5a6078','#949cb2','#c2c9d8','#e4e9f2','#ffffff','#ffffff'),
   hinten(M,q){M.form([[212,330],[196,220],[230,110],[330,56],[430,104],[466,220],[446,330]],q.dunkel);
@@ -438,7 +438,7 @@ const A_EXTRA={
   mondlose:{hinten(M){const x=M.x;x.beginPath();x.arc(334,250,238,0,7);x.fillStyle=M.rad(334,250,264,[[0,'#0a0614'],[.86,'#0a0614'],[.9,'#b8a8e8'],[.94,'#5a4a90'],[1,'#2a1e4a']]);x.fill()},haut(M){for(const[a,s]of[[262,-1],[398,1]])M.ink([[a,346],[a+s*6,392],[a+s*2,440]],8,'#1a1028',.9,t=>Math.min(1,.3+t)*Math.pow(1-t,.4))},vorn(M){aRand(M,[[210,222],[262,188],[334,176],[406,188],[458,222]],'#cfc8e0',11);const x=M.x;x.beginPath();x.arc(334,150,34,.4,2.74);x.arc(334,138,28,2.5,.64,true);x.closePath();x.fillStyle='#f0ecff';x.fill();x.lineWidth=3;x.strokeStyle=M.INK;x.stroke()}},
   vampir:{hinten(M){for(const s of[-1,1]){const p=(a,b)=>[334+s*a,b];aTeil(M,[p(40,580),p(96,450),p(140,340),p(216,262),p(232,430),p(226,620)],M.lin(...p(270,240),...p(100,580),[[0,'#c81c3c'],[.5,'#8a0c24'],[1,'#22060e']]),4)}},haut(M){},mund(M,talk){for(const s of[-1,1])M.eck([[329+s*13-3,talk?411:414],[329+s*13+3,talk?411:414],[329+s*13,talk?426:425]],'#ffffff')}},
   hedda:{vorn(M){for(let i=0;i<7;i++)aBlatt(M,232+i*32,196-Math.sin(i/6*3.142)*38,i%2?-.7:2.4,36);for(const a of[262,340,410])aStein(M,a,168,6,'#d83a34')}},
-  hofdame:{vorn(M){aRinge(M,'#fff0c0')}},haendlerin:{vorn(M){aRinge(M)}},haendler:{vorn(M){aRinge(M,'#e8b840',372)}},
+  hofdame:{vorn(M){aRinge(M,'#fff0c0')}},haendler:{vorn(M){aRinge(M,'#e8b840',372)}},
   schreiber:{vorn(M){const x=M.x;for(const[a,r]of[[272,42],[386,40]]){x.beginPath();x.ellipse(a,320,r,36,0,0,7);x.fillStyle='rgba(220,240,255,.16)';x.fill();x.lineWidth=7;x.strokeStyle=M.INK;x.stroke();x.lineWidth=4;x.strokeStyle='#d8a848';x.stroke()}aRand(M,[[313,314],[330,308],[347,314]],'#d8a848',7);M.ink([[230,312],[214,306]],5,'#d8a848',1,()=>1);M.ink([[426,312],[440,306]],5,'#d8a848',1,()=>1)}}
 };
 A_EXTRA.vampirin=A_EXTRA.vampir;
