@@ -101,3 +101,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Kopfgeldjagden
 
 `node kopfgeld-test.mjs --parallel=4` (rund drei Minuten) spielt alle sieben Jagden vom Anschlagbrett (js/kopfgeld.js) einmal mit Zuschlagen und einmal mit Verschonen, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße, prüft Wege, Pfeile, Belohnungen, Rückseiten im Monsterbuch, Abspann und einen alten Spielstand. Ein neuer Gesuchter braucht einen Eintrag in `KG`, die Texte `id_1`, `id_vor`, `id_tot`, `id_frei` und einen Gegner in js/kopfgeldgegner.js.
+
+## Orte, die sich durch Taten verändern
+
+`node ortswandel-test.mjs` (rund drei Minuten) spielt die sieben Aufgaben in Weidenau, der Möwenbucht und Aurenhall (js/ortswandel.js) mit beiden Entscheidungen, auf Deutsch mit Kael und auf Englisch mit Kaela. Geprüft werden Ankunftsszene, Pfeile, Wege, Nachtbedingung, Belohnungen, neue Sätze, die Tafeln im Abspann und ein alter Spielstand. `--nur=gut-de --wer=w1,a3` beschränkt den Lauf.

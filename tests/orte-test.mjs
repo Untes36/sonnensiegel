@@ -71,7 +71,7 @@ async function orte() {
   for (let i = 0; i < 20; i++) { await sleep(1000); const b = await ev("ents().filter(e=>(e.x===S.x&&e.y===S.y)||(GANG[e.id]&&SOLID.has(tileAt(MAPS.dorf,e.x,e.y)))).map(e=>e.id)"); for (const x of b) abw.push('Laufen: ' + x); }
   if (p0 === await ev("JSON.stringify(ents().map(e=>[e.id,e.x,e.y]))")) abw.push('Niemand läuft herum');
   // echter Übergang per go(): Flag wird gesetzt und mitgespeichert
-  await ev("S.flags.bes_bucht=0;run(()=>go('bucht',1,8));0"); await sleep(2500); if (!await ev("S.flags.bes_bucht===1&&JSON.parse(localStorage.getItem('sonnensiegel-v1')).flags.bes_bucht===1")) abw.push('Besiedlung wird nicht gespeichert');
+  await ev("S.flags.bes_bucht=0;S.flags.owN_m1=1;run(()=>go('bucht',1,8));0"); await sleep(2500); if (!await ev("S.flags.bes_bucht===1&&JSON.parse(localStorage.getItem('sonnensiegel-v1')).flags.bes_bucht===1")) abw.push('Besiedlung wird nicht gespeichert');
   await ctx.close();
 }
 async function kampf([n, ids, karte]) { // Bilder der neuen Gegner
