@@ -133,7 +133,7 @@ Object.assign(ORT_BILD,{
 });
 function hsStein(R,x,y,an){R(x,y,9,10,'#1a1020');R(x+1,y+1,7,8,'#8a9088');R(x+1,y+1,2,8,'#b8beb4');R(x+6,y+2,2,7,'#626860');const c=an?(Math.floor(now/300)%2?'#8affc8':'#d0ffe8'):'#4a8a70';R(x+3,y+3,3,1,c);R(x+3,y+3,1,4,c);R(x+5,y+4,1,3,c);R(x+4,y+6,2,1,c)}
 
-/* ---------- Licht, Musik, Karte ---------- */
+/* ---------- Licht, Karte ---------- */
 const HS_ORTE=new Set(['wurzelgrund','glashalle']);
 // Dämmerlicht unter der Erde; Lichtkreise um Feuer, Pilze, Kerzen und Kristalle
 const HS_LICHT={leuchtpilz:[30,.8],kochkessel:[38,.9],erstewurzel:[70,.75,32,-14],steinkreis:[44,.7,16,0],wurzelhaus:[42,.7,24,0],mondkerze:[34,.85],kristall:[32,.75],mondfenster:[92,.85,48,16],glasaltar:[44,.8,16,0],glastreppe:[34,.7,16,0],wurzeltor:[34,.7]};
@@ -148,7 +148,6 @@ const HS_LICHT={leuchtpilz:[30,.8],kochkessel:[38,.9],erstewurzel:[70,.75,32,-14
   // schwebende Funken: grüne Sporen im Wurzelgrund, violetter Glasstaub in der Halle
   for(let i=0;i<16;i++){const k=(now/9000+i*.137)%1,x=(i*61+Math.sin(now/1500+i)*9+i*i*7)%W,y=H-k*H;g.globalAlpha=.55*Math.sin(k*Math.PI);g.fillStyle=glas?(i%3?'#a884ff':'#ffffff'):(i%3?'#8affc0':'#e8ffd0');g.fillRect(Math.round(x),Math.round(y),1,1)}g.globalAlpha=1;
 }}
-{const alt=music;music=function(name){return alt(name==='wurzelgrund'?'garten':name==='glashalle'?'kessel':name)}}
 WM.wurzelgrund=[232,28];WM.glashalle=[150,240];
 WMN.wurzelgrund='Wurzelgrund';WMN.glashalle='Glashalle';
 TRAVEL.push(['wurzelgrund',12,15],['glashalle',9,15]);
