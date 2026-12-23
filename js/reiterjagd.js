@@ -4,7 +4,7 @@
    Die sechste Schwadron sollte 782 die Straßen um Kessel sperren. Rittmeister Roderich kehrte um und wollte helfen. Er kam nie an.
    Wer sie aufhielt, sagt das Spiel nicht offen (Kerben von Zähnen an der Lanze, Nox legt die Ohren an).
    S.flags.rj: 1 Auftrag von Rudger, 2 Eis in den Hufspuren, 3 Lanze im Moor, 4 Namen von Walburga, 5 Rittmeister besiegt.
-   S.flags.rjW: 1 Namen vorgelesen (die Reiter finden Ruhe, keine Überfälle mehr), 2 vernichtet (die übrigen reiten einzeln weiter). */
+   S.flags.rjW: 1 Namen vorgelesen (Roderichs Reiter finden Ruhe, danach kommt nur ganz selten ein älterer Reiter allein), 2 vernichtet (die übrigen reiten einzeln weiter). */
 
 /* ---------- Zustand ---------- */
 const rjAktiv=()=>!!S&&!S.tt&&!S.rb&&S.chap>=2&&!!S.flags.hirte&&!S.flags.route&&!S.flags.endB&&!S.flags.endA&&!S.flags.lichtWeg;
@@ -87,7 +87,7 @@ Object.assign(EN,{
     lines:['Macht den Weg frei!','Schwadron, Linie halten!','Hört ihr sie nicht rufen?']}
 });
 Object.assign(LORE,{rittmeister:['Der Anführer der Schattenreiter. Er griff nach der Krone und wurde zu Eis. So steht es in den Büchern des Ordens.','Roderich, Rittmeister der sechsten Schwadron. Er sollte zusehen, wie Kessel brennt. Er ist umgekehrt.']});
-LORE.schattenreiter[1]='Reiter der Krone, deren Namen man aus den Listen strich. Um sie durfte keiner weinen. Darum reiten sie noch.';
+LORE.schattenreiter[1]='Reiter der Krone, deren Namen man aus den Listen strich. Um sie durfte keiner weinen. Darum reiten sie noch, manche seit vielen Generationen.';
 FAEH.rittmeister=[
   {gross:1,n:['Ritt nach Kessel','Ride to Kessel'],a:'alle',m:1.35,fx:'wucht',c:['#a8f0ff','#5a7ac8'],v:['hebt die Lanze. Aus dem Nebel antwortet Hufschlag.','raises the lance. Hoofbeats answer from the mist.']},
   {n:['Kalter Stahl','Cold Steel'],a:'hieb',m:1.3,b:['schwach',2],fx:'eis',c:['#d8f4ff']},
@@ -211,7 +211,11 @@ wrEN({
  'Macht den Weg frei!':'Clear the road!','Schwadron, Linie halten!':'Squadron, hold the line!','Hört ihr sie nicht rufen?':'Can’t you hear them calling?',
  'Der Anführer der Schattenreiter. Er griff nach der Krone und wurde zu Eis. So steht es in den Büchern des Ordens.':'The leader of the Shadow Riders. He reached for the crown and turned to ice. So say the books of the Order.',
  'Roderich, Rittmeister der sechsten Schwadron. Er sollte zusehen, wie Kessel brennt. Er ist umgekehrt.':'Roderich, captain of the Sixth Squadron. He was told to stand by and watch Kessel burn. He turned back.',
- 'Reiter der Krone, deren Namen man aus den Listen strich. Um sie durfte keiner weinen. Darum reiten sie noch.':'Riders of the Crown whose names were struck from the rolls. No one was allowed to weep for them. That is why they still ride.',
+ 'Reiter der Krone, deren Namen man aus den Listen strich. Um sie durfte keiner weinen. Darum reiten sie noch, manche seit vielen Generationen.':'Riders of the Crown whose names were struck from the rolls. No one was allowed to weep for them. That is why they still ride, some of them for many generations.',
+ 'Hufschlag in der Dunkelheit. Ein einzelner Reiter. Sein Wappen ist so alt, dass es niemand mehr kennt.':'Hoofbeats in the dark. A single rider. His coat of arms is so old that no one knows it anymore.',
+ 'Das ist keiner von den dreizehn.':'That’s not one of the thirteen.',
+ 'Dann ist es einer von denen, die mein Großvater gesehen hat.':'Then it’s one of the ones my grandfather saw.',
+ 'Ein uralter Schattenreiter greift an!':'An ancient Shadow Rider attacks!',
  'Roderich reißt sein Pferd herum. Eis kriecht über den Boden. »Sie brennen, und ihr steht mir im Weg!«':'Roderich wheels his horse around. Ice creeps across the ground. “They are burning, and you stand in my way!”',
  'Wir hätten früher umkehren müssen. Nur eine Stunde früher!':'We should have turned back sooner. Just one hour sooner!','Reitet weiter... auch ohne mich...':'Ride on... even without me...',
  'Der Reiter senkt die Lanze!':'The rider lowers his lance!','Der Rittmeister gibt das Zeichen zum Angriff!':'The captain gives the signal to charge!',
@@ -274,8 +278,15 @@ async function rjFinale(){
   addRuf(f.rjW===1?'ruf_kreis':'ruf_orden',1);
   save();await gainGear(f.rjW===1?'rjsporen':'nachteisen','Gefunden');save();
 }
-// Ohne Anführer kommt nur noch ein Reiter allein; wer die Namen gelesen hat, begegnet keinem mehr (riderOk in welt.js)
+// Ohne Anführer kommt nur noch ein Reiter allein; wer die Namen gelesen hat, begegnet nur ganz selten einem älteren Reiter (RIDER_ALT in welt.js)
 {const alt=riderAmbush;riderAmbush=async function(){
+  if(S.flags.rjW===1){
+    await Nar('Hufschlag in der Dunkelheit. Ein einzelner Reiter. Sein Wappen ist so alt, dass es niemand mehr kennt.');
+    if(!S.flags.rjAlt){S.flags.rjAlt=1;
+      await K('Das ist keiner von den dreizehn.');
+      if(has('brann'))await Br('Dann ist es einer von denen, die mein Großvater gesehen hat.')}
+    return void await battle(['schattenreiter'],{intro:'Ein uralter Schattenreiter greift an!',noFlee:1,music:'reiter'});
+  }
   if(S.flags.rjW!==2)return alt();
   await Nar('Hufschlag in der Dunkelheit. Ein einzelnes Pferd, das keinem mehr folgt.');
   await battle(['schattenreiter'],{intro:'Ein Schattenreiter ohne Anführer greift an!',noFlee:1,music:'reiter'});

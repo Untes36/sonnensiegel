@@ -820,7 +820,7 @@ async function onStep(){
   if(OUTDOOR.has(S.map)&&isNight()!==wasN)toast(isNight()?'Die Nacht bricht herein. Andere Kreaturen erwachen.':'Der Morgen graut.');
   if(encL&&await nwNacht())return;
   if(encL){S.steps++;if(S.steps>7&&Math.random()<(isNight()&&OUTDOOR.has(S.map)?1/10:1/13)){S.steps=0;
-    if(riderOk()&&Math.random()<RIDER_P*(1+ruf('kontakt_daemmerung')*DAEMMER_RIDER)){await riderAmbush()}
+    if(riderOk()&&Math.random()<RIDER_P*(S.flags.rjW===1?RIDER_ALT:1)*(1+ruf('kontakt_daemmerung')*DAEMMER_RIDER)){await riderAmbush()}
     else if(inqOk()&&Math.random()<INQ_P){await inqAmbush()}
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.chap>=2&&Math.random()<.12){await battle(pick([['kultist','schatten'],['kultistin','kultist'],['kultist','kultistin','schattenhund']]),{intro:'Dämmerkultisten tauchen aus der Dunkelheit auf!'})}
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
@@ -837,11 +837,11 @@ const isNight=()=>{if(!S)return false;if(IMMER_NACHT.has(S.map))return true;cons
 const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
 // Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2
 // Je mehr Kontakt zur Dämmerung, desto öfter rufen ihre Leute die Reiter
-const RIDER_P=.04,DAEMMER_RIDER=.5;
+const RIDER_P=.04,RIDER_ALT=.25,DAEMMER_RIDER=.5;
 // Inquisition: kommt, wenn der Ruf beim Orden so tief ist oder Kael dem Alten Kreis geholfen hat
 const INQ_RUF=-2,INQ_P=.05;
 const inqOk=()=>S&&S.chap>=2&&!isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.seal&&(ruf('ruf_orden')<=INQ_RUF||S.flags.kreisHilfe);
-const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.flags.rjW!==1;// rjW 1: Die Reiter haben Ruhe gefunden (js/reiterjagd.js)
+const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route;// rjW 1: Roderichs Reiter haben Ruhe gefunden, nur ganz selten kommt noch ein älterer allein (js/reiterjagd.js)
 const NC=document.createElement('canvas');NC.width=320;NC.height=240;const nc=NC.getContext('2d');
 function drawNight(ox,oy){
   const a=nightA();if(a<=0)return;

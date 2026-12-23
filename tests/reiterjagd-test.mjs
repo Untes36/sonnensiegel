@@ -123,13 +123,13 @@ async function jagd(f) {
   } else await geh('kessel', 'rittmeister', '12,1', 'S.flags.rj===5', 'kessel');
   if (await ev(page, 'S.flags.rjW') !== f.weg + 1) abw.push('falscher Ausgang');
   const g = await ev(page, "['rjsporen','nachteisen'].map(k=>(S.gear[k]||0)+S.party.filter(m=>m.eq.r===k).length).join()"); if (g !== (f.weg ? '0,1' : '1,0')) abw.push('Belohnung: ' + g);
-  await ev(page, "S.map='feld';S.clk=250;0"); if (await ev(page, 'riderOk()') !== (f.weg === 1)) abw.push('Überfälle danach falsch');
+  await ev(page, "S.map='feld';S.clk=250;0"); if (!await ev(page, 'riderOk()')) abw.push('Überfälle danach falsch');
   await ev(page, 'S.clk=20;0');
   await geh('stadt', 'walburga', '26,8', 'S.flags.rjWal===1', 'dank');
   if (await ziel()) abw.push('Nebenziel bleibt stehen');
   for (const [m, id, von] of [['stadt', 'walburga', '26,8'], ['wacht', 'rudger', '9,12'], ['wacht', 'rudger', '9,12']]) { await ev(page, HIN(m, id, von)); await sleep(200); await page.keyboard.press('Enter'); await sleep(400); if (await bis(page, ruhig, 60000) !== 'ok') abw.push(id + ' danach endet nicht'); }
   if (await ev(page, 'S.flags.rjRud') !== 1) abw.push('Rudger sagt nichts dazu');
-  if (f.weg === 1) { await ev(page, "S.map='feld';placePlayer(10,10);S.clk=250;run(riderAmbush);0"); await sleep(300); if (await bis(page, ruhig, 300000) !== 'ok') abw.push('Einzelner Reiter endet nicht'); }
+  { await ev(page, "S.map='feld';placePlayer(10,10);S.clk=250;run(riderAmbush);0"); await sleep(300); if (await bis(page, ruhig, 300000) !== 'ok') abw.push('Einzelner Reiter endet nicht'); if (f.weg === 0 && !await ev(page, '!!S.flags.rjAlt')) abw.push('Alter Reiter ohne Gespräch'); }
   const tb = JSON.parse(await ev(page, "JSON.stringify([...TB.filter(e=>e.k==='reiterjagd').flatMap(e=>[e.n,...e.t]),...['schattenreiter','rittmeister'].flatMap(k=>[EN[k].n,...LORE[k],...EN[k].lines,...FAEH[k].flatMap(x=>[x.n[0],...(x.v?['Roderich '+x.v[0]]:[])])])].map(t=>gT(t)))"));
   if (f.lang === 'en') for (const t of tb) if (deutsch(t)) deutschReste.set(t, f.name);
   const alle = await texte(page, f);
