@@ -247,8 +247,8 @@ const TALKS={
    await K('Aurelian hat mich auch aufgelesen. Auf einem Schlachtfeld. Er sagt, das Licht hat mich ihm gezeigt.');
    await Ly('Dann sind wir beide Kinder von jemand anderem. Seltsam, oder?')},
   async()=>{await Nar('Lyra summt leise. Eine einfache Melodie, drei Töne, immer wieder.');await K('Das Lied von deinem Zettel?');
-   await Ly(S.seal?'Ja. In Weidenau habe ich es wieder gehört. Eine Frau hat es gesungen, bevor... bevor wir kamen.':'Ja. In Weidenau haben es die Mütter gesungen. Ich glaube, ich komme von dort, Kael.');
-   await K(S.seal?'Dämonen singen keine Wiegenlieder, Lyra.':'Dann haben wir... dein Dorf...');
+   await Ly(S.seal?'Ja. In Weidenau habe ich es wieder gehört. Eine Frau hat es gesungen, bevor... bevor wir kamen.':'Ja. In Weidenau haben es die Mütter gesungen. Man singt es überall in den Grenzlanden.');
+   await K(S.seal?'Dämonen singen keine Wiegenlieder, Lyra.':'Und wir haben sie... diese Mütter...');
    await Ly(S.seal?'Nein. Das tun sie nicht.':'Sag es nicht. Bitte. Noch nicht.')},
   async()=>{await Ly('Kael, versprich mir etwas. Wenn ich einmal nicht mehr neben dir stehe: Sieh trotzdem hin. Auch wenn es weh tut.');
    await K('Du redest, als würdest du gehen.');await Ly('Ich rede, als wärst du mir wichtig. Das ist ein Unterschied.');
@@ -729,7 +729,7 @@ async function trig(x,y){
   return false;
 }
 async function pickPuppe(){S.flags.puppe=1;addMemo('puppe');await Nar('Im Staub liegt eine Stoffpuppe.');await K('Ein Köder. Sie wollen, dass wir Mitleid haben.');await Ly('...Darf ich sie behalten?');await K('Wenn es dich tröstet.')}
-async function pickSeite(){S.flags.seite=1;addMemo('seite');await Nar('An der Tür klebt eine beschriebene Seite.');await Nar('„Tag 12. Die Ritter vom Orden waren wieder da. Sie sagen, wir seien ver...“');await Nar('Der Rest verschwimmt vor Kaels Augen. Dämonenschrift.');await Ly('Kael, das ist ganz normale Schrift. Lies doch weiter!');await K('Für dich vielleicht. Das Siegel zeigt mir, was sie wirklich ist.')}
+async function pickSeite(){S.flags.seite=1;addMemo('seite');await Nar('An der Tür klebt eine beschriebene Seite.');await Nar('„Tag 12. Die Ritter vom Orden waren wieder da. Sie sagen, wir seien ver...“');await Nar('Der Rest verschwimmt vor Kaels Augen. Dämonenschrift.');await Ly('Kael, das ist ganz normale Schrift. Lies doch weiter!');await K('Für dich vielleicht. Dein Siegel zeigt nur die Schatten selbst. Meins hat Aurelian geweiht. Es zeigt auch, was sie hinterlassen.')}
 /* ---------- Kapitel 1 und 2: Wachturm, Räuber, Kessel, Grenzgebiete ---------- */
 const C2_REG=[['hauke','bucht','Möwenbucht'],['gunnar','pass','Bergpass'],['bertold','moor','Irrmoor']];
 const C2_ALLE=C2_REG.length;   // alle drei Gebiete vor dem Nebelwald: Tareks Kapitel „Einen Tag voraus“ spielt in ihnen

@@ -2,8 +2,10 @@
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach, die Reihenfolge ist wichtig (nach ende.js, vor start.js).
 /* Lore (David, 21.12.2026): Livia, Magnus' Frau, wurde drei Tage nach Kaels Geburt von den Schatten geholt.
    Die echten Schatten sind die Toten, um die keiner weint. Livias Trauer um ihr Kind hat sie zu ihrer Herrin gemacht,
-   zur Mondlosen. Magnus sah sie ein Jahr später in Schattengestalt. Danach ließ er mit Aurelian die Siegel neu weihen,
-   damit sie jeden Feind als Schatten zeigen, und gab Kael zum Orden. Wer ihr Wiegenlied kennt, kann sie erlösen. */
+   zur Mondlosen. Magnus sah sie ein Jahr später in Schattengestalt. Danach ließ er mit Aurelian dreihundert Siegel weihen,
+   die jeden Feind als Schatten zeigen, und gab Kael zum Orden. Wer ihr Wiegenlied kennt, kann sie erlösen.
+   Ergänzt (David, 23.12.2026): Umgedreht hat Aurelian die Siegel schon vor vierzig Jahren, zuerst nur wenige (Kessel, 782).
+   Livia sang das Lied jeden Abend, als sie mit Kael schwanger war. */
 
 /* ---------- Neue Risse ---------- */
 Object.assign(RISS_K,{
@@ -35,7 +37,7 @@ const LIED='Schlaf, mein Licht, die Nacht ist lang. Ich halt dich fest, bis zum 
   if(n===3&&!S.flags.wiegenlied){
     await Nar('Bevor die Erinnerung verblasst, beugt sich der Mann im roten Mantel über Kael. Er summt. Leise, fast falsch.');
     await say(MANN,LIED);
-    await say(MANN,'Das hat deine Mutter gesungen. Jeden Abend. ...Vergiss es. Ein Ritter braucht keine Lieder.');
+    await say(MANN,'Das hat deine Mutter gesungen. Jeden Abend, bevor du geboren warst. ...Vergiss es. Ein Ritter braucht keine Lieder.');
     S.flags.wiegenlied=1;
   }
   await alt();
@@ -155,7 +157,7 @@ async function magnusLivia(){
   const f=S.flags;
   await say('Feldherr Magnus','Deine Mutter hieß Livia. Drei Tage nach deiner Geburt hat die Nacht sie geholt. Aus unserem Bett, durch ein verschlossenes Fenster.');
   await say('Feldherr Magnus','Ein Jahr später kam sie zurück. Als Schatten. Hundert Tote liefen hinter ihr her, und sie rief mit deiner Stimme nach mir.');
-  await say('Feldherr Magnus','Von da an sah ich überall Schatten. Ich ließ mit Aurelian die Siegel neu weihen, damit wir jeden erkennen, der zu ihr gehört.');
+  await say('Feldherr Magnus','Von da an sah ich überall Schatten. Aurelian besaß schon ein paar Siegel, die jeden Feind so zeigten. Ich ließ dreihundert weitere weihen. Eines für jeden Ritter.');
   if(f.livGrab)await K('Du hast ihr ein Grab gebaut. Ein leeres.');
   await say('Feldherr Magnus','Ich habe dich fortgegeben, damit du sie nie siehst. Damit du nie weißt, was ich weiß.');
 }
@@ -296,7 +298,7 @@ Object.assign(I18N_D,{
  "Ein Schatten, der Menschen vor Schatten schützt.":"A shadow protecting people from shadows.",
  "Schlaf, mein Licht, die Nacht ist lang. Ich halt dich fest, bis zum Morgengesang.":"Sleep, my light, the night is long. I'll hold you close till the morning song.",
  "Bevor die Erinnerung verblasst, beugt sich der Mann im roten Mantel über Kael. Er summt. Leise, fast falsch.":"Before the memory fades, the man in the red cloak bends over Kael. He hums. Quietly, almost off-key.",
- "Das hat deine Mutter gesungen. Jeden Abend. ...Vergiss es. Ein Ritter braucht keine Lieder.":"Your mother used to sing that. Every evening. ...Forget it. A knight has no need of songs.",
+ "Das hat deine Mutter gesungen. Jeden Abend, bevor du geboren warst. ...Vergiss es. Ein Ritter braucht keine Lieder.":"Your mother used to sing that. Every evening, before you were born. ...Forget it. A knight has no need of songs.",
  "Als der letzte Schatten zu Rauch zerfällt, summt er. Eine Melodie, ganz leise.":"As the last shadow crumbles into smoke, it hums. A melody, very quietly.",
  "...Das ist das Lied. Das Lied aus dem Hof hinter der Kaserne.":"...That's the song. The song from the yard behind the barracks.",
  "*legt die Ohren an und winselt*":"*flattens his ears and whimpers*",
@@ -351,7 +353,7 @@ Object.assign(I18N_D,{
  "...Mutter?":"...Mother?","Die Stimme verstummt. Der Raureif schmilzt nicht.":"The voice falls silent. The frost doesn't melt.",
  "Deine Mutter hieß Livia. Drei Tage nach deiner Geburt hat die Nacht sie geholt. Aus unserem Bett, durch ein verschlossenes Fenster.":"Your mother's name was Livia. Three days after you were born, the night took her. From our bed, through a locked window.",
  "Ein Jahr später kam sie zurück. Als Schatten. Hundert Tote liefen hinter ihr her, und sie rief mit deiner Stimme nach mir.":"A year later she came back. As a shadow. A hundred dead walked behind her, and she called for me with your voice.",
- "Von da an sah ich überall Schatten. Ich ließ mit Aurelian die Siegel neu weihen, damit wir jeden erkennen, der zu ihr gehört.":"From then on I saw shadows everywhere. With Aurelian I had the seals reconsecrated, so we would recognize anyone who belonged to her.",
+ "Von da an sah ich überall Schatten. Aurelian besaß schon ein paar Siegel, die jeden Feind so zeigten. Ich ließ dreihundert weitere weihen. Eines für jeden Ritter.":"From then on I saw shadows everywhere. Aurelian already had a few seals that showed every enemy that way. I had three hundred more consecrated. One for every knight.",
  "Du hast ihr ein Grab gebaut. Ein leeres.":"You built her a grave. An empty one.",
  "Ich habe dich fortgegeben, damit du sie nie siehst. Damit du nie weißt, was ich weiß.":"I gave you away so you would never see her. So you would never know what I know.",
  "Die Mondlose":"The Moonless One","Livia, die Mondlose":"Livia, the Moonless One","Livia":"Livia",
