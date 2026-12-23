@@ -86,6 +86,10 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node fraktionsmusik-test.mjs` (etwa eine halbe Minute) prüft mit einem alten Spielstand, ob in den Hauptsitzen, in Gesprächen und in den Bosskämpfen das richtige Stück läuft und ob die Lautstärke zu den übrigen Stücken passt. `--wav=ordner` speichert Hörproben.
 
+## Gespräche unterwegs
+
+`node unterwegs-test.mjs` (etwa 25 Sekunden) prüft die Gespräche beim Laufen (js/unterwegs.js) mit einem alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela: Beginn, Pause bei Menü und Kampf, Ende, Reihenfolge, Ausschalter und ob jede Zeile ins Bild passt.
+
 ## Monsterbuch
 
 `node monsterbuch-test.mjs` (etwa eine halbe Minute) prüft beide Seiten aller Gegner in jeder Stufe, Umblättern, Hinweise nach neuen Rissen, Kapitelwechsel und Neues Spiel+, auf Deutsch am PC und auf Englisch in Handygröße, mit einem alten Spielstand. Ein neuer Gegner braucht `LORE[id]=[Orden, Wahrheit]`; wer durch das Siegel als Schatten erscheint, dazu einen Eintrag in `MB_OPFER` (js/monsterbuch.js).
