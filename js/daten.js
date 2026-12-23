@@ -216,7 +216,7 @@ const EN={
  kritter:{fac:'orden',human:1,lvS:1,n:'Königlicher Ritter',tn:'Königlicher Ritter',look:'koenigsritter',hp:480,atk:26,def:12,mag:6,spd:9,xp:0,g:0,lines:['Für den König!','Im Namen des Sonnenkönigs!','Gebt auf, Kael!']},
  aurelian:{fac:'orden',boss:1,human:1,n:'Aurelian',tn:'Aurelian, der Hohepriester',look:'aurel',hp:1250,atk:30,def:13,mag:32,spd:11,xp:0,g:0,rs:'licht',lines:['Ich habe dir ein Werkzeug gegeben, kein Gewissen.','Dreihundert Familien, Kael. Dreihundert!','Das Licht braucht Land. Land braucht Leere.']}
 };
-// Schwächen/Widerstände der alten Gegner und Bestiarium-Texte (a: Lehre des Ordens, b: Wahrheit)
+// Schwächen/Widerstände der alten Gegner und Monsterbuch-Texte (a: Lehre des Ordens, b: Wahrheit)
 Object.assign(EN.hund,{wk:'feuer'});Object.assign(EN.laeufer,{wk:'eis'});Object.assign(EN.laeuferin,{wk:'feuer'});Object.assign(EN.grau,{wk:'licht',rs:'eis'});
 Object.assign(EN.dorn,{wk:'feuer',rs:'eis'});Object.assign(EN.horn,{wk:'eis',rs:'feuer'});Object.assign(EN.hirte,{wk:'feuer'});Object.assign(EN.hexe,{wk:'eis',rs:'feuer'});Object.assign(EN.lyra,{rs:'licht'});
 const LORE={

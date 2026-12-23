@@ -213,9 +213,6 @@ kbd{background:#2a1c3f;border:1px solid #4a3468;border-radius:4px;padding:0 5px;
 .lbcut.boss.out{translate:-20% 0}
 @keyframes cutinb{from{translate:40% 0;opacity:0}}
 @keyframes cutin{from{translate:-40% 0;opacity:0}}
-.besg{display:flex;gap:.9em;align-items:flex-start}
-.besg canvas{width:7em;height:auto;flex:none;image-rendering:pixelated;border-radius:.5em;border:.1em solid #e8bf5a66;background:radial-gradient(#3a56b8,#0e1850)}
-.besg p{margin:.2em 0}
 body.fs{background:#000;overflow:hidden}
 body.fs header,body.fs .help,body.fs .pad{display:none!important}
 body.fs .shell{max-width:none;margin:0;padding:0;background:#000;border-radius:0;box-shadow:none;height:100vh;display:flex;align-items:center;justify-content:center}
@@ -341,3 +338,30 @@ body.titel .shell::before{content:none}
 .zielm .mi{width:1.5em;height:1.5em;flex:none;image-rendering:pixelated}
 .weltk{inset:1.2%;padding:0!important;overflow:hidden;cursor:pointer}
 .weltk canvas{display:block;width:100%;height:100%;object-fit:contain;background:#d8c394}
+/* Monsterbuch (js/monsterbuch.js): Vorderseite helles Papier des Ordens, Rückseite dunkler und voller Risse */
+.panel.mb{overflow-x:hidden;display:flex;flex-direction:column;gap:.45em;padding:.6em;cursor:default}
+.mbs{flex:1 0 auto;position:relative;padding:.6em .9em .5em;border-radius:.35em;color:#2e2010;text-shadow:none;cursor:pointer;
+ background:radial-gradient(130% 100% at 50% 40%,#f6e8c2,#ecd8a6 70%,#cfae72);box-shadow:inset 0 0 0 .1em #a87c34,inset 0 0 0 .3em #f0dfb0,inset 0 0 0 .36em #c09a50,0 .2em .6em #0008}
+.mbs.hi{color:#2a1c34;background:linear-gradient(112deg,#0000 47.6%,#6a4a5c55 47.8%,#0000 48.3%) 0 0/100% 100%,linear-gradient(67deg,#0000 71.6%,#6a4a5c44 71.8%,#0000 72.2%),linear-gradient(152deg,#0000 27.7%,#6a4a5c44 27.9%,#0000 28.3%),radial-gradient(130% 100% at 50% 40%,#dcd0c6,#c6b6ae 70%,#97828a);
+ box-shadow:inset 0 0 0 .1em #5a4460,inset 0 0 2.2em #4a345066,0 .2em .6em #0008}
+.mbs.um{animation:mbum .22s ease-out}
+@keyframes mbum{from{transform:perspective(40em) rotateY(75deg);opacity:.3}}
+.mbk{display:flex;align-items:center;gap:.4em;font-size:.78em;letter-spacing:.05em;color:#6e4a14}.mbs.hi .mbk{color:#5a3c62}
+.mbk img{width:1.5em;height:1.5em;image-rendering:pixelated}
+.panel.mb h3{color:#5a2c10;background:none;border-bottom:.08em solid #a87c3488;padding:0 0 .1em;margin:0 0 .4em;font-size:1.12em}
+.panel.mb .hi h3{color:#4a2456;border-color:#6a4a7088}
+.mbg{display:flex;gap:.8em;align-items:flex-start}
+.mbg canvas,.mbl{width:9.5em;height:7.6em;flex:none;image-rendering:pixelated;border-radius:.3em;border:.1em solid #8a6428;background:radial-gradient(#4a5aa0,#1a2050)}
+.mbs.hi canvas{border-color:#5a4460;background:radial-gradient(#efe6da,#b8a6a8)}
+.mbl{border:.1em dashed #5a446077;background:none}
+.mbt{margin:0;flex:1}.mbt p{margin:0 0 .35em}
+.mbz.zu{display:flex;flex-wrap:wrap;gap:.35em;padding:.2em 0}.mbz.zu i{height:.42em;border-radius:.2em;background:#4a345038;filter:blur(.06em)}
+.mbz.frisch{animation:mbtinte 1.4s ease-out}
+@keyframes mbtinte{from{opacity:0;filter:blur(.25em)}}
+.mbn{margin:.35em 0 .2em;font-style:italic;color:#8a1c34;transform:rotate(-1deg);transform-origin:0 50%}
+.mbn::before{content:"– "}
+.mbw{display:flex;flex-wrap:wrap;gap:0 1.1em;margin-top:.3em;font-size:.86em}.mbw p{margin:.1em 0}
+.mbb{flex:none;display:flex;gap:.4em}
+.mbb button{font:inherit;font-size:.86em;color:#f6f1e4;background:#2a45a8;border:.1em solid #8aa6f0;border-radius:.5em;padding:.25em .7em;cursor:pointer}
+.mbb button[data-a=right]{flex:1}.mbb button.neu{border-color:#ffe07a;color:#ffe07a}
+@media(prefers-reduced-motion:reduce){.mbs.um,.mbz.frisch{animation:none}}
