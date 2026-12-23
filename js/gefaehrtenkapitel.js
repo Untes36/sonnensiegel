@@ -7,7 +7,7 @@
    Lyra:    Ihre Mutter Almut lebt als Torfstecherin im Irrmoor. Durch das Siegel sieht Lyra nur einen Schatten. Der Name fällt erst später.
    Brann:   Vor zwölf Jahren sperrte er für dreißig Gold die Brücke bei Erlenbruch. Vierunddreißig Menschen kamen nicht hinüber.
    Cassian: Zwei seiner Soldaten verstecken drei „Schatten“ in der Mine. Der Profos will sie ohne Gericht hängen.
-   Serana:  Mit acht Jahren zeigte sie dem Orden in Hohenried elf Türen. Der Lohn war ein Silberstück.
+   Serana:  Mit acht Jahren zeigte sie dem Orden in Eschgrund elf Türen. Der Lohn war ein Silberstück.
    Ivette:  Das Novizensiegel nimmt Kindern das Heimweh. Im Archiv steht es in blauen Gläsern. */
 
 const GK_IDS=['lyra','brann','cassian','serana','ivette'],GK_PAUSE=3,GK_FERTIG=9;
@@ -26,7 +26,7 @@ const GK_NAME={lyra:'Das Lied auf dem Zettel',brann:'Der Mann an der Brücke',ca
 Object.assign(RISS_K,{
   gklied:'Der Schatten kannte die zweite Strophe. Auf Lyras Zettel steht nur die erste.',
   gkbruecke:'Runhild trägt eine Marke des Ordens, darum blieb mein Siegel still. Ihre Geschichte passte trotzdem nicht zu dem, was ich gelernt habe.',
-  gkhohenried:'Elf Türen mit Wurzeln. In meinem Bericht hätten elf Schatten gestanden.',
+  gkeschgrund:'Elf Türen mit Wurzeln. In meinem Bericht hätten elf Schatten gestanden.',
   gkheimweh:'Vierzig Kinder haben nach jemandem gerufen. Jedes nach einem anderen Namen.'});
 
 /* ---------- Belohnungen (Schmuck, bewusst nicht stärker als andere Funde) ---------- */
@@ -298,11 +298,11 @@ szNeu({
   ['K','Hast du es gefunden?','Have you found it?'],
   ['Serana','Nein.','No.'],
   ['','Sie hält die Seite fest. Kael liest über ihre Schulter.','She keeps hold of the page. Kael reads over her shoulder.'],
-  ['','„Hohenried. Kind, etwa acht Jahre, rotes Haar. Zeigte elf Türen mit Wurzeln darüber. Lohn: ein Silberstück.“','“Hohenried. Child, about eight years old, red hair. Pointed out eleven doors with roots above them. Payment: one silver coin.”'],
+  ['','„Eschgrund. Kind, etwa acht Jahre, rotes Haar. Zeigte elf Türen mit Wurzeln darüber. Lohn: ein Silberstück.“','“Eschgrund. Child, about eight years old, red hair. Pointed out eleven doors with roots above them. Payment: one silver coin.”'],
   ['Serana','Es gab da einen Bruder Florian. Er hatte Honigbonbons. Er hat gesagt, es ist ein Spiel. Wer die meisten Türen findet.','There was a Brother Florian. He had honey drops. He said it was a game. Whoever found the most doors.'],
   ['Serana','Ich konnte schon bis elf zählen. Ich war so stolz.','I could already count to eleven. I was so proud.'],
   ['','Jemand klatscht langsam in die Hände. Zwischen den Kisten steht Balduin.','Someone claps slowly. Balduin is standing between the crates.'],
-  ['Balduin','Hohenried! Rotes Haar! Ich vergesse nie eine Ware. Was meint Ihr, was der Alte Kreis für diese Seite zahlt?','Hohenried! Red hair! I never forget an item. What do you think the Old Circle would pay for that page?'],
+  ['Balduin','Eschgrund! Rotes Haar! Ich vergesse nie eine Ware. Was meint Ihr, was der Alte Kreis für diese Seite zahlt?','Eschgrund! Red hair! I never forget an item. What do you think the Old Circle would pay for that page?'],
   ['Serana','Ihr seid ein schlechter Händler, Balduin. Ihr habt mir gerade gezeigt, wie viel sie mir wert ist.','You’re a poor dealer, Balduin. You’ve just shown me how much it’s worth to me.']],
  gkS5:[['','Balduin humpelt davon, ohne seine Bücher. Serana hat die Seite herausgerissen. Sie hält sie über eine Kerze, aber sie lässt sie nicht los.','Balduin limps off without his books. Serana has torn out the page. She holds it over a candle, but she doesn’t let go.'],
   ['Serana','Das wäre jetzt der Moment, in dem Ihr etwas Kluges sagt.','This would be the moment for you to say something wise.']],
@@ -527,7 +527,7 @@ async function gkKisten(){
   if(await battle(['balduin'],{boss:1,noFlee:1,intro:'Balduin wirft seine Ware!'})!=='win')return;
   await sz('gkS5');
   const gut=await gkWahl('serana','Was rät Kael ihr?','Das Buch behalten','Die Seite verbrennen');
-  await sz(gut?'gkSa':'gkSb');gkSet('serana',3);if(gut)await addRiss('gkhohenried');save();
+  await sz(gut?'gkSa':'gkSb');gkSet('serana',3);if(gut)await addRiss('gkeschgrund');save();
 }
 
 /* ---------- Ivette ---------- */
@@ -621,8 +621,8 @@ const GK_TAFEL={
   2:{n:'Lennart und Oskar',ton:'abend',bg:['huegel'],p:[['graeber',60,{n:5}],['wegweiser',210]],f:[['cassian',140,'idle',1]],t:'Cassian grub fünf Gräber vor der alten Mine. Für zwei Männer, eine Frau und zwei Kinder. Er unterschrieb jedes Kreuz mit seinem Namen.'},
   l1:{n:'Lennart und Oskar',ton:'tag',bg:['berge'],p:[['haus',190]],f:[['oskar',65,'idle',1],['lennart',125,'idle']],t:'Zwei Fahnenflüchtige gelten bis heute als vermisst. In der Akte steht: „Keine Spur.“ Cassian wird jedes Mal rot, wenn jemand danach fragt.'},
   l2:{n:'Lennart und Oskar',ton:'winter',p:[['burg',170]],f:[['grimbald',90,'idle',1]],t:'Das Kriegsgericht der Sonnenburg gilt als Vorbild im ganzen Reich. Drei Unterschriften, eine Viertelstunde.'}},
- serana:{1:{n:'Elf Türen',ton:'abend',bg:['huegel'],p:[['haus',60],['ruine',180]],f:[['serana',125,'idle']],t:'Serana ging nach Hohenried zurück. Sie klopfte an elf leere Türen und sagte jedes Mal ihren Namen. Danach stahl sie im Nachbardorf ein Pferd.'},
-  2:{n:'Elf Türen',ton:'nacht',p:[['haus',160],['kerze',110]],f:[['serana',80,'idle',1]],t:'Serana erzählte nie wieder von Hohenried. Aber jeden Herbst findet der Alte Kreis elf Beutel Gold vor seiner Tür. Es liegt nie ein Zettel dabei.'},
+ serana:{1:{n:'Elf Türen',ton:'abend',bg:['huegel'],p:[['haus',60],['ruine',180]],f:[['serana',125,'idle']],t:'Serana ging nach Eschgrund zurück. Sie klopfte an elf leere Türen und sagte jedes Mal ihren Namen. Danach stahl sie im Nachbardorf ein Pferd.'},
+  2:{n:'Elf Türen',ton:'nacht',p:[['haus',160],['kerze',110]],f:[['serana',80,'idle',1]],t:'Serana erzählte nie wieder von Eschgrund. Aber jeden Herbst findet der Alte Kreis elf Beutel Gold vor seiner Tür. Es liegt nie ein Zettel dabei.'},
   l1:{n:'Elf Türen',ton:'nacht',p:[['haus',160]],f:[['serana',90,'cast']],t:'Balduin schickt dem Alten Kreis noch immer elf Seiten im Jahr. Auf der letzten stand der nächste Ort. Der Orden fand dort nur leere Häuser.'},
   l2:{n:'Elf Türen',ton:'tag',p:[['burg',180],['wagen',60]],f:[['balduin',120,'victory']],t:'Balduin wurde Hoflieferant. Seine Löffel liegen in jedem Haus der Siedler. Auf manchen sind noch Namen eingeritzt.'}},
  ivette:{1:{n:'Der Schlafsaal',ton:'morgen',p:[['kloster',170]],f:[['ivette',30,'idle',1],['pia',85,'victory',0,1.5],['theda',125,'idle']],t:'Dreiundzwanzig von vierzig Kindern gingen nach Hause. Die anderen blieben bei Theda und lernten backen. Ivette bekam Post von einem Bäcker namens Paul.'},
@@ -701,8 +701,8 @@ wrEN({
  'Cassian grub fünf Gräber vor der alten Mine. Für zwei Männer, eine Frau und zwei Kinder. Er unterschrieb jedes Kreuz mit seinem Namen.':'Cassian dug five graves outside the old mine. For two men, a woman and two children. He signed every cross with his own name.',
  'Zwei Fahnenflüchtige gelten bis heute als vermisst. In der Akte steht: „Keine Spur.“ Cassian wird jedes Mal rot, wenn jemand danach fragt.':'To this day, two deserters are listed as missing. The file says: “No trace.” Cassian blushes every time someone asks about it.',
  'Das Kriegsgericht der Sonnenburg gilt als Vorbild im ganzen Reich. Drei Unterschriften, eine Viertelstunde.':'The court-martial at Sunhold Castle is held up as a model for the whole realm. Three signatures, a quarter of an hour.',
- 'Serana ging nach Hohenried zurück. Sie klopfte an elf leere Türen und sagte jedes Mal ihren Namen. Danach stahl sie im Nachbardorf ein Pferd.':'Serana went back to Hohenried. She knocked on eleven empty doors and said her name at each one. Then she stole a horse in the next village.',
- 'Serana erzählte nie wieder von Hohenried. Aber jeden Herbst findet der Alte Kreis elf Beutel Gold vor seiner Tür. Es liegt nie ein Zettel dabei.':'Serana never spoke of Hohenried again. But every autumn the Old Circle finds eleven purses of gold on its doorstep. There is never a note.',
+ 'Serana ging nach Eschgrund zurück. Sie klopfte an elf leere Türen und sagte jedes Mal ihren Namen. Danach stahl sie im Nachbardorf ein Pferd.':'Serana went back to Eschgrund. She knocked on eleven empty doors and said her name at each one. Then she stole a horse in the next village.',
+ 'Serana erzählte nie wieder von Eschgrund. Aber jeden Herbst findet der Alte Kreis elf Beutel Gold vor seiner Tür. Es liegt nie ein Zettel dabei.':'Serana never spoke of Eschgrund again. But every autumn the Old Circle finds eleven purses of gold on its doorstep. There is never a note.',
  'Balduin schickt dem Alten Kreis noch immer elf Seiten im Jahr. Auf der letzten stand der nächste Ort. Der Orden fand dort nur leere Häuser.':'Balduin still sends the Old Circle eleven pages a year. The last one named the next village. The Order found only empty houses there.',
  'Balduin wurde Hoflieferant. Seine Löffel liegen in jedem Haus der Siedler. Auf manchen sind noch Namen eingeritzt.':'Balduin became purveyor to the Crown. His spoons are in every settler’s home. Some still have names scratched into them.',
  'Dreiundzwanzig von vierzig Kindern gingen nach Hause. Die anderen blieben bei Theda und lernten backen. Ivette bekam Post von einem Bäcker namens Paul.':'Twenty-three of the forty children went home. The others stayed with Theda and learned to bake. Ivette received a letter from a baker named Paul.',

@@ -57,7 +57,7 @@ const MB_ECHT={
  urdrache:{ab:12,b:['Vharn, der Urdrache. Er hat Könige und Orden kommen und gehen sehen. Keiner war ihm einen Namen wert.','Vharn, the Elder Dragon. He has seen kings and orders come and go. Not one was worth a name to him.']},
  kraehe:{ab:3},kraehenkoenigin:{ab:4,r:['puppe']},aschhund:{ab:5,r:['banner']},aschwurm:{ab:6,r:['banner']},wurzler:{ab:9,r:['buch']},
  tinte:{ab:9},archivar:{ab:12},steinwaechter:{ab:10,r:['morla']},minenwyrm:{ab:7},huegelkoenig:{ab:8},
- gkecho:{ab:7,r:['gklied']},runhild:{ab:6,r:['gkbruecke']},grimbald:{ab:9},balduin:{ab:9,r:['gkhohenried']},heimweh:{ab:9,r:['gkheimweh']},
+ gkecho:{ab:7,r:['gklied']},runhild:{ab:6,r:['gkbruecke']},grimbald:{ab:9},balduin:{ab:9,r:['gkeschgrund']},heimweh:{ab:9,r:['gkheimweh']},
  schatten:{ab:5},nachtmahr:{ab:6},schattenhund:{ab:5},schattenreiter:{ab:8},
  kultist:{ab:9,r:['ignacius','ritual']},kultistin:{ab:9,r:['wiegenlied']},
  werwolf:{ab:9,r:['hain']},werwolfalt:{ab:11,r:['hain']},vampir:{ab:12},vampirin:{ab:10},halbwolf:{ab:7},halbwoelfin:{ab:7},

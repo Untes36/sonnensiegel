@@ -51,7 +51,7 @@ async function seite(f) {
   return { ctx, page };
 }
 const DE = /[äöüßÄÖÜ]|\b(und|der|das|nicht|ist|mit|ein|eine|ich|du|wir|auf|für|zu|von|aber|noch|schon|wenn|auch|nach|sich|sind|haben|wird|kann|doch|nur|hier|jetzt|mehr|wie|dein|mein|kein)\b/;
-const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Serana', 'Ivette', 'Oda', 'Almut', 'Runhild', 'Jutta', 'Lennart', 'Oskar', 'Grimbald', 'Balduin', 'Pia', 'Theda', 'Emil', 'Erlenbruch', 'Hohenried', 'Alma', 'Gerold', 'Jorunn', 'Bente', 'Florian', 'Johanna', 'Paul'];
+const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Serana', 'Ivette', 'Oda', 'Almut', 'Runhild', 'Jutta', 'Lennart', 'Oskar', 'Grimbald', 'Balduin', 'Pia', 'Theda', 'Emil', 'Erlenbruch', 'Eschgrund', 'Alma', 'Gerold', 'Jorunn', 'Bente', 'Florian', 'Johanna', 'Paul'];
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 
 
@@ -93,7 +93,7 @@ const WEG = {
   lyra: { ch: 2, boss: 'gkecho', s: [['kloster', 'oda', 'S.flags.gk_lyra===2'], ['moor', 'gksteg', '!!S.flags.gkLTag'], ['moor', 'gksteg', 'S.flags.gk_lyra===3', 250], ['kloster', 'oda', 'S.flags.gk_lyra===9']], lohn: ['gkliedband', 'gkmuetze'], riss: 'gklied' },
   brann: { ch: 2, boss: 'runhild', s: [['stadt', 'gkaushang', 'S.flags.gk_brann===2'], ['pass', 'gkkreuze', 'S.flags.gk_brann===3'], ['bucht', 'runhild', 'S.flags.gk_brann===4'], ['pass', 'gkkreuze', 'S.flags.gk_brann===9']], lohn: ['gkerlenring', 'gkbolzen'], riss: 'gkbruecke' },
   cassian: { ch: 3, boss: 'grimbald', s: [['feld', 'jutta', 'S.flags.gk_cassian===2'], ['mine', 'lennart', 'S.flags.gk_cassian===3'], ['burg', 'feldschreiber', 'S.flags.gk_cassian===9']], lohn: ['gkoskar', 'gkprofos'] },
-  serana: { ch: 3, boss: 'balduin', s: [['stadt', 'balduin', 'S.flags.gk_serana===2'], ['bucht', 'gkkisten', 'S.flags.gk_serana===3'], ['stadt', 'gkstand', 'S.flags.gk_serana===9']], lohn: ['gkmuenze', 'gkring'], riss: 'gkhohenried' },
+  serana: { ch: 3, boss: 'balduin', s: [['stadt', 'balduin', 'S.flags.gk_serana===2'], ['bucht', 'gkkisten', 'S.flags.gk_serana===3'], ['stadt', 'gkstand', 'S.flags.gk_serana===9']], lohn: ['gkmuenze', 'gkring'], riss: 'gkeschgrund' },
   ivette: { ch: 3, boss: 'heimweh', s: [['stadt', 'pia', 'S.flags.gk_ivette===2'], ['archiv', 'gkglaeser', 'S.flags.gk_ivette===3'], ['stadt', 'pia', 'S.flags.gk_ivette===9']], lohn: ['gkzimt', 'gkglas'], riss: 'gkheimweh' }
 };
 const WAHL = [/gehen lassen|Let Lyra|vertreiben|Drive the/, /unterschreiben|to sign|Blatt verbrennen|Burn the sheet/, /laufen lassen|Let them go|Kriegsgericht|court-mart/, /Buch behalten|Keep the book|Seite verbrennen|Burn the page/, /freilassen|Set it free|einschlie|Lock it/];
