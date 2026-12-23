@@ -35,6 +35,8 @@ const F = [
   { k: 'kraehenkoenigin', map: 'wacht', ch: 1, lv: 4, g: A }, { k: 'jost', map: 'feld', ch: 1, lv: 4, g: A, en: ['bandit', 'jost', 'banditin'] },
   { k: 'hirte', map: 'dorf', ch: 1, lv: 5, g: A }, { k: 'aschwurm', map: 'kessel', ch: 2, lv: 7, g: A }, { k: 'hauke', map: 'bucht', ch: 2, lv: 8, g: A },
   { k: 'rittmeister', map: 'kessel', ch: 2, lv: 10, g: A }, { k: 'rittmeister-k3', map: 'kessel', ch: 3, lv: 13, g: C3, en: ['rittmeister'] }, { k: 'reiter-moor', map: 'moor', ch: 2, lv: 9, g: A, en: ['schattenreiter', 'schattenhund'] },
+  { k: 'kgkeiler', map: 'feld', ch: 2, lv: 8, g: A }, { k: 'kgfaehr', map: 'moor', ch: 2, lv: 9, g: A }, { k: 'kgghul', map: 'kessel', ch: 2, lv: 9, g: A }, { k: 'kgwurm', map: 'pass', ch: 2, lv: 10, g: A },
+  { k: 'kgsack', map: 'wald', ch: 3, lv: 13, g: C3 }, { k: 'kghirsch', map: 'garten', ch: 3, lv: 13, g: C3 }, { k: 'kgjaegerin', map: 'feld', ch: 3, lv: 14, g: C3 },
   { k: 'gkecho', map: 'moor', ch: 2, lv: 9, g: A }, { k: 'runhild', map: 'bucht', ch: 2, lv: 9, g: A }, { k: 'runhild-k3', map: 'bucht', ch: 3, lv: 13, g: C3, en: ['runhild'] },
   { k: 'grimbald', map: 'mine', ch: 3, lv: 13, g: C3, en: ['ritter', 'grimbald'] }, { k: 'balduin', map: 'bucht', ch: 3, lv: 13, g: C3 }, { k: 'heimweh', map: 'archiv', ch: 3, lv: 13, g: C3 },
   { k: 'gunnar', map: 'pass', ch: 2, lv: 9, g: A }, { k: 'bertold', map: 'moor', ch: 2, lv: 9, g: A }, { k: 'koloss', map: 'kerker', ch: 2, lv: 10, g: A },

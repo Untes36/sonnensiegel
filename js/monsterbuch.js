@@ -5,6 +5,7 @@
    Namen und Bild. Die dritte Zeile kommt erst mit allen Rissen (RISS_N) oder ohne Siegel.
    Echte Wesen und Menschen haben eine Zeile (LORE[id][1]).
    Neuer Gegner: LORE[id]=[Orden, Wahrheit] genügt. Andeutungen und Schwelle kommen, wenn gewünscht, in MB_OPFER oder MB_ECHT.
+   Wer bei einer Kopfgeldjagd verschont wurde (kopfgeld.js), hat seine Rückseite sofort ganz.
    Im Spielstand: S.bes[id].w = höchste erreichte Stufe (bleibt im Neuen Spiel+), .g = Stufe, die schon gelesen wurde. */
 
 /* ---------- Texte ---------- */
@@ -41,6 +42,10 @@ const MB_OPFER={
  fackelgeist:{k:3,r:['aubann'],z:[['Ihre Hände rochen nach Lauge.','Her hands smelled of lye.'],['Sie hielt die Fackel hoch, damit andere den Weg sehen.','She held the torch high so that others could see the way.']]},
  schattenpaar:{k:3,r:['auduett'],z:[['Der eine Kopf hat den anderen beim Namen gerufen.','One head called the other by name.'],['Die Leiter war alt und oft geflickt. Es war eine Laternenleiter.','The ladder was old and often mended. It was a lamplighter’s ladder.']]},
  hungerkoenigin:{k:3,r:['auschuerze','auasche'],z:[['Auf der Schürze war ein Apfel gestickt.','There was an apple embroidered on the apron.'],['Sie hat aufgepasst, dass keine Schüssel umfällt.','She was careful not to knock over a single bowl.']]},
+ kgghul:{k:2,r:['banner'],z:[['Er pustete den Staub von jedem Schädel.','It blew the dust off every skull.'],['Die Löcher waren alle gleich tief.','The holes were all the same depth.']]},
+ kgwurm:{k:2,r:['karte'],z:[['Die hinteren Beine trugen Fäustlinge.','The legs at the back wore mittens.'],['Jemand hat gezählt. Immer wieder von vorn.','Someone was counting. Over and over again.']]},
+ kgsack:{k:3,r:['gerd'],z:[['Er hat den Sack abgestellt, als wäre er aus Glas.','He set the sack down as if it were made of glass.'],['Aus dem Sack kam ein Lied. Er hat mitgesummt.','A song came from the sack. He was humming along.']]},
+ kgjaegerin:{k:3,z:[['Ihre Pfeile trafen immer nur einen von uns.','Her arrows only ever sought one of us.'],['Auf ihrem Zettel war eine Sonne gemalt.','There was a sun painted on her piece of paper.']]},
  horn:{k:4,z:[['Die Hörner waren aus Holz und Eisen. Er hielt sie in der Hand.','The horns were wood and iron. He was holding them.'],['Er wich keinen Schritt zurück. Hinter ihm hat jemand geweint.','He didn’t give an inch. Someone was crying behind him.']]},
  kerze:{k:4,z:[['Der grelle Schein war eine Kerze.','The glaring light was a candle.'],['Sie hielt die Hand davor, damit sie nicht ausgeht.','She was shielding it with her hand so it wouldn’t go out.']]},
  tarek:{k:3,r:['tarek','tbuch'],z:[['Er hat nie zuerst zugeschlagen.','He never struck first.'],['Er roch nach Äpfeln. Ich weiß nicht, warum ich das weiß.','He smelled of apples. I don’t know how I know that.']]}
@@ -62,6 +67,7 @@ const MB_ECHT={
  kraehe:{ab:3},kraehenkoenigin:{ab:4,r:['puppe']},aschhund:{ab:5,r:['banner']},aschwurm:{ab:6,r:['banner']},wurzler:{ab:9,r:['buch']},
  tinte:{ab:9},archivar:{ab:12},steinwaechter:{ab:10,r:['morla']},minenwyrm:{ab:7},huegelkoenig:{ab:8},
  gkecho:{ab:7,r:['gklied']},runhild:{ab:6,r:['gkbruecke']},grimbald:{ab:9},balduin:{ab:9,r:['gkeschgrund']},heimweh:{ab:9,r:['gkheimweh']},
+ kgkeiler:{ab:1,ok:1},kgfaehr:{ab:3,ok:1},kghirsch:{ab:10,r:['hain','morla']},
  schatten:{ab:5},nachtmahr:{ab:6},schattenhund:{ab:5},schattenreiter:{ab:8},
  kultist:{ab:9,r:['ignacius','ritual']},kultistin:{ab:9,r:['wiegenlied']},
  werwolf:{ab:9,r:['hain']},werwolfalt:{ab:11,r:['hain']},vampir:{ab:12},vampirin:{ab:10},halbwolf:{ab:7},halbwoelfin:{ab:7},
@@ -85,6 +91,7 @@ const MB_NOTIZ={
  2:[['Ich habe die Seite herausgerissen. Sie ist wieder da.','I tore this page out. It’s back.'],['Die Schrift kommt mir bekannt vor.','I know this handwriting from somewhere.'],['Eine der beiden Seiten lügt.','One of these two pages is lying.']],
  3:[['Das ist meine Handschrift.','This is my handwriting.']],
  frei:[['Ich habe es selbst geschrieben. Jede Zeile.','I wrote it myself. Every line.'],['Ich wusste es. Irgendwo wusste ich es die ganze Zeit.','I knew. Somewhere, I knew all along.'],['Ich lese beide Seiten jetzt laut. Damit ich es nicht wieder vergesse.','I read both pages aloud now. So I don’t forget again.']],
+ gnade:[['Ich habe das Schwert gesenkt. Ich weiß nur nicht mehr, warum.','I lowered the sword. I just can’t remember why.'],['Ich sollte das durchstreichen. Morgen.','I ought to cross this out. Tomorrow.']],
  ok:[['Hier hat der Orden nicht gelogen.','The Order wasn’t lying about this one.']],
  echt:[['Das stand nicht im Lehrbuch.','That wasn’t in the textbook.'],['Warum hat uns das niemand gesagt?','Why did no one tell us this?']]
 };
@@ -164,7 +171,7 @@ function mbHinten(id){
   const tinte=n=>`<p class="mbz zu" aria-hidden="true">${[7,4,6,3,5,6,4].slice(0,n).map(w=>`<i style="width:${w*.62}em"></i>`).join('')}</p>`;
   const txt=zeilen.map((z,i)=>i<st?(z?`<p class="mbz${i===st-1&&mbNeu(id)?' frisch':''}">${esc(z)}</p>`:''):tinte(i===zeilen.length-1?7:4)).join('');
   const offen=max-st,m=o||MB_ECHT[id]||{},fund=mbFund(m.r).filter(k=>MEMO[k]).map(k=>gT(MEMO[k].n));
-  const notiz=!st?'':op?mbWahl(st===3&&!S.seal?MB_NOTIZ.frei:MB_NOTIZ[st],id):mbWahl(m.ok?MB_NOTIZ.ok:MB_NOTIZ.echt,id);
+  const notiz=!st?'':typeof kgVerschont==='function'&&kgVerschont(id)&&S.seal&&!m.ok?mbWahl(MB_NOTIZ.gnade,id):op?mbWahl(st===3&&!S.seal?MB_NOTIZ.frei:MB_NOTIZ[st],id):mbWahl(m.ok?MB_NOTIZ.ok:MB_NOTIZ.echt,id);
   return`<div class="mbk"><span>Rückseite</span></div><h3>${st===max?esc(d.tn):'???'}</h3>`+
    `<div class="mbg">${st&&(st===max||st===2)?'<canvas></canvas>':'<div class="mbl"></div>'}<div class="mbt">${st?'':'<p>Diese Seite ist leer.</p>'}${txt}</div></div>`+
    (notiz?`<p class="mbn">${esc(notiz)}</p>`:'')+
