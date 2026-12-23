@@ -54,6 +54,7 @@ async function talkAurel(){
   if(!S.flags.ch3){
     if(!S.flags.bericht){S.flags.bericht=1;
       await say('Aurelian','Weidenau ist rein? Gut gemacht. Jedes gesäuberte Haus ist ein Haus für einen Gläubigen.');
+      await say('Aurelian','Du bist mein bestes Werkzeug. Das beste, das ich je hatte.');
       await berichtWahl();
       await say('Aurelian','Doch die Brut ist geflohen. Zur Küste, in die Berge, ins Moor. Wo sie sich sammelt, keimt die Seuche neu.');
       await say('Aurelian','Säubere alle drei Gebiete: die Möwenbucht, den Bergpass und das Irrmoor. Danach der Nebelwald im Norden.');
@@ -107,6 +108,7 @@ async function talkSchreiber(){
   else{await Nar('„Landzuteilung Weidenau: 300 Siedler. Die bisherigen Bewohner sind zu entfernen.“');await K('...Zu entfernen.')}
 }
 async function talkSiedler(){
+  if(S.chap>=3){await say('Siedler','Die ersten Wagen sind schon in Weidenau. Wir fahren mit den nächsten.');await say('Siedler','Man sagt, die Häuser waren noch eingerichtet. Mit Brunnen und bestellten Feldern. Ganz leer!');if(has('lyra'))await Ly('...Ganz leer.');return}
   await say('Siedler','Dreihundert Familien! Wir ziehen nach Weidenau, sobald die Ritter fertig sind.');
   await say('Siedler','Man sagt, dort stehen schon Häuser. Mit Brunnen und bestellten Feldern. Ganz leer!');
   if(has('lyra'))await Ly('...Ganz leer.');
@@ -245,8 +247,8 @@ const TALKS={
    await K('Aurelian hat mich auch aufgelesen. Auf einem Schlachtfeld. Er sagt, das Licht hat mich ihm gezeigt.');
    await Ly('Dann sind wir beide Kinder von jemand anderem. Seltsam, oder?')},
   async()=>{await Nar('Lyra summt leise. Eine einfache Melodie, drei Töne, immer wieder.');await K('Das Lied von deinem Zettel?');
-   await Ly(S.seal?'Ja. In Weidenau habe ich es wieder gehört. Eine Frau hat es gesungen, bevor... bevor wir kamen.':'Ja. In Weidenau haben es die Mütter gesungen. Ich glaube, ich komme von dort, Kael.');
-   await K(S.seal?'Dämonen singen keine Wiegenlieder, Lyra.':'Dann haben wir... dein Dorf...');
+   await Ly(S.seal?'Ja. In Weidenau habe ich es wieder gehört. Eine Frau hat es gesungen, bevor... bevor wir kamen.':'Ja. In Weidenau haben es die Mütter gesungen. Man singt es überall in den Grenzlanden.');
+   await K(S.seal?'Dämonen singen keine Wiegenlieder, Lyra.':'Und wir haben sie... diese Mütter...');
    await Ly(S.seal?'Nein. Das tun sie nicht.':'Sag es nicht. Bitte. Noch nicht.')},
   async()=>{await Ly('Kael, versprich mir etwas. Wenn ich einmal nicht mehr neben dir stehe: Sieh trotzdem hin. Auch wenn es weh tut.');
    await K('Du redest, als würdest du gehen.');await Ly('Ich rede, als wärst du mir wichtig. Das ist ein Unterschied.');
@@ -305,7 +307,7 @@ const PQ={
    await Br('Danke, {Kleiner|Kleine}. Dass du mitgekommen bist. Und dass du mich hast entscheiden lassen.')}},
  sigrun:{t:'Das zweite Feuer',map:'moor',x:3,y:10,look:'knochenbanner',where:'Irrmoor, am Westrand',
   start:async()=>{await say('Sigrun','Erinnerst du dich an meine Einheit? Die Zwölf?');await K('Die dein Fürst vergessen hat.');
-   await say('Sigrun','Sie liegen im Irrmoor. Unsere letzte Schlacht war dort, bevor es ein Moor wurde. Man sagt, ihre Knochen wandern nachts.');
+   await say('Sigrun','Sie liegen im Irrmoor. Unsere letzte Schlacht war dort, und das Moor hat keinen zurückgegeben. Man sagt, ihre Knochen wandern nachts.');
    await say('Sigrun','Ich will das zweite Feuer für sie anzünden. Dort, wo sie gefallen sind. Am Westrand. Hilfst du mir?');await K('Zeig mir den Weg.')},
   run:async()=>{await Nar('Zwischen den Binsen steckt ein zerrissenes Banner im Schlamm. Darum liegen Knochen, sorgfältig im Kreis.');
    await say('Sigrun','Das ist unser Banner. Der weiße Wolf.');
@@ -461,7 +463,7 @@ async function bossJost(){
   await say('Schwarzer Jost','Na sieh mal an. Ein Ordensritter, ganz allein auf meinem Weg.');
   if(S.seal)await K('Das Siegel zeigt ihn als Menschen. Keinen Schatten. Nur einen Räuber.');
   await say('Schwarzer Jost','Die Rüstung, das Gold und das hübsche Amulett. Dann darfst du gehen.');
-  if(has('brann'))await Br('Jost! Du schuldest mir noch zwanzig Gold von damals in Kessel.');
+  if(has('brann'))await Br('Jost! Du schuldest mir noch zwanzig Gold vom Würfeln.');
   const ritter=!S.flags.cassian;
   if(ritter){await Nar('Hufschlag von Westen. Ein Trupp in Rot und Gold hält auf das Lager zu: königliche Ritter.');
     await say('Cassian','Im Namen des Königs! Hauptmann Cassian, Königliche Garde. Wir nehmen die Flanke, {Herr|Herrin} Kael!');
@@ -689,7 +691,7 @@ async function onEnter(){
     await Nar('Das Archiv. Regale bis unter die Decke, und es riecht nach Staub und kalter Tinte.');
     if(has('ivette'))await say('Ivette','So viele Bücher. Und keiner liest sie.')}
   if(S.map==='mine'&&!f.mineIn){f.mineIn=1;
-    await Nar('Eine verlassene Mine. Hier wurde einmal Eisen für die Schwerter des Ordens geschlagen. Seit die Stollen eingestürzt sind, hausen hier Ungeheuer.');
+    await Nar('Eine verlassene Mine. Hier wurde Eisen für die Schwerter des Ordens geschlagen und Mondsilber für seine Siegel. Jetzt hausen hier Ungeheuer.');
     await K('Echte Bestien. Das Siegel bleibt ruhig.');
     if(has('brann'))await Br('Die sind ein ganzes Stück zäher als die Räuber draußen. Pass auf dich auf, {Kleiner|Kleine}.')}
   if(S.map==='grab'&&!f.grabIn){f.grabIn=1;
@@ -727,7 +729,7 @@ async function trig(x,y){
   return false;
 }
 async function pickPuppe(){S.flags.puppe=1;addMemo('puppe');await Nar('Im Staub liegt eine Stoffpuppe.');await K('Ein Köder. Sie wollen, dass wir Mitleid haben.');await Ly('...Darf ich sie behalten?');await K('Wenn es dich tröstet.')}
-async function pickSeite(){S.flags.seite=1;addMemo('seite');await Nar('An der Tür klebt eine beschriebene Seite.');await Nar('„Tag 12. Die Ritter vom Orden waren wieder da. Sie sagen, wir seien ver...“');await Nar('Der Rest verschwimmt vor Kaels Augen. Dämonenschrift.');await Ly('Kael, das ist ganz normale Schrift. Lies doch weiter!');await K('Für dich vielleicht. Das Siegel zeigt mir, was sie wirklich ist.')}
+async function pickSeite(){S.flags.seite=1;addMemo('seite');await Nar('An der Tür klebt eine beschriebene Seite.');await Nar('„Tag 12. Die Ritter vom Orden waren wieder da. Sie sagen, wir seien ver...“');await Nar('Der Rest verschwimmt vor Kaels Augen. Dämonenschrift.');await Ly('Kael, das ist ganz normale Schrift. Lies doch weiter!');await K('Für dich vielleicht. Dein Siegel zeigt nur die Schatten selbst. Meins hat Aurelian geweiht. Es zeigt auch, was sie hinterlassen.')}
 /* ---------- Kapitel 1 und 2: Wachturm, Räuber, Kessel, Grenzgebiete ---------- */
 const C2_REG=[['hauke','bucht','Möwenbucht'],['gunnar','pass','Bergpass'],['bertold','moor','Irrmoor']];
 const C2_ALLE=C2_REG.length;   // alle drei Gebiete vor dem Nebelwald: Tareks Kapitel „Einen Tag voraus“ spielt in ihnen
@@ -807,7 +809,7 @@ async function talkRudger(){
     await K('Für das Licht, Hauptmann.');save();return}
   if(!f.wsignal)return say('Rudger',f.wk?'Die Königin ist tot? Dann das Feuer, {Ritter|Ritterin}. Oben in der Mitte.':(f.wf1&&f.wf2?'Die Seitenkammern sind frei. Jetzt die Brutkammer oben in der Mitte.':'Die Nester sind in den Kammern links und rechts. Oben in der Mitte sitzt das große Biest.'));
   if(!f.wacht){f.wacht=1;
-    await say('Rudger','Das Feuer brennt. Man sieht es bis Aurenhall. Morgen rollen die ersten Wagen.');
+    await say('Rudger','Das Feuer brennt. Man sieht es bis Aurenhall. Sobald Weidenau rein ist, rollen die ersten Wagen.');
     await say('Rudger','Noch etwas. Der Schwarze Jost sperrt mit seinen Räubern die Straße nach Weidenau. Sein Lager liegt oben im Nordosten am Grenzweg.');
     if(has('brann'))await Br('Jost. Der alte Geizhals.');
     await say('Rudger','Nehmt das. Für den Weg.');
@@ -1283,7 +1285,7 @@ async function bossHexe(){
   S.party=S.party.filter(m=>m.id!=='lyra');
   await Nar('Lyra verschwindet im Nebel.');
   await Br('Lass sie gehen. Mehr Sold für uns zwei.');
-  await Br('Ich hab Spuren gesehen. Viele kleine Füße. Nach Süden, zur alten Höhle am Grenzweg. Der Nebel dort lichtet sich.');
+  await Br('Ich hab Spuren gesehen. Viele kleine Füße. Nach Süden, auf die Dornenklamm zu. Aber da unten steht der Nebel noch dicht.');
   await ivetteJoin();
   S.flags.hexe=1;S.flags.ch3=1;{const a=riss();S.chap=3;await rissZurueck(a)}await koenigsBrief(3);save();
 }
@@ -1531,7 +1533,7 @@ async function bossMagnus(){
     await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
     await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
   }
-  if((S.rbSeen||[]).includes(4))await K('...Der rote Mantel. Am Tor der Kathedrale. Das warst du.');
+  if((S.rbSeen||[]).includes(4))await K('...Der rote Mantel. Am Tor hinter der Kaserne. Das warst du.');
   if(has('wolf'))await wolfMagnus();
   await say('Feldherr Magnus','Ein Ritter des Königs hat keine Kinder. Nur Erben. Ich habe dich zum Orden gegeben, damit du stark wirst.');
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
@@ -1591,7 +1593,7 @@ async function endingC(){
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
   await Nar('Die Glocken von Aurenhall schwiegen an diesem Tag.');
   await Nar('Der Thron war leer. König Severus war geflohen, noch bevor die Nachricht von Magnus die Straßen erreichte.');
-  await Nar('Die Siedlerwagen blieben, wo sie waren. Die Überlebenden kehrten nach Weidenau zurück.');
+  await Nar('Kein Siedlerwagen verließ mehr die Stadt. Die Überlebenden kehrten nach Weidenau zurück.');
   if(has('brann'))await Nar('Brann ritt nach Süden. Man sagt, in Kessel stehe wieder ein Haus.');
   if(has('sigrun'))await Nar('Sigrun nahm ihren Sold nie an.');
   if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
@@ -1763,7 +1765,7 @@ async function endingA(){
   await Nar('Drei Tage später kehrte {er|sie} in die Sonnenburg zurück.')}
   await fadeTo(1,10);S.flags.endA=1;S.map='burg';placePlayer(13,7);S.dir=0;mode='walk';await fadeTo(0,700);
   await say('Aurelian','Seht {ihn|sie} an! Kael {der|die} Reine! Die Grenzlande sind frei von Schatten.');
-  await say('Aurelian','Morgen ziehen dreihundert Siedler des Ordens nach Weidenau. Das Land ist fruchtbar, wie versprochen.');
+  await say('Aurelian','Die ersten Siedler bestellen schon die Felder von Weidenau. Morgen ziehen die übrigen nach. Das Land ist fruchtbar, wie versprochen.');
   await say('Mara','{Herr Ritter|Frau Ritterin}... habt Ihr meinen Jorin gefunden?');
   await K('Weidenau ist gefallen, Mutter. Ich habe nur Schatten gesehen.');
   await Nar('In Kaels Tasche knistert ein Brief, den {er|sie} nie lesen wird.');
@@ -1821,7 +1823,7 @@ async function endingB(){
 async function talkLyraEnd(){
   await Ly('Wir bringen sie über die Berge, zu meinen Leuten. Weit weg vom Orden.');
   await Ly('Ich kann dir nicht verzeihen. Noch nicht. Aber du kannst tragen helfen.');
-  if(S.memo.includes('brief'))await K('Der Brief des Hirten... er war an Mara. Seine Mutter. Ich habe ihr gesagt, ich hätte nur Schatten gesehen.');
+  if(S.memo.includes('brief'))await K('Der Brief des Hirten... er war an Mara. Seine Mutter. Ich habe ihn die ganze Zeit bei mir getragen und ihr nichts gesagt.');
 }
 async function endingB2(){
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
