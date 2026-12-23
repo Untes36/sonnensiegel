@@ -38,7 +38,7 @@ for (const f of [{ n: 'pc-de', lang: 'de', vp: { width: 1000, height: 800 } }, {
   page.on('console', m => { if (m.type() === 'error') fehler.push(f.n + ': ' + m.text().slice(0, 300)); });
   const ev = c => page.evaluate(x => window.__ev(x), c);
   const taste = async k => { await page.keyboard.press(k); await sleep(120); };
-  const bild = async n => { if (BILDER) { await sleep(350); await page.locator('#screen').screenshot({ path: path.join(BILDER, `${f.n}-${n}.png`) }); } };
+  const bild = async n => { if (BILDER) { await sleep(1500); await page.locator('#screen').screenshot({ path: path.join(BILDER, `${f.n}-${n}.png`) }); } };
   const auf = id => ev(`window.__zu=0;mbSeite(['${id}','wyrm'],0).then(()=>window.__zu=1);0`);
   const text = () => page.locator('.panel.mb').innerText();
   await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__ev);
