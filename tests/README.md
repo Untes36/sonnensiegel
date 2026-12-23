@@ -97,3 +97,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Kapitel der Gefährten
 
 `node gefaehrtenkapitel-test.mjs` (rund drei Minuten) spielt die fünf Kapitel (js/gefaehrtenkapitel.js) mit beiden Entscheidungen, auf Deutsch mit Kael und auf Englisch mit Kaela, prüft Wege, Pfeile, Belohnungen, die Nacht vor Aurenhall und die Tafeln im Abspann und lädt einen alten Spielstand. `--nur=bilder` legt Bilder aller neuen Figuren und Boss-Angriffe ab.
+
+## Kopfgeldjagden
+
+`node kopfgeld-test.mjs --parallel=4` (rund drei Minuten) spielt alle sieben Jagden vom Anschlagbrett (js/kopfgeld.js) einmal mit Zuschlagen und einmal mit Verschonen, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße, prüft Wege, Pfeile, Belohnungen, Rückseiten im Monsterbuch, Abspann und einen alten Spielstand. Ein neuer Gesuchter braucht einen Eintrag in `KG`, die Texte `id_1`, `id_vor`, `id_tot`, `id_frei` und einen Gegner in js/kopfgeldgegner.js.
