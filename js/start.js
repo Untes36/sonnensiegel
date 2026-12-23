@@ -339,7 +339,7 @@ function update(dt){
 }
 function loop(t){
   const dt=Math.min(50,t-last);last=t;now=t;FDT=dt;
-  runAnims();update(dt);draw();music(wantMusic());
+  runAnims();update(dt);uwTick(dt);draw();music(wantMusic());
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

@@ -82,6 +82,10 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node schmiede-test.mjs` zieht jeder Figur jedes Stück an, das sie tragen darf (rund eine Minute): Kampf, Karte und Porträt, dazu Laden, alter Spielstand und ein Kampf in zwei Sprachen. Eine neue Waffe braucht eine Zeichnung in `SW_BILD` oder eine Grundform aus `SW_ART` (js/schmiede.js).
 
+## Gespräche unterwegs
+
+`node unterwegs-test.mjs` (etwa 25 Sekunden) prüft die Gespräche beim Laufen (js/unterwegs.js) mit einem alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela: Beginn, Pause bei Menü und Kampf, Ende, Reihenfolge, Ausschalter und ob jede Zeile ins Bild passt.
+
 ## Monsterbuch
 
 `node monsterbuch-test.mjs` (etwa eine halbe Minute) prüft beide Seiten aller Gegner in jeder Stufe, Umblättern, Hinweise nach neuen Rissen, Kapitelwechsel und Neues Spiel+, auf Deutsch am PC und auf Englisch in Handygröße, mit einem alten Spielstand. Ein neuer Gegner braucht `LORE[id]=[Orden, Wahrheit]`; wer durch das Siegel als Schatten erscheint, dazu einen Eintrag in `MB_OPFER` (js/monsterbuch.js).

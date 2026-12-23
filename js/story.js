@@ -1178,7 +1178,7 @@ async function talkWaescherin(){
 }
 const PREDIGER_MAX=4;
 const nachtNr=()=>Math.floor((S.clk||0)/DAYN);
-const predigerDa=()=>isNight()&&S.chap>=2&&!S.flags.route&&(S.flags.predigK||0)<PREDIGER_MAX&&S.flags.predigN!==nachtNr();
+const predigerDa=()=>isNight()&&S.chap>=2&&!S.flags.route&&(S.flags.predigK||0)<PREDIGER_MAX&&S.flags.predigN!==nachtNr()||ipRuft();
 async function talkPrediger(){
   const f=S.flags;
   await Nar('In einer dunklen Gasse steht eine Frau in schwarz-violetter Kutte. Ein lockerer Zopf, rot wie Korallen, liegt über ihrer Schulter. Auf ihrer Brust glimmt ein rotes Auge.');
@@ -1537,7 +1537,7 @@ async function bossMagnus(){
   if(S.flags.cassianTreue===0){await Nar('Neben ihm steht Cassian. Er weicht Kaels Blick aus.');await say('Cassian','Ich habe ihm alles erzählt, Kael. Ich musste.')}
   else if(has('cassian'))await say('Cassian','Feldherr. Ich habe gesehen, was Kael gesehen hat. Lasst uns gehen.');
   if(ruf('ruf_kreis')>=1){await Nar('Am Rand der Halle stehen Leute in grünen und braunen Mänteln. Der Alte Kreis ist gekommen.');await say('Mutter Hedda','Diesmal sehen wir nicht weg, Kael. Wir auch nicht.')}
-  if(ruf('kontakt_daemmerung')>=1){await Nar('Aus den Schatten der Säulen tritt eine Frau in violetter Kutte.');await say('Imperia','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
+  if(ruf('kontakt_daemmerung')>=1&&!S.flags.hsIgn){await Nar('Aus den Schatten der Säulen tritt eine Frau in violetter Kutte.');await say('Imperia','Lass sie sich zerfleischen, Kael. Wenn die Sonne fällt, gehört die Nacht uns.')}
   await say('Feldherr Magnus','Setz das Siegel wieder auf, und der König vergisst diesen Tag. Weigere dich, und ich richte dich selbst.');
   await K('Dann richte mich. Ich sehe jetzt. Und ich höre nicht mehr auf damit.');
   let foes=['magnus','wolfsritter','kriegswolf'];
@@ -2140,8 +2140,8 @@ async function mainMenu(){
 // Monsterbuch: gefüllt in js/monsterbuch.js
 let besMenu=async()=>{};
 async function optMenu(){
-  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],guide:['Aus','An'],fsm:['Gestochen scharf','Bildschirm füllen']};
-  const keys=['lang','voice','guide','mus','sfx','amb','txt','fast','vib','wx','fsm'],names=['Sprache / Language','Stimmen','Zielhilfe','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Vollbild-Bild'];
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],uw:['Aus','An'],guide:['Aus','An'],fsm:['Gestochen scharf','Bildschirm füllen']};
+  const keys=['lang','voice','uw','guide','mus','sfx','amb','txt','fast','vib','wx','fsm'],names=['Sprache / Language','Stimmen','Gespräche unterwegs','Zielhilfe','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Vollbild-Bild'];
   if(S&&mode!=='title'){keys.push('diff');names.push('Schwierigkeit');L.diff=DIFF}
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):OPT[k];
   const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Vollbild',dis:!document.fullscreenEnabled},{l:'Fertig'}]);
