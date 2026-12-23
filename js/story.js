@@ -2063,7 +2063,7 @@ const ACH=[
  {id:'turm',n:'Unter den Sternen',d:'Erreiche die Spitze des Sternenturms.',t:()=>S.flags.turmTop},
  {id:'drache',n:'Drachentöter',d:'Besiege den Urdrachen Vharn.',t:()=>S.flags.drache},
  {id:'nacht',n:'Nachtwanderer',d:'Gewinne 15 Kämpfe in der Nacht.',t:()=>(S.nw||0)>=15},
- {id:'reiter',n:'Reiterbezwinger',d:'Besiege sechs Schattenreiter.',t:()=>((S.kills||{}).schattenreiter||0)>=6},
+ {id:'reiter',n:'Reiterbezwinger',d:'Besiege sechs Schattenreiter.',t:()=>((S.kills||{}).schattenreiter||0)>=6||S.flags.rjW===1},
  {id:'truhen',n:'Schatzsucher',d:'Öffne alle Truhen im Land.',t:()=>Object.values(chestList()).flat().every(id=>S.flags[id])},
  {id:'schmuck',n:'Juwelier',d:'Besitze sechs verschiedene Schmuckstücke.',t:()=>{const o=new Set(Object.keys(S.gear||{}).filter(k=>S.gear[k]>0&&EQ[k]&&EQ[k].s==='r'));for(const m of S.party)if(m.eq.r)o.add(m.eq.r);return o.size>=6}},
  {id:'gold',n:'Prall gefüllt',d:'Besitze 5000 Gold.',t:()=>S.gold>=5000},

@@ -841,7 +841,7 @@ const RIDER_P=.04,DAEMMER_RIDER=.5;
 // Inquisition: kommt, wenn der Ruf beim Orden so tief ist oder Kael dem Alten Kreis geholfen hat
 const INQ_RUF=-2,INQ_P=.05;
 const inqOk=()=>S&&S.chap>=2&&!isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.seal&&(ruf('ruf_orden')<=INQ_RUF||S.flags.kreisHilfe);
-const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route;
+const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.flags.rjW!==1;// rjW 1: Die Reiter haben Ruhe gefunden (js/reiterjagd.js)
 const NC=document.createElement('canvas');NC.width=320;NC.height=240;const nc=NC.getContext('2d');
 function drawNight(ox,oy){
   const a=nightA();if(a<=0)return;
