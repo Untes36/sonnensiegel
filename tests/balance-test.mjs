@@ -40,6 +40,8 @@ const F = [
   { k: 'archivar', map: 'archiv', ch: 3, lv: 12, g: C3 }, { k: 'minenwyrm', map: 'mine', ch: 3, lv: 14, g: C3 }, { k: 'tarek', map: 'feld', ch: 3, lv: 12, g: C3 },
   { k: 'veit', map: 'dorf', ch: 3, lv: 13, g: C3 }, { k: 'kasimir', map: 'stadt', ch: 3, lv: 13, g: C3 }, { k: 'knochenbanner', map: 'moor', ch: 3, lv: 13, g: C3 }, { k: 'dornmutter', map: 'garten', ch: 3, lv: 13, g: C3 },
   { k: 'steinwaechter', map: 'klamm', ch: 3, lv: 14, g: C3 }, { k: 'huegelkoenig', map: 'grab', ch: 3, lv: 18, g: C3 },
+  { k: 'rattenkoenig', map: 'kornkeller', ch: 3, lv: 13, g: C3 }, { k: 'schattenpaar', map: 'unterstadt', ch: 3, lv: 13, g: C3 }, { k: 'hungerkoenigin', map: 'korn', ch: 3, lv: 14, g: C3 }, { k: 'torhauptmann', map: 'unterstadt', ch: 3, lv: 14, g: C3 },
+  { k: 'barrikade', map: 'unterstadt', ch: 3, lv: 13, g: C3, en: ['hungerschatten', 'fackelgeist', 'hungerschatten'] },
   { k: 'lyra', map: 'hoehle', ch: 4, lv: 15, g: C3 }, { k: 'benedikt', map: 'hoehle', ch: 4, lv: 15, g: C3, en: ['benedikt', 'inquis'] }, { k: 'benedikt-ohne-heilerin', map: 'hoehle', ch: 4, lv: 15, g: C3C, en: ['benedikt', 'inquis'] },
   { k: 'ignacius', map: 'hoehle', ch: 4, lv: 15, g: C3 }, { k: 'ignacius-ohne-heilerin', map: 'hoehle', ch: 4, lv: 15, g: C3C, en: ['ignacius'] },
   { k: 'wulfhart', map: 'feld', ch: 4, lv: 17, g: R, r: 1 }, { k: 'aurelian', map: 'dom', ch: 4, lv: 19, g: R, r: 1 },

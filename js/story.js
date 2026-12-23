@@ -200,9 +200,9 @@ async function shop(who,greet,o={}){
     else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`});if(c<0||c===cats.length)break;c=cats[c]}
     while(true){
       let list;
-      if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:IT[k].p}));
+      if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:auPreis(IT[k].p)}));
       else list=Object.keys(EQ).filter(k=>EQ[k].p&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
-        .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:EQ[k].p,who:S.party.filter(m=>EQ[k].who.includes(m.id)).map(m=>m.n).join('/')}));
+        .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:auPreis(EQ[k].p),who:S.party.filter(m=>EQ[k].who.includes(m.id)).map(m=>m.n).join('/')}));
       const inf=el('shopi'),info=i=>{const x=list[i];if(!x){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=shopInfo(x);
         const it=x.gear&&EQ[x.k],m=it&&it.v&&S.party.find(m=>it.who.includes(m.id)); // so sieht das Stück an der Figur aus
         if(m){const c=document.createElement('canvas');c.width=150;c.height=166;c.className='shopfig';drawPrev(c,{...m,zeigH:it.s==='h',eq:{...m.eq,[it.s]:x.k}});inf.append(c)}};
@@ -2244,7 +2244,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(CHAP[S.chap])}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>`:''}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>`:''}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){

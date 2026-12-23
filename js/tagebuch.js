@@ -93,7 +93,7 @@ function tbCheck(){
   if(n&&mode==='walk'&&S.flags.intro)toast(n>1?`Tagebuch: ${n} neue Einträge`:'Tagebuch: neuer Eintrag');
   return n;
 }
-function tbText(e){const s=S.tb[e.k];if(e.b)return e.b[s.b]||e.b.orden;const t=e.t[Math.min(s.l,e.t.length-1)];return s.w&&e.wahr?t+' '+e.wahr:t}
+function tbText(e){const s=S.tb[e.k];if(e.b&&(e.b[s.b]||e.b.orden))return e.b[s.b]||e.b.orden;const t=e.t[Math.min(s.l,e.t.length-1)];return s.w&&e.wahr?t+' '+e.wahr:t}
 // Randnotiz: nur wenn Kael heute mehr zweifelt als beim Schreiben
 const tbRand=e=>e.r&&tbStufe()>S.tb[e.k].l?e.r:'';
 function tbList(){return TB.filter(e=>S.tb&&S.tb[e.k])}
@@ -339,11 +339,11 @@ function extraEnts(){
 function svLook(m,st){const e=m.eq||DEF_EQ[m.id]||{};return{...LK[m.id==='kael'&&st.fem?'kaela':m.id],...stoff(e.a),seal:m.id==='kael'&&!!st.seal,w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:kopfBild(m,st)}}
 function svVorschau(st){
   if(!st)return`<p class="hint">${esc(gT('Leerer Platz'))}</p>`;
-  const f=st.flags||{},rc=Math.min((st.riss||[]).length,RISS_CAP[st.chap]??RISS_N);
+  const f=st.flags||{},rc=Math.min((st.riss||[]).length,rissCapVon(st));
   const siegel=st.seal?gT(`Risse im Siegel: ${rc}/${RISS_N}`):gT('Siegel abgelegt');
   const bd=bundZeile(st);
   const por=st.party.map(m=>{let h='';try{h=portImg(svLook(m,st))}catch(e){}return`<span class="svm">${h}<b>${esc(m.n)}</b><small>${esc(gT('Stufe'))} ${m.lv}</small></span>`}).join('');
-  return`<p class="svk">${esc(gT(CHAP[st.chap]||''))}</p><p>${esc(MAPS[st.map]?tr(MAPS[st.map].name):'')} · ${esc(fmtPT(st.pt))}${st.ng?' · NG+'+st.ng:''}</p><p class="svr"><span>${esc(siegel)}</span><span>${esc(bd)}</span></p><div class="svp">${por}</div>`;
+  return`<p class="svk">${esc(gT(chapName(st)))}</p><p>${esc(MAPS[st.map]?tr(MAPS[st.map].name):'')} · ${esc(fmtPT(st.pt))}${st.ng?' · NG+'+st.ng:''}</p><p class="svr"><span>${esc(siegel)}</span><span>${esc(bd)}</span></p><div class="svp">${por}</div>`;
 }
 async function svMenu(withAuto,title){
   const it=svItems(withAuto),d=el('panel svl','<div class="svv"></div>'),v=d.querySelector('.svv');

@@ -1,7 +1,7 @@
 {
   "name": "Sunseal",
   "short_name": "Sunseal",
-  "description": "Rundenbasiertes Pixel-Rollenspiel in vier Kapiteln.",
+  "description": "Rundenbasiertes Pixel-Rollenspiel in fünf Kapiteln.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

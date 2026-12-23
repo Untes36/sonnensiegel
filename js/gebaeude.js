@@ -52,7 +52,7 @@ function gbHaus(key,x,y,w,h,tuer){
     R(a+4,b+o-1,8,7,K);R(a+5,b+o,6,5,'#28406a');R(a+5,b+o,3,2,'#5a80b4');R(a+7,b+o,1,5,B);R(a+5,b+o+2,6,1,B);
     if(!st.bretter)for(const q of[2,12]){R(a+q,b+o-1,2,7,K);R(a+q,b+o,2,5,D[1]);R(a+q,b+o+2,2,1,D[0])}
     R(a+3,b+o+6,10,1,gbTon(B,1.35));
-    if(!st.stein&&key!=='klamm'&&key!=='moor'&&lsRnd(x+i,y+j,304)>.45){R(a+4,b+o+5,8,2,'#4a7a34');for(const q of[4,7,10])R(a+q,b+o+4,1,1,['#e8586a','#f4e25c','#f0a0d0'][(i+j+q)%3])}}
+    if(!st.stein&&key!=='klamm'&&key!=='moor'&&key!=='unterstadt'&&lsRnd(x+i,y+j,304)>.45){R(a+4,b+o+5,8,2,'#4a7a34');for(const q of[4,7,10])R(a+q,b+o+4,1,1,['#e8586a','#f4e25c','#f0a0d0'][(i+j+q)%3])}}
   // Schornstein
   const sx=X+(z<.5?Math.round(BW*.24):Math.round(BW*.72)),sy=first-9;
   R(sx-1,sy-1,9,20,K);R(sx,sy,7,18,'#9a5a48');for(let j=0;j<16;j+=4)R(sx+(j%8?1:4),sy+j+2,2,1,'#6a3a30');R(sx,sy,2,18,'#bc7c64');R(sx-1,sy-1,9,3,K);R(sx,sy-1,7,2,'#b8aca4');

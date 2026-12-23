@@ -92,7 +92,7 @@ function lsFrei(ch,v){const k=ch+v;if(lsObj[k])return lsObj[k];
   const d=t.getImageData(0,0,16,16),p=new Uint32Array(d.data.buffer);for(let i=0;i<256;i++)if(weg.includes(p[i]))p[i]=0;t.putImageData(d,0,0);return lsObj[k]=c}
 const lsSpeicher=new Map();
 // Welches Wasser hat die Karte?
-const lsWasserArt=k=>/moor|grab/.test(k)?'moor':k==='wurzelgrund'?'glut':k==='hoehle'?'quell':/bucht/.test(k)?'see':'teich';
+const lsWasserArt=k=>/moor|grab|unterstadt/.test(k)?'moor':k==='wurzelgrund'?'glut':k==='hoehle'?'quell':/bucht/.test(k)?'see':'teich';
 function landBild(key){
   const rows=MAPS[key].rows,alt=lsSpeicher.get(key);if(alt&&alt.rows===rows)return alt;
   const L=lsMalen(key,rows);lsSpeicher.delete(key);lsSpeicher.set(key,L);

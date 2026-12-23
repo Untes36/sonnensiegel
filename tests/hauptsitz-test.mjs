@@ -69,7 +69,7 @@ async function rede(page, map, id, vorgabe = []) {
   }
   return true;
 }
-const start = (f, chap = 3) => `(()=>{Object.assign(S.flags,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,stadt:1,benedikt:1,hedda:1,kreisHilfe:1,kdaem:1,nyra:1,ttDone:1,ruf_orden:1,ruf_kreis:2,kontakt_daemmerung:2,${f}});
+const start = (f, chap = 3) => `(()=>{Object.assign(S.flags,{auSkip:1,intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,stadt:1,benedikt:1,hedda:1,kreisHilfe:1,kdaem:1,nyra:1,ttDone:1,ruf_orden:1,ruf_kreis:2,kontakt_daemmerung:2,${f}});
   S.chap=${chap};S.seal=true;S.gold=800;S.items.trank=20;for(const id of ['wolf','cassian','lyra'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=20;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}save();return 1})()`;
 const FQ3 = "fq_o1:3,fq_o2:3,fq_o3:3,fq_k1:3,fq_k2:3,fq_k3:3,fq_d1:3,fq_d2:3,fq_d3:3";
@@ -166,7 +166,7 @@ const alle = {
   // Echter alter Spielstand, schon beigetreten: einmal vor der Klamm, einmal mitten darin
   alt: () => lauf({ name: 'alt', lang: 'de', fem: 1 }, async (page, soll) => {
     const st = fs.readFileSync(path.join(HIER, 'stand-kap3.json'), 'utf8');
-    const lade = b => "(()=>{let o=" + st + ";if(o.state)o=o.state;S=fixState(o);S.fem=1;S.flags.bund='" + b + "';S.flags['titel_" + b + "']=1;S.flags.hexe=S.flags.ch3=1;S.chap=3;S.flags.ruf_kreis=3;S.flags.kontakt_daemmerung=3;for(const k of ['klamm','stein','hoehle','final','endB','route'])delete S.flags[k];mode='walk';S.map='feld';placePlayer(15,8);return 1})()";
+    const lade = b => "(()=>{let o=" + st + ";if(o.state)o=o.state;S=fixState(o);S.fem=1;S.flags.bund='" + b + "';S.flags['titel_" + b + "']=1;S.flags.hexe=S.flags.ch3=S.flags.auSkip=1;S.chap=3;S.flags.ruf_kreis=3;S.flags.kontakt_daemmerung=3;for(const k of ['klamm','stein','hoehle','final','endB','route'])delete S.flags[k];mode='walk';S.map='feld';placePlayer(15,8);return 1})()";
     for (const [b, id, ort] of [['kreis', 'hedda', 'wurzelgrund'], ['daemmerung', 'ignacius', 'glashalle']]) {
       await ev(page, lade(b)); await spiele(page, 'await onStep()'); soll(await F(page, "f.bund==='" + b + "'&&f.hs_" + b + "===1"), b + ': alter Stand nicht eingeladen');
       soll(await rede(page, ort, id, [['Dabei bleiben', 0]]), id + ' fehlt'); soll(await F(page, b === 'kreis' ? 'f.hk===1' : 'f.hd===1'), b + ': Aufgabe fehlt');
