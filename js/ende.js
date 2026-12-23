@@ -141,6 +141,7 @@ async function vorNacht(){
     await Ta('Solange wir es nicht ausgehen lassen.');
   }
   if(has('wolf')){await Nar('Nox legt sich quer vor Kaels Füße, als wolle er {ihn|sie} morgen nicht gehen lassen.');await No('*seufzt tief*','traurig')}
+  await gkNacht(); // Nachklang der Kapitel der Gefährten (gefaehrtenkapitel.js)
   await K('Morgen fragen wir Aurelian, warum. Und dann müssen wir mit der Antwort leben.');
   await Nar('Einer nach dem anderen schläft ein. Kael wacht bis zum Morgengrauen und sieht in die Glut.');
   save();

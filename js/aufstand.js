@@ -791,6 +791,9 @@ Object.assign(ORT_BILD,{
   return alt();
 }}
 
+// Während des Kapitels beginnt am Lagerfeuer kein eigenes Kapitel der Gefährten
+{const alt=gkBereit;gkBereit=function(){return auAktiv()?null:alt()}}
+
 /* ---------- Ziele ---------- */
 function auZiel(){
   const f=S.flags,n=auN(),us=(id,t)=>({map:'unterstadt',id,t}),st=(id,t)=>({map:'stadt',id,t});
