@@ -1,6 +1,6 @@
 /* ---------- Lagerfeuer und andere Feuer auf der Karte ----------
    feuerZeichnen(e,sx,sy) malt jede Figur mit fire:1 (Aufruf in js/start.js).
-   Drei Arten: Lagerfeuer mit Steinring und Holz, Feuerschale (id 'signal'), brennendes Treibgut (id 'ttbrand…').
+   Drei Arten: Lagerfeuer mit Steinring und Holz, Feuerschale (id 'signal', 'domfeuer'), brennendes Treibgut (id 'ttbrand…').
    Die Flamme wird einmal in FEU_N Bildern berechnet und danach nur noch kopiert. */
 const FEU_N=16,FEU_W=20,FEU_H=28;
 const FEU_FARBE=['#a8281a','#e8501c','#ff8a2a','#ffc048','#fff0a8'];
@@ -56,7 +56,7 @@ function feuRing(vorn,schnee){
 function feuerZeichnen(e,sx,sy){
   if(sx<-56||sx>W+56||sy<-44||sy>H+48)return;
   const R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(sx+x,sy+y,w,h)},p=(e.x*7+e.y*13)%FEU_N;
-  const schale=e.id==='signal',wrack=/^ttbrand/.test(e.id),fuss=schale?9:14;
+  const schale=e.id==='signal'||e.id==='domfeuer',wrack=/^ttbrand/.test(e.id),fuss=schale?9:14;
   const bild=feuFlammen()[(Math.floor(now/75)+p)%FEU_N];
   g.save();
   // warmer Schein auf dem Boden, flackert leicht
