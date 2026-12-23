@@ -135,7 +135,7 @@ Object.assign(I18N_D,{
 "Er lebt, Kael. Dein Vater ist Magnus, der Feldherr des Königs.": "He's alive, Kael. Your father is Magnus, the King's Lord Marshal.",
 "Magnus... Aurelian hat mich mein Leben lang belogen.": "Magnus... Aurelian has lied to me my whole life.",
 "Magnus? Der Feldherr des Königs? Er hat ein Siegel getragen... Und wozu braucht ein Siegel eine zweite Weihe?": "Magnus? The King's Lord Marshal? He wore a seal... And why would a seal need a second consecration?",
-"Vorher zeigten die Siegel nur die Toten. Dann sah Magnus die Mondlose. Und danach wollte er, dass jeder Feind wie ein Toter aussieht.": "Before that, the seals showed only the dead. Then Magnus saw the Moonless One. And after that he wanted every enemy to look like one of the dead.",
+"Vorher log nur eine Handvoll Siegel. Alle anderen zeigten die Toten. Dann sah Magnus die Mondlose. Und danach bekam jeder Ritter eines, das lügt.": "Before that, only a handful of seals lied. All the others showed the dead. Then Magnus saw the Moonless One. And after that, every knight was given one that lies.",
 "Erz für dreihundert Siegel. Neu geweiht. Auf Befehl von Magnus, dem Feldherrn. Wovor hat er solche Angst?": "Ore for three hundred seals. Reconsecrated. By order of Magnus, the Lord Marshal. What is he so afraid of?",
 "„Hügelgräber bei Weidenau, Grab sieben: Livia, Gemahlin des Feldherrn Magnus. Ihr Kind Kael wurde dem Orden übergeben. Möge das Licht sie nie wiederfinden.“": "“Barrows near Weidenau, grave seven: Livia, wife of Lord Marshal Magnus. Her child Kael was given to the Order. May the Light never find her again.”",
 "Livia. Die Frau von Magnus. Dann war sie meine Mutter.": "Livia. Magnus's wife. Then she was my mother.",

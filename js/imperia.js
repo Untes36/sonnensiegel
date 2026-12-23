@@ -3,6 +3,7 @@
 /* Lore: Imperia hieß früher Imma und kam aus Kessel. Mit sechzehn war sie Novizin und Lichthüterin ihres Heimatdorfs.
    Aurelian versprach: Wer ein Licht ins Fenster stellt und im Haus bleibt, dem geschieht nichts. Sie trug die Kerzen von Tür zu Tür.
    Die Ritter fanden die Häuser an den Kerzen. In den Listen fehlt sie, weil sie als Kind des Ordens nicht zu den 212 zählte.
+   Ihr Novizensiegel hatte ihr die Erinnerung an die Mutter genommen. Es zersprang in der Hitze von Kessel (David, 24.12.2026).
    Danach bat sie Livia, im Hain für die Toten von Kessel zu singen. Drei Nächte nach Kaels Geburt stand sie wieder unter ihrem Fenster.
    Livia sang noch einmal, und die Toten ließen sie nicht mehr los. Imperia weiß, wer Kael ist, und sagt es nicht.
    Alter: Kessel vor 30 Jahren (16), Livias letzte Nacht vor rund 20 Jahren (26). Seitdem altert sie nicht, bis Livia erlöst ist.
@@ -49,6 +50,7 @@ szNeu({
   ['Imperia','Meine Mutter hat zwei Kerzen genommen. Um mir eine Freude zu machen.','My mother took two candles. To please me.'],
   ['Brann','Meine Schwester hat eine genommen. Mira.','My sister took one. Mira.',ipBrann],
   ['Imperia','Siebte Reihe. Ich weiß. Ich habe sie selbst in das Glas geritzt.','Seventh row. I know. I scratched her into the glass myself.',ipBrann],
+  ['Imperia','Bis zu dieser Nacht wusste ich nicht, dass die Frau mit den zwei Kerzen meine Mutter war. Das Novizensiegel hatte sie mir genommen. In der Hitze ist es zersprungen, und alles war wieder da.','Until that night, I did not know that the woman with the two candles was my mother. The novice seal had taken her from me. In the heat it shattered, and everything came back.'],
   ['Imperia','Am Morgen wollte die Sonne aufgehen, und der Rauch hat sie verschluckt. Es war das Schönste, was ich je gesehen habe. Endlich hat sie nicht mehr auf uns heruntergelächelt.','In the morning the sun tried to rise, and the smoke swallowed it. It was the most beautiful thing I have ever seen. At last it had stopped smiling down on us.']],
  ipMitleid:[['K','Ihr wart fast noch ein Kind. Ihr habt geglaubt, was man Euch gesagt hat.','You were barely more than a child. You believed what you were told.'],
   ['Imperia','Ja. Das ist die Ausrede, die am besten passt. Probiert sie einmal an, {Ritter|Ritterin}. Sie sitzt Euch auch.','Yes. Of all the excuses, that one fits best. Try it on, knight. It suits you, too.']],
