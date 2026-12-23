@@ -81,3 +81,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Waffen und Rüstungen
 
 `node schmiede-test.mjs` zieht jeder Figur jedes Stück an, das sie tragen darf (rund eine Minute): Kampf, Karte und Porträt, dazu Laden, alter Spielstand und ein Kampf in zwei Sprachen. Eine neue Waffe braucht eine Zeichnung in `SW_BILD` oder eine Grundform aus `SW_ART` (js/schmiede.js).
+
+## Musik der Fraktionen
+
+`node fraktionsmusik-test.mjs` (etwa eine halbe Minute) prüft mit einem alten Spielstand, ob in den Hauptsitzen, in Gesprächen und in den Bosskämpfen das richtige Stück läuft und ob die Lautstärke zu den übrigen Stücken passt. `--wav=ordner` speichert Hörproben.
