@@ -111,8 +111,8 @@ function auStell(e,b){
 }
 
 /* ---------- Wer ist wer ---------- */
-function auWer(name){// Name aus say() oder #name:look
-  if(name[0]==='#'){const[id,look]=name.split(':');return LK[look]?{name,keys:[id],lk:LK[look]}:null}
+function auWer(name){// Name aus say() oder #name:look (name darf auch die Kennung einer Kartenfigur sein)
+  if(name[0]==='#'){const[id,look]=name.split(':');return LK[look]?{name,keys:[id,id.slice(1)],lk:LK[look]}:null}
   if(AU_OHNE.has(name)||S.party[0]&&S.party[0].n===name)return null;
   const m=S.party.find(x=>x.n===name),id=m?m.id:BASE[name.toLowerCase()]?name.toLowerCase():name===BASE.wolf.n?'wolf':null,look=AU_LOOK[name]||PORT[name];
   if(!id&&!look)return null;
