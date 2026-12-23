@@ -1475,12 +1475,12 @@ async function tarekWeidenau(){
 }
 // Warum Tarek gerade in Kessel wartet: Hier hat er mit sechzehn sein Siegel zerschlagen und den ersten Namen aufgeschrieben
 async function tarekWarumKessel(){
-  await Nar('Am Rand des Brunnens liegen goldene Splitter, alt und blind geworden. Jemand hat hier vor Jahren ein Siegel zerschlagen.');
+  await Nar(S.seal?'Die Schattenklinge zeigt zum Brunnen. Zwischen den Steinen steckt ein kleiner goldener Splitter. Er stammt von einem Siegel des Ordens, das hier jemand vor Jahren zerschlagen hat.':'Tarek zeigt zum Brunnen. Zwischen den Steinen steckt ein kleiner goldener Splitter. Er stammt von einem Siegel des Ordens, das hier jemand vor Jahren zerschlagen hat.');
   if(S.seal){
     await Nar('Die Schattenklinge spricht weiter. Zwischen all dem Zischen hört Kael zwei Worte ganz klar: „Tarek“. Und „Apfelbaum“.');
     await K('Tarek? Ist das dein Name? Ich kenne keinen Tarek.');
     if(has('brann')){
-      await Br('Er sagt, mit sechzehn war er schon mal hier. Als Knappe. Da hat er sein Siegel abgenommen und die Kreuze gesehen.');
+      await Br('Er sagt, das war sein Siegel. Mit sechzehn war er als Knappe hier. Er hat es abgenommen, die Kreuze gesehen und es zerschlagen.');
       await Br('Seitdem kommt er jedes Jahr wieder und schreibt die Namen auf. Zweihundertzwölf waren es. Einer muss es ja tun, sagt er.');
       await K('Du verstehst dieses Zischen?');
       await Br('Man muss nur zuhören, {Kleiner|Kleine}.');
