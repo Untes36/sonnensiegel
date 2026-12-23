@@ -57,6 +57,10 @@ const lsMuster=ch=>{const D=[];return(x,y)=>{const v=((x>>4)*7+(y>>4)*13)%3;cons
   const zi=['#676579','#6e6c80','#777589','#615f72'].map(lsC),zf=lsC('#4c4a5a');
   lsArt('mauer',9,(x,y)=>{const j=Math.floor(y/8),xx=x+(j&1)*8,i=Math.floor(xx/16);return y-j*8===7||xx-i*16===15?lsC('#7c7a90'):lsHell(lsC('#8f8da3'),.95+.1*lsRnd(i,j,161))},
     {hoch:11,ruhig:1,wand:(x,y,t,h)=>{const j=Math.floor(t/4),xx=x+(j&1)*5,i=Math.floor(xx/10);return t%4===3||xx-i*10===9?zf:lsHell(zi[lsRnd(i,j+(y>>4)*3,162)*4|0],1.08-.25*t/h)},lippe:'#b4b2c6'});
+  // Innenwände der Kathedrale: heller Stein mit goldener Kante
+  const ki=['#d8ceb4','#e2d9c2','#ece5d2','#cfc5ab'].map(lsC),kf=lsC('#b3a888'),kg=lsC('#e0a92c');
+  lsArt('domwand',9,(x,y)=>{const j=Math.floor(y/8),xx=x+(j&1)*8,i=Math.floor(xx/16);return y-j*8===7||xx-i*16===15?lsC('#c9bfa4'):lsHell(lsC('#e4dcc6'),.97+.06*lsRnd(i,j,163))},
+    {hoch:11,ruhig:1,wand:(x,y,t,h)=>{if(t>=h-2)return kg;const j=Math.floor(t/4),xx=x+(j&1)*5,i=Math.floor(xx/10);return t%4===3||xx-i*10===9?kf:lsHell(ki[lsRnd(i,j+(y>>4)*3,164)*4|0],1.04-.25*t/h)},lippe:'#fff6dc'});
 }
 // Welche Kachel steht auf welchem Boden? '' = der Boden kommt von der Umgebung (Baum, Haus, Fels, Marktstand)
 const LS_BODEN={'.':'gras',F:'gras',',':'weg',f:'stein',s:'sand',n:'schnee',Y:'schnee',v:'schneeweg',q:'schlamm',Z:'schlamm',a:'asche',u:'asche',B:'asche',g:'asche',U:'asche',x:'brand','1':'korn',c:'hoehlenboden',ö:'erde',ü:'moos',
@@ -64,7 +68,7 @@ const LS_BODEN={'.':'gras',F:'gras',',':'weg',f:'stein',s:'sand',n:'schnee',Y:'s
 const LS_FLUR=new Set(['gras','stein','sand','schnee','schlamm','asche','hoehlenboden','erde'].map(k=>LS_NR[k]));
 
 // Besonderheiten einzelner Karten: eigene Bodenarten, Zusätze im festen Bild und bewegte Zusätze darüber
-const LS_KARTE={};// {Kachel: Bodenart, nass: [[x, y], …]}
+const LS_KARTE={dom:{C:'domwand'}};// {Kachel: Bodenart, nass: [[x, y], …]}
 const LS_NACH={};// (Leinwand, Bild, Rechteck-Funktion), einmal beim Malen
 const LS_LEBEN={};// (ox, oy), in jedem Bild
 
