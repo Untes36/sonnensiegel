@@ -101,3 +101,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Orte, die sich durch Taten verändern
 
 `node ortswandel-test.mjs` (rund drei Minuten) spielt die sieben Aufgaben in Weidenau, der Möwenbucht und Aurenhall (js/ortswandel.js) mit beiden Entscheidungen, auf Deutsch mit Kael und auf Englisch mit Kaela. Geprüft werden Ankunftsszene, Pfeile, Wege, Nachtbedingung, Belohnungen, neue Sätze, die Tafeln im Abspann und ein alter Spielstand. `--nur=gut-de --wer=w1,a3` beschränkt den Lauf.
+
+## App-Symbole
+
+`node icon-bauen.mjs` zeichnet die vier App-Symbole neu (Kaelas Porträt vor der Siegelsonne), direkt aus der Grafik im Spiel. Nach einer Änderung an Kaelas Porträt einmal ausführen.
