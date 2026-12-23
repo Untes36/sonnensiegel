@@ -462,6 +462,7 @@ async function gkWahl(id,frage,a,b,ruf=1){
   await sz('gkL2b');return alt();
 }}
 async function gkSteg(){
+  if(gkN('lyra')>2)return Nar('Der alte Steg. Die Laterne ist aus, und das Wasser liegt still.');
   if(!isNight()){S.flags.gkLTag=1;return sz('gkLTag')}
   await sz('gkL3');
   if(await battle(['gkecho'],{boss:1,noFlee:1,intro:'Das Echo singt mit fremden Stimmen!'})!=='win')return;
@@ -548,7 +549,7 @@ async function gkGlaeser(){
 /* ---------- Figuren auf den Karten ---------- */
 {const alt=fraktionEnts;fraktionEnts=function(){
   const a=alt();if(!gkZeit())return a;const m=S.map,l=gkLaeuft,n=gkN,p=(id,x,y,o)=>a.push({id,x,y,...o});
-  if(m==='moor'&&l('lyra')&&n('lyra')===2){p('gksteg',19,13,{prop:'gksteg',an:isNight(),talk:gkSteg});if(S.flags.gkAlmut)p('gkalmut',19,13,{look:'almut',shadow:S.seal,talk:gkSteg})}
+  if(m==='moor'&&n('lyra')>=2){p('gksteg',19,13,{prop:'gksteg',an:n('lyra')===2&&isNight(),talk:gkSteg});if(S.flags.gkAlmut)p('gkalmut',19,13,{look:'almut',shadow:S.seal,talk:gkSteg})}
   if(m==='stadt'){
     if(l('brann')&&n('brann')===1)p('gkaushang',17,5,{prop:'gkaushang',talk:gkAushang});
     const s=n('serana');if(s&&(s===GK_FERTIG||l('serana'))){
@@ -656,6 +657,7 @@ wrEN({
  'Vierunddreißig kleine Kreuze im Schnee. Und eines, das ein Stück abseits steht.':'Thirty-four small crosses in the snow. And one that stands a little apart.',
  'Lyra: Frag Mutter Oda im Kloster Morgenstein nach dem Zettel.':'Lyra: Ask Mother Oda at Morgenstein Monastery about the note.',
  'Lyra: Geh zum alten Steg im Osten des Irrmoors.':'Lyra: Go to the old jetty in the east of the Misty Bog.',
+ 'Der alte Steg. Die Laterne ist aus, und das Wasser liegt still.':'The old jetty. The lantern is out, and the water lies still.',
  'Lyra: Komm nachts zum alten Steg im Irrmoor. Am Lagerfeuer kannst du warten.':'Lyra: Return to the old jetty in the Misty Bog at night. You can wait at the campfire.',
  'Lyra: Kehr zu Mutter Oda im Kloster zurück.':'Lyra: Return to Mother Oda at the monastery.',
  'Brann: Such in Aurenhall nach einem Hinweis auf den Schützen.':'Brann: Look for a clue about the shooter in Aurenhall.',
