@@ -29,7 +29,7 @@ const server = http.createServer((q, r) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const URL_ = `http://127.0.0.1:${server.address().port}/`;
 
-/* Kämpfe: lv = übliche Stufe an dieser Stelle; g = Gruppe; r = Weg ohne Siegel; kette = mehrere Kämpfe ohne Pause */
+/* Kämpfe: lv = übliche Stufe an dieser Stelle; g = Gruppe; r = Weg ohne Siegel; kette = mehrere Kämpfe hintereinander; rast = dazwischen voll heilen */
 const A = ['kael', 'lyra', 'brann', 'wolf'], C3 = ['kael', 'ivette', 'brann', 'wolf'], C3C = ['kael', 'cassian', 'brann', 'wolf'], R = ['kael', 'lyra', 'morla', 'wolf'];
 const F = [
   { k: 'kraehenkoenigin', map: 'wacht', ch: 1, lv: 4, g: A }, { k: 'jost', map: 'feld', ch: 1, lv: 4, g: A, en: ['bandit', 'jost', 'banditin'] },
@@ -54,7 +54,7 @@ const F = [
   { k: 'zu-zweit', map: 'feld', ch: 4, lv: 15, g: ['kael', 'lyra'], r: 1, en: ['ritter', 'inquis'] }, { k: 'tarek-allein-2', map: 'tt_bucht', ch: 3, lv: 12, g: ['tarek'], en: ['ritter', 'ritter'] }, { k: 'tarek-allein-3', map: 'tt_pass', ch: 3, lv: 12, g: ['tarek'], en: ['ritter', 'ritter', 'ritter'] },
   { k: 'tarek-allein-schatten', map: 'tt_moor', ch: 3, lv: 12, g: ['tarek'], en: ['schatten', 'schatten'] },
   { k: 'arena-silber', map: 'stadt', ch: 3, lv: 18, g: C3, esc: 1.5, alv: 20, kette: [['schrat', 'spinne', 'spinne'], ['krabbe', 'krabbe', 'harpyie'], ['wyrm', 'skelett', 'skelett'], ['steinwaechter']] },
-  { k: 'finale-kette', map: 'dom', ch: 4, lv: 19, g: R, r: 1, kette: [['aurelian'], ['magnus', 'wolfsritter', 'kriegswolf'], ['mondlose']] },
+  { k: 'finale-kette', map: 'dom', ch: 4, lv: 19, g: R, r: 1, rast: 1, kette: [['aurelian'], ['magnus', 'wolfsritter', 'kriegswolf'], ['mondlose']] },
 ].filter(f => !NUR || NUR.some(n => f.k === n || n.endsWith('*') && f.k.startsWith(n.slice(0, -1))));
 
 const SIM = `
@@ -115,9 +115,9 @@ window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Erro
     S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;if('${BUND}'&&f.ch>=3)S.flags.bund='${BUND}';
     const lv=Math.max(1,f.lv+off),ch=Math.max(1,off<0?f.ch-1:f.ch);S.party=f.g.map((id,j)=>{const m=mkMember(id,Math.max(1,lv-(j?j%2:0)));__ruest(m,ch);const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m});
     S.items={trank:3+f.ch,aether:1+(f.ch>2?1:0),feder:f.ch>1?2:1};
-    const kette=f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;
+    const kette=f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;o.lauf=0;
     chooseCmd=async m=>art==='klug'?__klug(m):auto(m);
-    for(const ids of kette){let r=0;const q=roundEnd;let tiefst=1;
+    for(const ids of kette){if(f.rast&&o.lauf)for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}o.lauf=1;let r=0;const q=roundEnd;let tiefst=1;
       roundEnd=async()=>{r++;tiefst=Math.min(tiefst,B.pa.reduce((a,m)=>a+m.hp/m.st.mhp,0)/B.pa.length);if(r>=70)return'lose';return q()};
       const ps=planStart,pb=planBruch;planStart=(...a)=>{o.gross++;return ps(...a)};planBruch=(...a)=>{o.br++;return pb(...a)};
       const fs=fSchaden;fSchaden=(e,f,m)=>{const x=fs(e,f,m);if(f.gross&&!m.guard){const w=x.d/m.st.mhp;wucht+=w;wn++;wmax=Math.max(wmax,w)}return x};const eb=endBattleUI;endBattleUI=()=>{if(B){o.ko+=B.pa.filter(m=>m.hp<=1).length;window.__ende=B.pa.reduce((a,m)=>a+m.hp/stats(m).mhp,0)/B.pa.length}return eb()};
