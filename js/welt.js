@@ -622,8 +622,7 @@ function ents0(){
       {id:'ru1',x:12,y:13,rune:1,lit:!!f.runes||(f.rseq||'').includes('a'),talk:()=>touchRune('a')},
       {id:'ru2',x:9,y:15,rune:1,lit:!!f.runes||(f.rseq||'').includes('b'),talk:()=>touchRune('b')},
       {id:'ru3',x:7,y:4,rune:1,lit:!!f.runes||(f.rseq||'').includes('c'),talk:()=>touchRune('c')},
-      !f.stein&&{id:'tafel',x:19,y:19,sign:1,stone:1,talk:()=>Nar('Eine verwitterte Steintafel: „Wasser weckt den Stein. Holz gibt ihm Kraft. Feuer öffnet ihm die Augen.“')},
-      (S.ng>0)&&!f.drache&&{id:'drache',x:31,y:4,look:'urdrache',talk:bossDrache}].filter(Boolean);
+      !f.stein&&{id:'tafel',x:19,y:19,sign:1,stone:1,talk:()=>Nar('Eine verwitterte Steintafel: „Wasser weckt den Stein. Holz gibt ihm Kraft. Feuer öffnet ihm die Augen.“')}].filter(Boolean);
     case 'hoehle':return[
       !f.endB&&{id:'feuer',x:7,y:4,fire:1,talk:campfire},
       (f.ch3&&!f.route)&&{id:'lyra',x:11,y:13,lk:lookOf(S.lyraM||mkMember('lyra')),talk:f.endB?talkLyraEnd:null},

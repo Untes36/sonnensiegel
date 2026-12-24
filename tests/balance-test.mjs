@@ -51,6 +51,10 @@ const F = [
   { k: 'wulfhart', map: 'feld', ch: 4, lv: 17, g: R, r: 1 }, { k: 'aurelian', map: 'dom', ch: 4, lv: 19, g: R, r: 1 },
   { k: 'magnus', map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['magnus', 'wolfsritter', 'kriegswolf'] }, { k: 'mondlose', map: 'dom', ch: 4, lv: 20, g: R, r: 1 },
   { k: 'sternkoloss', map: 'turm', tf: 5, ch: 4, lv: 16, g: R, r: 1 }, { k: 'sturmkoenigin', map: 'turm', tf: 10, ch: 4, lv: 22, g: R, r: 1 }, { k: 'urdrache', map: 'klamm', ch: 4, lv: 25, g: R, r: 1 },
+  // Wächter als Gegner; ruf-…: derselbe Kampf, aber ein Wächter kommt in Runde 1 zu Hilfe
+  { k: 'wvesper', map: 'kessel', ch: 2, lv: 10, g: A }, { k: 'wilvar', map: 'stadt', ch: 2, lv: 10, g: A }, { k: 'wlinnar', map: 'wald', ch: 3, lv: 13, g: C3 }, { k: 'wmarun', map: 'bucht', ch: 3, lv: 13, g: C3 },
+  { k: 'wodrun', map: 'klamm', ch: 4, lv: 17, g: R, r: 1 }, { k: 'wysmera', map: 'wald', ch: 3, lv: 25, g: C3 },
+  ...['vesper', 'ilvar', 'linnar', 'marun', 'vharn', 'aelis', 'odrun', 'ysmera'].map(id => ({ k: 'ruf-' + id, map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['aurelian'], ruf: id })),
   // Gruppen und normale Kämpfe
   { k: 'w-feld', map: 'feld', ch: 1, lv: 2, g: A, enc: 1 }, { k: 'w-wacht', map: 'wacht', ch: 1, lv: 3, g: A, enc: 1 }, { k: 'w-kessel', map: 'kessel', ch: 2, lv: 6, g: A, enc: 1 },
   { k: 'w-bucht', map: 'bucht', ch: 2, lv: 7, g: A, enc: 1 }, { k: 'w-pass', map: 'pass', ch: 2, lv: 8, g: A, enc: 1 }, { k: 'w-moor', map: 'moor', ch: 2, lv: 8, g: A, enc: 1 }, { k: 'w-kerker', map: 'kerker', ch: 2, lv: 9, g: A, enc: 1 }, { k: 'w-wald', map: 'wald', ch: 2, lv: 9, g: A, enc: 1 },
@@ -70,6 +74,7 @@ sleep=leer;anim=leer;bmsg=leer;swirl=leer;fadeTo=leer;bossIntro=leer;winBattle=l
 meleeP=async(u,t,hit)=>{await hit()};castP=leer;uncastP=leer;castE=leer;realTalk=leer;firstFightTalk=leer;singLied=()=>0;
 for(const f of ['eff','burst','shake','zoom','fx','sfx','music','updPanel','note','quiet','healFx','knock','achCheck','spdBtn','toast','save','buzzL'])try{eval(f+'=()=>{}')}catch(e){}
 try{rnd}catch(e){}
+waCut=leer;
 S=newState();S.flags.planTipp=1;S.flags.fb=1;
 // Ausrüstung, die man bis hierhin kaufen kann; kn: ein Kapitel hinterher
 window.__ruest=(m,ch)=>{const best=(s,f)=>{let b=null;for(const k in EQ){const q=EQ[k];if(q.s!==s||!q.p||!q.who.includes(m.id)||(q.ch||1)>ch||q.p>[0,130,270,430,620][ch])continue;if(!b||f(q)>f(EQ[b]))b=k}return b};
@@ -118,11 +123,11 @@ window.__klug=m=>{const it=S.items,ks=skillsOf(m),kann=k=>ks.includes(k)&&m.mp>=
   return besteTat(m,null,boss).c};
 window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Error('keine Zufallskämpfe: '+f.map);const o={n,win:0,rd:0,hp:0,ko:0,min:0,gross:0,br:0,mg:0,fehler:0,wo:0};const auto=autoCmd;let wucht=0,wn=0,wmax=0;
   for(let i=0;i<n;i++){
-    S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;if('${BUND}'&&f.ch>=3)S.flags.bund='${BUND}';
+    S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;if(f.ruf)Object.assign(S.flags,{wmLied:1,['wa_'+f.ruf]:1,['wn_'+f.ruf]:1});if('${BUND}'&&f.ch>=3)S.flags.bund='${BUND}';
     const lv=Math.max(1,f.lv+off),ch=Math.max(1,off<0?f.ch-1:f.ch);S.party=f.g.map((id,j)=>{const m=mkMember(id,Math.max(1,lv-(j?j%2:0)));__ruest(m,ch);const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m});
     S.items={trank:3+f.ch,aether:1+(f.ch>2?1:0),feder:f.ch>1?2:1};
     const kette=f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;o.lauf=0;
-    chooseCmd=async m=>art==='klug'?__klug(m):auto(m);
+    chooseCmd=async m=>m.wm?auto(m):f.ruf&&waRufbar(m)?{type:'ruf',id:f.ruf}:art==='klug'?__klug(m):auto(m);
     for(const ids of kette){if(f.rast&&o.lauf)for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}o.lauf=1;let r=0;const q=roundEnd;let tiefst=1;
       roundEnd=async()=>{r++;tiefst=Math.min(tiefst,B.pa.reduce((a,m)=>a+m.hp/m.st.mhp,0)/B.pa.length);if(r>=70)return'lose';return q()};
       const ps=planStart,pb=planBruch;planStart=(...a)=>{o.gross++;return ps(...a)};planBruch=(...a)=>{o.br++;return pb(...a)};

@@ -710,7 +710,7 @@ async function battle(ids,o={}){
   const cnt={};en.forEach(e=>cnt[e.id]=(cnt[e.id]||0)+1);const seen={};
   en.forEach(e=>{if(cnt[e.id]>1){seen[e.id]=(seen[e.id]||0)+1;e.suf=' '+'ABCD'[seen[e.id]-1]}});
   for(const e of en)bes(e.id).s=1;
-  B={night:isNight()&&OUTDOOR.has(S.map)||auNacht()&&US_KARTEN.has(S.map),en,pa:S.party.slice(0,FIGHTERS),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,noFlee:!!o.noFlee,bg:BBG[MAPS[S.map].bg||'feld']};
+  B={night:isNight()&&OUTDOOR.has(S.map)||auNacht()&&US_KARTEN.has(S.map),en,pa:S.party.slice(0,FIGHTERS),fx:[],eff:[],parts:[],orb:null,hl:null,hlp:-1,act:-1,stepI:-1,boss:!!o.boss,noFlee:!!o.noFlee,noWa:!!o.noWa,ort:o.ort,bg:BBG[o.ort||MAPS[S.map].bg||'feld']||BBG.hoehle};
   for(const m of B.pa){m.st=stats(m);m.guard=0}
   const pan=el('bp','<div class="bx"></div><div class="bx"></div>');B.enEl=pan.children[0];B.paEl=pan.children[1];
   B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';spdBtn();

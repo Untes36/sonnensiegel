@@ -55,7 +55,7 @@ const WA_IDS=Object.keys(WA);
 // Der Löwe an der Kette hat für Kael keinen Namen
 const waKette=id=>id==='ilvar'&&S.flags.wa_ilvar===4;
 const waName=id=>waKette(id)?'Sonnenlöwe':WA[id].n[0];
-const waLook=id=>waKette(id)?LK.ilvarkette:LK[id];
+const waLook=id=>waKette(id)&&!S.seal?LK.ilvarkette:LK[id];
 
 /* ---------- Werte ---------- */
 const WA_LP=.85,WA_KRAFT=[1.3,.24],WA_ABWEHR=1.15,WA_SCHWACH=.75;
