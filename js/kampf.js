@@ -14,7 +14,7 @@ function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')ret
 // Bosse zäher und stärker, je Schwierigkeit [LP, Angriff und Magie] (David: Bosse waren auf Normal zu leicht).
 // Leicht: nur mehr LP, damit ein Boss seine Angriffe überhaupt zeigen kann. Gemessen mit tests/balance-test.mjs.
 const HUMAN_BOSS_S=1.5;// Menschen als Bosse nicht riesig (David)
-// Seit v137 liegt jeder Grad eine Stufe höher: Leicht ist das frühere Normal, Normal das frühere Schwer (David).
+// Seit v138 liegt jeder Grad eine Stufe höher: Leicht ist das frühere Normal, Normal das frühere Schwer (David).
 const BOSS_GRAD=[[1.7,1.25],[1.8,1.4],[1.95,1.65],[2.3,1.85]];
 // Gewöhnliche Gegner bekommen auf Schwer und Alptraum einen eigenen Aufschlag: Sie fielen sonst in ein bis zwei Runden
 const MOB_GRAD=[[1,1],[1,1],[1.2,1.1],[1.45,1.3]];
