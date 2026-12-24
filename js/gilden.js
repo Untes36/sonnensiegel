@@ -8,7 +8,7 @@
      ge_t<n>  Torfstellen, ge_h<n> Helme, ge_s6/ge_s7 Schritte in Mission 6 und 7
      ge_ludo  1 gemeldet, 2 Medizin bezahlt, 3 geschwiegen; ge_ludoX Kael hat Theklas Antwort darauf gehört
      gMeister Gilde, in der Kael Meister ist (nur eine je Durchgang)
-     rs_<id>  Stufe der persönlichen Rüstung, vier_<id> das eine Stück auf +4 (gildenruestung.js, smithMenu)
+     rs_<id>  Stufe der persönlichen Rüstung, vier_<id> das eine Meisterstück (Waffe +4, Rüstung +5) (gildenruestung.js, smithMenu)
    Gildenmissionen geben keine Risse, darum verschieben sie kein Ende. */
 
 /* ---------- Ränge ---------- */
@@ -22,9 +22,9 @@ function geRang(g){
   if(geMeister()===g)return 5;const zu=n=>geFl()[p+'_m'+n]===3;
   return[5,6,7].every(zu)?4:[2,3,4].every(zu)?3:zu(1)?2:1}
 const gOffen=()=>{const f=geFl();return !!(S&&f.hirte&&!S.tt&&!S.rb&&!S.auR&&!f.endA&&!f.lichtWeg&&!(f.endB&&!f.route)&&!auAktiv())};
-// Schmiede: ab Geselle 15 Prozent Nachlass, ab Altgeselle ein Stück je Held auf +4 (smithMenu in story.js)
+// Schmiede: ab Geselle 15 Prozent Nachlass, ab Altgeselle ein Stück je Held eine Stufe weiter, Waffe +4, Rüstung +5 (smithMenu in story.js, Schmelzstahl in schmelze.js)
 const GE_VIER={g:600,m:{schuppe:3,splitter:3}};
-const upMax=(m,id)=>geRang('esse')>=4&&(!geFl()['vier_'+m.id]||geFl()['vier_'+m.id]===id)?4:3;
+const upMax=(m,id)=>(geRang('esse')>=4&&(!geFl()['vier_'+m.id]||geFl()['vier_'+m.id]===id)?1:0)+upBasis(EQ[id]&&EQ[id].s);
 const upRezept=(k,u)=>{const r=u>=3?GE_VIER:RECIPE[k][u];return geRang('esse')>=3?{...r,g:Math.round(r.g*.085)*10}:r};
 
 /* ---------- Leute ---------- */
@@ -298,13 +298,13 @@ Object.assign(I18N_D,{
  'Mission angenommen':'Mission accepted','Mission erfüllt':'Mission complete','Neuer Rang':'New rank',
  'Schlag zu, wenn das Eisen hell ist!':'Strike when the iron is bright!','Guter Schlag':'Good strike','Zu früh oder zu spät':'Too early or too late',
  'Gildenbuch der Essegilde':'Book of the Forge Guild','Essegilde':'Forge Guild','Rang':'Rank','Missionen':'Missions','Vorteile':'Benefits','läuft':'in progress','zurück zu Thekla':'back to Thekla','erledigt':'done',
- 'Leitsatz: Jedes Stück trägt ein Zeichen.':'Motto: Every piece bears a mark.','Ab Geselle: persönliche Rüstungen, Gluttracht, 15 Prozent weniger Schmiedekosten.':'From Journeyman: personal armor, ember garb, 15 percent off smithing.','Ab Altgeselle: vollendete Rüstungen mit Wirkung, ein Stück je Held auf +4.':'From Senior Journeyman: finished armor with effects, one piece per hero to +4.','Als Meister: Ansgars Hammer, Namen in den Rüstungen, goldener Saum.':'As a master: Ansgar’s Hammer, names in the armor, a golden hem.',
+ 'Leitsatz: Jedes Stück trägt ein Zeichen.':'Motto: Every piece bears a mark.','Ab Geselle: persönliche Rüstungen, Gluttracht, 15 Prozent weniger Schmiedekosten.':'From Journeyman: personal armor, ember garb, 15 percent off smithing.','Ab Altgeselle: vollendete Rüstungen mit Wirkung, ein Meisterstück je Held: Waffe +4 oder Rüstung +5.':'From Senior Journeyman: finished armor with effects, one masterpiece per hero: weapon +4 or armor +5.','Als Meister: Ansgars Hammer, Namen in den Rüstungen, goldener Saum.':'As a master: Ansgar’s Hammer, names in the armor, a golden hem.',
  'Fünf Ränge, acht Missionen. Meister wird man nur in einer Gilde.':'Five ranks, eight missions. You can only become a master in one guild.',
  'Ein langer Arbeitstag.':'A long day’s work.'});
 wrEN({'{Anwärter|Anwärterin}':'Applicant','{Geselle|Gesellin}':'Journeyman','{Altgeselle|Altgesellin}':'Senior Journeyman','{Meister|Meisterin}':'Master'});
 I18N_D.Lehrling='Apprentice';for(const[de,en]of[['Geselle','Journeyman'],['Gesellin','Journeyman'],['Altgeselle','Senior Journeyman'],['Altgesellin','Senior Journeyman'],['Meister','Master'],['Meisterin','Master'],['Anwärter','Applicant'],['Anwärterin','Applicant']])I18N_D[de]??=en;
 wrEN({'{Meister|Meisterin} der Essegilde werden? Das geht in diesem Durchgang nur bei einer Gilde.':'Become a master of the Forge Guild? You can only do this in one guild per playthrough.'});
-fRegel('{0} trägt schon ein Stück auf +4. Mehr gibt der Ofen nicht her.','{0} already has one piece at +4. The furnace won’t give more than that.');
+fRegel('{0} trägt schon ein Meisterstück. Mehr gibt der Ofen nicht her.','{0} already has a masterpiece. The furnace won’t give more than that.');
 fRegel('Neuer Rang: {0}','New rank: {0}');fRegel('Mission: „{0}“','Mission: “{0}”');fRegel('Geschafft: „{0}“. {1} Gold.','Complete: “{0}”. {1} gold.');
 
 /* ---------- Missionen ---------- */
@@ -371,14 +371,14 @@ async function talkThekla(){
   if(geRang('esse')===4&&!geLaeuft()&&!f.ge_warte&&!geMeister()){f.ge_warte=1;await sz('ge8warte')}
   const r=geRang('esse');
   while(true){
-    const o=[r>=3&&['Persönliche Rüstung schmieden',rsSchmieden],r>=3&&['Gluttracht kaufen',gtKaufen],['Ausrüstung verbessern',()=>smithMenu('Thekla')],['Waren ansehen',()=>shop('Thekla','Jedes Stück trägt ein Zeichen. Meins könnt Ihr nachprüfen.',{cats:[0,1],wide:1})],['Nichts']].filter(Boolean);
+    const o=[r>=3&&['Persönliche Rüstung schmieden',rsSchmieden],r>=3&&['Gluttracht kaufen',gtKaufen],['Ausrüstung verbessern',()=>smithMenu('Thekla')],['Alte Rüstungen einschmelzen',()=>schmelzMenu('Thekla')],['Waren ansehen',()=>shop('Thekla','Jedes Stück trägt ein Zeichen. Meins könnt Ihr nachprüfen.',{cats:[0,1],wide:1})],['Nichts']].filter(Boolean);
     const i=await ask('Was braucht Ihr?',o.map(x=>x[0]),'Thekla');if(i<0||!o[i][1])return;await o[i][1]()}
 }
 I18N_D['Jedes Stück trägt ein Zeichen. Meins könnt Ihr nachprüfen.']='Every piece bears a mark. You’re welcome to check mine.';
 async function geEsseBuch(){
   if(!S.flags.ge_ein)return Nar('Das Gildenbuch. Wer mitmachen will, spricht zuerst mit Thekla.');
   const r=geRang('esse'),L=GE_ESSE.map((m,n)=>{if(!m)return'';const z=geM(n);if(!z&&n>1&&geM(n-1)!==3)return'';return`<p>${z===3?'✓':z?'✱':'○'} <span>${esc(m.t)}</span>${z===1?' · <span>läuft</span>':z===2?' · <span>zurück zu Thekla</span>':''}</p>`}).join('');
-  await info(`<h3>Gildenbuch der Essegilde</h3><p>Leitsatz: Jedes Stück trägt ein Zeichen.</p><p><span>Rang</span> ${r}/5 · <span>${esc(gT(GE_RANG[r][0]))}</span></p><h3>Missionen</h3>${L}<h3>Vorteile</h3><p>${r>=3?'✓':'○'} <span>Ab Geselle: persönliche Rüstungen, Gluttracht, 15 Prozent weniger Schmiedekosten.</span></p><p>${r>=4?'✓':'○'} <span>Ab Altgeselle: vollendete Rüstungen mit Wirkung, ein Stück je Held auf +4.</span></p><p>${r>=5?'✓':'○'} <span>Als Meister: Ansgars Hammer, Namen in den Rüstungen, goldener Saum.</span></p>`)}
+  await info(`<h3>Gildenbuch der Essegilde</h3><p>Leitsatz: Jedes Stück trägt ein Zeichen.</p><p><span>Rang</span> ${r}/5 · <span>${esc(gT(GE_RANG[r][0]))}</span></p><h3>Missionen</h3>${L}<h3>Vorteile</h3><p>${r>=3?'✓':'○'} <span>Ab Geselle: persönliche Rüstungen, Gluttracht, 15 Prozent weniger Schmiedekosten.</span></p><p>${r>=4?'✓':'○'} <span>Ab Altgeselle: vollendete Rüstungen mit Wirkung, ein Meisterstück je Held: Waffe +4 oder Rüstung +5.</span></p><p>${r>=5?'✓':'○'} <span>Als Meister: Ansgars Hammer, Namen in den Rüstungen, goldener Saum.</span></p>`)}
 I18N_D['Das Gildenbuch. Wer mitmachen will, spricht zuerst mit Thekla.']='The guild book. If you want to join, talk to Thekla first.';
 
 /* ---------- Schauplätze ---------- */
@@ -417,8 +417,8 @@ async function geTuer(){
   await go('gildenhof',12,13);S.dir=0;if(!f.ge_hof){f.ge_hof=1;await sz('geHof');save()}}
 async function geJette(){
   const f=S.flags;if(!f.ge_jette){f.ge_jette=1;await sz('geJette')}
-  const r=await ask('Klingen, Rüstungen und Verbesserungen. Schnell, der Stahl wird kalt.',['Waren ansehen','Ausrüstung verbessern','Nichts'],'Jette');
-  if(r===0)await shop('Jette','Thekla schmiedet, ich verkaufe. So rum ist es besser für alle.',{cats:[0,1],wide:1});if(r===1)await smithMenu('Jette')}
+  const r=await ask('Klingen, Rüstungen und Verbesserungen. Schnell, der Stahl wird kalt.',['Waren ansehen','Ausrüstung verbessern','Alte Rüstungen einschmelzen','Nichts'],'Jette');
+  if(r===0)await shop('Jette','Thekla schmiedet, ich verkaufe. So rum ist es besser für alle.',{cats:[0,1],wide:1});if(r===1)await smithMenu('Jette');if(r===2)await schmelzMenu('Jette')}
 BR.gildenhof={schmiedin:{...BR.stadt.schmiedin,w:'Thekla'}};
 
 /* ---------- Auf den Karten ---------- */

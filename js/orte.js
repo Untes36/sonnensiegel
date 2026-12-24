@@ -8,7 +8,9 @@ const ORT_FREI={
   dorf:f=>f.hirte&&(f.bericht||f.gift1||S.chap>=3||f.route),feld:f=>f.hirte&&(f.bericht||f.gift1||S.chap>=3||f.route),
   bucht:f=>f.hauke,pass:f=>f.gunnar,moor:f=>f.bertold,wald:f=>f.hexe,garten:f=>f.hexe&&f.kreisVerrat,
   klamm:f=>f.stein,mine:f=>f.minenwyrm,wacht:f=>f.wk&&f.hirte};
-const besiedelt=m=>!!(S&&S.flags&&S.flags['bes_'+m]);
+// Orte, an denen immer Leute sind (Taverne, Kloster), stehen in ORT_IMMER
+const ORT_IMMER=new Set();
+const besiedelt=m=>!!(S&&S.flags&&(S.flags['bes_'+m]||ORT_IMMER.has(m)));
 function besiedeln(m){if(S&&ORT_FREI[m]&&!S.flags['bes_'+m]&&ORT_FREI[m](S.flags))S.flags['bes_'+m]=1}
 {const alt=go;go=async function(map,x,y){besiedeln(map);return alt(map,x,y)}}
 const ortStufe=()=>S.flags.route?4:S.chap>=3?3:2;
@@ -179,11 +181,14 @@ const HOF=[
   {id:'hofw3',x:7,y:25,look:'wolfsritter',n:['Wolfsritter',''],t:{3:[['Waffen bleiben in der Scheide. Mein Wolf wartet draußen, aber er hört gut.','Keep your weapons sheathed. My wolf is waiting outside, but he has good ears.']]}}
 ];
 Object.assign(I18N_D,{'Schloss von Aurenhall':'Aurenhall Castle'});
-for(const l of[...Object.values(SIEDLER),HOF])for(const s of l){if(s.n[1])I18N_D[s.n[0]]=s.n[1];if(!PORT[s.n[0]])PORT[s.n[0]]=s.look;for(const k in s.t)for(const[de,en]of s.t[k])I18N_D[de]=en}
+function siedlerAnmelden(l){for(const s of l){if(s.n[1])I18N_D[s.n[0]]=s.n[1];if(!PORT[s.n[0]]&&s.look)PORT[s.n[0]]=s.look;for(const k in s.t)for(const[de,en]of s.t[k])I18N_D[de]=en}}
+for(const l of[...Object.values(SIEDLER),HOF])siedlerAnmelden(l);
 
 const ortDran={};
 function siedlerText(s){const st=ortStufe();return s.t[st]||s.t[3]||s.t[2]||s.t[4]}
-async function siedlerReden(s){const t=siedlerText(s),k=s.id+ortStufe(),i=ortDran[k]||0;ortDran[k]=i+1;await say(s.n[0],t[i%t.length][0])}
+async function siedlerReden(s){const t=siedlerText(s),k=s.id+ortStufe(),i=ortDran[k]||0;ortDran[k]=i+1;const z=t[i%t.length][0];
+  // sch: Flüchtlinge, die Kael durch das Siegel nur als Schatten sieht und hört
+  if(s.sch&&S.seal)return say(LK[s.look].child?'Schattenkind':'Schatten',garble(z,GP()));await say(s.n[0],z)}
 
 /* ---------- Herumlaufen: ein Feld weiter, kurz stehen bleiben, wieder zurück ---------- */
 const GANG={};
@@ -256,7 +261,7 @@ function ortEnts(){
   if(m==='grab'){for(const[x,y,z,t]of GRAEBER)a.push({id:'grab'+z,x,y,prop:'grabstein',z,talk:()=>Nar(t)});
     a.push({id:'g7boden',x:13,y:11,prop:'g7boden',flach:1,talk:grabSieben},{id:'g7kranz',x:15,y:9,prop:'kranz',talk:()=>Nar('Ein Kranz aus Mondblumen. Frisch. Jemand kommt noch immer hierher.')},{id:'g7l1',x:11,y:10,prop:'grablicht',talk:grabSieben})}
   if(bes&&DEKO[m])dekoEnts(DEKO[m],a);
-  for(const s of ortLeute())a.push({id:s.id,...gangEnt(s),look:s.look,talk:()=>siedlerReden(s)});
+  for(const s of ortLeute())a.push({id:s.id,...gangEnt(s),...(s.prop?{prop:s.prop}:{look:s.look}),...(s.sch?{shadow:!!S.seal}:{}),talk:()=>siedlerReden(s)});
   return a;
 }
 {const alt=mutterEnts;mutterEnts=function(){const a=alt();for(const e of a)if(e.id==='livgrab'){delete e.spot;e.prop='g7stein';e.talk=grabSieben}return a}}

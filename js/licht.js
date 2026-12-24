@@ -42,6 +42,7 @@ const LI_ORT={
   unterstadt:{...LI_WARM,t:['#ffe6c8','#b0a2b8'],s:[.6,.38,.3,'#1c1420'],strahl:['255,214,160',.24,4],sonne:['255,180,110',.16]},
   korn:{art:'innen',t:['#fff0cc','#d0b8a0'],kante:['255,222,140',.7],strahl:['255,232,160',.5,6]},
   kornkeller:{art:'innen',t:['#ffffff','#e0d8dc'],kante:['255,190,110',.5]},
+  taverne:{art:'innen',t:['#ffe8c4','#c8a890'],kante:['255,196,110',.7],radius:[84,'255,190,110',.4]},
   gildenhof:{...LI_WARM,t:['#ffeed0','#c8bcd8'],s:[.64,.4,.32,'#1c1628'],sonne:['255,190,110',.24]},
   versteck:{art:'innen',t:['#ffeacc','#b8a8c8'],kante:['255,190,110',.55]},
   schreib:{art:'innen',t:['#d8d8ff','#8c88b8'],kante:['160,180,255',.5]},
@@ -50,9 +51,9 @@ const liOrt=k=>LI_ORT[k]||LI_ORT[k.replace(/^(tt|gs)_/,'')]||LI_WARM;
 // Leuchtende Dinge: [Radius, Farbe, Mitte x, Mitte y, Stärke]
 const LI_FEUER='255,150,60',LI_DING={leuchter:[34,'255,196,100',8,-8,.6],kamin:[58,LI_FEUER,16,8,.8],grablicht:[26,'140,214,255',8,8,.6],laternefuss:[34,'255,200,90',8,9,.7],mondkerze:[30,'190,170,255',8,4,.6],leuchtpilz:[32,'110,255,200',8,6,.6],
   kristall:[32,'160,110,255',8,4,.6],kochkessel:[40,LI_FEUER,8,10,.7],erstewurzel:[70,'150,255,170',32,-14,.6],mondfenster:[84,'190,170,255',48,16,.55],glasaltar:[44,'190,140,255',16,0,.65],sonnenlicht:[34,'255,220,120',8,2,.6],
-  kerzenfenster:[46,'255,190,100',16,4,.7],barrikade:[46,LI_FEUER,2,-14,.6],suedtor:[46,LI_FEUER,8,-6,.6],schreibtisch:[34,'255,196,100',20,-2,.5],esse:[60,LI_FEUER,16,4,.85],owstein:[22,'255,226,130',8,4,.5],gswerktisch:[40,'255,196,100',24,-4,.6]};
+  kerzenfenster:[46,'255,190,100',16,4,.7],barrikade:[46,LI_FEUER,2,-14,.6],suedtor:[46,LI_FEUER,8,-6,.6],schreibtisch:[34,'255,196,100',20,-2,.5],esse:[60,LI_FEUER,16,4,.85],tvtisch:[36,'255,196,100',16,-2,.55],tvtheke:[60,'255,196,110',62,-8,.45],tvschild:[24,'255,200,100',8,-4,.4],owstein:[22,'255,226,130',8,4,.5],gswerktisch:[40,'255,196,100',24,-4,.6]};
 // Liegt flach, hängt an der Wand oder ist zu groß: wirft keinen Schatten
-const LI_FLACH=new Set(['slpfeil','gsluke','gsding','gsschloesser','geschild','getuer','helmwand','geketten','gildentafel','g7boden','asche','steinkreis','beet','glastreppe','kellerluke','treppeauf','gitterrost','mauerloch','eisspur','owwurzeln','owplanke','owkutter','gkkahn','kgkahn','schloss','mondfenster','kerzenfenster','sonnenlicht','namenswand','tafel','suedtor','speichertor','wurzeltor','glasgitter','muehle','kamin','laternefuss','kranz','gksteg','nachtlager','barrikade','owbretter']);
+const LI_FLACH=new Set(['slpfeil','gsluke','gsding','gsschloesser','geschild','getuer','helmwand','geketten','gildentafel','g7boden','asche','steinkreis','beet','glastreppe','kellerluke','treppeauf','gitterrost','mauerloch','eisspur','owwurzeln','owplanke','owkutter','gkkahn','kgkahn','schloss','mondfenster','kerzenfenster','sonnenlicht','namenswand','tafel','suedtor','speichertor','wurzeltor','glasgitter','muehle','kamin','laternefuss','kranz','gksteg','nachtlager','tvregal','tvpodest','tvschild','tvtheke','tvleer','barrikade','owbretter']);
 
 /* ---------- Umriss und Lichtkante einer Figur ---------- */
 // Jede Haltung wird einmal abgelesen: s = dunkler Umriss (Schatten), c = Bild (Spiegelung), r = helle Kante zum Licht
