@@ -144,3 +144,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Rüstungen einschmelzen
 
 `node schmelze-test.mjs` (mit `de` oder `en` nur eine Sprache, je etwa 30 Sekunden) prüft das Einschmelzen bei der Schmiedin, das Verstärken bis +5 mit Schmelzstahl und die Anzeige des Vorrats beim Einkaufen, mit einem alten Spielstand.
+
+## Silbergilde
+
+`node silbergilde-test.mjs` (etwa eine Minute) prüft die Werwolfjäger (js/silbergilde.js): wen sie jagen, Warnung und Angriff am Tag und in der Nacht, Silber gegen Verwandelte, Vorrang des Rudels, Wechsel zum Vampirblut und zurück, Gildenmeisterin Reinhild mit beiden Entscheidungen und einen alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela. `--bilder=ordner` speichert Bilder.
