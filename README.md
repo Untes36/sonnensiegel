@@ -47,6 +47,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/silbergilde.js` | Die Silbergilde: Werwolfjäger mit Silberschwertern, jagen Kael am Tag und in der Nacht, solange er Wolfsblut trägt; Gildenmeisterin Reinhild |
 | `js/weissdorngilde.js` | Die Weißdorngilde: Vampirjäger, drei Viertel so stark wie die Silbergilde, jagen Kael am Tag und in der Nacht, solange er Vampirblut trägt; Gildenmeister Korbinian |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |
+| `js/aelis.js` | Aelis: Aussehen ihrer Künste, Ultimate und Angriffe als Gegnerin |
 | `js/waechterbilder.js` | Kampfbilder der Wächter |
 | `js/gildenruestung.js` | persönliche Rüstungen der zehn Helden, Gluttracht und ihre Wirkungen im Kampf |
 | `js/gilden.js` | Essegilde: Gildenhof, Gildenbuch, Ränge, acht Missionen, Hammerspiel |

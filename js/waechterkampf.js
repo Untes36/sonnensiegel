@@ -211,12 +211,7 @@ const WA_KUNST={
     for(const e of ts){const[x,y]=eF(e);fxDust(x,y);waSchaden(u,e,1.12);await sleep(60)}await sleep(480)},
   async honig(u){const[x,y]=pC(u);u.cast=1;tkHeilung(x,y+20,'#ffd060','#fff4c0','feder',1200,2);tkHeilung(x-24,y+22,'#ffc040','#fff4c0','feder',1200,1);await sleep(420);waHeilt(u,u.st.mhp*.32);setBuf(u,'atk',3);setBuf(u,'zauber',3);fx(x,y-40,'Angriff ↑','#ff9a6a');await sleep(700)},
 
-  async blitzspeer(u,t){u.pose='wind';ulAura(u,'#a8f8ff',500);await sleep(420);u.pose='strike';const a=[pC(u)[0]-24,pC(u)[1]-34],b=eC(t),w=Math.atan2(b[1]-a[1],b[0]-a[0]);
-    tkBild(230,k=>tkSpeer(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,w,54,['#a8f8ff','#ffffff','#50a0ff'],4));await sleep(200);
-    baStrahl(b[0]+rnd(-20,20),-20,b[0],b[1],'#7af0ff',460,0,4);tkBlitz(...a,...b,'#a8f8ff',360,4);tkStern(b[0],b[1],40,'#a8f8ff',10,420);ulBlitz(200,'#c8ffff',.6);shake(8,340);waSchaden(u,t,1.35,{mag:1,krit:.9});await sleep(480)},
-  async sturmboee(u,t,ts){await waZauber(u,420);u.cast=0;u.pose='strike';for(let i=0;i<7;i++)tkBogen(200-i*26,70+i%4*18,30+i%3*10,-.9,.9,4,i%2?'#ffffff':'#a8d8e8',520,i*50,.6);await sleep(330);shake(7,520);
-    for(const e of ts){const[x,y]=eC(e);tkRing(x,y+10,34,'#a8f8ff',520,.4,4);tkBlitz(x+20,y-60,x,y,'#7af0ff',300,2);waSchaden(u,e,1.12,{mag:1});await sleep(60)}await sleep(420)},
-  async aufladen(u){const[x,y]=pC(u);u.cast=1;ulAura(u,'#a8f8ff',1000);for(let i=0;i<5;i++)baStrahl(x+rnd(-70,70),-20,x+rnd(-14,14),y-30,'#7af0ff',300,i*130,2.2);await sleep(820);u.laden=1;fx(x,y-40,'Aufgeladen','#a8f8ff');sfx('lvl');await sleep(420)},
+  // blitzspeer, sturmboee und aufladen stehen mit der Ultimate von Aelis in js/aelis.js
 
   async bergstoss(u,t){const f=1.35+.75*(u.hp/u.st.mhp);await waSprung(u,t,async()=>{const[x,y]=eF(t);fxImpact(x,y-10,'#ffc070',true);ulRisse(x,y,1100,'#ff9a40',9,90);ulTruemmer(x,y-6,20,['#6a5240','#a88460','#d0ac80']);shake(13,560);zoom(x,y-16,.18,460);baGrollen();waSchaden(u,t,f)},4)},
   async erdbeben(u,t,ts){u.pose='wind';await anim(300,k=>{u.oy=-12*k},EASE.o);u.pose='strike';await anim(90,k=>{u.oy=-12*(1-k)},EASE.i);u.oy=0;baGrollen();shake(15,1200);ulRisse(150,140,1500,'#ff9a40',14,190);
@@ -278,12 +273,7 @@ const WA_ULT={
       const kr=EASE.o(ulK(k,.18,.5));for(const[dx,dy,r,c]of L_)ulKreis(X+dx*66*kr,Y-h*.9+dy*30*kr+Math.sin(now/400+dx*5),r*kr,c,a);for(let i=0;i<40;i++){const u=(k*2.2+i*.071)%1;g.globalAlpha=a*kr*Math.sin(u*Math.PI);g.fillStyle=i%3?'#fff4a0':'#ffffff';g.fillRect(X-90+i*47%180+Math.sin(u*8+i)*6,Y-h*1.05+u*h,2,2)}g.restore()},1);
     await sleep(720);for(const[x,y]of q.P){baRanke(x-14,y+3,66,.5,8,['#1e120a','#6a4a2a','#8ad06a','#c8f09a'],1500);baRanke(x+14,y+3,58,-.5,7,['#1e120a','#6a4a2a','#8ad06a','#c8f09a'],1500,70)}await sleep(240);
     ulBlitz(460,'#e8ffc0',.8);q.hit();ulWelle(X,Y,'#a8e07a',220,900);ulWucht(X,Y-16,15,900);await sleep(1900)},
-  // Ihre Krone dreht sich am Himmel, jeder Zacken ist ein Blitz
-  async aelis(q){let hell=0;ulBuehne(5000,['#04060f','#1a2a50','#5a88a8'],['#2a3450','#080a14'],(k,a)=>{baWolken('#0a1024',a,14,8);const h=Math.max(0,1-(now-hell)/140);if(h){g.globalAlpha=a*h*.5;g.fillStyle='#c8ffff';g.fillRect(-60,-60,W+120,UL_BODEN+60)}ulBerge('#0a0e1e',28,.5,a)});
-    q.u.cast=1;ulAura(q.u,'#a8f8ff',1300);
-    ulBild(4300,k=>{const a=ulA(k,.15,.15);g.save();g.globalCompositeOperation='lighter';g.strokeStyle='#a8f8ff';for(const[r,l]of[[60,3],[54,1]]){g.globalAlpha=a;g.lineWidth=l;g.beginPath();g.ellipse(q.mx,26,r,r*.24,0,0,7);g.stroke()}for(let i=0;i<9;i++){const w=i/9*6.283+now/500,x=q.mx+Math.cos(w)*60,y=26+Math.sin(w)*14;g.globalAlpha=a*(.6+.4*Math.sin(w));ulVieleck([[x-6,y],[x,y-22],[x+6,y]],'#e0ffff')}g.restore()});
-    await sleep(1150);shake(6,2400);for(let i=0;i<9;i++){const p=q.zap();if(!p)break;hell=now;baStrahl(p[0]+rnd(-50,50),20,p[0],p[1],'#7af0ff',360,0,4);tkStern(p[0],p[1]-14,30,'#c8ffff',8,340);ulBlitz(130,'#c8ffff',.35);await sleep(230)}
-    for(const[x,y]of q.P)ulSaeule(x,y,16,'#c8ffff','#50a0ff',700,.8);ulWelle(q.mx,q.my,'#a8f8ff',220,900);await sleep(900)},
+  // aelis: js/aelis.js
   // Das Tor in ihrem Panzer geht auf, dahinter ist der ganze Berg
   async odrun(q){ulBuehne(4600,['#1c1210','#5a3a28','#d89a58'],['#5a4030','#1a100a'],(k,a)=>{ulBerge('#3a2418',62,.9,a);ulBerge('#24160e',34,2.2,a);const o=EASE.io(ulK(k,.2,.45)),x=160,y=UL_BODEN;g.globalAlpha=a;ulVieleck([[x-34,y+2],[x-34,24],[x-18,8],[x+18,8],[x+34,24],[x+34,y+2]],'#120a08');g.save();g.globalCompositeOperation='lighter';for(const[f,c]of[[1.5,'#ff9a30'],[1,'#ffe0a0']]){g.globalAlpha=a*o*.8;g.fillStyle=c;g.fillRect(x-24*o*f*.66,18,48*o*f*.66,y-16)}g.restore();g.globalAlpha=a;for(const v of[-1,1]){g.fillStyle='#8a6a4c';g.fillRect(v<0?x-26-o*20:x+o*20,18,26,y-16);g.fillStyle='#5e4430';g.fillRect((v<0?x-26-o*20:x+o*20)+11,24,3,y-28)}});
     q.u.cast=1;ulAura(q.u,'#ffc070',1400);await sleep(1500);baGrollen();shake(16,2200);q.u.cast=0;q.u.pose='strike';

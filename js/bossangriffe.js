@@ -285,23 +285,7 @@ const BA_BILD={
       ulBild(270,()=>{const X=x+e.ox,Y=y-34+e.oy;g.save();g.globalCompositeOperation='lighter';for(const[b,l,c]of[[42,170,'#3050ff'],[30,130,'#80a8ff'],[17,90,'#ffffff']]){g.globalAlpha=.65;ulVieleck([[X-b*.7,Y+b*.6],[X+b*.7,Y-b*.6],[X-l*.6,Y-l]],c);ulKreis(X,Y,b,c,.45)}g.restore()});
       await anim(260,k=>{e.ox=zx-150*(1-k);e.oy=z.ty-y-240*(1-k)},EASE.i);
       baEin(z,z.tx,z.ty,'#a8c8ff',['#ffffff','#cfe0ff','#6080ff','#3a3a70'],22,'#e8f0ff');ulRisse(z.tx,z.ty,1500,'#80a8ff',13,140);await sleep(900);await baHeim(e,420)}},
-  sturmkoenigin:{
-    // Der ganze Himmel entlädt sich in einem Punkt
-    async 'Zepterblitz'(e,z){
-      let hell=0;ulBuehne(3700,['#04060f','#1a2448','#4a6a90'],['#2a3450','#080a14'],(k,a)=>{if(Math.random()<.07)hell=now;const h=Math.max(0,1-(now-hell)/160);baWolken('#0a0e20',a,12,9);if(h){g.globalAlpha=a*h*.5;g.fillStyle='#c8ffff';g.fillRect(-60,-60,W+120,UL_BODEN+60)}ulBerge('#0a0e1e',28,.5,a)});
-      ulBild(3400,k=>{g.save();g.globalAlpha=ulA(k)*.5;g.strokeStyle='#a8c8e8';g.lineWidth=1;g.beginPath();for(let i=0;i<60;i++){const x=(i*53+now*.25)%360-20,y=(i*37+now*.6)%200;g.moveTo(x,y);g.lineTo(x+3,y+9)}g.stroke();g.restore()});
-      e.cast=1;ulAura(e,'#a8f8ff',1300);const[x,y]=ulPC(e);for(let i=0;i<6;i++)baStrahl(rnd(10,310),-10,x+14,y-44,'#7af0ff',240,i*170,1.6);shake(4,1200*spdF());await sleep(1200);
-      e.cast=0;e.pose='strike';for(const d of[-26,28])baStrahl(z.tx+d*3,-20,z.tx+d,z.ty,'#7af0ff',520,60,2.4);baStrahl(z.tx-30,-20,z.tx,z.ty,'#a8f8ff',760,0,6);ulSaeule(z.tx,z.ty,15,'#c8ffff','#50a0ff',760,.8);await sleep(70);
-      baEin(z,z.tx,z.ty,'#a8f8ff',['#ffffff','#a8f8ff','#fff6a0','#50a0ff'],20);ulRisse(z.tx,z.ty,1300,'#7af0ff',12,120);await sleep(330);ulBlitz(220,'#c8ffff',.7);baStrahl(z.tx+50,-20,z.tx+6,z.ty,'#a8f8ff',300,0,3);await sleep(850)},
-    // Erst Stille, dann ein Wirbelsturm so hoch wie der Himmel
-    async 'Auge des Sturms'(e,z){
-      const P=Array.from({length:90},()=>[rnd(0,1),rnd(0,7),rnd(.7,1.3),pick(['#ffffff','#a8d8e8','#5a7088','#8a7a5a'])]);
-      ulBuehne(4500,['#0a1220','#34506a','#90b0b8'],['#3a4a54','#0c1218'],(k,a)=>{baWolken('#142030',a,12,ulK(k,0,.3)<1?60:7);ulBerge('#141e2a',24,1.6,a)});
-      e.cast=1;ulAura(e,'#a8f8ff',1100);await sleep(1050);shake(8,2100*spdF());
-      const wo=k=>40+EASE.io(ulK(k,0,.45))*(z.mx-40),br=u=>12+u*u*74;
-      for(const vorn of[0,1])ulBild(2500,k=>{const X=wo(k),Y=z.my+8,a=ulA(k,.12,.2);g.save();for(let i=0;i<26;i++){const u=i/25,w=br(u),sw=Math.sin(u*4+now/260)*9*u;g.globalAlpha=a*(vorn?.3:.55);g.strokeStyle=i%3?'#c8e4ec':'#6a8a9a';g.lineWidth=5+u*4;g.beginPath();g.ellipse(X+sw,Y-u*190,w,w*.24,0,vorn?0:Math.PI,vorn?Math.PI:Math.PI*2);g.stroke()}
-        for(const[u0,p,r,c]of P){const u=(u0+k*.8)%1,q=p+now/90*(1.4-u),s=Math.sin(q);if((s>0)!==!!vorn)continue;g.globalAlpha=a;g.fillStyle=c;g.fillRect(X+Math.cos(q)*br(u)*r,Y-u*190+s*br(u)*.24*r,3,2)}g.restore()},!vorn);
-      await sleep(1180);baEin(z,z.mx,z.my,'#a8f8ff',['#ffffff','#a8d8e8','#8a7a5a'],18,'#e0fcff');for(let i=0;i<4;i++)baStrahl(z.mx+rnd(-60,60),-20,z.mx+rnd(-44,44),z.my,'#7af0ff',300,i*190,2.4);await sleep(1450)}},
+  // sturmkoenigin: js/aelis.js
   tarek:{
     // Stille. Ein Schritt. Ein Schnitt
     async 'Klingenstoß'(e,z){

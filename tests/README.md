@@ -160,3 +160,5 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Weißdorngilde
 
 `node weissdorngilde-test.mjs` (etwa eine Minute) prüft die Vampirjäger (js/weissdorngilde.js) auf dieselbe Weise wie die Silbergilde, dazu ihre Stärke (drei Viertel der Silbergilde) und dass immer nur eine der beiden Gilden jagt. Den Vergleich im Kampf zeigt `node balance-test.mjs --nur='silber-*,dorn-*,silbermeisterin,vampirmeister'`.
+
+`node aelis-test.mjs` (unter einer Minute) prüft Aelis (js/aelis.js): ihre drei Künste, die Ultimate und ihre zwei mächtigen Angriffe als Gegnerin, in jedem Kampftempo, gegen viele Gegner, gegen einen Boss und mit tödlichem Treffer.
