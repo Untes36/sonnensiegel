@@ -48,6 +48,8 @@ function gbMal(s=1,rb=112,rh=80,ob=16,mx=54){
         if(!drin(u,v-1)||!drin(u-1,v))k+=.24;else if(!drin(u,v+1)||!drin(u+1,v))k-=.24;
         li.push([x,y,ton(ra,k,x,y)])}
       for(const e of li)D.P(...e)},
+    // vorhandene Bildpunkte einfärben: f(x,y) in Malkoordinaten liefert [Farbe, Stärke] oder nichts. Fell, Schuppen und Schatten bleiben sichtbar
+    faerbe(cx,cy,n,f){const x0=Math.round(X(cx+ox)),y0=Math.round(Y(cy+oy));for(let y=y0-n;y<=y0+n;y++)for(let x=x0-n;x<=x0+n;x++){const c=hat(x,y);if(!c||c.length!==7)continue;const e=f((x-x0)/s,(y-y0)/s);if(e)D.P(x,y,gbMix(c,e[0],Math.round(e[1]*20)/20))}},
     // leuchtender Punkt mit Schein
     glut(x,y,r,c,h='#ffffff'){M.k(x,y,r+1.2,r+1.2,gbMix(c,'#140c2c',.45),null,0);M.k(x,y,r,r,c,null,0);M.p(x,y,h)},
     aus(L){return D.out(L,12-mx,-29-ob)}};

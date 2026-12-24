@@ -1,7 +1,7 @@
 // Sunseal · Die acht Wächter (Bestia): Entwurf der Kampfbilder
 // Teil der Spieldatei, noch nicht in index.html eingetragen. Gehört nach kopfgeldgegner.js und vor start.js.
 // Gemalt mit dem Pinsel aus gegnerbilder.js, aber auf einem größeren Raster. Mitte ist x=40, der Boden y=60; alle schauen nach rechts.
-// Jeder Wächter trägt sein Namenszeichen in Gold auf dem Leib. Der Orden hat es in den Hain-Steinen weggemeißelt, an ihnen selbst nicht.
+// Jeder Wächter trägt sein Namenszeichen im Fell, in den Schuppen, im Stein oder im Gefieder. Der Orden hat es in den Hain-Steinen weggemeißelt, an ihnen selbst nicht.
 
 const wbMal=()=>gbMal(1,170,144,80,84);
 // Namenszeichen als Striche in einem Feld von 8 x 12 Punkten: kleine Bilder, bewusst keine echten Runen
@@ -12,11 +12,27 @@ const WB_RUNE={
   aelis:[[0,3,1,10],[1,10,7,10],[7,10,8,3],[8,3,6,6],[6,6,4,1],[4,1,2,6],[2,6,0,3]],// Krone
   linnar:[[4,0,8,4],[8,4,4,9],[4,9,0,4],[0,4,4,0],[4,4,4,12]],// Blatt
   marun:[[0,3,2,1],[2,1,4,3],[4,3,6,1],[6,1,8,3],[0,8,2,6],[2,6,4,8],[4,8,6,6],[6,6,8,8]],// Wellen
-  ilvar:[[4,3,7,6],[7,6,4,9],[4,9,1,6],[1,6,4,3],[4,0,4,0],[4,12,4,12],[-2,6,-2,6],[10,6,10,6]],// Sonne
+  ilvar:[[4,3,7,6],[7,6,4,9],[4,9,1,6],[1,6,4,3],[4,6,4,6],[4,-1,4,.4],[4,11.6,4,13],[-3,6,-1.6,6],[9.6,6,11,6],[-1,1,0,2],[9,1,8,2],[-1,11,0,10],[9,11,8,10]],// Sonne
   vesper:[[5,0,2,2],[2,2,1,6],[1,6,2,9],[2,9,5,11],[5,11,8,10],[8,10,5,8],[5,8,4,5],[4,5,5,0]],// Sichelmond
   ysmera:[[1,0,7,0],[7,0,1,11],[1,11,7,11],[7,11,1,0]]};// Sanduhr
-function wbRune(M,id,x,y,hell,c='#ffd860'){const r=WB_RUNE[id],d=gbMix(c,'#1c0a08',.78);x-=2;y-=1;
-  for(const[a,b,e,f]of r)M.ln(x+a-1,y+b-1,x+e-1,y+f-1,d,3);for(const[a,b,e,f]of r)M.ln(x+a,y+b,x+e,y+f,hell?'#fffbe0':c)}
+// Wie das Zeichen im Körper sitzt: c Farbe, k Stärke, s Größe, d Drehung, b Wölbung, r Strichbreite, h Hof (Schein ringsum), t eingemeißelt
+const WB_ZEICHEN={
+  vharn:{c:'#ffc040',k:.8,s:1.5,d:.12,b:.02,r:.75,h:'#ff6a20'},// Glut zwischen den Schuppen
+  odrun:{c:'#ffd060',k:.75,s:1.25,d:0,b:0,r:.8,h:'#e09030',t:1},// in die Panzerplatte gemeißelt, Licht aus dem Inneren
+  aelis:{c:'#ffd870',k:.85,s:1.3,d:-.1,b:0,r:.75},// Stickerei auf dem Kleid
+  linnar:{c:'#ffe6ae',k:.62,s:1.9,d:.05,b:.012,r:1},// helle Fellzeichnung
+  marun:{c:'#f0ffe8',k:.88,s:2,d:-.2,b:.03,r:1,h:'#083458'},// helle Schuppen, wie Wellen um den Hals gelegt
+  ilvar:{c:'#d04c14',k:.78,s:1.15,d:0,b:.008,r:.8},// Fellzeichnung in der Farbe der Mähne
+  vesper:{c:'#ffe9a8',k:.88,s:1.15,d:.1,b:0,r:.8,h:'#1a1038'},// heller Pelz
+  ysmera:{c:'#ffffff',k:.9,s:1.35,d:0,b:0,r:.75,h:'#6a1c50'}};// helle Brustfedern
+function wbRune(M,id,x,y,hell){const z=WB_ZEICHEN[id],co=Math.cos(z.d),si=Math.sin(z.d),
+    nah=(u,v)=>{let m=99;for(const[a,b,e,f]of WB_RUNE[id]){const p=e-a,q=f-b,l=p*p+q*q||1,t=Math.max(0,Math.min(1,((u-a)*p+(v-b)*q)/l));m=Math.min(m,Math.hypot(u-a-p*t,v-b-q*t))}return m*z.s};
+  const ab=(x,y)=>{const v0=y+z.b*x*x,u=(x*co+v0*si)/z.s+4,v=(v0*co-x*si)/z.s+6;return nah(u,v)};
+  M.faerbe(x,y,Math.ceil(10*z.s)+4,(a,b)=>{const d=ab(a,b);
+    if(d<z.r)return[z.c,Math.min(1,z.k+(hell?.2:0)-(gbZ(a+40,b+40)>.8?.18:0))];
+    if(z.t&&d<z.r+1)return ab(a+1,b+1)<z.r?['#140c1c',.6]:ab(a-1,b-1)<z.r?['#fff2c8',.35]:null;
+    if(z.h&&d<z.r+(hell?3:1.8))return[z.h,(hell?.5:.32)*(1-(d-z.r)/(hell?3.2:2))];
+    if(d<z.r+.8)return[z.c,.16]})}
 
 /* ---------- Vharn, der Urdrache: Feuer ---------- */
 GB_BILD.vharn=function(o,L,pose,fr,sw){
@@ -53,7 +69,7 @@ GB_BILD.vharn=function(o,L,pose,fr,sw){
   // Glut zwischen den Schuppen
   for(const[a,b,c,d]of[[24,38,28,43],[34,33,37,38],[41,36,45,41],[16,44,19,49],[6,50,9,53]]){M.ln(a,b,c,d,'#c84018',1);M.p((a+c)/2,(b+d)/2,'#ffd060')}
   for(const[a,b]of[[-8,34],[2,28],[90,-18],[76,-24],[96,2]])M.p(a+(fr?2:0),b-(sw?3:0),b%4?'#ff9a40':'#ffe080',2,2);
-  wbRune(M,'vharn',30,37,ca||st);
+  wbRune(M,'vharn',21,41,ca||st);
   return M.aus(L)};
 
 /* ---------- Odrun, die Bergschildkröte: Schutz. Der Fels in der Klamm war die ganze Zeit ihr Panzer ---------- */
@@ -82,7 +98,7 @@ GB_BILD.odrun=function(o,L,pose,fr,sw){
   M.k(28,-43,13,2.6,mo,GB_FELL);M.kette([[12,-40,1.5],[11+(sw?1:0),-29,.6]],mo);M.kette([[42,-39,1.5],[43+(sw?1:0),-26,.6]],mo);
   // Bäume am Hang
   const bm=(x,y,n)=>{M.g(x,y,x+1,y-n*1.3,1.5,1.1,gbRamp('#6e4e34','#180e14','#d8a870'));for(const[a,b,c]of[[0,-1.7,.85],[-.7,-1.35,.62],[.75,-1.4,.6],[.1,-2.3,.6]])M.k(x+a*n,y+b*n,c*n,c*n*.78,mo,(u,v)=>gbZ(u>>1,v>>1)>.7?-.2:gbZ(u>>1,v>>1)<.14?.16:0)};bm(-2,-4,9);bm(54,0,8);bm(-17,9,6);
-  wbRune(M,'odrun',33,26,ca||st);
+  wbRune(M,'odrun',37,30,ca||st);
   // vordere Beine wie Säulen
   M.ruck(0,0);const v=st?6:0;for(const[a,ra]of[[-12,h],[52+v,h]]){M.kette([[a,45,9.4],[a+1,58,7.6]],ra,haut);M.k(a+2,59,9.6,3.4,ra);for(const c of[-5,0,5])M.k(a+4+c,60.4,2.2,1.7,bh);M.v([[a-7,44],[a+5,43],[a+7,50],[a-1,53],[a-8,50]],r,GB_STEIN)}
   if(ca||st)for(const a of[-34,28,86])M.k(a,61,8,1.6,gl,null,0);
@@ -110,7 +126,7 @@ GB_BILD.aelis=function(o,L,pose,fr,sw){
   M.ln(12,63,24,60,go[4]);M.ln(24,60,30,66,go[4]);M.ln(30,66,40,61,go[4]);M.ln(40,61,50,65,go[4]);M.ln(50,65,58,60,go[4]);M.ln(58,60,70,63,go[4]);
   // Oberkörper im geschlossenen Mieder mit hohem Kragen
   M.v([[35,3],[49,3],[49,10],[46.5,17],[47.5,23],[36.5,23],[37.5,17],[35,10]],kl);M.v([[39,3],[46,3],[46,13],[44.6,22],[40,22],[39,13]],k2,null,0);M.ln(39,4,40,21,go[4]);M.ln(46,4,45,21,go[3]);M.v([[36.4,21],[47.6,21],[47.6,23],[42,25.4],[36.4,23]],go);M.k(42,23,1.2,1.2,'#7af0ff',null,0);
-  wbRune(M,'aelis',39,6,ca||st,'#fff0a0');
+  wbRune(M,'aelis',45,44,ca||st);
   M.g(42.4,2,42.8,-4,2.3,2.2,hau);M.v([[38,3],[41,0],[45,0],[48,3],[43,6]],go);
   // Kopf: Dreiviertelansicht mit zwei großen Augen
   M.k(42,-13,8.6,8.6,ha);M.k(44,-11,6.6,6.9,hau,null,0);M.v([[38.6,-8],[50.2,-8],[47,-3.4],[44.6,-2.2],[42,-3.6]],hau,null,0);
@@ -159,7 +175,7 @@ GB_BILD.linnar=function(o,L,pose,fr,sw){
   // Blätterkranz um den Hals
   for(let i=0;i<9;i++){const a=55+Math.sin(i/8*2.6)*7+i*1.1,b=8+i*4;M.v([[a-4,b],[a,b-3],[a+5,b],[a,b+3]],i%2?li:mo);if(i%4===2)b2(a+1,b,i%3?'#ffb8d0':'#fffaf0',1.8)}
   if(ca){M.ruck(0,Y);M.kette([[54,40,11],[74,46,8],[92,38,6.6]],r,t);M.k(96,34,7.6,6.6,r,t);for(const a of[92,96,100,103])M.g(a,30,a+4,23,1.4,.5,kr);M.ruck()}
-  M.ruck(X*.4,ca?Y*.5:q*.5);wbRune(M,'linnar',26,26,ca||st);
+  M.ruck(X*.4,ca?Y*.5:q*.5);wbRune(M,'linnar',26,29,ca||st);
   M.ruck();for(const[a,c]of[[-26,'#ffb8d0'],[24,'#fffaf0'],[34,'#ffb8d0'],[86,'#fffaf0']]){M.ln(a,61,a,57,mo[2]);b2(a,56,c,1.8)}
   for(const[a,b]of[[-20,2],[46,-14],[62,-10],[96,4]])M.k(a+(sw?1:0),b+(sw?2:0),1.4,1.1,'#d8ff9a',null,0);
   return M.aus(L)};
@@ -184,7 +200,7 @@ GB_BILD.marun=function(o,L,pose,fr,sw){
   M.g(45,-26,36,-42,2.6,.6,ei);M.g(51,-27,47,-46,2.8,.6,ei);M.g(57,-26,58,-38,2,.6,ei);
   M.v([[50,-25],[64,-23],[60,-27],[50,-29]],r);if(zu)M.ln(56,-21,61,-20,r[0]);else{M.k(59,-20.6,3,2.4,'#04142c',null,0);M.k(59.2,-20.6,2.2,1.8,'#ffe890',null,0);M.p(60,-22,'#04142c',1,3)}
   M.kette([[72,-14,1],[80,-6+q,.9],[78,4+q,.5]],fi);M.kette([[66,-10,1],[68,0+q,.9],[64,8+q,.5]],fi);
-  M.ruck(X*.35,Y*.35);wbRune(M,'marun',29,20,ca||st);
+  M.ruck(X*.35,Y*.35);wbRune(M,'marun',29,29,ca||st);
   // Wasser und Eis vorn
   M.ruck();const wl=(x,v)=>Math.sin(x*.22+v+(sw?1:0))*2+Math.sin(x*.09+v)*1.6;
   const flut=(y0,ra,v)=>{const l=[];for(let x=-38;x<=110;x+=4)l.push([x,y0+wl(x,v)]);M.v([...l,[106,64],[-34,64]],ra,null,0);for(let i=0;i<l.length-1;i++)if((i+(v>1?1:0))%4<2)M.ln(...l[i],...l[i+1],'#e8ffff')};
@@ -219,7 +235,7 @@ GB_BILD.ilvar=function(o,L,pose,fr,sw){
   // Rune oder Kette aus Mondsilber
   if(ke){M.ruck(X,Y);const g1=(x,y,w)=>{M.k(x,y,w?3:2.2,w?2.2:3,ch,null,1);M.k(x,y,w?1.5:.9,w?.8:1.5,'#28305a',null,0)};for(let i=0;i<9;i++)g1(42+i*3.8,20+Math.sin(i/8*3.14)*10,i%2);M.k(57,33,4.2,4.4,ch);M.k(57,33,2.2,2.4,'#ffd860',null,0);M.p(56,32,'#ffffff',2,2);
     M.ruck();for(let i=0;i<9;i++)g1(38-i*4.4,38+Math.sin(i/8*1.6)*20,i%2);for(let i=0;i<4;i++)g1(46+(i%2?4:0)-i*.4,49+i*.4,i%2);M.k(0,59,4,2.6,gbRamp('#6a6a7a'))
-  }else{M.ruck(X*.4,q*.5);wbRune(M,'ilvar',20,30,ca||st,'#fffbe0');M.ruck();for(const[a,b]of[[2,14],[22,4],[96,30],[90,46],[30,-14]])M.k(a,b-(sw?2:0),1.4,1.4,'#fff0a0',null,0)}
+  }else{M.ruck(X*.4,q*.5);wbRune(M,'ilvar',19,34,ca||st);M.ruck();for(const[a,b]of[[2,14],[22,4],[96,30],[90,46],[30,-14]])M.k(a,b-(sw?2:0),1.4,1.4,'#fff0a0',null,0)}
   return M.aus(L)};
 
 /* ---------- Vesper, der Nachtfalter: Schatten ---------- */
@@ -243,7 +259,7 @@ GB_BILD.vesper=function(o,L,pose,fr,sw){
   M.kette([[42,14,6],[42,26,5.4],[42,38,4],[42,48,1.6]],sa,(x,y)=>(y%5===0?-.3:0));for(const y of[24,30,36,42])M.ln(38,y,46,y,sa[1]);
   for(const[a,b,c]of[[34,12,20],[37,16,22],[50,12,20],[47,16,22]])M.g(42,b-6,a,c,3,.8,sa);
   for(const[a,b]of[[33,4],[31,9],[51,4],[53,9],[36,14],[48,14],[42,16]])M.kette([[42,4,5],[a,b,2.8],[a+(a<42?-3:a>42?3:0),b+4,.7]],pe);M.k(42,4,8,6.6,pe,GB_FELL);
-  wbRune(M,'vesper',40,22,ca||st);
+  wbRune(M,'vesper',42,27,ca||st);
   // Beine
   for(const d of[-1,1]){M.kette([[42+d*4,14,1.3],[42+d*12,20,1],[42+d*10,28,.6]],sa);M.kette([[42+d*4,18,1.3],[42+d*13,28,1],[42+d*9,37,.6]],sa)}
   // Kopf und Fühler
@@ -269,7 +285,7 @@ GB_BILD.ysmera=function(o,L,pose,fr,sw){
   // Leib: links Glut, rechts Sternennacht
   M.ruck(X,Y);M.kette([[41,30,6],[41,18,9.4],[42,6,8]],t2,GB_FELL);
   M.v([[42,0],[49,3],[51,14],[48,27],[42,35]],n2,GB_FELL,0);for(const[a,b]of[[46,8],[48,16],[45,22],[46,29]])M.p(a,b,'#ffffff');for(const[a,b]of[[35,10],[34,16],[36,22],[38,28]])M.ln(a,b,a+2,b+2,t3[5]);
-  wbRune(M,'ysmera',38,12,1,'#ffffff');
+  wbRune(M,'ysmera',42,18,ca||st);
   // Beine
   for(const[a,ra]of[[36,go],[46,go]]){M.g(a,34,a,41,1.5,1.2,ra);for(const c of[-3,0,3])M.g(a,41,a+c,44,1.1,.5,ra)}
   // Hals und Kopf
