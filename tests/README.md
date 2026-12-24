@@ -139,6 +139,12 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node noxwolf-test.mjs` (etwa eine Minute) prüft die getrennten Angebote des Werwolfs für die Hauptfigur und für Nox (js/noxwolf.js), auch wenn die Hauptfigur Vampirblut trägt, dazu Verwandlung, eigene Wolfskünste, die Panik der Gegner und einen alten Spielstand. `--bilder=ordner` speichert Bilder.
 
+## Gilden
+
+`node gilden-test.mjs --parallel=3` spielt die Essegilde (js/gilden.js) vom Eintritt bis zum Meisterstück, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße, prüft jede Rüstungswirkung im Kampf (js/gildenruestung.js) und macht Bilder von Gildenhof, Esse, Hammerspiel und allen Rüstungen. Einzelne Teile: `--nur=weg-de,weg-en,weg-en2,wirkung,bilder`. Bericht und Bilder liegen in `ergebnis/gilden/`.
+
+Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die anderen drei Gilden mit unterschiedlichen Entscheidungen bis zur Glocke von Kessel. Auf den Schleichkarten sucht der Test selbst einen ungesehenen Weg. Einzeln: `node gilden-test.mjs --laut --nur=hand-de`.
+
 ## Rhovan und sein Rudel
 
 `node rhovan-test.mjs` (etwa eine Minute) prüft das Wiedersehen mit dem Werwolf am Hain (js/rhovan.js): wann er kommt, Spur bei Tag, Kampf, Verschonen und Töten, Rufen im Kampf, die Jagd der drei Elite-Werwölfe mit Warnung, Tagebuch, Monsterbuch und Enden, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße. Mit `--bilder=ordner` entstehen Bilder, mit `--nur=schonen` oder `--nur=toeten` läuft nur eine Seite. Wie stark die Jäger im Vergleich zu den Schattenreitern sind, zeigt `node balance-test.mjs --nur='wrhovan,rw*,reiter-drei'`.
