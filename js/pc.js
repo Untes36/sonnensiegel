@@ -96,7 +96,7 @@ function tastenHilfe(){
 const tastenEl=document.createElement('div');tastenEl.id='tasten';tastenEl.setAttribute('aria-hidden','true');document.querySelector('.shell').appendChild(tastenEl);
 // Was die Bestätigen-Taste vor Kael gerade tun würde
 function vorKael(){
-  const[dx,dy]=Object.values(DV)[S.dir],e=entAt(S.x+dx,S.y+dy);if(!e)return null;if(e.foe)return'Kämpfen';if(!e.talk)return null;
+  const[dx,dy]=Object.values(DV)[S.dir|0]||[0,0],e=entAt(S.x+dx,S.y+dy);if(!e)return null;if(e.foe)return'Kämpfen';if(!e.talk)return null;
   if(e.chest)return'Öffnen';if(e.sign||e.board)return'Lesen';if(e.item)return'Aufheben';if(e.fire)return'Rasten';
   return(e.look||e.lk)&&!e.shadow?'Sprechen':'Ansehen'}
 // Liste aus [Tasten, Bedeutung, was ein Klick auslöst]
