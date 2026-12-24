@@ -84,6 +84,8 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 ## Neue Künste
 
+`node wirkungen-test.mjs` (etwa 20 Sekunden) prüft die Anzeige der Wirkungen im Kampf aus js/wirkungen.js: ob jede Wirkung im Spielcode ein Symbol hat, Restrunden, Texte auf Deutsch und Englisch und dass die Symbole keine LP verdecken, mit einem alten Spielstand.
+
 `node kuenste-test.mjs` (etwa eine halbe Minute) prüft die Techniken aus js/kuenste.js: wer sie lernt, Cassians Speerwürfe (Speer verlässt die Hand und kommt zurück), Wirkungen und englische Texte, mit einem alten Spielstand. Das Aussehen aller Techniken prüft `techniken-test.mjs`.
 
 ## Waffen und Rüstungen
@@ -146,6 +148,10 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Rhovan und sein Rudel
 
 `node rhovan-test.mjs` (etwa eine Minute) prüft das Wiedersehen mit dem Werwolf am Hain (js/rhovan.js): wann er kommt, Spur bei Tag, Kampf, Verschonen und Töten, Rufen im Kampf, die Jagd der drei Elite-Werwölfe mit Warnung, Tagebuch, Monsterbuch und Enden, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße. Mit `--bilder=ordner` entstehen Bilder, mit `--nur=schonen` oder `--nur=toeten` läuft nur eine Seite. Wie stark die Jäger im Vergleich zu den Schattenreitern sind, zeigt `node balance-test.mjs --nur='wrhovan,rw*,reiter-drei'`.
+
+## Rüstungen einschmelzen
+
+`node schmelze-test.mjs` (mit `de` oder `en` nur eine Sprache, je etwa 30 Sekunden) prüft das Einschmelzen bei der Schmiedin, das Verstärken mit Schmelzstahl (+4 für alle, +5 mit der Essegilde), die Schmiedinnen der Gilden und die Anzeige des Vorrats beim Einkaufen, mit einem alten Spielstand.
 
 ## Silbergilde
 
