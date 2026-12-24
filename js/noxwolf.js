@@ -156,11 +156,12 @@ Object.assign(TK,{
 // So bleibt das Paar gefährlich, wird aber nicht zu stark (David). Verwandelt sich einer zurück oder fällt er, legt sich die Panik.
 // Gemessen mit Probekämpfen: Zu zweit verwandelt ist man etwa so stark wie Kaels Wolfsgestalt allein, die Kämpfe sind nur wilder.
 // Abwehr allein ändert bei hohem Angriff wenig, darum lässt haut zusätzlich nur einen Teil des Schadens durch.
-const PANIK={atk:1.33,mag:1.33,def:1.35,spd:4,haut:.75};
+// Auf Schwer und Alptraum schlagen Gegner schon von sich aus so hart zu, dass die Panik dort weniger Angriff dazugibt.
+const PANIK={def:1.35,spd:4,haut:.75},PANIK_ANGRIFF=[1.33,1.33,1.22,1.12];
 {const alt=bufM;bufM=function(u,t,mag){return alt(u,t,mag)*(t.panik?PANIK.haut:1)}}
 const kaelTier=m=>!!(m.wolfG||m.vampG);// auch als Vampir
 const panikAn=()=>{const k=B.pa.find(m=>m.id==='kael'),n=B.pa.find(m=>m.id==='wolf');return!!(k&&n&&k.hp>0&&n.hp>0&&kaelTier(k)&&n.wolfG)};
-function panikGeben(e){const p={};for(const s of['atk','mag','def'])p[s]=Math.round(e.st[s]*(PANIK[s]-1));p.spd=PANIK.spd;for(const s in p)e.st[s]+=p[s];e.panik=p}
+function panikGeben(e){const p={};for(const s of['atk','mag','def'])p[s]=Math.round(e.st[s]*((s==='def'?PANIK.def:PANIK_ANGRIFF[S.diff??1])-1));p.spd=PANIK.spd;for(const s in p)e.st[s]+=p[s];e.panik=p}
 function panikNehmen(e){for(const s in e.panik)e.st[s]-=e.panik[s];delete e.panik}
 async function panikPruefen(){
   if(!B||B.wa)return;// Kämpft ein Wächter, bleibt alles, wie es ist

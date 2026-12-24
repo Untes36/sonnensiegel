@@ -1,5 +1,6 @@
 // Schnelle Probekämpfe für die Balance auf allen vier Schwierigkeiten
-// Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2,3] [--nur=benedikt,hexe] [--json=datei] [--bund=kreis|daemmerung]
+// Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2,3] [--nur=benedikt,hexe] [--json=datei] [--bund=kreis|daemmerung] [--gestalt] [--ng=1]
+// --gestalt: Kael und Nox verwandeln sich in Runde 1 (die Gegner geraten in Panik); --ng: Durchgang von Neues Spiel+ (Stufe 21 und Ausrüstung vom Ende des ersten Durchgangs)
 // Die Kämpfe laufen im echten Spielcode, nur ohne Bilder und Wartezeiten.
 // Zwei Spielweisen: „auto“ (Auto-Knopf im Spiel) und „klug“ (nutzt Techniken, heilt, wehrt angekündigte Angriffe ab).
 import http from 'node:http';
@@ -14,7 +15,7 @@ const { chromium } = require('playwright');
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HIER, '..');
 const ARG = Object.fromEntries(process.argv.slice(2).map(a => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.length ? v.join('=') : true]; }));
-const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2,3').split(',').map(Number), BUND = ARG.bund || '', NUR = ARG.nur ? String(ARG.nur).split(',') : null;
+const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2,3').split(',').map(Number), BUND = ARG.bund || '', GESTALT = ARG.gestalt ? 1 : 0, NG = +(ARG.ng || 0), NUR = ARG.nur ? String(ARG.nur).split(',') : null;
 const NAME = ['Leicht', 'Normal', 'Schwer', 'Alptraum'];
 
 const EINSTIEG = 'window.claude?.hot?.ready';
@@ -124,11 +125,11 @@ window.__klug=m=>{const it=S.items,ks=skillsOf(m),kann=k=>ks.includes(k)&&m.mp>=
   return besteTat(m,null,boss).c};
 window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Error('keine Zufallskämpfe: '+f.map);const o={n,win:0,rd:0,hp:0,ko:0,min:0,gross:0,br:0,mg:0,fehler:0,wo:0};const auto=autoCmd;let wucht=0,wn=0,wmax=0;
   for(let i=0;i<n;i++){
-    S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;if(f.ruf)Object.assign(S.flags,{wmLied:1,['wa_'+f.ruf]:1,['wn_'+f.ruf]:1});if('${BUND}'&&f.ch>=3)S.flags.bund='${BUND}';
-    const lv=Math.max(1,f.lv+off),ch=Math.max(1,off<0?f.ch-1:f.ch);S.party=f.g.map((id,j)=>{const m=mkMember(id,Math.max(1,lv-(j?j%2:0)));__ruest(m,ch);const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m});
+    S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;if(f.ruf)Object.assign(S.flags,{wmLied:1,['wa_'+f.ruf]:1,['wn_'+f.ruf]:1});if('${BUND}'&&f.ch>=3)S.flags.bund='${BUND}';if(${GESTALT})Object.assign(S.flags,{noxWerwolf:1,noxWolf1:1,wolfG1:1});if(${NG})S.ng=${NG};
+    const lv=Math.max(1,(${NG}?Math.max(f.lv,21):f.lv)+off),ch=${NG}?4:Math.max(1,off<0?f.ch-1:f.ch);S.party=f.g.map((id,j)=>{const m=mkMember(id,Math.max(1,lv-(j?j%2:0)));__ruest(m,ch);const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m});
     S.items={trank:3+f.ch,aether:1+(f.ch>2?1:0),feder:f.ch>1?2:1};
     const ar=f.arena!=null?ARENA[f.arena]:null,kette=ar?ar.waves:f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;o.lauf=0;
-    chooseCmd=async m=>m.wm?auto(m):f.ruf&&waRufbar(m)?{type:'ruf',id:f.ruf}:art==='klug'?__klug(m):auto(m);
+    chooseCmd=async m=>m.wm?auto(m):${GESTALT}&&!m.wolfG&&B.runde<=1&&(m.id==='kael'||m.id==='wolf')?{type:'sk',k:m.id==='kael'?'wolfsgestalt':'werwolfgestalt'}:m.wolfG?auto(m):f.ruf&&waRufbar(m)?{type:'ruf',id:f.ruf}:art==='klug'?__klug(m):auto(m);
     for(const ids of kette){if(f.rast&&o.lauf)for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}o.lauf=1;let r=0;const q=roundEnd;let tiefst=1;
       roundEnd=async()=>{r++;tiefst=Math.min(tiefst,B.pa.reduce((a,m)=>a+m.hp/m.st.mhp,0)/B.pa.length);if(r>=70)return'lose';return q()};
       const ps=planStart,pb=planBruch;planStart=(...a)=>{o.gross++;return ps(...a)};planBruch=(...a)=>{o.br++;return pb(...a)};
