@@ -288,8 +288,36 @@ async function kleinkram() {
   await ctx.close();
 }
 
+// ---------- Der Zielpfeil wandert in jeder Rückblende mit dem Fortschritt weiter ----------
+async function pfeil() {
+  const f = { name: 'pfeil-rueckblenden', lang: 'de' }; log('Start', f.name);
+  const { ctx, page } = await seite(f);
+  const abw = [], weg = [];
+  // [Feld für den Fortschritt, Karte, Vorbereitung, Schritte: je ein Fortschritt und die Figur, auf die der Pfeil danach zeigen muss]
+  const WEGE = [
+    ['ttF', 'tt_bucht', 'S.flags.boot=1', [['', 'ttk1'], ['k1', 'ttk2'], ['k2', 'ttk3'], ['k3', 'tthauke'], ['abend', 'ttpat'], ['pat', 'tts1'], ['s1', 'tts2'], ['s2', 'tthauke']]],
+    ['ttF', 'tt_pass', '0', [['', 'ttgunnar'], ['gun', 'ttgabel']]],
+    ['ttF', 'tt_moor', 'S.flags.bertoldV=2', [['', 'ttbertold'], ['bert,abend,dunkel', 'ttlat'], ['lat', 'ttv1'], ['v1', 'ttv2'], ['v2', 'ttbuch']]],
+    ['rbF', 'rueck', 'S.rb=1', [['', 'rbm'], ['m', 'rbs'], ['s', 'rbp']]],
+    ['rbF', 'rueck', 'S.rb=2', [['', 'rbk'], ['k', 'rba'], ['a', 'rbm']]],
+    ['rbF', 'rueck', 'S.rb=3', [['', 'rbm'], ['sg', 'rbk'], ['k', 'rbm']]],
+  ];
+  for (const [feld, karte, vor, schritte] of WEGE) {
+    await ev(page, `S.tt=${feld === 'ttF' ? 1 : 0};S.rb=0;S.ttF={};S.rbF={};${vor};S.map='${karte}';placePlayer(4,8);0`);
+    for (const [dazu, ziel] of schritte) {
+      await ev(page, `for(const k of '${dazu}'.split(',').filter(Boolean))S.${feld}[k]=1;0`); await sleep(150);
+      const r = await ev(page, `(()=>{const e=ents().find(e=>e.id==='${ziel}'),p=GPc&&GPc.p[0];return{soll:e?e.x+','+e.y:'fehlt',ist:p?p.x+','+p.y:'kein Pfeil'}})()`);
+      weg.push(`${karte} ${vor} ${ziel}: ${r.ist}`);
+      if (r.soll !== r.ist) abw.push(`${karte} (${vor}): Pfeil soll zu ${ziel} (${r.soll}), zeigt auf ${r.ist}`);
+    }
+    if (karte === 'tt_bucht') await page.screenshot({ path: path.join(OUT, 'pfeil-bucht.png') });
+  }
+  bericht(f.name, abw, weg);
+  await ctx.close();
+}
+
 const nur = ARG.nur ? String(ARG.nur).split(',') : null;
-const alle = [...TAG.map(f => [f.name, () => tag(f)]), ['tag-speichern-laden', speichern], ['tag-altstand', altstand], ['tag-ngplus', ngplus], ['aurel-thronsaal', thron], ['weidenau-moorwaechter', kleinkram], ...ENDE.map(f => [f.name, () => ende(f)])];
+const alle = [...TAG.map(f => [f.name, () => tag(f)]), ['tag-speichern-laden', speichern], ['tag-altstand', altstand], ['tag-ngplus', ngplus], ['aurel-thronsaal', thron], ['weidenau-moorwaechter', kleinkram], ['pfeil-rueckblenden', pfeil], ...ENDE.map(f => [f.name, () => ende(f)])];
 const liste = alle.filter(([n]) => !nur || nur.includes(n));
 const par = +(ARG.parallel || 4); let idx = 0;
 await Promise.all(Array.from({ length: par }, async () => { while (idx < liste.length) { const [, fn] = liste[idx++]; try { await fn(); } catch (e) { fehler.push(String(e.stack || e).slice(0, 500)); } } }));

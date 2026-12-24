@@ -53,8 +53,8 @@ async function fqGeber(fac){
   const offen=reihe.find(id=>fq(id)===1);
   if(offen){await say(wer,`Noch offen: „${FQ[offen].t}“ – ${FQ[offen].wo}.`);return}
   const id=reihe.find(id=>!fq(id));if(!id)return;
-  if(S.chap<FQ[id].ch)return;
   const b=bund();
+  if(S.chap<FQ[id].ch){if(!b||b===fac)toast(`Der nächste Auftrag kommt in Kapitel ${FQ[id].ch}.`);return}
   if(b&&b!==fac){await say(wer,fac==='orden'?'Ihr habt Euch anderen angeschlossen, Kael. Für Euch habe ich keine Aufträge mehr.':fac==='kreis'?'Du gehst jetzt einen anderen Weg, Kael. Ich bitte dich um nichts mehr.':'Du hast dich entschieden. Gegen die Nacht. Geh.');return}
   if(fac==='orden'&&ruf('ruf_orden')<0){await say(wer,'Man erzählt sich Dinge über Euch. Ich gebe Euch keine Aufträge, bis das Licht wieder auf Euch scheint.');return}
   if(fac==='kreis'&&ruf('ruf_kreis')<0){await say(wer,'Ich kann dir nichts anvertrauen, Kael. Noch nicht.');return}
@@ -359,8 +359,8 @@ TB.push(
 );
 
 /* ---------- Englisch ---------- */
-I18N_P.push(['Auftrag: {0}','Task: {0}'],['{0}: „{1}“ – {2}.','{0}: “{1}” – {2}.'],['{0}: „{1}“ – {2}. Die Familie folgt dir.','{0}: “{1}” – {2}. The family is following you.'],['{0}: „{1}“ erledigt – zurück zu {2}.','{0}: “{1}” done – return to {2}.'],['Noch offen: „{0}“ – {1}.','Still open: “{0}” – {1}.'],['Mondwurzel {0}/3','Moonroot {0}/3'],['Schwarzes Glas {0}/3','Black glass {0}/3']);
-for(const[de,en]of I18N_P.slice(-7)){const names=[];const src=de.split(/(\{\d+\})/).map(p=>{const m=/^\{(\d+)\}$/.exec(p);if(m){names.push(m[1]);return '([\\s\\S]+?)'}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('');I18N_RX.unshift({rx:new RegExp('^'+src+'$'),names,en})}
+I18N_P.push(['Der nächste Auftrag kommt in Kapitel {0}.','The next task comes in chapter {0}.'],['Auftrag: {0}','Task: {0}'],['{0}: „{1}“ – {2}.','{0}: “{1}” – {2}.'],['{0}: „{1}“ – {2}. Die Familie folgt dir.','{0}: “{1}” – {2}. The family is following you.'],['{0}: „{1}“ erledigt – zurück zu {2}.','{0}: “{1}” done – return to {2}.'],['Noch offen: „{0}“ – {1}.','Still open: “{0}” – {1}.'],['Mondwurzel {0}/3','Moonroot {0}/3'],['Schwarzes Glas {0}/3','Black glass {0}/3']);
+for(const[de,en]of I18N_P.slice(-8)){const names=[];const src=de.split(/(\{\d+\})/).map(p=>{const m=/^\{(\d+)\}$/.exec(p);if(m){names.push(m[1]);return '([\\s\\S]+?)'}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('');I18N_RX.unshift({rx:new RegExp('^'+src+'$'),names,en})}
 Object.assign(I18N_D,{
  'Eine Wiege mit einem Namen aus Weidenau. Auf einem Siedlerwagen.':'A cradle with a name from Weidenau. On a settler’s wagon.',
  'Er hat seinen Bruder im Siegel gesehen. Als Schatten. Sein Bruder war Bäcker.':'He saw his brother through the seal. As a shadow. His brother was a baker.',

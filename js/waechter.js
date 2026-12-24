@@ -31,6 +31,9 @@ Object.assign(EN,{
   wrhovan:{boss:1,real:1,lvS:1,n:'Der alte Werwolf',tn:'Der alte Werwolf',look:'rhovan',hp:1280,atk:31,def:13,mag:18,spd:15,xp:130,g:0,wk:'feuer',lines:['Zeig mir, warum einer bei dir bleibt.','Bei Tag mit dem Speer. Bei Nacht mit den Zähnen.','Der Kleine sieht zu. Also streng dich an.']}
 });
 const WA_FEIND={vesper:'wvesper',ilvar:'wilvar',linnar:'wlinnar',marun:'wmarun',odrun:'wodrun',ysmera:'wysmera',rhovan:'wrhovan',vharn:'urdrache',aelis:'sturmkoenigin'};
+// David, 24.12.2026: Die Wächter waren als Gegner zu stark, LP und Angriff (auch Magie) sind halbiert. Gerufen kämpfen sie unverändert, siehe waWerte.
+const WA_HALB=.5;
+for(const id of Object.values(WA_FEIND)){const d=EN[id];for(const k of['hp','atk','mag'])d[k]=Math.round(d[k]*WA_HALB)}
 for(const[id,en]of Object.entries({wvesper:['The Night Moth','Vesper'],wilvar:['The Sun Lion','Ilvar'],wlinnar:['The Linden Bear','Linnar'],wmarun:['The Tide','Marun'],wodrun:['The Mountain Turtle','Odrun'],wysmera:['The Phoenix','Ysmera'],wrhovan:['The Old Werewolf','The Old Werewolf']})){I18N_D[EN[id].n]=en[0];I18N_D[EN[id].tn]=en[1]}
 Object.assign(LORE,{
   wvesper:['Ein Falter aus Schatten. Er frisst die Seelen der Toten von Kessel.','Vesper. Er trug die Toten heim, wenn jemand ihren Namen sagte. In Kessel hat das keiner mehr gedurft. Da ist er bei ihnen geblieben.'],

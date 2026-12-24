@@ -111,6 +111,10 @@ const UW_REDEN=[
   ['L','Hedda hat uns nur gebeten, nicht hinzusehen.','All Hedda asked was that we look away.'],
   ['C','Wir haben den Befehl befolgt. Das ist nicht immer leicht.','We followed orders. It isn’t always easy.'],
   ['B','Doch, Junge. Es ist viel zu leicht.','Yes it is, lad. It’s far too easy.']]},
+ {id:'lyrabrief',k:[2,2],w:f=>f.bericht&&!f.hexe,z:[
+  ['L','Ich habe Mutter Oda geschrieben. Dass ich nicht weiß, wie lange ich das hier noch kann.','I wrote to Mother Oda. That I don’t know how much longer I can do this.'],
+  ['C','Gebt den Brief dem Boten des Ordens. Er reitet jeden Abend nach Aurenhall.','Give the letter to the Order’s courier. He rides to Aurenhall every evening.'],
+  ['B','Und wer liest ihn dort zuerst?','And who gets to read it there first?']]},
  {id:'nebel',k:[2,2],map:'wald',leer:1,w:()=>1,z:[
   ['C','In diesem Nebel sieht man kaum die eigenen Stiefel.','You can barely see your own boots in this fog.'],
   ['L','Und trotzdem hat hier jemand einen Weg freigeschnitten.','And yet someone has cleared a path here.'],

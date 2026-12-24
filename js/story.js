@@ -65,7 +65,12 @@ async function talkAurel(){
     return;
   }
   if(!S.flags.bericht3){S.flags.bericht3=1;
-    await say('Aurelian','Lyra hat uns verlassen? Bedauerlich. Zweifel ist die erste Stufe der Verderbnis.');
+    await say('Aurelian','Lyra hat uns also verlassen. Bedauerlich. Zweifel ist die erste Stufe der Verderbnis.');
+    if(has('ivette')){
+      await K('Schwester Ivette war schon unterwegs, bevor Lyra gegangen ist.');
+      await say('Aurelian','Lyra hat an Mutter Oda geschrieben. „Wenn wir im Nebelwald wieder auf Kinder treffen, gehe ich.“ Ich lese, was meine Siegelträger schreiben.');
+      await K('Und mir hast du nichts gesagt?');
+      await say('Aurelian','Du hättest auf sie geachtet statt auf den Wald. Du solltest eine Heilerin haben, keine Sorge.')}
     await say('Aurelian','Die Brut flieht nach Süden, in die Dornenklamm. Dort gibt es Höhlen, älter als der Orden. Welche, steht im Landbuch.');
     await say('Aurelian','Geh nach Aurenhall. Das Landbuch liegt im Archiv unter der Kathedrale. Der Erzbischof lässt dich ein.');
     await say('Aurelian','Und noch etwas. Unten im Kerker tobt der Kettenkoloss. Bann ihn, bevor du aufbrichst. Ich dulde keine Schatten in meinem Haus, während du fort bist.');
@@ -1285,7 +1290,7 @@ async function ivetteJoin(){
   await say('Ivette','Schwester Ivette, Heilerin der Kathedrale von Aurenhall. Der Hohepriester schickt mich.');
   await say('Ivette','Er sagte, Eure Heilerin würde Euch heute verlassen. Und dass Ihr Ersatz braucht.');
   await K('Er wusste es?');
-  await say('Ivette','Der Hohepriester weiß vieles.');
+  await say('Ivette','Der Hohepriester weiß vieles. Jeder Brief aus dem Feld geht zuerst über seinen Tisch.');
   await Br('Na wunderbar. Eine Aufpasserin.');
   joinMember('ivette');
 }
@@ -1369,6 +1374,7 @@ async function talkOda(){
   f.oda=1;
   if(has('lyra')){await say('Mutter Oda','Lyra! Kind... du lebst.');await Ly('Mutter Oda!');await Nar('Lyra fällt der alten Frau in die Arme.');}
   else if(f.hexe)await say('Mutter Oda','Ihr reist ohne Lyra? Sie war hier, vor ein paar Tagen. Sie hat die ganze Nacht geweint.');
+  if(!has('lyra')&&f.hexe&&S.seal)await say('Mutter Oda','Vorher hatte sie mir geschrieben, dass sie gehen will. Der Brief kam aus Aurenhall. Das Wachs war schon gebrochen.');
   if(!S.seal){await say('Mutter Oda','Ihr tragt kein Siegel. Dann seht Ihr meine Gäste jetzt so, wie sie sind.');}
   else{
     await say('Mutter Oda','Und Ihr seid Kael. Der Ritter mit dem Siegel. Wisst Ihr, wo die Siegel gemacht werden?');

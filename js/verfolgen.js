@@ -112,7 +112,8 @@ function zielRing(x,y,art){
 let GPt=0;
 function drawGoal(ox,oy){
   if(!S||S.map==='turm'||!OPT.guide){goalChip([]);if(S&&!busy&&!stack.length&&now-GPt>600){GPt=now;zielPruefen()}return}
-  const k=S.map+'|'+JSON.stringify(S.flags).length+'|'+S.party.length+'|'+(S.ziel||'')+(S.ziele||[]).join()+(S.zielOhne||'');
+  // S.ttF und S.rbF: Fortschritt im Tarek-Kapitel und in Kaels Rückblenden, der steht nicht in S.flags
+  const k=S.map+'|'+JSON.stringify([S.flags,S.ttF,S.rbF])+'|'+S.party.length+'|'+(S.ziel||'')+(S.ziele||[]).join()+(S.zielOhne||'');
   // Nebenziele hängen auch an Zählern (besiegte Gegner, Aufträge), deshalb zweimal je Sekunde neu nachsehen
   if(!GPc||GPc.k!==k||(S.ziele||[]).some(k=>k)&&now-GPt>500){GPt=now;if(!busy&&!stack.length)zielPruefen();GPc={k,p:zielTgts().map(goalPoint)}}
   const L=GPc.p;goalChip(L);

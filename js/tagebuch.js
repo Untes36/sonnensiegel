@@ -301,7 +301,7 @@ EQ.bruchsiegel={n:'Zerbrochenes Siegel',s:'r',who:['kael','lyra','brann','sigrun
 RZ_NO.add('wachteid');RZ_NO.add('bruchsiegel');
 
 /* ---------- Cassians Aufgabe: Die verlorene Wache ---------- */
-PQ.cassian={t:'Die verlorene Wache',map:'wacht',x:16,y:11,look:'koenigsritter',where:'Wachturm am Grenzweg, große Halle',
+PQ.cassian={t:'Die verlorene Wache',map:'wacht',x:15,y:9,look:'koenigsritter',where:'Wachturm am Grenzweg, große Halle',
  start:async()=>{await say('Cassian','Kael. Eine Bitte. Nicht als Hauptmann.');await say('Cassian','Drei meiner Männer sind vor einer Woche zum Wachturm geritten. Sie sind nicht zurückgekommen.');
   await K('Deine erste Einheit?');await say('Cassian','Meine erste und einzige. Junge Burschen, jünger als ich. Rudger sagt, nachts kommen Dinge aus dem Wald, die selbst er nicht kennt.');
   await say('Cassian','Ich will sie finden. Lebend, wenn das Licht gnädig ist. Kommt Ihr mit?');await K('Immer.')},
