@@ -51,7 +51,7 @@ async function seite(f) {
   return { ctx, page };
 }
 const DE = /[äöüßÄÖÜ]|\b(und|der|das|nicht|ist|mit|ein|eine|ich|du|wir|auf|für|zu|von|aber|noch|schon|wenn|auch|nach|sich|sind|haben|wird|kann|doch|nur|hier|jetzt|mehr|wie|dein|mein|kein)\b/;
-const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Adele', 'Eckhart', 'Rosalie', 'Swantje', 'Lambert', 'Ruppert', 'Ivette', 'Aurelian', 'Morgenstein', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Jannik', 'Thekla', 'Ludo', 'Jette', 'Rochus', 'Ansgar', 'Hadwig', 'Barthel', 'Weidenauer', 'Baldur', 'Henrike', 'Agathe', 'Wenzel', 'Gudrun', 'Ottilie', 'Hinnerk', 'Velten', 'Mathilde', 'Fritzi', 'Bertold', 'Reinhild', 'Gesche', 'Käthe', 'Bruno', 'Rasmus', 'Fiete', 'Lene', 'Irmgard', 'Hanno', 'Lisbet', 'Hanna', 'Kunibert', 'Trude', 'Emil', 'Karl'];
+const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Adele', 'Eckhart', 'Rosalie', 'Swantje', 'Lambert', 'Ruppert', 'Ivette', 'Aurelian', 'Morgenstein', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Jannik', 'Thekla', 'Ludo', 'Jette', 'Rochus', 'Ansgar', 'Hadwig', 'Barthel', 'Weidenauer', 'Baldur', 'Henrike', 'Agathe', 'Wenzel', 'Gudrun', 'Ottilie', 'Hinnerk', 'Velten', 'Mathilde', 'Fritzi', 'Bertold', 'Gerlind', 'Gesche', 'Käthe', 'Bruno', 'Rasmus', 'Fiete', 'Lene', 'Irmgard', 'Hanno', 'Lisbet', 'Hanna', 'Kunibert', 'Trude', 'Emil', 'Karl'];
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 
 
@@ -287,7 +287,7 @@ async function vorteile(f) {
   gleich('Nachttracht', await kampf("S.party[0].eq.a='nacht_ruestung'", "const z=Math.random,h=k.hp;Math.random=()=>.05;B.tid=98;hurt(k,40,0);const a=h-k.hp;Math.random=()=>.9;B.tid=99;hurt(k,40,0);Math.random=z;return[a,h-k.hp-a]"), [0, 40]);
   const trank = r => kampf(`S.party[0].eq.a='${r}'`, "k.hp=5;await doCmd(B.pa.find(m=>m.id==='lyra'),{type:'it',k:'trank',t:k});return k.hp");
   const ohne = await trank('pirsch_ruestung'), mit = await trank('reise_ruestung'); gleich('Fernreisetracht', mit - ohne, 30);
-  gleich('Pfeife', await kampf("S.party[0].eq.r='reinhildspfeife'", "return gwPfeife()"), true);
+  gleich('Pfeife', await kampf("S.party[0].eq.r='gerlindspfeife'", "return gwPfeife()"), true);
   gleich('Dietrich', await kampf("S.party[0].eq.r='bertoldsdietrich'", "const z=Math.random;Math.random=()=>.15;let w=0;const p=crit;const a=crit();const alt=GW_KRIT;GW_KRIT=.15;w=crit();GW_KRIT=alt;Math.random=z;phys(k,B.en[0],1);return[a,w,GW_KRIT]"), [false, true, 0]);
   gleich('Beute, Rabatt, Fahrt', await ev(page, "[gwBeute(),gwRabatt(),gwFahrt()]"), [.75, .9, true]);
   gleich('Leise vorbei', await ev(page, "(()=>{const a=avgLv,b=enLv;const v=gwLeise(['geTest']);S.flags.gs_laut=1;const l=gwLeise(['geTest']);delete S.flags.gs_laut;return[v===(enLv('geTest')<=avgLv()-3),l,gwLeise([])]})()"), [true, false, false]);

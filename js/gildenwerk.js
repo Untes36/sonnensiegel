@@ -105,13 +105,13 @@ SM_NOX.gwnacht=(M,y,ar)=>{M.s([[9,14.4+y,1.6],[13.6,13.4+y,1.9],[18,14.4+y,1.4]]
 /* ---------- Vorteile und Meisterstücke ---------- */
 const GW_ALLE=['kael','lyra','brann','sigrun','ivette','morla','cassian','wolf','serana','tarek'];
 Object.assign(EQ,{
-  reinhildspfeife:{n:'Reinhilds Pfeife',s:'r',who:GW_ALLE,atk:4,spd:5,gfx:'die Gruppe handelt in der ersten Runde zuerst'},
+  gerlindspfeife:{n:'Gerlinds Pfeife',s:'r',who:GW_ALLE,atk:4,spd:5,gfx:'die Gruppe handelt in der ersten Runde zuerst'},
   geschespeitsche:{n:'Gesches Peitsche',s:'r',who:GW_ALLE,atk:5,spd:3,fx:'gold'},
   bertoldsdietrich:{n:'Bertolds Dietrich',s:'r',who:GW_ALLE,atk:3,spd:6,gfx:'öfter kritische Treffer'}});
-for(const k of['reinhildspfeife','geschespeitsche','bertoldsdietrich'])RZ_NO.add(k);
-Object.assign(I18N_D,{'Reinhilds Pfeife':'Reinhild’s Whistle','Gesches Peitsche':'Gesche’s Whip','Bertolds Dietrich':'Bertold’s Lockpick','die Gruppe handelt in der ersten Runde zuerst':'the party acts first in the first round','öfter kritische Treffer':'more frequent critical hits'});
+for(const k of['gerlindspfeife','geschespeitsche','bertoldsdietrich'])RZ_NO.add(k);
+Object.assign(I18N_D,{'Gerlinds Pfeife':'Gerlind’s Whistle','Gesches Peitsche':'Gesche’s Whip','Bertolds Dietrich':'Bertold’s Lockpick','die Gruppe handelt in der ersten Runde zuerst':'the party acts first in the first round','öfter kritische Treffer':'more frequent critical hits'});
 const gwTraegt=(m,k)=>!!(m&&m.eq&&m.eq.r===k);
-const gwPfeife=()=>!!B&&!B.wa&&B.pa.some(m=>m.hp>0&&gwTraegt(m,'reinhildspfeife'));// Reihenfolge der Runde in kampf.js
+const gwPfeife=()=>!!B&&!B.wa&&B.pa.some(m=>m.hp>0&&gwTraegt(m,'gerlindspfeife'));// Reihenfolge der Runde in kampf.js
 const gwBeute=()=>geRang('faehrte')>=4?.75:.55;// matDrop in story.js
 const gwRabatt=()=>geRang('handel')>=3?.9:1;// auPreis in aufstand.js
 // Altgeselle der Stillen Hand: An deutlich schwächeren Gegnern kommt die Gruppe unbemerkt vorbei (onStep in welt.js)

@@ -5,7 +5,7 @@
 const gsBereit=()=>gOffen()&&!!geMeister()&&!geFl().g_schluss&&Object.keys(GE_P).every(g=>geRang(g)>=4);
 const gsAus=()=>geFl().g_schluss===1,gsVoll=()=>geFl().g_glocke===1;
 // Namen, die Kael noch nicht mit einem Meisterstück zurückgeschrieben hat
-const G_NAMEN={esse:['Ansgar',()=>geM(8)===3],faehrte:['Reinhild',()=>gwM('faehrte',8)===3],handel:['Gesche',()=>gwM('handel',8)===3],hand:['Bertold',()=>gwM('hand',8)===3]};
+const G_NAMEN={esse:['Ansgar',()=>geM(8)===3],faehrte:['Gerlind',()=>gwM('faehrte',8)===3],handel:['Gesche',()=>gwM('handel',8)===3],hand:['Bertold',()=>gwM('hand',8)===3]};
 
 Object.assign(ORT_BILD,{
  // Vier Blätter an einem Brett
@@ -94,10 +94,10 @@ TB.push({k:'gilde33',w:f=>f.g_glocke,n:'Vier Blätter, ein Tag',t:[
   'Vier Blätter, die einzeln nichts bedeuten. Nebeneinander sind sie Kessel.',
   'Vier Blätter, die einzeln nichts bedeuten. Nebeneinander sind sie Kessel.',
   'Vier Blätter, die einzeln nichts bedeuten. Nebeneinander sind sie Kessel.',
-  'Jeder hat nur eine Kleinigkeit getan. Eine Kette, eine Karte, ein Wagen, ein Haken. So macht man das. Man verteilt es, bis niemand mehr etwas getan hat.'],r:'Die Glocke hängt wieder. Reinhild, Gesche, Ansgar, Bertold.'});
+  'Jeder hat nur eine Kleinigkeit getan. Eine Kette, eine Karte, ein Wagen, ein Haken. So macht man das. Man verteilt es, bis niemand mehr etwas getan hat.'],r:'Die Glocke hängt wieder. Gerlind, Gesche, Ansgar, Bertold.'});
 Object.assign(I18N_D,{'Vier Blätter, die einzeln nichts bedeuten. Nebeneinander sind sie Kessel.':'Four sheets that mean nothing on their own. Side by side, they are Kessel.',
  'Jeder hat nur eine Kleinigkeit getan. Eine Kette, eine Karte, ein Wagen, ein Haken. So macht man das. Man verteilt es, bis niemand mehr etwas getan hat.':'Each of them did only one small thing. A chain, a map, a wagon, a hook. That’s how it’s done. You spread it around until nobody has done anything.',
- 'Die Glocke hängt wieder. Reinhild, Gesche, Ansgar, Bertold.':'The bell hangs again. Reinhild, Gesche, Ansgar, Bertold.'});
+ 'Die Glocke hängt wieder. Gerlind, Gesche, Ansgar, Bertold.':'The bell hangs again. Gerlind, Gesche, Ansgar, Bertold.'});
 const G_ENDE={
   faehrte:['Am Rand von Weidenau sitzt eine Frau mit steifem Arm und bringt Kindern bei, Fährten zu lesen. Die erste Aufgabe ist immer die eigene.','At the edge of Weidenau sits a woman with a stiff arm, teaching children to read tracks. The first assignment is always their own.'],
   handel:['Auf dem Weg nach Weidenau steht ein Mann und zählt die Wagen, die zurückkommen. Er zählt jeden zweimal, vor Freude.','A man stands on the road to Weidenau, counting the wagons that come back. He counts each one twice, for joy.'],
