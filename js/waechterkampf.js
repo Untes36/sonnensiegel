@@ -83,7 +83,7 @@ function waWerte(id,helden){
 const waRest=n=>n===1?'noch 1 Runde':`noch ${n} Runden`;
 function waZeile(m,s){
   const k=Math.max(0,Math.min(100,m.hp/s.mhp*100));
-  return`<div class="pr wa${m.hp<=0?' ko':''}"><span class="nm">${esc(gT(m.n))}</span><span><b class="${k<25?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${k<25?'lo':k<50?'md':''}"><i style="width:${k}%"></i></i></span><span></span></div><div class="pr wa"><span class="wr">${esc(tr(waRest(B.wa?B.wa.rest:0)))}</span></div>`;
+  return`<div class="pr wa${m.hp<=0?' ko':''}"><span class="nm">${esc(gT(m.n))}</span><span><em class="wks">${wkHTML(m,wkPlatz(s))}</em><b class="${k<25?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${k<25?'lo':k<50?'md':''}"><i style="width:${k}%"></i></i></span><span></span></div><div class="pr wa"><span class="wr">${esc(tr(waRest(B.wa?B.wa.rest:0)))}</span></div>`;
 }
 function waMalen(m){
   const pose=m.pose||(m.hurtT>now?'hurt':m.cast?'cast':m.run?'run':'idle'),x=233+Math.round((m.ox||0)+(m.kx||0))+(m.jit>now?Math.round(rnd(-1.5,1.5)):0),y=112+Math.round(m.oy||0),al=m.al==null?1:m.al;

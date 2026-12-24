@@ -97,9 +97,8 @@ function bmsg(t,ms=1000){t=gT(t);
 function updPanel(){
   if(!B)return;
   const alive=B.en.filter(e=>e.hp>0);
-  const stB=u=>u.sts?Object.keys(u.sts).map(k=>`<i class="sd ${k}" title="${STN[k]}"></i>`).join(''):'';
-  B.enEl.innerHTML=alive.map(e=>`<div>${esc(eName(e))}${e.suf||''}<em class="lv${e.lv>avgLv()+4?' hi':''}">Lv ${e.lv}</em>${stB(e)}${e.panik?`<em class="lv hi" title="${tr('Panik')}">▲</em>`:''}${e.plan?'<em class="lv hi">!</em>':''}</div>`).join('');
-  B.paEl.innerHTML='<div class="pr ph"><span></span><span>LP</span><span>MP</span></div>'+B.pa.map((m,i)=>{const s=stats(m);if(m.wm)return waZeile(m,s);return`<div class="pr${i===B.act?' on':''}${m.hp<=0?' ko':''}"><span class="nm${(m.lb||0)>=100?' lbf':''}">${esc(m.n)}<em class="lv">Lv ${m.lv}</em>${stB(m)}<i class="gb lb"><i style="width:${Math.round(m.lb||0)}%"></i></i></span><span><b class="${m.hp<s.mhp/4?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${m.hp<s.mhp/4?'lo':m.hp<s.mhp/2?'md':''}"><i style="width:${Math.max(0,Math.min(100,m.hp/s.mhp*100))}%"></i></i></span><span>${m.mp}<i class="gb mp"><i style="width:${Math.max(0,Math.min(100,m.mp/Math.max(1,s.mmp)*100))}%"></i></i></span></div>`}).join('');
+  B.enEl.innerHTML=alive.map(e=>`<div>${esc(eName(e))}${e.suf||''}<em class="lv${e.lv>avgLv()+4?' hi':''}">Lv ${e.lv}</em>${wkHTML(e)}${e.panik?`<em class="lv hi" title="${tr('Panik')}">▲</em>`:''}${e.plan?'<em class="lv hi">!</em>':''}</div>`).join('');
+  B.paEl.innerHTML='<div class="pr ph"><span></span><span>LP</span><span>MP</span></div>'+B.pa.map((m,i)=>{const s=stats(m);if(m.wm)return waZeile(m,s);return`<div class="pr${i===B.act?' on':''}${m.hp<=0?' ko':''}"><span class="nm${(m.lb||0)>=100?' lbf':''}">${esc(m.n)}<em class="lv">Lv ${m.lv}</em><i class="gb lb"><i style="width:${Math.round(m.lb||0)}%"></i></i></span><span><em class="wks">${wkHTML(m,wkPlatz(s))}</em><b class="${m.hp<s.mhp/4?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${m.hp<s.mhp/4?'lo':m.hp<s.mhp/2?'md':''}"><i style="width:${Math.max(0,Math.min(100,m.hp/s.mhp*100))}%"></i></i></span><span>${m.mp}<i class="gb mp"><i style="width:${Math.max(0,Math.min(100,m.mp/Math.max(1,s.mmp)*100))}%"></i></i></span></div>`}).join('');
 }
 /* ---------- Kampfanimation ---------- */
 const ANIMS=[];
@@ -337,13 +336,14 @@ function magi(u,t,mult){let d=u.st.mag*mult*rnd(.9,1.1)-t.st.def*.25;if(t.guard)
 const aliveEn=()=>B.en.filter(e=>e.hp>0),alivePa=()=>B.pa.filter(m=>m.hp>0);
 async function pickEnemy(){
   const al=aliveEn();
-  const tip=e=>{const b=bes(e.id),t=[e.d.wk&&b.wk?'Schwäche: '+ELN[e.d.wk]:'',e.d.rs&&b.rs?'Widerstand: '+ELN[e.d.rs]:'',e.an?`${e.hp}/${e.mhp} LP`:''].filter(Boolean).join(' · ');if(t)note(eName(e)+' – '+t);else quiet()};
+  const tip=e=>{const b=bes(e.id),t=[e.d.wk&&b.wk?'Schwäche: '+ELN[e.d.wk]:'',e.d.rs&&b.rs?'Widerstand: '+ELN[e.d.rs]:'',e.an?`${e.hp}/${e.mhp} LP`:''].filter(Boolean).join(' · ');const w=wkText(e);if(t||w){note(t?eName(e)+' – '+t:eName(e));if(w)B.msgEl.textContent+=(t?' · ':' – ')+w}else quiet()};
   tip(al[0]);
   const r=await menu(al.map(e=>({l:eName(e)+(e.suf||'')})),{cls:'tgt',move:i=>{B.hl=al[i];tip(al[i])}});quiet();
   B.hl=null;return r<0?null:al[r];
 }
 async function pickAlly(dead,ohne){
-  const r=await menu(B.pa.map(m=>{const s=stats(m);return{l:m.n,r:`${m.hp}/${s.mhp}`,dis:m===ohne||(dead?m.hp>0:m.hp<=0)}}),{cls:'tgt',move:i=>{B.hlp=i}});
+  const tip=i=>{if(!wkNote(B.pa[i],B.pa[i].n))quiet()};
+  const r=await menu(B.pa.map(m=>{const s=stats(m);return{l:m.n,r:`${m.hp}/${s.mhp}`,dis:m===ohne||(dead?m.hp>0:m.hp<=0)}}),{cls:'tgt',move:i=>{B.hlp=i;tip(i)}});quiet();
   B.hlp=-1;return r<0?null:B.pa[r];
 }
 // Auto-Kampf: Heiler heilen bei Not, sonst Spezialangriff oder Angriff auf den schwächsten Gegner
@@ -382,7 +382,7 @@ function autoCmd(m){
 const GESTALTEN=['wolfsgestalt','vampirgestalt','werwolfgestalt'],gestaltVon=m=>skillsOf(m).find(k=>GESTALTEN.includes(k));
 async function chooseCmd(m){
   while(true){
-    const pt=planText();if(pt)note(pt);else quiet();
+    const pt=planText();if(pt)note(pt);else if(!wkNote(m,m.n))quiet();
     const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
     const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(m.vampG)its.push({l:'Blutkünste',k:'blut'});else{const v=gestaltVon(m);if(v)its.push({l:SK[v].kurz||SK[v].n,r:SK[v].mp+' MP',k:'verwandeln',dis:m.mp<SK[v].mp})}its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
