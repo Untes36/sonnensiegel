@@ -558,18 +558,6 @@ async function touchRune(k){
     else await Nar('Die Rune glimmt blau auf.')}
   else{f.rseq='';sfx('no');await Nar('Die Rune flackert und erlischt. Auch die anderen werden dunkel.')}
 }
-async function bossDrache(){
-  await Nar('Auf einem Felsvorsprung schläft ein riesiger Drache. Seine Schuppen glühen wie Kohlen.');
-  if(has('morla'))await say('Morla','Vharn, der Urdrache. Älter als der Orden, älter als die Berge. Weck ihn lieber nicht.');
-  if(has('brann'))await Br('Also, ich hätte nichts gegen einen Drachenzahn über dem Kamin.');
-  const r=await ask('Den Urdrachen herausfordern?',['Herausfordern','Lieber nicht']);if(r!==0)return;
-  const res=await battle(['urdrache'],{boss:1,music:'final',intro:'Der Urdrache Vharn erhebt sich!'});
-  if(res!=='win')return;
-  S.flags.drache=1;
-  await Nar('Vharn sinkt zu Boden. Zwischen seinen Klauen glänzen ein Zahn und ein glühender Stab.');
-  await gainGear('drachenzahn','Gefunden');await gainGear('drachenstab','Gefunden');
-  await Nar('Aus den abgeworfenen Schuppen lässt sich noch mehr machen.');await gainGear('drachenpanzer','Gefunden');await gainGear('drachenhelm','Gefunden');save();
-}
 async function bossStein(){
   if(!S.flags.runes){await Nar('Ein riesiger Felsen versperrt die Schlucht. In ihn sind drei Runen geritzt, alle erloschen.');
     if(has('morla'))await say('Morla','Der Steinwächter schläft. Die Runensteine in der Klamm wecken ihn. Lies die Tafel, Ritterlein.');return}
@@ -1684,7 +1672,7 @@ function goalTeile(){
     if(f.klamm&&!has('morla')&&!f.morlaGone)s('morla','In der Dornenklamm wohnt eine Hexe. Sie sucht Gesellschaft.',{map:'klamm',id:'morla'});
     if(f.hirte&&!f.turmTop)s('turm',S.tmax?`Sternenturm am Bergpass: Etage ${Math.min(10,S.tmax)} von 10 erreicht.`:'Am Bergpass steht ein alter Sternenturm. Zehn Etagen bis zu den Sternen.',{map:'pass',id:'turmtor'});
     if(f.stadt&&!(S.arena||{})[2])s('arena','Die Arena in Aurenhall sucht Herausforderer.',{map:'stadt',id:'arena'});
-    if(S.ng>0&&f.hexe&&!f.drache)s('drache','Tief in der Dornenklamm, im Osten der oberen Wiese, schläft etwas Uraltes.',{map:'klamm',id:'drache'});
+    if(f.hexe&&!f.wa_vharn)s('drache','Tief in der Dornenklamm, im Osten der oberen Wiese, schläft etwas Uraltes.',{map:'klamm',id:'drache'});
     if(S.seal)s('risse',`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
   }else if(f.route){
     if(S.memo.includes('brief')&&!f.maraBrief)s('mara','Bring Mara in der Sonnenburg den Brief ihres Sohnes.',{map:'burg',id:'mara'});
@@ -2000,7 +1988,7 @@ async function turmRune(n,k){
 async function turmBoss(n){
   const id=TF[n].boss;
   if(n===5)await Nar('Ein Koloss aus dunklem Stein, gespickt mit funkelnden Splittern. Sternenlicht pulsiert in seinen Fugen.');
-  else{await Nar('Die Turmspitze. Über euch nur noch der Nachthimmel. Auf einem Horst aus Blitzen thront eine riesige Harpyie.');if(has('morla'))await say('Morla','Die Sturmkönigin. Meine Mutter hat mir Geschichten über sie erzählt. Keine davon ging gut aus.')}
+  else{await Nar('Die Turmspitze. Über euch nur noch der Nachthimmel. Auf einem Horst aus Blitzen thront eine Königin mit Flügeln aus Sturm.');if(has('morla'))await say('Morla','Die Sturmkönigin. Meine Mutter hat mir Geschichten über sie erzählt. Keine davon ging gut aus.')}
   if(await ask(`${EN[id].n} herausfordern?`,['Kämpfen','Noch nicht'])!==0)return;
   if(await battle([id],{boss:1,music:n===10?'final':undefined,intro:`${EN[id].n} erhebt sich!`})!=='win')return;
   S.flags['tw'+n]=1;

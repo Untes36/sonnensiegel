@@ -227,10 +227,12 @@ async function mondlose(){
     if(S.flags.magnus)await say('Feldherr Magnus','Livia. Verzeih mir. Ich habe nicht hingesehen. Zwanzig Jahre lang nicht.');
     await ipNachMondlose();
     await say('Livia','Bring sie nach Hause, mein Kind. Alle, um die keiner weint. Dann kann ich auch gehen.');
+    if(typeof waFinale==='function')await waFinale(true);
     await Nar('Livia legt Kael die Hand an die Wange. Sie ist kalt, und dann warm. Dann ist sie fort, und mit ihr die Toten. Sie gehen nicht. Sie gehen heim.');
   }else{f.livia=2;
     await Nar('Kaels Klinge fährt herab. Die Mondlose schreit nicht. Sie summt, bis zuletzt.');
     await Nar('Die Schatten hinter ihr zerfallen. Sie gehen nicht heim. Sie sind einfach fort.');
+    if(typeof waFinale==='function')await waFinale(false);
     if(S.flags.magnus)await say('Feldherr Magnus','...Jetzt habe ich sie zweimal verloren.');
     await ipNachMondlose();
   }

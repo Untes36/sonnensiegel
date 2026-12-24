@@ -198,6 +198,7 @@ async function fqHain(){
   await He('Sie war die Letzte, die noch für die Toten gesungen hat. Die Toten hatten sie gern. Zu gern. Eines Tages kam sie nicht mehr.');
   if(!f.wiegenlied){await He('Ihr Lied geht so:');await say('Mutter Hedda',LIED);f.wiegenlied=1;await K('...Das kenne ich. Ich weiß nicht, woher. Aber ich kenne es.')}
   else await K('Das Lied. Sie hat das Lied gesungen.');
+  if(typeof waHain==='function')await waHain();
   if(S.seal)await addRiss('hain');
   await Nar('Fackeln zwischen den Bäumen. Rote Kutten. Die Inquisition hat euch verfolgt.');
   await say('Inquisitor','Der Hain des Schattenglaubens! Brennt ihn nieder!');

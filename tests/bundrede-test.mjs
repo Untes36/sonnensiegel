@@ -106,8 +106,8 @@ const alleLeute = (seite, lang, fem) => lauf({ name: `leute-${seite}-${lang}`, l
     if (await ev(page, 'brSeite()') !== seite) { soll(false, `${m}/${i}: Seite gewechselt`); await ev(page, `S.flags.bund=${B};0`); }
     soll(await ev(page, `(()=>{const t=gT(BR[${JSON.stringify(m)}][${JSON.stringify(i)}]['${seite}'][0][0]);return [...__R.texts].some(x=>x.includes(t))})()`), `${m}/${i}: Satz fehlt`);
   }
-  // Kaels eigene Sätze und die Gefährten am Feuer
-  await ev(page, "(()=>{const b=brSeite();run(async()=>{for(const t in BR_SATZ)if(BR_SATZ[t][b])await say('Kael',t);for(const id in BR_FEUER){S.party=[S.party[0],mkMember(id,1)];await campTalk()}});return 1})()"); await ruhe(page);
+  // Kaels eigene Sätze und die Gefährten am Feuer. Beginnt beim ersten Rasten ein Gefährtenkapitel (Ivette), muss der Satz beim nächsten kommen
+  await ev(page, "(()=>{const b=brSeite();run(async()=>{for(const t in BR_SATZ)if(BR_SATZ[t][b])await say('Kael',t);for(const id in BR_FEUER){S.party=[S.party[0],mkMember(id,1)];await campTalk();if(BR_FEUER[id][b]&&!(S.br||{})['feuer_'+id+'_'+b])await campTalk()}});return 1})()"); await ruhe(page);
   soll(await ev(page, "(()=>{const b=brSeite(),T=[...__R.texts];return Object.values(BR_SATZ).every(e=>!e[b]||T.some(x=>x.includes(gT(e[b][0]))))&&Object.values(BR_FEUER).every(e=>!e[b]||T.some(x=>x.includes(gT(e[b][0][0]))))})()"), 'Kaels Sätze oder Lagerfeuer fehlen');
   await ev(page, `run(async()=>{window.__k=await battle(['kultist','schatten'],{intro:BR_KULT,noFlee:1})});0`); if (seite !== 'd') await warteAuf(page, '!!B', 6000); else await sleep(1500);
   soll(await ev(page, '!!B') === (seite !== 'd'), 'Kultisten verhalten sich falsch');

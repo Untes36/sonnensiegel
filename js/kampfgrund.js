@@ -129,4 +129,4 @@ function drawBG(kind){
 // Lichter (Fenster, Fackeln, Kristalle) kommen nach der Abdunklung der Nacht
 function drawBGLicht(kind){kgSchichten(kgBild(kind,!!B.night),'licht')}
 // Welches Bild gehört zur Karte? Weidenau sieht nach der Besiedlung anders aus.
-const kgOrt=()=>{const k=MAPS[S.map].bg||'feld';return k==='dorf'?besiedelt('dorf')?'dorfneu':S.flags.hirte?'dorfleer':'dorf':k};
+const kgOrt=()=>{const k=(B&&B.ort)||MAPS[S.map].bg||'feld';return k==='dorf'?besiedelt('dorf')?'dorfneu':S.flags.hirte?'dorfleer':'dorf':k};
