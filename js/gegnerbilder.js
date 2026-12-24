@@ -15,9 +15,10 @@ const GB_FELL=(x,y)=>gbZ(x+(y>>1),y>>1)>.72?-.13:gbZ(x-(y>>1),y>>1)<.16?.1:0,
   GB_STEIN=(x,y)=>{const v=gbZ(x>>1,y>>1);return v>.84?-.16:v<.12?.12:0},
   GB_RINDE=(x,y)=>{const v=(x+Math.round(Math.sin(y*.35)*1.4))%4;return v===0?-.2:v===2?.07:0},
   GB_HAUT=(x,y)=>gbZ(x>>1,y>>1)>.86?-.18:0;
-function gbMal(s=1){
-  const D=gfRaster(112,80,16),G=D.G,X=x=>54+(x-40)*s,Y=y=>60+(y-60)*s;let ox=0,oy=0;
-  const hat=(x,y)=>{const r=G[y+16];return r&&r[x]};
+// Größere Wesen (js/waechterbilder.js) geben ein größeres Raster an: Breite, Höhe, Platz nach oben, Lage der Mitte
+function gbMal(s=1,rb=112,rh=80,ob=16,mx=54){
+  const D=gfRaster(rb,rh,ob),G=D.G,X=x=>mx+(x-40)*s,Y=y=>60+(y-60)*s;let ox=0,oy=0;
+  const hat=(x,y)=>{const r=G[y+ob];return r&&r[x]};
   const ton=(ra,k,x,y)=>ra[Math.max(0,Math.min(6,Math.floor(k*7+((x+y)&1?.16:-.16))))];
   const M={D,s,
     ruck(a,b){ox=a||0;oy=b||0},
@@ -49,7 +50,7 @@ function gbMal(s=1){
       for(const e of li)D.P(...e)},
     // leuchtender Punkt mit Schein
     glut(x,y,r,c,h='#ffffff'){M.k(x,y,r+1.2,r+1.2,gbMix(c,'#140c2c',.45),null,0);M.k(x,y,r,r,c,null,0);M.p(x,y,h)},
-    aus(L){return D.out(L,-42,-45)}};
+    aus(L){return D.out(L,12-mx,-29-ob)}};
   return M;
 }
 const gbLage=(o,pose,sw)=>({st:pose==='strike',ca:pose==='cast',ru:pose==='run',hu:pose==='hurt'||o.eye==='hurt',zu:o.eye==='blink'||o.eye==='closed'||pose==='hurt'||o.eye==='hurt',q:sw?1:0});
