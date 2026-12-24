@@ -82,6 +82,10 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node heilkunst-test.mjs` (etwa 20 Sekunden) prüft die Reiter Angriff, Heilung und Unterstützung (Tasten und Antippen), die neuen Techniken von Lyra und Ivette und die Wolfskünste, auf Deutsch und Englisch mit einem alten Spielstand.
 
+## Neue Künste
+
+`node kuenste-test.mjs` (etwa eine halbe Minute) prüft die Techniken aus js/kuenste.js: wer sie lernt, Cassians Speerwürfe (Speer verlässt die Hand und kommt zurück), Wirkungen und englische Texte, mit einem alten Spielstand. Das Aussehen aller Techniken prüft `techniken-test.mjs`.
+
 ## Waffen und Rüstungen
 
 `node sense-test.mjs` prüft Kaelas Sensen (unter einer Minute): Bild und Name jeder Waffe, Schwung, Techniken, Ultimate, Rückblende, alter Spielstand, deutsch und englisch, und dass Kael sein Schwert behält. Ein neues Schwert für Kael braucht einen Eintrag in `SENSE` (js/sense.js).
