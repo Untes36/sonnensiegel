@@ -3,7 +3,7 @@
 MAT.stahl='Schmelzstahl';
 const STAHL_KOST={a:[2,3,5,6,8],h:[1,2,4,5,6]};         // Schmelzstahl je Stufe
 const STAHL_GOLD={a:[500,700],h:[420,600]};             // Gold für +4 und +5, darunter gilt RECIPE
-const upMax=slot=>STAHL_KOST[slot]?STAHL_KOST[slot].length:RECIPE[slot].length;
+const stahlMax=slot=>STAHL_KOST[slot]?STAHL_KOST[slot].length:RECIPE[slot].length;
 const upGold=(slot,u)=>RECIPE[slot][u]?RECIPE[slot][u].g:STAHL_GOLD[slot][u-RECIPE[slot].length];
 // Womit die nächste Stufe geht: jede Zeile ist eine Möglichkeit
 function upWege(slot,u){
@@ -21,7 +21,8 @@ const smErtrag=id=>Math.max(1,Math.round(rzPow(EQ[id])/4))+(smLetztes(id)?upOf(i
 const SM_START=new Set(Object.values(DEF_EQ).flatMap(e=>Object.values(e)));
 // Weder im Laden noch als Beute zu bekommen
 const smEinmalig=id=>smLetztes(id)&&!EQ[id].p&&!(EQ[id].drop<=4)&&!SM_START.has(id);
-const smListe=()=>Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id]&&STAHL_KOST[EQ[id].s]).sort((a,b)=>rzPow(EQ[a])-rzPow(EQ[b]));
+// rs_…: persönliche Rüstungen der Essegilde, die wachsen mit und bleiben ganz
+const smListe=()=>Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id]&&STAHL_KOST[EQ[id].s]&&!/^rs_/.test(id)).sort((a,b)=>rzPow(EQ[a])-rzPow(EQ[b]));
 
 async function schmelzMenu(){
   S.up=S.up||{};S.mat=S.mat||{};let st=0;

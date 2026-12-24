@@ -421,11 +421,11 @@ async function smithMenu(){
     if(!m)return;
     while(true){
       const sl=['w','a','h'].filter(k=>m.eq[k]);
-      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id,m)}`,r:u>=upMax(k)?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
+      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id,m)}`,r:u>=stahlMax(k)?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
       if(r===sl.length){await info(matHTML());continue}
       if(r<0||r>sl.length)break;
       const k=sl[r],id=m.eq[k],u=upOf(id);
-      if(u>=upMax(k)){await info(`<h3>${esc(eqN(id,m))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
+      if(u>=stahlMax(k)){await info(`<h3>${esc(eqN(id,m))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
       const gold=upGold(k,u),wege=upWege(k,u);let weg;
       if(k==='w'){
         weg=wege[0];const ok=S.gold>=gold&&matDa(weg);
