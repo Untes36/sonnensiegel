@@ -2237,7 +2237,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>`:''}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){

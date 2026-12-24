@@ -5,9 +5,9 @@
 /* ---------- Bausteine ---------- */
 // Leuchtfarbe und dunkle Farbe für den Einschub
 const UL_FARBE={weltenbaum:['#a8e07a','#1e4a20'],ewigenacht:['#b8a0ff','#1c1048'],halbwolf:['#ff6a4a','#6a0c18'],kael:['#ffe07a','#9a4a08'],lyra:['#ffb090','#8a2c3c'],ivette:['#c0d8ff','#24387c'],morla:['#c890ff','#4a1468'],brann:['#ffb060','#6a3010'],sigrun:['#bfe8ff','#1e4a68'],cassian:['#ffd060','#7a1818'],wolf:['#c8c0ff','#28225c'],serana:['#ffd84a','#3a1420'],tarek:['#dce8ff','#2c3a68']};
-// In der Wolfsgestalt haben Kael und Kaela eine eigene Ultimate
+// In der Wolfsgestalt und in der Vampirgestalt (vampir.js) haben Kael und Kaela eine eigene Ultimate
 // und bei Altem Kreis und Letzter Dämmerung je eine der Fraktion (BUND_LB in bund.js)
-const lbId=m=>m.wolfG&&m.id==='kael'?'halbwolf':BUND_LB[kunstVon(m)]||m.id;
+const lbId=m=>m.wolfG&&m.id==='kael'?'halbwolf':m.vampG&&m.id==='kael'?'vampir':BUND_LB[kunstVon(m)]||m.id;
 const UL_BODEN=86;// Höhe des Horizonts
 // Wie eff(), folgt aber dem Kampftempo. hinten=1 zeichnet hinter die Figuren.
 function ulBild(ms,draw,hinten,warten=0){if(B)B.eff.push({t0:T0()+warten*spdF(),ms:ms*spdF(),draw,h:hinten?1:0})}
