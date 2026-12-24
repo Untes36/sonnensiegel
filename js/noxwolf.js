@@ -178,7 +178,7 @@ async function panikPruefen(){
 /* ---------- Das Angebot ---------- */
 // Zwei getrennte Angebote (David): Egal, was Kael für sich entscheidet, der Werwolf fragt gleich danach auch nach Nox.
 // Ist über Kael schon entschieden (alter Spielstand, Vampir, dreimal Nein), kommt er allein für Nox. Nox behält die Gestalt für immer.
-const nxOffen=()=>!!S&&has('wolf')&&!S.flags.noxWerwolf&&(S.flags.noxNein||0)<NW_ANGEBOT_MAX;
+const nxOffen=()=>!!S&&has('wolf')&&!rwTot()&&!S.flags.noxWerwolf&&(S.flags.noxNein||0)<NW_ANGEBOT_MAX;
 const nxAngebotOk=()=>nxOffen()&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&!S.flags.endB&&!!(S.flags.halbwolf||S.flags.wolfNein||S.flags.vampir)
   &&S.flags.wolfAngN!==nachtNr()&&S.flags.vampAngN!==nachtNr()&&((S.nxS=(S.nxS||0)+1)>=NW_ANGEBOT_SICHER||Math.random()<NW_ANGEBOT_P);
 async function nxAngebot(gleich){

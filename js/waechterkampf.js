@@ -49,7 +49,13 @@ const WA={
   k:[{k:'tagschwinge',n:['Tagschwinge','Wing of Day'],d:['Trifft einen Gegner erst mit Feuer, dann mit Licht.','Hits one enemy with fire, then with light.'],z:'en'},
      {k:'nachtschwinge',n:['Nachtschwinge','Wing of Night'],d:['Trifft alle Gegner.','Hits all enemies.'],z:'alle'},
      {k:'asche',n:['Asche','Ashes'],d:['Fällt sie, steht sie einmal mit halben LP wieder auf.','If she falls, she rises once with half her HP.'],z:'selbst',vor:1}],
-  u:['Neuer Morgen','New Morning']}
+  u:['Neuer Morgen','New Morning']},
+ // Der letzte Hainwächter (js/rhovan.js): kein alter Wächter mit Stein, er kommt auf ein Heulen statt auf das Lied
+ rhovan:{n:['Rhovan','Rhovan'],t:['Der letzte Hainwächter','The Last Warden of the Grove'],c:['#a8ccff','#1a2250'],f:[1.05,1.14,1.05,.85,1.25],ein:'seite',
+  k:[{k:'mondriss',n:['Mondriss','Moon Rend'],d:['Trifft einen Gegner zweimal und reißt seine Deckung auf.','Hits one enemy twice and tears its guard open.'],z:'en'},
+     {k:'rudelruf',n:['Ruf des Hains','Call of the Grove'],d:['Die Geister der alten Hainwächter jagen durch alle Gegner.','The spirits of the old wardens charge through all enemies.'],z:'alle'},
+     {k:'zweiwoelfe',n:['Zwei Wölfe','Two Wolves'],d:['Speerstoß auf einen Gegner. Ist Nox auf den Beinen, greift er mit an.','A spear thrust at one enemy. If Nox is still standing, he joins the attack.'],z:'en'}],
+  u:['Die letzte Wacht','The Last Watch']}
 };
 const WA_IDS=Object.keys(WA);
 // Der Löwe an der Kette hat für Kael keinen Namen
@@ -125,6 +131,7 @@ async function waRufen(id){
   B.waRief=1;
   const kael=helden.find(x=>x.id==='kael');quiet();
   if(waKette(id)){await castP(kael,'#c8d4e8');await bmsg('Kael hält die Kette aus Mondsilber fest. Irgendwo klirrt es.',1300)}
+  else if(id==='rhovan'){await castP(kael,W_.c[0]);const[x,y]=pC(kael);for(let i=0;i<3;i++)tkRing(x,y-14,110,W_.c[0],760,1,3,i*160);await bmsg('Kael legt den Kopf in den Nacken und heult. Aus dem Dunkeln antwortet jemand.',1500)}
   else{await castP(kael,W_.c[0]);fxNotes(pC(kael),[160,60],W_.c[0],6,1200);await bmsg('Kael singt: „Wach auf, mein Land, die Nacht ist um.“',1500)}
   await uncastP(kael);quiet();
   await waGehen(helden);
@@ -231,8 +238,21 @@ const WA_KUNST={
 
   async tagschwinge(u,t){await waSprung(u,t,async()=>{const[x,y]=eC(t),f=eF(t)[1];tkHieb(x,y,-.7,40,'#ff8a40',8);tkFeuer(x,f,20,46,800);waSchaden(u,t,.86,{el:'feuer',mag:1});await sleep(240);if(t.hp<=0)return;tkHieb(x,y,.7,40,'#ffe890',8);ulSaeule(x,f,16,'#fff4c0','#ffd860',700,.8);shake(8,340);waSchaden(u,t,.86,{el:'licht',mag:1})},34)},
   async nachtschwinge(u,t,ts){await waZauber(u,420);u.cast=0;u.pose='strike';for(const e of ts){const[x,y]=eF(e);baNacht(x,y,17,'#a080ff',900)}ulBild(900,k=>{g.save();ulSternhimmel(ulA(k,.2,.3)*.9);g.restore()},1);await sleep(300);shake(7,460);for(const e of ts){waSchaden(u,e,1.12,{mag:1});await sleep(60)}await sleep(520)},
-  async asche(u){const[x,y]=pC(u);burst(x,y+30,50,['#ff9a40','#ffd080','#6a5a60'],{w:44,vy:-50,g:-20,stag:14,lmin:600,lmax:1200,sz:2});u.asche=1;fx(x,y-40,'Asche','#ffb070');sfx('heal');await sleep(860)}
+  async asche(u){const[x,y]=pC(u);burst(x,y+30,50,['#ff9a40','#ffd080','#6a5a60'],{w:44,vy:-50,g:-20,stag:14,lmin:600,lmax:1200,sz:2});u.asche=1;fx(x,y-40,'Asche','#ffb070');sfx('heal');await sleep(860)},
+
+  async mondriss(u,t){await waSprung(u,t,async()=>{for(let i=0;i<2;i++){if(t.hp<=0)break;const[x,y]=eC(t);tkKralle(x,y,1.7,i?'#ffffff':'#a8ccff',i?1:-1,520);tkSplitter(x,y,10,['#c8dcff','#5c6c98','#ffffff'],1);shake(6+i*3,300);waSchaden(u,t,.84);if(!i)await sleep(210)}
+    if(t.hp>0){const[x,y]=eC(t);setBuf(t,'mark',3);fx(x,y-t.s*10-8,'Deckung ↓','#ffb070')}},30)},
+  async rudelruf(u,t,ts){await waZauber(u,420);sfx('lvl');const[mx,my]=ulMitte(ts);tkGrund('#060a24',.55,1700);rhRudel(-1,my,1150,5);await sleep(520);shake(8,620);
+    for(const e of ts){const[x,y]=eC(e);tkKralle(x,y,1.3,'#a8ccff',-1,460);tkFunken(x,y,14,['#d8e8ff','#8ab8ff'],{vmax:130,g:40});waSchaden(u,e,1.14);await sleep(80)}await sleep(460)},
+  async zweiwoelfe(u,t){const n=rhNox();await waSprung(u,t,async()=>{const[x,y]=eC(t);tkHieb(x,y,.1,46,'#d8e8ff',6);tkStern(x,y,34,'#a8ccff',8,380);shake(8,340);waSchaden(u,t,n?1.25:1.6,{durch:1})},10);
+    if(!n||t.hp<=0)return;const[x,y]=eC(t),lk={...lookOf(n),...(S.flags.noxWerwolf?{werwolf:1}:{}),eye:'open'};
+    ulBild(620,k=>{const q=EASE.i(Math.min(1,k*1.5)),X=330+(x+10-330)*q;fig({...lk,pose:k>.6?'strike':'run',fr:Math.floor(now/80)%2,sw:0},Math.round(X),Math.round(y-14-Math.sin(q*Math.PI)*26),1,{hd:1,alpha:k>.85?(1-k)/.15:1})},0);
+    await sleep(410);tkKralle(x,y,1.5,'#8a7aff',1,480);tkSplitter(x,y,12,['#2c2838','#8a84d8','#ffffff'],1);shake(7,320);fx(x+8,y-t.s*10-16,'Nox','#c8c0ff');waSchaden(u,t,.78);await sleep(420)}
 };
+// Rhovans Rudel: durchscheinende Wölfe laufen durchs Bild, r ist die Richtung wie bei den Ultimates
+const rhNox=()=>S.party.find(m=>m.id==='wolf'&&m.hp>0);
+function rhRudel(r,my,ms,zahl){for(let i=0;i<zahl;i++){const y=my-30-(zahl-1)*7+i*14,d=(i*37%zahl)/zahl*.34;
+  ulBild(ms,k=>{const q=(k-d)/.62;if(q<=0||q>=1)return;const x=r<0?350-q*430:-60+q*430;for(const[n,a]of[[26,.16],[12,.3],[0,.72]])fig({...LK.kriegswolf,pose:'run',fr:Math.floor(q*16+i)%2,sw:0,eye:'open'},Math.round(x-r*n),Math.round(y-Math.abs(Math.sin(q*18+i))*6),1,{hd:1,flip:r<0,alpha:a,tint:n?'#5a8ae0':'#c8dcff'})},0)}}
 
 /* ---------- Die Ultimates ---------- */
 // q: u wer sie einsetzt, mx/my Mitte der Ziele am Boden, P Fußpunkte der Ziele, hit() trifft alle, zap() trifft ein zufälliges Ziel und gibt dessen Fußpunkt zurück
@@ -285,7 +305,14 @@ const WA_ULT={
     ulBuehne(4800,['#0a0620','#3a1a5a','#a04a70'],['#4a2a50','#120820'],(k,a)=>{ulSternhimmel(a*(1-ulK(k,.25,.5)));const m=ulK(k,.25,.55);if(m>0){g.globalAlpha=a*m;const v=g.createLinearGradient(0,-20,0,UL_BODEN);v.addColorStop(0,'#7ab0e0');v.addColorStop(.6,'#ffc890');v.addColorStop(1,'#fff4c0');g.fillStyle=v;g.fillRect(-60,-60,W+120,UL_BODEN+60);ulSonne(160,UL_BODEN+14-m*34,24,a*m)}ulBerge('#2a1440',20,1.7,a)});
     q.u.cast=1;const[ux,uy]=ulPC(q.u);ulAura(q.u,'#ffb070',1300);ulBild(4000,k=>ulFluegel(ux,uy-20,110,EASE.o(ulK(k,.02,.25)),'#ff9a50',ulA(k,.1,.25)*.8),1);await sleep(1600);
     ulBild(2900,k=>{g.save();for(const[x,d,p,c]of F_){const u=(k*1.3+d)%1;g.globalAlpha=Math.sin(u*Math.PI)*ulA(k,.1,.25);g.save();g.translate(x+Math.sin(u*6+p)*10,u*190-10);g.rotate(Math.sin(u*5+p));g.fillStyle=c;g.beginPath();g.ellipse(0,0,1.6,5,0,0,7);g.fill();g.restore()}g.restore()});
-    shake(6,900);for(const[x,y]of q.P)ulSaeule(x,y,32,'#fff4d0','#ff9a50',1400,1);await sleep(240);ulBlitz(700,'#fff4e0');q.hit();ulWelle(q.mx,q.my,'#ffd090',230,1000);ulWucht(q.mx,q.my-16,16,1000);await sleep(1700)}
+    shake(6,900);for(const[x,y]of q.P)ulSaeule(x,y,32,'#fff4d0','#ff9a50',1400,1);await sleep(240);ulBlitz(700,'#fff4e0');q.hit();ulWelle(q.mx,q.my,'#ffd090',230,1000);ulWucht(q.mx,q.my-16,16,1000);await sleep(1700)},
+  // Der Mond steht über den sieben Steinen, das alte Rudel läuft noch einmal, und zuletzt fällt der Speer
+  async rhovan(q){ulBuehne(5000,['#03051a','#14205a','#5a78c0'],['#24305a','#070a1c'],(k,a)=>{ulSternhimmel(a);ulMond(160,64-EASE.o(ulK(k,0,.35))*26,20+EASE.o(ulK(k,0,.4))*14,a,['#f4f8ff','#c8d8f8','#8ab0ff']);ulBerge('#0a1030',26,1.2,a);
+      for(let i=0;i<7;i++){const x=40+i*40,h=20+i*13%9;g.globalAlpha=a;g.fillStyle='#060920';g.fillRect(x-6,UL_BODEN-h,12,h+2);g.fillRect(x-4,UL_BODEN-h-3,8,3);g.globalAlpha=a*(.4+.4*Math.sin(now/300+i));g.fillStyle='#a8ccff';g.fillRect(x-1,UL_BODEN-h+5,2,6)}});
+    q.u.cast=1;ulAura(q.u,'#a8ccff',1500);ulBild(1300,k=>ulWolfskopf(160,40,1.1,.45*Math.sin(Math.min(1,k*1.6)*Math.PI/2),.8*ulA(k,.25,.25)),1);await sleep(1150);baGrollen();shake(6,1300);
+    rhRudel(q.r,q.my,1500,7);await sleep(1150);q.u.cast=0;q.u.pose='strike';
+    ulBild(300,k=>tkSpeer(160+(q.mx-160)*k,30+(q.my-34)*k,Math.atan2(q.my-34,q.mx-160),74,['#a8ccff','#ffffff','#5a8ae0'],6));await sleep(270);
+    for(const[x,y]of q.P)ulSaeule(x,y,26,'#e8f2ff','#5a8ae0',1200,1);ulBlitz(620,'#e8f2ff');q.hit();ulRisse(q.mx,q.my,1800,'#a8ccff',14,160);ulWelle(q.mx,q.my,'#a8ccff',240,1000);ulWucht(q.mx,q.my-16,17,1000);await sleep(1600)}
 };
 // Wirkung: Stärke gegen jeden Gegner, dazu Element und Folgen. nach(helden) kommt, wenn die Helden wieder da sind
 const waHeld=(m,f)=>{const s=stats(m),v=Math.min(Math.round(s.mhp*f),s.mhp-m.hp);if(v>0){m.hp+=v;const[x,y]=pC(m);fxHeal(x,y);healFx(m,v)}};
@@ -299,7 +326,8 @@ const WA_ENDE={
   odrun:{m:2.8,nach:l=>{for(const m of l)if(m.hp>0){setBuf(m,'def',4);const[x,y]=pC(m);fxDome(x,y,'#ffc070');fx(x,y-20,'Abwehr ↑','#ffc070')}},sagt:'Der Berg steht jetzt vor den Helden.'},
   marun:{m:3,mag:1,el:'eis'},
   vharn:{m:3.7,mag:1,el:'feuer'},
-  ysmera:{m:2.9,mag:1,el:'licht',nach:l=>{for(const m of l)if(m.hp<=0){m.hp=Math.ceil(stats(m).mhp/2);m.koMsg=0;const[x,y]=pC(m);tkEngel(m,1000);anim(400,k=>m.koR=1-k);healFx(m,m.hp)}},sagt:'Wer gefallen ist, wacht auf.'}
+  ysmera:{m:2.9,mag:1,el:'licht',nach:l=>{for(const m of l)if(m.hp<=0){m.hp=Math.ceil(stats(m).mhp/2);m.koMsg=0;const[x,y]=pC(m);tkEngel(m,1000);anim(400,k=>m.koR=1-k);healFx(m,m.hp)}},sagt:'Wer gefallen ist, wacht auf.'},
+  rhovan:{m:3.2,folge:t=>setBuf(t,'mark',3),nach:l=>{for(const m of l)if(m.hp>0){setBuf(m,'atk',4);setBuf(m,'zauber',4);const[x,y]=pC(m);fx(x,y-20,'Angriff ↑','#a8ccff')}},sagt:'Das Rudel läuft jetzt neben den Helden.'}
 };
 async function waUltimate(m){
   const id=m.wm,E=WA_ENDE[id];quiet();planTextAus();
@@ -402,6 +430,7 @@ Object.assign(I18N_D,{'✧ Rufen':'✧ Summon','Sonnenlöwe':'Sun Lion','Wen ruf
   'Ein Blatt fällt auf jeden, der noch steht.':'A leaf falls on everyone still standing.',
   'Der Wind schiebt die Helden nach vorn.':'The wind pushes the heroes forward.',
   'Der Berg steht jetzt vor den Helden.':'The mountain now stands before the heroes.',
+  'Kael legt den Kopf in den Nacken und heult. Aus dem Dunkeln antwortet jemand.':'Kael throws back {his|her} head and howls. Something answers from the dark.','Das Rudel läuft jetzt neben den Helden.':'The pack now runs beside the heroes.',
   'Wer gefallen ist, wacht auf.':'Those who have fallen awaken.'});
 fRegel('noch {0} Runden','{0} rounds left');
 fRegel('{0} ist zu schwer verwundet und zieht sich zurück.','{0} is too badly wounded and withdraws.');

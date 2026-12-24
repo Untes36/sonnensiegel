@@ -56,7 +56,10 @@ const F = [
   // Wächter als Gegner; ruf-…: derselbe Kampf, aber ein Wächter kommt in Runde 1 zu Hilfe
   { k: 'wvesper', map: 'kessel', ch: 2, lv: 10, g: A }, { k: 'wilvar', map: 'stadt', ch: 2, lv: 10, g: A }, { k: 'wlinnar', map: 'wald', ch: 3, lv: 13, g: C3 }, { k: 'wmarun', map: 'bucht', ch: 3, lv: 13, g: C3 },
   { k: 'wodrun', map: 'klamm', ch: 4, lv: 17, g: R, r: 1 }, { k: 'wysmera', map: 'wald', ch: 3, lv: 25, g: C3 },
-  ...['vesper', 'ilvar', 'linnar', 'marun', 'vharn', 'aelis', 'odrun', 'ysmera'].map(id => ({ k: 'ruf-' + id, map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['aurelian'], ruf: id })),
+  // Rhovan am Hain; rw…: die Jäger seines Rudels, sie sollen schwerer sein als der stärkste Überfall der Schattenreiter (reiter-drei)
+  { k: 'wrhovan', map: 'wald', ch: 3, lv: 13, g: C3 }, { k: 'rwblut', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'rwbleich', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'rwkette', map: 'feld', ch: 3, lv: 13, g: C3 },
+  { k: 'reiter-drei', map: 'feld', ch: 3, lv: 13, g: C3, en: ['schattenreiter', 'schattenreiter', 'schattenreiter'] },
+  ...['vesper', 'ilvar', 'linnar', 'marun', 'vharn', 'aelis', 'odrun', 'ysmera', 'rhovan'].map(id => ({ k: 'ruf-' + id, map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['aurelian'], ruf: id })),
   // Gruppen und normale Kämpfe
   { k: 'w-feld', map: 'feld', ch: 1, lv: 2, g: A, enc: 1 }, { k: 'w-wacht', map: 'wacht', ch: 1, lv: 3, g: A, enc: 1 }, { k: 'w-kessel', map: 'kessel', ch: 2, lv: 6, g: A, enc: 1 },
   { k: 'w-bucht', map: 'bucht', ch: 2, lv: 7, g: A, enc: 1 }, { k: 'w-pass', map: 'pass', ch: 2, lv: 8, g: A, enc: 1 }, { k: 'w-moor', map: 'moor', ch: 2, lv: 8, g: A, enc: 1 }, { k: 'w-kerker', map: 'kerker', ch: 2, lv: 9, g: A, enc: 1 }, { k: 'w-wald', map: 'wald', ch: 2, lv: 9, g: A, enc: 1 },

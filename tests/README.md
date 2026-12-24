@@ -136,3 +136,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Nox als Werwolf
 
 `node noxwolf-test.mjs` (etwa eine Minute) prüft die getrennten Angebote des Werwolfs für die Hauptfigur und für Nox (js/noxwolf.js), auch wenn die Hauptfigur Vampirblut trägt, dazu Verwandlung, eigene Wolfskünste, die Panik der Gegner und einen alten Spielstand. `--bilder=ordner` speichert Bilder.
+
+## Rhovan und sein Rudel
+
+`node rhovan-test.mjs` (etwa eine Minute) prüft das Wiedersehen mit dem Werwolf am Hain (js/rhovan.js): wann er kommt, Spur bei Tag, Kampf, Verschonen und Töten, Rufen im Kampf, die Jagd der drei Elite-Werwölfe mit Warnung, Tagebuch, Monsterbuch und Enden, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße. Mit `--bilder=ordner` entstehen Bilder, mit `--nur=schonen` oder `--nur=toeten` läuft nur eine Seite. Wie stark die Jäger im Vergleich zu den Schattenreitern sind, zeigt `node balance-test.mjs --nur='wrhovan,rw*,reiter-drei'`.

@@ -7,14 +7,15 @@
      wa_<id>  1 folgt Kael, 2 fort (Beute genommen), 5 nach dem Finale gegangen; nur Ilvar: 3 Kette abgelehnt, 4 folgt an der Kette
      wn_<id>  Kael hat den Namen verstanden
      waSchwach Ilvar wurde an der Kette benutzt und bleibt geschwächt, waKampf_<id> schon besiegt, Wahl noch offen
-   Vharn hat seinen Namen behalten, Ysmera nennt ihren selbst. Ysmera gibt es nur im Neuen Spiel+. */
+   Vharn hat seinen Namen behalten, Ysmera nennt ihren selbst. Ysmera gibt es nur im Neuen Spiel+.
+   Rhovan (js/rhovan.js) gehört nicht zu den acht: Er ist der letzte Hainwächter und kommt ohne Lied, auf ein Heulen. */
 
 const WA_RISS=6;
 const waSt=id=>(S&&S.flags['wa_'+id])||0;
 const waKlar=()=>!!S&&(!S.seal||riss()>=WA_RISS);
-const waNameDa=id=>id==='vharn'||id==='ysmera'||!!S.flags['wn_'+id];
+const waNameDa=id=>id==='rhovan'||id==='vharn'||id==='ysmera'||!!S.flags['wn_'+id];
 const waMitLied=()=>!!S.flags.wmLied;
-function waFrei(id){const s=waSt(id);if(id==='ilvar'&&s===4)return 2;return s===1?(waNameDa(id)&&waMitLied()?2:1):0}
+function waFrei(id){const s=waSt(id);if(id==='rhovan')return s===1?2:0;if(id==='ilvar'&&s===4)return 2;return s===1?(waNameDa(id)&&waMitLied()?2:1):0}
 const waNormal=()=>!!S&&!S.tt&&!S.rb&&!S.auR;
 const waHirsch=()=>kgSt('kghirsch')===2||kgSt('kghirsch')===4;
 
@@ -26,10 +27,11 @@ Object.assign(EN,{
   wlinnar:{boss:1,real:1,lvS:1,n:'Der Lindenbär',tn:'Linnar',look:'linnar',hp:1280,atk:30,def:14,mag:20,spd:8,xp:110,g:0,wk:'feuer',lines:['*Lindenblüten rieseln aus seinem Fell*','*Ein Brummen, das man in den Füßen spürt*','*Wurzeln knacken unter seinen Tatzen*']},
   wmarun:{boss:1,real:1,lvS:1,n:'Die Flut',tn:'Marun',look:'marun',hp:1200,atk:28,def:13,mag:29,spd:12,xp:110,g:0,wk:'feuer',rs:'eis',lines:['*Das Wasser steigt bis zu den Knien*','*Sie schiebt sich zwischen Kael und das Meer*','*Ein tiefer Ton, wie in einer Muschel*']},
   wodrun:{boss:1,real:1,lvS:1,n:'Die Bergschildkröte',tn:'Odrun',look:'odrun',hp:1650,atk:30,def:21,mag:20,spd:4,xp:130,g:0,wk:'eis',rs:'feuer',lines:['Noch. Nicht. Genug.','Ich trage. Mehr als dich.','Zeig. Es. Mir.']},
-  wysmera:{boss:1,real:1,lvS:1,n:'Der Phönix',tn:'Ysmera',look:'ysmera',hp:1000,atk:28,def:13,mag:32,spd:15,xp:150,g:0,wk:'eis',rs:'feuer',lines:['Diesen Hieb kenne ich noch.','Beim letzten Mal hast du hier gezögert.','Du wirst besser. Jedes Mal ein wenig.']}
+  wysmera:{boss:1,real:1,lvS:1,n:'Der Phönix',tn:'Ysmera',look:'ysmera',hp:1000,atk:28,def:13,mag:32,spd:15,xp:150,g:0,wk:'eis',rs:'feuer',lines:['Diesen Hieb kenne ich noch.','Beim letzten Mal hast du hier gezögert.','Du wirst besser. Jedes Mal ein wenig.']},
+  wrhovan:{boss:1,real:1,lvS:1,n:'Der alte Werwolf',tn:'Der alte Werwolf',look:'rhovan',hp:1280,atk:31,def:13,mag:18,spd:15,xp:130,g:0,wk:'feuer',lines:['Zeig mir, warum einer bei dir bleibt.','Bei Tag mit dem Speer. Bei Nacht mit den Zähnen.','Der Kleine sieht zu. Also streng dich an.']}
 });
-const WA_FEIND={vesper:'wvesper',ilvar:'wilvar',linnar:'wlinnar',marun:'wmarun',odrun:'wodrun',ysmera:'wysmera',vharn:'urdrache',aelis:'sturmkoenigin'};
-for(const[id,en]of Object.entries({wvesper:['The Night Moth','Vesper'],wilvar:['The Sun Lion','Ilvar'],wlinnar:['The Linden Bear','Linnar'],wmarun:['The Tide','Marun'],wodrun:['The Mountain Turtle','Odrun'],wysmera:['The Phoenix','Ysmera']})){I18N_D[EN[id].n]=en[0];I18N_D[EN[id].tn]=en[1]}
+const WA_FEIND={vesper:'wvesper',ilvar:'wilvar',linnar:'wlinnar',marun:'wmarun',odrun:'wodrun',ysmera:'wysmera',rhovan:'wrhovan',vharn:'urdrache',aelis:'sturmkoenigin'};
+for(const[id,en]of Object.entries({wvesper:['The Night Moth','Vesper'],wilvar:['The Sun Lion','Ilvar'],wlinnar:['The Linden Bear','Linnar'],wmarun:['The Tide','Marun'],wodrun:['The Mountain Turtle','Odrun'],wysmera:['The Phoenix','Ysmera'],wrhovan:['The Old Werewolf','The Old Werewolf']})){I18N_D[EN[id].n]=en[0];I18N_D[EN[id].tn]=en[1]}
 Object.assign(LORE,{
   wvesper:['Ein Falter aus Schatten. Er frisst die Seelen der Toten von Kessel.','Vesper. Er trug die Toten heim, wenn jemand ihren Namen sagte. In Kessel hat das keiner mehr gedurft. Da ist er bei ihnen geblieben.'],
   wilvar:['Der heilige Löwe der Kathedrale. Er dient dem Orden seit dreihundert Jahren aus freiem Willen.','Ilvar. Die Kette aus Mondsilber ist so alt wie der Orden. Sie wurde nie weiter gemacht.'],
@@ -383,7 +385,7 @@ const waWartet=id=>{const o=WA_ORT[id],s=waSt(id);return waNormal()&&!S.flags.en
   for(const id in WA_ORT)if(waWartet(id)&&!(id==='ilvar'&&(waSt(id)||!(f.livGrab&&f.turmTop)))){const o=WA_ORT[id];s.push(nz('wa_'+id,id==='linnar'&&waHirsch()?'Im Westen des Nebelwalds geht etwas sehr Schweres umher.':o.ziel,{map:o.map,id:'wa_'+id}))}
   if(S.seal&&S.chap>=2&&f.bischof&&!waSt('ilvar')&&!f.lichtWeg&&!f.route)s.push(nz('wa_ilvar','Der Erzbischof in Aurenhall spricht von einer heiligen Prüfung.',{map:'stadt',id:'bischof'}));
   if(f.tw10&&!waSt('aelis'))s.push(nz('wa_aelis','Auf der Spitze des Sternenturms sitzt noch jemand.',{map:'pass',id:'turmtor'}));
-  if(!f.wmLied&&S.chap>=3&&(!fqAktiv()||WA_IDS.some(id=>waSt(id)===1)))s.push(nz('wa_lied','Im Norden des Nebelwalds stehen sieben alte Steine. An der Wurzel dazwischen steht ein Lied.',{map:'wald',id:'wastein_linnar'}));
+  if(!f.wmLied&&S.chap>=3&&(!fqAktiv()||WA_IDS.some(id=>id!=='rhovan'&&waSt(id)===1)))s.push(nz('wa_lied','Im Norden des Nebelwalds stehen sieben alte Steine. An der Wurzel dazwischen steht ein Lied.',{map:'wald',id:'wastein_linnar'}));
   return s}}
 // Hat das Siegel genug Risse, wird aus dem Rauschen ein Name
 {const alt=onStep;onStep=async function(){
@@ -395,7 +397,7 @@ const waWartet=id=>{const o=WA_ORT[id],s=waSt(id);return waNormal()&&!S.flags.en
   await Nar(l.map(id=>WA[id].n[0]+'.').join(' '));save();return true}}
 
 /* ---------- Tagebuch ---------- */
-TB.push({k:'waechter',w:f=>WA_IDS.some(id=>f['wa_'+id]),n:'Die Wächter',t:[
+TB.push({k:'waechter',w:f=>WA_IDS.some(id=>id!=='rhovan'&&f['wa_'+id]),n:'Die Wächter',t:[
   'Ich habe ein Ungeheuer besiegt, das in keinem Buch des Ordens steht. Es hat mich danach angesehen, als würde es auf etwas warten.',
   'Dieses Wesen hat etwas gesagt. Ich habe nur ein Rauschen gehört. Seit wann rauschen Ungeheuer?',
   'Im Hain stehen sieben Steine. Der Orden hat die Namen herausgeschlagen. Man meißelt keinen Namen weg, den nie jemand gerufen hat.',
@@ -414,7 +416,7 @@ async function waFinale(lied){
   else{S.flags.wa_vesper=5;await Nar('Am Fenster sitzt Vesper. Er hat alles gesehen. Er faltet die Flügel und kommt nie wieder.')}
 }
 {const alt=endeTag;endeTag=async function(art){
-  await alt(art);const da=WA_IDS.filter(id=>id!=='ysmera'&&waSt(id)===1);
+  await alt(art);const da=WA_IDS.filter(id=>id!=='ysmera'&&id!=='rhovan'&&waSt(id)===1);
   if(art==='wandel'&&S.flags.wmLied)await Nar('Im Hain meißelte Kael die sieben Namen wieder in die Steine. Der Alte Kreis singt den Morgengesang jetzt jeden Tag.');
   else if(art==='licht'&&waSt('ilvar')===4)await Nar('Der Sonnenlöwe liegt zu Kaels Füßen. Manchmal klirrt etwas. Kael fragt nicht mehr, was es ist.');
   else if((art==='wahrheit'||art==='urteil')&&da.length>1)await Nar('Manchmal singt Kael morgens am offenen Fenster. Dann bebt irgendwo ein Berg, oder das Meer wird still.');
