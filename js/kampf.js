@@ -88,7 +88,7 @@ function updPanel(){
   const alive=B.en.filter(e=>e.hp>0);
   const stB=u=>u.sts?Object.keys(u.sts).map(k=>`<i class="sd ${k}" title="${STN[k]}"></i>`).join(''):'';
   B.enEl.innerHTML=alive.map(e=>`<div>${esc(eName(e))}${e.suf||''}<em class="lv${e.lv>avgLv()+4?' hi':''}">Lv ${e.lv}</em>${stB(e)}${e.plan?'<em class="lv hi">!</em>':''}</div>`).join('');
-  B.paEl.innerHTML='<div class="pr ph"><span></span><span>LP</span><span>MP</span></div>'+B.pa.map((m,i)=>{const s=stats(m);return`<div class="pr${i===B.act?' on':''}${m.hp<=0?' ko':''}"><span class="nm${(m.lb||0)>=100?' lbf':''}">${esc(m.n)}<em class="lv">Lv ${m.lv}</em>${stB(m)}<i class="gb lb"><i style="width:${Math.round(m.lb||0)}%"></i></i></span><span><b class="${m.hp<s.mhp/4?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${m.hp<s.mhp/4?'lo':m.hp<s.mhp/2?'md':''}"><i style="width:${Math.max(0,Math.min(100,m.hp/s.mhp*100))}%"></i></i></span><span>${m.mp}<i class="gb mp"><i style="width:${Math.max(0,Math.min(100,m.mp/Math.max(1,s.mmp)*100))}%"></i></i></span></div>`}).join('');
+  B.paEl.innerHTML='<div class="pr ph"><span></span><span>LP</span><span>MP</span></div>'+B.pa.map((m,i)=>{const s=stats(m);if(m.wm)return waZeile(m,s);return`<div class="pr${i===B.act?' on':''}${m.hp<=0?' ko':''}"><span class="nm${(m.lb||0)>=100?' lbf':''}">${esc(m.n)}<em class="lv">Lv ${m.lv}</em>${stB(m)}<i class="gb lb"><i style="width:${Math.round(m.lb||0)}%"></i></i></span><span><b class="${m.hp<s.mhp/4?'low':''}">${m.hp}</b>/${s.mhp}<i class="gb ${m.hp<s.mhp/4?'lo':m.hp<s.mhp/2?'md':''}"><i style="width:${Math.max(0,Math.min(100,m.hp/s.mhp*100))}%"></i></i></span><span>${m.mp}<i class="gb mp"><i style="width:${Math.max(0,Math.min(100,m.mp/Math.max(1,s.mmp)*100))}%"></i></i></span></div>`}).join('');
 }
 /* ---------- Kampfanimation ---------- */
 const ANIMS=[];
@@ -111,7 +111,8 @@ function burst(x,y,n,cols,o={}){
   }
 }
 function shake(mag,ms){if(B)B.shk={t0:T0(),ms,mag}}
-const eC=e=>[e.x+e.s*12,e.y+e.s*18];
+// hoch und breit haben nur die Wächter (js/waechterkampf.js): sie sind viel größer als ihr Grundmaß
+const eC=e=>[e.x+e.s*12,e.y+e.s*18-(e.hoch||0)];
 const eF=e=>[e.x+e.s*12,e.y+e.s*32];
 function pC(m){const i=B.pa.indexOf(m),[x,y]=pPos(i);return[x+12+(m.ox||0),y+16+(m.oy||0)]}
 function pF(m){const i=B.pa.indexOf(m),[x,y]=pPos(i);return[x+12,y+32]}
@@ -370,13 +371,14 @@ async function chooseCmd(m){
   while(true){
     const pt=planText();if(pt)note(pt);else quiet();
     const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
-    const its=[];if(lbOk)its.push({l:'✦ '+LB[lbId(m)].n,k:'lb'});its.push({l:m.wolfG?'Krallen':'Angriff',k:0});if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(skillsOf(m).includes('wolfsgestalt'))its.push({l:SK.wolfsgestalt.n,r:SK.wolfsgestalt.mp+' MP',k:'verwandeln',dis:m.mp<SK.wolfsgestalt.mp});its.push({l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const its=[];if(lbOk)its.push({l:'✦ '+LB[lbId(m)].n,k:'lb'});its.push({l:m.wolfG?'Krallen':'Angriff',k:0});if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(skillsOf(m).includes('wolfsgestalt'))its.push({l:SK.wolfsgestalt.n,r:SK.wolfsgestalt.mp+' MP',k:'verwandeln',dis:m.mp<SK.wolfsgestalt.mp});its.push({l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
     if(r==='lb')return{type:'lb'};
     if(r==='verwandeln')return{type:'sk',k:'wolfsgestalt',t:m};
     if(r==='auto'){autoOn();return autoCmd(m)}
+    if(r==='ruf'){const id=await waWahl();if(!id)continue;return{type:'ruf',id}}
     if(r==='swap'){const rs=swapRes(m);const s=await menu(rs.map(x=>{const st=stats(x);return{l:x.n,r:`${x.hp}/${st.mhp}`}}),{cls:'sub',title:'Wer kommt herein?'});if(s<0)continue;return{type:'swap',r:rs[s]}}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
     if(r===1||r==='wolf'){
@@ -416,7 +418,7 @@ async function doSwap(u,r){
 function retarget(t){return t&&t.hp>0?t:pick(aliveEn())}
 async function meleeP(u,t,hit,o={}){
   const i=B.pa.indexOf(u),[px,py]=pPos(i),[ex,ey]=eF(t);
-  const dx=ex+t.s*13+6-(px+12)+(seHaelt(u)?10:0),dy=Math.max(-50,Math.min(50,ey-(py+32)));
+  const dx=ex+t.s*13+6+(t.breit||0)-(px+12)+(seHaelt(u)?10:0),dy=Math.max(-50,Math.min(50,ey-(py+32)));
   u.run=1;sfx('blip');
   await anim(280,k=>{u.ox=dx*k;u.oy=dy*k-Math.sin(k*Math.PI)*6},EASE.i);
   u.run=0;fxDust(px+12+dx+6,py+32+dy);
@@ -729,6 +731,8 @@ async function battle(ids,o={}){
       const c=B.auto?autoCmd(B.pa[order[j]]):await chooseCmd(B.pa[order[j]]);
       if(c==='back'){if(j>0){j--;cmds.pop()}continue}
       if(c.type==='flee'){fled=true;break}
+      // Kael ruft einen Wächter: Die Helden treten zurück, noch in dieser Runde bekommt er seinen Befehl (js/waechterkampf.js)
+      if(c.type==='ruf'){B.act=-1;await waRufen(c.id);cmds.length=0;j=0;order.splice(0,order.length,0);continue}
       cmds.push({u:B.pa[order[j]],c});j++;
     }
     B.act=-1;updPanel();
@@ -738,8 +742,9 @@ async function battle(ids,o={}){
       await bmsg('Die Flucht misslingt!',800);cmds.length=0;
     }
     for(const x of cmds)if(x.c.type==='def')x.u.guard=1;
+    if(B.wa&&B.wa.m.doppelt&&cmds.length)cmds.push({...cmds[0]});
     const turns=[...cmds.map(x=>({w:x.u,c:x.c,p:1})),...aliveEn().flatMap(e=>e.ph>=3?[{w:e,p:0},{w:e,p:0}]:[{w:e,p:0}])];
-    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&(t.c.type==='def'||t.c.type==='swap')?99:0));
+    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&(t.c.type==='def'||t.c.type==='swap'||t.c.vor)?99:0));
     turns.sort((a,b)=>b.ini-a.ini);
     for(const t of turns){
       if(t.w.hp<=0)continue;
@@ -749,9 +754,11 @@ async function battle(ids,o={}){
       if(t.p){if(t.c.type!=='def')await doCmd(t.w,t.c)}else{B.tid=(B.tid||0)+1;await enemyTurn(t.w);await konter(t.w)}
       await phaseCheck();
       if(!aliveEn().length){res='win';break}
-      if(!alivePa().length){res='lose';break}
+      // Fällt der gerufene Wächter, kommen die Helden zurück; der Rest der Runde entfällt
+      if(!alivePa().length){if(B.wa)await waFaellt();else res='lose';break}
     }
     if(!res)res=await roundEnd();
+    if(B.wa)res=await waRunde(res);
   }
   await sleep(300);
   if(res==='win')await winBattle(o);

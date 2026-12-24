@@ -217,6 +217,7 @@ function drawBattle(){
     if(B.hl===e){g.fillStyle='#ffffff';const k=Math.floor(now/200)%2,ty=Math.max(4,e.y+e.s*2);g.fillRect(x+e.s*12-3,ty-8-k,6,3);g.fillRect(x+e.s*12-1,ty-5-k,2,2)}
   }
   B.pa.forEach((m,i)=>{
+    if(m.wm)return waMalen(m);
     const[px,py]=pPos(i);
     {const ta=B.act===i?-12:0;m.ax=(m.ax||0)+(ta-(m.ax||0))*.22;if(Math.abs(ta-m.ax)<.5)m.ax=ta}
     const alive=m.hp>0,still=!m.ox&&!m.oy;

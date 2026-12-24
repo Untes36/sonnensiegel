@@ -1,5 +1,5 @@
-// Sunseal · Die acht Wächter (Bestia): Entwurf der Kampfbilder
-// Teil der Spieldatei, noch nicht in index.html eingetragen. Gehört nach kopfgeldgegner.js und vor start.js.
+// Sunseal · Die acht Wächter (Bestia): Kampfbilder
+// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach gegnerbilder.js, vor waechterkampf.js und start.js).
 // Gemalt mit dem Pinsel aus gegnerbilder.js, aber auf einem größeren Raster. Mitte ist x=40, der Boden y=60; alle schauen nach rechts.
 // Jeder Wächter trägt sein Namenszeichen im Fell, in den Schuppen, im Stein oder im Gefieder. Der Orden hat es in den Hain-Steinen weggemeißelt, an ihnen selbst nicht.
 
