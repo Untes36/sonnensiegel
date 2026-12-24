@@ -20,7 +20,7 @@ const WB_ZEICHEN={
   vharn:{c:'#ffc040',k:.8,s:1.5,d:.12,b:.02,r:.75,h:'#ff6a20'},// Glut zwischen den Schuppen
   odrun:{c:'#ffd060',k:.75,s:1.25,d:0,b:0,r:.8,h:'#e09030',t:1},// in die Panzerplatte gemeißelt, Licht aus dem Inneren
   aelis:{c:'#ffd870',k:.85,s:1.3,d:-.1,b:0,r:.75},// Stickerei auf dem Kleid
-  linnar:{c:'#ffe6ae',k:.62,s:1.9,d:.05,b:.012,r:1},// helle Fellzeichnung
+  linnar:{c:'#5a2c18',k:.75,s:1.7,d:.08,b:.01,r:1},// dunkle Fellzeichnung auf der hellen Brust
   marun:{c:'#f0ffe8',k:.88,s:2,d:-.2,b:.03,r:1,h:'#083458'},// helle Schuppen, wie Wellen um den Hals gelegt
   ilvar:{c:'#d04c14',k:.78,s:1.15,d:0,b:.008,r:.8},// Fellzeichnung in der Farbe der Mähne
   vesper:{c:'#ffe9a8',k:.88,s:1.15,d:.1,b:0,r:.8,h:'#1a1038'},// heller Pelz
@@ -146,38 +146,52 @@ GB_BILD.aelis=function(o,L,pose,fr,sw){
   for(const[a,b]of[[4,34],[86,14],[78,50]])if(fr!==(a&2?1:0))blitz([[a,b],[a+3,b+5],[a,b+6],[a+4,b+13]]);
   return M.aus(L)};
 
-/* ---------- Linnar, der Bär der ersten Linde: Wachstum ---------- */
+/* ---------- Linnar, der Bär der ersten Linde: Wachstum. Er steht aufgerichtet, die Linde wächst ihm aus dem Rücken ---------- */
 GB_BILD.linnar=function(o,L,pose,fr,sw){
-  const M=wbMal(),{st,ca,ru,hu,zu,q}=gbLage(o,pose,sw),r=gbRamp('#8a5a36','#1c0c14','#ffd89a'),f=gbRamp('#5c3a28','#12080e','#c89868'),be=gbRamp('#d8b080','#4a2820','#fff8dc'),mo=gbRamp('#5f9c40','#12301a','#dcff98'),li=gbRamp('#8cc04c','#1c4420','#f8ffb0'),kr=gbRamp('#f0e4cc','#5a4438','#ffffff'),ho=gbRamp('#74503a','#180e14','#d8a870'),
-    t=(x,y)=>{const v=gbZ(x+(y>>1),y>>2);return v>.74?-.15:v<.17?.11:0},b2=(x,y,c,n=2)=>{for(const[a,b]of[[0,-1],[1,-.3],[.6,.8],[-.6,.8],[-1,-.3]])M.k(x+a*n,y+b*n,n*.76,n*.76,c,null,0);M.k(x,y,n*.5,n*.5,'#ffd040',null,0)},
-    tatze=(x,y,ra)=>{M.k(x+2,y,7.6,4,ra,t);for(const a of[3,6,9])M.g(x+a,y+1.6,x+a+2.6,y+3,1.1,.5,kr)};
-  const X=st?8:hu?-5:0,Y=st?6:ca?-20:hu?5:q,rn=(st||ru)&&fr?5:0,lb=(x,y,n)=>M.k(x,y,n,n*.78,li,(u,v)=>{const w=gbZ(u>>1,v>>1);return w>.68?-.24:w<.16?.18:0});
-  // Beine der abgewandten Seite
-  M.kette([[6,40,9],[9+rn,50,6],[9+rn,57,5]],f,t);tatze(9+rn,57,f);
-  if(ca){M.ruck(0,Y);M.kette([[66,36,9],[84,44,7],[92,56,5.6]],f,t);M.k(93,60,6,5,f,t);for(const a of[91,95,98])M.g(a,62,a+3,66,1.2,.5,kr);M.ruck()}else{M.kette([[62,38,9],[66-rn,49,6],[66-rn,57,5]],f,t);tatze(66-rn,57,f)}
-  // Rumpf: hoher Buckel, breite Schultern
-  M.ruck(X*.4,ca?Y*.5:q*.5);M.kette([[-4,33,16],[16,27,18],[36,24,19],[54,27,18]],r,t);M.k(-5,35,16,16,r,t,0);M.k(48,17,17,13,r,t,0);M.k(-20,28,4,3.6,r,t);
-  M.g(10,46,46,46,4,5,f,t,0);
-  // Kleine Linde und Moos auf dem Rücken
-  M.kette([[14,10,3],[13,-4,2.4],[17,-16,1.8]],ho);M.g(13,-5,3,-15,1.5,.8,ho);M.g(15,-8,27,-18,1.5,.8,ho);for(const[a,b,n]of[[16,-26,13],[1,-20,10],[31,-22,10],[8,-34,9],[25,-34,9],[16,-41,7]])lb(a,b+(sw&&n<10?1:0),n);
-  for(const[a,b]of[[4,-24],[20,-30],[30,-26],[12,-38],[24,-20],[10,-20]])M.p(a,b,'#fff6b0',2,2);
-  for(const[a,b,n]of[[-8,18,11],[14,10,14],[34,6,11],[48,5,9]])M.k(a,b,n,3.8,mo,GB_FELL);for(const[a,b,n]of[[-14,19,11],[-4,20,14],[6,12,15],[22,12,12],[32,8,13],[44,7,10]])M.kette([[a,b,1.9],[a+(sw?1:0),b+n,.6]],mo,null,1);
-  b2(-9,17,'#fffaf0',2);b2(30,7,'#ffb8d0',2);b2(44,5,'#fffaf0',1.8);
-  // Beine vorn
-  M.ruck();M.kette([[-6,42,11],[-9-rn,52,7],[-7-rn,57,5.6]],r,t);tatze(-7-rn,57,r);
-  if(!ca){const v=st?14:0;M.kette([[48,38,11],[50+rn+v*.6,49,7.4],[50+rn+v,57-(st?6:0),5.8]],r,t);tatze(50+rn+v,57-(st?6:0),r)}
-  // Kopf: breit, tief, mit heller Schnauze
-  M.ruck(X,Y);M.kette([[58,23,14],[70,20,12]],r,t);M.k(64,5,4.6,4.8,r,t);M.k(64,5.4,2.5,2.7,f,null,0);M.k(80,6,4,4.2,f);
-  M.k(74,17,13,11.6,r,t);M.k(66,24,8,8,r,t,0);
-  if(st||ca){M.v([[78,23],[95,22],[91,35],[80,34]],'#5a1018');M.g(77,33,91,34,4,2.8,r);M.g(82,31,89,32,1.6,1,'#e07080');for(const a of[82,91])M.v([[a,22],[a+2.8,22],[a+1.2,28]],'#fffaf0');M.v([[86,33],[89,33],[87.6,28]],'#fffaf0')}else M.g(79,28,91,27.6,4,3,be);
-  M.g(80,20,92,21.4,6.4,4.6,be);M.v([[89,16],[97,17],[96,21.6],[91,21.6]],'#2a1420');M.p(91,17,'#7a5a68',3,1);if(!st&&!ca){M.ln(94,22,93,26,'#4a2820');M.ln(84,28,93,26,'#4a2820')}
-  if(zu)M.ln(77,14,82,15,r[0]);else{M.k(80,14,2.4,2.1,'#1c0c14',null,0);M.k(80.2,14,1.6,1.4,'#b8f060',null,0);M.p(79.6,13,'#ffffff')}M.ln(75,10,83,11.4,r[0],1.5);
-  // Blätterkranz um den Hals
-  for(let i=0;i<9;i++){const a=55+Math.sin(i/8*2.6)*7+i*1.1,b=8+i*4;M.v([[a-4,b],[a,b-3],[a+5,b],[a,b+3]],i%2?li:mo);if(i%4===2)b2(a+1,b,i%3?'#ffb8d0':'#fffaf0',1.8)}
-  if(ca){M.ruck(0,Y);M.kette([[54,40,11],[74,46,8],[92,38,6.6]],r,t);M.k(96,34,7.6,6.6,r,t);for(const a of[92,96,100,103])M.g(a,30,a+4,23,1.4,.5,kr);M.ruck()}
-  M.ruck(X*.4,ca?Y*.5:q*.5);wbRune(M,'linnar',26,29,ca||st);
-  M.ruck();for(const[a,c]of[[-26,'#ffb8d0'],[24,'#fffaf0'],[34,'#ffb8d0'],[86,'#fffaf0']]){M.ln(a,61,a,57,mo[2]);b2(a,56,c,1.8)}
-  for(const[a,b]of[[-20,2],[46,-14],[62,-10],[96,4]])M.k(a+(sw?1:0),b+(sw?2:0),1.4,1.1,'#d8ff9a',null,0);
+  const M=wbMal(),{st,ca,ru,hu,zu,q}=gbLage(o,pose,sw),r=gbRamp('#7c4c2c','#160810','#ffcf8c'),f=gbRamp('#4e2e22','#0e060c','#b88858'),be=gbRamp('#c89868','#40221c','#fff2d0'),mo=gbRamp('#5f9c40','#12301a','#dcff98'),li=gbRamp('#84b848','#163c1e','#f4ffa8'),kr=gbRamp('#f4e8d0','#5a4034','#ffffff'),ho=gbRamp('#6a4632','#140a10','#d0a068'),ri=gbRamp('#6e5a48','#160e14','#dcc8a0'),
+    t=(x,y)=>{const v=gbZ(x+(y>>1),y>>2);return v>.72?-.16:v<.18?.12:0},laub=(u,v)=>{const w=gbZ(u>>1,v>>1);return w>.68?-.24:w<.16?.18:0},
+    b2=(x,y,c,n=2)=>{for(const[a,b]of[[0,-1],[1,-.3],[.6,.8],[-.6,.8],[-1,-.3]])M.k(x+a*n,y+b*n,n*.76,n*.76,c,null,0);M.k(x,y,n*.5,n*.5,'#ffd040',null,0)};
+  const X=st?9:hu?-6:0,Y=st?5:ca?-4:hu?5:q,lb=(x,y,n)=>M.k(x,y,n,n*.78,li,laub),
+    // Pranke mit vier Krallen in Richtung w
+pranke=(x,y,w,ra)=>{M.k(x,y,9.6,8.8,ra,t);for(let i=0;i<4;i++){const a=w+(i-1.5)*.46,c=Math.cos(a),d=Math.sin(a);M.k(x+c*7.4,y+d*7.4,3,2.8,ra,t);M.kette([[x+c*9.4,y+d*9.4,2],[x+Math.cos(a+.12)*13,y+Math.sin(a+.12)*13,1.4],[x+Math.cos(a+.26)*16,y+Math.sin(a+.26)*16,.5]],kr)}};
+  // Linde hinter dem Rücken: Stamm, drei Äste, breite Krone
+  M.ruck(X*.5,Y*.6);M.kette([[16,14,6],[8,-6,5],[4,-22,4]],ho,GB_RINDE);for(const[a,b,c,d]of[[7,-8,-12,-24],[4,-20,16,-40],[4,-20,-6,-44],[10,-2,28,-30]])M.g(a,b,c,d,2.8,1.2,ho);
+  for(const[a,b,n]of[[-22,-22,13],[-12,-38,14],[24,-42,13],[4,-34,15],[8,-54,14],[-26,-10,9],[34,-32,9]])lb(a+(sw&&n<13?1:0),b,n);
+  for(const[a,b]of[[-24,-24],[-12,-42],[4,-56],[14,-48],[26,-44],[-2,-34],[-16,-30],[8,-38]])M.p(a,b,'#fff6b0',2,2);
+  // Beine wie Baumstämme
+  M.ruck();M.kette([[56,36,14],[64,48,10],[62,57,8]],f,t);M.k(66,58,11,4.6,f);for(const a of[68,72,76])M.g(a,59,a+4,61,1.6,.6,kr);
+  M.ruck(X*.5,Y*.4);M.k(-6,42,6,5.4,r,t);
+  // Rumpf: breite Brust über schwerem Bauch
+  M.kette([[28,38,21],[34,18,25],[42,2,22]],r,t);M.k(28,40,22,18,r,t,0);
+  M.kette([[46,42,11],[52,26,14],[56,10,11]],be,t,0);
+  M.ruck();M.kette([[12,42,15],[8,50,11.6],[10,57,9]],r,t);M.k(14,58,12.6,5,r,t);for(const a of[15,20,25])M.g(a,59.4,a+4,61.4,1.8,.6,kr);
+  // Arm der abgewandten Seite: hoch erhoben
+  M.ruck(X,Y);if(st){M.kette([[64,2,11],[80,4,8.6],[92,14,7.6]],f,t);pranke(96,17,.7,f)}else{const h=ca?-14:0;M.kette([[62,0,11],[80,-8+h*.4,8.6],[88,-26+h,7.6]],f,t);pranke(89,-31+h,-1.25,f)}
+  // Nacken und Schulterbuckel
+  M.kette([[30,-2,17],[46,-14,15]],r,t,0);
+  // Rindenplatten als Rüstung, Moos und Blüten
+  for(const l of[[[4,14],[10,-4],[24,-12],[30,0],[22,14],[10,20]],[[24,-12],[36,-22],[48,-22],[44,-8],[30,-2]]])M.v(l,ri,GB_RINDE);
+  M.ln(12,2,24,-4,ri[1]);M.ln(12,10,24,4,ri[1]);M.ln(34,-16,44,-16,ri[1]);
+  for(const[a,b,n]of[[8,0,8],[24,-13,10],[40,-24,8]])M.k(a,b,n,3.6,mo,GB_FELL);for(const[a,b,n]of[[2,2,15],[9,2,10],[18,-10,12],[30,-11,14],[4,14,10]])M.kette([[a,b,1.9],[a+(sw?1:0),b+n,.6]],mo,null,1);b2(12,-3,'#ffb8d0',2);b2(28,-15,'#fffaf0',2);
+  // Kopf: breiter Schädel, offener Rachen
+  M.k(47,-31,5.6,5.8,r,t);M.k(47,-30.4,3,3.2,f,null,0);M.k(64,-33,4.8,5,f);
+  M.k(58,-19,15,13.4,r,t);M.kette([[46,-12,7],[50,-2,5],[48,6,1.6]],r,t,0);M.kette([[54,-8,7],[60,2,5],[59,10,1.4]],r,t,0);
+  const mu=st||ca?4:0;M.v([[62,-14],[84,-15],[81,-3+mu],[64,-3+mu]],'#4c0c14');M.g(66,-6+mu,79,-6+mu,2.4,1.6,'#e06a78');M.g(62,-3+mu,80,-2+mu,4.6,3.2,r,t);M.g(67,-1+mu,79,0+mu,2,1.4,be,null,0);
+  M.g(65,-19,81,-18,8,5.6,be);M.g(64,-24,78,-22.4,4.4,3,r,t,0);M.v([[78,-25],[88,-24],[87,-18],[81,-18]],'#1e0c16');M.p(80,-24,'#8a6478',4,1);
+  for(const[a,n]of[[70,3.4],[82,7]])M.v([[a-1.6,-14],[a+1.8,-14],[a+.4,-14+n]],'#fffaf0');M.v([[78,-4+mu],[81.4,-4+mu],[80,-11+mu]],'#fffaf0');M.v([[68,-4+mu],[70.4,-4+mu],[69.4,-8+mu]],'#fffaf0');
+  for(const a of[72,75,78])M.ln(a,-20,a+1,-17,be[2]);
+  if(zu)M.ln(63,-26,69,-25,r[0]);else{M.k(66.4,-25.4,3.8,2.9,gbMix('#a8ff50','#160810',.6),null,0);M.k(66.6,-25.4,2.6,1.9,'#a8ff50',null,0);M.p(67,-26,'#ffffff',2,1)}M.v([[58,-31],[73,-27],[72,-25],[59,-28]],r);
+  // alte Narben über Auge und Schnauze
+  M.ln(61,-33,65,-28.6,'#e8b098');M.ln(67,-22,70,-17,'#e8b098');
+  // Zeichen in der Fellzeichnung der Brust
+  M.ruck(X*.5,Y*.4);wbRune(M,'linnar',52,27,ca||st);
+  // vorderer Arm: schwer, mit offener Pranke
+  M.ruck(X,Y);if(st){M.kette([[22,10,14],[46,20,11],[72,18,9.6]],r,t);pranke(80,17,.1,r)}
+  else if(ca){M.kette([[20,8,14],[6,-8,11],[0,-28,9.4]],r,t);pranke(-1,-34,-1.8,r)}
+  else{M.kette([[18,10,14.6],[10,28,11.4],[26,38,9.6]],r,t);pranke(33,39,.45,r)}
+  if(!ca)M.k(12,7,9,3.4,mo,GB_FELL);
+  M.ruck();for(const[a,c]of[[-22,'#ffb8d0'],[38,'#fffaf0'],[46,'#ffb8d0'],[88,'#fffaf0']]){M.ln(a,61,a,57,mo[2]);b2(a,56,c,1.8)}
+  for(const[a,b]of[[-34,8],[50,-50],[-26,30],[100,30],[72,-46]])M.k(a+(sw?1:0),b+(sw?2:0),1.4,1.1,'#d8ff9a',null,0);
   return M.aus(L)};
 
 /* ---------- Marun, die Flut: Wasser und Eis ---------- */
