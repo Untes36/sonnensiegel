@@ -23,7 +23,7 @@ const page = await browser.newPage({ serviceWorkers: 'block' });
 const fehler = []; let n = 0;
 const soll = (ok, t) => { n++; console.log(ok ? 'ok    ' : 'FEHLER', t); if (!ok) fehler.push(t); };
 page.on('pageerror', e => fehler.push(String(e.stack || e)));
-await page.addInitScript(() => localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: 'de', lsel: 1, txt: 3, fast: 2, mus: 3, sfx: 0, voice: 0, amb: 0, wx: 0 })));
+await page.addInitScript(() => localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: 'de', lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 3, sfx: 0, voice: 0, amb: 0, wx: 0 })));
 // Alter Spielstand aus Kapitel 3, ohne jede Angabe zur Musik
 const alt = JSON.parse(fs.readFileSync(path.join(HIER, 'stand-kap3.json'), 'utf8'));
 await page.addInitScript(s => { if (!localStorage.getItem('sonnensiegel-v1')) localStorage.setItem('sonnensiegel-v1', JSON.stringify(s)); }, alt);

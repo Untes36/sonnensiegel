@@ -30,7 +30,7 @@ for (const f of [{ n: 'pc-de', lang: 'de', vp: { width: 1000, height: 800 } }, {
   const ctx = await browser.newContext({ viewport: f.vp, deviceScaleFactor: 2, serviceWorkers: 'block' });
   await ctx.addInitScript(([l, st]) => {
     if (sessionStorage.getItem('__i')) return; sessionStorage.setItem('__i', '1');
-    localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 }));
+    localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 }));
     localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', st);
   }, [f.lang, fs.readFileSync(path.join(HIER, 'stand-kap3.json'), 'utf8')]);
   const page = await ctx.newPage();

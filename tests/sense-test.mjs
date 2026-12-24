@@ -33,7 +33,7 @@ const LAEUFE = [['de', 1, { width: 1000, height: 800 }], ['en', 1, { width: 390,
 await Promise.all(LAEUFE.map(async ([lang, fem, viewport]) => {
   const wer = (fem ? 'kaela-' : 'kael-') + lang, ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, serviceWorkers: 'block' });
   await ctx.addInitScript(([l, s]) => {
-    localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 }));
+    localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 }));
     localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', s);
   }, [lang, stand(fem)]);
   const page = await ctx.newPage(), ev = c => page.evaluate(c => window.__ev(c), c);
@@ -84,7 +84,7 @@ await Promise.all(LAEUFE.map(async ([lang, fem, viewport]) => {
 
   // Rückblende
   const c2 = await browser.newContext({ viewport, deviceScaleFactor: 2, serviceWorkers: 'block' });
-  await c2.addInitScript(([l, s]) => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, guide: 1 })); localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', s); }, [lang, stand(fem)]);
+  await c2.addInitScript(([l, s]) => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, guide: 1 })); localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', s); }, [lang, stand(fem)]);
   const p2 = await c2.newPage(), e2 = c => p2.evaluate(c => window.__ev(c), c); p2.on('pageerror', e => fehler.push(wer + ' Rückblende: ' + String(e.stack || e).slice(0, 400)));
   await p2.goto(`http://127.0.0.1:${server.address().port}/`); await p2.waitForFunction(() => window.__ev); await sleep(600);
   for (const t of ['ArrowDown', 'Enter']) { await p2.keyboard.press(t); await sleep(250); }

@@ -2,7 +2,7 @@
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach, die Reihenfolge ist wichtig.
 const cv=document.getElementById('cv'),g=cv.getContext('2d');
 const UI=document.getElementById('ui');
-const W=320,H=240,T=16;
+let W=320;const H=240,T=16; // W: am PC breiter (pc.js), im Kampf und am Handy immer 320
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 const sleep=ms=>new Promise(r=>setTimeout(r,typeof spdF==='function'?ms*spdF():ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

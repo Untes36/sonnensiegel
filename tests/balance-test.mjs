@@ -138,7 +138,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const erg = {}, gemeldet = new Set();
 await Promise.all(GRADE.map(async d => {
   const ctx = await browser.newContext({ viewport: { width: 500, height: 400 }, serviceWorkers: 'block' });
-  await ctx.addInitScript(() => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: 'de', lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0 })); localStorage.setItem('sonnensiegel-mute', '1'); });
+  await ctx.addInitScript(() => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: 'de', lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0 })); localStorage.setItem('sonnensiegel-mute', '1'); });
   const page = await ctx.newPage(); await page.goto(URL_); await page.waitForFunction(() => window.__ev);
   await page.evaluate(c => window.__ev(c), SIM);
   for (const f of F) for (const [off, art] of [[-3, 'auto'], [0, 'auto'], [-3, 'klug'], [0, 'klug'], [4, 'klug']]) {

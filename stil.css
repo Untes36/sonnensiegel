@@ -221,9 +221,6 @@ body.fs header,body.fs .help,body.fs .pad{display:none!important}
 body.fs .shell{max-width:none;margin:0;padding:0;background:#000;border-radius:0;box-shadow:none;height:100vh;display:flex;align-items:center;justify-content:center}
 body.fs .screen{width:min(100vw,calc(100vh*4/3));border:0;border-radius:0;box-shadow:none}
 #fsb[hidden]{display:none}
-body.pcfs #ui{font-size:2.6cqw}body.pcfs #screen .goalc{font-size:2cqw}
-body.fs.ips .shell{display:block}
-body.fs.ips .screen{position:fixed;left:var(--fsx);top:var(--fsy);width:var(--fsw);aspect-ratio:auto;height:calc(var(--fsw)*.75)}
 @media(prefers-reduced-motion:reduce){.dlg i,.menu,.card,.panel,.toast,.eqp,.choice,.menu button.on::before{animation:none}}
 /* Titelbildschirm: Schriftzug frei über dem Bild, Menü als eigenes Fenster */
 .card.ttl{top:4%;transform:translateX(-50%);width:94%;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:ttlin .9s ease-out}
@@ -381,3 +378,23 @@ body.titel .shell::before{content:none}
 .kgz.krumm{transform:rotate(-1.2deg);background:linear-gradient(97deg,#e4dccc,#d0c4ae 60%,#bcae96);box-shadow:inset 0 0 0 .06em #8a7a6488,0 .2em .6em #0008}.kgz.krumm canvas{border:0;background:none}
 .panel.kgp .box.menu{position:static;flex:none}
 @media(max-width:520px){.panel.kgp{gap:.3em;padding:.4em}.kgz{gap:.9em;padding:.6em .8em}.kgb{width:10em}}
+/* PC (js/pc.js): das Bild füllt das Fenster, darunter die Tastenhinweise; Gehäuse, Handytasten und Kopfzeile sind weg */
+body.pc{overflow:hidden}
+body.pc header,body.pc .help,body.pc .pad{display:none!important}
+body.pc .shell{display:block;position:fixed;inset:0;max-width:none;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(90% 90% at 50% 45%,#1d1433,#07040d 75%)}
+body.pc .shell::before,body.pc .shell::after{display:none}
+body.pc .screen{position:fixed;aspect-ratio:auto;max-height:none;border:0;border-radius:0;box-shadow:0 0 0 1px #e8bf5a30,0 0 60px #000c}
+/* --q = ein Hundertstel der Breite eines 4:3-Bildes, damit die Schrift im Breitbild gleich groß bleibt */
+body.pc #ui{font-size:calc(var(--q)*2.6)}body.pc #screen .goalc{font-size:calc(var(--q)*2);left:calc(var(--q)*2)}body.pc .uw{font-size:calc(var(--q)*2.2);width:calc(var(--q)*78)}
+body.pc .dlg:not(.narr){left:max(2%,calc(50% - var(--q)*56));right:max(2%,calc(50% - var(--q)*56))}
+body.pc .panel{left:max(4%,calc(50% - var(--q)*54));right:max(4%,calc(50% - var(--q)*54))}
+body.pc .card:not(.ttl){width:min(86%,calc(var(--q)*92))}
+body.pc .bp{grid-template-columns:30% 1fr}body.pc :is(.cmd,.sub,.tgt){width:30%}
+body.pc.fein #cv{image-rendering:auto}
+body.pc.ruhe,body.pc.ruhe *{cursor:none!important}
+#tasten{display:none}
+body.pc.hinweise #tasten{position:fixed;left:0;right:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;gap:20px;font:700 14px/1 Nunito,system-ui,sans-serif;color:#d8cdb4;white-space:nowrap;overflow:hidden}
+#tasten span{display:flex;align-items:center;gap:6px}#tasten [data-a]{cursor:pointer}#tasten [data-a]:hover{color:#fff}
+#tasten kbd,.tasten kbd{background:linear-gradient(#3b2958,#24183a);color:#ffe7a6;border:1px solid #e8bf5a66;border-bottom-width:2px;border-radius:4px;padding:2px 6px;font:inherit;font-size:.92em}
+.tasten .tz{white-space:nowrap}.tasten i{font-style:normal}.panel .row.tasten{grid-template-columns:1fr 1fr;gap:.35em 1em}
+@media(max-width:900px){body.pc.hinweise #tasten{gap:12px;font-size:12px}}

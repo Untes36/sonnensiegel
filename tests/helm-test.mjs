@@ -31,7 +31,7 @@ for (const [lang, viewport] of [['de', { width: 1000, height: 800 }], ['en', { w
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: lang === 'en', serviceWorkers: 'block' });
   await ctx.addInitScript(([l, s]) => {
     if (localStorage.getItem('sonnensiegel-v1')) return;
-    localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 }));
+    localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 }));
     localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', s);
   }, [lang, STAND]);
   const page = await ctx.newPage(), ev = c => page.evaluate(c => window.__ev(c), c);

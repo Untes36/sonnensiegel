@@ -72,7 +72,7 @@ const AU_STICH=[
 ];
 
 /* ---------- Wege ---------- */
-function auKamera(){const m=MAPS[S.map],mw=m.rows[0].length*T,mh=m.rows.length*T;return[Math.max(0,Math.min(mw-W,P.px+8-W/2)),Math.max(0,Math.min(mh-H,P.py+8-H/2))]}
+function auKamera(){const m=MAPS[S.map],mw=m.rows[0].length*T,mh=m.rows.length*T;return kamera(mw,mh)}
 function auImBild(x,y){const[ox,oy]=auKamera(),a=x*T-ox,b=y*T-oy;return a>-T&&a<W&&b>-T/2&&b<H+T/2}
 // Alle Felder, die man von (x,y) aus erreicht, die nächsten zuerst. Jedes kennt über „von“ den Weg zurück.
 function auFelder(x,y,max,voll){

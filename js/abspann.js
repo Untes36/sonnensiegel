@@ -91,7 +91,7 @@ function absZeichnen(c,sz,t){
 function absTafel(sz,kopf){
   return new Promise(res=>{
     const text=gT(sz.t),titel=gT(sz.n||'');
-    const d=el('panel abspann',`<div class="abk">${esc(gT(kopf))}</div><canvas width="${ABS_W}" height="${ABS_H}"></canvas><h3>${esc(titel)}</h3><p class="nt"></p><p class="hint">Weiter mit A</p>`);
+    const d=el('panel abspann',`<div class="abk">${esc(gT(kopf))}</div><canvas width="${ABS_W}" height="${ABS_H}"></canvas><h3>${esc(titel)}</h3><p class="nt"></p><p class="hint">${weiterText()}</p>`);
     const c=d.querySelector('canvas'),p=d.querySelector('p.nt');let i=0,fertig=false,lauf=true;
     const male=()=>{if(!lauf)return;absZeichnen(c,sz,performance.now());requestAnimationFrame(male)};male();
     const tick=setInterval(()=>{i+=2;p.textContent=text.slice(0,i);if(i>=text.length)ende()},24);

@@ -95,7 +95,7 @@ const browser = await chromium.launch({ headless: !ARG.sichtbar, ...(process.env
 
 async function neueSeite(lang, label, vorher = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 800 }, serviceWorkers: 'block' });
-  const opt = { lang, lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 };
+  const opt = { lang, lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 };
   await ctx.addInitScript(([opt, vorher]) => {
     if (sessionStorage.getItem('__init')) return; sessionStorage.setItem('__init', '1');
     localStorage.setItem('sonnensiegel-opt', JSON.stringify(opt));

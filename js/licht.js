@@ -2,7 +2,7 @@
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach anime.js, vor start.js).
 // Gezeichnet wird auf derselben kleinen Fläche (320 x 240) wie alles andere, darum kostet es wenig.
 // Neue Karte: Eintrag in LI_ORT. Neuer Kampfort: Eintrag in LI_KAMPF. Neues leuchtendes Ding: Eintrag in LI_DING.
-// Einstellung „Licht": OPT.licht 1 = Schön, 0 = Einfach (alles hier aus, das Spiel sieht aus wie vorher).
+// Einstellung „Licht": OPT.licht 2 = Sehr schön (nur am PC, die Zugaben stehen in pc.js), 1 = Schön, 0 = Einfach (alles hier aus, das Spiel sieht aus wie vorher).
 
 if(OPT.licht==null)OPT.licht=1;
 const lichtAn=()=>OPT.licht!==0;
@@ -70,7 +70,7 @@ function liUmriss(o,s,opt,seite,rgb){
 // Schatten eines Bildes: kx = nach links je Pixel Höhe, ky = nach unten je Pixel Höhe
 function liSchatten(b,x,y,kx,ky,a){
   if(b.leer||a<.02)return;const f=b.h>40?40/b.h+.35:1;kx*=Math.min(1,f);ky*=Math.min(1,f);
-  g.save();g.globalAlpha=a;g.transform(1,0,kx,-ky,x+b.x-kx*b.h,y+b.y+b.h-1+ky*b.h);g.drawImage(b.s,0,0);g.restore()}
+  g.save();g.globalAlpha=a;g.transform(1,0,kx,-ky,x+b.x-kx*b.h,y+b.y+b.h-1+ky*b.h);liSil(b);g.restore()}
 
 /* ---------- Karte: Lampen, Tageszeit ---------- */
 const liSprung=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
@@ -125,7 +125,7 @@ function liVorab(){const f=LI.frei;if(!f)return;LI.frei=null;if(!lichtAn()||mode
 let liMit=null;
 {const wrap=(alt,h,o={})=>(R,x,y,...r)=>{if(liMit)liMit.push({x,y,h,o,m:(Q,a,b)=>alt(Q,a,b,...r)});return alt(R,x,y,...r)};
   const tanne=lsTanne;lsBaum=wrap(lsBaum,15);lsTanne=wrap(tanne,15);lsStein=wrap(lsStein,14);lsNetz=wrap(lsNetz,15);lsBoot=wrap(lsBoot,14,{boot:1});lsZacke=wrap(lsZacke,15);
-  const alt=lsMalen;lsMalen=function(key,rows){liMit=[];try{const L=alt(key,rows);const zu=new Set();L.ding=liMit.filter(d=>{const k=d.x+','+d.y;if(zu.has(k))return false;zu.add(k);return true});return L}finally{liMit=null}}}
+  const alt=lsMalen;lsMalen=function(key,rows,rand){liMit=[];try{const L=alt(key,rows,rand);const zu=new Set();L.ding=liMit.filter(d=>{const k=d.x+','+d.y;if(zu.has(k))return false;zu.add(k);return true});return L}finally{liMit=null}}}
 function liKarte(L,key){
   if(L.li&&L.li.key===key&&L.li.anz===gebaeude(key))return L.li;
   const p=liOrt(key),I=L.li={key,anz:gebaeude(key)},ding=[];
@@ -156,8 +156,8 @@ function lichtWasser(ox,oy,L){
   const na=Math.min(1,nightA()/.62),ab=p.mond?0:p.immerAbend?1:liAbend(p),G=g.createLinearGradient(0,0,0,H),q=ab>.5?LI_ABEND.see:p.see;
   G.addColorStop(0,`rgba(${q[0]})`);G.addColorStop(1,`rgba(${q[1]})`);g.globalAlpha=(1-na*.75)*(ab>.5?.35+.65*ab:1);g.fillStyle=G;g.fillRect(0,0,W,H);g.globalAlpha=1;
   if(LI.stufe<1)return;
-  const welle=y=>Math.round(Math.sin(y*.45+now/520)*1.1+Math.sin(y*.19-now/760)*.9);
-  if(I.spiegel){const sx=Math.max(0,ox),sw=Math.min(W,L.w-sx);g.globalAlpha=.46;for(let y=Math.max(0,-oy);y<H&&y+oy<L.h;y+=2)g.drawImage(I.spiegel,sx,y+oy,sw,2,sx-ox+welle(y+oy),y,sw,2)}
+  const rk=licht2()?PC.k:1,st=rk>1?1:2,welle=y=>Math.round((Math.sin(y*.45+now/520)*1.1+Math.sin(y*.19-now/760)*.9)*rk)/rk;
+  if(I.spiegel){const sx=Math.max(0,ox),sw=Math.min(W,L.w-sx);g.globalAlpha=.46;for(let y=Math.max(0,-oy);y<H&&y+oy<L.h;y+=st)g.drawImage(I.spiegel,sx,y+oy,sw,st,sx-ox+welle(y+oy),y,sw,st)}
   // Figuren und Schiffe am Ufer
   const nass=(x,y)=>L.nass.has(y*L.mw+x);g.globalAlpha=.42;
   for(const e of LI.liste){let b,x,y;if(e.bau||e.item||e.spot||e.fire)continue;
@@ -171,7 +171,7 @@ function lichtBoden(ox,oy,L){
   const sx=Math.max(0,ox),sy=Math.max(0,oy),sw=Math.min(W,L.w-sx),sh=Math.min(H,L.h-sy);
   if(I.glitz&&LI.stufe>0){const warm=liAbend(p)>.5&&na<.5;g.fillStyle=p.irrlicht?'#c8ffdc':warm?'#ffe0a8':na>.4||p.mond?'#c4d6ff':'#ffffff';
     for(const[x,y,w,f]of I.glitz){const X=x-ox,Y=y-oy;if(X<-4||Y<0||X>W||Y>H)continue;const k=Math.sin(now/620+f);if(k<.35)continue;g.globalAlpha=(k-.35)*1.2;g.fillRect(X-(w>>1),Y,w,1)}g.globalAlpha=1}
-  if(I.schatten){g.globalAlpha=p.s[2]*(p.mond?1:1-na*.6);g.drawImage(I.schatten,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);g.globalAlpha=1}
+  if(I.schatten){g.globalAlpha=p.s[2]*(p.mond?1:1-na*.6);if(licht2())liWeichKarte(I,L,sx,sy,sw,sh,sx-ox,sy-oy);else g.drawImage(I.schatten,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);g.globalAlpha=1}
   for(const[x,y]of liFackeln(S.map)){const X=x*T-ox,Y=y*T-oy;if(X<-16||Y<-16||X>W||Y>H)continue;const u=Math.floor(now/110+x)%3,R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(X+a,Y+b,w,h)};R(6,8,4,7,'#1a1020');R(7,9,2,5,'#8a5a30');R(5,7,6,2,'#5a5a66');R(6,3-(u>1?1:0),4,5,'#ff8a2a');R(7,2-u%2,2,5,'#ffd860');R(7,5,2,2,'#fff6c8')}}
 
 /* ---------- Schein und Strahlen ---------- */
@@ -182,13 +182,13 @@ const liLeuchte=(z,x,y,r,rgb,a,ry=r)=>{z.globalAlpha=Math.min(1,a);z.drawImage(l
 const liFaecher=new Map();
 function liStrahlen(key,x0,y0,rgb,n,von,bis,weit){
   let l=liFaecher.get(key);if(l)return l;if(liFaecher.size>8)liFaecher.clear();
-  l=[0,1].map(q=>{const[c,t]=liLein(W/2,H/2),D=t.createImageData(W/2,H/2),d=D.data,f=rgb.split(',').map(Number),B=[];
+  const R=pcRand(),M=W/2+R;l=[0,1].map(q=>{const[c,t]=liLein(M,H/2),D=t.createImageData(M,H/2),d=D.data,f=rgb.split(',').map(Number),B=[];
     for(let i=0;i<n;i++)B.push([von+(bis-von)*(i+.2+lsRnd(i,q,981)*.6)/n,.012+lsRnd(i,q,982)*.03,.45+lsRnd(i,q,983)*.55]);
-    for(let y=0;y<H/2;y++)for(let x=0;x<W/2;x++){const X=x*2-x0,Y=y*2-y0,w=Math.atan2(Y,X),r=Math.hypot(X,Y);if(r>weit)continue;let v=0;for(const[m,b,s]of B){let u=Math.abs(w-m);if(u>Math.PI)u=2*Math.PI-u;u/=b;if(u<1)v+=(1-u*u)*s}
-      const i=(y*(W/2)+x)*4;d[i]=f[0];d[i+1]=f[1];d[i+2]=f[2];d[i+3]=Math.min(1,v)*(1-r/weit)*255}
+    for(let y=0;y<H/2;y++)for(let x=0;x<M;x++){const X=x*2-R-x0,Y=y*2-y0,w=Math.atan2(Y,X),r=Math.hypot(X,Y);if(r>weit)continue;let v=0;for(const[m,b,s]of B){let u=Math.abs(w-m);if(u>Math.PI)u=2*Math.PI-u;u/=b;if(u<1)v+=(1-u*u)*s}
+      const i=(y*M+x)*4;d[i]=f[0];d[i+1]=f[1];d[i+2]=f[2];d[i+3]=Math.min(1,v)*(1-r/weit)*255}
     t.putImageData(D,0,0);return c});
   liFaecher.set(key,l);return l}
-function liStrahlenMalen(l,a){const k=.5+.5*Math.sin(now/3400);g.imageSmoothingEnabled=true;g.globalAlpha=a*(.35+.65*k);g.drawImage(l[0],0,0,W,H);g.globalAlpha=a*(1-.65*k);g.drawImage(l[1],0,0,W,H);g.imageSmoothingEnabled=false}
+function liStrahlenMalen(l,a){const k=.5+.5*Math.sin(now/3400);g.imageSmoothingEnabled=true;g.globalAlpha=a*(.35+.65*k);const R=pcRand();g.drawImage(l[0],-R,0,W+R*2,H);g.globalAlpha=a*(1-.65*k);g.drawImage(l[1],-R,0,W+R*2,H);g.imageSmoothingEnabled=false}
 
 /* ---------- Karte: Licht über allem (nach der Nacht, vor den Zielpfeilen) ---------- */
 const[liTon,liTonX]=liLein(80,60);
@@ -196,7 +196,7 @@ function lichtDrueber(ox,oy){
   if(!lichtAn()||!LI.p)return;const p=LI.p,na=LI.na,ab=p.immerAbend?1:LI.ab,aussen=p.art==='aussen',tag=p.mond?1:1-na,z=liTonX,px=P.px-ox+8,py=P.py-oy+4;
   if(p.immerAbend||S.map==='bucht'){const r=!!WXMAP.bucht.rain;if(LI.regen!==r){LI.regen=r;WX.map=null}}
   // 1. Farbton, um Lampen herum bleibt es hell
-  g.save();{const L=landBild(S.map);g.beginPath();g.rect(-ox,-oy,L.w,L.h);g.clip()}
+  g.save();{const L=landBild(S.map);g.beginPath();g.rect(Math.min(0,-ox),-oy,Math.max(W,L.w),L.h);g.clip()}
   const u=ab>0&&!p.immerAbend?ab:0,nk=p.mond?0:na*.72,F=i=>{let c=p.t[i];if(u)c=liMisch(c,LI_ABEND.t[i],u).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,a,b,d)=>'#'+(1<<24|a<<16|b<<8|+d).toString(16).slice(1));return liMisch(c,'#ffffff',nk)};
   z.globalCompositeOperation='source-over';z.globalAlpha=1;const G=z.createLinearGradient(aussen?80:40,0,aussen?0:40,60);G.addColorStop(0,F(0));G.addColorStop(1,F(1));z.fillStyle=G;z.fillRect(0,0,80,60);z.globalCompositeOperation='lighter';
   if(p.radius)liLeuchte(z,px/4,py/4,p.radius[0]/4,p.radius[1],p.radius[2]);
@@ -218,6 +218,7 @@ function lichtDrueber(ox,oy){
   if(p.strahl&&LI.stufe>1&&tag>.05){const q=u>.5?LI_ABEND.strahl:p.strahl;liStrahlenMalen(liStrahlen('k'+q.join(),W+46,-52,q[0],q[2],Math.PI*.58,Math.PI*.98,370),q[1]*tag)}
   // 5. Staub im Licht
   if(LI.stufe>1&&wxOn()&&tag>.3){g.fillStyle=`rgb(${p.kante[0]})`;for(let i=0;i<12;i++){const k=(now/12000+i*.137)%1;g.globalAlpha=.5*tag*Math.sin(k*Math.PI);g.fillRect(((i*67+Math.sin(now/2100+i*2)*14-k*24-ox*.5)%W+W)%W|0,((i*41+k*46-oy*.5)%H+H)%H|0,1,1)}}
+  if(licht2())karteSchoen(ox,oy,p,na,tag,aussen);
   g.restore()}
 // In der Möwenbucht geht tagsüber die Sonne unter, statt dass es regnet. Nachts und bei einfachem Licht regnet es weiter.
 {const regen=WXMAP.bucht,klar={};Object.defineProperty(WXMAP,'bucht',{enumerable:true,configurable:true,get:()=>lichtAn()&&S&&nightA()<.3?klar:regen});
@@ -260,7 +261,7 @@ function kampfLichtHinten(ort){
   LI.avg=LI.avg*.97+Math.min(FDT,60)*.03;if(LI.avg>27&&LI.stufe>0){LI.stufe--;LI.avg=16}
   if(!lichtAn())return LI.kampf=null;const p=LI.kampf=liKampf(ort),key=ort+(B.night?'*':'');let c=liKampfTon.get(key);
   if(!c){let t;[c,t]=liLein(4,180);const G=t.createLinearGradient(0,0,0,180);[0,.3,.48,1].forEach((k,i)=>G.addColorStop(k,p.t[i]));t.fillStyle=G;t.fillRect(0,0,4,180);if(liKampfTon.size>12)liKampfTon.clear();liKampfTon.set(key,c)}
-  g.save();g.globalCompositeOperation='multiply';g.drawImage(c,0,0,W,180);g.globalCompositeOperation='source-over';
+  g.save();const R=pcRand();g.globalCompositeOperation='multiply';g.drawImage(c,-R,0,W+R*2,180);g.globalCompositeOperation='source-over';
   if(p.sonne)liAbendsonne(p);
   const d=1-(B.dimV||0)*.8;g.globalCompositeOperation='lighter';
   p.schein.forEach(([x,y,r,f,a,ry],i)=>liLeuchte(g,x,y,r,f,a*d*(r<80?.9+.1*Math.sin(now/170+i*2):1),ry||r));
@@ -269,7 +270,7 @@ function kampfLichtHinten(ort){
 // Möwenbucht: Sonne am Horizont, Lichtstraße und Schiff im Wasser
 function liAbendsonne(p){
   const[x,y]=p.q[0];for(let j=-9;j<7;j++){const w=Math.round(Math.sqrt(Math.max(0,81-j*j)));g.fillStyle='#ffe09a';g.fillRect(x-w,y+j,w*2+1,1);if(Math.abs(j)<7){const v=Math.round(Math.sqrt(49-j*j));g.fillStyle='#fff6d0';g.fillRect(x-v,y+j,v*2+1,1)}}
-  if(LI.stufe>0)for(let j=0;j<11;j++){g.globalAlpha=.5-j*.035;const o=Math.round(Math.sin(j*1.3+now/500)*1.2),k=cv.width/W;g.drawImage(cv,178*k,(72-Math.round(j*2.2))*k,40*k,k,178+o,75+j,40,1)}
+  if(LI.stufe>0)for(let j=0;j<11;j++){g.globalAlpha=.5-j*.035;const o=Math.round(Math.sin(j*1.3+now/500)*1.2),k=PC.k;g.drawImage(cv,(178+pcRand())*k,(72-Math.round(j*2.2))*k,40*k,k,178+o,75+j,40,1)}
   for(let j=58;j<85;j++){const b=4+(j-57)*.55;for(let i=0;i<7;i++){const f=Math.sin(now/480+i*2.1+j*1.7);if(f<-.2)continue;const w=1+(lsRnd(i,j,991)*5|0);g.globalAlpha=.45+.5*f*.8;g.fillStyle=lsRnd(i,j,992)>.5?'#fff0be':'#ffbe78';g.fillRect(Math.round(x+(lsRnd(i,j,993)-.5)*2.6*b)-(w>>1),j,w,1)}}
   g.globalAlpha=1}
 // Ersatz für drawActor im Kampf: Schatten weg vom Licht, Figur, Lichtkante
@@ -277,10 +278,10 @@ function actorLicht(lk,x,y,s,opt,rot,boden){
   const p=LI.kampf;if(!p||rot)return drawActor(lk,x,y,s,opt,rot);
   x=Math.round(x);y=Math.round(y);const mx=x+12*s,fy=boden==null?y+32*s:boden,q=p.q.reduce((a,b)=>Math.abs(b[0]-mx)<Math.abs(a[0]-mx)?b:a),seite=q[0]<mx?-1:1,b=liUmriss(lk,s,opt,seite,p.k[0]),al=opt.alpha==null?1:opt.alpha;
   if(!b.leer){const f=Math.min(1,56/b.h),kx=-Math.max(-1,Math.min(1,(mx-q[0])/150))*.8*f,ky=.4*f,hoch=Math.max(0,fy-(y+32*s));// wer springt, dessen Schatten bleibt am Boden
-    g.save();g.beginPath();g.rect(0,0,W,180);g.clip();g.globalAlpha=p.s[0]*al*Math.max(.35,1-hoch/60);const F=Math.min(fy,y+b.y+b.h+hoch)-1;g.transform(1,0,kx,-ky,x+b.x-kx*b.h,F+ky*b.h);g.drawImage(b.s,0,0);g.restore()}
+    g.save();g.beginPath();g.rect(-60,0,W+120,180);g.clip();g.globalAlpha=p.s[0]*al*Math.max(.35,1-hoch/60);const F=Math.min(fy,y+b.y+b.h+hoch)-1;g.transform(1,0,kx,-ky,x+b.x-kx*b.h,F+ky*b.h);liSil(b);g.restore()}
   drawActor(lk,x,y,s,opt,rot);
   if(!b.leer&&!opt.tint&&!opt.shadow){g.globalAlpha=p.k[1]*al*.72;g.drawImage(b.r,x+b.x,y+b.y);g.globalAlpha=1}}
 // Vor den Figuren: ein Hauch vom Farbton, damit sie zum Ort gehören
-function kampfLichtVorn(ort){const p=LI.kampf;if(!p)return;const c=liKampfTon.get(ort+(B.night?'*':''));if(!c)return;g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;g.drawImage(c,0,0,W,180);g.restore()}
+function kampfLichtVorn(ort){const p=LI.kampf;if(!p)return;const c=liKampfTon.get(ort+(B.night?'*':''));if(!c)return;g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;{const R=pcRand();g.drawImage(c,-R,0,W+R*2,180)}if(licht2())kampfSchoen(p);g.restore()}
 
 Object.assign(I18N_D,{'Schön':'Beautiful','Einfach':'Simple'});

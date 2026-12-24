@@ -41,7 +41,7 @@ const DOM = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:
 const FREI = "mode==='walk'&&!!S&&!busy&&!stack.length&&fade<.05&&!pending";
 async function seite(lang, stand, viewport) {
   const ctx = await browser.newContext({ viewport: viewport || { width: 1000, height: 800 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
-  await ctx.addInitScript(([l, s]) => { if (sessionStorage.getItem('__i')) return; sessionStorage.setItem('__i', '1'); localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 })); localStorage.setItem('sonnensiegel-mute', '1'); if (s) localStorage.setItem('sonnensiegel-v1', s); }, [lang, stand]);
+  await ctx.addInitScript(([l, s]) => { if (sessionStorage.getItem('__i')) return; sessionStorage.setItem('__i', '1'); localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 })); localStorage.setItem('sonnensiegel-mute', '1'); if (s) localStorage.setItem('sonnensiegel-v1', s); }, [lang, stand]);
   const page = await ctx.newPage();
   page.on('pageerror', e => fehler.push(lang + ': ' + String(e.stack || e).slice(0, 400)));
   page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) fehler.push(lang + ': ' + m.text().slice(0, 300)); });

@@ -98,7 +98,7 @@ function landBild(key){
   const L=lsMalen(key,rows);lsSpeicher.delete(key);lsSpeicher.set(key,L);
   if(lsSpeicher.size>5)lsSpeicher.delete(lsSpeicher.keys().next().value);// Handyspeicher schonen
   return L}
-function lsMalen(key,rows){
+function lsMalen(key,rows,rand){
   const mh=rows.length,mw=rows[0].length,w=mw*16,h=mh*16,A=LS_NR,WA=A.wasser;
   const at=(x,y)=>(rows[Math.max(0,Math.min(mh-1,y))]||'')[Math.max(0,Math.min(mw-1,x))]||'#';
   const stadt=rows.join('').split('f').length>40;
@@ -212,7 +212,7 @@ function lsMalen(key,rows){
   for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y);if(ch==='T'){const T_=(a,b)=>at(x+a,y+b)==='T';lsBaum(R,x*16,y*16,lsRnd(x,y,251),y===0||T_(0,-1)?6:2,T_(0,1)&&T_(1,0)&&T_(-1,0)&&T_(0,-1),key,kahl)}else if(ch==='Y')lsTanne(R,x*16,y*16,at(x,y-1)==='Y'||at(x,y-1)==='G'?6:3,1);
     else if((ch==='J'||ch==='G')&&key!=='grab'&&[[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1]].every(([a,b])=>at(x+a,y+b)===ch)){const z=lsRnd(x,y,261);if(ch==='J'){if(z<.62)lsDorn(R,x*16+(z*20|0)-4,y*16+(z*50|0)%7-2,z)}else if(z<.42)lsZacke(R,x*16+(z*20|0)-3,y*16,z)}}
   const L={rows,c,w,h,nass:nassFelder,schaum:schaumDa?schaum:null,wasser:lsWelle(lsWasserArt(key)),mw,B};
-  if(LS_NACH[key])LS_NACH[key](t,L,R);
+  if(LS_NACH[key]&&!rand)LS_NACH[key](t,L,R);
   return L}
 
 /* ---------- Bäume, Steine, Blumen, Stege ---------- */
@@ -253,12 +253,30 @@ function lsBoot(R,x,y){R(x-1,y+13,18,3,'rgba(6,16,40,.4)');for(let j=0;j<7;j++){
   R(x+2,y+8,12,1,'#4a2c16');R(x+7,y-7,2,15,'#2c1a0e');R(x+7,y-7,1,15,'#8a5a32');for(let j=0;j<11;j++){const q=2+Math.round(j*.55);R(x+9,y-6+j,q,1,j===10?'#c8bfae':'#f2ecdf');if(j===4||j===5)R(x+9,y-6+j,q,1,'#4a80b8')}}
 
 /* ---------- Auf den Bildschirm ---------- */
+// Wo die Kamera steht (linke obere Ecke). Ist die Karte schmaler als das Bild, sitzt sie in der Mitte.
+function kamera(kw,kh){return[kw<W?Math.floor((kw-W)/2):Math.max(0,Math.min(kw-W,P.px+8-W/2)),Math.max(0,Math.min(kh-H,P.py+8-H/2))]}
+// Breitbild auf schmalen Karten: Der Rand läuft links und rechts weiter (Wald bleibt Wald, Meer bleibt Meer).
+// Gemalt wird ein schmaler Streifen: LR_N Randfelder, 3 echte Felder, 3 echte Felder, LR_N Randfelder.
+const LR_N=5,lsRaender=new Map();
+function landRand(key){
+  const rows=MAPS[key].rows,alt=lsRaender.get(key);if(alt&&alt.rows===rows)return alt;
+  const r=lsMalen(key,rows.map(z=>z[0].repeat(LR_N)+z.slice(0,3)+z.slice(-3)+z[z.length-1].repeat(LR_N)),1);r.rows=rows;r.kw=rows[0].length*16;
+  lsRaender.delete(key);lsRaender.set(key,r);if(lsRaender.size>4)lsRaender.delete(lsRaender.keys().next().value);return r}
+// Mit Wasserbild: nur das Wasser darunter. Ohne: das Land, nach außen dunkler
+function randZeichnen(r,ox,oy,wasser){
+  const b=LR_N*16,h=Math.min(H,r.h-oy);
+  for(const[q,x]of[[0,-ox-b],[r.w-b,r.kw-ox]]){
+    if(wasser){for(const i of r.nass){const a=(i%r.mw)*16-q,c=(i/r.mw|0)*16-oy;if(a>=0&&a<b&&c>-16&&c<H)g.drawImage(wasser,(i%r.mw&1)*16,((i/r.mw|0)&1)*16,16,16,x+a,c,16,16)}continue}
+    if(r.schaum){g.globalAlpha=.55+.4*Math.sin(now/900);g.drawImage(r.schaum,q,oy,b,h,x,0,b,h);g.globalAlpha=1}
+    g.drawImage(r.c,q,oy,b,h,x,0,b,h);
+    const G=g.createLinearGradient(q?r.kw-ox:-ox,0,q?W:0,0);G.addColorStop(0,'rgba(8,6,20,0)');G.addColorStop(1,'rgba(8,6,20,.45)');g.fillStyle=G;g.fillRect(x,0,b,h)}}
 function landZeichnen(ox,oy){
   const L=landBild(S.map),f=Math.floor(now/400)%4,b=L.wasser[f];
   if(L.nass.size)for(let y=Math.floor(oy/T);y<=(oy+H)/T;y++)for(let x=Math.floor(ox/T);x<=(ox+W)/T;x++)if(L.nass.has(y*L.mw+x))g.drawImage(b,(x&1)*16,(y&1)*16,16,16,x*T-ox,y*T-oy,16,16);
   const sx=Math.max(0,ox),sy=Math.max(0,oy),sw=Math.min(W,L.w-sx),sh=Math.min(H,L.h-sy);
+  const rd=ox<0&&landRand(S.map);if(rd)randZeichnen(rd,ox,oy,b);
   lichtWasser(ox,oy,L);
   if(L.schaum){g.globalAlpha=.55+.4*Math.sin(now/900);g.drawImage(L.schaum,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);g.globalAlpha=1}
-  g.drawImage(L.c,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);
+  g.drawImage(L.c,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);if(rd)randZeichnen(rd,ox,oy);
   lichtBoden(ox,oy,L);
   if(LS_LEBEN[S.map])LS_LEBEN[S.map](ox,oy)}

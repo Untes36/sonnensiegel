@@ -10,18 +10,18 @@ let zVoll=false,zNeu=true;
 if(typeof ResizeObserver==='function')new ResizeObserver(()=>{zNeu=true}).observe(cv);
 addEventListener('resize',()=>{zNeu=true});
 function zMass(){
-  zNeu=false;const r=Math.min(4,window.devicePixelRatio||1),w=Math.max(W,Math.round(cv.clientWidth*r)),h=Math.max(H,Math.round(cv.clientHeight*r));
+  zNeu=false;const r=Math.min(4,window.devicePixelRatio||1),w=Math.max(PC.breit,Math.round(cv.clientWidth*r)),h=Math.max(H,Math.round(cv.clientHeight*r));
   if(ZC.width!==w||ZC.height!==h){ZC.width=w;ZC.height=h}
 }
 function zStart(){
   if(zNeu)zMass();
   if(zVoll){Z.setTransform(1,0,0,1,0,0);Z.clearRect(0,0,ZC.width,ZC.height);zVoll=false}
-  Z.setTransform(ZC.width/W,0,0,ZC.height/H,0,0);Z.globalAlpha=1;
+  const f=ZC.width/PC.breit;Z.setTransform(f,0,0,ZC.height/H,pcRand()*f,0);Z.globalAlpha=1;
 }
 // Beim Abblenden und beim Kampfwirbel verschwindet die Schrift mit dem Bild
 function zEnde(){
   const a=SW?1:fade;if(!zVoll||a<=0)return;
-  Z.save();Z.globalCompositeOperation='destination-out';Z.globalAlpha=Math.min(1,a);Z.fillRect(0,0,W,H);Z.restore();
+  Z.save();Z.globalCompositeOperation='destination-out';Z.globalAlpha=Math.min(1,a);Z.fillRect(-60,0,PC.breit+120,H);Z.restore();
 }
 const zFont=px=>`800 ${px}px Nunito,system-ui,sans-serif`,zTitel=px=>`bold ${px}px "Pixelify Sans",monospace`;
 // Ziffern für den Schaden, eigens gezeichnet (6x8 Punkte), damit 2, 5 und 8 sich klar unterscheiden
@@ -41,7 +41,7 @@ const ZIFF={
 const zZahl=t=>/^[+-]?\d+$/.test(t);
 // Zahl in Gerätepunkten zeichnen: jede Zelle gleich groß, x/y = Mitte unten in Spielkoordinaten
 function zZiffer(c,x,y,px,col){
-  const G=ZIFF[c],f=ZC.width/W,q=Math.max(1,Math.round(px*f/8)),x0=Math.round(x*f-q*3),y0=Math.round(y*f-q*8),o=Math.max(2,Math.round(q*.9));
+  const G=ZIFF[c],f=ZC.width/PC.breit,q=Math.max(1,Math.round(px*f/8)),x0=Math.round((x+pcRand())*f-q*3),y0=Math.round(y*f-q*8),o=Math.max(2,Math.round(q*.9));
   zVoll=true;Z.save();Z.setTransform(1,0,0,1,0,0);
   for(const lauf of [0,1]){Z.fillStyle=lauf?col:'#0a0614';
     for(let j=0;j<8;j++)for(let i=0;i<6;i++)if(G[j][i]==='#'){if(lauf)Z.fillRect(x0+i*q,y0+j*q,q,q);else Z.fillRect(x0+i*q-o,y0+j*q-o,q+2*o,q+2*o+Math.round(q*.4))}}

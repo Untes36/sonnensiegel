@@ -24,7 +24,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const SPIEL = fs.readFileSync(path.join(HIER, 'stand-kap3.json'), 'utf8');
 async function seite(lang, stand) {
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 800 }, serviceWorkers: 'block' });
-  await ctx.addInitScript(([l, st]) => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 })); localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', st); }, [lang, stand]);
+  await ctx.addInitScript(([l, st]) => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: l, lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0, guide: 1, vib: 0, wx: 1 })); localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', st); }, [lang, stand]);
   const page = await ctx.newPage();
   page.on('pageerror', e => abw.push('JS-Fehler: ' + String(e.stack).slice(0, 400))); page.on('console', m => { if (m.type() === 'error') abw.push('Konsole: ' + m.text().slice(0, 300)); });
   await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__ev);

@@ -75,10 +75,10 @@ function ulFels(x,y,h,b,ms,hinten,warten=0){
 // Das ganze Bild wird entlang einer Linie zerschnitten und verschiebt sich
 const UL_SC=document.createElement('canvas');
 function ulSpalt(x,y,winkel,weite,ms,col){
-  UL_SC.width=cv.width;UL_SC.height=cv.height;const s=UL_SC.getContext('2d'),c=Math.cos(winkel),n=Math.sin(winkel);
-  ulBild(ms,k=>{const q=k<.12?EASE.o(k/.12):k<.6?1:1-EASE.io(ulK(k,.6,1)),d=weite*q,sp=d*.38;s.clearRect(0,0,W,H);s.drawImage(cv,0,0);
-    g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;const band=(b,f)=>ulVieleck([[x-c*600-n*b,y-n*600+c*b],[x+c*600-n*b,y+n*600+c*b],[x+c*600+n*b,y+n*600-c*b],[x-c*600+n*b,y-n*600-c*b]],f);
-    for(const v of[-1,1]){const dx=c*d*v-n*sp*v,dy=n*d*v+c*sp*v;g.save();g.beginPath();const X=x+dx,Y=y+dy;g.moveTo(X-c*600,Y-n*600);g.lineTo(X+c*600,Y+n*600);g.lineTo(X+c*600-n*600*v,Y+n*600+c*600*v);g.lineTo(X-c*600-n*600*v,Y-n*600+c*600*v);g.closePath();g.clip();g.drawImage(UL_SC,dx,dy);g.restore()}
+  const s=UL_SC.getContext('2d'),c=Math.cos(winkel),n=Math.sin(winkel);
+  ulBild(ms,k=>{const q=k<.12?EASE.o(k/.12):k<.6?1:1-EASE.io(ulK(k,.6,1)),d=weite*q,sp=d*.38;if(UL_SC.width!==cv.width||UL_SC.height!==cv.height){UL_SC.width=cv.width;UL_SC.height=cv.height}s.clearRect(0,0,UL_SC.width,UL_SC.height);s.drawImage(cv,0,0);
+    g.save();g.setTransform(PC.k,0,0,PC.k,pcRand()*PC.k,0);g.globalAlpha=1;const band=(b,f)=>ulVieleck([[x-c*600-n*b,y-n*600+c*b],[x+c*600-n*b,y+n*600+c*b],[x+c*600+n*b,y+n*600-c*b],[x-c*600+n*b,y-n*600-c*b]],f);
+    for(const v of[-1,1]){const dx=c*d*v-n*sp*v,dy=n*d*v+c*sp*v;g.save();g.beginPath();const X=x+dx,Y=y+dy;g.moveTo(X-c*600,Y-n*600);g.lineTo(X+c*600,Y+n*600);g.lineTo(X+c*600-n*600*v,Y+n*600+c*600*v);g.lineTo(X-c*600-n*600*v,Y-n*600+c*600*v);g.closePath();g.clip();g.drawImage(UL_SC,dx-pcRand(),dy,PC.breit,H);g.restore()}
     band(sp+1,col);g.globalAlpha=1-ulK(k,.1,.7);band(sp*.6+1,'#ffffff');g.restore()});
 }
 // Schnittlinie quer durchs Bild

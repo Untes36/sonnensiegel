@@ -31,7 +31,7 @@ async function lauf(name, sicht, wx) {
   await vor(500); for (const k of ['ArrowDown', 'Enter']) { await page.keyboard.press(k); await vor(200); }
   for (let i = 0; i < 30 && !(await ev("mode==='walk'&&!!S")); i++) await vor(200);
   soll(await ev("mode==='walk'&&!!S"), `${name}: alter Spielstand lädt`); await vor(1500);
-  await ev("S.flags.planTipp=1;bossIntro=async()=>{};0");
+  await ev("S.flags.planTipp=1;bossIntro=async()=>{};PC.grenze=2;fitFS();0");
   const karten = await ev('Object.keys(MAPS)'), falsch = await ev('Object.keys(MAPS).filter(k=>!KG_BILD[MAPS[k].bg]&&MAPS[k].bg)'), ohne = await ev('Object.keys(MAPS).filter(k=>!MAPS[k].bg)');
   soll(!falsch.length && !ohne.length, `${name}: jede der ${karten.length} Karten hat ein Bild${falsch.length || ohne.length ? ' – fehlt: ' + [...falsch, ...ohne] : ''}`);
   const faelle = []; for (const k of karten) { faelle.push([k, 0, '']); if (await ev(`OUTDOOR.has('${k}')`)) faelle.push([k, 1, '']); } faelle.push(['dorf', 0, 'leer'], ['dorf', 0, 'neu'], ['hoehle', 0, 'ohneSiegel']);
@@ -42,7 +42,7 @@ async function lauf(name, sicht, wx) {
     for (let i = 0; i < 40 && !(await ev('!!B&&!!__los')); i++) await vor(200);
     await vor(600);
     if (BILDER) await page.locator('#cv').evaluate(c => c.closest('body') && 0).then(() => page.screenshot({ path: path.join(BILDER, `${name}-${k}${nacht ? '-nacht' : ''}${art ? '-' + art : ''}.png`) }));
-    const q = await ev(`(()=>{const D=g.getImageData(0,0,320,170).data;let n=new Set();for(let i=0;i<D.length;i+=52)n.add(D[i]>>4<<8|D[i+1]>>4<<4|D[i+2]>>4);return n.size})()`);
+    const q = await ev(`(()=>{const D=g.getImageData(0,0,cv.width,cv.height*17/24).data;let n=new Set();for(let i=0;i<D.length;i+=52)n.add(D[i]>>4<<8|D[i+1]>>4<<4|D[i+2]>>4);return n.size})()`);
     if (q < 12 || fehler.length > vorher) soll(false, `${name}: ${k}${nacht ? ' nachts' : ''} ${art} (${q} Farben) ${fehler.slice(vorher, vorher + 2).join(' | ')}`);
     await ev("for(const e of B.en){e.hp=1;e.d={...e.d}}for(const m of B.pa)m.st.atk=9999;chooseCmd=async()=>({type:'atk',t:B.en.find(e=>e.hp>0)});__los({type:'atk',t:B.en[0]});0");
     for (let i = 0; i < 60 && !(await ev('__fertig')); i++) { await vor(300); await page.keyboard.press('Enter'); }

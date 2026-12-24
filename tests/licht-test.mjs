@@ -22,7 +22,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 let schlecht = 0; const soll = (ok, t) => { console.log(ok ? '✓' : '✗', t); if (!ok) schlecht++; };
 
 async function lauf(name, sicht, opt) {
-  const fehler = [], ctx = await browser.newContext({ ...sicht, serviceWorkers: 'block' });
+  const PC = !sicht.isMobile, fehler = [], ctx = await browser.newContext({ ...sicht, serviceWorkers: 'block' });
   await ctx.addInitScript(([o, s]) => { if (!localStorage.getItem('sonnensiegel-opt')) localStorage.setItem('sonnensiegel-opt', JSON.stringify(o)); localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', s); }, [{ lang: 'de', lsel: 1, mus: 0, sfx: 0, vib: 0, ...opt }, STAND]);
   const page = await ctx.newPage(); page.on('pageerror', e => fehler.push(String(e.stack).slice(0, 300))); page.on('console', m => m.type() === 'error' && fehler.push(m.text().slice(0, 300)));
   await page.clock.install(); await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__ev);
@@ -30,12 +30,12 @@ async function lauf(name, sicht, opt) {
   await vor(500); for (const k of ['ArrowDown', 'Enter']) { await page.keyboard.press(k); await vor(200); }
   for (let i = 0; i < 30 && !(await ev("mode==='walk'&&!!S")); i++) await vor(200);
   soll(await ev("mode==='walk'&&!!S"), `${name}: alter Spielstand lädt`); await vor(1500);
-  soll(await ev('OPT.licht') === (opt.licht ?? 1), `${name}: Licht steht auf ${opt.licht === 0 ? 'Einfach' : 'Schön'}`);
+  soll(await ev('OPT.licht') === (opt.licht ?? (PC ? 2 : 1)), `${name}: Licht steht auf ${opt.licht === 0 ? 'Einfach' : PC ? 'Sehr schön' : 'Schön'}`);
   await ev("S.flags.planTipp=1;onEnter=async()=>{};busy=true;stack.length=0;UI.innerHTML='';0");
   const karten = (await ev('Object.keys(MAPS)')); let anz = 0;
   for (const k of karten) for (const uhr of await ev(`OUTDOOR.has('${k}')`) ? [20, 185, 300] : [20]) for (const siegel of [1, 0]) {
     const v = fehler.length; await ev(`S.map='${k}';S.clk=${uhr};S.seal=${!!siegel};{const r=MAPS['${k}'].rows;placePlayer(r[0].length>>1,r.length>>1)}LI.stufe=2;LI.avg=16;0`); await vor(120); anz++;
-    const q = await ev('(()=>{const D=g.getImageData(0,0,320,240).data;let n=new Set(),h=0;for(let i=0;i<D.length;i+=52){n.add(D[i]>>4<<8|D[i+1]>>4<<4|D[i+2]>>4);h+=D[i]+D[i+1]+D[i+2]}return[n.size,h/(D.length/52)/3]})()');
+    const q = await ev('(()=>{const D=g.getImageData(0,0,cv.width,cv.height).data;let n=new Set(),h=0;for(let i=0;i<D.length;i+=52){n.add(D[i]>>4<<8|D[i+1]>>4<<4|D[i+2]>>4);h+=D[i]+D[i+1]+D[i+2]}return[n.size,h/(D.length/52)/3]})()');
     if (q[0] < 12 || q[1] < 14 || fehler.length > v) soll(false, `${name}: ${k} Uhr ${uhr} Siegel ${siegel}: ${q[0]} Farben, Helligkeit ${q[1].toFixed(0)} ${fehler.slice(v, v + 2).join(' | ')}`);
   }
   soll(!fehler.length, `${name}: ${anz} Ansichten auf ${karten.length} Karten ohne Fehler`);
@@ -44,11 +44,11 @@ async function lauf(name, sicht, opt) {
     soll(await ev("[...new Set(Object.values(MAPS).map(m=>m.bg))].every(k=>LI_KAMPF[k])") && await ev("Object.keys(MAPS).every(k=>LI_ORT[k]||LI_ORT[k.replace('tt_','')])"), `${name}: jeder Ort und jedes Kampfbild hat eigenes Licht`);
     await ev("S.map='bucht';S.clk=20;placePlayer(17,12);0"); await vor(200); soll(await ev("!WX.p.some(p=>p.t==='r')"), `${name}: Möwenbucht tagsüber ohne Regen`);
     await ev('S.clk=300;0'); await vor(200); soll(await ev("OPT.wx===0||WX.p.some(p=>p.t==='r')"), `${name}: nachts regnet es dort`);
-    await ev('OPT.licht=0;0'); await ev('S.clk=20;0'); await vor(200); soll(await ev("OPT.wx===0||WX.p.some(p=>p.t==='r')"), `${name}: bei einfachem Licht regnet es wie früher`); await ev('OPT.licht=1;0');
+    await ev('OPT.licht=0;0'); await ev('S.clk=20;0'); await vor(200); soll(await ev("OPT.wx===0||WX.p.some(p=>p.t==='r')"), `${name}: bei einfachem Licht regnet es wie früher`); await ev(`OPT.licht=${PC ? 2 : 1};0`);
   }
   // Schalter im Menü, Deutsch und Englisch
-  for (const [l, w, a, b] of [['de', 'Licht', 'Schön', 'Einfach'], ['en', 'Light', 'Beautiful', 'Simple']]) {
-    await ev(`stack.length=0;UI.innerHTML='';OPT.lang='${l}';OPT.licht=1;I18N_C.clear();trAll();optMenu();0`); await vor(200);
+  for (const [l, w, a, b] of PC ? [['de', 'Licht', 'Sehr schön', 'Einfach'], ['en', 'Light', 'Stunning', 'Simple']] : [['de', 'Licht', 'Schön', 'Einfach'], ['en', 'Light', 'Beautiful', 'Simple']]) {
+    await ev(`stack.length=0;UI.innerHTML='';OPT.lang='${l}';OPT.licht=${PC ? 2 : 1};I18N_C.clear();trAll();optMenu();0`); await vor(200);
     const zeile = () => page.evaluate(w => [...document.querySelectorAll('#ui *')].map(e => e.textContent.trim()).find(t => t.startsWith(w) && t.length < 34 && t.includes('◂')) || '', w);
     const z1 = await zeile();
     for (let i = 0; i < 20 && !(await page.evaluate(w => { const s = document.querySelector('#ui .sel,#ui .on,#ui [aria-selected=true]'); return s && s.textContent.trim().startsWith(w); }, w)); i++) { await page.keyboard.press('ArrowUp'); await vor(60); }

@@ -150,16 +150,11 @@ for(const b of document.querySelectorAll('.pad [data-k]')){
  for(const t of ['selectstart','contextmenu','dragstart'])sh.addEventListener(t,e=>e.preventDefault());
  for(const b of document.querySelectorAll('.pad button'))b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
  sh.addEventListener('pointerdown',()=>{const s=getSelection();if(s&&s.rangeCount)s.removeAllRanges()});}
-// Vollbild am PC: Bild in ganzen Vielfachen von 320x240 Gerätepixeln, damit jeder Spielpixel gleich groß und scharf ist
-function fitFS(){const b=document.body,sc=document.getElementById('screen');
-  const pc=!!document.fullscreenElement&&matchMedia('(pointer:fine)').matches,on=pc&&!OPT.fsm;b.classList.toggle('pcfs',pc);b.classList.toggle('ips',on);
-  if(!on){['--fsw','--fsx','--fsy'].forEach(v=>sc.style.removeProperty(v));return}
-  const r=devicePixelRatio||1,W=Math.round(innerWidth*r),H=Math.round(innerHeight*r),k=Math.max(1,Math.floor(Math.min(W/320,H/240)));
-  sc.style.setProperty('--fsw',320*k/r+'px');sc.style.setProperty('--fsx',Math.floor((W-320*k)/2)/r+'px');sc.style.setProperty('--fsy',Math.floor((H-240*k)/2)/r+'px')}
+// Bildgröße am PC (fitFS): siehe pc.js
 function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 {const fb=document.getElementById('fsb');if(document.fullscreenEnabled)fb.hidden=false;fb.addEventListener('click',toggleFS);
  document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);fitFS()});
- addEventListener('resize',fitFS);
+ addEventListener('resize',()=>fitFS());
  addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.closest&&e.target.closest('input,textarea'))&&document.fullscreenEnabled){e.preventDefault();toggleFS()}});}
 {const mb=document.getElementById('mute');
  mb.addEventListener('pointerdown',()=>mb.classList.add('down'));for(const t of ['pointerup','pointerleave','pointercancel'])mb.addEventListener(t,()=>mb.classList.remove('down'));
@@ -537,7 +532,7 @@ function trHtml(html){
 function info(html){
   html=trHtml(html);
   return new Promise(res=>{
-    const d=el('panel',html+'<p class="hint">Weiter mit A</p>');
+    const d=el('panel',html+`<p class="hint">${weiterText()}</p>`);
     const h={on(a){if(a==='ok'||a==='cancel'){stack.splice(stack.indexOf(h),1);d.remove();sfx('back');res()}}};
     d.addEventListener('click',()=>h.on('ok'));stack.push(h);
   });
@@ -915,8 +910,9 @@ function drawWisps(ox,oy){
   g.globalAlpha=1;
 }
 // Vignette und kapitelweise Farbtönung (einmal vorgezeichnet)
-const VG=document.createElement('canvas');VG.width=W;VG.height=H;
-{const v=VG.getContext('2d'),gr=v.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,H*.95);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(6,2,16,.42)');v.fillStyle=gr;v.fillRect(0,0,W,H)}
+const VG=document.createElement('canvas');
+function vgMalen(){VG.width=W;VG.height=H;const v=VG.getContext('2d'),gr=v.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,H*.95*W/320);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(6,2,16,.42)');v.fillStyle=gr;v.fillRect(0,0,W,H)}
+vgMalen();
 const CHT=[null,null,'rgba(255,168,96,.045)','rgba(70,86,150,.07)','rgba(120,130,150,.06)'];
 function drawGrade(){
   const c=S&&CHT[S.chap];if(c){g.fillStyle=c;g.fillRect(0,0,W,H)}
