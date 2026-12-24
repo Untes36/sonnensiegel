@@ -45,6 +45,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/waechterbilder.js` | Kampfbilder der Wächter |
 | `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |
 | `js/pc.js` | am PC: großes Breitbild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön“ |
+| `js/kapitel.js` | Kapitelanzeige: Zeile auf der Karte, Zeile im Menü, Titelkarten |
 | `js/start.js` | Zeichnen, Zielhilfe und Spielstart |
 
 Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden.

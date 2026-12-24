@@ -475,9 +475,7 @@ Object.assign(PORT,{'Bote des Königs':'koenigsritter'});
 
 /* ---------- Beginn ---------- */
 async function auTitel(){
-  await fadeTo(1,600);
-  const d=el('card ttk',`<p style="opacity:.75">${esc(gT('Kapitel 4'))}</p><h2>${esc(gT('Das Brot von Aurenhall'))}</h2>`);
-  sfx('lvl');await sleep(2800);d.remove();
+  await kapKarte(gT('Kapitel 4 von 5'),gT('Das Brot von Aurenhall'),4);
 }
 async function auBeginn(w,n){
   const f=S.flags,vor=riss();delete f.auWarte;

@@ -319,5 +319,5 @@ const MEMO={
  landbuch:{n:'Landbuch des Ordens',a:'Das Verzeichnis aller Ländereien des Ordens. Weidenau steht darin als „gereinigt, frei zur Vergabe“.',b:'„Weidenau: 300 Siedler. Bewohner zu entfernen.“ Eingetragen im Frühjahr, Wochen bevor der erste Bericht über eine Schattenseuche die Sonnenburg erreichte. Weiter vorn, Jahrzehnte älter: „Kessel: 212 Einwohner, zu entfernen.“ Und darunter, in anderer Tinte: „Siedler nach zwei Wintern abgezogen. Keine Sonne, kein Korn. Land aufgegeben.“'},
  urkunde:{n:'Siedlungsurkunde',a:'Ein Erlass zur Reinigung der Grenzlande. Heilige Pflicht.',b:'„Landzuteilung Weidenau: 300 Siedler des Ordens. Die bisherigen Bewohner sind zu entfernen. Gez. Aurelian, Hohepriester.“'}
 };
-const CHAP=['','Kapitel 1 · Der Feldzug','Kapitel 2 · Weidenau','Kapitel 3 · Der Nebelwald','Kapitel 5 · Die Zuflucht'];
+const CHAP=['','Kapitel 1 · Der Feldzug','Kapitel 2 · Die Grenzlande','Kapitel 3 · Das Archiv','Kapitel 5 · Die Zuflucht'];
 

@@ -119,3 +119,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## App-Symbole
 
 `python3 icon-bauen.py` zeichnet die vier App-Symbole neu (goldenes Sonnensiegel auf blauem Grund).
+
+## Kapitelanzeige
+
+`node kapitel-test.mjs` (etwa eine Minute) prüft die Kapitelzeile auf der Karte und im Menü, die Titelkarten bei jedem Kapitelwechsel, das Überspringen und einen alten Spielstand, auf Deutsch am PC und auf Englisch in Handygröße.

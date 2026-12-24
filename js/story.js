@@ -7,7 +7,7 @@ async function intro(){
   await Nar('In den Grenzlanden breitet sich die Schattenseuche aus. Wer ihr verfällt, wird zum Dämon.');
   await Nar('Der Sonnenorden ruft seine Ritter zum Feldzug.');
   await say('Kael','Ich bin Kael, {Ritter|Ritterin} des Ordens. Ich habe geschworen, das Licht zu schützen. Was immer es kostet.',{narr:1});
-  await fadeTo(1,10);mode='walk';placePlayer(13,7);S.dir=0;await fadeTo(0,500);
+  await fadeTo(1,10);mode='walk';placePlayer(13,7);S.dir=0;await kapJetzt();await fadeTo(0,500);
   await wolfIntro();
   await koenigSzene();
   await say('Aurelian','Kael, {mein Sohn|meine Tochter}. Weidenau, das Dorf jenseits des Grenzwegs, ist gefallen. Seine Bewohner sind zu Schatten geworden.');
@@ -695,7 +695,7 @@ async function onEnter(){
     if(S.seal){await K('Seltsam. Das Siegel zeigt nichts. Keine Schatten, kein Flimmern.');if(has('brann'))await Br('Weil hier keiner mehr lebt, den es dir verdrehen könnte.')}
     if(has('lyra'))await Ly('Was ist hier passiert, Brann?');
     if(has('brann'))await Br('Komm mit. Ich zeig es euch.')}
-  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;await rissZurueck(a)}if(S.seal)await koenigsBrief(4);if(has('serana'))await seranaKap4();
+  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;S.kapNeu=1;await rissZurueck(a)}if(S.seal)await koenigsBrief(4);if(has('serana'))await seranaKap4();
     await Br('Riecht nach Rauch. Und nach Haferbrei.');
     await K('Dämonenfraß. Bleib wachsam.');}
 }
@@ -1234,7 +1234,7 @@ async function bossHirte(){
   if(S.memo.includes('brot'))await Nar('In Kaels Tasche liegt noch Maras Brot.');
   await K('Im Namen des Lichts: fahr zur Hölle, Dämon!');
   await battle(['hirte'],{boss:1,intro:'Der Schattenhirte erhebt seinen Stab!'});
-  S.flags.hirte=1;S.flags.ch2=1;{const a=riss();S.chap=2;addMemo('brief');await rissZurueck(a)}await koenigsBrief(2);
+  S.flags.hirte=1;S.flags.ch2=1;{const a=riss();S.chap=2;S.kapNeu=1;addMemo('brief');await rissZurueck(a)}await koenigsBrief(2);
   await Nar('Der Schattenhirte zerfällt. Zurück bleibt ein gefalteter Brief voller Schattenrunen.');
   if(S.seal){await sealGlimpse('hirte','Ein junger Schäfer liegt im Staub. In seiner Hand ein Brief.');await K('...Das Siegel flackert. Nur die Hitze des Kampfes.')}
   if(S.memo.includes('brot'))await Nar(S.seal?'Kael legt Maras Brot neben den Brief. Warum, weiß {er|sie} selbst nicht.':'Kael legt Maras Brot neben Jorin.');
@@ -1275,7 +1275,7 @@ async function bossHexe(){
   await Br('Lass sie gehen. Mehr Sold für uns zwei.');
   await Br('Ich hab Spuren gesehen. Viele kleine Füße. Nach Süden, auf die Dornenklamm zu. Aber da unten steht der Nebel noch dicht.');
   await ivetteJoin();
-  S.flags.hexe=1;S.flags.ch3=1;{const a=riss();S.chap=3;await rissZurueck(a)}await koenigsBrief(3);save();
+  S.flags.hexe=1;S.flags.ch3=1;{const a=riss();S.chap=3;S.kapNeu=1;await rissZurueck(a)}await koenigsBrief(3);save();
 }
 const joinLv=()=>Math.max(1,S.party[0].lv-1);
 function joinMember(id){const m=(id==='brann'&&S.brannM)||mkMember(id,joinLv());for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.push(m);sfx('lvl');

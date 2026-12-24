@@ -132,6 +132,6 @@ function gruppenBox(){
 function menueRahmen(){
   const d=document.createElement('div');d.className='gmenu';UI.appendChild(d);
   const l=document.createElement('div');l.className='gml';d.appendChild(l);
-  for(const x of [goalBox(),gruppenBox(),sealBox()])if(x)l.appendChild(x);
+  for(const x of [kapBox(),goalBox(),gruppenBox(),sealBox()])if(x)l.appendChild(x);
   return d;
 }
