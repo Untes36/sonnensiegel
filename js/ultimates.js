@@ -466,3 +466,6 @@ async function doLB(u){
   B.dimT=0;quiet();
   for(const t of B.en)if(t.hp<=0&&!t.dMsg){t.dMsg=1}
 }
+
+/* ---------- Englisch ---------- */
+I18N_D['Die Ultimate ist bereit. Mit „Zurück“ bleibt sie aufgeladen.']='The Ultimate is ready. Choose “Back” to keep it charged.';

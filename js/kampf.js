@@ -374,11 +374,12 @@ async function chooseCmd(m){
   while(true){
     const pt=planText();if(pt)note(pt);else quiet();
     const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
-    const its=[];if(lbOk)its.push({l:'✦ '+LB[lbId(m)].n,k:'lb'});its.push({l:m.wolfG?'Krallen':'Angriff',k:0});if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(skillsOf(m).includes('wolfsgestalt'))its.push({l:SK.wolfsgestalt.n,r:SK.wolfsgestalt.mp+' MP',k:'verwandeln',dis:m.mp<SK.wolfsgestalt.mp});its.push({l:'Technik',k:1},{l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(skillsOf(m).includes('wolfsgestalt'))its.push({l:SK.wolfsgestalt.n,r:SK.wolfsgestalt.mp+' MP',k:'verwandeln',dis:m.mp<SK.wolfsgestalt.mp});its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
-    if(r==='lb')return{type:'lb'};
+    // Ultimate im eigenen Untermenü, damit man sie nicht aus Versehen einsetzt
+    if(r==='lb'){note('Die Ultimate ist bereit. Mit „Zurück“ bleibt sie aufgeladen.');const u=await menu([{l:'✦ '+LB[lbId(m)].n},{l:'Zurück'}],{cls:'sub',title:'Ultimate'});quiet();if(u)continue;return{type:'lb'}}
     if(r==='verwandeln')return{type:'sk',k:'wolfsgestalt',t:m};
     if(r==='auto'){autoOn();return autoCmd(m)}
     if(r==='ruf'){const id=await waWahl();if(!id)continue;return{type:'ruf',id}}

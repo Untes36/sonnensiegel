@@ -54,12 +54,19 @@ async function lauf(lang, fast) {
   await ev("window.__wahl=null;S.flags.halbwolf=1;S.flags.wolfG1=1;{const u=mkMember('kael',20);u.lv=20;u.st=stats(u);u.hp=u.st.mhp;u.mp=u.st.mmp;u.lb=100;B.pa=[u];B.en=[mkEnemy('golem',0,1)];B.en[0].hp=B.en[0].mhp=99999;__alt(u).then(c=>window.__wahl=c)}0");
   const text = () => page.evaluate(() => document.querySelector('#ui').innerText), tief = lang === 'en' ? ['Wolf Form', 'Blood Moon'] : ['Wolfsgestalt', 'Blutmond'];
   await vor(200); let m1 = await text(); soll(m1.includes(tief[0]) && !m1.includes(tief[1]), `${name}: Wolfsgestalt steht im Kampfmenü`);
-  for (const k of ['ArrowDown', 'ArrowDown', 'Enter']) { await page.keyboard.press(k); await vor(100); }
+  for (const k of ['ArrowDown', 'Enter']) { await page.keyboard.press(k); await vor(100); }
   soll(await ev("!!__wahl&&__wahl.type==='sk'&&__wahl.k==='wolfsgestalt'"), `${name}: Auswahl verwandelt sofort`);
   await ev("window.__f=0;doCmd(B.pa[0],__wahl).then(()=>{window.__f=1;__alt(B.pa[0]).then(c=>window.__wahl2=c)}).catch(e=>console.error(e.stack));0");
   for (let i = 0; i < 40 && !(await ev('__f')); i++) await vor(200); await vor(300);
-  m1 = await text(); soll(m1.includes(tief[1]) && !m1.includes(tief[0]), `${name}: als Halbwolf steht die eigene Ultimate im Menü`);
-  await page.keyboard.press('Enter'); await vor(100); soll(await ev("__wahl2&&__wahl2.type==='lb'"), `${name}: eigene Ultimate lässt sich wählen`);
+  // Ultimate im Untermenü: erste Zeile ist der normale Angriff, erst zwei Schritte weiter wird sie eingesetzt
+  const drueck = async (...ks) => { for (const k of ks) { await page.keyboard.press(k); await vor(100); } }, an = () => page.evaluate(() => document.querySelector('#ui .menu:last-of-type button.on').innerText.trim());
+  m1 = await text(); soll(m1.includes('✦ Ultimate') && !m1.includes(tief[1]) && !m1.includes(tief[0]), `${name}: als Halbwolf steht „Ultimate“ im Menü`);
+  soll((await an()) === (lang === 'en' ? 'Claws' : 'Krallen'), `${name}: das Menü beginnt mit dem Angriff (${await an()})`);
+  await drueck('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter'); soll((await text()).includes(tief[1]) && !(await ev('!!window.__wahl2')), `${name}: das Untermenü zeigt die eigene Ultimate, eingesetzt ist noch nichts`);
+  const hinweis = await ev('B.msgEl.textContent'); soll(hinweis.includes(lang === 'en' ? 'ready' : 'bereit'), `${name}: Hinweis „${hinweis}“`);
+  await drueck('Escape'); soll(await ev('!window.__wahl2&&B.pa[0].lb===100'), `${name}: Abbrechen lässt sie aufgeladen`);
+  await drueck('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter', 'ArrowDown', 'Enter'); soll(await ev('!window.__wahl2&&B.pa[0].lb===100'), `${name}: „Zurück“ lässt sie aufgeladen`);
+  await drueck('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter', 'Enter'); soll(await ev("__wahl2&&__wahl2.type==='lb'"), `${name}: eigene Ultimate lässt sich wählen`);
   // Mit zu wenig MP ist der Punkt gesperrt
   await ev("{const u=B.pa[0];delete u.wolfG;u.mp=2;u.lb=0;window.__wahl3=null;__alt(u).then(c=>window.__wahl3=c)}0"); await vor(200);
   for (const k of ['ArrowDown', 'Enter']) { await page.keyboard.press(k); await vor(100); }
