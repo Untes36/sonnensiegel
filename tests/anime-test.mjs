@@ -20,6 +20,8 @@ const r = await p.evaluate(() => window.__ev(`(()=>{const F=[];let n=0;S=newStat
   for(const w in PORT){const l=portraitLook(w);if(l)pruef('Name '+w,l.o,'neutral',1,0)}
   for(const k in EQ){const e=EQ[k];if(e.s!=='a'&&e.s!=='h')continue;for(const f of[0,1]){S.fem=f;const w=(e.who||['kael'])[0];if(f&&w!=='kael')continue;const m=mkMember(w,20);m.eq={...m.eq,[e.s]:k};pruef(k+' '+w+f,lookOf(m),'ernst',0,0)}}S.fem=0;
   for(const id of['kael','wolf','imperia','aurel','mila','nonne','wolfsritter'])for(const ex of PEX)for(const t of[0,1])for(const b of[0,1])pruef(id+' '+ex,fig(id),ex,t,b);
+  // Rhovan: am Hain und bei den Angeboten davor
+  for(const h of[0,1]){S.flags.wa_rhovan=h;for(const w of['Rhovan','Werwolf'])for(const ex of PEX)for(const t of[0,1])for(const b of[0,1])pruef(w+' '+h+' '+ex,portraitLook(w).o,ex,t,b);if(portraitLook('Werwolf').o.rp!==(h?'hain':'nacht'))F.push('Rhovan: falsches Fell')}delete S.flags.wa_rhovan;
   return{n,F}})()`));
 for (const f of r.F) console.log('FEHLER', f);
 console.log(`${r.n} Porträts geprüft, ${r.F.length + fehler} Fehler`);
