@@ -85,10 +85,25 @@ for (const [lang, viewport] of [['de', { width: 1000, height: 800 }], ['en', { w
   soll(await page.locator('.choice button').count() === 3, lang + ': +1 mit Stahl oder Material');
   await page.locator('.choice button').first().click(); await fertig();
   soll(await ev('S.up.kettenhemd===1&&S.mat.stahl===22&&S.mat.seide===2&&S.gold===1730'), lang + ': +1 kostet 2 Schmelzstahl, kein Material');
-  for (let u = 2; u <= 5; u++) { await ruest(); if (u === 4) { await bild('stufe4'); await deutsch('Stufe 4'); soll(await page.locator('.choice button').count() === 2, lang + ': +4 nur mit Schmelzstahl'); } await page.locator('.choice button').first().click(); await fertig(); }
-  soll(await ev('S.up.kettenhemd===5&&S.mat.stahl===0&&S.gold===0'), lang + ': +5 erreicht ' + await ev("JSON.stringify([S.up,S.mat.stahl,S.gold])"));
-  soll(await ev('stats(S.party[0]).def') === abw + 10, lang + ': +5 gibt 10 Abwehr'); await bild('maximum');
-  soll((await page.locator('.menu.shopm button').nth(1).innerText()).includes('Maximum'), lang + ': danach Maximum'); await zu();
+  const max = async () => (await page.locator('.menu.shopm button').nth(1).innerText()).includes('Maximum');
+  for (let u = 2; u <= 4; u++) { await ruest(); if (u === 4) { await bild('stufe4'); await deutsch('Stufe 4'); soll(await page.locator('.choice button').count() === 2, lang + ': +4 nur mit Schmelzstahl'); } await page.locator('.choice button').first().click(); await fertig(); }
+  soll(await ev('S.up.kettenhemd===4&&S.mat.stahl===8&&S.gold===700') && await max(), lang + ': +4 ohne Gilde, dann Schluss ' + await ev("JSON.stringify([S.up,S.mat.stahl,S.gold])"));
+  await ruest(); await deutsch('Hinweis Gilde'); await bild('hinweis-gilde'); await zu();
+  // Altgeselle der Essegilde: ein Meisterstück je Held bis +5, 15 Prozent Nachlass
+  await ev("Object.assign(S.flags,{ge_ein:1});for(let i=1;i<8;i++)S.flags['ge_m'+i]=3;0"); soll(await ev("geRang('esse')===4"), lang + ': Altgeselle');
+  await ev("smithMenu('Thekla');0"); await sleep(400); await page.locator('.menu button').first().click(); await sleep(400); await ruest(); await bild('stufe5'); await deutsch('Stufe 5');
+  await page.locator('.choice button').first().click(); await fertig();
+  soll(await ev("S.up.kettenhemd===5&&S.mat.stahl===0&&S.gold===100&&S.flags.vier_kael==='kettenhemd'"), lang + ': Meisterstück +5 ' + await ev("JSON.stringify([S.up,S.mat.stahl,S.gold])"));
+  soll(await ev('stats(S.party[0]).def') === abw + 10 && await max(), lang + ': +5 gibt 10 Abwehr, danach Maximum'); await bild('maximum');
+  soll(await ev("upMax(S.party[0],'kettenhemd')===5&&upMax(S.party[0],'ordensplatte')===4&&upMax(S.party[0],'sonnenklinge')===3&&upMax(S.party[2],'kriegsaxt')===4"), lang + ': nur ein Meisterstück je Held'); await zu();
+  // Schmiedinnen der Gilde und Gildenrüstungen
+  await ev("(()=>{const o=[...S.party];S.gear.rs_kael=1;S.gear.gt_ruestung=1})();0"); soll(await ev("!smListe().includes('rs_kael')&&smListe().includes('gt_ruestung')&&!smEinmalig('gt_ruestung')"), lang + ': persönliche Rüstung geschützt, Gluttracht nicht');
+  for (const [wer, f] of [['Jette', "S.flags.ge_jette=1;geJette();0"], ['Thekla', "S.flags.ge_warte=1;S.flags.ge_ludoX=1;talkThekla();0"]]) {
+    await ev(f); for (let i = 0; i < 30 && !await page.locator('.choice button', { hasText: await ev("tr('Alte Rüstungen einschmelzen')") }).count(); i++) await taste('Enter', 200);
+    await bild('menue-' + wer); await knopf('Alte Rüstungen einschmelzen'); soll(await page.locator('.shopl').count() === 1, `${lang}: Einschmelzen bei ${wer}`); await deutsch('bei ' + wer); await page.locator('.shopl button').last().click(); await sleep(300);
+    for (let i = 0; i < 6 && await page.locator('.choice').count(); i++) { await page.locator('.choice button').last().click(); await sleep(300); } await zu();
+  }
+  await ev("for(const k in S.flags)if(/^(ge_|vier_)/.test(k))delete S.flags[k];0");
   // Material statt Stahl, und zu wenig von allem
   await ev("S.up={};S.mat={seide:2,gel:1};S.gold=100;smithMenu();0"); await sleep(400); await page.locator('.menu button').first().click(); await sleep(400);
   await ruest(); await page.locator('.choice button').first().click(); await sleep(500); soll(await ev('!S.up.kettenhemd&&S.gold===100'), lang + ': ohne Stahl geschieht nichts');

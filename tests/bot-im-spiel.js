@@ -41,7 +41,7 @@ window.__bot = () => {
       const key = (dl ? dl.innerText : '') + '|' + ch.innerText;
       const n = R.seen[key] = (R.seen[key] || 0) + 1;
       let k = (n - 1) % Math.max(1, ch.querySelectorAll('button').length);
-      for (const [rx, idx] of (R.vorgabe || [])) if (new RegExp(rx).test(key)) k = idx; // feste Entscheidung für diesen Lauf
+      for (const [rx, idx] of (R.vorgabe || [])) if (new RegExp(rx).test(key)) k = Math.min(idx, ch.querySelectorAll("button").length - 1); // feste Entscheidung für diesen Lauf
       for (let i = 0; i < k; i++) act('down');
     } else if (anyMenu && !B && mode === 'walk' && !anyMenu.closest('.card')) {
       // Läden, Gasthaus usw.: nicht endlos dasselbe kaufen
