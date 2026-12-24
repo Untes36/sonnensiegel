@@ -398,3 +398,17 @@ body.pc.hinweise #tasten{position:fixed;left:0;right:0;bottom:0;height:30px;disp
 #tasten kbd,.tasten kbd{background:linear-gradient(#3b2958,#24183a);color:#ffe7a6;border:1px solid #e8bf5a66;border-bottom-width:2px;border-radius:4px;padding:2px 6px;font:inherit;font-size:.92em}
 .tasten .tz{white-space:nowrap}.tasten i{font-style:normal}.panel .row.tasten{grid-template-columns:1fr 1fr;gap:.35em 1em}
 @media(max-width:900px){body.pc.hinweise #tasten{gap:12px;font-size:12px}}
+
+/* Kapitelanzeige (js/kapitel.js): Zeile auf der Karte, Kasten im Menü, Titelkarte */
+#screen .goalc::before{content:attr(data-kap);display:block;color:var(--gold);letter-spacing:.03em}
+#screen .goalc[data-kap=""]::before,#screen .goalc:not([data-kap])::before{content:none}
+.uw.unten{bottom:21%}
+.gmenu .kapm{display:flex;align-items:center;justify-content:space-between;gap:.6em;font-size:.86em;line-height:1.25;padding:.18em .8em;pointer-events:none}
+.kapm b{color:var(--gold);letter-spacing:.04em}.kapm .kps{flex:none}
+.kps{display:inline-flex;align-items:center;gap:.4em}
+.kps i{width:.6em;height:.6em;border-radius:50%;box-shadow:inset 0 0 0 .1em #ffffff59}
+.kps .alt{background:#c4952e;box-shadow:none}
+.kps .jetzt{width:.85em;height:.85em;background:radial-gradient(circle at 40% 35%,#fff6d6,#ffd866 55%,#e8a030);box-shadow:0 0 .5em #ffd866}
+.ttk .kpk{color:#f3e2b4;letter-spacing:.1em}.ttk .kps{margin-top:.5em;font-size:1.2em}
+/* Handy: Ziel in einer Zeile mit seiner Überschrift und engere Abstände, damit die ganze Gruppe unter die Kapitelzeile passt */
+@container (max-width:480px){.gml{gap:.25em}.gmenu .goalm{padding:.2em .8em}.gmenu .goalm b{display:inline;margin-right:.5em}.gmenu .goalm span{display:inline}.gmenu .sealm{padding:.15em .7em}.gmp{padding:.15em .6em!important}}

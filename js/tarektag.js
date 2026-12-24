@@ -91,9 +91,7 @@ MAPS.tt_moor={name:'Irrmoor · einen Tag vor Kael',bg:'moor',rows:MAPS.moor.rows
   await ttStart();
 }}
 async function ttTitel(){
-  await fadeTo(1,600);
-  const d=el('card ttk',`<p style="opacity:.75">${esc(gT('Zwischenkapitel'))}</p><h2>${esc(gT('Einen Tag voraus'))}</h2><p style="opacity:.75">Tarek</p>`);
-  sfx('lvl');await sleep(2800);d.remove();
+  await kapKarte(gT('Zwischenkapitel'),gT('Einen Tag voraus'),0,'Tarek');
 }
 async function ttStart(){
   const f=S.flags;if(S.tt)return;

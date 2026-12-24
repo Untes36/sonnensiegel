@@ -50,7 +50,8 @@ function goalPoint(){
 let GPc=null,GCel=null,GCt='';
 function goalChip(t,neben){
   if(!GCel){GCel=document.createElement('div');GCel.className='goalc nt';document.getElementById('screen').appendChild(GCel)}
-  const show=!!t&&mode==='walk'&&!stack.length&&!busy;
+  const kap=kapZeile(),show=!!(t||kap)&&mode==='walk'&&!stack.length&&!busy;
+  if(show&&GCel.dataset.kap!==kap)GCel.dataset.kap=kap;// Kapitelzeile, steht per CSS über dem Ziel
   if(show&&t!==GCt){GCt=t;GCel.textContent=t}
   if(show)GCel.classList.toggle('neben',!!neben);
   GCel.style.opacity=show?'1':'0';
@@ -347,7 +348,7 @@ function update(dt){
 }
 function loop(t){
   const dt=Math.min(50,t-last);last=t;now=t;FDT=dt;
-  runAnims();update(dt);uwTick(dt);draw();tastenTick();music(wantMusic());
+  runAnims();update(dt);uwTick(dt);kapTick();draw();tastenTick();music(wantMusic());
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

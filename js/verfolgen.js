@@ -81,11 +81,11 @@ function zielRing(x,y,art){
 }
 let GPt=0;
 function drawGoal(ox,oy){
-  if(!S||S.map==='turm'||!OPT.guide){goalOff();if(S&&S.ziel&&!busy&&!stack.length&&now-GPt>600){GPt=now;zielPruefen()}return}
+  if(!S||S.map==='turm'||!OPT.guide){goalChip('');if(S&&S.ziel&&!busy&&!stack.length&&now-GPt>600){GPt=now;zielPruefen()}return}
   const k=S.map+'|'+JSON.stringify(S.flags).length+'|'+S.party.length+'|'+(S.ziel||'');
   // Nebenziele hängen auch an Zählern (besiegte Gegner, Aufträge), deshalb zweimal je Sekunde neu nachsehen
   if(!GPc||GPc.k!==k||S.ziel&&now-GPt>500){GPt=now;if(!busy&&!stack.length)zielPruefen();GPc={k,p:goalPoint()}}
-  const p=GPc.p;if(!p){goalOff();return}
+  const p=GPc.p;if(!p){goalChip('');return}
   const art=p.neben?'neben':'haupt';
   goalChip(zielText(p),p.neben);
   if(p.x==null)return;
