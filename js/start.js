@@ -256,6 +256,7 @@ function drawBattle(){
   g.restore();
   if(B.flashAll>now){g.fillStyle='rgba(255,245,200,.35)';g.fillRect(0,0,W,H)}
   drawBossBars();
+  wkZeichnen();
   zahlenZeichnen();
 }
 // Titelbild: Morgengrauen über den Grenzlanden. Das Siegel geht wie eine Sonne auf,

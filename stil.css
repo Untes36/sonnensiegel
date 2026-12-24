@@ -192,8 +192,13 @@ canvas.fein,.spor{image-rendering:auto!important}
 .bp .pr .nm.lbf{color:#ffe07a;text-shadow:0 0 .4em #e8bf5a}
 .bp .pr .nm.lbf .gb.lb i{animation:lbp .6s ease-in-out infinite alternate}
 @keyframes lbp{to{filter:brightness(1.6)}}
-.sd{display:inline-block;width:.42em;height:.42em;border-radius:50%;margin-left:.25em;vertical-align:.12em}
-.sd.gift{background:#7ad04a;box-shadow:0 0 .3em #7ad04a}.sd.schlaf{background:#a0c0ff;box-shadow:0 0 .3em #a0c0ff}.sd.fessel{background:#4a8a3a;box-shadow:0 0 .3em #8ad06a}.sd.blind{background:#8a6aa8;box-shadow:0 0 .3em #8a6aa8}
+/* Aktive Wirkungen (js/wirkungen.js): Plaketten mit Restrunden */
+.wk{display:inline-flex;align-items:flex-end;font-style:normal;margin-left:.2em;vertical-align:-.1em}
+.wk img{width:.95em;height:.95em;image-rendering:pixelated;display:block}
+.wk b{font-size:.62em;line-height:1;margin-left:.08em;color:#fff}
+.wk.bald b{color:#ffb090}
+.bp .wks{position:absolute;left:0;top:0;bottom:.25em;display:flex;align-items:center;gap:.12em;font-size:.92em}
+.wks .wk{margin:0}.wkm{font-size:.7em;color:#ffe07a}
 .lbcut{--uf:#ffe07a;--ud:#7a3a10;left:-4%!important;right:-4%!important;top:15%;height:9.6em;display:flex;align-items:center;justify-content:center;gap:1.4em;padding:0 1.5em!important;border-radius:0!important;border:0!important;overflow:hidden;
  clip-path:polygon(0 14%,100% 0,100% 86%,0 100%);background:linear-gradient(100deg,#07040f,var(--ud) 45%,#07040f)!important;box-shadow:none!important;animation:cutin .28s cubic-bezier(.2,.9,.3,1.1);transition:opacity .22s,translate .22s;pointer-events:none}
 .lbcut::before{content:"";position:absolute;inset:0;opacity:.55;background:repeating-linear-gradient(176deg,#0000 0 .5em,var(--uf) .5em .58em,#0000 .58em 1.25em,#fff8 1.25em 1.3em,#0000 1.3em 2.1em);background-size:220% 100%;-webkit-mask:repeating-linear-gradient(90deg,#0000 0 3em,#000 6em 9em,#0000 13em);mask:repeating-linear-gradient(90deg,#0000 0 3em,#000 6em 9em,#0000 13em);-webkit-mask-size:26em 100%;mask-size:26em 100%;animation:ulzug .35s linear infinite}

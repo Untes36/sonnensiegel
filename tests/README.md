@@ -84,6 +84,8 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 ## Neue Künste
 
+`node wirkungen-test.mjs` (etwa 20 Sekunden) prüft die Anzeige der Wirkungen im Kampf aus js/wirkungen.js: ob jede Wirkung im Spielcode ein Symbol hat, Restrunden, Texte auf Deutsch und Englisch und dass die Symbole keine LP verdecken, mit einem alten Spielstand.
+
 `node kuenste-test.mjs` (etwa eine halbe Minute) prüft die Techniken aus js/kuenste.js: wer sie lernt, Cassians Speerwürfe (Speer verlässt die Hand und kommt zurück), Wirkungen und englische Texte, mit einem alten Spielstand. Das Aussehen aller Techniken prüft `techniken-test.mjs`.
 
 ## Waffen und Rüstungen
