@@ -63,12 +63,21 @@ await Promise.all([['de', { viewport: { width: 1000, height: 800 } }], ['en', { 
   const w = []; for (const d of [0, 1, 2, 3]) w.push(await werte(d));
   soll([1, 2, 3].every(i => w[i][0] > w[i - 1][0] && w[i][1] > w[i - 1][1]), lang + ': jede Stufe stärker als die davor: ' + JSON.stringify(w));
   await b.ev("stack.length=0;UI.innerHTML='';busy=false;optMenu();0"); await sleep(500);
-  const vor = await b.ev('S.diff');
+  const vor = await b.ev('S.diff'), platz = i => b.ev(`JSON.parse(localStorage.getItem(SVK(${i})))`), autoVor = await platz(0);
   // die Zeile Schwierigkeit suchen und nach rechts bis Alptraum schalten
   for (let i = 0; i < 25 && !/Schwierigkeit|Difficulty/.test(await b.page.locator('.menu button.on').last().innerText()); i++) await b.taste('ArrowDown');
   for (let i = vor; i < 3; i++) await b.taste('ArrowRight');
   soll(await b.ev('S.diff') === 3 && (await b.text()).includes(NAME), lang + ': in den Einstellungen umstellbar'); await sleep(3500); await b.bild('einstellungen');
-  await b.ev("stack.length=0;UI.innerHTML='';busy=false;save();0");
+  // Ohne erneutes Speichern neu laden: die Umstellung bleibt, der übrige Stand auch
+  const auto = await platz(0);
+  soll(autoVor.diff !== 3 && JSON.stringify(auto) === JSON.stringify({ ...autoVor, diff: 3 }), lang + ': Umstellung steht im Spielstand, sonst ist nichts verändert');
+  await b.auf(); await weiter(); soll(await b.ev('S.diff') === 3, lang + ': nach dem Neuladen ohne Speichern noch Alptraum');
+  // Feste Plätze: der eigene zieht mit, ein fremder Durchgang nicht, ein neues Spiel fasst keinen an
+  await b.ev("localStorage.setItem(SVK(2),JSON.stringify({...S,diff:0}));saveSlot(1);setDiff(2);0");
+  soll((await platz(0)).diff === 2 && (await platz(1)).diff === 2 && (await platz(2)).diff === 0, lang + ': nur die Plätze dieses Durchgangs ziehen mit');
+  await b.ev("window.__s=S;S=newState();setDiff(0);S=window.__s;0"); soll((await platz(0)).diff === 2 && (await platz(1)).diff === 2, lang + ': neues Spiel ändert keinen fremden Stand');
+  await b.ev("S=fixState(rdSave(SVK(2)));setDiff(3);0"); soll((await platz(2)).diff === 3 && (await platz(0)).diff === 2, lang + ': geladener Platz zieht mit, der automatische nicht');
+  await b.ev("localStorage.removeItem(SVK(1));localStorage.removeItem(SVK(2));stack.length=0;UI.innerHTML='';busy=false;save();0");
   await b.auf(); await weiter(); soll(await b.ev('S.diff') === 3, lang + ': nach Speichern und Laden noch Alptraum');
 
   // Ein echter Bosskampf mit Bildern, danach Erfolge
