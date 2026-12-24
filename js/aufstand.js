@@ -200,7 +200,7 @@ szNeu({
   ['Hafenarbeiter Kuno','Ich warte noch auf den ersten.','Still waiting for the first.'],
   ['','Er nimmt das Brot mit beiden Händen und riecht erst daran. Dann ruft er ins Haus: „Teller raus! Alle fünf!“','He takes the bread in both hands and smells it first. Then he shouts into the house: “Get the plates out! All five!”'],
   ['Cassian','Er hat meine Rüstung gelobt. Er sagt, sie glänzt schön. Ich wusste nicht, wo ich hinsehen soll.','He complimented my armor. He said it’s lovely and shiny. I didn’t know where to look.',rjHat('cassian')]],
- auKuno2:[['Hafenarbeiter Kuno','Der Kleine von nebenan hat gefragt, ob Ihr morgen wiederkommt. Ich habe gesagt, Ritter kommen nie zweimal. Macht mich zum Lügner, ja?','The lad next door asked if you’re coming back tomorrow. I told him knights never come twice. Make a liar of me, would you?']],
+ auKuno2:[['Hafenarbeiter Kuno','Die alte Trine hat gefragt, ob Ihr morgen wiederkommt. Ich habe gesagt, Ritter kommen nie zweimal. Macht mich zum Lügner, ja?','Old Trine asked if you’re coming back tomorrow. I told her knights never come twice. Make a liar of me, would you?']],
  auJule:[['Wäscherin Jule','Stellt es auf den Stuhl. Meine Hände sind voll Lauge. ...Das ist wirklich für uns? Ohne dass ich etwas unterschreibe?','Put it on the chair. My hands are covered in lye. ...That’s really for us? And I don’t have to sign anything?'],
   ['K','Ohne alles.','Nothing at all.'],
   ['Wäscherin Jule','Ich wasche die Hemden der Palastwache. Da sind Krümel in den Taschen. Ich sammle sie. Lacht nicht.','I wash the palace guards’ shirts. There are crumbs in the pockets. I collect them. Don’t laugh.'],

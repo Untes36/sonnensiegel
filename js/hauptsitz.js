@@ -213,7 +213,7 @@ szNeu({
   ['Schatten','Von Steckrüben! Rüben! Was glaubt der denn, was wir hier essen?','Swedes, not turnips! What does he think we eat down here?',()=>!S.fem],
   ['Schatten','Von Steckrüben! Rüben! Was glaubt die denn, was wir hier essen?','Swedes, not turnips! What does she think we eat down here?',()=>!!S.fem]],
  fl2b:[['Alter Mann','Steckrüben. Ich habe es dir schon einmal erklärt, da warst du noch blind.','Swedes. I explained it to you once already, when you were still blind.'],
-  ['Alter Mann','Mein Hof liegt oben in Weidenau. Jetzt pflügt ihn ein Mann namens Berthold. Er pflügt krumm.','My farm’s up in Weidenau. A man named Berthold plows it now. He plows crooked.']],
+  ['Alter Mann','Mein Hof liegt oben in Weidenau. Jetzt pflügt ihn ein Mann namens Bertram. Er pflügt krumm.','My farm’s up in Weidenau. A man named Bertram plows it now. He plows crooked.']],
  fl3:[['Schattenkind','Fang mich, Schattenritter!','Catch me, shadow knight!'],
   ['','Ein kleiner Schatten rennt dreimal um Kael herum und lacht. Es klingt genau wie ein Kind.','A small shadow runs three circles around Kael, laughing. It sounds exactly like a child.'],
   ['K','...','...']],

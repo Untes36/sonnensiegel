@@ -72,7 +72,7 @@ const FQ_ANGEBOT={
   await Be('Letzte Nacht wurden sie von Schatten angefallen. Echten Schatten. Geleitet sie sicher bis Weidenau.')},
  o2:async()=>{await Be('Ein junger Ritter ist geflohen. Emmerich. Er hat sein Siegel weggeworfen und ist ins Irrmoor gelaufen.');
   await Be('Bringt ihn zurück, Kael. Ein Ritter ohne Siegel ist eine offene Tür für die Dunkelheit.')},
- o3:async()=>{await Be('In Weidenau wohnt eine Witwe. Gesa. Man sagt, sie hängt Wurzeln an ihre Tür.');
+ o3:async()=>{await Be('In Weidenau lebt eine Witwe. Gesa. Sie schläft in einem Stall. Man sagt, sie hängt Wurzeln an die Tür.');
   await Be('Der Inquisitor wartet bei ihr auf einen Zeugen. Ein Siegelträger sieht, was andere nicht sehen. Bezeugt, was Ihr seht.');
   if(has('lyra'))await Ly('Wurzeln an der Tür. Dafür braucht man jetzt einen Zeugen?')},
  k1:async()=>{await He('Ich brauche Mondwurzeln. Drei Stück. Sie wachsen im Nebelwald, dort, wo jemand gestorben ist und keiner geweint hat.');
@@ -124,9 +124,9 @@ async function fqDeserteur(){
   fqSet('o2',2);
 }
 async function fqVerhoer(){
-  await Nar('Vor dem Haus der Witwe Gesa steht ein Inquisitor in roter Kutte. Gesa steht in der Tür, die Hände um ein Bündel Wurzeln.');
+  await Nar('Vor dem Stall, in dem die Witwe Gesa schläft, steht ein Inquisitor in roter Kutte. Gesa steht in der Stalltür, die Hände um ein Bündel Wurzeln.');
   await say('Inquisitor','Ritter Kael. Endlich. Seht sie an, mit Eurem Siegel. Und sagt mir, was Ihr seht.');
-  await say('Witwe Gesa','Es sind Wurzeln für meinen Mann, Ritter. Er liegt hinter dem Haus. Ich will nur, dass er nicht vergessen wird.');
+  await say('Witwe Gesa','Es sind Wurzeln für meinen Mann, Ritter. Er liegt hinter unserem Haus. Ich will nur, dass er nicht vergessen wird.');
   if(S.seal)await Nar('Das Siegel zeigt Gesa als Schatten. Aber der Schatten weint.');
   const r=await ask('Der Inquisitor wartet auf Kaels Zeugnis.',['Gegen Gesa aussagen','Für Gesa lügen','Den Inquisitor fortjagen']);
   if(r===0){S.flags.gesaV=1;addRuf('ruf_orden',2);addRuf('ruf_kreis',-1);
@@ -144,7 +144,7 @@ async function fqVerhoer(){
     await say('Inquisitor','Ihr wagt es? Ketzer! Ritter, zu mir!');
     if(await battle(['inquis','ritter'],{noFlee:1,intro:'Der Inquisitor ruft die Wachen!'})!=='win')return;
     S.flags.gesaV=3;addRuf('ruf_orden',-2);addRuf('ruf_kreis',2);
-    await say('Witwe Gesa','Jetzt kommen sie wieder. Mit mehr Männern. Aber heute Nacht schlafe ich in meinem Haus. Danke.');
+    await say('Witwe Gesa','Jetzt kommen sie wieder. Mit mehr Männern. Aber heute Nacht schlafe ich in meinem Stall und nicht in ihrem Kerker. Danke.');
     if(S.seal)await addRiss('verhoer')}
   fqSet('o3',2);
 }
@@ -257,7 +257,7 @@ async function fqRitual(){
 
 /* ---------- Abgabe beim Auftraggeber ---------- */
 const FQ_ABGABE={
- o1:async()=>{await Be('Der Wagenzug ist in Weidenau angekommen. Dreihundert Familien, dreihundert Lichter in der Dunkelheit. Gut gemacht.');
+ o1:async()=>{await Be('Der Wagenzug ist in Weidenau angekommen. Er ist der erste von vielen. Dreihundert Familien warten noch auf ihr neues Haus. Gut gemacht.');
   S.gold+=250;toast('250 Gold');addRuf('ruf_orden',1)},
  o2:async()=>{if(S.flags.desert===1){await Be('Emmerich wird morgen vor dem Tor gehängt. So ist Ordnung, Kael. Ordnung ist Gnade für alle anderen.');addRuf('ruf_orden',1);
     if(has('lyra'))await Ly('Gnade. Für alle anderen.')}
@@ -280,7 +280,7 @@ const FQ_ABGABE={
   await Ny('Die Mondlose sammelt die Toten, die keiner beweint. Wir sammeln ihr Glas. Damit jemand an sie denkt.');
   S.items.aether=(S.items.aether||0)+2;toast(gT('2 Äther erhalten'));addRuf('kontakt_daemmerung',1)},
  d2:async()=>{await Ny('Magnus. Erste Weihe. Im Jahr vor der Mondlosen. Weißt du, was das heißt?');
-  await Ny('Vorher zeigten die Siegel nur die Toten. Dann sah Magnus die Mondlose. Und danach wollte er, dass jeder Feind wie ein Toter aussieht.');
+  await Ny('Vorher log nur eine Handvoll Siegel. Alle anderen zeigten die Toten. Dann sah Magnus die Mondlose. Und danach bekam jeder Ritter eines, das lügt.');
   await K('Du lügst.');await Ny('Dann sieh dir dein eigenes Siegel an. Und zähl die Risse.');
   S.gold+=300;toast('300 Gold');addRuf('kontakt_daemmerung',1)}
 };
@@ -398,7 +398,7 @@ Object.assign(I18N_D,{
  'Letzte Nacht wurden sie von Schatten angefallen. Echten Schatten. Geleitet sie sicher bis Weidenau.':'Last night shadows fell upon them. Real shadows. Escort them safely to Weidenau.',
  'Ein junger Ritter ist geflohen. Emmerich. Er hat sein Siegel weggeworfen und ist ins Irrmoor gelaufen.':'A young knight has fled. Emmerich. He threw away his seal and ran into the Misty Bog.',
  'Bringt ihn zurück, Kael. Ein Ritter ohne Siegel ist eine offene Tür für die Dunkelheit.':'Bring him back, Kael. A knight without a seal is an open door for the darkness.',
- 'In Weidenau wohnt eine Witwe. Gesa. Man sagt, sie hängt Wurzeln an ihre Tür.':'A widow lives in Weidenau. Gesa. They say she hangs roots on her door.',
+ 'In Weidenau lebt eine Witwe. Gesa. Sie schläft in einem Stall. Man sagt, sie hängt Wurzeln an die Tür.':'A widow lives in Weidenau. Gesa. She sleeps in a barn. They say she hangs roots on the door.',
  'Der Inquisitor wartet bei ihr auf einen Zeugen. Ein Siegelträger sieht, was andere nicht sehen. Bezeugt, was Ihr seht.':'The inquisitor is waiting at her house for a witness. A seal bearer sees what others cannot. Bear witness to what you see.',
  'Wurzeln an der Tür. Dafür braucht man jetzt einen Zeugen?':'Roots on a door. That needs a witness now?',
  'Ich brauche Mondwurzeln. Drei Stück. Sie wachsen im Nebelwald, dort, wo jemand gestorben ist und keiner geweint hat.':'I need moonroots. Three of them. They grow in the Mistwood, wherever someone died and nobody wept.',
@@ -435,9 +435,9 @@ Object.assign(I18N_D,{
  'Er hat seinen Bruder getötet, Kael. Mit deinem Siegel vor den Augen. Und wir bringen ihn zum Henker.':'He killed his brother, Kael. With a seal like yours before his eyes. And we’re taking him to the hangman.',
  'Danke. Ich... ich gehe nach Süden. Ans Meer. Dort gibt es keine Siegel.':'Thank you. I... I’ll go south. To the sea. There are no seals there.',
  'Emmerich verschwindet im Nebel. Im Schlamm liegt sein Siegel, mit einem Riss quer durch die Sonne.':'Emmerich vanishes into the mist. His seal lies in the mud, a crack running straight through the sun.',
- 'Vor dem Haus der Witwe Gesa steht ein Inquisitor in roter Kutte. Gesa steht in der Tür, die Hände um ein Bündel Wurzeln.':'An inquisitor in a red robe stands in front of Widow Gesa’s house. Gesa stands in the doorway, her hands around a bundle of roots.',
+ 'Vor dem Stall, in dem die Witwe Gesa schläft, steht ein Inquisitor in roter Kutte. Gesa steht in der Stalltür, die Hände um ein Bündel Wurzeln.':'An inquisitor in a red robe stands outside the barn where Widow Gesa sleeps. Gesa stands in the barn door, her hands around a bundle of roots.',
  'Ritter Kael. Endlich. Seht sie an, mit Eurem Siegel. Und sagt mir, was Ihr seht.':'Sir Kael. At last. Look at her through your seal. And tell me what you see.',
- 'Es sind Wurzeln für meinen Mann, Ritter. Er liegt hinter dem Haus. Ich will nur, dass er nicht vergessen wird.':'These roots are for my husband, sir. He lies behind the house. I just don’t want him to be forgotten.',
+ 'Es sind Wurzeln für meinen Mann, Ritter. Er liegt hinter unserem Haus. Ich will nur, dass er nicht vergessen wird.':'These roots are for my husband, sir. He lies behind our house. I just don’t want him to be forgotten.',
  'Das Siegel zeigt Gesa als Schatten. Aber der Schatten weint.':'The seal shows Gesa as a shadow. But the shadow is weeping.',
  'Der Inquisitor wartet auf Kaels Zeugnis.':'The inquisitor waits for Kael’s testimony.',
  'Gegen Gesa aussagen':'Testify against Gesa','Für Gesa lügen':'Lie for Gesa','Den Inquisitor fortjagen':'Chase the inquisitor off',
@@ -451,7 +451,7 @@ Object.assign(I18N_D,{
  'Geh. Lass die Frau in Ruhe.':'Go. Leave the woman alone.',
  'Ihr wagt es? Ketzer! Ritter, zu mir!':'You dare? Heretic! Knights, to me!',
  'Der Inquisitor ruft die Wachen!':'The inquisitor calls the guards!',
- 'Jetzt kommen sie wieder. Mit mehr Männern. Aber heute Nacht schlafe ich in meinem Haus. Danke.':'Now they’ll come back. With more men. But tonight I sleep in my own house. Thank you.',
+ 'Jetzt kommen sie wieder. Mit mehr Männern. Aber heute Nacht schlafe ich in meinem Stall und nicht in ihrem Kerker. Danke.':'Now they’ll come back. With more men. But tonight I sleep in my barn and not in their dungeon. Thank you.',
  'Unter einem Stein wächst eine silbrige Wurzel. Sie glimmt im Dunkeln wie ein Stück Mond.':'A silvery root grows under a stone. It glows in the dark like a piece of the moon.',
  'Mondwurzel':'Moonroot',
  'Als Kael die letzte Wurzel zieht, wird es kalt. Aus dem Boden steigen Gestalten ohne Gesicht.':'As Kael pulls the last root, it turns cold. Faceless figures rise from the ground.',
@@ -513,7 +513,7 @@ Object.assign(I18N_D,{
  'Komm zu mir, wenn das Siegel bricht. Ich warte. Ich habe immer gewartet.':'Come to me when the seal breaks. I’ll wait. I have always waited.',
  'Der Nebel zieht sich zurück. Im Glaskreis liegt eine Scherbe, die das Mondlicht festhält.':'The mist withdraws. In the glass circle lies a shard that holds the moonlight.',
  'Sie hat mit dir gesprochen. Mit dir! Nimm das. Es gehört jetzt dir.':'She spoke to you. To you! Take this. It’s yours now.',
- 'Der Wagenzug ist in Weidenau angekommen. Dreihundert Familien, dreihundert Lichter in der Dunkelheit. Gut gemacht.':'The wagon train has reached Weidenau. Three hundred families, three hundred lights in the darkness. Well done.',
+ 'Der Wagenzug ist in Weidenau angekommen. Er ist der erste von vielen. Dreihundert Familien warten noch auf ihr neues Haus. Gut gemacht.':'The wagon train has reached Weidenau. It is the first of many. Three hundred families are still waiting for their new homes. Well done.',
  '250 Gold':'250 gold','200 Gold':'200 gold','300 Gold':'300 gold',
  'Emmerich wird morgen vor dem Tor gehängt. So ist Ordnung, Kael. Ordnung ist Gnade für alle anderen.':'Emmerich will hang before the gate tomorrow. That is order, Kael. Order is mercy for everyone else.',
  'Gnade. Für alle anderen.':'Mercy. For everyone else.',
@@ -534,7 +534,7 @@ Object.assign(I18N_D,{
  'Die Leute in Kessel haben in ihren Häusern gewartet, bis es vorbei war. Es war nicht vorbei.':'The people of Kessel waited in their houses until it was over. It wasn’t over.',
  'Die Mondlose sammelt die Toten, die keiner beweint. Wir sammeln ihr Glas. Damit jemand an sie denkt.':'The Moonless One gathers the dead nobody mourns. We gather their glass. So that someone remembers them.',
  'Magnus. Erste Weihe. Im Jahr vor der Mondlosen. Weißt du, was das heißt?':'Magnus. First consecration. In the year before the Moonless One. Do you know what that means?',
- 'Vorher zeigten die Siegel nur die Toten. Dann sah dein Vater die Mondlose. Und danach wollte er, dass jeder Feind wie ein Toter aussieht.':'Before that, the seals showed only the dead. Then your father saw the Moonless One. And after that he wanted every enemy to look like the dead.',
+ 'Vorher log nur eine Handvoll Siegel. Alle anderen zeigten die Toten. Dann sah Magnus die Mondlose. Und danach bekam jeder Ritter eines, das lügt.':'Before that, only a handful of seals lied. All the others showed the dead. Then Magnus saw the Moonless One. And after that, every knight was given one that lies.',
  'Du lügst.':'You’re lying.','Dann sieh dir dein eigenes Siegel an. Und zähl die Risse.':'Then look at your own seal. And count the cracks.',
  'Du hast uns verraten, Ritter. Die Nacht vergisst das nicht.':'You betrayed us, knight. The night doesn’t forget.',
  'Du trägst unser Auge. Gut. Dann kannst du auch zuhören.':'You carry our eye. Good. Then you can listen, too.',
