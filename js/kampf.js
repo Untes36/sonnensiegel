@@ -370,24 +370,26 @@ function autoCmd(m){
   if(m.id==='morla'&&m.mp>=SK.feuerball.mp+4)return{type:'sk',k:aliveEn().length>2&&ks.includes('hexenkessel')&&m.mp>=SK.hexenkessel.mp?'hexenkessel':'feuerball',t};
   return{type:'atk',t};
 }
+// Verwandlungen stehen als eigener Punkt im Kampfmenü, nicht unter Technik
+const GESTALTEN=['wolfsgestalt','vampirgestalt'];
 async function chooseCmd(m){
   while(true){
     const pt=planText();if(pt)note(pt);else quiet();
     const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
-    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(skillsOf(m).includes('wolfsgestalt'))its.push({l:SK.wolfsgestalt.n,r:SK.wolfsgestalt.mp+' MP',k:'verwandeln',dis:m.mp<SK.wolfsgestalt.mp});its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];const gst=GESTALTEN.find(k=>skillsOf(m).includes(k));if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(m.vampG)its.push({l:'Blutkünste',k:'blut'});else if(gst)its.push({l:SK[gst].n,r:SK[gst].mp+' MP',k:'verwandeln',dis:m.mp<SK[gst].mp});its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
     // Ultimate im eigenen Untermenü, damit man sie nicht aus Versehen einsetzt
     if(r==='lb'){note('Die Ultimate ist bereit. Mit „Zurück“ bleibt sie aufgeladen.');const u=await menu([{l:'✦ '+LB[lbId(m)].n},{l:'Zurück'}],{cls:'sub',title:'Ultimate'});quiet();if(u)continue;return{type:'lb'}}
-    if(r==='verwandeln')return{type:'sk',k:'wolfsgestalt',t:m};
+    if(r==='verwandeln')return{type:'sk',k:gst,t:m};
     if(r==='auto'){autoOn();return autoCmd(m)}
     if(r==='ruf'){const id=await waWahl();if(!id)continue;return{type:'ruf',id}}
     if(r==='swap'){const rs=swapRes(m);const s=await menu(rs.map(x=>{const st=stats(x);return{l:x.n,r:`${x.hp}/${st.mhp}`}}),{cls:'sub',title:'Wer kommt herein?'});if(s<0)continue;return{type:'swap',r:rs[s]}}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
-    if(r===1||r==='wolf'){
-      const wk=r==='wolf',ks=wk?wolfsKuenste(m):skillsOf(m).filter(k=>k!=='wolfsgestalt');
-      const k=await technikMenu(m,ks,wk?'Wolfskünste':'Technik');if(!k)continue;const tt=SK[k].t;
+    if(r===1||r==='wolf'||r==='blut'){
+      const ks=r==='wolf'?wolfsKuenste(m):r==='blut'?blutKuenste(m):skillsOf(m).filter(k=>!GESTALTEN.includes(k));
+      const k=await technikMenu(m,ks,r==='wolf'?'Wolfskünste':r==='blut'?'Blutkünste':'Technik');if(!k)continue;const tt=SK[k].t;
       if(tt==='en'){const t=await pickEnemy();if(!t)continue;return{type:'sk',k,t}}
       if(tt==='ally'){const t=await pickAlly(false,SK[k].nichtSelbst&&m);if(!t)continue;return{type:'sk',k,t}}
       if(tt==='self')return{type:'sk',k,t:m};

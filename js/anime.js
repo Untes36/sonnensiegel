@@ -234,7 +234,7 @@ ANIME.tarek={mann:1,haut:'#e8bc96',auge:'gruen',brauf:'#80848e',ohren:1,q:aHaar(
 // Kaela: Kupferhaar, vom Wind nach links getragen; eigenes Mieder mit Rüschen und Pelz, gefärbt nach der Rüstung
 ANIME.kaela={haut:'#ffe6d6',auge:'tuerkis',brauf:'#7c2c12',ink:'#4a1c14',eigenKleid:1,q:{...aHaar('#9a3412','#c24a16','#e87420','#f79c34','#ffd27c'),h:[[0,'#a93a14'],[.4,'#d4631c'],[.75,'#ef9434'],[1,'#ffc868']],lo:'rgba(150,50,18,.38)',hi:'rgba(255,222,146,.42)',sh:'rgba(150,48,18,.34)'},
   hinten(M,q){
-  M.form([[330,70],[430,100],[482,200],[492,330],[500,450],[470,560],[380,600],[250,600],[150,560],[120,460],[160,330],[180,190],[240,100]],M.lin(320,70,250,600,[[0,'#a63a14'],[.5,'#c4541a'],[1,'#d8742a']]));
+  M.form([[330,70],[430,100],[482,200],[492,330],[500,450],[470,560],[380,600],[250,600],[150,560],[120,460],[160,330],[180,190],[240,100]],M.lin(320,70,250,600,q.grund||[[0,'#a63a14'],[.5,'#c4541a'],[1,'#d8742a']]));
   [[[215,170],[150,270],[60,320],[-50,300],54],[[215,190],[150,310],[60,380],[-60,380],84],[[205,240],[150,360],[60,440],[-40,452],90],[[225,240],[160,400],[80,480],[-30,520],80],[[215,290],[180,420],[110,520],[0,560],92],[[220,300],[196,440],[150,540],[60,610],84],[[190,200],[120,300],[50,340],[-30,342],36],[[240,340],[230,470],[196,560],[140,640],86],[[200,280],[140,400],[70,450],[10,500],34],[[210,330],[170,470],[110,560],[50,590],36]].forEach(p=>M.lock(p.slice(0,4),p[4],q,{h:1,n:15,pr:M.PH}));
   [[[440,190],[486,310],[494,430],[540,560]],[[452,250],[476,380],[474,500],[500,620]],[[430,300],[448,430],[436,540],[446,640]]].forEach((P,i)=>M.lock(P,[64,76,84][i],q,{h:1,n:16}));},
   kleid(M,F){
@@ -255,7 +255,7 @@ ANIME.kaela={haut:'#ffe6d6',auge:'tuerkis',brauf:'#7c2c12',ink:'#4a1c14',eigenKl
   aZier(M,a);if(!A_ZIER[a.k])for(const s of[-1,1])aPelz(M,s<0?250:414,511,s,a.k?'#8a7a9a':'#8a4428');},
   vorn(M,q){
   const KP=[[206,330],[190,230],[214,146],[264,84],[338,54],[412,84],[450,146],[466,236],[452,330],[436,262],[414,208],[352,150],[300,196],[240,240],[220,280]];
-  M.form(KP,M.lin(300,70,320,300,[[0,'#d4601c'],[.35,'#f08a2c'],[.7,'#dc661c'],[1,'#c04c16']]));
+  M.form(KP,M.lin(300,70,320,300,q.kappe||[[0,'#d4601c'],[.35,'#f08a2c'],[.7,'#dc661c'],[1,'#c04c16']]));
   // seitliche Strähnen
   M.lock([[238,150],[202,240],[198,340],[222,430],[196,520]],52,q,{n:18});M.lock([[222,190],[186,280],[180,380],[150,470]],44,q,{n:14});
   M.lock([[430,150],[458,240],[456,340],[436,430],[462,540]],54,q,{n:18});M.lock([[446,200],[476,300],[478,400],[500,486]],36,q,{n:12});
@@ -268,7 +268,7 @@ ANIME.kaela={haut:'#ffe6d6',auge:'tuerkis',brauf:'#7c2c12',ink:'#4a1c14',eigenKl
   M.ink([[196,300],[190,226],[213,146],[263,83],[338,53],[413,83],[451,146],[467,236],[464,300]],4);
   // zwei abstehende Strähnen am Scheitel, ein fliegendes Haar rechts
   M.locks([[[344,72],[330,42],[336,18],[366,4],17],[[350,72],[352,50],[376,36],[414,34],15]],q,{h:1,n:3});
-  M.ink([[460,190],[500,240],[512,310]],2.4,'#b04a18',.9,M.spitz)}};
+  M.ink([[460,190],[500,240],[512,310]],2.4,q.faden||'#b04a18',.9,M.spitz)}};
 
 /* ---------- Kleidung aus der Ausrüstung ---------- */
 // Pelz: Büschel in Reihen, von (cx,cy) nach außen (s = -1 links, 1 rechts)
@@ -396,7 +396,7 @@ const A_HUT={
     for(let i=0;i<9;i++){const t=i/8,x=204+t*262,y=206+Math.sin(t*3.142)*14;aTeil(M,[[x-18,y-14],[x+18,y-14],[x+14,y+10],[x,y+26],[x-14,y+10]],i%2?a:b,2.6)}aKnopf(M,40,178,14);aKnopf(M,630,178,14);aKnopf(M,440,-46,14)}},
   koch:{z:.88,frei:160,d(M,h){const c='#fbf8f0';for(const[a,b,r]of[[236,40,62],[432,40,62],[334,0,78],[290,50,56],[386,50,56]]){const P=[];for(let i=0;i<10;i++){const t=i/10*6.283;P.push([a+Math.cos(t)*r,b+Math.sin(t)*r*.86])}M.form(P,M.lin(a-r,b-r,a+r,b+r,[[0,'#ffffff'],[.5,'#f2ece4'],[1,'#b4aac4']]));M.ink(P.concat([P[0]]),3.4)}aTeil(M,[[212,90],[334,106],[456,90],[460,180],[334,200],[208,180]],M.lin(208,0,460,0,[[0,'#ffffff'],[.5,c],[1,'#b8aeca']]));for(let i=0;i<8;i++)M.ink([[232+i*29,106],[231+i*29,184]],2.2,M.INK,.4)}},
   mitra:{z:.8,frei:160,d(M,h){const t=h.tuch||'#f6f0dc',g=h.gold||'#e0a92c';aTeil(M,[[206,176],[196,60],[250,-40],[334,-120],[420,-40],[472,60],[462,176],[334,196]],t,4.2);M.form([[306,190],[304,-60],[334,-104],[364,-60],[362,190]],M.lin(304,0,364,0,[[0,aMix(h.c,'#ffffff',.5)],[.5,h.c],[1,aMix(h.c,'#2a0c10',.4)]]));for(const s of[-1,1]){M.ink([[334+s*29,188],[334+s*30,-60]],3);M.ink([[334+s*104,40],[334+s*70,-6]],4,g,.9);M.ink([[334+s*104,90],[334+s*56,30]],4,g,.9)}aRand(M,[[206,168],[334,188],[462,168]],g,26);for(const x of[236,284,384,432])aStein(M,x,177,6,'#d83a34');aSiegel(M,334,40,26)}},
-  krone:{z:.93,frei:140,d(M,h){const g=h.c||'#f0c040',P=[[210,150],[196,40],[250,96],[278,10],[322,86],[336,-14],[352,86],[396,10],[422,96],[474,40],[460,150],[334,172]];M.eck(P,M.lin(200,0,470,60,[[0,'#fff4b8'],[.4,g],[.7,'#ffe48a'],[1,'#96600f']]));M.path(P,1);M.x.lineWidth=4;M.x.strokeStyle=M.INK;M.x.stroke();aRand(M,[[210,146],[334,166],[460,146]],'#ffdc6a',24);for(const[a,b,c]of[[250,152,'#d83a34'],[334,162,'#4ac0f8'],[418,152,'#d83a34']])aStein(M,a,b,9,c);for(const[a,b]of[[196,36],[278,6],[336,-18],[396,6],[474,36]])aKnopf(M,a,b,9)}},
+  krone:{z:.93,frei:140,d(M,h){const g=h.c||'#f0c040',P=[[210,150],[196,40],[250,96],[278,10],[322,86],[336,-14],[352,86],[396,10],[422,96],[474,40],[460,150],[334,172]];M.eck(P,M.lin(200,0,470,60,[[0,'#fff4b8'],[.4,g],[.7,'#ffe48a'],[1,'#96600f']]));M.path(P,1);M.x.lineWidth=4;M.x.strokeStyle=M.INK;M.x.stroke();aRand(M,[[210,146],[334,166],[460,146]],'#ffdc6a',24);for(const[a,b,c]of[[250,152,'#d83a34'],[334,162,h.st||'#4ac0f8'],[418,152,'#d83a34']])aStein(M,a,b,9,c);for(const[a,b]of[[196,36],[278,6],[336,-18],[396,6],[474,36]])aKnopf(M,a,b,9)}},
   hut:{frei:120,d(M,h){aHexenhut(M,h)}},
   // Schleier der Nonnen: Stirnband, Kinntuch, langer Stoff
   schleier:{z:.97,frei:900,hinten(M,h){aTeil(M,[[150,640],[176,430],[180,220],[232,90],[334,44],[438,90],[488,220],[494,430],[520,640]],aMix(h.c,'#1a1034',.3))},d(M,h){const b=h.band||'#f6f2ea',W=[[216,300],[210,200],[250,176],[334,168],[416,176],[456,200],[446,300],[440,220],[404,204],[334,198],[262,204],[226,222]];
@@ -510,7 +510,7 @@ function aFigur(o){
       lippe:N.lippe,spott:N.spott,freck:N.freck,alt:N.alt,breit:N.breit,narbe:N.narbe,narbe2:N.narbe2,stoppel:N.stoppel,ohren:V.ohr&&!fem,pony:V.schaedel?2:/^glatt/.test(N.f)?0:1,zufall:9,
       hinten:(M,q,f)=>{if(V.schaedel)aSchaedel(M,f.haut);V.h(M,q,f)},vorn:(M,q,f)=>V.v(M,q,f),trim:F.a.trim,bart:b?(M,_,ex,talk)=>b(M,bq,talk?-3:0):null})}
   if(id==='kael'){F.auge=F.wolfX&&F.wolfX.klaue?A_AUGE.bernstein:o.seal?'bernstein':'blau'}else if(o.seal&&id!=='kaela')F.auge='bernstein';
-  if(F.wolfX&&F.wolfX.iris)F.auge=aAugeAus(F.wolfX.iris);
+  if(F.wolfX&&F.wolfX.iris)F.auge=aAugeAus(F.wolfX.iris);if(o.vampX)aVampir(F,o);
   // Welche Form die Kopfbedeckung hat: Helm und Reif nach der Ausrüstung, sonst nach NF
   const t=F.h&&F.h.t;F.hut=!F.h?null:t==='helm'?A_HUT.helm:N.hut?A_HUT[N.hut]:A_HUT[t]||null;return F}
 // Wolfsgestalt: Ohren und Fänge
@@ -548,7 +548,7 @@ function animeTeil(c,F,n,ex,talk,blink,S){
 /* ---------- Einbau: fertige Bilder merken und in die Porträtfelder setzen ---------- */
 const A_BREITE=448,A_HOEHE=420,A_BILD=new Map();
 // Nur was man im Porträt sieht, gehört in den Schlüssel (Waffe, Beine und Bewegung nicht)
-const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,...r]);
+const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,o.vampX?1:0,...r]);
 function animeBild(o,ex='neutral',talk,blink,schatten){
   const wolf=o.pid==='wolf'||o.fid==='wolf',key=aSchluessel(o,[ex,talk?1:0,blink?1:0,schatten?1:0]);let c=A_BILD.get(key);
   if(c){A_BILD.delete(key);A_BILD.set(key,c);return c}

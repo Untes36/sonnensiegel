@@ -348,7 +348,7 @@ function update(dt){
 }
 function loop(t){
   const dt=Math.min(50,t-last);last=t;now=t;FDT=dt;
-  runAnims();update(dt);uwTick(dt);kapTick();draw();tastenTick();music(wantMusic());
+  runAnims();update(dt);uwTick(dt);kapTick();vpTick();draw();tastenTick();music(wantMusic());
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
