@@ -1842,7 +1842,7 @@ async function startNG(c,fem){
 async function endCard(title,text,foot,id){title=gT(title);text=gT(text);foot=gT(foot);
   mode='end';
   const M=meta();M.ends=M.ends||[];const fresh=id&&!M.ends.includes(id);if(fresh)M.ends.push(id);M.carry=mkCarry();saveMeta(M);
-  if(S.diff===2)S.flags.hardEnd=1;achCheck();
+  if(S.diff>=2)S.flags.hardEnd=1;if(S.diff===3)S.flags.alpEnd=1;achCheck();
   const d=el('card',`<h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,'<br>')}</p><p style="opacity:.7">${esc(foot)}</p><h3>Enden ${M.ends.length}/${ENDS.length}${fresh?' · neu!':''}</h3>${endsHTML(M)}<p style="opacity:.7;font-size:.85em">Neues Spiel+: Stufen, Ausrüstung und Gold bleiben, die Gegner werden stärker.</p>`);
   const r=await menu([{l:'Neues Spiel+ beginnen'},{l:'Zum Titel'}],{host:d,cancel:false});
   d.remove();
@@ -2044,6 +2044,7 @@ const ACH=[
  {id:'urteil',n:'Das Urteil',d:'Erreiche das Ende „Das Urteil“.',t:M=>(M.ends||[]).includes('urteil')},
  {id:'wandel',n:'Der Wandel',d:'Erreiche das Ende „Der Wandel“.',t:M=>(M.ends||[]).includes('wandel')},
  {id:'schwer',n:'Eiserner Wille',d:'Beende das Spiel auf „Schwer“.',t:()=>S.flags.hardEnd},
+ {id:'alptraum',n:'Hellwach',d:'Beende das Spiel auf „Alptraum“.',t:()=>S.flags.alpEnd},
  {id:'ng',n:'Noch einmal',d:'Beginne ein Neues Spiel+.',t:()=>(S.ng||0)>=1},
  {id:'bes',n:'Gelehrte Feder',d:'Trage 30 Gegnerarten ins Monsterbuch ein.',t:()=>Object.values(S.bes||{}).filter(b=>b.s).length>=30},
  {id:'schmied',n:'Meisterstück',d:'Schmiede ein Ausrüstungsteil auf +3.',t:()=>Object.values(S.up||{}).some(v=>v>=3)},
@@ -2274,10 +2275,10 @@ async function pickHero(){
   const r=await menu(opts.map(o=>({l:o.n})),{host:d,cancel:true,move:show});
   d.remove();return r;
 }
-const DIFF=['Leicht','Normal','Schwer'];
+const DIFF=['Leicht','Normal','Schwer','Alptraum'];
 async function pickDiff(){
   const d=el('card','<h2>Schwierigkeit</h2><p>Lässt sich später in den Einstellungen ändern.</p>');
-  const r=await menu([{l:'Leicht',r:'für die Geschichte'},{l:'Normal',r:'wie gedacht'},{l:'Schwer',r:'stärkere Gegner'}],{host:d,start:1});
+  const r=await menu([{l:'Leicht',r:'für die Geschichte'},{l:'Normal',r:'wie gedacht'},{l:'Schwer',r:'stärkere Gegner'},{l:'Alptraum',r:'gnadenlos'}],{host:d,start:1});
   d.remove();return r;
 }
 async function title_(){

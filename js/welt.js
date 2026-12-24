@@ -154,7 +154,7 @@ for(const b of document.querySelectorAll('.pad [data-k]')){
 function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 {const fb=document.getElementById('fsb');if(document.fullscreenEnabled)fb.hidden=false;fb.addEventListener('click',toggleFS);
  document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);fitFS()});
- addEventListener('resize',()=>fitFS());
+ addEventListener('resize',()=>{if(typeof fitFS==='function')fitFS()});// pc.js lädt später
  addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.closest&&e.target.closest('input,textarea'))&&document.fullscreenEnabled){e.preventDefault();toggleFS()}});}
 {const mb=document.getElementById('mute');
  mb.addEventListener('pointerdown',()=>mb.classList.add('down'));for(const t of ['pointerup','pointerleave','pointercancel'])mb.addEventListener(t,()=>mb.classList.remove('down'));
@@ -504,9 +504,10 @@ function menu(items,o={}){
     let i=o.start!=null?o.start:Math.max(0,items.findIndex(x=>!x.dis));
     // Reiter (o.reiter=[{a,l,items}], o.ri): links/rechts oder Antippen wechselt die Liste
     const reiter=n=>{const R=o.reiter;if(R.length<2||n===o.ri)return;o.ri=(n+R.length)%R.length;items=R[o.ri].items;i=Math.max(0,items.findIndex(x=>!x.dis));d.scrollTop=0;draw();sfx('blip')};
+    const sicht=()=>{const on=d.querySelector('button.on[data-j]');if(on&&d.scrollHeight>d.clientHeight){const t=on.offsetTop-(o.reiter?d.querySelector('.mr').offsetHeight:0),b=on.offsetTop+on.offsetHeight;if(t<d.scrollTop)d.scrollTop=t-4;else if(b>d.scrollTop+d.clientHeight)d.scrollTop=b-d.clientHeight+4}};
     const draw=()=>{const st=d.scrollTop,B0=items[0]&&items[0].ic&&d.querySelectorAll('button');
       if(B0&&B0.length)B0.forEach((b,j)=>b.classList.toggle('on',j===i));// Symbole stehen lassen, sonst flackern sie
-      else d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+(o.reiter?`<div class="mr" role="tablist">${o.reiter.map((x,j)=>`<button role="tab" data-r="${j}" aria-label="${esc(x.l)}" aria-selected="${j===o.ri}"${j===o.ri?' class="on"':''}><img src="${miURL('art_'+x.a)}" alt="">${j===o.ri?`<b>${esc(x.l)}</b>`:''}</button>`).join('')}</div>`:'')+items.map((x,j)=>`${x.kopf?`<div class="mk">${esc(x.kopf)}</div>`:''}<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}">${x.ic?`<img class="mi" src="${x.ic}" alt="">`:''}<span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;const on=d.querySelector('button.on[data-j]');if(on&&d.scrollHeight>d.clientHeight){const t=on.offsetTop-(o.reiter?d.querySelector('.mr').offsetHeight:0),b=on.offsetTop+on.offsetHeight;if(t<d.scrollTop)d.scrollTop=t-4;else if(b>d.scrollTop+d.clientHeight)d.scrollTop=b-d.clientHeight+4}o.move&&o.move(i)};
+      else d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+(o.reiter?`<div class="mr" role="tablist">${o.reiter.map((x,j)=>`<button role="tab" data-r="${j}" aria-label="${esc(x.l)}" aria-selected="${j===o.ri}"${j===o.ri?' class="on"':''}><img src="${miURL('art_'+x.a)}" alt="">${j===o.ri?`<b>${esc(x.l)}</b>`:''}</button>`).join('')}</div>`:'')+items.map((x,j)=>`${x.kopf?`<div class="mk">${esc(x.kopf)}</div>`:''}<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}">${x.ic?`<img class="mi" src="${x.ic}" alt="">`:''}<span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;sicht();requestAnimationFrame(sicht);o.move&&o.move(i)};// zweimal: Die englischen Texte kommen erst danach und können länger sein
     draw();
     const h={on(a){
       if(a==='up'||a==='down'){const n=items.length;let k=i;for(let s=0;s<n;s++){k=(k+(a==='up'?-1:1)+n)%n;if(!items[k].dis||o.allowDis)break}i=k;draw();sfx('blip')}
