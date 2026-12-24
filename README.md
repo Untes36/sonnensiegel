@@ -42,6 +42,8 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/story.js` | alle Szenen und Kapitel |
 | `js/waechter.js` | die acht vergessenen Wächter: Begegnungen, Kaels Wahl, Hain |
 | `js/rhovan.js` | Rhovan, der Werwolf vom Waldrand: Wiedersehen am Hain, Kampf, Wahl; ohne ihn jagt das Rudel Kael |
+| `js/taverne.js` | die Taverne „Zum müden Ritter“ in Aurenhall: Gäste, Essen, Gerüchte, Würfelspiel, Gruppentisch |
+| `js/klosterleben.js` | Mönche, Flüchtlinge, Kinder und Tiere im Kloster Morgenstein |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |
 | `js/waechterbilder.js` | Kampfbilder der Wächter |
 | `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |

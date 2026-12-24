@@ -125,6 +125,8 @@ body.truth #cv{filter:grayscale(.9) sepia(.3) hue-rotate(175deg) saturate(1.5) b
 .uw canvas{flex:none;width:3.3em;height:auto;border-radius:.4em;background:radial-gradient(circle at 50% 35%,#4a6ad8,#0e1850 75%)}
 .uw b{display:block;color:var(--gold);font-size:.82em;line-height:1.2}.uw p{margin:0}
 .toast{left:50%;top:3%;transform:translateX(-50%);padding:.25em 1.1em;white-space:nowrap;border-radius:2em;letter-spacing:.04em}
+/* Würfelbrett in der Taverne (js/taverne.js) */
+.tvw{left:50%;top:4%;transform:translateX(-50%);padding:.5em .7em;width:62%;max-width:30em}.tvw canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 .shell,.shell *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .shell{touch-action:manipulation}
 .pad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:22px 4px 8px;user-select:none;-webkit-user-select:none}
