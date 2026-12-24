@@ -400,7 +400,7 @@ function qProg(q){const st=(S.quest||{})[q.id];if(!st)return 0;
 function qReady(){return QUESTS.filter(q=>{const st=(S.quest||{})[q.id];return st&&!st.done&&qProg(q)>=q.n})}
 async function matDrop(o){
   S.mat=S.mat||{};const got={};
-  for(const e of B.en){const k=MATDROP[e.id];if(k&&Math.random()<.55)got[k]=(got[k]||0)+1}
+  for(const e of B.en){const k=MATDROP[e.id];if(k&&Math.random()<gwBeute())got[k]=(got[k]||0)+1}
   if(B.en.some(e=>e.id==='steinwaechter'))got.splitter=(got.splitter||0)+3;
   if(B.en.some(e=>e.id==='urdrache'))got.drachen=(got.drachen||0)+3;
   const ks=Object.keys(got);if(!ks.length)return;
@@ -1864,7 +1864,7 @@ const TRAVEL=[['burg',24,8],['stadt',26,8],['dorf',1,8],['bucht',1,8],['kloster'
 const NO_TRAVEL={klamm:'Die Klamm ist zu verwinkelt. Erst hinaus auf den Grenzweg.',hoehle:'In der Höhle gibt es keinen schnellen Weg hinaus.',kerker:'Aus dem Kerker führt nur die Treppe hinaus.',dom:'Hier gibt es kein Zurück mehr.',wald:'Der Nebel verschluckt jeden Weg. Erst raus aus dem Wald.'};
 async function travelMenu(){
   if(NO_TRAVEL[S.map]){await info(`<h3>Reisen</h3><p>${esc(NO_TRAVEL[S.map])}</p>`);return false}
-  const vis=S.vis||[];const opts=TRAVEL.filter(t=>vis.includes(t[0]));
+  const vis=S.vis||[];const opts=TRAVEL.filter(t=>vis.includes(t[0])&&(!t[3]||t[3]()));
   const r=await menu(opts.map(t=>({l:MAPS[t[0]].name,r:t[0]===S.map?'hier':'',dis:t[0]===S.map})).concat([{l:'Abbrechen'}]),{cls:'center shopm',title:'Reisen · besuchte Orte'});
   if(r<0||r>=opts.length)return false;
   const [m,x,y]=opts[r];sfx('ok');await go(m,x,y);return true;

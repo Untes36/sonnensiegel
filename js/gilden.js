@@ -1,6 +1,6 @@
 // Sunseal · Die Gilden: Gildenhof in Aurenhall, Gildenbuch, Ränge und die acht Missionen der Essegilde
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach gildenruestung.js, vor monsterbuch.js).
-/* Vier Gilden teilen sich einen Hof. Offen ist bisher die Essegilde, an den anderen drei Türen hängt ein Zettel.
+/* Vier Gilden teilen sich einen Hof. Hier stehen der Hof und die Essegilde, die anderen drei in gildenwerk.js und ihren eigenen Dateien.
    Der Orden löscht Namen, die Gilden schreiben sie auf. 782 gab die Krone allen vieren einen Freibrief für je eine Lieferung nach Kessel.
    Die Essegilde lieferte vierzig Sperrketten. Nur Ansgar sagte Nein, sein Name wurde aus dem Buch gekratzt.
    S.flags: ge_ein   Kael steht im Gildenbuch
@@ -14,11 +14,12 @@
 /* ---------- Ränge ---------- */
 const GE_RANG=['',['{Anwärter|Anwärterin}','Applicant'],['Lehrling','Apprentice'],['{Geselle|Gesellin}','Journeyman'],['{Altgeselle|Altgesellin}','Senior Journeyman'],['{Meister|Meisterin}','Master']];
 const geFl=()=>(S&&S.flags)||{};
+const GE_P={esse:'ge',hand:'gs',faehrte:'gf',handel:'gl'};// Vorsilbe der S.flags je Gilde; die drei anderen Gilden stehen in gildenwerk.js
 const geM=n=>geFl()['ge_m'+n]||0;
 const geMeister=()=>geFl().gMeister||'';
 function geRang(g){
-  if(g!=='esse'||!geFl().ge_ein)return 0;
-  if(geMeister()===g)return 5;const zu=n=>geM(n)===3;
+  const p=GE_P[g];if(!p||!geFl()[p+'_ein'])return 0;
+  if(geMeister()===g)return 5;const zu=n=>geFl()[p+'_m'+n]===3;
   return[5,6,7].every(zu)?4:[2,3,4].every(zu)?3:zu(1)?2:1}
 const gOffen=()=>{const f=geFl();return !!(S&&f.hirte&&!S.tt&&!S.rb&&!S.auR&&!f.endA&&!f.lichtWeg&&!(f.endB&&!f.route)&&!auAktiv())};
 // Schmiede: ab Geselle 15 Prozent Nachlass, ab Altgeselle ein Stück je Held auf +4 (smithMenu in story.js)
@@ -325,7 +326,7 @@ const geLaeuft=()=>{for(let n=1;n<=8;n++)if(geM(n)===1||geM(n)===2)return n;retu
 // Nächste freie Mission; 0 heißt: gerade keine
 function geNaechste(){
   if(!geFl().ge_ein||geLaeuft())return 0;let n=1;while(n<=8&&geM(n)===3)n++;
-  if(n>8||S.chap<(GE_ESSE[n].ab||2))return 0;return n===8&&(S.seal||!geFl().route)?0:n}
+  if(n>8||S.chap<(GE_ESSE[n].ab||2))return 0;return n===8&&(S.seal||!geFl().route||geMeister())?0:n}
 const geFertig=n=>{S.flags['ge_m'+n]=2;sfx('lvl');save()};
 
 /* ---------- Schmieden im Takt ---------- */
@@ -348,7 +349,8 @@ async function geAbschluss(n){
   const f=S.flags,vor=geRang('esse');
   if(n===4)await sz('ge4d'+(f.ge_ludo||3));else await sz(`ge${n}d`);
   if(n===8){
-    f.ge_buch=1;if(await ask('{Meister|Meisterin} der Essegilde werden? Das geht in diesem Durchgang nur bei einer Gilde.',['Ja, unterschreiben','Noch nicht'])!==0){f.ge_m8w=1;save();return sz('geMeisterNein')}
+    f.ge_buch=1;if(geMeister()){f.ge_m8=3;await sz('gwSchonMeister');return geLohn(8,vor)}
+    if(await ask('{Meister|Meisterin} der Essegilde werden? Das geht in diesem Durchgang nur bei einer Gilde.',['Ja, unterschreiben','Noch nicht'])!==0){f.ge_m8w=1;save();return sz('geMeisterNein')}
     return geMeisterWerden()}
   f['ge_m'+n]=3;await geLohn(n,vor)}
 async function geMeisterWerden(){const f=S.flags,vor=geRang('esse');await sz('geMeisterJa');f.ge_m8=3;f.gMeister='esse';await gainGear('ansgarhammer','Erhalten');await geLohn(8,vor)}
@@ -362,18 +364,18 @@ async function talkThekla(){
     if(!f.ge_will){f.ge_will=1;await sz('geWill')}
     if(await ask('Was braucht Ihr?',['Ins Gildenbuch eintragen','Später'],'Thekla')!==0)return sz('geSpaeter');
     await sz('geEin');f.ge_ein=1;sfx('lvl');await Nar(`Neuer Rang: ${gT(GE_RANG[1][0])}`);save();return geAnnehmen(1)}
-  if(f.ge_m8w&&geM(8)===2){if(await ask('{Meister|Meisterin} der Essegilde werden? Das geht in diesem Durchgang nur bei einer Gilde.',['Ja, unterschreiben','Noch nicht'],'Thekla')===0){f.ge_m8w=0;return geMeisterWerden()}}
+  if(f.ge_m8w&&geM(8)===2&&!geMeister()){if(await ask('{Meister|Meisterin} der Essegilde werden? Das geht in diesem Durchgang nur bei einer Gilde.',['Ja, unterschreiben','Noch nicht'],'Thekla')===0){f.ge_m8w=0;return geMeisterWerden()}}
   const l=geLaeuft();if(l&&geM(l)===2&&!(l===8&&f.ge_m8w))await geAbschluss(l);
   if(f.ge_ludo===3&&!f.ge_ludoX&&geM(5)===3){f.ge_ludoX=1;await sz('ge4x');save()}
   const n=geNaechste();if(n)return geAnnehmen(n);
-  if(geRang('esse')===4&&!geLaeuft()&&!f.ge_warte){f.ge_warte=1;await sz('ge8warte')}
+  if(geRang('esse')===4&&!geLaeuft()&&!f.ge_warte&&!geMeister()){f.ge_warte=1;await sz('ge8warte')}
   const r=geRang('esse');
   while(true){
     const o=[r>=3&&['Persönliche Rüstung schmieden',rsSchmieden],r>=3&&['Gluttracht kaufen',gtKaufen],['Ausrüstung verbessern',()=>smithMenu('Thekla')],['Waren ansehen',()=>shop('Thekla','Jedes Stück trägt ein Zeichen. Meins könnt Ihr nachprüfen.',{cats:[0,1],wide:1})],['Nichts']].filter(Boolean);
     const i=await ask('Was braucht Ihr?',o.map(x=>x[0]),'Thekla');if(i<0||!o[i][1])return;await o[i][1]()}
 }
 I18N_D['Jedes Stück trägt ein Zeichen. Meins könnt Ihr nachprüfen.']='Every piece bears a mark. You’re welcome to check mine.';
-async function geBuchLesen(){
+async function geEsseBuch(){
   if(!S.flags.ge_ein)return Nar('Das Gildenbuch. Wer mitmachen will, spricht zuerst mit Thekla.');
   const r=geRang('esse'),L=GE_ESSE.map((m,n)=>{if(!m)return'';const z=geM(n);if(!z&&n>1&&geM(n-1)!==3)return'';return`<p>${z===3?'✓':z?'✱':'○'} <span>${esc(m.t)}</span>${z===1?' · <span>läuft</span>':z===2?' · <span>zurück zu Thekla</span>':''}</p>`}).join('');
   await info(`<h3>Gildenbuch der Essegilde</h3><p>Leitsatz: Jedes Stück trägt ein Zeichen.</p><p><span>Rang</span> ${r}/5 · <span>${esc(gT(GE_RANG[r][0]))}</span></p><h3>Missionen</h3>${L}<h3>Vorteile</h3><p>${r>=3?'✓':'○'} <span>Ab Geselle: persönliche Rüstungen, Gluttracht, 15 Prozent weniger Schmiedekosten.</span></p><p>${r>=4?'✓':'○'} <span>Ab Altgeselle: vollendete Rüstungen mit Wirkung, ein Stück je Held auf +4.</span></p><p>${r>=5?'✓':'○'} <span>Als Meister: Ansgars Hammer, Namen in den Rüstungen, goldener Saum.</span></p>`)}
@@ -431,9 +433,9 @@ const GE_TORF=[null,[17,3],[7,12],[17,16]],GE_HELM=[null,[17,1],[20,2],[16,3]];
   if(m==='kerker'&&geM(8)===1&&f.ge_s8)p('geketten',12,12,{prop:'geketten',talk:geKerker});
   if(m==='gildenhof'){
     const e=(id,x,y,o)=>a.push({id,x,y,...o});
-    e('gekammer',3,3,{prop:'geschild',g:'esse',talk:geKammer});e('getuerf',9,3,{prop:'geschild',g:'faehrte',zettel:1,talk:()=>sz('geTuerF')});e('getuerh',15,3,{prop:'geschild',g:'handel',zettel:1,talk:()=>sz('geTuerH')});e('getuers',20,3,{prop:'geschild',g:'hand',zettel:1,talk:()=>szReihe('getuers',['geTuerS','geTuerS2'])});
+    e('gekammer',3,3,{prop:'geschild',g:'esse',talk:geKammer});e('getuerf',9,3,{prop:'geschild',g:'faehrte',zettel:!gwDa('faehrte'),talk:()=>gwTuer('faehrte')});e('getuerh',15,3,{prop:'geschild',g:'handel',zettel:!gwDa('handel'),talk:()=>gwTuer('handel')});e('getuers',20,3,{prop:'geschild',g:'hand',zettel:1,talk:()=>gwTuer('hand')});
     e('geesse',1,8,{prop:'esse',talk:()=>sz('geEsse')});e('geesse2',2,8,{spot:1,talk:()=>sz('geEsse')});e('geamboss',4,8,{prop:'amboss',an:1,talk:geAmboss});e('gebuch',12,5,{prop:'buchpult',talk:geBuchLesen});
-    e('getisch',9,9,{prop:'gildentafel',talk:()=>sz('geTisch')});for(let i=1;i<6;i++)e('getisch'+i,9+i,9,{spot:1,talk:()=>sz('geTisch')});
+    e('getisch',9,9,{prop:'gildentafel',talk:geTischTalk});for(let i=1;i<6;i++)e('getisch'+i,9+i,9,{spot:1,talk:geTischTalk});
     e('schmiedin',5,7,{look:'schmiedin',talk:talkThekla});e('gerochus',13,8,{look:'gealt',talk:geRochusTalk});
     if(f.ge_ludo===1&&geM(4)===3)e('geludo',3,10,{prop:'gehelme',n:0,talk:()=>sz('geHaken')});else e('geludo',5,10,{look:'gelehrling',talk:geLudoTalk});
     if(geM(5)===3)e('gewand',5,4,{prop:'helmwand',talk:()=>sz('geWand')});

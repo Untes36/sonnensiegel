@@ -33,7 +33,7 @@ function gbLeinwand(x0,y0,w,h){const c=document.createElement('canvas');c.width=
 
 /* ---------- Wohnhaus ---------- */
 function gbHaus(key,x,y,w,h,tuer){
-  const st=GB_STIL[key.replace('tt_','')]||GB_STIL.dorf,z=lsRnd(x,y,301),D=GB_DACH[st.dach[Math.floor(z*st.dach.length)]],[P,PS,PH]=st.wand,B=st.balken,K='#1a1020';
+  const st=GB_STIL[key.replace(/^(tt|gs)_/,'')]||GB_STIL.dorf,z=lsRnd(x,y,301),D=GB_DACH[st.dach[Math.floor(z*st.dach.length)]],[P,PS,PH]=st.wand,B=st.balken,K='#1a1020';
   const X=x*16,Y=y*16,BW=w*16,u=(y+h)*16,first=Y-7,traufe=Y+18,G=gbLeinwand(X-6,Y-30,BW+16,h*16+32),{R}=G,licht=[],stroh=D===GB_DACH.stroh||D===GB_DACH.moos;
   R(X+3,u-1,BW+4,2,'rgba(0,0,0,.3)');R(X+BW,traufe,4,u-traufe,'rgba(0,0,0,.22)');
   // Wand

@@ -140,3 +140,5 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Gilden
 
 `node gilden-test.mjs --parallel=3` spielt die Essegilde (js/gilden.js) vom Eintritt bis zum Meisterstück, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße, prüft jede Rüstungswirkung im Kampf (js/gildenruestung.js) und macht Bilder von Gildenhof, Esse, Hammerspiel und allen Rüstungen. Einzelne Teile: `--nur=weg-de,weg-en,weg-en2,wirkung,bilder`. Bericht und Bilder liegen in `ergebnis/gilden/`.
+
+Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die anderen drei Gilden mit unterschiedlichen Entscheidungen bis zur Glocke von Kessel. Auf den Schleichkarten sucht der Test selbst einen ungesehenen Weg. Einzeln: `node gilden-test.mjs --laut --nur=hand-de`.

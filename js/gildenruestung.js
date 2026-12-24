@@ -66,19 +66,22 @@ for(const id of RS_IDS){const z=RS[id],e={n:z.n,s:'a',who:[id]};
   Object.assign(I18N_D,{[z.n]:z.en,[z.fx[0]]:z.fx[1],[z.fx3[0]]:z.fx3[1],[z.stk[0]]:z.stk[1]})}
 
 /* ---------- Gluttracht: die Tracht der Essegilde ---------- */
-const GT={
+const GT={},GT_WIRKT={};
+const gtPlatz=()=>S?Math.max(0,Math.min(2,S.chap-2)):0,GT_PREIS=()=>[260,440,680][gtPlatz()];
+// Tracht einer Gilde anmelden: drei Schnitte, die Wirkung beginnt mit dem Rang Altgeselle, der Goldsaum mit dem Meister
+function gtNeu(g,L,fx,fxEn){
+  GT_WIRKT[g]=fx;I18N_D[fx]=fxEn;
+  for(const id in L){const z=GT[id]={...L[id],g},e={n:z.n,s:'a',who:z.who},gold={...z.v,trim:'#f0b840',st:3};
+    for(const k in z.w)Object.defineProperty(e,k,{get:()=>z.w[k][gtPlatz()],enumerable:true});
+    Object.defineProperty(e,'v',{get:()=>S&&geMeister()===g?gold:z.v,enumerable:true});
+    Object.defineProperty(e,'gfx',{get:()=>S&&geRang(g)>=4?fx:'',enumerable:true});
+    EQ[id]=e;RZ_NO.add(id);I18N_D[z.n]=z.en}}
+const GT_FX='halbiert Feuerschaden, und wer zuschlägt, verbrennt sich';
+gtNeu('esse',{
  gt_ruestung:{n:'Glutrüstung',en:'Ember Armor',who:['kael','brann','cassian','sigrun','tarek'],w:{def:[10,13,16]},v:{t:'platte',k:'glut',c:'#38343c',trim:'#6a5a50',glow:'#ff7a2a'}},
  gt_gewand:{n:'Glutgewand',en:'Ember Garb',who:['lyra','ivette','morla','serana'],w:{def:[6,8,10],mag:[4,6,8]},v:{t:'robe',k:'glut',c:'#3e3236',trim:'#7a5040',sash:'#8a3a1a',glow:'#ff7a2a'}},
  gt_harnisch:{n:'Glutharnisch',en:'Ember Harness',who:['wolf'],w:{def:[9,12,15],atk:[0,1,1]},v:{t:'wolf',k:'glut',c:'#38343c',trim:'#7a5a48',glow:'#ff7a2a'}}
-};
-const GT_PREIS=()=>[260,440,680][gtPlatz()],gtPlatz=()=>S?Math.max(0,Math.min(2,S.chap-2)):0;
-const GT_FX='halbiert Feuerschaden, und wer zuschlägt, verbrennt sich';
-for(const id in GT){const z=GT[id],e={n:z.n,s:'a',who:z.who},gold={...z.v,trim:'#f0b840',st:3};
-  for(const k in z.w)Object.defineProperty(e,k,{get:()=>z.w[k][gtPlatz()],enumerable:true});
-  Object.defineProperty(e,'v',{get:()=>S&&geMeister()==='esse'?gold:z.v,enumerable:true});
-  Object.defineProperty(e,'gfx',{get:()=>S&&geRang('esse')>=4?GT_FX:'',enumerable:true});
-  EQ[id]=e;RZ_NO.add(id);I18N_D[z.n]=z.en}
-I18N_D[GT_FX]='halves fire damage, and attackers burn themselves';
+},GT_FX,'halves fire damage, and attackers burn themselves');
 // Belohnung für das Meisterstück
 EQ.ansgarhammer={n:'Ansgars Hammer',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla','cassian','wolf','serana','tarek'],atk:8,def:8};RZ_NO.add('ansgarhammer');I18N_D['Ansgars Hammer']='Ansgar’s Hammer';
 
@@ -149,7 +152,7 @@ SM_NOX.glut=(M,y,ar)=>{for(const x of[10,13.6,17.2]){M.v([[x-1.5,15+y],[x+1.7,15
 /* ---------- Wirkungen im Kampf ---------- */
 const rsAn=m=>!!m&&!m.wm&&!!m.eq&&m.eq.a==='rs_'+m.id&&m.hp>0?rsSt(m.id):0;
 const rsHeld=id=>B&&B.pa.find(m=>m.id===id&&rsAn(m)>1);
-const gtAn=m=>!!m&&!m.wm&&!!m.eq&&!!GT[m.eq.a]&&geRang('esse')>=4;
+const gtAn=(m,g='esse')=>!!m&&!m.wm&&!!m.eq&&!!GT[m.eq.a]&&GT[m.eq.a].g===g&&geRang(g)>=4;
 const rsRuf=(m,t,c='#ffe0a0')=>{const[x,y]=pC(m);fx(x,y-30,t,c)};
 // Aufruf in battle() (kampf.js), bevor die erste Runde beginnt
 async function gKampfStart(){
@@ -270,12 +273,12 @@ async function rsSchmieden(){
   }
 }
 I18N_D.Geschmiedet='Forged';for(const id of RS_IDS)for(const k of['fx','fx3'])I18N_D[`${RS[id].n}: ${RS[id][k][0]}.`]=`${RS[id].en}: ${RS[id][k][1]}.`;
-async function gtKaufen(){
+async function gtKaufen(g='esse'){
   let pos=0;
   while(true){
-    const L=Object.keys(GT).map(id=>({id,ms:S.party.filter(m=>GT[id].who.includes(m.id))})).filter(x=>x.ms.length),g=GT_PREIS();
+    const L=Object.keys(GT).filter(id=>GT[id].g===g).map(id=>({id,ms:S.party.filter(m=>GT[id].who.includes(m.id))})).filter(x=>x.ms.length),p=GT_PREIS();
     let inf=null;const zeig=i=>{if(inf)inf.remove();inf=null;const x=L[i];if(x)inf=rsTafel(x.ms[0],x.id,0,'')};
-    const r=await menu(L.map(x=>({l:tr(GT[x.id].n)+(S.gear[x.id]?' ✓':''),r:x.ms.map(m=>m.n).join('/')+' · '+g+' G',dis:S.gold<g})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,start:pos,move:zeig});
-    if(inf)inf.remove();if(r<0||r>=L.length)return;pos=r;S.gold-=g;await gainGear(L[r].id,'Gekauft');save();
+    const r=await menu(L.map(x=>({l:tr(GT[x.id].n)+(S.gear[x.id]?' ✓':''),r:x.ms.map(m=>m.n).join('/')+' · '+p+' G',dis:S.gold<p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,start:pos,move:zeig});
+    if(inf)inf.remove();if(r<0||r>=L.length)return;pos=r;S.gold-=p;await gainGear(L[r].id,'Gekauft');save();
   }
 }

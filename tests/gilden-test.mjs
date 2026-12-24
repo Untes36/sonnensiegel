@@ -51,7 +51,7 @@ async function seite(f) {
   return { ctx, page };
 }
 const DE = /[äöüßÄÖÜ]|\b(und|der|das|nicht|ist|mit|ein|eine|ich|du|wir|auf|für|zu|von|aber|noch|schon|wenn|auch|nach|sich|sind|haben|wird|kann|doch|nur|hier|jetzt|mehr|wie|dein|mein|kein)\b/;
-const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Adele', 'Eckhart', 'Rosalie', 'Swantje', 'Lambert', 'Ruppert', 'Ivette', 'Aurelian', 'Morgenstein', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Jannik', 'Thekla', 'Ludo', 'Jette', 'Rochus', 'Ansgar', 'Hadwig', 'Barthel', 'Weidenauer', 'Baldur', 'Henrike', 'Agathe', 'Wenzel', 'Gudrun', 'Ottilie', 'Hinnerk'];
+const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Adele', 'Eckhart', 'Rosalie', 'Swantje', 'Lambert', 'Ruppert', 'Ivette', 'Aurelian', 'Morgenstein', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Jannik', 'Thekla', 'Ludo', 'Jette', 'Rochus', 'Ansgar', 'Hadwig', 'Barthel', 'Weidenauer', 'Baldur', 'Henrike', 'Agathe', 'Wenzel', 'Gudrun', 'Ottilie', 'Hinnerk', 'Velten', 'Mathilde', 'Fritzi', 'Bertold', 'Reinhild', 'Gesche', 'Käthe', 'Bruno', 'Rasmus', 'Fiete', 'Lene', 'Irmgard', 'Hanno', 'Lisbet', 'Hanna', 'Kunibert', 'Trude', 'Emil', 'Karl'];
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 
 
@@ -84,13 +84,14 @@ const HIN = (map, id, von) => `(()=>{S.map='${map}';placePlayer(${von});const M=
   while(q.length){const[x,y]=q.shift();const d=[[0,-1],[1,0],[0,1],[-1,0]];for(let i=0;i<4;i++){const X=x+d[i][0],Y=y+d[i][1];if(X===z.x&&Y===z.y){placePlayer(x,y);S.dir=i;return 'ok'}
     if(X<0||Y<0||X>=w||Y>=h||s.has(X+','+Y)||zu.has(X+','+Y)||SOLID.has(tileAt(M,X,Y)))continue;s.add(X+','+Y);q.push([X,Y])}}
   return 'kein Weg'})()`;
-const VON = { stadt: '26,8', gildenhof: '12,13', pass: '24,17', moor: '24,10', mine: '11,14', kessel: '12,1', kerker: '12,2' };
+const VON = { stadt: '26,8', gildenhof: '12,13', pass: '24,17', moor: '24,10', mine: '11,14', kessel: '12,1', kerker: '12,2', versteck: '9,8', feld: '15,1', bucht: '1,8', wald: '13,18', grab: '12,16', dorf: '1,8', wacht: '9,12', burg: '1,8' };
 const heil = "for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}0";
 const alleDa = "for(const id of RS_IDS)if(!has(id))S.party.push(mkMember(id,1));for(const m of S.party){m.lv=24;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}S.bond=S.bond||{};for(const id of RS_IDS)S.bond[id]=3;0";
 
 // Zur Figur gehen und ansprechen, bis die Bedingung stimmt und Ruhe ist
 async function zu(page, f, abw, map, id, fertig, ms = 60000) {
-  await ev(page, heil); const r = await ev(page, HIN(map, id, VON[map])); if (r !== 'ok') { abw.push(`${map}/${id}: ${r}`); return false; }
+  if (ARG.laut) log(f.name, map, id); await ev(page, heil); const r = await ev(page, HIN(map, id, VON[map] || await ev(page, `(Object.values(SLM).find(c=>c.map==='${map}')||{start:[]}).start.slice(0,2).join()`))); const dop = await ev(page, `(()=>{const E=ents(),z=E.find(e=>e.id==='${id}');return z?E.filter(e=>e!==z&&e.x===z.x&&e.y===z.y).map(e=>e.id).join():''})()`); if (dop) abw.push(`${map}/${id} steht auf ${dop}`);
+  if (r !== 'ok') { abw.push(`${map}/${id}: ${r}`); return false; }
   await sleep(450); if (f.bilder) await shot(page, `${f.name}-${map}-${id}`);
   await page.keyboard.press('Enter'); await sleep(250);
   if (await bis(page, `(${fertig})&&` + ruhig, ms) !== 'ok') { abw.push(`${map}/${id} endet nicht: ` + await ev(page, "JSON.stringify({mode,busy,B:!!B,m:S.map,t:UI.innerText.slice(0,200)})")); return false; }
@@ -167,6 +168,87 @@ async function weg(f) {
   ergebnisse.push({ name: f.name, abw, texte: alle }); log('Ende', f.name, abw.join('; ') || 'ok'); await ctx.close();
 }
 
+// ---------- Die drei anderen Gilden ----------
+// Gibt es auf jeder Schleichkarte einen ungesehenen Weg? Rechnet Wachen und Kael in Schritten voraus (Kael braucht je Feld 182 ms, hier 230)
+const LOESE = `(id=>{const ST=230,alt=[S.sl,S.map],c=SLM[id];S.sl={id,ret:{map:'stadt',x:13,y:15,dir:0},d:{},aus:{},n:0};S.map=c.map;slBauen();
+  const ziele=[...Object.keys(c.ding).filter(k=>!c.ding[k].nur).map(k=>[k,c.ding[k].x,c.ding[k].y]),['raus',...c.raus]];let W=SL.w.map(e=>({...e})),[x0,y0]=c.start;const dinge=new Set([...Object.values(c.ding).map(d=>d.x+','+d.y),c.raus.join()]),R=[];
+  const vor=W=>{const N=W.map(e=>({...e})),F=[];for(let i=0;i<ST/20;i++){for(const e of N)slGeh(e,20);if(i%3===0)F.push(...N.flatMap(slSicht))}return[N,new Set(F.map(f=>f.join()))]};
+  for(const[k,zx,zy]of ziele){const zeit=[[W]];let q=[[x0,y0]],da=null;
+    for(let n=0;n<260&&!da&&q.length;n++){zeit[n+1]=vor(zeit[n][0]);const sicht=zeit[n+1][1],N=[],g=new Set();
+      for(const[x,y]of q)for(const[dx,dy]of[[0,0],[0,-1],[1,0],[0,1],[-1,0]]){const X=x+dx,Y=y+dy,h=X+','+Y;if(g.has(h)||sicht.has(h)||(dx||dy)&&(slZu(X,Y)||dinge.has(h)||(c.knarr||[]).some(k=>k.join()===h)))continue;g.add(h);N.push([X,Y]);if(Math.abs(X-zx)+Math.abs(Y-zy)===1){da=[X,Y,n+1];break}}q=N}
+    if(!da){R.push(k+' ohne Weg');break}W=zeit[da[2]][0];x0=da[0];y0=da[1];if(k!=='raus')dinge.delete(zx+','+zy)}
+  [S.sl,S.map]=alt;SL=null;return R.join()})`;
+// Eine Schleichkarte zu Ende spielen; die Wachen sind dabei ausgeschaltet
+async function schleich(page, f, abw, id, fertig) {
+  if (await bis(page, `S.sl&&S.sl.id==='${id}'&&` + ruhig, 20000) !== 'ok') { abw.push(id + ' beginnt nicht'); return; }
+  const m = await ev(page, `SLM.${id}.map`); if (f.bilder) { await sleep(700); await shot(page, `${f.name}-schleich-${id}`); }
+  await ev(page, 'for(let i=0;i<9;i++)S.sl.aus[i]=1;0');
+  for (const k of await ev(page, `Object.keys(SLM.${id}.ding)`)) await zu(page, f, abw, m, k, await ev(page, `SLM.${id}.ding.${k}.nur?'1':"slDa('${k}')"`), 20000);
+  await zu(page, f, abw, m, 'slraus', `!S.sl&&(${fertig})`, 90000);
+}
+const G2_WAHL = w => `[[/Reden\\s+(Nichts|Nothing)|Talk\\s+Nothing/,99],[/Ins Gildenbuch|Sign the guild book/,0],[/Ja, unterschreiben|Yes, sign/,0],[/Zum Anfang|Zurück zum Anfang|Back to the start/,1],[/Weitersuchen|Keep looking/,0],
+  [/Nachts zum Marktplatz|to the market square/,0],[/Bis zur Nacht|Wait for nightfall/,0],[/Losschleichen|Start sneaking/,0],[/Für 360 Gold|Sell it for 360/,${w === 1 ? 1 : 0}],[/Das Pferd mitnehmen|Take the horse/,${w - 1 > 0 ? 1 : 0}],
+  [/Ein Keiler|A boar/,0],[/Ein Fuchs|A fox/,1],[/Ein Bär|A bear/,2],[/Ein Schild mit|A sign with/,1],[/Ritterhandschuh|gauntlet/,0],[/das man weit|visible from afar/,2],[/Dem Orden melden|Report it to the Order/,${w - 1}],[/Das Rudel vertreiben|Drive off the pack/,${w > 1 ? 1 : 0}],[/Auf die Jäger|Wait for the hunters/,0],
+  [/Hineinsehen|Look inside/,${w === 3 ? 1 : 0}],[/Ich habe hineingesehen|I looked inside/,${w - 1 ? 1 : 0}],[/nass geworden|got wet/,${w - 1}],[/Acht Fässer Hering|Eight barrels/,1],[/Den Siedlern abliefern|Deliver them/,${w > 1 ? 1 : 0}],[/Losfahren|Set off/,0],
+  [/Auf den Tisch legen|Lay them on/,0],[/Aushängen, wo|Hang them where/,${w > 1 ? 1 : 0}]]`;
+async function weg2(f) {
+  log('Start', f.name); const { ctx, page } = await seite(f), abw = new Proxy([], { set(t, k, v) { if (/^\d+$/.test(k)) log(f.name, 'ABWEICHUNG', v); t[k] = v; return true; } }), g = f.g, w = f.w, P = { hand: 'gs', faehrte: 'gf', handel: 'gl' }[g], C = { hand: ['versteck', 'gsvelten'], faehrte: ['gildenhof', 'gfhadwig'], handel: ['gildenhof', 'glbarthel'] }[g];
+  await ev(page, KAP(2, 32)); await ev(page, `${f.fem ? 'S.fem=1;' : ''}S.flags.koloss=0;S.flags.ge_ein=1;S.flags.ge_hof=1;S.flags.slHilfe=1;S.gold=9000;${f.kalt ? 'S.flags.hdF1=1;' : ''}__R.texts.clear();__R.vorgabe=${G2_WAHL(w)};0`);
+  const M = n => `S.flags.${P}_m${n}`, rang = async soll => { const r = await ev(page, `geRang('${g}')`); if (r !== soll) abw.push(`Rang ${r} statt ${soll}`); };
+  const ziel = async soll => { const z = await ev(page, `(fqSide().find(z=>z.k==='ge_${g}')||{z:{id:'-'}}).z.id`); if (z !== soll) abw.push(`Ziel ${z} statt ${soll}`); };
+  const chef = (bed, ms) => zu(page, f, abw, ...C, bed, ms), geh = (m, id, bed, ms = 90000) => ziel(id).then(() => zu(page, f, abw, m, id, bed, ms));
+  if (g === 'hand') {
+    for (const id of await ev(page, 'Object.keys(SLM)')) { const r = await ev(page, LOESE + `('${id}')`); if (r) abw.push(`Schleichkarte ${id}: ${r}`); }
+    await ziel('getuers'); await zu(page, f, abw, 'gildenhof', 'getuers', "S.sl&&S.sl.id==='beutel'", 30000); 
+    // Erwischt: zurück zum Anfang, der Wächter bleibt
+    await ev(page, 'placePlayer(SL.w[0].x+SL.w[0].dx,SL.w[0].y+SL.w[0].dy);0'); if (await bis(page, 'S.sl.n===1&&' + ruhig, 15000) !== 'ok') abw.push('Wache sieht nichts'); else if (await ev(page, 'Math.abs(S.x-13)+Math.abs(S.y-15)') > 2) abw.push('nicht zurück am Anfang: ' + await ev(page, "S.x+','+S.y"));
+    await schleich(page, f, abw, 'beutel', 'S.flags.gs_beutel'); await ziel('getuers'); await zu(page, f, abw, 'gildenhof', 'getuers', "S.map==='versteck'&&S.flags.gs_keller", 30000);
+    await chef(M(1) + '===3&&' + M(2) + '===1'); await rang(2); await geh('stadt', 'gsluke', "S.sl&&S.sl.id==='zettel'", 20000); await schleich(page, f, abw, 'zettel', M(2) + '===2');
+    await chef(M(3) + '===1'); await geh('burg', 'gsluke', "S.sl&&S.sl.id==='wiege'", 20000); await schleich(page, f, abw, 'wiege', M(3) + '===2');
+    await chef(M(4) + '===1'); await ziel('gsfam'); if (w > 1) await zu(page, f, abw, 'stadt', 'hehler', M(4) + '===2', 30000); else { await zu(page, f, abw, 'stadt', 'hehler', '1', 30000); await zu(page, f, abw, 'stadt', 'gsfam', M(4) + '===2', 30000); }
+    await chef(M(4) + '===3'); await rang(3); await ziel('-'); await zu(page, f, abw, 'stadt', 'hehler', '1', 30000); await ev(page, 'S.chap=3;S.flags.hexe=1;S.flags.ch3=1;0');
+    await chef(M(5) + '===1'); await geh('dorf', 'gsfritzi', "S.sl&&S.sl.id==='rueckgabe'", 20000); await schleich(page, f, abw, 'rueckgabe', M(5) + '===2');
+    await chef(M(6) + '===1&&S.flags.gs_passX'); await geh('stadt', 'gsluke', "S.sl&&S.sl.id==='steuer'", 20000); await schleich(page, f, abw, 'steuer', M(6) + '===2');
+    await chef(M(7) + '===1'); await geh('versteck', 'gsglocke', 'S.flags.gs_s7'); await geh('kessel', 'gsglockenpfahl', M(7) + '===2');
+  }
+  if (g === 'faehrte') {
+    await ziel(C[1]); await chef(M(1) + '===1'); await rang(1); for (const n of [1, 2, 3]) await geh('feld', 'gfspur' + n, `S.flags.gf_sp${n}`); await chef(M(2) + '===1'); await rang(2);
+    await geh('pass', 'gfnest', M(2) + '===2'); await chef(M(3) + '===1'); await geh('bucht', 'gfnetz', 'S.flags.gf_s3===1'); await geh('bucht', 'gfeimer', M(3) + '===2');
+    await chef(M(4) + '===1'); await geh('stadt', 'gfpelz', M(4) + '===2'); await chef(M(4) + '===3'); await rang(3); await ziel('-'); await ev(page, 'S.chap=3;S.flags.hexe=1;S.flags.ch3=1;0');
+    await chef(M(5) + '===1'); await geh('wald', 'gfrudel', M(5) + '===2'); await chef(M(6) + '===1'); await geh('grab', 'gfgrab', M(6) + '===2');
+    await chef(M(7) + '===1'); await geh('gildenhof', 'getuerf', 'S.flags.gf_s7'); await geh('feld', 'gfpfeil', M(7) + '===2');
+  }
+  if (g === 'handel') {
+    await ziel(C[1]); await chef(M(1) + '===1'); await rang(1);
+    // Zu Fuß über den Grenzweg: Der Wagen fährt hinterher, und eines der Fässer gluckert
+    if (w < 3) { await ev(page, "S.map='feld';placePlayer(5,8);S.steps=0;0"); await page.keyboard.down('ArrowRight'); await warteAuf(page, 'stack.length>0', 8000); await page.keyboard.up('ArrowRight'); await shot(page, f.name + '-wagen'); if (await bis(page, 'S.flags.gl_fass&&' + ruhig, 20000) !== 'ok') abw.push('Fass gluckert nicht'); if (!await ev(page, "auftrittListe(ents()).some(e=>e.id==='glwagen')")) abw.push('Wagen fehlt'); }
+    await geh('wacht', 'glablade', M(1) + '===2'); await chef(M(2) + '===1'); await rang(2); await geh('pass', 'glbruch', M(2) + '===2'); await chef(M(3) + '===1'); await geh('bucht', 'glsalz', M(3) + '===2');
+    await chef(M(4) + '===1'); await geh('pass', 'glzoll', M(4) + '===2'); await chef(M(4) + '===3'); await rang(3); await ziel('-'); await ev(page, 'S.chap=3;S.flags.hexe=1;S.flags.ch3=1;0');
+    await chef(M(5) + '===1'); await geh('dorf', 'glablade', M(5) + '===2'); await chef(M(6) + '===1'); await geh('moor', 'glkaethe', 'S.flags.gl_nz');
+    for (const [i, [x, y]] of [[19, 10], [14, 7], [10, 7], [7, 4]].slice(0, f.kalt ? 4 : 3).entries()) { await ev(page, `${heil};S.map='moor';placePlayer(${x},${y});S.steps=0;run(onStep);0`); if (await bis(page, `S.flags.gl_n===${i + 1}&&` + ruhig, 90000) !== 'ok') abw.push('Überfall ' + (i + 1)); }
+    await ev(page, 'S.steps=0;0'); await geh('moor', 'glziel', M(6) + '===2'); await chef(M(7) + '===1&&S.flags.gl_stuhlX'); await geh('gildenhof', 'getuerh', 'S.flags.gl_s7'); await geh('feld', 'glwrack', M(7) + '===2');
+  }
+  await chef(M(7) + `===3&&S.flags.${P}_warte`); await rang(4); await ziel('-');
+  await ev(page, "S.chap=4;S.seal=false;S.flags.route=1;0"); await chef(M(8) + '===1');
+  if (g === 'hand') { await geh('stadt', 'gsluke', "S.sl&&S.sl.id==='liste'", 20000); await schleich(page, f, abw, 'liste', M(8) + '===2'); }
+  if (g === 'faehrte') { await geh('wald', 'gfast1', 'S.flags.gf_l1'); await geh('wald', 'gfast2', 'S.flags.gf_l2'); await geh('pass', 'gfast3', 'S.flags.gf_l3'); await geh('pass', 'gfende', M(8) + '===2'); }
+  if (g === 'handel') { await geh('feld', 'glposten', 'S.flags.gl_s8===1'); await geh('bucht', 'glleute', 'S.flags.gl_s8===2'); await geh('feld', 'glposten', M(8) + '===2'); }
+  await chef(M(8) + '===3'); await rang(5); const st = await ev(page, `GW.${g}.stueck`); if (!await ev(page, `S.gear.${st}>0||S.party.some(m=>m.eq.r==='${st}')`)) abw.push(st + ' fehlt');
+  // Alles, was noch zu lesen ist, und der gemeinsame Schluss
+  for (let i = 0; i < 4; i++) await chef('1', 15000); for (const id of ['getuerf', 'getuerh', 'gebuch', 'getisch']) await zu(page, f, abw, 'gildenhof', id, '1', 15000);
+  if (g === 'hand') for (const id of ['gsmathilde', 'gsmathilde', 'gsfritzi', 'gsfritzi', 'gsschloss0', 'gsglocke', 'gskisten', 'gskiste2']) await zu(page, f, abw, 'versteck', id, '1', 15000);
+  if (g === 'handel') for (const id of ['glkaethe', 'glkisten']) await zu(page, f, abw, 'gildenhof', id, '1', 15000);
+  await ev(page, "for(const g in GE_P){S.flags[GE_P[g]+'_ein']=1;for(let n=1;n<8;n++)S.flags[GE_P[g]+'_m'+n]=3}0"); if (!await ev(page, 'gsBereit()')) abw.push('Schluss nicht frei');
+  await zu(page, f, abw, 'gildenhof', 'getisch', 'S.flags.g_schluss', 180000); if (await ev(page, 'S.flags.g_schluss') !== (w > 1 ? 2 : 1)) abw.push('Wahl am Schluss falsch');
+  await zu(page, f, abw, 'kessel', 'gsglockenpfahl', 'S.flags.g_glocke', 60000); await zu(page, f, abw, 'gildenhof', 'getisch', '1', 15000); if (w === 1) await zu(page, f, abw, 'stadt', 'gblaetter', '1', 15000);
+  if (f.bilder) { await ev(page, "S.map='kessel';placePlayer(16,8);S.dir=0;0"); await sleep(700); await shot(page, f.name + '-glocke'); }
+  if (!await ev(page, "absTafeln('wandel').some(t=>t.n==='Die vier Gilden')")) abw.push('Bild im Abspann fehlt'); await ev(page, "run(async()=>{await endeTag('wandel');S.flags.geEnde=1});0"); if (await bis(page, 'S.flags.geEnde===1&&' + ruhig, 60000) !== 'ok') abw.push('Ende hängt');
+  const mehr = JSON.parse(await ev(page, `JSON.stringify([...TB.filter(e=>/^gilde/.test(e.k)).flatMap(e=>[e.n,...e.t,e.r]),...Object.values(GW).flatMap(c=>[c.n,c.leit[0],...c.v.map(v=>v[0]),...c.m.filter(Boolean).map(m=>m[0]),...c.ziele.map(z=>z[0]),c.tracht]),...Object.keys(GT).map(k=>GT[k].n),...Object.values(GT_WIRKT),...Object.keys(SLM).flatMap(k=>[SLM[k].ziel,MAPS[SLM[k].map].name,...SLM[k].ruf,...SLM[k].w.map(x=>x[1])]),G_TAFEL[1].t,G_TAFEL[2].t,...Object.keys(SZ).filter(k=>/^g[sfl]/.test(k)).flatMap(k=>SZ[k].flatMap(z=>[z[0],z[1]]))].map(t=>gT(t)))`));
+  if (f.lang === 'en') for (const t of mehr) if (deutsch(t)) deutschReste.set(t, f.name);
+  const alle = await texte(page, f); if (alle.some(t => /\{[^}]*\|/.test(t))) abw.push('offene Klammern: ' + alle.find(t => /\{[^}]*\|/.test(t))); if (f.fem && alle.some(t => /\bKael\b/.test(t))) abw.push('Kael statt Kaela: ' + alle.find(t => /\bKael\b/.test(t)));
+  ergebnisse.push({ name: f.name, abw, texte: alle }); log('Ende', f.name, abw.join('; ') || 'ok'); await ctx.close();
+}
+
 // Jede Wirkung einzeln im laufenden Kampf
 async function wirkung(f) {
   log('Start', f.name); const { ctx, page } = await seite(f), abw = [];
@@ -195,6 +277,7 @@ const AUFG = [
   ['weg-de', () => weg({ name: 'weg-de', lang: 'de', ludo: 3, bilder: 1 })],
   ['weg-en', () => weg({ name: 'weg-en', lang: 'en', fem: 1, handy: 1, ludo: 2, bilder: 1 })],
   ['weg-en2', () => weg({ name: 'weg-en2', lang: 'en', ludo: 1 })],
+  ...['hand', 'faehrte', 'handel'].flatMap(g => [[g + '-de', { lang: 'de', w: 1, bilder: 1 }], [g + '-en', { lang: 'en', w: 2, fem: 1, handy: 1, kalt: 1 }], [g + '-en3', { lang: 'en', w: 3 }]].map(([n, o]) => [n, () => weg2({ name: n, g, ...o })])),
   ['wirkung', () => wirkung({ name: 'wirkung', lang: 'de' })],
   ['bilder', () => bilder({ name: 'bilder', lang: 'de' })],
 ].filter(([n]) => !nur || nur.includes(n));

@@ -45,6 +45,11 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/waechterbilder.js` | Kampfbilder der Wächter |
 | `js/gildenruestung.js` | persönliche Rüstungen der zehn Helden, Gluttracht und ihre Wirkungen im Kampf |
 | `js/gilden.js` | Essegilde: Gildenhof, Gildenbuch, Ränge, acht Missionen, Hammerspiel |
+| `js/gildenwerk.js` | gemeinsames Werk aller Gilden: Missionen, Ränge, Vorteile, Trachten, Schleichen |
+| `js/gildenhand.js` | Stille Hand: Versteck, acht Missionen, sechs Schleichkarten |
+| `js/gildenfaehrte.js` | Fährtengilde: Hadwig und acht Missionen |
+| `js/gildenhandel.js` | Handelsgilde: Barthel, Käthe, Wagen und acht Missionen |
+| `js/gildenschluss.js` | gemeinsamer Schluss: Tisch der vier Gilden, Glocke von Kessel, Abspann |
 | `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |
 | `js/pc.js` | am PC: großes Breitbild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön“ |
 | `js/kapitel.js` | Kapitelanzeige: Zeile auf der Karte, Zeile im Menü, Titelkarten |

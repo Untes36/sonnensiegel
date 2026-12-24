@@ -821,7 +821,7 @@ async function onStep(){
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
     else if(typeof wrJagdOk==='function'&&wrJagdOk())await wrJagd()
     else if(nwTagOk())await nwTagKampf()
-    else await battle(pick(encL))}}
+    else{const E=pick(encL);if(!gwLeise(E))await battle(E)}}}
 }
 const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','pass','moor','stadt','burg','kloster']);
 const DAYN=400;
