@@ -70,6 +70,7 @@ const MB_ECHT={
  wvesper:{ab:7,r:['banner']},wilvar:{ab:12},wlinnar:{ab:8,r:['hain']},wmarun:{ab:8,r:['boot']},wodrun:{ab:12},wysmera:{ab:12},wrhovan:{ab:9,r:['hain']},
  rwblut:{ab:9,r:['hain']},rwbleich:{ab:9,r:['hain']},rwkette:{ab:9,r:['zwinger']},
  silberjaeger:{ab:7},silberjaegerin:{ab:7},silberveteran:{ab:9},silbermeisterin:{ab:10},
+ vampirjaeger:{ab:7,r:['buch']},vampirjaegerin:{ab:7},vampirveteran:{ab:9,r:['buch']},vampirmeister:{ab:10},
  kgkeiler:{ab:1,ok:1},kgfaehr:{ab:3,ok:1},kghirsch:{ab:10,r:['hain','morla']},
  schatten:{ab:5},nachtmahr:{ab:6},schattenhund:{ab:5},schattenreiter:{ab:8},
  kultist:{ab:9,r:['ignacius','ritual']},kultistin:{ab:9,r:['wiegenlied']},

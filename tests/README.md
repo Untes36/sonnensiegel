@@ -156,3 +156,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Silbergilde
 
 `node silbergilde-test.mjs` (etwa eine Minute) prüft die Werwolfjäger (js/silbergilde.js): wen sie jagen, Warnung und Angriff am Tag und in der Nacht, Silber gegen Verwandelte, Vorrang des Rudels, Wechsel zum Vampirblut und zurück, Gildenmeisterin Reinhild mit beiden Entscheidungen und einen alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela. `--bilder=ordner` speichert Bilder.
+
+## Weißdorngilde
+
+`node weissdorngilde-test.mjs` (etwa eine Minute) prüft die Vampirjäger (js/weissdorngilde.js) auf dieselbe Weise wie die Silbergilde, dazu ihre Stärke (drei Viertel der Silbergilde) und dass immer nur eine der beiden Gilden jagt. Den Vergleich im Kampf zeigt `node balance-test.mjs --nur='silber-*,dorn-*,silbermeisterin,vampirmeister'`.
