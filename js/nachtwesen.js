@@ -180,7 +180,7 @@ async function nwAngebot(){
   }else{f.wolfNein=(f.wolfNein||0)+1;
     await K('Ich brauche dein Blut nicht. Das Licht genügt mir.');
     await W(f.wolfNein>=NW_ANGEBOT_MAX?'Dann eben nicht. Der Mond fragt kein viertes Mal.':'Heute noch. Der Mond fragt wieder.');
-    await Nar('Der Werwolf verschwindet zwischen den Bäumen, so lautlos, wie er kam.');
+    if(!nxOffen())await Nar('Der Werwolf verschwindet zwischen den Bäumen, so lautlos, wie er kam.');// sonst fragt er noch nach Nox (noxwolf.js)
   }
   save();return true;
 }

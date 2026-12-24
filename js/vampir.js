@@ -262,11 +262,13 @@ async function vpWolfFragt(){
   }else{f.wolfNein=(f.wolfNein||0)+1;
     await K('Die Nacht gehört mir. Ich gebe sie nicht zurück.');
     await W(f.wolfNein>=NW_ANGEBOT_MAX?'Dann eben nicht. Der Mond fragt kein viertes Mal.':'Heute noch. Der Mond fragt wieder.')}
-  await Nar('Der Werwolf verschwindet zwischen den Bäumen, so lautlos, wie er kam.');
+  if(nxOffen())await nxAngebot(1);// danach fragt er noch nach Nox
+  else await Nar('Der Werwolf verschwindet zwischen den Bäumen, so lautlos, wie er kam.');
   save();return true;
 }
 nwNacht=async function(){
   if((!vpBlut()||vpRuhe('vampSeitN'))&&nwAngebotOk())return vpBlut()?vpWolfFragt():nwAngebot();
+  if(nxAngebotOk())return nxAngebot();
   return vpAngebotOk()?vpAngebot():false};
 AU_STICH.push(['Die Grillen verstummen. Nebel kriecht','Vampirfürstin','','geist'],['Nebel kriecht über den Weg. Die Vampirfürstin','Vampirfürstin','','geist'],['Der Nebel schließt sich um die Vampirfürstin.','','Vampirfürstin','geist']);
 TB.push({k:'vampir',w:f=>f.vampJa,n:'Die Frau mit der Krone',t:[
