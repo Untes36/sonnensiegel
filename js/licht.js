@@ -46,9 +46,9 @@ const liOrt=k=>LI_ORT[k]||LI_ORT[k.replace('tt_','')]||LI_WARM;
 // Leuchtende Dinge: [Radius, Farbe, Mitte x, Mitte y, Stärke]
 const LI_FEUER='255,150,60',LI_DING={leuchter:[34,'255,196,100',8,-8,.6],kamin:[58,LI_FEUER,16,8,.8],grablicht:[26,'140,214,255',8,8,.6],laternefuss:[34,'255,200,90',8,9,.7],mondkerze:[30,'190,170,255',8,4,.6],leuchtpilz:[32,'110,255,200',8,6,.6],
   kristall:[32,'160,110,255',8,4,.6],kochkessel:[40,LI_FEUER,8,10,.7],erstewurzel:[70,'150,255,170',32,-14,.6],mondfenster:[84,'190,170,255',48,16,.55],glasaltar:[44,'190,140,255',16,0,.65],sonnenlicht:[34,'255,220,120',8,2,.6],
-  kerzenfenster:[46,'255,190,100',16,4,.7],barrikade:[46,LI_FEUER,2,-14,.6],suedtor:[46,LI_FEUER,8,-6,.6],schreibtisch:[34,'255,196,100',20,-2,.5],owstein:[22,'255,226,130',8,4,.5]};
+  kerzenfenster:[46,'255,190,100',16,4,.7],barrikade:[46,LI_FEUER,2,-14,.6],suedtor:[46,LI_FEUER,8,-6,.6],schreibtisch:[34,'255,196,100',20,-2,.5],esse:[60,LI_FEUER,16,4,.85],owstein:[22,'255,226,130',8,4,.5]};
 // Liegt flach, hängt an der Wand oder ist zu groß: wirft keinen Schatten
-const LI_FLACH=new Set(['g7boden','asche','steinkreis','beet','glastreppe','kellerluke','treppeauf','gitterrost','mauerloch','eisspur','owwurzeln','owplanke','owkutter','gkkahn','kgkahn','schloss','mondfenster','kerzenfenster','sonnenlicht','namenswand','tafel','suedtor','speichertor','wurzeltor','glasgitter','muehle','kamin','laternefuss','kranz','gksteg','nachtlager','barrikade','owbretter']);
+const LI_FLACH=new Set(['geschild','getuer','helmwand','geketten','gildentafel','g7boden','asche','steinkreis','beet','glastreppe','kellerluke','treppeauf','gitterrost','mauerloch','eisspur','owwurzeln','owplanke','owkutter','gkkahn','kgkahn','schloss','mondfenster','kerzenfenster','sonnenlicht','namenswand','tafel','suedtor','speichertor','wurzeltor','glasgitter','muehle','kamin','laternefuss','kranz','gksteg','nachtlager','barrikade','owbretter']);
 
 /* ---------- Umriss und Lichtkante einer Figur ---------- */
 // Jede Haltung wird einmal abgelesen: s = dunkler Umriss (Schatten), c = Bild (Spiegelung), r = helle Kante zum Licht

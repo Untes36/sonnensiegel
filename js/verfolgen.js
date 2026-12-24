@@ -241,7 +241,7 @@ function kartenZeichen(g,mk,B_,H_,Z_,seen,ziel){
 }
 async function worldMap(){
   if(S.rb||S.tt)return toast('In einer Erinnerung gibt es keine Karte');
-  const vis=new Set([S.map,...(S.vis||[])]),wo=m=>({turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt'}[m]||m),L=wmLinks();
+  const vis=new Set([S.map,...(S.vis||[])]),wo=m=>({turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt',gildenhof:'stadt'}[m]||m),L=wmLinks();
   const known=k=>vis.has(k)||k===wo(S.map),near=k=>!known(k)&&L.some(([a,b])=>(a===k&&known(b))||(b===k&&known(a)));
   const h=goalTgt(),n=nebenziel(),ziel={h:h&&wo(h.map),n:n&&wo(n.z.map)},ziele=new Set([ziel.h,ziel.n].filter(k=>k&&WM[k]));
   const blatt=wkBlatt(known,near,ziele),d=el('weltk nt',`<canvas width="${WK_W*WK_Z}" height="${WK_H*WK_Z}" role="img"></canvas>`),c=d.firstChild,x=c.getContext('2d');

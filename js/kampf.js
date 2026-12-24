@@ -726,7 +726,7 @@ async function battle(ids,o={}){
   B.pa.forEach(m=>{m.ox=0;m.run=0});
   if(o.boss)await bossIntro(pan);
   await bmsg(o.intro||(en.every(e=>trueF(e.d))?(en.some(e=>e.d.real)?'Wilde Biester greifen an!':'Räuber versperren den Weg!'):S.seal?'Die Schatten greifen an!':'Sie stellen sich euch in den Weg.'),900);
-  let res=null;B.runde=0;
+  let res=null;B.runde=0;await gKampfStart();
   while(!res){
     B.runde++;
     const cmds=[];B.cmds=cmds;const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false;

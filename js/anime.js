@@ -305,7 +305,7 @@ Object.assign(aKleid,{
 {const alt=aKleid.kette;aKleid.kette=function(M,a){const s=aMix(a.c||'#a0a6b2','#c4cad8',.3);if(a.tab)return alt(M,{...a,tab:a.tab});
   aKleid.tunic(M,{...a,c:s,ohne:1});M.clip(A_SCH,()=>{for(let r=0;r<12;r++)for(let i=0;i<48;i++){M.x.beginPath();M.x.arc(80+i*11+(r%2?5.5:0),506+r*9,5,.2,2.9);M.x.strokeStyle='rgba(40,42,74,.6)';M.x.lineWidth=1.8;M.x.stroke()}})}}
 // Zierrat der besonderen Rüstungen (Schlüssel k aus waffen.js und schmiede.js): f Pelz, h Dornen oder Hörner, l Blätter, d Federn
-const A_ZIER={drache:{h:'#e8dcb8'},baer:{f:'#5a3a24'},eber:{f:'#6a4a34',h:'#f0e6cc'},frostwolf:{f:'#b8cce4'},schnee:{f:'#f2f4fa'},loewe:{f:'#c88a3a'},katze:{f:'#3a2a34'},phoenix:{d:'#ff8a3a'},rabe:{d:'#3a3560'},greif:{d:'#e8dcc4'},walk:{d:'#f4f6ff'},bluete:{b:'#ff9ac0'},rinde:{l:1},wurzel:{l:1},asche:{h:'#5a5058'},nacht:{h:'#7a84a8'},eis:{h:'#cfeaff'},frost:{h:'#cfeaff'},spinne:{},stern:{}};
+const A_ZIER={drache:{h:'#e8dcb8'},baer:{f:'#5a3a24'},eber:{f:'#6a4a34',h:'#f0e6cc'},frostwolf:{f:'#b8cce4'},schnee:{f:'#f2f4fa'},loewe:{f:'#c88a3a'},katze:{f:'#3a2a34'},phoenix:{d:'#ff8a3a'},rabe:{d:'#3a3560'},greif:{d:'#e8dcc4'},walk:{d:'#f4f6ff'},bluete:{b:'#ff9ac0'},rinde:{l:1},wurzel:{l:1},asche:{h:'#5a5058'},nacht:{h:'#7a84a8'},eis:{h:'#cfeaff'},frost:{h:'#cfeaff'},spinne:{},stern:{},rsglas:{h:'#6ab8f4'},rsmoor:{b:'#e8fff0'},rsloewe:{f:'#c88a3a'}};
 function aZier(M,a){const z=A_ZIER[a.k];if(a.k&&z)for(const s of[-1,1]){
     if(z.f)aPelz(M,334+s*84,512,s,z.f,150);
     if(z.d)for(let i=0;i<8;i++){const t=i/7,q=aPelzFarbe(z.d),b=334+s*(104+t*118),y=520+t*t*42;M.lock([[b,y],[b+s*22,y-16+t*8],[b+s*(46+t*16),y-8+t*36]],26,q,{n:4,iw:2})}

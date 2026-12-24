@@ -127,3 +127,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 ## Kapitelanzeige
 
 `node kapitel-test.mjs` (etwa eine Minute) prüft die Kapitelzeile auf der Karte und im Menü, die Titelkarten bei jedem Kapitelwechsel, das Überspringen und einen alten Spielstand, auf Deutsch am PC und auf Englisch in Handygröße.
+
+## Gilden
+
+`node gilden-test.mjs --parallel=3` spielt die Essegilde (js/gilden.js) vom Eintritt bis zum Meisterstück, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße, prüft jede Rüstungswirkung im Kampf (js/gildenruestung.js) und macht Bilder von Gildenhof, Esse, Hammerspiel und allen Rüstungen. Einzelne Teile: `--nur=weg-de,weg-en,weg-en2,wirkung,bilder`. Bericht und Bilder liegen in `ergebnis/gilden/`.

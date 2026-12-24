@@ -185,7 +185,7 @@ const STATN=()=>isEN()?{atk:'Attack',def:'Defence',mag:'Magic',spd:'Speed'}:{atk
 function shopInfo(x){
   if(!x.gear)return`<h4>${esc(x.l)}</h4><p>${esc(IT[x.k].d)}</p>`;
   const it=EQ[x.k],N=STATN(),ks=['atk','def','mag','spd'];
-  const bon=ks.filter(k=>it[k]).map(k=>`<span class="sb"><span>${N[k]}</span> <b class="${it[k]>0?'up':'dn'}">${it[k]>0?'+':''}${it[k]}</b></span>`).join('')+(it.fx?`<span class="sb">✦ <span>${esc(FXD[it.fx])}</span></span>`:'');
+  const bon=ks.filter(k=>it[k]).map(k=>`<span class="sb"><span>${N[k]}</span> <b class="${it[k]>0?'up':'dn'}">${it[k]>0?'+':''}${it[k]}</b></span>`).join('')+(it.fx||it.gfx?`<span class="sb">✦ <span>${esc(it.gfx||FXD[it.fx])}</span></span>`:'');
   const rows=S.party.filter(m=>it.who.includes(m.id)).map(m=>{const a=stats(m),b=stats({...m,eq:{...m.eq,[it.s]:x.k}}),cur=m.eq[it.s]===x.k;
     const ch=ks.filter(k=>b[k]!==a[k]).map(k=>`<span class="sb"><span>${N[k]}</span> ${a[k]} → <b class="${b[k]>a[k]?'up':'dn'}">${b[k]}</b></span>`).join('');
     return`<div class="sr"><em>${esc(m.n)}</em>${cur?'<span class="sb">✓ <span>angelegt</span></span>':ch||'<span class="sb">±0</span>'}</div>`}).join('');
@@ -408,26 +408,27 @@ async function matDrop(o){
   await bmsg('Material: '+ks.map(k=>`${MAT[k]} ×${got[k]}`).join(', '),1200);
 }
 function matHTML(){const ks=Object.keys(MAT).filter(k=>(S.mat||{})[k]>0);return '<h3>Materialien</h3>'+(ks.length?ks.map(k=>`<p>${MAT[k]} ×${S.mat[k]}</p>`).join(''):'<p>Noch keine. Echte Monster lassen Materialien fallen.</p>')}
-async function smithMenu(){
+async function smithMenu(wer='Schmiedin'){
   S.up=S.up||{};S.mat=S.mat||{};
   while(true){
     const m=S.party.length>1?S.party[await menu(S.party.map(x=>({l:x.n})).concat([{l:'Fertig'}]),{cls:'side',title:'Wessen Ausrüstung?'})]:S.party[0];
     if(!m)return;
     while(true){
       const sl=['w','a','h'].filter(k=>m.eq[k]);
-      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id,m)}`,r:u>=3?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
+      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id,m)}`,r:u>=upMax(m,id)?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
       if(r===sl.length){await info(matHTML());continue}
       if(r<0||r>sl.length)break;
       const k=sl[r],id=m.eq[k],u=upOf(id);
-      if(u>=3){await info(`<h3>${esc(eqN(id,m))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
-      const rc=RECIPE[k][u],ok=S.gold>=rc.g&&Object.entries(rc.m).every(([q,n])=>(S.mat[q]||0)>=n);
+      if(u>=upMax(m,id)){await info(`<h3>${esc(eqN(id,m))}</h3><p>${geRang('esse')>=4&&u===3?`${esc(m.n)} trägt schon ein Stück auf +4. Mehr gibt der Ofen nicht her.`:'Besser geht es nicht mehr.'}</p>`);continue}
+      const rc=upRezept(k,u),ok=S.gold>=rc.g&&Object.entries(rc.m).every(([q,n])=>(S.mat[q]||0)>=n);
       const cost=`${rc.g} Gold, `+Object.entries(rc.m).map(([q,n])=>`${MAT[q]} ${(S.mat[q]||0)}/${n}`).join(', ');
-      const a=await ask(`${eqN(id,m)} auf +${u+1} schmieden? Kosten: ${cost}.`,[ok?'Schmieden':'Es fehlt noch etwas','Zurück'],'Schmiedin');
+      const a=await ask(`${eqN(id,m)} auf +${u+1} schmieden? Kosten: ${cost}.`,[ok?'Schmieden':'Es fehlt noch etwas','Zurück'],wer);
       if(a!==0)continue;
       if(!ok){sfx('no');continue}
+      if(u===3)S.flags['vier_'+m.id]=id;
       S.gold-=rc.g;for(const[q,n] of Object.entries(rc.m))S.mat[q]-=n;S.up[id]=u+1;
       await fadeTo(.6,150);sfx('hit');await sleep(250);sfx('hit');await sleep(250);sfx('lvl');await fadeTo(0,200);
-      await say('Schmiedin',`Fertig. ${eqN(id,m)}. Pass gut darauf auf.`);save();
+      await say(wer,`Fertig. ${eqN(id,m)}. Pass gut darauf auf.`);save();
     }
     if(S.party.length===1)return;
   }
@@ -607,7 +608,7 @@ async function rzGive(gid){
   if(S.gear[gid]&&upOf(gid)<3&&Math.random()<.6){S.up=S.up||{};S.up[gid]=upOf(gid)+1;sfx('lvl');toast('Zufallsfund');return Nar(`Zufallsfund: ${EQ[gid].n} wird stärker (+${S.up[gid]})!`)}
   toast('Zufallsfund');return gainGear(gid,'Zufallsfund');
 }
-function bonusTxt(it){const N=STATN();return['atk','def','mag','spd'].filter(k=>it[k]).map(k=>`${N[k]} ${it[k]>0?'+':''}${it[k]}`).concat(it.fx?[tr(FXD[it.fx])]:[]).join(', ')}
+function bonusTxt(it){const N=STATN();return['atk','def','mag','spd'].filter(k=>it[k]).map(k=>`${N[k]} ${it[k]>0?'+':''}${it[k]}`).concat(it.fx||it.gfx?[tr(it.gfx||FXD[it.fx])]:[]).join(', ')}
 async function chestGear(id,gid){S.flags[id]=1;if(S.ng>0){const g=rzRoll(gid);if(g)return rzGive(g)}await gainGear(gid,'Gefunden')}
 async function gainGear(gid,verb){
   const it=EQ[gid];S.gear[gid]=(S.gear[gid]||0)+1;sfx('lvl');
@@ -2229,7 +2230,7 @@ async function equipMember(m){
     const k=slots[r];
     const opts=Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id].s===k&&EQ[id].who.includes(m.id)).map(id=>({l:eqN(id,m)+(S.gear[id]>1?' ×'+S.gear[id]:''),r:diffTxt(m,{[k]:id}),id}));
     if((k==='h'||k==='r')&&m.eq[k])opts.push({l:'Ablegen',r:diffTxt(m,{[k]:null}),id:null});
-    opts.forEach(o=>{if(o.id&&EQ[o.id].fx)o.r=(o.r==='±0'?'':o.r+' ')+'✦'});
+    opts.forEach(o=>{if(o.id&&(EQ[o.id].fx||EQ[o.id].gfx))o.r=(o.r==='±0'?'':o.r+' ')+'✦'});
     if(!opts.length){shut();await say('',k==='r'?'Kein Schmuck im Gepäck.':`Keine passende ${SLOT[k]==='Kopf'?'Kopfbedeckung':SLOT[k]} im Gepäck.`);continue}
     const c=await menu(opts,{host:d,title:SLOT[k],move:i=>show({[k]:opts[i].id})});
     if(c>=0)equip(m,k,opts[c].id);

@@ -43,6 +43,8 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/waechter.js` | die acht vergessenen Wächter: Begegnungen, Kaels Wahl, Hain |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |
 | `js/waechterbilder.js` | Kampfbilder der Wächter |
+| `js/gildenruestung.js` | persönliche Rüstungen der zehn Helden, Gluttracht und ihre Wirkungen im Kampf |
+| `js/gilden.js` | Essegilde: Gildenhof, Gildenbuch, Ränge, acht Missionen, Hammerspiel |
 | `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |
 | `js/pc.js` | am PC: großes Breitbild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön“ |
 | `js/kapitel.js` | Kapitelanzeige: Zeile auf der Karte, Zeile im Menü, Titelkarten |
