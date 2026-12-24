@@ -44,7 +44,7 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 ## Ziele, Pfeil und Weltkarte
 
-`node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Verfolgen von Nebenzielen, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.
+`node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Markieren mehrerer Nebenziele, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.
 
 ## Balance auf allen Schwierigkeiten
 

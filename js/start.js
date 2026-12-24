@@ -40,20 +40,23 @@ function goalTgt(){
   if(fl&&S.map==='dorf')return{map:'dorf',id:fl,t:'Ziel: Weidenau von Schatten säubern'};
   return{map:'dorf',id:'hirte',t:'Ziel: Weidenau – über den Grenzweg nach Osten'};
 }
-function goalPoint(){
-  const g0=zielTgt();if(!g0)return null;const t={t:g0.t,neben:g0.neben};
+function goalPoint(g0=zielTgt()){
+  if(!g0)return null;const t={t:g0.t,neben:g0.neben,art:g0.art};
   if(S.map===g0.map){if(g0.x!=null)return{x:g0.x,y:g0.y,...t};if(!g0.id)return{...t};const e=ents().find(e=>e.id===g0.id);return e?{x:e.x,y:e.y,...t}:{...t}}
   const seen={[S.map]:1},q=[[S.map,null]];
   while(q.length){const[m,first]=q.shift();for(const ex of MAPS[m].exits||[]){if(seen[ex.to]||!MAPS[ex.to])continue;seen[ex.to]=1;const fx=first||ex;if(ex.to===g0.map)return{x:fx.x,y:fx.y,...t,exit:1};q.push([ex.to,fx])}}
   return{...t};
 }
 let GPc=null,GCel=null,GCt='';
-function goalChip(t,neben){
+// Hinweiszeile: ein Ziel steht ganz da, mehrere bekommen je eine kurze Zeile in der Farbe ihres Pfeils
+function goalChip(L){
+  const t=L.map(zielText).join('\n'),mehr=L.length>1;
   if(!GCel){GCel=document.createElement('div');GCel.className='goalc nt';document.getElementById('screen').appendChild(GCel)}
   const kap=kapZeile(),show=!!(t||kap)&&mode==='walk'&&!stack.length&&!busy;
   if(show&&GCel.dataset.kap!==kap)GCel.dataset.kap=kap;// Kapitelzeile, steht per CSS über dem Ziel
-  if(show&&t!==GCt){GCt=t;GCel.textContent=t}
-  if(show)GCel.classList.toggle('neben',!!neben);
+  const a=t+L.map(g=>g.art).join();if(show&&a!==GCt){GCt=a;
+    if(mehr)GCel.innerHTML=L.map(g=>`<span class="gz ${g.art}">${esc(gT(g.t))}</span>`).join('');else GCel.textContent=t;
+    GCel.classList.toggle('mehr',mehr);GCel.classList.toggle('neben',!mehr&&!!L.length&&!!L[0].neben)}
   GCel.style.opacity=show?'1':'0';
 }
 function drawWalk(){

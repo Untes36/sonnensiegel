@@ -48,7 +48,7 @@ await Promise.all([['de', { width: 1000, height: 800 }, 2], ['en', { width: 390,
   const nach = async (m, x, y) => { await ev(`(()=>{S.map='${m}';placePlayer(${x},${y});GPc=null;return 1})()`); await sleep(400); };
   await laden();
   soll(await ev("mode==='walk'"), lang + ': alter Spielstand lädt');
-  soll(await ev('!S.ziel&&!goalPoint().neben'), lang + ': ohne Auswahl gilt das Hauptziel');
+  soll(await ev('!nebenziele().length&&!goalPoint().neben'), lang + ': ohne Auswahl gilt das Hauptziel');
   await bild('pfeil-haupt');
 
   // Jedes Nebenziel mit Ort muss auch wirklich zu einer Figur oder einem Ausgang führen
@@ -66,13 +66,29 @@ await Promise.all([['de', { width: 1000, height: 800 }, 2], ['en', { width: 390,
   await taste('Escape'); await bild('menue'); await taste('Enter', 300);
   soll(await ev("!!UI.querySelector('.zielm')"), lang + ': Zielauswahl öffnet sich'); await bild('auswahl');
   await taste('ArrowDown'); await taste('Enter', 300);
-  const k = await ev('S.ziel'); soll(!!k, lang + ': Nebenziel gewählt: ' + k);
-  soll(await ev('goalPoint().neben===1'), lang + ': Pfeil zeigt zum Nebenziel');
+  const k = await ev('S.ziele[0]'); soll(!!k, lang + ': Nebenziel gewählt: ' + k);
+  soll(await ev("zielTgts().map(z=>z.art).join()==='haupt,neben'"), lang + ': Hauptziel und Nebenziel sind markiert');
+  // Drei weitere dazu, das fünfte wird abgelehnt, dann eins abwählen: Die übrigen behalten ihre Farbe
+  for (let i = 0; i < 3; i++) { await taste('ArrowDown'); await taste('Enter', 300); }
+  soll(await ev("zielTgts().map(z=>z.art).join()==='haupt,neben,gruen,lila,rosa'"), lang + ': vier Nebenziele gleichzeitig');
+  await sleep(300); await bild('auswahl-vier');
+  await taste('ArrowDown'); await taste('Enter', 300); soll(await ev('nebenziele().length===4&&S.ziele.length===4'), lang + ': ein fünftes wird abgelehnt');
+  await taste('Escape'); await taste('Escape', 500); await sleep(1500); await bild('pfeile-fuenf');
+  await nach('burg', 9, 8); await bild('pfeile-burg'); await nach('stadt', 20, 11); await bild('pfeile-stadt'); await nach('feld', 12, 9); await bild('pfeile-feld');
+  await taste('Escape', 400); await bild('menue-vier'); await taste('Escape', 300);
+  await taste('KeyK', 700); await bild('weltkarte-vier'); await taste('KeyK', 300);
+  await ev("(()=>{run(()=>mapView(S.map));return 1})()"); await sleep(500); await bild('gebiet-vier'); await taste('Escape', 300);
+  await ev("(()=>{run(()=>zieleMenu());return 1})()"); await sleep(300);
+  await taste('ArrowDown'); await taste('ArrowDown'); await taste('Enter', 300);
+  soll(await ev("zielTgts().map(z=>z.art).join()==='haupt,neben,lila,rosa'"), lang + ': Abwählen lässt die anderen Farben stehen');
+  await taste('ArrowDown'); await taste('Enter', 300); await taste('ArrowDown'); await taste('Enter', 300);
+  await taste('ArrowUp'); await taste('ArrowUp'); await taste('ArrowUp'); await taste('ArrowUp'); await taste('Enter', 300);
+  soll(await ev("zielTgts().map(z=>z.art).join()==='neben'"), lang + ': Hauptziel lässt sich abwählen');
   await sleep(1700); await bild('auswahl-aktiv');
   await taste('Escape'); await taste('Escape', 500); await bild('pfeil-neben');
   if (lang === 'en') { const t = await page.locator('#screen .goalc').innerText(); soll(/^Side Goal: /.test(t) && !/[äöüß]/.test(t), 'en: Hinweiszeile „' + t + '“'); }
   // Bleibt nach dem Neuladen erhalten
-  await ev('save()'); await laden(); soll(await ev('S.ziel') === k, lang + ': Auswahl steht im Spielstand');
+  await ev('save()'); await laden(); soll(await ev('S.ziele[0]') === k && await ev('S.zielOhne===1'), lang + ': Auswahl steht im Spielstand');
   await taste('KeyK', 700); await bild('weltkarte'); soll(await ev("!!UI.querySelector('.weltk')"), lang + ': Weltkarte öffnet sich');
   await taste('KeyK', 300); soll(await ev('!stack.length'), lang + ': Weltkarte schließt sich');
   await ev("(()=>{S.visAlt=S.vis;S.vis=Object.keys(WM);return 1})()"); await taste('KeyK', 700); await bild('weltkarte-alles'); await taste('Escape', 300);
@@ -83,16 +99,20 @@ await Promise.all([['de', { width: 1000, height: 800 }, 2], ['en', { width: 390,
   soll(await ev('!stack.length'), lang + ': Gebietskarte öffnet und schließt sich');
   // Pfeil über einer Figur, am Ausgang und außerhalb des Bildes
   await ev("(()=>{S.ziel='arena';return 1})()");
-  if (await ev("!!nebenziel()")) { await nach('stadt', 20, 11); await bild('pfeil-figur'); await ev("(()=>{S.fog=S.fog||{};const m=MAPS.stadt.rows;S.fog[fogKey('stadt')]='1'.repeat(m.length*m[0].length);run(()=>mapView('stadt'));return 1})()"); await sleep(400); await bild('gebiet-stadt'); await taste('Escape', 300); await nach('stadt', 8, 12); await bild('pfeil-rand'); await nach('burg', 3, 8); await bild('pfeil-ausgang'); }
+  soll(await ev("zielTgts().map(z=>z.art).join()==='neben'&&!S.ziel&&S.ziele[0]==='arena'"), lang + ': altes Feld S.ziel wird übernommen');
+  if (await ev("nebenziele().length>0")) { await nach('stadt', 20, 11); await bild('pfeil-figur'); await ev("(()=>{S.fog=S.fog||{};const m=MAPS.stadt.rows;S.fog[fogKey('stadt')]='1'.repeat(m.length*m[0].length);run(()=>mapView('stadt'));return 1})()"); await sleep(400); await bild('gebiet-stadt'); await taste('Escape', 300); await nach('stadt', 8, 12); await bild('pfeil-rand'); await nach('burg', 3, 8); await bild('pfeil-ausgang'); }
   // Geschafft: springt zurück zum Hauptziel
   await ev("(()=>{S.arena=S.arena||{};S.arena[2]=1;return 1})()"); await sleep(900);
-  soll(await ev('!S.ziel&&!goalPoint().neben'), lang + ': erledigtes Nebenziel gibt den Pfeil zurück');
+  soll(await ev('!nebenziele().length&&!S.zielOhne&&!goalPoint().neben'), lang + ': erledigtes Nebenziel gibt den Pfeil zurück');
   // Auftrag vom Anschlagbrett: erst Gebiet, dann Brett
   await ev("(()=>{S.quest=S.quest||{};S.quest.schleimq={base:(S.kills||{}).schleim||0};S.flags.brett=1;S.ziel='q_schleimq';return 1})()");
   soll(await ev("zielTgt().map==='feld'"), lang + ': Auftrag führt ins Gebiet');
   await ev("(()=>{S.kills=S.kills||{};S.kills.schleim=(S.kills.schleim||0)+6;return 1})()");
   soll(await ev("zielTgt().map==='stadt'&&zielTgt().id==='brett'"), lang + ': fertiger Auftrag führt zum Brett');
   if (lang === 'en') soll(JSON.parse(await ev("JSON.stringify(goalTeile().side.map(x=>gT(x.t)).filter(t=>/[äöüß]|\\b(der|die|und|im|ist)\\b/.test(t)))")).length === 0, 'en: Nebenziele sind übersetzt');
+  // Von zweien ist eins geschafft: Das andere bleibt markiert
+  await ev("(()=>{S.ziele=['q_schleimq','stein0'];S.zielOhne=0;const x=goalTeile().side.find(x=>x.z&&x.k!=='q_schleimq');S.ziele[1]=x.k;S.quest.schleimq.done=1;return 1})()"); await sleep(900);
+  soll(await ev("!S.ziele[0]&&nebenziele().length===1&&nebenziele()[0].art==='gruen'"), lang + ': ein geschafftes Nebenziel lässt das andere stehen');
   await ctx.close();
 }));
 await browser.close(); server.close();

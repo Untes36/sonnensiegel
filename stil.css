@@ -329,11 +329,16 @@ body.titel .shell::before{content:none}
 
 /* Ziele verfolgen und Weltkarte (js/verfolgen.js) */
 #screen .goalc.neben{color:#d6f3ff;background:rgba(8,20,48,.82);border-color:rgba(120,205,255,.7)}
+/* mehrere markierte Ziele: je eine Zeile mit Punkt in der Farbe des Pfeils */
+#screen .goalc.mehr{border-radius:.8em}.goalc .gz{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--zf)}
+.goalc .gz::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--zf);margin-right:.45em}
+.gz.haupt{--zf:#ffd95e}.gz.neben{--zf:#9fe0ff}.gz.gruen{--zf:#a6ec98}.gz.lila{--zf:#dcb8ff}.gz.rosa{--zf:#ffb0c2}
+.goalm small{display:block;font-size:.9em;opacity:.9}.goalm small img{width:1.1em;height:1.1em;image-rendering:pixelated;vertical-align:-.15em;margin-right:.25em}
 .menu.zielm{width:88%;max-height:90%;box-sizing:border-box}
 .zielm .mk{color:var(--gold);font-weight:700;font-size:.8em;letter-spacing:.06em;padding:.35em .5em .1em}
 .zielm button{justify-content:flex-start;align-items:center;gap:.6em;padding:.22em .6em;line-height:1.25}
 .zielm button.on{padding-left:.6em}.zielm button.on::before{display:none}
-.zielm button span{flex:1 1 auto;font-size:.92em}.zielm button em{color:#ffe07a;font-weight:700;font-size:.85em;white-space:nowrap}
+.zielm button span{flex:1 1 auto;font-size:.92em}.zielm button em{flex:none;color:#ffe07a;font-weight:700;font-size:.85em;white-space:nowrap}
 .zielm button.dis{opacity:.62}
 .zielm .mi{width:1.5em;height:1.5em;flex:none;image-rendering:pixelated}
 .weltk{inset:1.2%;padding:0!important;overflow:hidden;cursor:pointer}
