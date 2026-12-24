@@ -19,6 +19,7 @@ ORT_BILD.waechterstein=function(R,x,y){// alter Stein mit Wolfskopf, Speer und M
 };
 async function hkStein(){
   const f=S.flags;
+  if(f.wa_rhovan===1){f.hkStein=1;return Nar('Der Stein mit dem Wolfskopf. Unter der Figur steht wieder ein Name, frisch mit einer Kralle eingeritzt: Rhovan.')}
   if(f.hkStein)return Nar('Der Stein mit dem Wolfskopf. Unter der Figur fehlen noch immer die Namen.');
   f.hkStein=1;
   await Nar('Am Rand der Lichtung steht ein alter Stein, halb vom Moos verschluckt. Jemand hat eine Figur hineingeschlagen: der Körper eines Menschen, der Kopf eines Wolfs, ein Speer in der Hand.');

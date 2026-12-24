@@ -145,7 +145,7 @@ battle=async function(ids,o){try{return await battle0_nw(ids,o)}finally{if(S&&S.
 /* ---------- Das Angebot des Werwolfs ---------- */
 // Zufällige Nacht, aber spätestens nach NW_ANGEBOT_SICHER Schritten im Dunkeln kommt er bestimmt
 const NW_ANGEBOT_P=.012,NW_ANGEBOT_SICHER=70,NW_ANGEBOT_MAX=3;
-const nwAngebotOk=()=>S&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&!S.flags.endB&&S.flags.intro&&(S.flags.nacht1||S.chap>=2)&&!S.flags.halbwolf
+const nwAngebotOk=()=>S&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&!S.flags.endB&&S.flags.intro&&(S.flags.nacht1||S.chap>=2)&&!S.flags.halbwolf&&!rwTot()
   &&(S.flags.wolfNein||0)<NW_ANGEBOT_MAX&&S.flags.wolfAngN!==nachtNr()&&((S.nwS=(S.nwS||0)+1)>=NW_ANGEBOT_SICHER||Math.random()<NW_ANGEBOT_P);
 async function nwAngebot(){
   const f=S.flags;f.wolfAngN=nachtNr();S.nwS=0;const W=t=>say('Werwolf',t),zweit=(f.wolfNein||0)>0;

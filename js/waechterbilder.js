@@ -1,4 +1,4 @@
-// Sunseal · Die acht Wächter (Bestia): Kampfbilder
+// Sunseal · Die acht Wächter (Bestia) und Rhovan: Kampfbilder
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach gegnerbilder.js, vor waechterkampf.js und start.js).
 // Gemalt mit dem Pinsel aus gegnerbilder.js, aber auf einem größeren Raster. Mitte ist x=40, der Boden y=60; alle schauen nach rechts.
 // Jeder Wächter trägt sein Namenszeichen im Fell, in den Schuppen, im Stein oder im Gefieder. Der Orden hat es in den Hain-Steinen weggemeißelt, an ihnen selbst nicht.
@@ -311,4 +311,76 @@ GB_BILD.ysmera=function(o,L,pose,fr,sw){
   M.ruck();for(const[a,b,n]of[[-24,34,2],[-32,14,1.5],[-14,50,1.6],[6,58,1.4]]){M.k(a,b-(sw?2:0),n,n+.5,'#ff9a30',null,0);M.p(a,b-(sw?2:0),'#fff8c0')}for(const[a,b]of[[104,34],[112,12],[94,50],[76,58]]){M.ln(a-2,b,a+2,b,'#c8c8ff');M.ln(a,b-2-(sw?1:0),a,b+2,'#ffffff')}
   return M.aus(L)};
 
-Object.assign(LK,Object.fromEntries(['vharn','odrun','aelis','linnar','marun','ilvar','vesper','ysmera'].map(k=>[k,{mon:k,dog:1,body:'#888888',dark:'#444444'}])),{ilvarkette:{mon:'ilvar',dog:1,body:'#888888',dark:'#444444',kette:1}});
+/* ---------- Rhovan, der letzte Hainwächter: der Werwolf vom Waldrand (js/rhovan.js) ---------- */
+// Speer, Wurzelkranz und das zerrissene Grün des Alten Kreises. Im Hain wird sein Fell silbern wie der Mond
+GB_BILD.rhovan=function(o,L,pose,fr,sw){
+  const M=wbMal(),{st,ca,ru,hu,zu,q}=gbLage(o,pose,sw),r=gbRamp('#5c6c98','#0a0c24','#dcecff'),f=gbRamp('#3a466e','#070818','#90a8d8'),nah=gbRamp('#6c7ca8','#0c1028','#e8f4ff'),mä=gbRamp('#c2cce4','#2a3464','#ffffff'),m2=gbRamp('#8e9cc4','#1a2250','#f0f8ff'),be=gbRamp('#d4dcee','#4a5688','#ffffff'),
+    kr=gbRamp('#f4ecd8','#5a5060','#ffffff'),gr=gbRamp('#3f7650','#0c2220','#c8f0a8'),wu=gbRamp('#8a6038','#22120e','#e8c890'),le=gbRamp('#5a3c30','#140a10','#c89a70'),ho=gbRamp('#7a5a3c','#1c100e','#e0bc88'),si=gbRamp('#c8dcf4','#3a5490','#ffffff'),bl='#8ab8ff',au='#ffc83a',
+    t=(x,y)=>{const v=gbZ(x+(y>>1),y>>2);return v>.74?-.15:v<.16?.12:0};
+  const X=st?9:hu?-6:0,Y=st?6:ca?-3:hu?4:q,ge=ru&&fr?6:0,w=sw?1.5:0;
+  const zotte=(l,ra)=>M.kette(l,ra,t);
+  const pranke=(x,y,a,ra,n=1)=>{M.k(x,y,6*n,5.6*n,ra,t);for(let i=0;i<4;i++){const v=a+(i-1.5)*.42,c=Math.cos(v),d=Math.sin(v);M.k(x+c*5*n,y+d*5*n,2.1*n,2*n,ra);M.kette([[x+c*6.4*n,y+d*6.4*n,1.5*n],[x+Math.cos(v+.12)*10*n,y+Math.sin(v+.12)*10*n,1.1*n],[x+Math.cos(v+.28)*13*n,y+Math.sin(v+.28)*13*n,.5]],kr)}};
+  // Speer: Schaft, Lederwicklung, silberne Spitze, zwei Federn
+  const speer=(x0,y0,x1,y1)=>{const n=Math.hypot(x1-x0,y1-y0),u=(x1-x0)/n,v=(y1-y0)/n,P=(l,s)=>[x1+u*l-v*s,y1+v*l+u*s];
+    M.g(x0,y0,x1,y1,1.7,1.5,ho,GB_RINDE);M.g(...P(-9,0),...P(-1,0),2.3,2.3,le);for(const l of[-8,-5,-2])M.ln(...P(l,-2),...P(l,2),gr[4]);
+    for(const[s,c]of[[-1,m2],[-1.6,gr]])M.kette([[...P(-6,0),1],[...P(-11,s*4),1.7],[...P(-17-w,s*5.4),.5]],c);
+    if(ca||st){M.k(...P(8,0),9,9,gbMix(bl,'#0a0c24',.55),null,0);M.k(...P(8,0),7,7,gbMix(bl,'#0a0c24',.25),null,0)}
+    M.v([P(0,-2.6),P(5,-5),P(21,0),P(5,5),P(0,2.6)],si);M.ln(...P(1,0),...P(18,0),'#ffffff')};
+  // Rute: lang und hell gerandet
+  zotte([[28,20,5],[14,24+q,7],[0,20+q*2,7.4],[-12,8+q*2,5.4],[-15,-3+q*3,1]],r);for(const[a,b,c,d]of[[8,26,-2,33],[-2,24,-13,27],[-10,14,-21,12],[-12,5,-20,-3]])M.kette([[a,b+q*2,2.8],[c,d+q*2,.6]],m2,null,1);
+  // abgewandtes Bein
+  M.kette([[46,22,10],[61-ge,34,8]],f,t);M.kette([[61-ge,34,6.6],[54-ge*1.4,47,4.4]],f,t);M.kette([[54-ge*1.4,47,4.4],[60-ge*1.4,57,4.4]],f);M.k(62-ge*1.4,58,6.4,3.2,f);for(const a of[63,66,69])M.g(a-ge*1.4,59,a+3-ge*1.4,60.6,1.4,.6,kr);
+  // abgewandter Arm mit Speer
+  M.ruck(X,Y);
+  if(st){M.kette([[60,-16,8.6],[70,-6,6.6],[80,-8,5]],f,t);speer(22,2,90,-10);M.k(81,-8,5.2,4.8,f);for(const a of[-3,0,3])M.g(81+a,-11,82+a,-5,1.4,1.2,r)}
+  else if(ca){M.kette([[60,-16,8.6],[78,-26,6.6],[86,-44,5]],f,t);speer(80,18,90,-55);M.k(86,-46,5.2,4.8,f);for(const a of[-3,0,3])M.g(82,-46+a,90,-45+a,1.4,1.2,r)}
+  else{M.kette([[60,-16,8.6],[76,-4,6.6],[88,-10,5]],f,t);speer(86,60-Y,92,-52);M.k(89,-12,5.2,4.8,f);for(const a of[-3,0,3])M.g(85,-12+a,93,-11+a,1.4,1.2,r)}
+  // Rumpf: schmale Hüfte, tiefe Brust, runder Rücken
+  M.ruck(X*.4,Y*.5);M.kette([[36,22,11],[38,8,12.4]],r,t);M.ruck(X*.8,Y);M.kette([[38,8,12.4],[45,-13,19]],r,t,0);
+  M.kette([[56,-16,10.6],[53,-2,9],[46,12,6],[42,20,4]],be,null,0);
+  for(const[a,b,c,d]of[[44,12,49,13],[42,16,46,17]])M.ln(a,b,c,d,be[2]);
+  // zugewandtes Bein
+  M.ruck();M.kette([[34,24,12.4],[46+ge,37,9]],r,t);M.kette([[46+ge,37,7.6],[34+ge*1.6,49,5]],r,t);M.kette([[34+ge*1.6,49,5],[40+ge*1.6,57,5]],r,t);M.k(43+ge*1.6,58,8,3.6,r,t);for(const a of[44,48,52])M.g(a+ge*1.6,59.4,a+4+ge*1.6,61,1.7,.6,kr);zotte([[33+ge*1.6,48,3],[25+ge*1.6,43,.6]],m2);
+  for(const a of[0,3])M.ln(35+ge*1.4,49+a,40+ge*1.4,47+a,le[4],1.6);
+  // grünes Tuch des Kreises über der Hüfte, zerrissen
+  M.ruck(X*.4,Y*.5);M.v([[23,15],[48,16],[53,26],[53,40],[49,33],[46,46+w],[41,34],[36,44],[33,33],[26,42],[25,31],[17,36-w],[20,23]],gr,(x,y)=>(x+(y>>2))%6===0?-.16:0);M.kette([[23,17,1.8],[36,20,2],[49,17,1.8]],wu,GB_RINDE);M.k(38,20,3.2,3.2,wu);M.k(38,20,1.5,1.5,si,null,0);for(const[a,b]of[[27,24],[34,28],[44,26]])M.ln(a,b,a+1,b+8,gr[1]);
+  // Mähne: silberne Büschel vom Scheitel bis zum Kreuz
+  M.ruck(X,Y);
+  for(const[a,b,c,d,n]of[[50,-42,27,-52,6.4],[42,-37,16,-39,7.4],[36,-29,8,-25,8],[31,-19,6,-9,8],[28,-9,8,5,7.4],[29,1,13,17,6]])M.kette([[a+5,b+3,n],[a*.6+c*.4,b*.72+d*.28-1,n*.86],[a*.22+c*.78,b*.3+d*.7,n*.5],[c-w,d+w,.6]],n>7.6?m2:mä,t,1);
+  for(const[a,b,c,d]of[[46,-40,31,-44],[38,-32,20,-30],[33,-22,15,-14],[30,-10,17,3]])M.kette([[a,b,3],[(a+c)/2,(b+d)/2-1,2.4],[c-w,d+w,.5]],be,null,0);
+  // Kopf
+  const kx=st?3:0,ky=st?4:ca?-2:0;M.ruck(X+kx,Y+ky);
+  M.v([[62,-46],[71,-45],[72,-63]],f);
+  M.kette([[50,-26,13],[58,-36,10.6]],r,t,0);
+  for(const l of[[[50,-34,7],[46,-20,6],[43,-6,.8]],[[56,-28,7],[55,-14,5.6],[54,0,.8]],[[63,-28,5],[64,-17,4],[63,-7,.6]]])zotte(l,mä);
+  M.k(63,-38,10.4,9.6,r,t);
+  if(ca){// heult den Mond an
+    M.v([[66,-36],[78,-47],[84,-58],[72,-52]],'#5a1426');M.kette([[66,-32,5],[76,-38,3.4],[83,-45,1.8]],r,t);M.g(72,-41,80,-48,1.8,1,'#e07088');M.kette([[66,-44,7],[74,-54,4.8],[80,-63,3]],r,t);M.k(81,-65,2.6,2.2,'#0c0a18',null,0);for(const[a,b]of[[77,-51],[80,-56],[76,-41],[80,-45]])M.p(a,b,'#fffaf0',2,3)}
+  else{const mu=st?6:1.4;M.v([[68,-33],[88,-33],[86,-29+mu],[70,-29+mu]],'#5a1426');if(st)M.g(72,-28+mu*.6,84,-27+mu*.6,2,1.2,'#e07088');
+    M.kette([[64,-31,5],[75,-28+mu,3.6],[85,-28.6+mu,2]],r,t);M.kette([[64,-39,7],[76,-37.4,5.4],[87,-36,3.6]],r,t);M.kette([[68,-42,2],[84,-39.4,1.4]],be,null,0);
+    for(const a of[74,79,85])M.v([[a-1.6,-33],[a+1.6,-33],[a+.4,-28]],'#fffaf0');for(const a of[77,82])M.v([[a-1.3,-28+mu],[a+1.3,-28+mu],[a,-32.4+mu]],'#fffaf0');
+    M.k(90,-38,2.8,2.4,'#0c0a18',null,0);M.p(89,-40,'#8a90b8',2,1);for(const a of[79,82])M.ln(a,-41,a+2,-38.6,r[1])}
+  // Auge, Braue, zwei Narben
+  if(zu)M.ln(66,-42,72,-40.6,'#0c0a18',1.6);else{M.k(69,-42,3.8,2.7,'#0c0a18',null,0);M.k(69.4,-42,2.7,1.8,au,null,0);M.p(70,-43,'#2a0c04',1,3);M.p(68,-43,'#ffffff')}
+  M.v([[61,-48],[75,-43.6],[74,-41.8],[62,-45]],mä);M.ln(64,-50,68,-45,'#f0c8c8');M.ln(70,-39,73,-34,'#f0c8c8');
+  // Ohr mit Kerbe
+  M.v([[52,-44],[62,-47],[53,-68],[51,-60],[53,-57]],r,t);M.v([[55,-47],[60,-48],[54.6,-61]],'#8a5a70');
+  zotte([[56,-42,3.6],[51,-49,2.4],[49,-56,.6]],mä);
+  // Wurzelkranz um den Hals, mit Blättern und einem Mondstein
+  M.ruck(X,Y);M.kette([[41,-23,2],[47,-13,2.2],[57,-8,2.2],[67,-12,2],[71,-21,1.6]],wu,GB_RINDE);M.kette([[43,-19,1.2],[52,-12,1.3],[62,-11,1.2],[69,-17,1]],gbRamp('#b08850','#2a180e','#ffe0a8'));
+  for(const[a,b,d]of[[44,-16,-1],[50,-9,-1],[64,-8,1],[69,-14,1]]){M.v([[a,b],[a+d*5,b+1],[a+d*3,b+6]],gr);M.ln(a,b,a+d*3,b+4,gr[5])}
+  M.k(57,-6,3.6,3.8,gbMix(bl,'#0a0c24',.4),null,0);M.k(57,-6,2.6,2.8,'#c8e0ff',null,0);M.p(56,-8,'#ffffff',2,2);
+  // Sein Zeichen im hellen Brustfell: eine Pfote
+  for(const[a,b,c,d]of[[51,6,3.2,2.6],[46.4,2,1.4,1.9],[49.6,-1,1.4,2],[53.4,-.8,1.4,2],[56,2.6,1.3,1.8]]){if(ca||st)M.k(a,b,c+1,d+1,bl,null,0);M.k(a,b,c,d,'#26356c',null,0)}
+  // zugewandter Arm
+  if(st){M.kette([[36,-14,12],[54,0,8.6],[74,6,7]],nah,t);zotte([[50,2,4],[43,14,.8]],m2);pranke(80,7,.1,nah,1.2)}
+  else if(ca){M.kette([[34,-14,12],[20,-2,8.4],[12,-20,7]],nah,t);zotte([[20,1,4],[12,9,.8]],m2);pranke(11,-26,-1.7,nah,1.15)}
+  else{M.kette([[35,-14,12],[29,8,8.6],[42,20,7]],nah,t);zotte([[27,8,4.4],[17,15,.8]],m2);pranke(47,24,.6,nah,1.15)}
+  // Armschiene aus Leder und blasse Mondzeichen auf der Schulter
+  const[ax,ay,bx,by]=st?[60,1.6,69,4.4]:ca?[17,-7,13.6,-15]:[31.5,10,38.5,16.6];const n=Math.hypot(bx-ax,by-ay),u=(bx-ax)/n,v=(by-ay)/n;M.v([[ax+v*8.6,ay-u*8.6],[bx+v*7.8,by-u*7.8],[bx-v*7.8,by+u*7.8],[ax-v*8.6,ay+u*8.6]],le);for(const k of[.1,.5,.9]){const a=ax+(bx-ax)*k,b=ay+(by-ay)*k;M.ln(a+v*7,b-u*7,a-v*7,b+u*7,gr[4])}
+  for(const[a,b,c,d]of[[27,-19,35,-23],[27,-14,38,-18],[29,-9,38,-12]])M.ln(a,b,c,d,ca||st?'#ffffff':'#a8ccff',1.4);
+  // Mondlicht um ihn herum
+  M.ruck();for(const[a,b,c]of[[-24,-20,1.6],[4,-52,1.3],[104,20,1.5],[110,-34,1.2],[-10,48,1.3],[80,-74,1.2]]){M.k(a,b-(sw?2:0),c+1,c+1,'#3a4a90',null,0);M.k(a,b-(sw?2:0),c,c,'#d8e8ff',null,0)}
+  return M.aus(L)};
+
+Object.assign(LK,Object.fromEntries(['vharn','odrun','aelis','linnar','marun','ilvar','vesper','ysmera','rhovan'].map(k=>[k,{mon:k,dog:1,body:'#888888',dark:'#444444'}])),{ilvarkette:{mon:'ilvar',dog:1,body:'#888888',dark:'#444444',kette:1}});
