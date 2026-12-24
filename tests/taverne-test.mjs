@@ -107,12 +107,12 @@ async function lauf(f) {
   await ev(page, KAP(3)); await ev(page, 'S.flags.auSkip=1;S.gold=2000;S.flags.kloster=1;__R.texts.clear();0');
   if (f.teil === 'leute') {
   // Hinein durch die Haustür in Aurenhall und wieder hinaus
-  await ev(page, "S.map='stadt';S.flags.stadt=1;placePlayer(3,5);S.dir=0;0"); await sleep(1500);
+  await ev(page, "S.map='stadt';S.flags.stadt=1;placePlayer(22,16);S.dir=0;0"); await sleep(1500);
   await page.keyboard.down('ArrowUp'); await sleep(500); await page.keyboard.up('ArrowUp');
   soll(await bis(page, "S.map==='taverne'&&S.flags.taverne===1&&" + ruhig, 20000) === 'ok', 'Haustür führt nicht in die Taverne');
   await sleep(2500); await shot(page, `${f.name}-taverne`);
   await ev(page, "placePlayer(9,12);0"); await page.keyboard.down('ArrowDown'); await sleep(500); await page.keyboard.up('ArrowDown');
-  soll(await warteAuf(page, "S.map==='stadt'&&S.x===3&&S.y===5&&" + ruhig), 'Ausgang führt nicht vor die Haustür'); await sleep(300); await shot(page, `${f.name}-haus`);
+  soll(await warteAuf(page, "S.map==='stadt'&&S.x===22&&S.y===16&&" + ruhig), 'Ausgang führt nicht vor die Haustür'); await sleep(300); await shot(page, `${f.name}-haus`);
   for (const [ch, siegel] of [[1, true], [2, true], [3, true], [4, false]]) for (const map of ['taverne', 'kloster', 'stadt']) {
     await ev(page, setze(map, ch, siegel)); await sleep(100);
     const p = JSON.parse(await ev(page, PRUEF(map))); if (map !== 'stadt' || siegel) for (const t of p) if (map !== 'stadt' || /tv|taverne/.test(t)) abw.push(`${map} Kapitel ${ch}: ${t}`);

@@ -281,7 +281,7 @@ function kartenZeichen(g,mk,B_,H_,Z_,seen,ziele){
 }
 async function worldMap(){
   if(S.rb||S.tt)return toast('In einer Erinnerung gibt es keine Karte');
-  const vis=new Set([S.map,...(S.vis||[])]),wo=m=>({turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt',taverne:'stadt'}[m]||m),L=wmLinks();
+  const vis=new Set([S.map,...(S.vis||[])]),wo=m=>({turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt',gildenhof:'stadt',taverne:'stadt'}[m]||m),L=wmLinks();
   const known=k=>vis.has(k)||k===wo(S.map),near=k=>!known(k)&&L.some(([a,b])=>(a===k&&known(b))||(b===k&&known(a)));
   // Das Hauptziel steht immer auf der Karte; hüpfen dürfen nur die Fahnen der markierten Ziele
   const h=goalTgt(),N=nebenziele(),FA=[...(h?[{o:wo(h.map),art:'haupt',akt:!N.length||!S.zielOhne}]:[]),...N.map(x=>({o:wo(x.z.map),art:x.art,akt:1}))].filter(z=>WM[z.o]),ziele=new Set(FA.map(z=>z.o));

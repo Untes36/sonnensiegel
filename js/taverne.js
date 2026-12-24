@@ -24,10 +24,10 @@ MAPS.taverne={name:'Zum müden Ritter',bg:'stadt',lv:10,rows:[
   'ÆæææææææææææææææææÆÆ',
   'ÆæææææææææææææææææÆÆ',
   'ÆÆÆÆÆÆÆÆÆæÆÆÆÆÆÆÆÆÆÆ'].map(r=>r.slice(0,20)),
-  exits:[{x:9,y:13,to:'stadt',tx:3,ty:5}]};
+  exits:[{x:9,y:13,to:'stadt',tx:22,ty:16}]};
 ORT_IMMER.add('taverne');
-// Eingang: das rote Haus im Nordwesten von Aurenhall. Vor der Tür war ein Beet, jetzt ist dort der Weg hinein
-{const r=MAPS.stadt.rows;r[4]=r[4].slice(0,3)+'f'+r[4].slice(4);MAPS.stadt.exits.push({x:3,y:4,to:'taverne',tx:9,ty:12})}
+// Eingang: das Haus im Südosten von Aurenhall. Die Tür rückt ein Feld nach links, davor rechts steht weiter die Apothekerin
+{const r=MAPS.stadt.rows;r[14]=r[14].slice(0,22)+'DH'+r[14].slice(24);MAPS.stadt.exits.push({x:22,y:15,to:'taverne',tx:9,ty:12})}
 SVC_ID.tvschild='g';SVC_ID.tvwirtin='g';
 
 /* ---------- Böden und Wände ---------- */
@@ -295,7 +295,7 @@ async function tvWim(){
 
 /* ---------- Figuren und Dinge ---------- */
 {const alt=ents;ents=function(){const a=alt();if(!S||S.tt||S.rb)return a;
-  if(S.map==='stadt')a.push({id:'tvschild',x:4,y:3,prop:'tvschild',talk:()=>Nar('Taverne „Zum müden Ritter“. Drinnen lacht jemand.')});
+  if(S.map==='stadt')a.push({id:'tvschild',x:21,y:14,prop:'tvschild',talk:()=>Nar('Taverne „Zum müden Ritter“. Drinnen lacht jemand.')});
   if(S.map!=='taverne')return a;
   const nar=t=>()=>Nar(t),breit=(id,x,y,b,o)=>{a.push({id,x,y,b,...o});for(let i=1;i<b;i++)a.push({id:id+'_'+i,x:x+i,y,spot:1,talk:o.talk})};
   const theke=nar('Zinnkrüge und eine Schale Brot. Die Theke ist blank poliert.');

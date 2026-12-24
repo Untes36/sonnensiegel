@@ -59,6 +59,9 @@ const F = [
   // Rhovan am Hain; rw…: die Jäger seines Rudels, sie sollen schwerer sein als der stärkste Überfall der Schattenreiter (reiter-drei)
   { k: 'wrhovan', map: 'wald', ch: 3, lv: 13, g: C3 }, { k: 'rwblut', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'rwbleich', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'rwkette', map: 'feld', ch: 3, lv: 13, g: C3 },
   { k: 'reiter-drei', map: 'feld', ch: 3, lv: 13, g: C3, en: ['schattenreiter', 'schattenreiter', 'schattenreiter'] },
+  // Silbergilde: jede Gruppe soll schwerer sein als gleich viele Schattenreiter (reiter-zwei, reiter-drei)
+  { k: 'reiter-zwei', map: 'feld', ch: 2, lv: 9, g: A, en: ['schattenreiter', 'schattenreiter'] }, { k: 'silber-zwei', map: 'feld', ch: 2, lv: 9, g: A, en: ['silberjaeger', 'silberjaegerin'] }, { k: 'silber-zwei-alt', map: 'feld', ch: 2, lv: 9, g: A, en: ['silberjaeger', 'silberveteran'] },
+  { k: 'silber-drei', map: 'feld', ch: 3, lv: 13, g: C3, en: ['silberjaeger', 'silberjaegerin', 'silberveteran'] }, { k: 'silbermeisterin', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'silbermeisterin-k2', map: 'feld', ch: 2, lv: 10, g: A, en: ['silbermeisterin'] },
   ...['vesper', 'ilvar', 'linnar', 'marun', 'vharn', 'aelis', 'odrun', 'ysmera', 'rhovan'].map(id => ({ k: 'ruf-' + id, map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['aurelian'], ruf: id })),
   // Gruppen und normale Kämpfe
   { k: 'w-feld', map: 'feld', ch: 1, lv: 2, g: A, enc: 1 }, { k: 'w-wacht', map: 'wacht', ch: 1, lv: 3, g: A, enc: 1 }, { k: 'w-kessel', map: 'kessel', ch: 2, lv: 6, g: A, enc: 1 },
