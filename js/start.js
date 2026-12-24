@@ -126,7 +126,7 @@ function drawWalk(){
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];
     // Figuren drehen sich zu Kael, wenn er nah ist
     const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog&&!e.geh;
-    const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,schritt=e.geh?[1,0,2,0][Math.floor(now/110)%4]:0;
+    const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,schritt=e.geh&&!e.geh.steh?[1,0,2,0][Math.floor(now/110)%4]:0;
     const ph=(e.x*131+e.y*71)%3000;
     const al=e.alpha==null?1:e.alpha;
     if(al>.5)gshadow(sx,sy);

@@ -87,7 +87,7 @@ const NX_LERN=[['panzerriss',1],['blutmahl',3],['knochenbrecher',5],['waechterfe
 {const alt=wolfsKuenste;wolfsKuenste=m=>m.id==='wolf'?NX_LERN.filter(([,l])=>m.lv>=l).map(([k])=>k).concat('vierpfoten'):alt(m)}
 {const alt=skillsOf;skillsOf=function(m){const ks=alt(m);if(m&&m.id==='wolf'&&!m.wolfG&&S&&S.flags&&S.flags.noxWerwolf)ks.push('werwolfgestalt');return ks}}
 const NX_BLUT=.6,NX_BLUT_MAX=.35,NX_TAUMEL=.35;
-const nxHieb=(u,t,m,durch)=>{let d=u.st.atk*m*rnd(.92,1.08)-t.st.def*durch;if(t.guard)d*=.6;if(u.sts&&u.sts.blind&&Math.random()<.5)return 0;return Math.max(1,Math.round(d*bufM(u,t)))};
+const nxHieb=(u,t,m,durch)=>{let d=u.st.atk*m*rnd(.92,1.08)-t.st.def*durch;if(t.guard)d*=.6;if(u.sts&&u.sts.blind&&Math.random()<.5)return 0;return Math.max(1,Math.round(d*bufM(u,t)*rsKraft(u)))};
 function nxMensch(u){delete u.wolfG;if(u.wolfVor){Object.assign(u.st,u.wolfVor);delete u.wolfVor}}
 Object.assign(NW_PSK,{
   // Verwandlung: Der Mond geht auf, hinter Nox richtet sich ein riesiger Schatten auf und fährt in ihn hinein

@@ -41,7 +41,7 @@ async function lauf(name, sicht, opt) {
   soll(!fehler.length, `${name}: ${anz} Ansichten auf ${karten.length} Karten ohne Fehler`);
   soll(await ev('lsSpeicher.size<=5&&liBilder.size<=261'), `${name}: der Bildspeicher bleibt klein`);
   if (opt.licht !== 0) {
-    soll(await ev("[...new Set(Object.values(MAPS).map(m=>m.bg))].every(k=>LI_KAMPF[k])") && await ev("Object.keys(MAPS).every(k=>LI_ORT[k]||LI_ORT[k.replace('tt_','')])"), `${name}: jeder Ort und jedes Kampfbild hat eigenes Licht`);
+    soll(await ev("[...new Set(Object.values(MAPS).map(m=>m.bg))].every(k=>LI_KAMPF[k])") && await ev("Object.keys(MAPS).every(k=>LI_ORT[k]||LI_ORT[k.replace(/^(tt|gs)_/,'')])"), `${name}: jeder Ort und jedes Kampfbild hat eigenes Licht`);
     await ev("S.map='bucht';S.clk=20;placePlayer(17,12);0"); await vor(200); soll(await ev("!WX.p.some(p=>p.t==='r')"), `${name}: Möwenbucht tagsüber ohne Regen`);
     await ev('S.clk=300;0'); await vor(200); soll(await ev("OPT.wx===0||WX.p.some(p=>p.t==='r')"), `${name}: nachts regnet es dort`);
     await ev('OPT.licht=0;0'); await ev('S.clk=20;0'); await vor(200); soll(await ev("OPT.wx===0||WX.p.some(p=>p.t==='r')"), `${name}: bei einfachem Licht regnet es wie früher`); await ev(`OPT.licht=${PC ? 2 : 1};0`);
