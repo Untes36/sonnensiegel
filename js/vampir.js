@@ -1,6 +1,6 @@
 // Sunseal · Vampirgestalt: die Vampirfürstin, ihr nächtliches Angebot, halbe LP am Tag und mehr in der Nacht,
-// dazu Aussehen, Blutkünste und Ultimate „Karmesinnacht“ für Kael und Kaela
-// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach kapitel.js, vor start.js).
+// dazu Blutkünste und Ultimate „Karmesinnacht“ für Kael und Kaela
+// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach vampirbild.js, vor start.js).
 // Gegenstück zur Wolfsgestalt (nachtwesen.js, wolfsgestalt.js). Man trägt immer nur eines: f.halbwolf oder f.vampir.
 
 /* ---------- Der Preis: LP nach Tageszeit ---------- */
@@ -28,43 +28,8 @@ NF.vampirfuerstin={f:'offen',auge:'schmal',iris:'#e01838',lippe:'#a00c2c',kette:
 NF_EXTRA.vampirfuerstin=NF_EXTRA.vampir;A_EXTRA.vampirfuerstin=A_EXTRA.vampir;nfAnmelden('vampirfuerstin');
 PORT['Vampirfürstin']='vampirfuerstin';
 
-// Fledermausflügel: Wurzel, Handgelenk und drei Fingerspitzen; die Haut dazwischen ist ausgebogt
-const VP_HAUT=heRamp('#7a0c28','#12040c','#ff8a90'),VP_HAUT2=heRamp('#4a0a1e','#0a0308','#c85a68'),VP_KNOCHEN=heRamp('#2a101c','#08020a','#a8606c');
-function vpFluegel(M,w,h,P,ra){
-  const bogen=(a,b)=>[(a[0]+b[0])/2+(w[0]-(a[0]+b[0])/2)*.3,(a[1]+b[1])/2+(w[1]-(a[1]+b[1])/2)*.3];
-  const U=[w,h];P.forEach((p,i)=>{U.push(p);U.push(bogen(p,P[i+1]||w))});
-  M.v(U,ra,{h:.6,vy:.3,vx:.1});
-  for(const p of P)M.s([[h[0],h[1],.8],[(h[0]+p[0])/2,(h[1]+p[1])/2-.6,.6],[p[0],p[1],.5]],VP_KNOCHEN,{h:.56});
-  M.s([[w[0],w[1],1.3],[(w[0]+h[0])/2,(w[1]+h[1])/2,1.1],[h[0],h[1],1]],VP_KNOCHEN,{rand:1,h:.6});M.p(h[0],h[1]-1.6,'#e8d8d0',1,2);
-}
-function vpFluegelpaar(M,pose,fl){
-  const d=[0,1.6,3,1.6][fl%4];
-  if(pose==='hurt'||pose==='kneel'||pose==='ko'){// angelegt
-    vpFluegel(M,[15,15],[20,8],[[25,14],[25,22],[21,28]],VP_HAUT);return}
-  if(pose==='run'||pose==='strike'){// nach hinten gerissen
-    vpFluegel(M,[14,14],[20,3+d],[[34,-2+d],[36,5+d],[31,11]],VP_HAUT2);vpFluegel(M,[15,15],[23,8+d],[[38,8+d*1.5],[37,16+d],[29,21]],VP_HAUT);return}
-  const hoch=pose==='cast'||pose==='victory'?5:0;
-  vpFluegel(M,[10,14],[3,3-hoch+d],[[-8,-2-hoch+d*1.6],[-9,7-hoch+d],[-4,15]],VP_HAUT2);
-  vpFluegel(M,[15,15],[23,2-hoch+d],[[34,-4-hoch+d*1.6],[37,6-hoch+d],[31,16],],VP_HAUT);
-}
-{const alt=hdMake;hdMake=function(o){
-  const P=alt(o);if(!o.vampX||o.mon||o.wolf||o.child)return P;
-  const[ux,uy]=P.ho||[0,0],pose=o.pose||'idle',L=[],M=heBlatt(L,ux,uy);
-  vpFluegelpaar(M,pose,o.vampX.fl||0);M.leeren();
-  M.v([[13.6,16],[14.6,9],[20.6,4.4],[21.6,13],[19,17]],heRamp('#a00c28','#12040a'),{h:.58});M.leeren();P.unshift(...L);
-  for(const p of P)if(p[4]==='IRI')p[4]='#ff2440';else if(p[4]==='#9ae8ee')p[4]='#ffb0bc';
-  P.push([7+ux,12+uy,1,1,'#ffffff']);return P}}
-// In der Gestalt führen beide eine Waffe aus Blut: Kael eine Klinge, Kaela eine Sense
-const VP_KLINGE={t:'klinge',L:17,th:3,c:'#d01434',g:'#2a0a16',gs:'wide',grip:'#1a080e',fx:'#ff3a50',glow:'#ff3a50'},
-  VP_SENSE={t:'sense',c:'#d01434',bis:'#6a0418',edge:'#ffa0ac',l:24,b:6.8,h:5,f:10,s:'#1c0a14',g:SE_NACHT,rune:'#ff6a7a',gem:'#ff3a50',m:'mond',mond:'#ff8090',dorn:0,fx:'#ff3a50',glow:'#ff3a50'};
 {const alt=lookOf;lookOf=function(m){const l=alt(m);if(!m||m.id!=='kael'||!m.vampG)return l;
   return{...l,hair:S&&S.fem?KA_NACHT:'#e6e2ee',skin:'#e8dae4',cape:'#1c0a16',scarf:null,a:{...l.a,cape:'#1c0a16'},w:S&&S.fem?VP_SENSE:VP_KLINGE,vampX:{fl:Math.floor(now/190)%4}}}}
-// Porträt (anime.js ruft das für jede Figur mit vampX auf)
-function aVampir(F,o){
-  F.q=aHaarAus(o.hair);if(F.fem||F.id==='kaela'){F.q.grund=[[0,'#3a0212'],[.5,'#54061a'],[1,'#6a0c22']];F.q.kappe=[[0,'#5a0618'],[.35,'#86102a'],[.7,'#6a0a1e'],[1,'#4a0416']];F.q.faden='#6a0a1e';F.brauf='#4a0818';F.ink='#2a0610'}else F.brauf='#7c7486';
-  F.haut=aMix(o.skin,'#ffffff',.25);F.auge=aAugeAus('#e8142c');F.lippe='#a81030';
-  F.X={...F.X,hinten:A_EXTRA.vampir.hinten,mund:(M,talk)=>{M.x.save();M.x.translate(0,F.mann?9:0);A_EXTRA.vampir.mund(M,talk);M.x.restore()}};
-}
 
 /* ---------- Bausteine für die Bilder ---------- */
 const VP_ROT='#ff3a50',VP_DUNKEL='#a00c28',VP_HELL='#ffd0d8';

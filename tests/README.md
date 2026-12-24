@@ -131,7 +131,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 ## Vampirgestalt
 
-`node vampir-test.mjs` (etwa eine Minute) prüft das Angebot der Vampirfürstin (js/vampir.js), Ablehnen, den Wechsel vom Wolfsblut und zurück, die LP am Tag und in der Nacht, Verwandlung, alle Blutkünste, die Ultimate „Karmesinnacht“, Auto-Kampf und einen alten Spielstand, mit Kael und Kaela auf Deutsch und mit Kaela auf Englisch in Handygröße.
+`node vampir-test.mjs` (etwa eine Minute) prüft das Angebot der Vampirfürstin (js/vampir.js, Aussehen in js/vampirbild.js), Ablehnen, den Wechsel vom Wolfsblut und zurück, die LP am Tag und in der Nacht, Verwandlung, alle Blutkünste, die Ultimate „Karmesinnacht“, Auto-Kampf und einen alten Spielstand, mit Kael und Kaela auf Deutsch und mit Kaela auf Englisch in Handygröße.
 
 ## Nox als Werwolf
 
