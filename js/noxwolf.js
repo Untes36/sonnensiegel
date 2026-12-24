@@ -67,7 +67,7 @@ function nxWerwolf(o,P,pose,fr,sw){
     if(ar.blatt){const l=heRamp('#4a8a3a');for(const e of[-2,1,4])M.s([[sx+e,sy-3.4,1],[sx+e+1.4,sy-6,.5]],l,{rand:1,h:.62})}if(ar.mond)M.p(sx+1,sy-1,ac[1],1,2);if(ar.k)for(const e of[-1,2])M.s([[sx+e,sy-3.4,1.1],[sx+e+1.4,sy-7,.5]],tr,{rand:1})}
   M.leeren();return P}
 // Der Werwolf ist groß: Im Kampf steht er einen Schritt vor der Reihe, damit er niemanden verdeckt
-{const alt=pPos;pPos=function(i){const p=alt(i),m=B.pa[i];if(m&&m.id==='wolf'&&m.wolfVor)p[0]-=24;return p}}
+{const alt=pPos;pPos=function(i){const p=alt(i),m=B.pa[i];if(m&&m.id==='wolf'&&m.wolfVor)p[0]-=42;return p}}
 {const alt=HELD.wolf;HELD.wolf=function(o,A,P,pose,fr,sw){return o.werwolf?nxWerwolf(o,P,pose,fr,sw):alt(o,A,P,pose,fr,sw)}}
 {const alt=lookOf;lookOf=function(m){const l=alt(m);return m&&m.id==='wolf'&&m.wolfG?{...l,werwolf:1}:l}}
 
