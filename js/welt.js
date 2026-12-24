@@ -7,9 +7,16 @@ function wrSave(k){if(!S)return false;try{S.at=Date.now();
   // Während einer Rückblende wird der Ort am Lagerfeuer gespeichert, nicht der Hof der Erinnerung
   const o=S.rb&&S.rbRet?{...S,map:S.rbRet.map,x:S.rbRet.x,y:S.rbRet.y,dir:S.rbRet.dir,rb:0,rbF:null,rbRet:null}:S;
   localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}
-function rdSave(k){try{const s=localStorage.getItem(k);const st=s?JSON.parse(s):null;return st&&st.party?st:null}catch(e){return null}}
-function save(){try{achCheck()}catch(e){}try{if(typeof tbCheck==='function')tbCheck()}catch(e){}return wrSave(SAVEKEY)}
-function saveSlot(i){const ok=wrSave(SVK(i));save();return ok}
+// Aus welchen Speicherplätzen der laufende Durchgang stammt oder in welche er gespeichert wurde
+const SVPLATZ=new WeakMap();
+function svMerk(st,k){let q=SVPLATZ.get(st);if(!q)SVPLATZ.set(st,q=new Set());q.add(k)}
+// Neue Schwierigkeit sofort in diese Plätze eintragen, sonst gilt nach dem Laden wieder die alte.
+// Nur dieser eine Wert ändert sich: Ort, Fortschritt und Zeitpunkt bleiben, wie sie gespeichert wurden.
+function setDiff(v){S.diff=v;if(S.auR)S.auR.diff=v;
+  for(const k of SVPLATZ.get(S)||[])try{const st=JSON.parse(localStorage.getItem(k));if(!st||!st.party)continue;st.diff=v;if(st.auR)st.auR.diff=v;localStorage.setItem(k,JSON.stringify(st))}catch(e){}}
+function rdSave(k){try{const s=localStorage.getItem(k);const st=s?JSON.parse(s):null;if(!st||!st.party)return null;svMerk(st,k);return st}catch(e){return null}}
+function save(){try{achCheck()}catch(e){}try{if(typeof tbCheck==='function')tbCheck()}catch(e){}const ok=wrSave(SAVEKEY);if(ok)svMerk(S,SAVEKEY);return ok}
+function saveSlot(i){const ok=wrSave(SVK(i));if(ok)svMerk(S,SVK(i));save();return ok}
 function allSaves(){const a=[];for(let i=0;i<=NSLOT;i++){const st=rdSave(SVK(i));if(st)a.push({i,st})}return a}
 function loadSave(){let b=null;for(const x of allSaves())if(!b||(x.st.at||0)>(b.st.at||0))b=x;return b?b.st:null}
 function fmtPT(ms){const m=Math.floor((ms||0)/60000);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' h'}

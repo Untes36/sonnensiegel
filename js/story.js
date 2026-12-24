@@ -2138,7 +2138,7 @@ async function optMenu(){
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):Math.min(OPT[k],L[k].length-1);
   const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Vollbild',dis:!document.fullscreenEnabled},{l:'Fertig'}]);
   while(true){
-  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')S.diff=v;else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='fsm'||k==='licht'||k==='tast'){PC.grenze=9;LI.stufe=2;LI.avg=16;fitFS()};if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
+  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')setDiff(v);else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='sfx')sfx('ok');if(k==='fsm'||k==='licht'||k==='tast'){PC.grenze=9;LI.stufe=2;LI.avg=16;fitFS()};if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
   if(r===keys.length){await exportSave();continue}
   if(r===keys.length+1){await importSave();continue}
   if(r===keys.length+2){toggleFS();continue}
