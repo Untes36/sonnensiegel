@@ -269,11 +269,11 @@ Object.assign(I18N_D,{'alle':'everyone','Unterbrochen!':'Interrupted!','Abgewehr
   'Genug Schaden füllt den Balken unter dem Gegner und bricht den Angriff ab. Seine Schwäche zählt mehr, Schlaf wirkt sofort.':'Enough damage fills the bar below the enemy and breaks the attack. Its weakness counts for more, and sleep works at once.'});
 
 /* ---------- Angekündigte Angriffe ---------- */
-const PLAN_ERST=2,PLAN_PAUSE=3;// frühestens ab dieser Runde, danach so viele Runden Pause
+const PLAN_ERST=2;// frühestens ab dieser Runde
 const PLAN_CH=[.16,.4],KOENNEN_CH=[.38,.5];// Chance je Zug: [normal, Boss]
-const ALP_CH=1.3,ALP_PAUSE=2;// Alptraum: Chancen mal diesem Wert und kürzere Pause
+const GRAD_CH=[1,1,1.3,1.5],GRAD_PAUSE=[3,3,2,2];// je Schwierigkeit: Chancen mal diesem Wert, Pause bis zum nächsten starken Angriff
 const PLAN_ABWEHR=.55;// wer abwehrt, erleidet zusätzlich zur normalen Abwehr nur diesen Anteil
-const PLAN_BALKEN=[.95,1.4,1.7,1.9],PLAN_HP=.45;// Balken je Schwierigkeit: so viel wie eine Runde normaler Angriffe der Gruppe, höchstens dieser Anteil der LP
+const PLAN_BALKEN=[1.4,1.7,1.9,2.1],PLAN_HP=.45;// Balken je Schwierigkeit: so viel wie eine Runde normaler Angriffe der Gruppe, höchstens dieser Anteil der LP
 // Unter dem Siegel sieht Kael nur den Dämon, sonst das, was wirklich geschieht
 const fName=(e,f)=>(f.w&&!(S.seal&&!unveil()&&!trueF(e.d))?f.w:f.n)[0];
 const planZiel=p=>p.f.a==='alle'?'alle':p.t.n;
@@ -281,7 +281,7 @@ function planStart(e,f,t){
   const kraft=alivePa().reduce((a,m)=>a+Math.max(1,m.st.atk-e.st.def*.5),0);
   e.plan={f,t,r:B.runde,d:0,max:Math.max(1,Math.round(Math.min(e.mhp*PLAN_HP,kraft*PLAN_BALKEN[S.diff??1])))};
 }
-function planWeg(e){if(e.plan){e.plan=null;e.planAb=B.runde+(alptraum()?ALP_PAUSE:PLAN_PAUSE);updPanel()}}
+function planWeg(e){if(e.plan){e.plan=null;e.planAb=B.runde+GRAD_PAUSE[S.diff??1];updPanel()}}
 function planBruch(e){
   planWeg(e);e.taumel=1;const[x,y]=eC(e);
   fx(x,y-e.s*12-6,'Unterbrochen!','#9ad0ff',0);fxShards(x,y);shake(5,260);sfx('ok');
@@ -422,10 +422,10 @@ async function enemyTurn(e){
   if(e.plan&&B.runde>e.plan.r){const{f,t}=e.plan;planWeg(e);return fMach(e,f,t.hp>0&&B.pa.includes(t)?t:pick(al))}
   const L=(FAEH[e.id]||[]).filter(f=>fKann(e,f)),gross=L.filter(f=>f.gross),klein=L.filter(f=>!f.gross);
   // Höchstens ein Gegner holt gleichzeitig aus. Bosse zeigen ihren starken Angriff spätestens in Runde 3.
-  if(gross.length&&B.runde>=PLAN_ERST&&B.runde>=(e.planAb||0)&&!B.en.some(q=>q.plan&&q.hp>0)&&(Math.random()<PLAN_CH[boss]*(alptraum()?ALP_CH:1)||boss&&!e.planAb&&B.runde>PLAN_ERST)){
+  if(gross.length&&B.runde>=PLAN_ERST&&B.runde>=(e.planAb||0)&&!B.en.some(q=>q.plan&&q.hp>0)&&(Math.random()<PLAN_CH[boss]*GRAD_CH[S.diff??1]||boss&&!e.planAb&&B.runde>PLAN_ERST)){
     const f=fWahl(gross),t=pick(al);planStart(e,f,t);sfx('blip');const[x,y]=eC(e);fxCircle(x,eF(e)[1],'#ff5a4a',900);updPanel();
     await bmsg(eName(e)+' '+(f.v?f.v[0]:f.a==='hieb'?'holt weit aus.':'sammelt Kraft.'),1300);return planTipp();
   }
-  if(klein.length&&Math.random()<KOENNEN_CH[boss]*(alptraum()?ALP_CH:1)){const f=fWahl(klein);return fMach(e,f,fZiel(f))}
+  if(klein.length&&Math.random()<KOENNEN_CH[boss]*GRAD_CH[S.diff??1]){const f=fWahl(klein);return fMach(e,f,fZiel(f))}
   return angriffE(e,pick(al));
 }

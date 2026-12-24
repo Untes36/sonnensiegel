@@ -48,7 +48,7 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 ## Balance auf allen Schwierigkeiten
 
-`node balance-test.mjs` (auf vier Kernen etwa 2 Minuten je Schwierigkeit, mit `--n=16` rund eine) kämpft alle Bosse, Gebiete und besonderen Kämpfe viele Male durch, im echten Spielcode ohne Bilder und Wartezeiten. Die Tabelle zeigt je Schwierigkeit Siege, Runden, übrige LP und Gefallene, einmal mit dem Auto-Knopf und einmal klug gespielt (Techniken, Heilung, Abwehr), dazu drei Stufen zu niedrig und vier Stufen darüber.
+`node balance-test.mjs` (auf vier Kernen etwa 2 Minuten je Schwierigkeit, mit `--n=16` rund eine) kämpft alle Bosse, Gebiete und besonderen Kämpfe viele Male durch, im echten Spielcode ohne Bilder und Wartezeiten. Die Tabelle zeigt je Schwierigkeit Siege, Runden, übrige LP und Gefallene, einmal mit dem Auto-Knopf und einmal klug gespielt (Techniken, Heilung, Abwehr), dazu drei Stufen zu niedrig und vier Stufen darüber. Mit `--gestalt` verwandeln sich Kael und Nox gleich in Runde 1, mit `--ng=1` läuft alles als Neues Spiel+. Die ganze Liste auf einmal kann den Arbeitsspeicher sprengen („Target crashed“), dann mit `--nur=` in Teilen messen.
 
 - `--n=100` mehr Kämpfe je Zeile (Standard 30)
 - `--grad=2` nur eine Schwierigkeit (0 Leicht, 1 Normal, 2 Schwer, 3 Alptraum)
