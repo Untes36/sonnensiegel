@@ -38,8 +38,8 @@ const bild = p => p.page.evaluate(() => { const r = document.getElementById('scr
 async function pc() {
   const p = await auf('PC', { viewport: { width: 1920, height: 950 } }, { licht: 1, fsm: 0 }), { ev, vor, druck } = p;
   let b = await bild(p);
-  soll(b.h >= 918 && Math.abs(b.w / b.h - 4 / 3) < .01 && !b.pad && !b.kopf, `PC: Bild ${b.w.toFixed(0)}x${b.h.toFixed(0)} füllt die Höhe, keine Handytasten`);
-  soll(await ev('OPT.licht===2&&OPT.fsm===1&&PC.k===4&&cv.width===1280'), 'PC: alte Einstellungen werden einmal auf „Sehr schön" und „Fenster füllen" gestellt');
+  soll(b.h >= 918 && Math.abs(b.w / b.h - 440 / 240) < .01 && !b.pad && !b.kopf, `PC: Bild ${b.w.toFixed(0)}x${b.h.toFixed(0)} füllt die Höhe im Breitbild, keine Handytasten`);
+  soll(await ev('OPT.licht===2&&OPT.fsm===1&&PC.k===4&&cv.width===1760&&W===440'), 'PC: alte Einstellungen werden einmal auf „Sehr schön" und „Fenster füllen" gestellt');
   soll(b.hinweis && b.text.includes('Menü') && b.text.includes('Alle Tasten'), `PC: Hinweise: ${b.text}`);
   // Schnelltasten: öffnen und mit derselben Taste schließen
   for (const [k, w] of [['i', ''], ['r', 'ausrüsten'], ['t', ''], ['g', 'Kael'], ['n', ''], ['b', ''], ['h', 'Schnelltasten'], ['m', 'Schließen'], ['k', '']]) {
@@ -53,22 +53,38 @@ async function pc() {
   // Zuschneide-Effekt der Ultimates auf der feinen Zeichenfläche, danach Kampf und Tempo
   await ev("busy=true;battle(['bandit','banditin']);0"); for (let i = 0; i < 20; i++) await vor(200);
   soll(await ev("mode==='battle'") && (await bild(p)).text.includes('Tempo'), 'PC: Kampf mit Tempo-Hinweis');
-  await ev("ulSpalt(160,90,.4,20,900,'#ffd060');0"); await vor(400); soll(await ev('(()=>{const n=(x,y)=>{const d=g.getImageData(x,y,1,1).data;return d[0]+d[1]+d[2]>0};return n(1200,40)&&n(1100,600)&&n(60,60)})()'), 'PC: Bildriss füllt das ganze Bild');
+  await ev("ulSpalt(160,90,.4,20,900,'#ffd060');0"); await vor(400); soll(await ev('(()=>{const n=(x,y)=>{const d=g.getImageData(x,y,1,1).data;return d[0]+d[1]+d[2]>0};return n(1720,40)&&n(1500,600)&&n(60,60)})()'), 'PC: Bildriss füllt das ganze Bild');
+  await breit(p);
   await ev("B=null;stack.length=0;UI.innerHTML='';mode='walk';busy=false;fade=0;0"); await vor(100);
   // Bildgröße und Hinweise umstellen, kleines Fenster
-  await ev('OPT.fsm=0;fitFS();0'); b = await bild(p); soll(b.h === 720, `PC: „Ganze Pixel" ergibt ${b.w}x${b.h}`);
+  await ev('OPT.fsm=0;fitFS();0'); b = await bild(p); soll(b.h === 720 && b.w === 1320, `PC: „Ganze Pixel" ergibt ${b.w}x${b.h}`);
   await ev('OPT.fsm=1;OPT.tast=0;fitFS();0'); await vor(300); b = await bild(p); soll(b.h === 950 && !b.hinweis, 'PC: ohne Hinweise nutzt das Bild die ganze Höhe');
-  await ev('OPT.licht=1;OPT.fsm=0;fitFS();0'); await vor(100); soll(await ev('PC.k===1&&cv.width===320'), 'PC: „Schön" mit ganzen Pixeln malt wie früher');
+  await ev('OPT.licht=1;OPT.fsm=0;fitFS();0'); await vor(100); soll(await ev('PC.k===1&&cv.width===440'), 'PC: „Schön" mit ganzen Pixeln malt wie früher');
   await ev('OPT.licht=2;OPT.fsm=1;OPT.tast=1;PC.grenze=9;fitFS();PC.avg=40;0'); await vor(100); soll(await ev('PC.k<=2'), 'PC: bei Ruckeln wird das Bild von selbst einfacher'); await ev('PC.grenze=9;PC.avg=16;fitFS();0');
   await p.page.setViewportSize({ width: 800, height: 600 }); await vor(200); b = await bild(p); soll(b.x >= 0 && b.y >= 0 && b.x + b.w <= 800.5 && b.y + b.h <= 600, 'PC: kleines Fenster passt');
   // Englisch
   await ev("OPT.lang='en';I18N_C.clear();trAll();0"); await vor(300); await druck('h'); const en = await ev("UI.innerText+' '+document.getElementById('tasten').innerText"); soll(!/Taste|Zurück|Weiter|Gruppe|Laufen|Leertaste|Kampf/.test(en) && en.includes('Shortcuts'), 'PC: Englisch ohne deutsche Reste'); await druck('h');
   soll(!p.fehler.length, 'PC: keine Fehler ' + p.fehler.slice(0, 2).join(' | ')); await p.ctx.close();
 }
+// Breitbild: Kampf und Karten füllen das Bild bis zum Rand, die Plätze im Kampf bleiben, Größe ändern mitten im Kampf stört nicht
+const RAND = "(()=>{const n=(x,y)=>{const d=g.getImageData(x*PC.k,y*PC.k,PC.k*4,PC.k*4).data;let m=0;for(let i=0;i<d.length;i+=4)m=Math.max(m,d[i]+d[i+1]+d[i+2]);return m>12};let v=0;for(let y=20;y<170;y+=10)v+=(n(1,y)?1:0)+(n(PC.breit-6,y)?1:0);return v})()";
+async function breit(p) {
+  const { ev, vor } = p;
+  soll(await ev('W===320&&pcRand()===60'), 'Breitbild: im Kampf bleiben die Plätze gleich');
+  const leer = []; for (const bg of await ev('Object.keys(LI_KAMPF)')) { await ev(`S.map='stadt';MAPS.stadt.bg='${bg}';0`); await vor(50); const v = await ev(RAND); if (v < 24) leer.push(bg + ':' + v); }
+  soll(!leer.length, 'Breitbild: alle Kampfhintergründe reichen bis zum Rand ' + leer.join(' '));
+  await p.page.setViewportSize({ width: 1000, height: 780 }); await vor(200); soll(await ev('W===320&&PC.breit===320&&cv.width===320*PC.k&&!!B'), 'Breitbild: schmales Fenster mitten im Kampf');
+  await p.page.setViewportSize({ width: 1920, height: 950 }); await vor(200); soll(await ev('W===320&&PC.breit===440'), 'Breitbild: und zurück');
+  await ev("B=null;stack.length=0;UI.innerHTML='';mode='walk';busy=false;fade=0;0"); await vor(100); soll(await ev('W===440'), 'Breitbild: nach dem Kampf wieder die breite Karte');
+  const eng = await ev("Object.keys(MAPS).filter(k=>MAPS[k].rows[0].length*16<440)"), schlecht_ = [];
+  for (const m of eng) { await ev(`S.map='${m}';placePlayer(MAPS['${m}'].rows[0].length>>1,MAPS['${m}'].rows.length>>1);0`); await vor(60); if (!(await ev("mode==='walk'&&S.map==='" + m + "'"))) schlecht_.push(m); }
+  soll(eng.length > 0 && !schlecht_.length && !p.fehler.length, `Breitbild: ${eng.length} schmale Karten ohne Fehler ${schlecht_.join(' ')}`);
+  await ev("S.map='stadt';placePlayer(12,12);0"); await vor(100);
+}
 async function handy() {
   for (const [name, vp] of [['Handy hoch', { width: 390, height: 844 }], ['Handy quer', { width: 844, height: 390 }]]) {
     const p = await auf(name, { viewport: vp, isMobile: true, hasTouch: true }), b = await bild(p);
-    soll(b.pad && !b.hinweis && await p.ev('!PC.an&&cv.width===320&&!licht2()&&OPT.licht===1&&!document.body.classList.contains("pc")'), `${name}: Tasten da, alles wie vorher (${b.w.toFixed(0)}x${b.h.toFixed(0)})`);
+    soll(b.pad && !b.hinweis && await p.ev('!PC.an&&cv.width===320&&W===320&&!licht2()&&OPT.licht===1&&!document.body.classList.contains("pc")'), `${name}: Tasten da, alles wie vorher (${b.w.toFixed(0)}x${b.h.toFixed(0)})`);
     await p.ev('optMenu();0'); await p.vor(200); soll(!(await p.ev('UI.innerText')).match(/Bildgröße|Tastenhinweise/), `${name}: keine PC-Punkte in den Einstellungen`);
     soll(!p.fehler.length, `${name}: keine Fehler ` + p.fehler.slice(0, 2).join(' | ')); await p.ctx.close();
   }

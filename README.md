@@ -40,6 +40,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/welt.js` | Spielstand, Eingabe, Menüs, Porträts, Welt, Wetter |
 | `js/kampf.js` | Kampf, Kampfanimation, Boss-Auftritte |
 | `js/story.js` | alle Szenen und Kapitel |
+| `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |
 | `js/start.js` | Zeichnen, Zielhilfe und Spielstart |
 
 Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden.
