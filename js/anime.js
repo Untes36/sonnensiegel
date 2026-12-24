@@ -493,6 +493,9 @@ function aNox(M,o,ex,talk,blink){
     if(h.mond||h.geweih||h.k==='drache')for(const s of[-1,1])M.lock([[330+s*22,184],[330+s*50,150],[330+s*46,96]],20,aPelzFarbe(h.mond||h.geweih||'#e8dcb8'),{n:3,pr:t=>1-t*.85});aStein(M,330,206,10,h.glow||'#ffe07a')}
 }
 
+// Tiere zeichnen ihr Porträt ganz selbst; Rhovan steht in rhovanbild.js
+const AN_TIER={wolf:aNox};
+
 /* ---------- Aus dem Aussehen einer Figur wird ihr Porträt ---------- */
 const aHell=c=>{const p=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return(p[0]*.3+p[1]*.59+p[2]*.11)/255};
 // Aus einer Haarfarbe werden sechs Töne; sehr dunkles Haar glänzt bläulich, damit die Strähnen sichtbar bleiben
@@ -518,7 +521,7 @@ const aWolfsohren=(M,c)=>{const q=aPelzFarbe(c);for(const s of[-1,1]){const p=(a
 // Körper, Haar und Hut ändern sich beim Sprechen nicht: Sie liegen fertig in drei Schichten, neu gezeichnet wird nur das Gesicht dazwischen
 const A_SCHICHT=new Map();
 function animeMalen(c,F,o,ex,talk,blink){
-  if(F.id==='wolf'){aNox(animeWerk(c,1),o,ex,talk,blink);return null}
+  if(AN_TIER[F.id]){AN_TIER[F.id](animeWerk(c,1),o,ex,talk,blink);return null}
   const sk=aSchluessel(o,[]);let S=A_SCHICHT.get(sk);if(!S){S=[0,1,2].map(n=>{const b=document.createElement('canvas');b.width=c.width;b.height=c.height;animeTeil(b,F,n);return b});A_SCHICHT.set(sk,S);if(A_SCHICHT.size>12)A_SCHICHT.delete(A_SCHICHT.keys().next().value)}
   return animeTeil(c,F,3,ex,talk,blink,S)}
 // n: 0 alles hinter dem Gesicht, 1 Haar vorn, 2 Schmuck und Hut, 3 das ganze Bild mit Gesicht
@@ -548,11 +551,11 @@ function animeTeil(c,F,n,ex,talk,blink,S){
 /* ---------- Einbau: fertige Bilder merken und in die Porträtfelder setzen ---------- */
 const A_BREITE=448,A_HOEHE=420,A_BILD=new Map();
 // Nur was man im Porträt sieht, gehört in den Schlüssel (Waffe, Beine und Bewegung nicht)
-const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,o.vampX?1:0,...r]);
+const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,o.vampX?1:0,o.rp,...r]);
 function animeBild(o,ex='neutral',talk,blink,schatten){
-  const wolf=o.pid==='wolf'||o.fid==='wolf',key=aSchluessel(o,[ex,talk?1:0,blink?1:0,schatten?1:0]);let c=A_BILD.get(key);
+  const tier=o.pid||o.fid,key=aSchluessel(o,[ex,talk?1:0,blink?1:0,schatten?1:0]);let c=A_BILD.get(key);
   if(c){A_BILD.delete(key);A_BILD.set(key,c);return c}
-  const F=wolf?{id:'wolf'}:aFigur(o);if(!F)return null;
+  const F=AN_TIER[tier]?{id:tier}:aFigur(o);if(!F)return null;
   c=document.createElement('canvas');c.width=A_BREITE;c.height=A_HOEHE;const r=animeMalen(c,F,o,ex,talk?1:0,!!blink);
   if(schatten&&r)c=animeSchatten(c,r,talk,blink,F);
   A_BILD.set(key,c);if(A_BILD.size>36)A_BILD.delete(A_BILD.keys().next().value);return c}
