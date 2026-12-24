@@ -644,7 +644,7 @@ function ents0(){
       f.route&&!f.rf1&&{id:'rf1',x:12,y:6,look:'ritter',foe:['ritter','inquis'],flag:'rf1'},
       f.route&&!f.rf2&&{id:'rf2',x:13,y:6,look:'ritter',foe:['ritter','ritter'],flag:'rf2'},
       {id:'schreiber',x:18,y:5,look:'schreiber',talk:talkSchreiber},
-      {id:'schmiedin',x:4,y:15,look:'schmiedin',talk:async()=>{const r=await ask('Klingen, Rüstungen und Verbesserungen. Was darf es sein?',['Waren ansehen','Ausrüstung verbessern','Nichts'],'Schmiedin');if(r===0)await shop('Schmiedin','Hier gibt es alles, was der Orden je geschmiedet hat.',{cats:[0,1],wide:1});if(r===1)await smithMenu()}},
+      {id:'schmiedin',x:4,y:15,look:'schmiedin',talk:async()=>{const r=await ask('Klingen, Rüstungen und Verbesserungen. Was darf es sein?',['Waren ansehen','Ausrüstung verbessern','Alte Rüstungen einschmelzen','Nichts'],'Schmiedin');if(r===0)await shop('Schmiedin','Hier gibt es alles, was der Orden je geschmiedet hat.',{cats:[0,1],wide:1});if(r===1)await smithMenu();if(r===2)await schmelzMenu()}},
       {id:'apo',x:23,y:15,look:'apothekerin',talk:()=>shop('Apothekerin','Tees, Tränke und Flaschen voller Feuer. Für die Feinde des Lichts.',{cats:[2],city:1})},
       !f.route&&{id:'ausrufer',x:9,y:7,look:'ausrufer',talk:talkAusrufer},{id:'em1',x:11,y:3,emblem:'orden'},{id:'em2',x:16,y:3,emblem:'orden'},
       {id:'clara',x:10,y:5,look:'nonne',talk:talkNovizin},

@@ -191,6 +191,11 @@ function shopInfo(x){
     return`<div class="sr"><em>${esc(m.n)}</em>${cur?'<span class="sb">✓ <span>angelegt</span></span>':ch||'<span class="sb">±0</span>'}</div>`}).join('');
   return`<h4><span>${esc(it.n)}</span> · <span>${esc(SLOT[it.s])}</span></h4><div>${bon||'<span class="sb">–</span>'}</div>${rows}`;
 }
+// Im Laden: was schon im Gepäck steckt. Bei Gegenständen alle Vorräte, das gewählte Stück hervorgehoben.
+function shopBeutel(x,c){
+  const p=c===2?Object.keys(IT).filter(k=>S.items[k]>0||x&&x.k===k).map(k=>`<span class="sb${x&&x.k===k?' jetzt':''}"><span>${esc(IT[k].n)}</span> <b>×${S.items[k]||0}</b></span>`).join(''):`<span class="sb"><b>×${S.gear[x.k]||0}</b></span>`;
+  return`<div class="btl"><span>Im Gepäck</span> ${p||'<span class="sb">–</span>'}</div>`;
+}
 async function shop(who,greet,o={}){
   await say(who,greet);
   const tier=k=>(EQ[k].ch||1)<=S.chap&&(o.wide||(EQ[k].ch||1)>=S.chap-1);
@@ -200,18 +205,19 @@ async function shop(who,greet,o={}){
     let c;
     if(cats.length===1){c=cats[0];if(o._once)break;o._once=1}
     else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`});if(c<0||c===cats.length)break;c=cats[c]}
+    let st=0;
     while(true){
       let list;
       if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:auPreis(IT[k].p)}));
       else list=Object.keys(EQ).filter(k=>EQ[k].p&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
         .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:auPreis(EQ[k].p),who:S.party.filter(m=>EQ[k].who.includes(m.id)).map(m=>m.n).join('/')}));
-      const inf=el('shopi'),info=i=>{const x=list[i];if(!x){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=shopInfo(x);
+      const inf=el('shopi'),info=i=>{const x=list[i];if(!x&&c!==2){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=(x?shopInfo(x):'')+shopBeutel(x,c);if(!x)return;
         const it=x.gear&&EQ[x.k],m=it&&it.v&&S.party.find(m=>it.who.includes(m.id)); // so sieht das Stück an der Figur aus
         if(m){const c=document.createElement('canvas');c.width=150;c.height=166;c.className='shopfig';drawPrev(c,{...m,zeigH:it.s==='h',eq:{...m.eq,[it.s]:x.k}});inf.append(c)}};
-      const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,move:info});
+      const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+(x.gear?'':`×${S.items[x.k]||0} · `)+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,start:st,move:info});
       inf.remove();
       if(r<0||r===list.length)break;
-      const x=list[r];S.gold-=x.p;
+      const x=list[r];st=r;S.gold-=x.p;
       if(x.gear)await gainGear(x.k,'Gekauft');
       else{S.items[x.k]=(S.items[x.k]||0)+1;toast(`${x.l} gekauft`)}
     }
@@ -415,17 +421,22 @@ async function smithMenu(){
     if(!m)return;
     while(true){
       const sl=['w','a','h'].filter(k=>m.eq[k]);
-      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id,m)}`,r:u>=3?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
+      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id,m)}`,r:u>=upMax(k)?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
       if(r===sl.length){await info(matHTML());continue}
       if(r<0||r>sl.length)break;
       const k=sl[r],id=m.eq[k],u=upOf(id);
-      if(u>=3){await info(`<h3>${esc(eqN(id,m))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
-      const rc=RECIPE[k][u],ok=S.gold>=rc.g&&Object.entries(rc.m).every(([q,n])=>(S.mat[q]||0)>=n);
-      const cost=`${rc.g} Gold, `+Object.entries(rc.m).map(([q,n])=>`${MAT[q]} ${(S.mat[q]||0)}/${n}`).join(', ');
-      const a=await ask(`${eqN(id,m)} auf +${u+1} schmieden? Kosten: ${cost}.`,[ok?'Schmieden':'Es fehlt noch etwas','Zurück'],'Schmiedin');
-      if(a!==0)continue;
-      if(!ok){sfx('no');continue}
-      S.gold-=rc.g;for(const[q,n] of Object.entries(rc.m))S.mat[q]-=n;S.up[id]=u+1;
+      if(u>=upMax(k)){await info(`<h3>${esc(eqN(id,m))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
+      const gold=upGold(k,u),wege=upWege(k,u);let weg;
+      if(k==='w'){
+        weg=wege[0];const ok=S.gold>=gold&&matDa(weg);
+        const a=await ask(`${eqN(id,m)} auf +${u+1} schmieden? Kosten: ${gold} Gold, ${matTxt(weg)}.`,[ok?'Schmieden':'Es fehlt noch etwas','Zurück'],'Schmiedin');
+        if(a!==0)continue;
+      }else{ // Rüstung und Kopfschutz: Schmelzstahl oder Monstermaterial (js/schmelze.js)
+        const a=await ask(`${eqN(id,m)} auf +${u+1} schmieden? Das kostet ${gold} Gold`+(wege.length>1?' und eins von beiden:':'. So weit geht es nur mit Schmelzstahl.'),wege.map(matTxt).concat(['Zurück']),'Schmiedin');
+        weg=wege[a];if(!weg)continue;
+      }
+      if(S.gold<gold||!matDa(weg)){sfx('no');toast(S.gold<gold?'Zu wenig Gold':'Es fehlt noch etwas');continue}
+      S.gold-=gold;for(const[q,n] of Object.entries(weg))S.mat[q]-=n;S.up[id]=u+1;
       await fadeTo(.6,150);sfx('hit');await sleep(250);sfx('hit');await sleep(250);sfx('lvl');await fadeTo(0,200);
       await say('Schmiedin',`Fertig. ${eqN(id,m)}. Pass gut darauf auf.`);save();
     }
