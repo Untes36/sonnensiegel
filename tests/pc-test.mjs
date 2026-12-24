@@ -1,5 +1,5 @@
 // Test für den PC (js/pc.js): großes Bild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön", und dass am Handy alles beim Alten bleibt
-// Aufruf (im Ordner tests):  node pc-test.mjs   (etwa eine halbe Minute)
+// Aufruf (im Ordner tests):  node pc-test.mjs   (etwa eine Minute)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

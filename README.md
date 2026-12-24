@@ -22,7 +22,7 @@ Das Spiel speichert automatisch, sobald du wieder frei laufen kannst. Zusätzlic
 
 ## Steuerung
 
-Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, M für das Menü, Escape oder X zum Abbrechen. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
+Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, M für das Menü, Escape oder X zum Abbrechen. Am PC gibt es dazu Schnelltasten: I Gegenstände, R Ausrüstung, T Tagebuch, G Gruppe, N Ziele, B Monsterbuch, K Karte, Q Kampftempo, F Vollbild, L Ton, H zeigt alle Tasten. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
 
 ## Aufbau
 
@@ -41,6 +41,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/kampf.js` | Kampf, Kampfanimation, Boss-Auftritte |
 | `js/story.js` | alle Szenen und Kapitel |
 | `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |
+| `js/pc.js` | am PC: großes Breitbild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön“ |
 | `js/start.js` | Zeichnen, Zielhilfe und Spielstart |
 
 Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden.
