@@ -5,7 +5,8 @@
 
 /* ---------- Farben ---------- */
 // oben kräftiges Kupfer, in den Längen Goldorange, an den Spitzen helles Pfirsich
-const kaHaar=c=>({o:heRamp(gbMix(c,'#cc4c14',.62),'#7a1c18','#ffc060'),m:heRamp(gbMix(c,'#dc6c1c',.35),'#8a2a18','#ffd078'),l:heRamp(gbMix(c,'#f0a030',.6),'#a03c14','#ffe8a0'),s:heRamp(gbMix(c,'#fcc468',.75),'#b0541c','#fff4d0')});
+const KA_NACHT='#7a0418';// Haar in der Vampirgestalt: dunkelrot ohne den Orangeton
+const kaHaar=c=>c===KA_NACHT?{o:heRamp('#5e0e28','#12020c','#e8607c'),m:heRamp('#7a1434','#1c0412','#f07890'),l:heRamp('#961a3a','#320616','#f48a9e'),s:heRamp('#bc3450','#4a0a1e','#ffb8c0')}:({o:heRamp(gbMix(c,'#cc4c14',.62),'#7a1c18','#ffc060'),m:heRamp(gbMix(c,'#dc6c1c',.35),'#8a2a18','#ffd078'),l:heRamp(gbMix(c,'#f0a030',.6),'#a03c14','#ffe8a0'),s:heRamp(gbMix(c,'#fcc468',.75),'#b0541c','#fff4d0')});
 // Stoffe einer Rüstung: leib Mieder, bahn Mittelstreifen, arm Ärmel, ruesche, zier Kanten, rock Schöße, pelz Kragen
 const kaStoff=(ar,cape)=>{
   const c=ar.c||'#8d86a0',kette=ar.t==='kette',leder=ar.t==='leder',platte=ar.t==='platte',z=ar.trim||(leder?'#c8a050':'#e0a92c');

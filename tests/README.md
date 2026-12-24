@@ -128,6 +128,15 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node kapitel-test.mjs` (etwa eine Minute) prüft die Kapitelzeile auf der Karte und im Menü, die Titelkarten bei jedem Kapitelwechsel, das Überspringen und einen alten Spielstand, auf Deutsch am PC und auf Englisch in Handygröße.
 
+
+## Vampirgestalt
+
+`node vampir-test.mjs` (etwa eine Minute) prüft das Angebot der Vampirfürstin (js/vampir.js, Aussehen in js/vampirbild.js), Ablehnen, den Wechsel vom Wolfsblut und zurück, die LP am Tag und in der Nacht, Verwandlung, alle Blutkünste, die Ultimate „Karmesinnacht“, Auto-Kampf und einen alten Spielstand, mit Kael und Kaela auf Deutsch und mit Kaela auf Englisch in Handygröße.
+
+## Nox als Werwolf
+
+`node noxwolf-test.mjs` (etwa eine Minute) prüft die getrennten Angebote des Werwolfs für die Hauptfigur und für Nox (js/noxwolf.js), auch wenn die Hauptfigur Vampirblut trägt, dazu Verwandlung, eigene Wolfskünste, die Panik der Gegner und einen alten Spielstand. `--bilder=ordner` speichert Bilder.
+
 ## Gilden
 
 `node gilden-test.mjs --parallel=3` spielt die Essegilde (js/gilden.js) vom Eintritt bis zum Meisterstück, auf Deutsch mit Kael und auf Englisch mit Kaela in Handygröße, prüft jede Rüstungswirkung im Kampf (js/gildenruestung.js) und macht Bilder von Gildenhof, Esse, Hammerspiel und allen Rüstungen. Einzelne Teile: `--nur=weg-de,weg-en,weg-en2,wirkung,bilder`. Bericht und Bilder liegen in `ergebnis/gilden/`.

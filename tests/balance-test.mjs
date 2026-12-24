@@ -64,7 +64,7 @@ const F = [
   { k: 'reiter', map: 'feld', ch: 3, lv: 13, g: C3, en: ['schattenreiter'] }, { k: 'wolfsjagd', map: 'feld', ch: 4, lv: 17, g: R, r: 1, en: ['wolfsritter', 'wolfsritterin', 'kriegswolf'] },
   { k: 'zu-zweit', map: 'feld', ch: 4, lv: 15, g: ['kael', 'lyra'], r: 1, en: ['ritter', 'inquis'] }, { k: 'tarek-allein-2', map: 'tt_bucht', ch: 3, lv: 12, g: ['tarek'], en: ['ritter', 'ritter'] }, { k: 'tarek-allein-3', map: 'tt_pass', ch: 3, lv: 12, g: ['tarek'], en: ['ritter', 'ritter', 'ritter'] },
   { k: 'tarek-allein-schatten', map: 'tt_moor', ch: 3, lv: 12, g: ['tarek'], en: ['schatten', 'schatten'] },
-  { k: 'arena-silber', map: 'stadt', ch: 3, lv: 18, g: C3, esc: 1.5, alv: 20, kette: [['schrat', 'spinne', 'spinne'], ['krabbe', 'krabbe', 'harpyie'], ['wyrm', 'skelett', 'skelett'], ['steinwaechter']] },
+  { k: 'arena-bronze', map: 'stadt', ch: 2, lv: 10, g: A, arena: 0 }, { k: 'arena-silber', map: 'stadt', ch: 3, lv: 20, g: C3, arena: 1 }, { k: 'arena-gold', map: 'stadt', ch: 4, lv: 30, g: C3, arena: 2 },
   { k: 'finale-kette', map: 'dom', ch: 4, lv: 19, g: R, r: 1, rast: 1, kette: [['aurelian'], ['magnus', 'wolfsritter', 'kriegswolf'], ['mondlose']] },
 ].filter(f => !NUR || NUR.some(n => f.k === n || n.endsWith('*') && f.k.startsWith(n.slice(0, -1))));
 
@@ -127,13 +127,13 @@ window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Erro
     S=newState();S.diff=diff;S.chap=f.ch;S.map=f.map;S.tf=f.tf||1;Object.assign(S.flags,{planTipp:1,fb:1,intro:1,wolf:1});S.seal=!f.r;if(f.r){S.flags.route=1;S.flags.endB=1}if(f.lied)S.flags.wiegenlied=1;if(f.ruf)Object.assign(S.flags,{wmLied:1,['wa_'+f.ruf]:1,['wn_'+f.ruf]:1});if('${BUND}'&&f.ch>=3)S.flags.bund='${BUND}';
     const lv=Math.max(1,f.lv+off),ch=Math.max(1,off<0?f.ch-1:f.ch);S.party=f.g.map((id,j)=>{const m=mkMember(id,Math.max(1,lv-(j?j%2:0)));__ruest(m,ch);const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m});
     S.items={trank:3+f.ch,aether:1+(f.ch>2?1:0),feder:f.ch>1?2:1};
-    const kette=f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;o.lauf=0;
+    const ar=f.arena!=null?ARENA[f.arena]:null,kette=ar?ar.waves:f.kette||[f.enc?MAPS[f.map].enc[i%MAPS[f.map].enc.length]:f.en||[f.k]];let res;o.lauf=0;
     chooseCmd=async m=>m.wm?auto(m):f.ruf&&waRufbar(m)?{type:'ruf',id:f.ruf}:art==='klug'?__klug(m):auto(m);
     for(const ids of kette){if(f.rast&&o.lauf)for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}o.lauf=1;let r=0;const q=roundEnd;let tiefst=1;
       roundEnd=async()=>{r++;tiefst=Math.min(tiefst,B.pa.reduce((a,m)=>a+m.hp/m.st.mhp,0)/B.pa.length);if(r>=70)return'lose';return q()};
       const ps=planStart,pb=planBruch;planStart=(...a)=>{o.gross++;return ps(...a)};planBruch=(...a)=>{o.br++;return pb(...a)};
       const fs=fSchaden;fSchaden=(e,f,m)=>{const x=fs(e,f,m);if(f.gross&&!m.guard){const w=x.d/m.st.mhp;wucht+=w;wn++;wmax=Math.max(wmax,w)}return x};const eb=endBattleUI;endBattleUI=()=>{if(B){o.ko+=B.pa.filter(m=>m.hp<=1).length;window.__ende=B.pa.reduce((a,m)=>a+m.hp/stats(m).mhp,0)/B.pa.length}return eb()};
-      try{ESC=f.esc||null;ARENA_LV=f.alv||null;mode='title';res=await battle(ids,{boss:1,safe:1})}catch(e){o.fehler++;o.msg=String(e.stack||e).slice(0,300);res='fehler';if(B)eb()}
+      try{ESC=ar?ar.esc:null;ARENA_LV=ar?ar.lv:null;mode='title';res=await battle(ids,{boss:1,safe:1})}catch(e){o.fehler++;o.msg=String(e.stack||e).slice(0,300);res='fehler';if(B)eb()}
       roundEnd=q;fSchaden=fs;planStart=ps;planBruch=pb;endBattleUI=eb;o.rd+=r+1;o.min+=tiefst;if(res!=='win')break;o.wo++}
     if(res==='win'){o.win++;o.hp+=window.__ende}
     B=null;ESC=null;ARENA_LV=null}
@@ -158,5 +158,5 @@ await Promise.all(Array.from({ length: Math.min(os.cpus().length, liste.length) 
 await browser.close(); server.close();
 const zelle = r => `${String(r.win).padStart(3)}% ${String(r.rd).padStart(4)}R ${String(r.hp).padStart(3)}LP ${r.ko}†`.padEnd(23);
 console.log('Kampf'.padEnd(24) + 'Grad     ' + ['auto −3', 'auto', 'klug −3', 'klug', 'klug +4'].map(s => s.padEnd(23)).join('') + 'angekündigt/unterbrochen, Schaden davon in % der LP (Schnitt/höchstens)');
-for (const f of F) for (const d of GRADE) { const e = erg[f.k][d]; console.log(f.k.padEnd(24) + NAME[d].padEnd(9) + ['auto-3', 'auto0', 'klug-3', 'klug0', 'klug4'].map(k => zelle(e[k])).join('') + `${e.klug0.gr}/${e.klug0.br}%  Wucht ${e.auto0.wu}/${e.auto0.wm}%` + (f.kette ? ` geschafft ${e.auto0.wo}/${e.klug0.wo}` : '')); }
+for (const f of F) for (const d of GRADE) { const e = erg[f.k][d]; console.log(f.k.padEnd(24) + NAME[d].padEnd(9) + ['auto-3', 'auto0', 'klug-3', 'klug0', 'klug4'].map(k => zelle(e[k])).join('') + `${e.klug0.gr}/${e.klug0.br}%  Wucht ${e.auto0.wu}/${e.auto0.wm}%` + (f.kette || f.arena != null ? ` geschafft ${e.auto0.wo}/${e.klug0.wo}` : '')); }
 if (ARG.json) fs.writeFileSync(ARG.json, JSON.stringify(erg));
