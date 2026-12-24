@@ -1,48 +1,78 @@
 // Sunseal · Ziele verfolgen: Auswahl im Menü, Zielpfeil, gezeichnete Weltkarte
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach menue.js, vor start.js).
 
-/* ---------- Verfolgtes Nebenziel ---------- */
-// S.ziel = Name (k) des verfolgten Nebenziels aus goalTeile(). Leer = Hauptziel. Alte Spielstände haben das Feld nicht.
-function nebenziel(){
-  if(!S||!S.ziel||S.rb||S.tt)return null;
-  return goalTeile().side.find(x=>x.k===S.ziel&&x.z)||null;
+/* ---------- Verfolgte Nebenziele ---------- */
+// S.ziele = bis zu vier Plätze mit den Namen (k) markierter Nebenziele aus goalTeile(). Der Platz bestimmt die Farbe, ein freier Platz ist null.
+// S.zielOhne = 1: Das Hauptziel ist abgewählt. Ohne markiertes Nebenziel gilt es trotzdem.
+// Alte Spielstände haben höchstens S.ziel (ein einziges Nebenziel statt des Hauptziels); zielPlaetze() rechnet das um.
+const Z_ART=['neben','gruen','lila','rosa'];
+function zielPlaetze(){
+  if(S.ziel){S.ziele=[S.ziel];S.zielOhne=1}
+  delete S.ziel;return S.ziele||(S.ziele=[]);
 }
-// Das Ziel, zu dem Pfeil, Hinweiszeile und Karte gerade führen
-function zielTgt(){
-  const n=nebenziel();return n?{...n.z,t:n.t,neben:1}:goalTgt();
+function nebenziele(){
+  if(!S||S.rb||S.tt)return[];const P_=zielPlaetze();if(!P_.some(k=>k))return[];
+  const side=goalTeile().side;
+  return P_.flatMap((k,i)=>{const x=k&&side.find(x=>x.k===k&&x.z);return x?[{...x,art:Z_ART[i]}]:[]});
 }
+// Alle Ziele, zu denen Pfeile, Hinweiszeile und Karte gerade führen; das Hauptziel steht vorn
+function zielTgts(){
+  const n=nebenziele(),h=goalTgt();
+  return[...(h&&(!n.length||!S.zielOhne)?[{...h,art:'haupt'}]:[]),...n.map(x=>({...x.z,t:x.t,neben:1,art:x.art}))];
+}
+const zielTgt=()=>zielTgts()[0]||null;
 const zielText=g=>g.neben?gT('Nebenziel')+': '+gT(g.t):gT(g.t);
-// Ist das verfolgte Nebenziel geschafft, führt der Pfeil wieder zum Hauptziel
+// Geschaffte Nebenziele geben ihren Platz frei. War es das letzte, führt der Pfeil wieder zum Hauptziel.
 function zielPruefen(){
-  if(!S.ziel||S.rb||S.tt||nebenziel())return;
-  S.ziel=null;toast('Nebenziel abgeschlossen. Der Pfeil zeigt wieder zum Hauptziel.');
+  if(S.rb||S.tt)return;const P_=zielPlaetze();if(!P_.some(k=>k))return;
+  const da=nebenziele().map(x=>x.k),weg=P_.filter(k=>k&&!da.includes(k));if(!weg.length)return;
+  S.ziele=P_.map(k=>da.includes(k)?k:null);GPc=null;
+  const ohne=S.zielOhne;if(!da.length)S.zielOhne=0;
+  toast(!da.length&&ohne?'Nebenziel abgeschlossen. Der Pfeil zeigt wieder zum Hauptziel.':'Nebenziel abgeschlossen.');
 }
 Object.assign(MI,{
  zHaupt:['..kk........','.kykkkkk....','.kykyyykkk..','.kykyyyyyyk.','.kykyyyyyk..','.kykyyyyyyk.','.kykggyyyyk.','.kykkkgggk..','.kyk..kkk...','.kyk........','.kGk........','.kkk........'],
  zNeben:['..kk........','.kskkkkk....','.kskbbbkkk..','.kskbbbbbbk.','.kskbbbbbk..','.kskbbbbbbk.','.kskBBbbbbk.','.kskkkBBBk..','.ksk..kkk...','.ksk........','.kSk........','.kkk........'],
  zLeer:['..SS........','.S..SSSS....','.S.S...SSS..','.S.S......S.','.S.S.....S..','.S.S......S.','.S.S......S.','.S.SSS...S..','.S.S..SSS...','.S.S........','.S.S........','.SSS........'],
  zInfo:['............','...kkkkkk...','..kSSSSSSk..','.kSSSwwSSSk.','.kSSSwwSSSk.','.kSSSSSSSSk.','.kSSSwwSSSk.','.kSSSwwSSSk.','.kSSSwwSSSk.','..kSSSSSSk..','...kkkkkk...','............']});
+// Fähnchen in den Farben der weiteren Plätze
+Object.assign(MI_F,{1:'#86e07a',2:'#3f9a48',3:'#d0a0ff',4:'#8a50d0',5:'#ff9ab0',6:'#d0486c'});
+['gruen','lila','rosa'].forEach((a,i)=>{MI['z_'+a]=MI.zNeben.map(z=>z.replace(/b/g,2*i+1).replace(/B/g,2*i+2))});
+const zielFahne=art=>miURL(art==='haupt'?'zHaupt':art==='neben'?'zNeben':'z_'+art);
 async function zieleMenu(){
-  let st=null;
+  let st=null,oben=0;
   while(true){
-    const{main,side}=goalTeile(),akt=nebenziel(),L=[...side.filter(x=>x.z),...side.filter(x=>!x.z)];
-    const it=[{l:gT(main),r:akt?'':gT('Aktiv'),ic:miURL('zHaupt'),kopf:gT('Hauptziel')}];
+    const{main,side}=goalTeile(),N=nebenziele(),haupt=!N.length||!S.zielOhne,L=[...side.filter(x=>x.z),...side.filter(x=>!x.z)];
+    const it=[{l:gT(main),r:haupt?gT('Markiert'):'',ic:miURL(haupt?'zHaupt':'zLeer'),kopf:gT('Hauptziel')}];
     let info1=true;
-    L.forEach((x,i)=>{const a=akt&&akt.k===x.k,o={l:gT(x.t),r:a?gT('Aktiv'):'',ic:miURL(!x.z?'zInfo':a?'zNeben':'zLeer'),dis:!x.z};
-      if(x.z&&!i)o.kopf=gT('Nebenziele');if(!x.z&&info1){info1=false;o.kopf=gT('Hinweise')}it.push(o)});
-    if(st==null)st=akt?1+L.findIndex(x=>x.k===akt.k):0;
-    const r=await menu(it,{cls:'center zielm',title:gT('Welches Ziel willst du verfolgen?'),start:st});
-    if(r<0)return;st=r;
-    const neu=r?L[r-1].k:null;
-    if(neu===(akt?akt.k:null))return;// das aktive Ziel noch einmal gewählt: fertig
-    S.ziel=neu;GPc=null;
-    toast(OPT.guide?(neu?'Der blaue Pfeil führt dich hin.':'Der goldene Pfeil führt dich zum Hauptziel.'):'Der Pfeil ist in den Einstellungen unter „Zielhilfe“ ausgeschaltet.');
+    L.forEach((x,i)=>{const a=N.find(n=>n.k===x.k),o={l:gT(x.t),r:a?gT('Markiert'):'',ic:!x.z?miURL('zInfo'):a?zielFahne(a.art):miURL('zLeer'),dis:!x.z};
+      if(x.z&&!i)o.kopf=gT('Nebenziele')+` (${N.length}/${Z_ART.length})`;if(!x.z&&info1){info1=false;o.kopf=gT('Hinweise')}it.push(o)});
+    it.push({l:gT('Fertig'),ic:''});
+    if(st==null)st=0;
+    const wahl=menu(it,{cls:'center zielm',title:gT('Welche Ziele willst du markieren?'),start:Math.min(st,it.length-1)});
+    // Die Liste bleibt beim An- und Abwählen an derselben Stelle stehen
+    const d=UI.querySelector('.zielm');if(d){d.scrollTop=oben;d.addEventListener('scroll',()=>{if(d.isConnected)oben=d.scrollTop})}
+    const r=await wahl;
+    if(r<0||r===it.length-1)return;st=r;
+    const P_=zielPlaetze().map(k=>N.some(n=>n.k===k)?k:null);
+    if(!r){
+      if(!N.length){toast('Ohne Nebenziel bleibt das Hauptziel markiert.');continue}
+      S.zielOhne=haupt?1:0;
+    }else{
+      const k=L[r-1].k,i=P_.indexOf(k);
+      if(i>=0)P_[i]=null;
+      else{let f=Z_ART.findIndex((_,i)=>!P_[i]);if(f<0){toast('Mehr als vier Nebenziele gehen nicht. Wähle erst eins ab.');continue}
+        P_[f]=k;if(!OPT.guide)toast('Der Pfeil ist in den Einstellungen unter „Zielhilfe“ ausgeschaltet.')}
+      if(!P_.some(k=>k))S.zielOhne=0;
+    }
+    S.ziele=Array.from(P_,k=>k||null);GPc=null;
   }
 }
 
 /* ---------- Zielpfeil ---------- */
 // Der Pfeil wird für 32 Richtungen Punkt für Punkt gerechnet statt gedreht. So bleibt er in jeder Richtung scharf.
-const PF_FARBE={haupt:['#fffbe0','#ffe27a','#f0a92c','#a85c14','#2a1206','255,206,80'],neben:['#ffffff','#a8efff','#3fb0ee','#1c62ac','#071230','110,200,255']};
+const PF_FARBE={haupt:['#fffbe0','#ffe27a','#f0a92c','#a85c14','#2a1206','255,206,80'],neben:['#ffffff','#a8efff','#3fb0ee','#1c62ac','#071230','110,200,255'],
+ gruen:['#ffffff','#c4f7a8','#5cc452','#2a7434','#06200e','130,230,120'],lila:['#ffffff','#e6ccff','#a868ec','#6430a8','#1a0a34','190,130,255'],rosa:['#ffffff','#ffd0da','#f0648a','#a02a50','#30081a','255,130,160']};
 const PF_BILD={};
 function pfeilBild(a,art){
   const n=((Math.round(a/(Math.PI/16))%32)+32)%32,k=art+n;if(PF_BILD[k])return PF_BILD[k];
@@ -81,28 +111,36 @@ function zielRing(x,y,art){
 }
 let GPt=0;
 function drawGoal(ox,oy){
-  if(!S||S.map==='turm'||!OPT.guide){goalChip('');if(S&&S.ziel&&!busy&&!stack.length&&now-GPt>600){GPt=now;zielPruefen()}return}
-  const k=S.map+'|'+JSON.stringify(S.flags).length+'|'+S.party.length+'|'+(S.ziel||'');
+  if(!S||S.map==='turm'||!OPT.guide){goalChip([]);if(S&&!busy&&!stack.length&&now-GPt>600){GPt=now;zielPruefen()}return}
+  const k=S.map+'|'+JSON.stringify(S.flags).length+'|'+S.party.length+'|'+(S.ziel||'')+(S.ziele||[]).join()+(S.zielOhne||'');
   // Nebenziele hängen auch an Zählern (besiegte Gegner, Aufträge), deshalb zweimal je Sekunde neu nachsehen
-  if(!GPc||GPc.k!==k||S.ziel&&now-GPt>500){GPt=now;if(!busy&&!stack.length)zielPruefen();GPc={k,p:goalPoint()}}
-  const p=GPc.p;if(!p){goalChip('');return}
-  const art=p.neben?'neben':'haupt';
-  goalChip(zielText(p),p.neben);
-  if(p.x==null)return;
-  const M=MAPS[S.map].rows,mw=M[0].length,mh=M.length,tx=p.x*T+8-ox,ty=p.y*T+8-oy;
+  if(!GPc||GPc.k!==k||(S.ziele||[]).some(k=>k)&&now-GPt>500){GPt=now;if(!busy&&!stack.length)zielPruefen();GPc={k,p:zielTgts().map(goalPoint)}}
+  const L=GPc.p;goalChip(L);
+  const F_=[];for(const p of L){const f=p.x!=null&&pfeilOrt(p,ox,oy,L.length);if(f)F_.push(f)}
+  // Führen mehrere Pfeile an dieselbe Stelle, rücken sie quer zur Richtung auseinander
+  const G=[];for(const f of F_){const q=G.find(q=>Math.hypot(q[0].x-f.x,q[0].y-f.y)<15);if(q)q.push(f);else G.push([f])}
+  for(const q of G){const n=q.length;if(n<2)continue;
+    const a=q[0].a,vx=Math.abs(Math.sin(a)),vy=-Math.cos(a)*(Math.sin(a)<0?-1:1),b=(n-1)*8+13,x0=q[0].x,y0=q[0].y;
+    // am Bildrand die ganze Reihe nach innen schieben
+    const mx=Math.max(vx*b,13),my=Math.max(Math.abs(vy)*b,13),X=Math.max(mx,Math.min(W-mx,x0)),Y=Math.max(my,Math.min(H-my,y0));
+    q.forEach((f,i)=>{const d=(i-(n-1)/2)*16;f.x=X+vx*d;f.y=Y+vy*d})}
+  for(const f of F_.slice().reverse()){if(f.ring)zielRing(f.ring[0],f.ring[1],f.art);pfeil(f.x,f.y,f.a,f.art)}
+}
+// Wo der Pfeil zu einem Ziel steht und wohin er zeigt; null, wenn Kael schon davor steht
+function pfeilOrt(p,ox,oy,zeilen){
+  const art=p.art,M=MAPS[S.map].rows,mw=M[0].length,mh=M.length,tx=p.x*T+8-ox,ty=p.y*T+8-oy;
   if(tx>-4&&tx<W+4&&ty>-4&&ty<H+4){
-    if(Math.hypot(p.x-S.x,p.y-S.y)<=1.5)return;
+    if(Math.hypot(p.x-S.x,p.y-S.y)<=1.5)return null;
     // Ausgang am Kartenrand: Pfeil steht davor und zeigt hinaus. Sonst schwebt er über dem Ziel.
     const r=!p.exit?null:p.x===0?[-1,0]:p.x===mw-1?[1,0]:p.y===0?[0,-1]:p.y===mh-1?[0,1]:null;
-    if(r)pfeil(tx-r[0]*12,ty-r[1]*12,Math.atan2(r[1],r[0]),art);
-    else{zielRing(tx,ty+6,art);if(ty>40)pfeil(tx,ty-28,Math.PI/2,art);else pfeil(tx,ty+24,-Math.PI/2,art)}
-    return;
+    if(r)return{x:tx-r[0]*12,y:ty-r[1]*12,a:Math.atan2(r[1],r[0]),art};
+    return{x:tx,y:ty>40?ty-28:ty+24,a:ty>40?Math.PI/2:-Math.PI/2,art,ring:[tx,ty+6]};
   }
   // Ziel außerhalb des Bildes: Pfeil am Bildrand auf der Linie von Kael zum Ziel
   const px=P.px+8-ox,py=P.py+8-oy,a=Math.atan2(ty-py,tx-px),ca=Math.cos(a),sa=Math.sin(a),m=18;
   const kx=ca>1e-3?(W-m-px)/ca:ca<-1e-3?(m-px)/ca:1e9,ky=sa>1e-3?(H-m-py)/sa:sa<-1e-3?(m-py)/sa:1e9,d=Math.max(0,Math.min(kx,ky));
-  let qx=px+ca*d,qy=py+sa*d;if(qy>H-46&&qx<W*.66)qy=H-46;// unten links steht die Hinweiszeile
-  pfeil(qx,qy,a,art);
+  const u=H-46-(zeilen-1)*10,qx=px+ca*d;let qy=py+sa*d;if(qy>u&&qx<W*.66)qy=u;// unten links stehen die Hinweiszeilen
+  return{x:qx,y:qy,a,art};
 }
 
 /* ---------- Weltkarte ---------- */
@@ -215,7 +253,8 @@ function wkBlatt(known,near,ziele){
   for(const[a,b]of[[5,5],[WK_W-5,5],[5,WK_H-5],[WK_W-5,WK_H-5]]){R(a-4,b-4,8,8,'#6a4524');R(a-3,b-3,6,6,'#e0a83c');R(a-1,b-1,2,2,'#fff0b0')}
   return c;
 }
-const wkFahne=(x,a,b,neben)=>x.drawImage(WK_BILD[neben?'_fn':'_fh']||(WK_BILD[neben?'_fn':'_fh']=wkStempel(15,20,R=>{const f=neben?['#7cd4ff','#2c78c8']:['#ffd44a','#d8902c'];R(2,2,2,16,'#7a4c26');R(4,2,9,7,f[0]);R(4,7,9,2,f[1]);R(11,5,2,2,'#0000')})),a-3,b-18);
+const WK_FAHNE={haupt:['#ffd44a','#d8902c'],neben:['#7cd4ff','#2c78c8'],gruen:['#86e07a','#3f9a48'],lila:['#d0a0ff','#8a50d0'],rosa:['#ff9ab0','#d0486c']};
+const wkFahne=(x,a,b,art)=>x.drawImage(WK_BILD['_f'+art]||(WK_BILD['_f'+art]=wkStempel(15,20,R=>{const f=WK_FAHNE[art];R(2,2,2,16,'#7a4c26');R(4,2,9,7,f[0]);R(4,7,9,2,f[1]);R(11,5,2,2,'#0000')})),a-3,b-18);
 /* ---------- Gebietskarte (Fenster und Texte: mapView in story.js) ---------- */
 // Unerforschtes ist leeres Pergament mit ausgefranstem Rand, darauf kleine gezeichnete Zeichen statt bunter Kästchen
 const GK_MALE={
@@ -223,7 +262,7 @@ const GK_MALE={
  feuer:R=>{R(3,11,10,2,'#6a4424');R(4,6,8,5,'#ff7a28');R(6,3,4,4,'#ff7a28');R(6,7,4,4,'#ffe07a');R(7,1,2,2,'#ff7a28')},
  quest:R=>{R(6,1,4,8,'#c890ff');R(6,11,4,3,'#c890ff');R(6,1,1,8,'#ead4ff')}
 };
-function kartenZeichen(g,mk,B_,H_,Z_,seen,ziel){
+function kartenZeichen(g,mk,B_,H_,Z_,seen,ziele){
   const q=Z_/4;
   for(let j=0;j<H_*4;j++)for(let i=0;i<B_*4;i++){
     const x=i>>2,y=j>>2;let zu=!seen(x,y);
@@ -236,29 +275,32 @@ function kartenZeichen(g,mk,B_,H_,Z_,seen,ziel){
   for(const e of svcList(mk)){if(!seen(e.x,e.y))continue;const x=(e.x+.5)*Z_-11,y=(e.y+.5)*Z_-22;
     g.fillStyle='#1a1020';g.fillRect(x-1,y-1,24,24);g.fillRect(x+9,y+22,5,6);g.fillStyle=SVC[e.k][1];g.fillRect(x+1,y+1,20,20);g.fillRect(x+10,y+22,3,4);g.fillStyle='#f8f0dc';g.fillRect(x+3,y+3,16,16);g.save();g.translate(x+4,y+4);g.scale(2,2);svcIcon(g,e.k,0,0);g.restore()}
   if(mk===S.map){const x=(S.x+.5)*Z_,y=(S.y+.5)*Z_;g.strokeStyle='#ff4a6a';g.lineWidth=2;g.beginPath();g.ellipse(x,y+7,11,5,0,0,7);g.stroke();fig({...lookOf(S.party[0]),fr:0,eye:'open'},Math.round(x-8),Math.round(y-15),1,{ctx:g})}
-  if(ziel&&ziel.x!=null)wkFahne(g,Math.min(B_*Z_-14,ziel.x*Z_+(ziel.exit?0:8)),Math.max(20,(ziel.y+.5)*Z_),ziel.neben);
+  const an={};for(const z of ziele){if(z.x==null)continue;const o=z.x+'|'+z.y,n=an[o]=(an[o]??-1)+1,rechts=(z.x+4)*Z_>B_*Z_;// mehrere Fahnen am selben Ort stehen nebeneinander
+    wkFahne(g,Math.min(B_*Z_-14,z.x*Z_+(z.exit?0:8))+(rechts?-11:11)*n,Math.max(20,(z.y+.5)*Z_),z.art)}
   g.lineWidth=4;g.strokeStyle='#6a4524';g.strokeRect(2,2,B_*Z_-4,H_*Z_-4);g.lineWidth=1.5;g.strokeStyle='#e0a83c';g.strokeRect(5,5,B_*Z_-10,H_*Z_-10);
 }
 async function worldMap(){
   if(S.rb||S.tt)return toast('In einer Erinnerung gibt es keine Karte');
   const vis=new Set([S.map,...(S.vis||[])]),wo=m=>({turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt'}[m]||m),L=wmLinks();
   const known=k=>vis.has(k)||k===wo(S.map),near=k=>!known(k)&&L.some(([a,b])=>(a===k&&known(b))||(b===k&&known(a)));
-  const h=goalTgt(),n=nebenziel(),ziel={h:h&&wo(h.map),n:n&&wo(n.z.map)},ziele=new Set([ziel.h,ziel.n].filter(k=>k&&WM[k]));
+  // Das Hauptziel steht immer auf der Karte; hüpfen dürfen nur die Fahnen der markierten Ziele
+  const h=goalTgt(),N=nebenziele(),FA=[...(h?[{o:wo(h.map),art:'haupt',akt:!N.length||!S.zielOhne}]:[]),...N.map(x=>({o:wo(x.z.map),art:x.art,akt:1}))].filter(z=>WM[z.o]),ziele=new Set(FA.map(z=>z.o));
+  FA.forEach((z,i)=>{z.n=FA.slice(0,i).filter(q=>q.o===z.o).length});
   const blatt=wkBlatt(known,near,ziele),d=el('weltk nt',`<canvas width="${WK_W*WK_Z}" height="${WK_H*WK_Z}" role="img"></canvas>`),c=d.firstChild,x=c.getContext('2d');
   c.setAttribute('aria-label',tr('Weltkarte'));
   const fest=document.createElement('canvas');fest.width=c.width;fest.height=c.height;const f=fest.getContext('2d');f.imageSmoothingEnabled=false;f.drawImage(blatt,0,0,c.width,c.height);f.scale(WK_Z,WK_Z);
   const schrift=(t,a,b,px,col,al='center')=>{f.font=`800 ${px}px Nunito,system-ui,sans-serif`;f.textAlign=al;f.lineJoin='round';f.lineWidth=3.2;f.strokeStyle='#f6e9c6';f.strokeText(t,a,b);f.fillStyle=col;f.fillText(t,a,b)};
   for(const k in WM){const v=known(k);if(!v&&!near(k)&&!ziele.has(k))continue;schrift(v?tr(WMN[k]||MAPS[k].name):'???',WM[k][0],WM[k][1]+21,v?10.5:9,v?'#2e1a0c':'#8a6a40')}
   // Schild unten links: Titel und Zeichenerklärung
-  const zl=[['ich',tr('Du bist hier')],['h',tr('Hauptziel')]];if(n)zl.push(['n',tr('Nebenziel')]);const sy=WK_H-20-zl.length*13-13;
+  const zl=[['ich',tr('Du bist hier')],['h',tr('Hauptziel')]];if(N.length)zl.push(['n',tr(N.length>1?'Nebenziele':'Nebenziel')]);const sy=WK_H-20-zl.length*13-13;
   f.fillStyle='#6a4524';f.fillRect(12,sy-1,100,zl.length*13+22);f.fillStyle='#f4e6c0';f.fillRect(13,sy,98,zl.length*13+20);f.strokeStyle='#c89a4c';f.lineWidth=.8;f.strokeRect(15,sy+2,94,zl.length*13+16);
   f.font='bold 12px "Pixelify Sans",monospace';f.textAlign='center';f.fillStyle='#6a3a14';f.fillText(tr('Weltkarte'),62,sy+13);
-  zl.forEach(([a,t],i)=>{const y=sy+27+i*13;if(a==='ich'){f.fillStyle='#7a1020';f.beginPath();f.arc(24,y-3.5,4.2,0,7);f.fill();f.fillStyle='#ff4a6a';f.beginPath();f.arc(24,y-3.5,3,0,7);f.fill()}else{f.save();f.translate(20,y+2);f.scale(.62,.62);wkFahne(f,0,0,a==='n');f.restore()}
+  zl.forEach(([a,t],i)=>{const y=sy+27+i*13;if(a==='ich'){f.fillStyle='#7a1020';f.beginPath();f.arc(24,y-3.5,4.2,0,7);f.fill();f.fillStyle='#ff4a6a';f.beginPath();f.arc(24,y-3.5,3,0,7);f.fill()}else{f.save();f.translate(20,y+2);f.scale(.62,.62);wkFahne(f,0,0,a==='n'?N[0].art:'haupt');if(a==='n')N.slice(1).forEach((z,i)=>wkFahne(f,107+i*13,0,z.art));f.restore()}
     f.font='700 9.5px Nunito,system-ui,sans-serif';f.textAlign='left';f.fillStyle='#2e1a0c';f.fillText(t,33,y)});
   const held=WM[wo(S.map)],lk=lookOf(S.party[0]);
   const bild=()=>{
     if(!c.isConnected)return;const t=performance.now();x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.drawImage(fest,0,0);x.setTransform(WK_Z,0,0,WK_Z,0,0);
-    for(const[k,neben]of[[ziel.h,0],[ziel.n,1]])if(k&&WM[k]){const akt=!!n===!!neben,b=akt?Math.abs(Math.sin(t/260))*4:0;wkFahne(x,WM[k][0]+(neben?17:11),WM[k][1]+4-b,neben)}
+    for(const z of FA){const b=z.akt?Math.abs(Math.sin(t/260+z.n*.6))*4:0;wkFahne(x,WM[z.o][0]+11+z.n*7,WM[z.o][1]+4-b,z.art)}
     if(held){const k=(t/1300)%1;x.strokeStyle=`rgba(224,36,72,${1-k})`;x.lineWidth=1.6;x.beginPath();x.ellipse(held[0]-17,held[1]+10,5+k*9,(5+k*9)*.45,0,0,7);x.stroke();
       fig({...lk,fr:0,eye:'open'},held[0]-25,held[1]-13,1,{ctx:x});
       const b=Math.sin(t/200)*1.5;x.fillStyle='#7a1020';x.beginPath();x.moveTo(held[0]-22.5,held[1]-23+b);x.lineTo(held[0]-11.5,held[1]-23+b);x.lineTo(held[0]-17,held[1]-15+b);x.fill();x.fillStyle='#ff4a6a';x.beginPath();x.moveTo(held[0]-20.5,held[1]-22+b);x.lineTo(held[0]-13.5,held[1]-22+b);x.lineTo(held[0]-17,held[1]-17+b);x.fill()}
@@ -268,9 +310,10 @@ async function worldMap(){
 }
 
 Object.assign(I18N_D,{
- 'Welches Ziel willst du verfolgen?':'Which goal do you want to follow?','Aktiv':'Active','Hinweise':'Notes','Ziel':'Goal','Nebenziel':'Side Goal','Du bist hier':'You are here',
+ 'Welche Ziele willst du markieren?':'Which goals do you want to mark?','Markiert':'Marked','Hinweise':'Notes','Ziel':'Goal','Nebenziel':'Side Goal','Du bist hier':'You are here',
  'Nebenziel abgeschlossen. Der Pfeil zeigt wieder zum Hauptziel.':'Side goal done. The arrow points to the main goal again.',
- 'Der blaue Pfeil führt dich hin.':'The blue arrow will lead you there.','Der goldene Pfeil führt dich zum Hauptziel.':'The golden arrow will lead you to the main goal.',
+ 'Dazu 1 Nebenziel':'Plus 1 side goal','Dazu 2 Nebenziele':'Plus 2 side goals','Dazu 3 Nebenziele':'Plus 3 side goals','Dazu 4 Nebenziele':'Plus 4 side goals','Nebenziel abgeschlossen.':'Side goal done.','Ohne Nebenziel bleibt das Hauptziel markiert.':'Without a side goal, the main goal stays marked.',
+ 'Mehr als vier Nebenziele gehen nicht. Wähle erst eins ab.':'You can mark up to four side goals. Unmark one first.',
  'Der Pfeil ist in den Einstellungen unter „Zielhilfe“ ausgeschaltet.':'The arrow is turned off in the settings under "Objective guide".'});
 for(const q of QUESTS){const e=I18N_D[q.t]||q.t;
   I18N_D[`Auftrag „${q.t}“ erledigt: Hol dir am Anschlagbrett in Aurenhall die Belohnung.`]=`Job "${e}" done: collect your reward at the Aurenhall notice board.`;

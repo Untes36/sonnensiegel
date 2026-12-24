@@ -1931,14 +1931,14 @@ async function mapView(mk){
   const m=MAPS[mk],W=m.rows[0].length,H=m.rows.length,Z=16,f=(S.fog||{})[fogKey(mk)]||(S.fogOld||mk!==S.map?'1':'0').repeat(W*H);
   const seen=(x,y)=>f[y*W+x]==='1',pct=Math.round(f.split('').filter(c=>c==='1').length/(W*H)*100);
   const [co,ct]=chestCnt(mk);
-  const ziel=mk===S.map&&!S.rb&&!S.tt?goalPoint():null;
+  const ziele=mk===S.map&&!S.rb&&!S.tt?zielTgts().map(goalPoint):[];
   const dot=(c)=>`<i style="display:inline-block;width:.7em;height:.7em;border-radius:2px;background:${c};margin:0 .25em 0 .7em;vertical-align:-.05em"></i>`;
-  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${ziel?dot(ziel.neben?'#5cc0ff':'#ffd44a')+'Ziel':''}${dot('#d08a3a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang${[...new Set(svcList(mk).map(e=>e.k))].map(k=>dot(SVC[k][1])+SVC[k][0]).join('')}</p>`+
+  const pr=info(`<h3>${esc(m.name)} · Truhen ${co}/${ct} · Erkundet ${pct} %</h3><p class="hint" style="margin:0;font-size:.8em">${mk===S.map?dot('#ff4a6a')+'Du':''}${ziele.map((z,i)=>dot(WK_FAHNE[z.art][0])+(!z.neben?'Ziel':i<ziele.length-1?'':ziele.filter(q=>q.neben).length>1?'Nebenziele':'Nebenziel')).join('')}${dot('#d08a3a')}Truhe${dot('#ff8a3a')}Feuer${dot('#c080ff')}Begleiterquest${dot('#ffffff')}Ausgang${[...new Set(svcList(mk).map(e=>e.k))].map(k=>dot(SVC[k][1])+SVC[k][0]).join('')}</p>`+
     `<canvas class="mmap" width="${W*Z}" height="${H*Z}" style="display:block;width:100%;height:15.5em;object-fit:contain;image-rendering:pixelated;margin:.3em 0 0"></canvas>`);
   const c=UI.querySelector('canvas.mmap');
   if(c){const g=c.getContext('2d');g.imageSmoothingEnabled=true;
     landKlein(g,mk,Z);
-    kartenZeichen(g,mk,W,H,Z,seen,ziel)}
+    kartenZeichen(g,mk,W,H,Z,seen,ziele)}
   await pr;
 }
 // Sternenturm: 10 Etagen am Bergpass
@@ -2097,10 +2097,10 @@ function sealBox(){
   sealIcon(d.querySelector('canvas'),n,st);return d;
 }
 function goalBox(){
-  let t,n;try{const g=zielTgt();t=g&&g.t;n=g&&g.neben}catch(e){t=null}
+  let t,n,L=[];try{L=zielTgts();const g=L[0];t=g&&g.t;n=g&&g.neben}catch(e){t=null}
   if(!t)return null;
   t=gT(t).replace(/^(Ziel|Goal):\s*/,'');
-  return el('goalm',`<b>${esc(gT(n?'Nebenziel':'Nächstes Ziel'))}</b><span>${esc(t)}</span>`);
+  return el('goalm',`<b>${esc(gT(n?'Nebenziel':'Nächstes Ziel'))}</b><span>${esc(t)}</span>`+(L.length>1?`<small>${L.slice(1).map(g=>`<img src="${zielFahne(g.art)}" alt="">`).join('')}${esc(gT(`Dazu ${L.length-1} ${L.length>2?'Nebenziele':'Nebenziel'}`))}</small>`:''));
 }
 async function mainMenu(){
   let st=0;
