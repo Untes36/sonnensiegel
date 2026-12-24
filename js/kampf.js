@@ -330,7 +330,7 @@ async function roundEnd(){
 // Ultimates (lbCut, LBK, doLB): siehe ultimates.js
 function note(t){if(B){B.msgEl.textContent=gT(t);B.msgEl.style.visibility='visible'}}
 function quiet(){if(B)B.msgEl.style.visibility='hidden'}
-const crit=()=>Math.random()<.08;
+const crit=()=>Math.random()<.08+GW_KRIT;
 function bufM(u,t,mag){let f=1;const a=u.buf,b=t.buf;if(a){if(a.atk&&!mag)f*=1.35;if(a.zauber&&mag)f*=1.25;if(a.schwach)f*=.65}if(b&&b.def)f*=mag?.75:.6;if(b&&b.mark)f*=1.3;return f}
 function phys(u,t,mult){if(u.sts&&u.sts.blind&&Math.random()<.5)return{d:0,c:false};let d=u.st.atk*mult*rnd(.9,1.1)-t.st.def*.5;if(t.guard)d*=.5;d*=bufM(u,t);let c=crit();if(c)d*=1.5;return{d:Math.max(1,Math.round(d)),c}}
 function magi(u,t,mult){let d=u.st.mag*mult*rnd(.9,1.1)-t.st.def*.25;if(t.guard)d*=.6;d*=bufM(u,t,1);return Math.max(1,Math.round(d))}
@@ -736,7 +736,7 @@ async function battle(ids,o={}){
   B.pa.forEach(m=>{m.ox=0;m.run=0});
   if(o.boss)await bossIntro(pan);
   await bmsg(o.intro||(en.every(e=>trueF(e.d))?(en.some(e=>e.d.real)?'Wilde Biester greifen an!':'Räuber versperren den Weg!'):S.seal?'Die Schatten greifen an!':'Sie stellen sich euch in den Weg.'),900);
-  let res=null;B.runde=0;
+  let res=null;B.runde=0;await gKampfStart();
   while(!res){
     B.runde++;
     const cmds=[];B.cmds=cmds;const order=B.pa.map((m,k)=>k).filter(k=>B.pa[k].hp>0&&!(B.pa[k].sts&&B.pa[k].sts.schlaf));let j=0,fled=false;
@@ -758,7 +758,7 @@ async function battle(ids,o={}){
     for(const x of cmds)if(x.c.type==='def')x.u.guard=1;
     if(B.wa&&B.wa.m.doppelt&&cmds.length)cmds.push({...cmds[0]});
     const turns=[...cmds.map(x=>({w:x.u,c:x.c,p:1})),...aliveEn().flatMap(e=>e.ph>=3?[{w:e,p:0},{w:e,p:0}]:[{w:e,p:0}])];
-    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&(t.c.type==='def'||t.c.type==='swap'||t.c.vor)?99:0));
+    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&(t.c.type==='def'||t.c.type==='swap'||t.c.vor)?99:t.p&&B.runde===1&&gwPfeife()?50:0));
     turns.sort((a,b)=>b.ini-a.ini);
     for(const t of turns){
       if(t.w.hp<=0)continue;

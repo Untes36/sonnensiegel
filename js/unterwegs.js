@@ -261,7 +261,7 @@ function uwZeile(){
   d.className='uw nt'+(P.py-auKamera()[1]<H*.4?' unten':'');
   UW.rest=UW.ges=uwDauer(text);mumBurst(m.n,text)}
 // Läuft in jedem Bild (Aufruf in js/start.js)
-function uwTick(dt){
+function uwTick(dt){if(slUhr(dt))return;
   if(!UW.r)return;
   if(UW.st!==S||OPT.uw===0||!S||mode==='title'||S.tt||S.rb||S.map==='dom'||S.chap>UW.r.k[1]||!UW.r.ids.every(has))return uwEnde();
   const frei=mode==='walk'&&!busy&&!stack.length&&fade<.05&&!B;
