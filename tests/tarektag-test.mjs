@@ -123,6 +123,7 @@ async function tag(f) {
   // Kapitel 3: Notizbuch in Weidenau
   let buch = null;
   if (erg.tarek_buch) {
+    await bis(page, '!S.kapNeu&&' + ruhig, 20000); // Titelkarte von Kapitel 3 abwarten
     await ev(page, "S.map='dorf';placePlayer(10,16);S.clk=20;0");
     buch = JSON.parse(await ev(page, "JSON.stringify({da:ents().some(e=>e.id==='tbuch'),frei:!entsOf('dorf').filter(e=>e.id!=='tbuch').some(e=>e.x===9&&e.y===16)})"));
     const rv = await ev(page, 'S.riss.length');
