@@ -43,11 +43,11 @@ async function lauf(lang, fast, teil, teile) {
   const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6).split(',').filter(Boolean), meine = liste.filter((l, i) => i % teile === teil && (!nur.length || nur.includes(l[1]))), faelle = [[['golem', 'skelett', 'skelett', 'ratte'], 0], [['sturmkoenigin'], 0], [['skelett', 'ratte'], 1]]; let gut = 0;
   for (const [h, k] of meine) for (const [g, tot] of faelle) {
     await ev(`{const id='${h}',k='${k}',o=['kael',id,'lyra','brann'].filter((x,i,a)=>a.indexOf(x)===i);B.pa=o.map(q=>mkMember(q,20));for(const m of B.pa){m.lv=20;m.st=stats(m);m.hp=Math.ceil(m.st.mhp/2);m.mp=m.st.mmp=200;m.lb=0}
-      const u=B.pa.find(m=>m.id===id);if(WG_LERN.some(l=>l[0]===k)||k==='menschengestalt'||k==='vierpfoten'||NX_LERN.some(l=>l[0]===k)){u.wolfG=1}const T=SK[k].t,fr=B.pa.find(m=>m!==u);if(T==='dead'||k==='hoffnung')fr.hp=0;
+      const u=B.pa.find(m=>m.id===id);if(WG_LERN.some(l=>l[0]===k)||k==='menschengestalt'||k==='vierpfoten'||NX_LERN.some(l=>l[0]===k)){u.wolfG=1}if(VP_LERN.some(l=>l[0]===k)||k==='blutruhe'){u.vampG=1}const T=SK[k].t,fr=B.pa.find(m=>m!==u);if(T==='dead'||k==='hoffnung')fr.hp=0;
       if(k==='kraftgebet')fr.mp=10;window.__mp=B.pa.map(m=>m.mp);B.en=${JSON.stringify(g)}.map((q,i,a)=>mkEnemy(q,i,a.length));for(const e of B.en)e.hp=e.mhp=${tot}?1:99999;B.eff=[];B.parts=[];window.__f=0;window.__hp=B.pa.map(m=>m.hp);
       doCmd(u,{type:'sk',k,t:T==='en'?B.en[0]:T==='self'?u:fr}).then(()=>window.__f=1).catch(e=>{window.__f=2;console.error(e.stack)})}0`);
     let ms = 0; while (!(await ev('__f')) && ms < 9000) { await vor(100); ms += 100; }
-    const r = await ev(`(()=>{const u=B.pa.find(m=>m.id==='${h}');return{f:__f,ruhe:!u.ox&&!u.oy&&!u.rot&&!u.pose&&!u.cast&&!u.run&&!u.back,dim:B.dimT,an:!!TK_AN,dmg:B.en.some(e=>e.hp<e.mhp),wirkt:B.pa.some((m,i)=>m.hp>__hp[i]||m.mp>__mp[i]||m.buf||m.wolfG)||B.en.some(e=>e.hp<e.mhp||e.buf||e.sts||e.an||e.stolen)}})()`);
+    const r = await ev(`(()=>{const u=B.pa.find(m=>m.id==='${h}');return{f:__f,ruhe:!u.ox&&!u.oy&&!u.rot&&!u.pose&&!u.cast&&!u.run&&!u.back,dim:B.dimT,an:!!TK_AN,dmg:B.en.some(e=>e.hp<e.mhp),wirkt:B.pa.some((m,i)=>m.hp>__hp[i]||m.mp>__mp[i]||m.buf||m.wolfG||m.vampG)||B.en.some(e=>e.hp<e.mhp||e.buf||e.sts||e.an||e.stolen)}})()`);
     const angriff = await ev(`!['analyse','siegelbruch','faehrte','stehlen','schlummer','blendpulver','heulen'].includes('${k}')&&['en','all'].includes(SK['${k}'].t)`);
     // Gift, Blindheit, Wucht und Diebstahl gelingen nicht immer
     const ok = r.f === 1 && r.ruhe && !r.dim && !r.an && ms <= 5200 && (r.wirkt || ['stehlen', 'schlummer', 'wucht', 'menschengestalt', 'vierpfoten'].includes(k)) && (!angriff || r.dmg || k === 'wucht');

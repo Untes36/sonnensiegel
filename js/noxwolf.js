@@ -179,7 +179,7 @@ async function panikPruefen(){
 // Ist über Kael schon entschieden (alter Spielstand, Vampir, dreimal Nein), kommt er allein für Nox. Nox behält die Gestalt für immer.
 const nxOffen=()=>!!S&&has('wolf')&&!S.flags.noxWerwolf&&(S.flags.noxNein||0)<NW_ANGEBOT_MAX;
 const nxAngebotOk=()=>nxOffen()&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&!S.flags.endB&&!!(S.flags.halbwolf||S.flags.wolfNein||S.flags.vampir)
-  &&S.flags.wolfAngN!==nachtNr()&&((S.nxS=(S.nxS||0)+1)>=NW_ANGEBOT_SICHER||Math.random()<NW_ANGEBOT_P);
+  &&S.flags.wolfAngN!==nachtNr()&&S.flags.vampAngN!==nachtNr()&&((S.nxS=(S.nxS||0)+1)>=NW_ANGEBOT_SICHER||Math.random()<NW_ANGEBOT_P);
 async function nxAngebot(gleich){
   const f=S.flags,W=t=>say('Werwolf',t),N=t=>say('Nox',t),zweit=(f.noxNein||0)>0;f.wolfAngN=nachtNr();S.nxS=0;
   if(gleich)await Nar('Der Werwolf geht nicht. Er geht in die Hocke und sieht Nox an.');
@@ -207,7 +207,7 @@ async function nxAngebot(gleich){
   await Nar('Der Werwolf verschwindet zwischen den Bäumen, so lautlos, wie er kam.');
   save();return true}
 {const alt=nwAngebot;nwAngebot=async function(){const r=await alt();if(nxOffen())await nxAngebot(1);return r}}
-{const alt=nwNacht;nwNacht=async function(){return await alt()||(nxAngebotOk()?nxAngebot():false)}}
+// Den Besuch nur für Nox löst nwNacht in vampir.js aus
 
 /* ---------- Englisch ---------- */
 Object.assign(I18N_D,{

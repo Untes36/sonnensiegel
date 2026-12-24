@@ -1,5 +1,5 @@
 // Test für Nox als Werwolf (js/noxwolf.js): Angebot, Verwandlung, eigene Wolfskünste, Panik der Gegner, alter Spielstand
-// Aufruf (im Ordner tests):  node noxwolf-test.mjs [--bilder=ordner]   (unter einer Minute)
+// Aufruf (im Ordner tests):  node noxwolf-test.mjs [--bilder=ordner]   (etwa eine Minute)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,7 +43,14 @@ async function lauf(lang, fem) {
     soll(await ev(`!!S.flags.halbwolf===${!k}&&!!S.flags.noxWerwolf===${!n}&&__t.filter(t=>/${en ? 'vanishes|disappears' : 'verschwindet'}/.test(t)).length===1`), `${lang}: Hauptfigur ${k ? 'nein' : 'ja'}, Nox ${n ? 'nein' : 'ja'}: beides gilt getrennt, der Werwolf geht einmal`);
   }
   await ev("for(const x of['halbwolf','wolfNein','wolfAngN','noxWerwolf','noxNein'])delete S.flags[x];S.flags.vampir=1;S.nxS=69;__a=0;nxAngebotOk()?nxAngebot():0"); soll(await ev('S.flags.noxWerwolf===1&&!S.flags.halbwolf'), `${lang}: Ist die Hauptfigur Vampir, kommt der Werwolf trotzdem für Nox`);
-  await ev('delete S.flags.vampir;S.flags.halbwolf=1;delete S.flags.noxWerwolf;delete S.flags.wolfAngN;S.nxS=69;__t.length=0;0');
+  // Trägt die Hauptfigur Vampirblut, bietet der Werwolf ihr den Rückweg an und fragt danach nach Nox
+  for (const [k, n] of [[0, 0], [0, 1], [1, 0], [1, 1]]) {
+    await ev(`for(const x of['halbwolf','wolfNein','wolfAngN','noxWerwolf','noxNein','vampSeitN','vampAngN'])delete S.flags[x];S.flags.vampir=1;S.nwS=999;__t.length=0;__a=q=>/Nox/.test(q)?${n}:${k};nwNacht()`);
+    soll(await ev(`!!S.flags.halbwolf===${!k}&&!!S.flags.vampir===${!!k}&&!!S.flags.noxWerwolf===${!n}&&__t.filter(t=>/${en ? 'vanishes|disappears' : 'verschwindet'}/.test(t)).length===1`), `${lang}: als Vampir: Wechsel ${k ? 'nein' : 'ja'}, Nox ${n ? 'nein' : 'ja'}`);
+  }
+  await ev("for(const x of['wolfAngN','noxWerwolf','noxNein','vampAngN'])delete S.flags[x];S.flags.vampir=1;S.flags.wolfNein=3;S.nxS=69;__a=0;nwNacht()"); soll(await ev('S.flags.noxWerwolf===1&&S.flags.vampir===1'), `${lang}: Auch wenn er die Hauptfigur nicht mehr fragt, kommt er für Nox`);
+  await ev("for(const x of['halbwolf','wolfNein','wolfAngN','vampAngN'])delete S.flags[x];S.flags.noxWerwolf=1;S.flags.halbwolf=1;S.flags.wolfAngN=0;S.vpS=999;__a=0;vpAngebot()"); soll(await ev('S.flags.vampir===1&&!S.flags.halbwolf&&S.flags.noxWerwolf===1'), `${lang}: Wird die Hauptfigur Vampir, behält Nox den Werwolf`);
+  await ev('delete S.flags.vampAngN;delete S.flags.wolfNein;delete S.flags.vampir;S.flags.halbwolf=1;delete S.flags.noxWerwolf;delete S.flags.wolfAngN;S.nxS=69;__t.length=0;0');
   await ev('__a=1;nwNacht()'); soll(await ev('S.flags.noxNein===1&&!S.flags.noxWerwolf&&!nxAngebotOk()'), `${lang}: Ablehnen geht, in derselben Nacht fragt er nicht noch einmal`);
   await ev('delete S.flags.wolfAngN;S.nxS=69;__a=0;nwNacht()'); soll(await ev('S.flags.noxWerwolf===1&&!nxOffen()'), `${lang}: Wer schon Halbwolf ist, wird später nach Nox gefragt`);
   await ev('delete S.flags.noxWerwolf;delete S.flags.wolfAngN;S.flags.noxNein=2;__a=1;nwNacht();S.nxS=69;nwNacht()'); soll(await ev('S.flags.noxNein===3&&!nxOffen()'), `${lang}: Nach dreimal Nein ist Schluss`);
@@ -84,7 +91,7 @@ async function lauf(lang, fem) {
   await tu(0, 'menschengestalt'); soll(JSON.stringify(await werte()) === JSON.stringify(vor), `${lang}: Verwandelt sich Kael zurück, endet sie`);
   await tu(1, 'vierpfoten'); soll(await ev(`!B.pa[1].wolfG&&B.pa[1].st.atk===${nAtk}`), `${lang}: Rückwandlung stellt Nox' Werte her`);
   await tu(1, 'werwolfgestalt'); soll(await ev('B.pa[1].wolfG&&!B.en.some(e=>e.panik)'), `${lang}: Nox allein löst keine Panik aus`);
-  await ev('B.pa[0].vampG=1;phaseCheck()'); soll(await ev('B.en.every(e=>e.panik)'), `${lang}: Vampir und Werwolf zusammen lösen Panik aus`); await ev('delete B.pa[0].vampG;phaseCheck()');
+  await ev('S.flags.vampir=1;delete S.flags.halbwolf;0'); await tu(0, 'vampirgestalt'); soll(await ev('B.pa[0].vampG&&B.en.every(e=>e.panik)'), `${lang}: Vampir und Werwolf zusammen lösen Panik aus`); await bild('vampir-panik'); await tu(0, 'blutruhe'); soll(JSON.stringify(await werte()) === JSON.stringify(vor), `${lang}: Legt sich die Vampirgestalt, endet sie`);
   // Kampfende räumt auf: der Auto-Kampf gewinnt mit der neuen Gestalt
   await ev('for(const e of B.en)e.hp=1;0'); await page.waitForSelector('.cmd'); await knopf('Auto');
   await page.waitForFunction(() => window.__ende, null, { timeout: 40000 }); soll(await ev("__ende==='win'&&S.party.every(m=>!m.wolfG&&!m.wolfVor)"), `${lang}: Sieg, danach sind alle wieder sie selbst`);

@@ -371,12 +371,12 @@ function autoCmd(m){
   return{type:'atk',t};
 }
 // Verwandlungen stehen als eigener Punkt im Kampfmenü, nicht unter Technik
-const GESTALTEN=['wolfsgestalt','werwolfgestalt'],gestaltVon=m=>skillsOf(m).find(k=>GESTALTEN.includes(k));
+const GESTALTEN=['wolfsgestalt','vampirgestalt','werwolfgestalt'],gestaltVon=m=>skillsOf(m).find(k=>GESTALTEN.includes(k));
 async function chooseCmd(m){
   while(true){
     const pt=planText();if(pt)note(pt);else quiet();
     const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
-    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else{const v=gestaltVon(m);if(v)its.push({l:SK[v].kurz||SK[v].n,r:SK[v].mp+' MP',k:'verwandeln',dis:m.mp<SK[v].mp})}its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(m.vampG)its.push({l:'Blutkünste',k:'blut'});else{const v=gestaltVon(m);if(v)its.push({l:SK[v].kurz||SK[v].n,r:SK[v].mp+' MP',k:'verwandeln',dis:m.mp<SK[v].mp})}its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
@@ -387,9 +387,9 @@ async function chooseCmd(m){
     if(r==='ruf'){const id=await waWahl();if(!id)continue;return{type:'ruf',id}}
     if(r==='swap'){const rs=swapRes(m);const s=await menu(rs.map(x=>{const st=stats(x);return{l:x.n,r:`${x.hp}/${st.mhp}`}}),{cls:'sub',title:'Wer kommt herein?'});if(s<0)continue;return{type:'swap',r:rs[s]}}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
-    if(r===1||r==='wolf'){
-      const wk=r==='wolf',ks=wk?wolfsKuenste(m):skillsOf(m).filter(k=>!GESTALTEN.includes(k));
-      const k=await technikMenu(m,ks,wk?'Wolfskünste':'Technik');if(!k)continue;const tt=SK[k].t;
+    if(r===1||r==='wolf'||r==='blut'){
+      const ks=r==='wolf'?wolfsKuenste(m):r==='blut'?blutKuenste(m):skillsOf(m).filter(k=>!GESTALTEN.includes(k));
+      const k=await technikMenu(m,ks,r==='wolf'?'Wolfskünste':r==='blut'?'Blutkünste':'Technik');if(!k)continue;const tt=SK[k].t;
       if(tt==='en'){const t=await pickEnemy();if(!t)continue;return{type:'sk',k,t}}
       if(tt==='ally'){const t=await pickAlly(false,SK[k].nichtSelbst&&m);if(!t)continue;return{type:'sk',k,t}}
       if(tt==='self')return{type:'sk',k,t:m};
