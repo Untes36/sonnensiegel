@@ -80,6 +80,8 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 ## Waffen und Rüstungen
 
+`node sense-test.mjs` prüft Kaelas Sensen (unter einer Minute): Bild und Name jeder Waffe, Schwung, Techniken, Ultimate, Rückblende, alter Spielstand, deutsch und englisch, und dass Kael sein Schwert behält. Ein neues Schwert für Kael braucht einen Eintrag in `SENSE` (js/sense.js).
+
 `node schmiede-test.mjs` zieht jeder Figur jedes Stück an, das sie tragen darf (rund eine Minute): Kampf, Karte und Porträt, dazu Laden, alter Spielstand und ein Kampf in zwei Sprachen. Eine neue Waffe braucht eine Zeichnung in `SW_BILD` oder eine Grundform aus `SW_ART` (js/schmiede.js).
 
 ## Musik der Fraktionen

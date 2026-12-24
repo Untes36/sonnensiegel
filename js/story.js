@@ -61,7 +61,7 @@ async function talkAurel(){
       if(has('brann')&&!S.flags.kessel){await Br('Kessel liegt auf dem Weg. Südlich vom Grenzweg.');await Br('Ich will da einmal hin, {Kleiner|Kleine}. Nur einmal. Kommst du mit?');await K('Natürlich, Brann.')}
       save();
     }else await say('Aurelian',ch2Open()?'Der Nebelwald wartet, Kael. Die Brut darf keine Zuflucht finden.':'Alle drei Gebiete, Kael: die Bucht, der Pass und das Moor. Erst dann der Wald.');
-    if(!S.flags.gift1){S.flags.gift1=1;await say('Aurelian','Nimm die Sonnenklinge. Geschmiedet aus dem Gold, das die Siedler dem Orden für das neue Land gezahlt haben.');await gainGear('sonnenklinge','Erhalten')}
+    if(!S.flags.gift1){S.flags.gift1=1;await say('Aurelian','Nimm die {Sonnenklinge|Sonnensense}. Geschmiedet aus dem Gold, das die Siedler dem Orden für das neue Land gezahlt haben.');await gainGear('sonnenklinge','Erhalten')}
     return;
   }
   if(!S.flags.bericht3){S.flags.bericht3=1;
@@ -415,19 +415,19 @@ async function smithMenu(){
     if(!m)return;
     while(true){
       const sl=['w','a','h'].filter(k=>m.eq[k]);
-      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id)}`,r:u>=3?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
+      const r=await menu(sl.map(k=>{const id=m.eq[k],u=upOf(id);return{l:`${SLOT[k]}: ${eqN(id,m)}`,r:u>=3?'Maximum':`→ +${u+1}`}}).concat([{l:'Materialien ansehen'},{l:'Zurück'}]),{cls:'center shopm',title:`Schmiede · ${S.gold} Gold`});
       if(r===sl.length){await info(matHTML());continue}
       if(r<0||r>sl.length)break;
       const k=sl[r],id=m.eq[k],u=upOf(id);
-      if(u>=3){await info(`<h3>${esc(eqN(id))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
+      if(u>=3){await info(`<h3>${esc(eqN(id,m))}</h3><p>Besser geht es nicht mehr.</p>`);continue}
       const rc=RECIPE[k][u],ok=S.gold>=rc.g&&Object.entries(rc.m).every(([q,n])=>(S.mat[q]||0)>=n);
       const cost=`${rc.g} Gold, `+Object.entries(rc.m).map(([q,n])=>`${MAT[q]} ${(S.mat[q]||0)}/${n}`).join(', ');
-      const a=await ask(`${eqN(id)} auf +${u+1} schmieden? Kosten: ${cost}.`,[ok?'Schmieden':'Es fehlt noch etwas','Zurück'],'Schmiedin');
+      const a=await ask(`${eqN(id,m)} auf +${u+1} schmieden? Kosten: ${cost}.`,[ok?'Schmieden':'Es fehlt noch etwas','Zurück'],'Schmiedin');
       if(a!==0)continue;
       if(!ok){sfx('no');continue}
       S.gold-=rc.g;for(const[q,n] of Object.entries(rc.m))S.mat[q]-=n;S.up[id]=u+1;
       await fadeTo(.6,150);sfx('hit');await sleep(250);sfx('hit');await sleep(250);sfx('lvl');await fadeTo(0,200);
-      await say('Schmiedin',`Fertig. ${eqN(id)}. Pass gut darauf auf.`);save();
+      await say('Schmiedin',`Fertig. ${eqN(id,m)}. Pass gut darauf auf.`);save();
     }
     if(S.party.length===1)return;
   }
@@ -627,7 +627,7 @@ async function gainGear(gid,verb){
   const who=S.party.filter(m=>it.who.includes(m.id));
   if(!who.length)return;
   const r=await ask(`${it.n} gleich anlegen?`,who.map(m=>`${m.n} ausrüsten`).concat(['Später']));
-  if(r>=0&&r<who.length){equip(who[r],it.s,gid);await Nar(`${who[r].n} trägt jetzt: ${it.n}.`)}
+  if(r>=0&&r<who.length){equip(who[r],it.s,gid);await Nar(`${who[r].n} trägt jetzt: ${eqName(gid,who[r])}.`);await senseUmbau(who[r],gid)}
 }
 function equip(m,slot,gid){
   const old=m.eq[slot];if(old)S.gear[old]=(S.gear[old]||0)+1;
@@ -2219,7 +2219,8 @@ function diffTxt(m,trial){
 function drawPrev(c,m){
   const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
   x.fillStyle='#16246e';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22358f';x.fillRect(0,c.height-14,c.width,14);
-  fig({...lookOf(m),pose:'idle',eye:'open'},c.width-72-20,c.height-32*3-5,3,{ctx:x,hd:1});
+  const l=lookOf(m);if(l.w&&l.w.t==='sense')l.wa=SE_ZEIGEN;
+  fig({...l,pose:'idle',eye:'open'},c.width-72-20,c.height-32*3-5,3,{ctx:x,hd:1});
 }
 async function equipMember(m){
   const slots=['w','a','h','r'];let pos=0;
@@ -2231,22 +2232,22 @@ async function equipMember(m){
     const show=trial=>{const tm={...m,zeigH:!!trial.h,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
       pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)};
     show({});
-    const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k])})).concat(m.eq.h?[{l:'Kopfschutz anzeigen',r:S.helmAus&&S.helmAus[m.id]?'Aus':'An'}]:[],[{l:'Fertig'}]),{host:d,start:pos});
+    const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k],m)})).concat(m.eq.h?[{l:'Kopfschutz anzeigen',r:S.helmAus&&S.helmAus[m.id]?'Aus':'An'}]:[],[{l:'Fertig'}]),{host:d,start:pos});
     if(r<0||r===slots.length+(m.eq.h?1:0)){shut();return}
     pos=r;
     if(r===slots.length){S.helmAus=S.helmAus||{};if(S.helmAus[m.id])delete S.helmAus[m.id];else S.helmAus[m.id]=1;shut();continue}
     const k=slots[r];
-    const opts=Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id].s===k&&EQ[id].who.includes(m.id)).map(id=>({l:eqN(id)+(S.gear[id]>1?' ×'+S.gear[id]:''),r:diffTxt(m,{[k]:id}),id}));
+    const opts=Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id].s===k&&EQ[id].who.includes(m.id)).map(id=>({l:eqN(id,m)+(S.gear[id]>1?' ×'+S.gear[id]:''),r:diffTxt(m,{[k]:id}),id}));
     if((k==='h'||k==='r')&&m.eq[k])opts.push({l:'Ablegen',r:diffTxt(m,{[k]:null}),id:null});
     opts.forEach(o=>{if(o.id&&EQ[o.id].fx)o.r=(o.r==='±0'?'':o.r+' ')+'✦'});
     if(!opts.length){shut();await say('',k==='r'?'Kein Schmuck im Gepäck.':`Keine passende ${SLOT[k]==='Kopf'?'Kopfbedeckung':SLOT[k]} im Gepäck.`);continue}
     const c=await menu(opts,{host:d,title:SLOT[k],move:i=>show({[k]:opts[i].id})});
     if(c>=0)equip(m,k,opts[c].id);
-    shut();
+    shut();if(c>=0)await senseUmbau(m,opts[c].id);
   }
 }
 function statusHTML(){
-  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>`:''}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k]))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>`:''}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){
@@ -2279,7 +2280,7 @@ async function pickHero(){
   const c=d.querySelector('canvas'),p=d.querySelector('.ht');
   const opts=[{n:'Kael',t:'Ritter des Sonnenordens',lk:'kael'},{n:'Kaela',t:'Ritterin des Sonnenordens',lk:'kaela'}];
   const show=i=>{if(i<0||i>1)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,96,96);
-    fig({...LK[opts[i].lk],w:EQ.ordensschwert.v,a:EQ.kettenhemd.v,seal:1,pose:'idle',eye:'open'},12,0,3,{ctx:x,hd:1});p.textContent=opts[i].t};
+    fig({...LK[opts[i].lk],w:i?SENSE.ordensschwert.v:EQ.ordensschwert.v,a:EQ.kettenhemd.v,seal:1,pose:'idle',eye:'open'},12,0,3,{ctx:x,hd:1});p.textContent=opts[i].t};
   show(0);
   const r=await menu(opts.map(o=>({l:o.n})),{host:d,cancel:true,move:show});
   d.remove();return r;

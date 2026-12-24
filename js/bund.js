@@ -45,7 +45,7 @@ async function bundAusruestung(){
     for(const k of neu)S.gear[k]=1;
     sfx('lvl');
     await Nar(id==='wolf'?(b==='kreis'?'Auch für Nox ist etwas dabei: Dornenkrallen, ein Harnisch aus geflochtenen Wurzeln und eine Stirnplatte mit kleinem Geweih.':'Auch für Nox ist etwas dabei: silberne Mondkrallen, ein Harnisch, dunkel wie die Nacht, und eine Stirnplatte mit Sichelmond.')
-      :(b==='kreis'?'Der Kreis übergibt Kael die Dornenklinge, den Rindenpanzer und den Geweihhelm.':'Die Dämmerung übergibt Kael die Mondsichelklinge, den Mondharnisch und den Mondhelm.'));
+      :(b==='kreis'?'Der Kreis übergibt Kael die {Dornenklinge|Dornensense}, den Rindenpanzer und den Geweihhelm.':'Die Dämmerung übergibt Kael die {Mondsichelklinge|Mondsichelsense}, den Mondharnisch und den Mondhelm.'));
     const r=await ask(id==='wolf'?'Nox die neue Ausrüstung anlegen?':'Die neue Ausrüstung gleich anlegen?',['Anlegen','Später']);
     if(r===0)for(const k of neu)equip(m,EQ[k].s,k);
     save();
@@ -217,8 +217,8 @@ Object.assign(I18N_D,{
   'Mondsichelklinge':'Crescent Blade','Mondharnisch':'Moon Armor','Dornenklinge':'Thornblade','Rindenpanzer':'Bark Armor','Mondkrallen':'Moon Claws','Nachtharnisch':'Night Barding','Dornenkrallen':'Thorn Claws','Wurzelharnisch':'Root Barding','Mondhelm':'Moon Helm','Geweihhelm':'Antler Helm','Mondstirnplatte':'Moon Headplate','Geweihstirnplatte':'Antler Headplate',
   'Auch für Nox ist etwas dabei: Dornenkrallen, ein Harnisch aus geflochtenen Wurzeln und eine Stirnplatte mit kleinem Geweih.':'There’s something for Nox, too: thorn claws, a harness of woven roots, and a headplate with small antlers.',
   'Auch für Nox ist etwas dabei: silberne Mondkrallen, ein Harnisch, dunkel wie die Nacht, und eine Stirnplatte mit Sichelmond.':'There’s something for Nox, too: silver moon claws, a harness as dark as the night, and a headplate with a crescent moon.',
-  'Der Kreis übergibt Kael die Dornenklinge, den Rindenpanzer und den Geweihhelm.':'The Circle gives Kael the Thornblade, the Bark Armor and the Antler Helm.',
-  'Die Dämmerung übergibt Kael die Mondsichelklinge, den Mondharnisch und den Mondhelm.':'The Dusk gives Kael the Crescent Blade, the Moon Armor and the Moon Helm.',
+  'Der Kreis übergibt Kael die {Dornenklinge|Dornensense}, den Rindenpanzer und den Geweihhelm.':'The Circle gives Kael the {Thornblade|Thorn Scythe}, the Bark Armor and the Antler Helm.',
+  'Die Dämmerung übergibt Kael die {Mondsichelklinge|Mondsichelsense}, den Mondharnisch und den Mondhelm.':'The Dusk gives Kael the {Crescent Blade|Crescent Scythe}, the Moon Armor and the Moon Helm.',
   'Nox die neue Ausrüstung anlegen?':'Put the new gear on Nox?','Die neue Ausrüstung gleich anlegen?':'Put on the new gear now?','Anlegen':'Equip',
   'Neue Techniken: Rankenhieb, Heilende Blüte, Dornenfessel, Rindenschild, Wurzelheilung und mehr. Neue Ultimate: Weltenbaum.':'New techniques: Vine Strike, Healing Bloom, Thorn Snare, Bark Shield, Root Mending and more. New ultimate: World Tree.',
   'Neue Techniken: Schattenhieb, Mondtau, Mondsichel, Nachtmantel, Schwarzer Mond und mehr. Neue Ultimate: Ewige Nacht.':'New techniques: Shadow Strike, Moondew, Crescent Cut, Night Cloak, Black Moon and more. New ultimate: Endless Night.',

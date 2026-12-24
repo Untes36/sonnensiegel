@@ -175,7 +175,7 @@ async function fqPosten(){
   if(r===0&&S.gold<200){await Nar('Kael hat nicht genug Gold.');return}
   if(r===0){S.gold-=200;await K('Meine Begleiter. Und das hier ist für Eure Mühe.');await say('Inquisitor','...Gute Reise, Ritter.');f.fam=1}
   else if(r===1){
-    if(await battle(['ritter','inquis'],{noFlee:1,intro:'Kael zieht das Schwert gegen den Ordensposten!'})!=='win')return;
+    if(await battle(['ritter','inquis'],{noFlee:1,intro:'Kael zieht {das Schwert|die Sense} gegen den Ordensposten!'})!=='win')return;
     addRuf('ruf_orden',-1);f.fam=2}
   else{f.fam=3;addRuf('ruf_kreis',-2);addRuf('ruf_orden',1);
     await K('Flüchtlinge aus Weidenau. Nehmt sie mit.');
@@ -469,7 +469,7 @@ Object.assign(I18N_D,{
  'Kael hat nicht genug Gold.':'Kael doesn’t have enough gold.',
  'Meine Begleiter. Und das hier ist für Eure Mühe.':'My companions. And this is for your trouble.',
  '...Gute Reise, Ritter.':'...Safe travels, sir.',
- 'Kael zieht das Schwert gegen den Ordensposten!':'Kael draws his sword against the checkpoint!',
+ 'Kael zieht {das Schwert|die Sense} gegen den Ordensposten!':'Kael {draws his sword|raises her scythe} against the checkpoint!',
  'Flüchtlinge aus Weidenau. Nehmt sie mit.':'Refugees from Weidenau. Take them.',
  'Nein! Hedda hat gesagt, Ihr seid anders!':'No! Hedda said you were different!',
  'Die Ritter führen die Familie ab. Der kleine Holzvogel bleibt im Gras liegen.':'The knights lead the family away. The little wooden bird is left lying in the grass.',

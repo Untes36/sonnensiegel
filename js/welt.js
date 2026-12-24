@@ -27,7 +27,7 @@ const RECIPE={w:[{g:80,m:{gel:2,knochen:1}},{g:180,m:{splitter:2,hfeder:2}},{g:3
  a:[{g:80,m:{seide:2,gel:1}},{g:180,m:{panzer:2,holz:2}},{g:350,m:{schuppe:2,panzer:2}}],
  h:[{g:60,m:{knochen:2}},{g:150,m:{hfeder:2,seide:1}},{g:300,m:{schuppe:1,panzer:2}}]};
 const upOf=id=>(S&&S.up&&S.up[id])||0;
-const eqN=id=>EQ[id]?EQ[id].n+(upOf(id)?' +'+upOf(id):''):'—';
+const eqN=(id,m)=>EQ[id]?eqName(id,m)+(upOf(id)?' +'+upOf(id):''):'—';
 function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.hp+q[0]*l),mmp:Math.round(b.mp+q[1]*l),atk:Math.round(b.atk+q[2]*l),def:Math.round(b.def+q[3]*l),mag:Math.round(b.mag+q[4]*l),spd:Math.round(b.spd+q[5]*l)};
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}const ac=EQ[e.r];if(ac&&ac.fx==='lp')s.mhp=Math.round(s.mhp*1.15);if(ac&&ac.fx==='mp')s.mmp=Math.round(s.mmp*1.2);return s}
 // So viele Risse braucht das Siegel, bevor Kael es abnehmen kann (vorher 6, war zu schnell erreicht)

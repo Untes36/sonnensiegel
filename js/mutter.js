@@ -165,7 +165,7 @@ async function magnusLivia(){
 /* ---------- Die Mondlose: letzte Gegnerin nach Magnus ---------- */
 LK.livia={hair:'#2a1e3a',hs:'long',fem:1,skin:'#9a8ab0',a:{t:'robe',c:'#140c22',trim:'#8a6ad0',sash:'#3a2a5a'},cape:'#0a0614',h:{t:'krone',c:'#5a4a7a'},legs:'#140c22',w:{t:'stab',c:'#2a1e3a',o:'#cfc0ff'}};
 EN.mondlose={boss:1,real:1,lvS:1,noEsc:1,n:'Die Mondlose',tn:'Die Mondlose',look:'livia',hp:4800,atk:44,def:15,mag:44,spd:11,xp:0,g:0,wk:'licht',
- lines:['*Ein Wiegenlied, rückwärts gesungen*','Mein Licht... warum trägst du ein Schwert?','*Hundert Stimmen weinen mit ihr*']};
+ lines:['*Ein Wiegenlied, rückwärts gesungen*','Mein Licht... warum trägst du {ein Schwert|eine Sense}?','*Hundert Stimmen weinen mit ihr*']};
 LORE.mondlose=['Die Herrin der echten Schatten. Wo sie geht, folgen ihr die Toten, um die keiner weint.','Livia, Kaels Mutter. Man nahm ihr das Kind, und ihre Trauer wurde größer als die Nacht.'];
 PHASE.mondlose=['Die Schatten um sie werden dichter. Das Wiegenlied wird lauter.'];
 BOSSRUF.mondlose=['Ich habe dich gesucht. In jedem Grab. In jedem Dorf, das sie geleert haben.','Mein Licht... sing mit mir. Nur einmal.'];
@@ -357,7 +357,7 @@ Object.assign(I18N_D,{
  "Du hast ihr ein Grab gebaut. Ein leeres.":"You built her a grave. An empty one.",
  "Ich habe dich fortgegeben, damit du sie nie siehst. Damit du nie weißt, was ich weiß.":"I gave you away so you would never see her. So you would never know what I know.",
  "Die Mondlose":"The Moonless One","Livia, die Mondlose":"Livia, the Moonless One","Livia":"Livia",
- "*Ein Wiegenlied, rückwärts gesungen*":"*A lullaby, sung backwards*","Mein Licht... warum trägst du ein Schwert?":"My light... why do you carry a sword?","*Hundert Stimmen weinen mit ihr*":"*A hundred voices weep with her*",
+ "*Ein Wiegenlied, rückwärts gesungen*":"*A lullaby, sung backwards*","Mein Licht... warum trägst du {ein Schwert|eine Sense}?":"My light... why do you carry a {sword|scythe}?","*Hundert Stimmen weinen mit ihr*":"*A hundred voices weep with her*",
  "Die Herrin der echten Schatten. Wo sie geht, folgen ihr die Toten, um die keiner weint.":"Mistress of the real shadows. Wherever she goes, the dead no one weeps for follow her.",
  "Livia, Kaels Mutter. Man nahm ihr das Kind, und ihre Trauer wurde größer als die Nacht.":"Livia, Kael's mother. They took her child, and her grief grew larger than the night.",
  "Die Schatten um sie werden dichter. Das Wiegenlied wird lauter.":"The shadows around her thicken. The lullaby grows louder.",

@@ -246,7 +246,7 @@ function heHexenhut(M,c,w){const h=heRamp(c,'#08040f','#c8a8f0');
   M.s([[12,.4,5.2],[13,-4,3.6],[15,-8,2],[18.4,-9.6+w*.3,1],[20.6,-7.6+w*.6,.5]],h,{rand:1,h:.54,glanz:[.3,.14,.2]});
   M.ln(7.4,-.6,17,-.6,'#8a5ac8');M.ln(7.4,.4,17.4,.4,'#5a3490');M.p(10,-1,'#ffe07a',2,2);M.p(11,-1,'#8a5ac8');M.p(20,-6+w*.6,'#ffe07a');M.p(20,-5+w*.6,'#e0a92c')}
 HELD.kampf=function(o,P,pose,fr,sw){
-  const HA=HELD.haar[heId(o)],PS=POSE[pose]||{},UX=PS.dx||0,ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
+  const HA=HELD.haar[heId(o)],PS=o.wa||(o.w&&o.w.t==='sense'&&SE_POSE[pose])||POSE[pose]||{},UX=PS.dx||0,ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
   const plate=ar.t==='platte',robe=ar.t==='robe',kneel=pose==='kneel',UY=robe&&kneel?2:(PS.dy||0);
   P.ho=[UX,UY];
   const A=(x,y,w,h,c,s)=>P.push([x+UX,y+UY,w,h,c,s]);
@@ -368,8 +368,9 @@ HELD.kampf=function(o,P,pose,fr,sw){
   if(wv){const W=[];
     if(!H&&o.pid==='cassian'&&wv.t==='speer'){hdWeapon((x,y,ww,h,cc,s)=>W.push([x,y,ww,h,cc,s]),wv);P.push(...rotWeapon(W,-24,[hx+UX,hy+UY]))}
     else if(!H){hdWeapon((x,y,ww,h,cc,s)=>W.push([x+UX,y+UY,ww,h,cc,s]),wv);P.push(...W)}
-    else{hdWeapon((x,y,ww,h,cc,s)=>W.push([x,y,ww,h,cc,s]),wv);const base=['stab','gabel','speer','krumm','stock'].includes(wv.t)?-90:-135;
-      if(wv.t==='korb')for(const p of W)P.push([p[0]+hx-3+UX,p[1]+hy-19+UY,p[2],p[3],p[4],p[5]]);
+    else{hdWeapon((x,y,ww,h,cc,s)=>W.push([x,y,ww,h,cc,s]),wv);const base=['stab','gabel','speer','krumm','stock','sense'].includes(wv.t)?-90:-135;
+      if(wv.t==='sense'&&PS.hinten)P.unshift(...rotWeapon(W,PS.a+90,[hx+UX,hy+UY]));
+      else if(wv.t==='korb')for(const p of W)P.push([p[0]+hx-3+UX,p[1]+hy-19+UY,p[2],p[3],p[4],p[5]]);
       else for(const p of rotWeapon(W,(PS.a||base)-base,[hx+UX,hy+UY]))P.push(p)}
     // Finger um den Griff
     if(wv.t!=='klaue'){M.p(hx-1,hy,(plate?r:sk)[4],2,1);M.p(hx-1,hy+1,(plate?r:sk)[2],2,1);M.leeren()}}

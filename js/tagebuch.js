@@ -80,7 +80,7 @@ const TB=[
  {k:'hoehle',w:f=>f.endB,n:'Ohne Siegel',t:['Ich habe das Siegel abgenommen. In der Höhle waren Kinder. Nur Kinder. Mein ganzes Leben lang habe ich sie Brut genannt. Ich höre nicht mehr auf, ihre Gesichter zu sehen. Ich will es auch nicht mehr.']},
  {k:'route',w:f=>f.route,n:'Nach Aurenhall',t:['Ich gehe nach Aurenhall. Aurelian soll mir in die Augen sehen. Lyra geht neben mir. Sie hat mir nicht verziehen. Aber sie geht neben mir.']},
  // Rückblenden hinterlassen eigene Einträge
- {k:'rb1',w:()=>rbHat(1),n:'Erinnerung · Das Holzschwert',t:['Am Feuer kam eine Erinnerung zurück. Ein Hof hinter einer Kaserne, ein Holzschwert, ein Mann im roten Mantel. „Ein Ritter sieht nicht hin. Er schlägt zu.“ Ich war vielleicht fünf.']},
+ {k:'rb1',w:()=>rbHat(1),n:'Erinnerung · {Das Holzschwert|Die Holzsense}',t:['Am Feuer kam eine Erinnerung zurück. Ein Hof hinter einer Kaserne, {ein Holzschwert|eine Holzsense}, ein Mann im roten Mantel. „{Ein Ritter sieht nicht hin. Er schlägt zu.|Wer mäht, zählt die Halme nicht.}“ Ich war vielleicht fünf.']},
  {k:'rb2',w:()=>rbHat(2),n:'Erinnerung · Saure Äpfel',t:['Ein Junge mit Sommersprossen und ich haben Äpfel gestohlen. Der Mann im roten Mantel hat nur ihn bestraft. „Ein Erbe wird nicht geschlagen.“ Ich habe mich damals geschämt. Ich schäme mich heute noch.'],
   wahr:'Ich habe gesagt, dass es meine Idee war. Es hat nichts geändert. Aber der Junge hat mich danach angegrinst.'},
  {k:'rb3',w:()=>rbHat(3),n:'Erinnerung · Durch das Siegel',t:['Der Mann ließ mich durch sein Siegel sehen. Die Wäscherin und der Junge wurden zu Schatten mit roten Augen. Ich habe geschrien. Er hat gesagt: „Gewöhn dich daran.“ Ich habe mich daran gewöhnt.']},
@@ -113,7 +113,7 @@ async function tagebuchMenu(){
 /* ---------- Rückblenden: kurze spielbare Erinnerungen an Kaels Kindheit ----------
    Am Lagerfeuer kann Kael sich erinnern. Dann spielt man den kleinen Kael auf dem Hof hinter der Kaserne. */
 const rbHat=n=>(S.rbSeen||[]).includes(n);
-const RB_N={1:'Das Holzschwert',2:'Saure Äpfel',3:'Durch das Siegel',4:'Das Tor'};
+const RB_N={1:'{Das Holzschwert|Die Holzsense}',2:'Saure Äpfel',3:'Durch das Siegel',4:'Das Tor'};
 const RB_W={1:f=>f.wacht,2:f=>f.hirte,3:f=>f.kessel||f.hexe,4:f=>f.archiv||f.koloss};
 const rbNext=()=>{if(!S.seal||S.flags.endB||S.flags.final||S.rb)return 0;for(let n=1;n<=4;n++){if(rbHat(n))continue;return RB_W[n](S.flags)?n:0}return 0};
 const MANN='Mann im roten Mantel',RB_MANN={...LK.magnus,beard:null,hair:'#d8c48a'};
@@ -141,7 +141,7 @@ function rbEnts(){
   const n=S.rb,f=S.rbF||{},a=[];
   if(n===1){
     a.push({id:'rbm',x:8,y:6,lk:RB_MANN,talk:rb1Mann});
-    if(!f.s)a.push({id:'rbs',x:5,y:9,item:1,talk:rb1Schwert});
+    if(!f.s)a.push({id:'rbs',x:5,y:9,item:1,bild:S.fem&&seHolz,talk:rb1Schwert});
     a.push({id:'rbwolf',x:10,y:7,look:'wolfjung',talk:rbWelpe});
     a.push({id:'rbp',x:16,y:7,dummy:1,talk:rb1Puppe});
   }
@@ -193,16 +193,16 @@ async function rbEnde(){
 // 1 · Das Holzschwert
 async function rb1Mann(){const f=S.rbF;
   if(!f.m){f.m=1;await say(MANN,'Da bist du ja. Steh gerade. Ein Ritter krümmt sich nicht.');await K('Ja, Herr.');
-    await say(MANN,'Dort drüben liegt ein Schwert. Heb es auf und zeig der Strohpuppe, wer du bist.');return}
-  if((f.h||0)<3)return say(MANN,f.s?'Die Puppe wartet. Dreimal. Und nicht die Augen zumachen.':'Das Schwert. Heb es auf.');
+    await say(MANN,'Dort drüben liegt {ein Schwert. Heb es|eine Sense. Heb sie} auf und zeig der Strohpuppe, wer du bist.');return}
+  if((f.h||0)<3)return say(MANN,f.s?'Die Puppe wartet. Dreimal. Und nicht die Augen zumachen.':'{Das Schwert. Heb es|Die Sense. Heb sie} auf.');
   await say(MANN,'Nicht schlecht. Du hast gezögert, beim ersten Schlag.');await K('Die Puppe hat ein Gesicht, Herr. Jemand hat ihr eins gemalt.');
-  await say(MANN,'Ein Ritter sieht nicht hin. Er schlägt zu. Merk dir das.');await K('...Ja, Herr.');
-  await Nar('Der Mann geht. Er dreht sich nicht um. Kael hält das Holzschwert noch lange fest.');
+  await say(MANN,'{Ein Ritter sieht nicht hin. Er schlägt zu.|Wer mäht, zählt die Halme nicht.} Merk dir das.');await K('...Ja, Herr.');
+  await Nar('Der Mann geht. Er dreht sich nicht um. Kael hält {das Holzschwert|die Holzsense} noch lange fest.');
   await rbEnde();
 }
 async function rb1Schwert(){const f=S.rbF;
-  if(!f.m)return Nar('Ein kleines Holzschwert liegt im Gras. Ohne Erlaubnis traut sich Kael nicht, es zu nehmen.');
-  f.s=1;sfx('ok');await Nar('Kael hebt das Holzschwert auf. Es ist schwerer, als es aussieht.');
+  if(!f.m)return Nar('{Ein kleines Holzschwert|Eine kleine Holzsense} liegt im Gras. Ohne Erlaubnis traut sich Kael nicht, {es|sie} zu nehmen.');
+  f.s=1;sfx('ok');await Nar('Kael hebt {das Holzschwert auf. Es ist schwerer, als es|die Holzsense auf. Sie ist schwerer, als sie} aussieht.');
 }
 async function rb1Puppe(){const f=S.rbF;
   if(!f.s)return Nar('Eine Strohpuppe an einem Pfahl. Jemand hat ihr mit Kohle ein Gesicht gemalt.');
@@ -416,12 +416,12 @@ Object.assign(I18N_D,{
  "Ich wusste es. Ich wusste es schon lange.":"I knew. I'd known for a long time.",
  "Ohne Siegel":"Without the Seal","Ich habe das Siegel abgenommen. In der Höhle waren Kinder. Nur Kinder. Mein ganzes Leben lang habe ich sie Brut genannt. Ich höre nicht mehr auf, ihre Gesichter zu sehen. Ich will es auch nicht mehr.":"I took off the seal. There were children in the cave. Only children. All my life I called them brood. I can't stop seeing their faces now. And I don't want to.",
  "Nach Aurenhall":"To Aurenhall","Ich gehe nach Aurenhall. Aurelian soll mir in die Augen sehen. Lyra geht neben mir. Sie hat mir nicht verziehen. Aber sie geht neben mir.":"I'm going to Aurenhall. Aurelian will look me in the eye. Lyra walks beside me. She hasn't forgiven me. But she walks beside me.",
- "Erinnerung · Das Holzschwert":"Memory · The Wooden Sword","Am Feuer kam eine Erinnerung zurück. Ein Hof hinter einer Kaserne, ein Holzschwert, ein Mann im roten Mantel. „Ein Ritter sieht nicht hin. Er schlägt zu.“ Ich war vielleicht fünf.":"By the fire, a memory came back. A yard behind a barracks, a wooden sword, a man in a red cloak. “A knight doesn't look. He strikes.” I was maybe five.",
+ "Erinnerung · {Das Holzschwert|Die Holzsense}":"Memory · The Wooden {Sword|Scythe}","Am Feuer kam eine Erinnerung zurück. Ein Hof hinter einer Kaserne, {ein Holzschwert|eine Holzsense}, ein Mann im roten Mantel. „{Ein Ritter sieht nicht hin. Er schlägt zu.|Wer mäht, zählt die Halme nicht.}“ Ich war vielleicht fünf.":"By the fire, a memory came back. A yard behind a barracks, a wooden {sword|scythe}, a man in a red cloak. “{A knight doesn't look. He strikes.|A reaper doesn't count the stalks.}” I was maybe five.",
  "Erinnerung · Saure Äpfel":"Memory · Sour Apples","Ein Junge mit Sommersprossen und ich haben Äpfel gestohlen. Der Mann im roten Mantel hat nur ihn bestraft. „Ein Erbe wird nicht geschlagen.“ Ich habe mich damals geschämt. Ich schäme mich heute noch.":"A freckled boy and I stole apples. The man in the red cloak only punished him. “An heir is not beaten.” I was ashamed back then. I still am.",
  "Ich habe gesagt, dass es meine Idee war. Es hat nichts geändert. Aber der Junge hat mich danach angegrinst.":"I said it was my idea. It didn't change anything. But the boy grinned at me afterwards.",
  "Erinnerung · Durch das Siegel":"Memory · Through the Seal","Der Mann ließ mich durch sein Siegel sehen. Die Wäscherin und der Junge wurden zu Schatten mit roten Augen. Ich habe geschrien. Er hat gesagt: „Gewöhn dich daran.“ Ich habe mich daran gewöhnt.":"The man let me look through his seal. The washerwoman and the boy turned into shadows with red eyes. I screamed. He said, “Get used to it.” I got used to it.",
  "Erinnerung · Das Tor":"Memory · The Gate","Die letzte Nacht auf dem Hof. Der Mann hat mich zum Tor gebracht, wo Aurelian wartete. Er hat sich nicht umgedreht. Später hat man mir erzählt, Aurelian habe mich auf einem Schlachtfeld gefunden.":"The last night in the yard. The man took me to the gate where Aurelian was waiting. He didn't turn around. Later they told me Aurelian found me on a battlefield.",
- "Das Holzschwert":"The Wooden Sword","Saure Äpfel":"Sour Apples","Durch das Siegel":"Through the Seal","Das Tor":"The Gate","Erinnerung":"Memory",
+ "{Das Holzschwert|Die Holzsense}":"The Wooden {Sword|Scythe}","Saure Äpfel":"Sour Apples","Durch das Siegel":"Through the Seal","Das Tor":"The Gate","Erinnerung":"Memory",
  "Hof hinter der Kaserne · die letzte Nacht":"Yard behind the barracks · the last night","Hof hinter der Kaserne · vor vielen Jahren":"Yard behind the barracks · many years ago",
  "Mann im roten Mantel":"Man in the Red Cloak","Knappe":"Squire","Wäscherin":"Washerwoman","Rekrut Emil":"Recruit Emil",
  "Kael starrt in die Flammen. Ein Bild drängt nach oben, alt und verschwommen.":"Kael stares into the flames. An image pushes its way up, old and blurred.","Sich erinnern":"Remember","Nicht jetzt":"Not now",
@@ -435,15 +435,13 @@ Object.assign(I18N_D,{
  "Ich erinnere mich nicht an sein Gesicht. Nur an den roten Mantel.":"I don't remember his face. Only the red cloak.",
  "In einer Erinnerung gibt es kein Menü":"There's no menu inside a memory","In einer Erinnerung gibt es keine Karte":"There's no map inside a memory",
  "Da bist du ja. Steh gerade. Ein Ritter krümmt sich nicht.":"There you are. Stand up straight. A knight doesn't slouch.","Ja, Herr.":"Yes, sir.",
- "Dort drüben liegt ein Schwert. Heb es auf und zeig der Strohpuppe, wer du bist.":"There's a sword over there. Pick it up and show that straw dummy who you are.",
- "Die Puppe wartet. Dreimal. Und nicht die Augen zumachen.":"The dummy is waiting. Three times. And don't close your eyes.","Das Schwert. Heb es auf.":"The sword. Pick it up.",
+ "Dort drüben liegt {ein Schwert. Heb es|eine Sense. Heb sie} auf und zeig der Strohpuppe, wer du bist.":"There's a {sword|scythe} over there. Pick it up and show that straw dummy who you are.",
+ "Die Puppe wartet. Dreimal. Und nicht die Augen zumachen.":"The dummy is waiting. Three times. And don't close your eyes.","{Das Schwert. Heb es|Die Sense. Heb sie} auf.":"The {sword|scythe}. Pick it up.",
  "Nicht schlecht. Du hast gezögert, beim ersten Schlag.":"Not bad. You hesitated on the first strike.","Die Puppe hat ein Gesicht, Herr. Jemand hat ihr eins gemalt.":"The dummy has a face, sir. Someone painted one on it.",
- "Ein Ritter sieht nicht hin. Er schlägt zu. Merk dir das.":"A knight doesn't look. He strikes. Remember that.","...Ja, Herr.":"...Yes, sir.",
- "Der Mann geht. Er dreht sich nicht um. Kael hält das Holzschwert noch lange fest.":"The man walks away. He doesn't turn around. Kael holds on to the wooden sword for a long time.",
- "Der Mann geht. Er dreht sich nicht um. Kaela hält das Holzschwert noch lange fest.":"The man walks away. He doesn't turn around. Kaela holds on to the wooden sword for a long time.",
- "Ein kleines Holzschwert liegt im Gras. Ohne Erlaubnis traut sich Kael nicht, es zu nehmen.":"A little wooden sword lies in the grass. Kael doesn't dare take it without permission.",
- "Ein kleines Holzschwert liegt im Gras. Ohne Erlaubnis traut sich Kaela nicht, es zu nehmen.":"A little wooden sword lies in the grass. Kaela doesn't dare take it without permission.",
- "Kael hebt das Holzschwert auf. Es ist schwerer, als es aussieht.":"Kael picks up the wooden sword. It's heavier than it looks.","Kaela hebt das Holzschwert auf. Es ist schwerer, als es aussieht.":"Kaela picks up the wooden sword. It's heavier than it looks.",
+ "{Ein Ritter sieht nicht hin. Er schlägt zu.|Wer mäht, zählt die Halme nicht.} Merk dir das.":"{A knight doesn't look. He strikes.|A reaper doesn't count the stalks.} Remember that.","...Ja, Herr.":"...Yes, sir.",
+ "Der Mann geht. Er dreht sich nicht um. Kael hält {das Holzschwert|die Holzsense} noch lange fest.":"The man walks away. He doesn't turn around. Kael holds on to the wooden {sword|scythe} for a long time.",
+ "{Ein kleines Holzschwert|Eine kleine Holzsense} liegt im Gras. Ohne Erlaubnis traut sich Kael nicht, {es|sie} zu nehmen.":"A little wooden {sword|scythe} lies in the grass. Kael doesn't dare take it without permission.",
+ "Kael hebt {das Holzschwert auf. Es ist schwerer, als es|die Holzsense auf. Sie ist schwerer, als sie} aussieht.":"Kael picks up the wooden {sword|scythe}. It's heavier than it looks.",
  "Eine Strohpuppe an einem Pfahl. Jemand hat ihr mit Kohle ein Gesicht gemalt.":"A straw dummy on a post. Someone has drawn a face on it in charcoal.",
  "Die Puppe hängt schief. Das gemalte Gesicht ist verwischt.":"The dummy hangs crooked. The painted face is smudged.",
  "Kael schlägt zu. Das Stroh raschelt.":"Kael strikes. The straw rustles.","Kaela schlägt zu. Das Stroh raschelt.":"Kaela strikes. The straw rustles.",

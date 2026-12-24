@@ -219,7 +219,7 @@ async function wulfhartSzene(){
   }else{f.wulfhartW=2;
     await K('Wer sich dem Licht in den Weg stellt, ist ein Schatten. Auch du.');
     await WU('Dann sieh mich wenigstens an, wenn du es tust.');
-    await Nar('Kael hebt das Schwert. Grau legt sich über seinen Ritter, so gut er noch kann.');
+    await Nar('Kael hebt {das Schwert|die Sense}. Grau legt sich über seinen Ritter, so gut er noch kann.');
     await Nar('Danach ist es sehr still vor der Kathedrale.');
     if(has('wolf'))await No('*wendet den Kopf ab und will nicht hinsehen*','traurig');
     if(has('lyra'))await Ly('Er hatte schon verloren, Kael.');
@@ -302,7 +302,7 @@ wrEN({
   'Frag dich, warum ein Mann wie er so etwas tut. Und dann frag ihn.':'Ask yourself why a man like that would do such a thing. Then ask him.',
   '*stupst Grau mit der Schnauze an, ganz vorsichtig*':'*nudges Grau with his nose, very gently*','Wulfhart führt den hinkenden Grau die Straße hinunter. Er dreht sich nicht um.':'Wulfhart leads the limping Grau down the street. He doesn’t look back.',
   'Wer sich dem Licht in den Weg stellt, ist ein Schatten. Auch du.':'Whoever stands in the Light’s way is a shadow. You too.','Dann sieh mich wenigstens an, wenn du es tust.':'Then at least look at me when you do it.',
-  'Kael hebt das Schwert. Grau legt sich über seinen Ritter, so gut er noch kann.':'Kael raises the sword. Grau lies across his knight as best he still can.',
+  'Kael hebt {das Schwert|die Sense}. Grau legt sich über seinen Ritter, so gut er noch kann.':'Kael raises the {sword|scythe}. Grau lies across his knight as best he still can.',
   'Danach ist es sehr still vor der Kathedrale.':'Afterwards it is very quiet in front of the cathedral.','*wendet den Kopf ab und will nicht hinsehen*':'*turns his head away, not wanting to look*','Er hatte schon verloren, Kael.':'He had already lost, Kael.',
   'Neben Magnus knurrt ein grauer Kriegswolf in Rüstung. Nox knurrt zurück. Zum ersten Mal.':'Beside Magnus a grey war wolf in armor growls. Nox growls back. For the first time.'
 });

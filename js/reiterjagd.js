@@ -167,7 +167,7 @@ szNeu({
   ['Rittmeister Roderich','Einer ist draußen. Dann sind die anderen noch drin.','One is out. Then the others are still inside.',rjHat('brann')],
   ['Rittmeister Roderich','Du trägst die Sonne auf der Brust. Ihr habt das Feuer gelegt. Sechste Schwadron, Lanzen!','You wear the sun on your chest. You people set the fire. Sixth Squadron, lances!']],
  rjNach:[['','Der Rittmeister hängt schief im Sattel. Die anderen rücken nicht nach. Sie warten.','The captain hangs crooked in the saddle. The others don’t close in. They are waiting.'],
-  ['','Kael hat das Schwert in der einen Hand und Walburgas Stoffstreifen in der anderen.','Kael holds the sword in one hand and Walburga’s strip of cloth in the other.']],
+  ['','Kael hat {das Schwert|die Sense} in der einen Hand und Walburgas Stoffstreifen in der anderen.','Kael holds the {sword|scythe} in one hand and Walburga’s strip of cloth in the other.']],
  rjNamen:[['K','Albrecht. Bruno. Dietmar. Egon.','Albrecht. Bruno. Dietmar. Egon.'],
   ['','Bei jedem Namen steigt einer ab. Seine Stiefel machen ein Geräusch, wie Stiefel es machen sollen.','At every name, one of them dismounts. His boots make a sound, the way boots should.'],
   ['K','Falk. Gernot. Hagen. Ingo. Konrad. Lothar. Meinhard. Ulf.','Falk. Gernot. Hagen. Ingo. Konrad. Lothar. Meinhard. Ulf.'],

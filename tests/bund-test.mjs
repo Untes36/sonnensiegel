@@ -73,7 +73,7 @@ const start = (f, chap = 3) => `(()=>{Object.assign(S.flags,{intro:1,wolf:1,dorf
   S.chap=${chap};S.seal=true;S.gold=800;S.items.trank=20;for(const id of ['wolf','cassian','lyra'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=20;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}save();return 1})()`;
 const FQ3 = "fq_o1:3,fq_o2:3,fq_o3:3,fq_k1:3,fq_k2:3,fq_k3:3,fq_d1:3,fq_d2:3,fq_d3:3";
-const stand = page => ev(page, "JSON.stringify({bund:S.flags.bund===undefined?null:S.flags.bund,zeile:bundZeile(S),party:S.party.map(m=>m.id),away:Object.keys(S.away||{}),k:S.party[0].eq,w:(S.party.find(m=>m.id==='wolf')||{}).eq,sk:skillsOf(S.party[0]),lb:LB[lbId(S.party[0])].n,ruf:[ruf('ruf_orden'),ruf('ruf_kreis'),ruf('kontakt_daemmerung')]})").then(JSON.parse);
+const stand = page => ev(page, "JSON.stringify({fem:S.fem,bund:S.flags.bund===undefined?null:S.flags.bund,zeile:bundZeile(S),party:S.party.map(m=>m.id),away:Object.keys(S.away||{}),k:S.party[0].eq,w:(S.party.find(m=>m.id==='wolf')||{}).eq,sk:skillsOf(S.party[0]),lb:LB[lbId(S.party[0])].n,ruf:[ruf('ruf_orden'),ruf('ruf_kreis'),ruf('kontakt_daemmerung')]})").then(JSON.parse);
 async function ruhe(page) { let n = 0; const t0 = Date.now(); while (n < 4 && Date.now() - t0 < 120000) { if (await ev(page, frei).catch(() => false)) n++; else { n = 0; await ev(page, '__bot()').catch(() => 0); } await sleep(40); } }
 // Kampf mit festgelegten Techniken; prüft Wirkung im Kampf selbst
 async function kampf(page, liste, gegner, bild) {
@@ -116,7 +116,7 @@ const alle = {
     soll(await ev(page, "(()=>{const m=S.party[0];m.wolfG=1;const n=lbId(m);delete m.wolfG;return n==='halbwolf'})()"), 'Wolfsgestalt hat ihre Ultimate verloren');
     const l = await kampf(page, ['nachtmantel', 'mondsichel', 'schwarzmond'], ['golem', 'golem'], 'bund-mond.png'); soll(l.includes('nutzt schwarzmond') && l.includes('nutzt mondsichel'), 'Techniken ' + l); soll(l.includes('daneben'), 'Nachtmantel ohne Wirkung ' + l);
     await ev(page, "S.flags.ruf_orden=0;0"); await rede(page, 'burg', 'benedikt', [['Return', 0], ['Keep serving', 0]]); s = await stand(page);
-    soll(s.bund === null && !s.sk.includes('mondsichel') && LICHT.every(k => s.sk.includes(k)) && s.lb === 'Sonnenurteil', 'Rückkehr ' + JSON.stringify(s));
+    soll(s.bund === null && !s.sk.includes('mondsichel') && LICHT.every(k => s.sk.includes(k)) && s.lb === (s.fem ? 'Sonnenernte' : 'Sonnenurteil'), 'Rückkehr ' + JSON.stringify(s));
     soll(await rede(page, 'burg', 'cassianW'), 'Cassian wartet nicht in der Burg'); s = await stand(page); soll(s.party.includes('cassian') && s.party.includes('wolf'), 'Cassian nicht zurück');
   }),
   'hain-de': () => lauf({ name: 'hain-de', lang: 'de' }, async (page, soll) => {

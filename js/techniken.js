@@ -32,7 +32,7 @@ fxRunes=tkStill(fxRunes);fxSheen=tkStill(fxSheen);fxEmbers=tkStill(fxEmbers);fxA
 {const alt=fxAsh;fxAsh=(...a)=>tkOhne(()=>alt(...a))}
 {const alt=fxRing;fxRing=(x,y,col)=>{if(col==='#d070ff')tkOhne(()=>alt(x,y,col));else if(!tkStumm())alt(x,y,col)}}
 {const alt=doCmd;doCmd=async function(u,c){
-  const T=c&&c.type==='sk'&&TK[c.k];if(!T||tkAn()||u.mp<SK[c.k].mp)return alt(u,c);
+  const T=c&&c.type==='sk'&&(mitSense(u)&&SE_TK[c.k]||TK[c.k]);if(!T||tkAn()||u.mp<SK[c.k].mp)return alt(u,c);
   if(SK[c.k].t==='en')c={...c,t:retarget(c.t)};
   const z=TK_AN={b:B,T,u,t:c.t,ts:aliveEn(),n:0};
   try{tkRuf('start',z);return await alt(u,c)}finally{if(TK_AN===z)TK_AN=null;if(B&&B===z.b)B.dimT=0}}}

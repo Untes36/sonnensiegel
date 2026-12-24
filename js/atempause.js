@@ -28,8 +28,8 @@ async function finalRast(){
 }
 async function rastAurelian(){
   await Nar('Eine Weile sagt niemand etwas. Nur das Feuer knistert.');
-  if(has('lyra')){await Ly('Zeig mir deine Hände. ...Sie zittern.');await K('Er hat mir beigebracht, wie man ein Schwert hält. Mit diesen Händen.')}
-  else await K('Er hat mir beigebracht, wie man ein Schwert hält.');
+  if(has('lyra')){await Ly('Zeig mir deine Hände. ...Sie zittern.');await K('Er hat mir beigebracht, wie man {ein Schwert|eine Sense} hält. Mit diesen Händen.')}
+  else await K('Er hat mir beigebracht, wie man {ein Schwert|eine Sense} hält.');
   if(has('brann'))await Br('Setz dich, {Kleiner|Kleine}. Trauern darf man auch um die Falschen.');
   if(has('wolf'))await No('*spitzt die Ohren und sieht zum Portal*');
   await K('Da draußen sind Stiefel. Viele.');
@@ -86,8 +86,8 @@ Object.assign(I18N_D,{
  'Das Feuer in der Schale brennt ruhig weiter. Kurz rasten?':'The fire in the bowl burns on, calm and steady. Rest for a moment?',
  'Eine Weile sagt niemand etwas. Nur das Feuer knistert.':'For a while no one says a word. Only the fire crackles.',
  'Zeig mir deine Hände. ...Sie zittern.':"Show me your hands. ...They're shaking.",
- 'Er hat mir beigebracht, wie man ein Schwert hält. Mit diesen Händen.':'He taught me how to hold a sword. With these hands.',
- 'Er hat mir beigebracht, wie man ein Schwert hält.':'He taught me how to hold a sword.',
+ 'Er hat mir beigebracht, wie man {ein Schwert|eine Sense} hält. Mit diesen Händen.':'He taught me how to hold a {sword|scythe}. With these hands.',
+ 'Er hat mir beigebracht, wie man {ein Schwert|eine Sense} hält.':'He taught me how to hold a {sword|scythe}.',
  'Setz dich, {Kleiner|Kleine}. Trauern darf man auch um die Falschen.':"Sit down, kid. You're allowed to grieve for the wrong people, too.",
  '*spitzt die Ohren und sieht zum Portal*':'*pricks up his ears and looks toward the portal*',
  'Da draußen sind Stiefel. Viele.':'There are boots out there. A lot of them.',

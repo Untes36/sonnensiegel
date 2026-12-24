@@ -91,7 +91,7 @@ const MB_NOTIZ={
  2:[['Ich habe die Seite herausgerissen. Sie ist wieder da.','I tore this page out. It’s back.'],['Die Schrift kommt mir bekannt vor.','I know this handwriting from somewhere.'],['Eine der beiden Seiten lügt.','One of these two pages is lying.']],
  3:[['Das ist meine Handschrift.','This is my handwriting.']],
  frei:[['Ich habe es selbst geschrieben. Jede Zeile.','I wrote it myself. Every line.'],['Ich wusste es. Irgendwo wusste ich es die ganze Zeit.','I knew. Somewhere, I knew all along.'],['Ich lese beide Seiten jetzt laut. Damit ich es nicht wieder vergesse.','I read both pages aloud now. So I don’t forget again.']],
- gnade:[['Ich habe das Schwert gesenkt. Ich weiß nur nicht mehr, warum.','I lowered the sword. I just can’t remember why.'],['Ich sollte das durchstreichen. Morgen.','I ought to cross this out. Tomorrow.']],
+ gnade:[['Ich habe {das Schwert|die Sense} gesenkt. Ich weiß nur nicht mehr, warum.','I lowered the {sword|scythe}. I just can’t remember why.'],['Ich sollte das durchstreichen. Morgen.','I ought to cross this out. Tomorrow.']],
  ok:[['Hier hat der Orden nicht gelogen.','The Order wasn’t lying about this one.']],
  echt:[['Das stand nicht im Lehrbuch.','That wasn’t in the textbook.'],['Warum hat uns das niemand gesagt?','Why did no one tell us this?']]
 };

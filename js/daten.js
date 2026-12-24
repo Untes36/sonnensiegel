@@ -109,7 +109,12 @@ function stoff(k){const v=EQ[k]&&EQ[k].v,r={};if(v&&v.cape)r.cape=v.cape;if(v&&v
 // Kopfschutz tragen, aber nicht zeigen: S.helmAus[Figur]=1. Die Werte zählen weiter, nur das Bild fehlt.
 // zeigH: Anprobe in Laden und Ausrüstung, dort sieht man das Stück immer.
 function kopfBild(m,st){const e=m.eq||DEF_EQ[m.id]||{};return st&&st.helmAus&&st.helmAus[m.id]&&!m.zeigH?null:EQ[e.h]&&EQ[e.h].v}
-function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],...stoff(e.a),seal:m.id==='kael'&&!!(S&&S.seal),w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:kopfBild(m,S)}}
+// Kaela führt jedes Schwert der Hauptfigur als Sense (Bilder und Namen in sense.js); bei allen anderen bleibt es ein Schwert
+const mitSense=m=>!!(m&&m.id==='kael'&&S&&S.fem);
+const waffenBild=(m,k)=>EQ[k]&&(mitSense(m)&&SENSE[k]?SENSE[k].v:EQ[k].v);
+// Name eines Stücks an einer bestimmten Figur; ohne Figur gilt der Name für Kael oder Kaela
+const eqName=(k,m)=>m&&!mitSense(m)&&EQ[k].nSchwert||EQ[k].n;
+function lookOf(m){const e=m.eq||DEF_EQ[m.id];return{...LK[m.id==='kael'&&S&&S.fem?'kaela':m.id],...stoff(e.a),seal:m.id==='kael'&&!!(S&&S.seal),w:waffenBild(m,e.w),a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:kopfBild(m,S)}}
 const LEARN={tarek:[['klingenstoss',1],['siegelbruch',1],['knappenschild',1],['kesselschwur',1]],serana:[['stehlen',1],['giftklinge',3],['blendpulver',5],['hinterhalt',8],['dolchregen',12]],wolf:[['biss',1],['heulen',3],['faehrte',4],['reissen',6],['lecken',7],['treuschutz',9],['rudel',10],['nachtjagd',13]],cassian:[['lanze',1],['wacht',3],['ansturm',6],['banner',10],['sonnenlanze',14]],morla:[['feuerball',1],['fluch',1],['frost',1],['giftnebel',1],['seelenraub',5],['kettenblitz',10],['hexenkessel',14],['analyse',1]],ivette:[['heil',1],['laeut',1],['segen',1],['auferst',1],['bann',4],['frost',9],['quell',12],['analyse',1]],sigrun:[['sturm',1],['giftklinge',3],['kriegsschrei',5],['wirbel',7],['frostklinge',10]],kael:[['licht',1],['heilhand',2],['schild',4],['urteil',5],['sonnenspeer',8],['sonnenzorn',14],['analyse',2]],lyra:[['heil',1],['laeut',2],['frost',3],['segen',4],['schlummer',6],['quell',9],['analyse',1]],brann:[['wucht',1],['glut',3],['wirbel',4],['eisenhaut',6],['erdstoss',9]]};
 const BOND={cassian:'schulter',morla:'mondfluch',lyra:'hoffnung',brann:'schulter',sigrun:'schwur',ivette:'sternlicht'};
 const TGT={self:'Selbst',en:'1 Gegner',all:'Alle Gegner',ally:'1 Verbündeter',party:'Ganze Gruppe',dead:'1 Gefallener'};

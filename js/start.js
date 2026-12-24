@@ -79,6 +79,7 @@ function drawWalk(){
     if(e.prop){dingLicht(e,sx,sy);ortProp(e,sx,sy);continue}
     if(e.fire){feuerZeichnen(e,sx,sy);continue}
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
+    if(e.bild){e.bild(sx,sy);continue}
     if(e.item){const k=Math.floor(now/250)%2;g.fillStyle='#f4e8c0';g.fillRect(sx+6,sy+9,4,4);g.fillStyle='#fff';g.fillRect(sx+(k?3:11),sy+(k?5:4),1,1);g.fillRect(sx+(k?12:4),sy+(k?3:11),1,1);continue}
     if(e.spot)continue;
     dingLicht(e,sx,sy);
@@ -226,7 +227,7 @@ function drawBattle(){
     if(B.act===i&&alive){const p=.5+.5*Math.sin(now/200);g.save();g.globalAlpha=.35+.25*p;g.fillStyle='#ffe07a';g.beginPath();g.ellipse(x+12,py+31,11+p*2,2.6,0,0,7);g.fill();g.globalAlpha=.6;g.fillStyle='#fff6c0';g.fillRect(Math.round(x+12+Math.cos(now/300)*10),Math.round(py+30-((now/30)%14)),1,1);g.restore()}
     const ko=m.id==='wolf'?0:(m.koR||0);
     const mp=!alive?'ko':m.pose||(m.hurtT>now?'hurt':B.win?'victory':m.cast?'cast':m.run?'run':m.guard?'guard':m.hp<(m.st?m.st.mhp:stats(m).mhp)*.25?'kneel':'idle');
-    const plk={...lookOf(m),pose:mp,fr:Math.floor(now/85)%2,eye:mp==='hurt'?'hurt':mp==='ko'?'closed':(now+i*1371)%3200<120?'blink':'open',sw:bph};
+    const plk={...lookOf(m),pose:mp,...(m.wa&&alive?{wa:m.wa}:{}),fr:Math.floor(now/85)%2,eye:mp==='hurt'?'hurt':mp==='ko'?'closed':(now+i*1371)%3200<120?'blink':'open',sw:bph};
     const po={hd:1,flip:!!m.back};
     trail(m,x,y,m.run&&(m.ox||0)!==0||mp==='strike',null,plk,1,po,'#9ad0ff',(m.rot||0)-ko*Math.PI/2);
     if(alive&&m.guard){const p=.5+.3*Math.sin(now/140);g.save();g.globalAlpha=p;g.strokeStyle='#8ac8ff';g.lineWidth=1.5;g.beginPath();g.ellipse(x+12,y+16,15,18,0,0,7);g.stroke();g.globalAlpha=p*.18;g.fillStyle='#8ac8ff';g.fill();g.restore()}
@@ -302,7 +303,7 @@ function drawTitle(){
   pos.forEach(([x,y],i)=>{const o=TTL.crowd[i%TTL.crowd.length];if(o)fig(o,x-8,y-12+Math.round(Math.sin(t*1.1+i)*.6),1,{shadow:!truth,flip:true})});
   // Die Hauptfigur auf dem Felsen, mit wehender Glut
   // Auf dem Startbildschirm steht immer Kaela, nach einem Ende oder einer Niederlage die gespielte Figur
-  {const l=lookOf(mkMember('kael'));fig(mode==='title'||S&&S.fem?{...l,...LK.kaela}:l,26,138,2,{side:true,flip:true})}
+  {const l=lookOf(mkMember('kael'));fig(mode==='title'||S&&S.fem?{...l,...LK.kaela,w:SENSE.ordensschwert.v}:l,26,138,2,{side:true,flip:true})}
   // Glutfunken steigen auf
   if(TTL.em.length<26)TTL.em.push({x:Math.random()*W,y:H+Math.random()*20,v:6+Math.random()*10,p:Math.random()*6});
   for(const e of TTL.em){e.y-=e.v*FDT/1000;if(e.y<70){e.y=H+4;e.x=Math.random()*W}const a=Math.min(1,(e.y-70)/60);g.fillStyle=`rgba(255,${180+((e.p*20)|0)},110,${a*.75})`;g.fillRect((e.x+Math.sin(t+e.p)*4)|0,e.y|0,1,1)}

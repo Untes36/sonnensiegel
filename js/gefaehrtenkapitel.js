@@ -89,7 +89,7 @@ szNeu({
   ['K','Und der Rest?','And the rest?'],
   ['Lyra','Der Rest gehört mir.','The rest is mine.']],
  gkLb:[['K','Schatten nehmen sich, was du dir wünschst. Genau das haben sie uns beigebracht.','Shadows take the shape of what you wish for. That’s exactly what they taught us.'],
-  ['','Kael zieht das Schwert und tritt auf den Steg. Der Schatten weicht nicht aus. Er stellt nur den Korb ab, ganz vorsichtig.','Kael draws the sword and steps onto the jetty. The shadow doesn’t dodge. It only sets down the basket, very carefully.'],
+  ['','Kael {zieht das Schwert|hebt die Sense} und tritt auf den Steg. Der Schatten weicht nicht aus. Er stellt nur den Korb ab, ganz vorsichtig.','Kael {draws the sword|raises the scythe} and steps onto the jetty. The shadow doesn’t dodge. It only sets down the basket, very carefully.'],
   ['','Dann geht er rückwärts ins Wasser, Schritt für Schritt, bis der Nebel ihn verdeckt. Bis zuletzt hält er den Kopf schief.','Then it walks backward into the water, step by step, until the mist covers it. To the very end it keeps its head tilted.'],
   ['K','Er ist fort. Bist du verletzt?','It’s gone. Are you hurt?'],
   ['','Lyra antwortet nicht. Sie kniet vor dem Korb.','Lyra doesn’t answer. She is kneeling by the basket.'],
@@ -116,7 +116,7 @@ szNeu({
   ['Lyra','Nein. Ich habe ihre Hand gespürt. Das war mehr, als das Siegel mir lassen wollte.','No. I felt her hand. That was more than the seal wanted me to have.']],
  gkLend2:[['Lyra','Der Schatten auf dem Steg. Du weißt jetzt, wer das war.','The shadow on the jetty. You know now who that was.'],
   ['K','Deine Mutter.','Your mother.'],
-  ['Lyra','Sie hat mir zwanzig Mützen gestrickt. Und du hast ein Schwert gezogen. Und ich habe danebengestanden.','She knitted me twenty caps. And you drew a sword. And I stood there and watched.']]
+  ['Lyra','Sie hat mir zwanzig Mützen gestrickt. Und du hast {ein Schwert gezogen|eine Sense gehoben}. Und ich habe danebengestanden.','She knitted me twenty caps. And you {drew a sword|raised a scythe}. And I stood there and watched.']]
 });
 
 /* ---------- Texte: Brann ---------- */

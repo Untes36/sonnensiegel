@@ -316,7 +316,7 @@ async function roundEnd(){
   if(!aliveEn().length)return'win';if(!alivePa().length)return'lose';return null;
 }
 // Ultimates (lbCut, LBK, doLB): siehe ultimates.js
-function note(t){if(B){B.msgEl.textContent=tr(t);B.msgEl.style.visibility='visible'}}
+function note(t){if(B){B.msgEl.textContent=gT(t);B.msgEl.style.visibility='visible'}}
 function quiet(){if(B)B.msgEl.style.visibility='hidden'}
 const crit=()=>Math.random()<.08;
 function bufM(u,t,mag){let f=1;const a=u.buf,b=t.buf;if(a){if(a.atk&&!mag)f*=1.35;if(a.zauber&&mag)f*=1.25;if(a.schwach)f*=.65}if(b&&b.def)f*=mag?.75:.6;if(b&&b.mark)f*=1.3;return f}
@@ -416,7 +416,7 @@ async function doSwap(u,r){
 function retarget(t){return t&&t.hp>0?t:pick(aliveEn())}
 async function meleeP(u,t,hit,o={}){
   const i=B.pa.indexOf(u),[px,py]=pPos(i),[ex,ey]=eF(t);
-  const dx=ex+t.s*13+6-(px+12),dy=Math.max(-50,Math.min(50,ey-(py+32)));
+  const dx=ex+t.s*13+6-(px+12)+(seHaelt(u)?10:0),dy=Math.max(-50,Math.min(50,ey-(py+32)));
   u.run=1;sfx('blip');
   await anim(280,k=>{u.ox=dx*k;u.oy=dy*k-Math.sin(k*Math.PI)*6},EASE.i);
   u.run=0;fxDust(px+12+dx+6,py+32+dy);
@@ -425,7 +425,8 @@ async function meleeP(u,t,hit,o={}){
     await anim(260,k=>{u.oy=dy-38*Math.sin(k*Math.PI/2);u.ox=dx+6*k;u.rot=.2*k},EASE.o);
     u.pose='strike';
     await anim(90,k=>{u.oy=dy-38*(1-k);u.ox=dx+6-10*k;u.rot=.2-.45*k},EASE.i);
-  }else{
+  }else if(seHaelt(u)){await seSchwung(u,dx)}
+  else{
     u.pose='wind';
     await anim(160,k=>{u.ox=dx+6*k;u.rot=.12*k},EASE.o);
     await sleep(50);
@@ -435,7 +436,7 @@ async function meleeP(u,t,hit,o={}){
   await hit();
   await sleep(90);                       // Trefferstopp
   await sleep(o.hold||150);
-  u.pose=null;u.back=1;u.run=1;
+  u.pose=null;delete u.wa;u.back=1;u.run=1;
   const r0=u.rot||0,ox0=u.ox,oy0=u.oy;
   await anim(330,k=>{u.ox=ox0*(1-k);u.oy=oy0*(1-k)-Math.sin(k*Math.PI)*8;u.rot=r0*(1-k)});
   u.back=0;u.run=0;u.ox=0;u.oy=0;u.rot=0;
@@ -454,7 +455,8 @@ async function uncastP(u){const o0=u.ox||0,r0=u.rot||0;u.cast=0;B.dimT=0;await a
 const HEAVY=['hammer','axt','beil','doppel','kolben','morgen','helle'];
 function weaponFx(u,t,cr){
   const v=lookOf(u).w||{},w=v.t,fc=v.fx,[x,y]=eC(t);
-  if(w==='sonne'){fxArc(x,y,'#ffd050',true);fxSlash(x,y,'#ffd050',true);burst(x,y,14,['#fff4c0','#ffd050'],{vy:-40,g:-20})}
+  if(w==='sense')fxMahd(x,y,fc||'#e8d8a0',cr);
+  else if(w==='sonne'){fxArc(x,y,'#ffd050',true);fxSlash(x,y,'#ffd050',true);burst(x,y,14,['#fff4c0','#ffd050'],{vy:-40,g:-20})}
   else if(['hammer','kolben','morgen'].includes(w)){fxArc(x,y-6,fc||'#c0c4d0',true);fxImpact(x,y+t.s*10,fc||'#c0c4d0',true);shake(v.big?8:5,280);if(w==='morgen')burst(x,y,10,['#ffffff','#ffd080'],{vmin:80,vmax:160})}
   else if(['axt','beil','doppel','helle'].includes(w)){fxArc(x,y,fc||'#ffb070',true);fxSlash(x,y,fc||'#ffb070',true);shake(w==='beil'?1:3,160);if(w==='doppel')setTimeout(()=>B&&fxArc(x,y+4,fc||'#ffb070',true,-1),90)}
   else if(w==='kralle'){for(const o of[-4,0,4])fxSlash(x+o,y+o/2,fc||v.c||'#e8e8ff',cr)}
@@ -635,7 +637,7 @@ async function doCmd(u,c){
 }
 async function afterHit(t){
   if(t.hp<=0){await bmsg(S.seal&&!trueF(t.d)?`${eName(t)} zerfällt zu Asche.`:`${eName(t)} bricht zusammen.`,750);return}
-  if(Math.random()<.33){const l=pick(t.d.lines);await bmsg(`${eName(t)}: »${trueF(t.d)||(t.lk&&t.lk.dog)?tr(l):garble(tr(l),GP())}«`,1500)}
+  if(Math.random()<.33){const l=pick(t.d.lines);await bmsg(`${eName(t)}: »${trueF(t.d)||(t.lk&&t.lk.dog)?gT(l):garble(gT(l),GP())}«`,1500)}
 }
 async function lungeE(e,t,hit,o={}){
   const[tx,ty]=pF(t),[fx_,fy]=eF(e);
@@ -755,7 +757,7 @@ async function battle(ids,o={}){
   if(res==='win')await winBattle(o);
   if(res==='lose'&&o.safe){BGM='lose';music('lose');await bmsg('Besiegt!',1300)}
   else if(res==='lose'){BGM='lose';music('lose');await bmsg('Das Licht erlischt...',1600);endBattleUI();await gameOver();throw{go:1}}
-  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','back','cast','hurtT','tr','sts','jit','buf'])delete m[k]}
+  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','wa','back','cast','hurtT','tr','sts','jit','buf'])delete m[k]}
   const B0=B;await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
   else if(res==='win'&&!o.boss)await realTalk(B0.en);

@@ -178,7 +178,7 @@ szNeu({
   ['Siedler Enno','Gut. Heute Nacht, bei dem Boot an der Kette. Die Kette ist dann aber Eure Sache.','All right. Tonight, by the boat on the chain. But the chain is your problem.']],
  owm2tag:[['','Das Boot hängt an einer schweren Kette. Am Tag sieht der Posten jeden, der sich nähert. Am Lagerfeuer kann Kael auf die Nacht warten.','The boat hangs on a heavy chain. By day the guard sees anyone who comes near. Kael can wait for nightfall by the campfire.']],
  owBoot:[['','Ein Fischerboot an einer schweren Kette. In der Bank steckt noch eine Angelschnur.','A fishing boat on a heavy chain. There is still a fishing line stuck in the seat.']],
- owm2f:[['','Enno sitzt schon im Boot, Decke und Tee auf den Knien. Kael hebt das Schwert über die Kette.','Enno is already in the boat, blanket and tea on his knees. Kael raises the sword over the chain.'],
+ owm2f:[['','Enno sitzt schon im Boot, Decke und Tee auf den Knien. Kael hebt {das Schwert|die Sense} über die Kette.','Enno is already in the boat, blanket and tea on his knees. Kael raises the {sword|scythe} over the chain.'],
   ['Ordensritter','Halt! Wer ist da? ...{Herr|Herrin} Kael? Was macht der Mann in dem Boot?','Halt! Who goes there? ...{Sir|Lady} Kael? What’s that man doing in the boat?'],
   ['Ordensritter','Und was ist das für ein Brief?','And what’s that letter?']],
  owm2g:[['K','Kinderpost.','Children’s mail.'],['','Der Schlag hallt über die ganze Bucht.','The blow rings out across the whole bay.']],

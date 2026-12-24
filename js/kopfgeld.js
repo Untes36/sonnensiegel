@@ -54,7 +54,7 @@ szNeu({
   ['K','Er hat es mir versprochen.','He promised me.'],
   ['Brann','Ja. Das hat er den anderen auch.','Yeah. He promised the others, too.',kgHat('brann')],
   ['','Darunter steht: „Hat das Moor verlassen. Aufenthalt unbekannt.“','Below it is written: “Has left the bog. Whereabouts unknown.”']],
- kgTinte:[['','Das Siegel schließt sich wieder. Kael blinzelt. Das Schwert steckt schon in der Scheide.','The seal closes again. Kael blinks. The sword is already back in its sheath.'],
+ kgTinte:[['','Das Siegel schließt sich wieder. Kael blinzelt. {Das Schwert steckt schon in der Scheide|Die Sense lehnt schon wieder an ihrer Schulter}.','The seal closes again. Kael blinks. {The sword is already back in its sheath|The scythe is already back on her shoulder}.'],
   ['K','Was wollte ich gerade?','What was I about to do?'],
   ['','An Kaels Daumen ist Tinte. Im Monsterbuch steht jetzt etwas auf der Rückseite.','There is ink on Kael’s thumb. In the Monster Book, something is now written on the other side of the page.']],
 
@@ -127,7 +127,7 @@ szNeu({
  kghirsch_tot:[['','Die Lichter im Geweih gehen aus, eines nach dem anderen. Kael wartet, bis das letzte dunkel ist.','The lights in the antlers go out, one after another. Kael waits until the last one is dark.'],
   ['','Das Geweih ist leichter, als es aussah. Rings um Kael lässt der ganze Garten die Blätter hängen.','The antlers are lighter than they looked. All around Kael, the whole garden lets its leaves droop.'],
   ['K','Das kommt bestimmt vom Nebel.','That must be the mist.']],
- kghirsch_frei:[['','Kael steckt das Schwert weg. Der Hirsch steht auf, schüttelt sich und geht. In jedem Hufabdruck öffnet sich eine Blüte.','Kael puts the sword away. The stag gets up, shakes itself and walks off. In every hoofprint, a flower opens.'],
+ kghirsch_frei:[['','Kael {steckt das Schwert weg|legt die Sense ins Gras}. Der Hirsch steht auf, schüttelt sich und geht. In jedem Hufabdruck öffnet sich eine Blüte.','Kael {puts the sword away|lays the scythe in the grass}. The stag gets up, shakes itself and walks off. In every hoofprint, a flower opens.'],
   ['K','Er hat nicht einmal versucht, mich zu verderben.','It didn’t even try to corrupt me.'],
   ['','Kael schlägt das Monsterbuch auf und schreibt etwas auf die Rückseite. Das Siegel zieht ein bisschen. Mehr nicht.','Kael opens the Monster Book and writes something on the other side of the page. The seal tugs a little. That’s all.']],
 
@@ -157,7 +157,7 @@ wrEN({
  'Aushänge und Aufträge':'Notices and Jobs','Kopfgelder':'Bounties','Gesucht':'Wanted','neu':'new','gesucht':'hunting','verschont':'spared','erledigt':'done','Abholen!':'Collect!',
  'Anschlagbrett':'Notice Board','Jagd annehmen':'Take the hunt','Ohne Stempel':'No stamp',
  'Neue Kopfgelder hängen aus, sobald andere erledigt sind.':'New bounties go up as others are settled.',
- 'Zuschlagen':'Strike','Das Schwert senken':'Lower the sword',
+ 'Zuschlagen':'Strike','{Das Schwert|Die Sense} senken':'Lower the {sword|scythe}',
  'Am Anschlagbrett in Aurenhall hängt ein neues Kopfgeld.':'A new bounty hangs on the notice board in Aurenhall.',
  'Kopfgeldjagd angenommen':'Bounty hunt accepted','Rückseite im Monsterbuch vollständig':'Other side complete in the Monster Book',
  'Kael hat diesen Aushang abgenommen und eingesteckt.':'Kael took this poster down and pocketed it.','Erledigt und ausgezahlt.':'Settled and paid.','Der Zettel ist weg. Nur ein Nagel steckt noch da.':'The paper is gone. Only a nail is left.',
@@ -243,7 +243,7 @@ async function kgJagd(id){
   if(r!=='win')return;
   // Beim Borstenkönig gibt es nichts zu entscheiden
   let frei=false;
-  if(SZ[id+'_vor']){AU_BLEIBT.add(id);await sz(id+'_vor');frei=await ask('Was tut Kael?',['Zuschlagen','Das Schwert senken'])===1}
+  if(SZ[id+'_vor']){AU_BLEIBT.add(id);await sz(id+'_vor');frei=await ask('Was tut Kael?',['Zuschlagen','{Das Schwert|Die Sense} senken'])===1}
   if(frei){
     if(k.wahr){await sealGlimpse(k.wahr[0],k.wahr[1]);await sz('kgTinte')}
     await sz(id+'_frei');
