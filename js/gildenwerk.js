@@ -73,9 +73,9 @@ szNeu({gwSchonMeister:[['','Der Platz für den Meister bleibt leer. Diesen Titel
 const GW_WER={r:['kael','brann','cassian','sigrun','tarek'],g:['lyra','ivette','morla','serana'],h:['wolf']};
 // n: [Rüstung, Gewand, Harnisch] mit Übersetzung; v: Farben für die drei Schnitte
 function gwTracht(g,k,n,v,fx,fxEn){gtNeu(g,{
-  [k+'_ruestung']:{n:n[0][0],en:n[0][1],who:GW_WER.r,w:{def:[9,12,15],spd:[1,1,2]},v:{t:'leder',k,...v}},
-  [k+'_gewand']:{n:n[1][0],en:n[1][1],who:GW_WER.g,w:{def:[6,8,10],mag:[4,6,8]},v:{t:'robe',k,...v}},
-  [k+'_harnisch']:{n:n[2][0],en:n[2][1],who:GW_WER.h,w:{def:[8,11,14],spd:[1,1,2]},v:{t:'wolf',k,...v}}},fx,fxEn)}
+  [k+'_ruestung']:{n:n[0][0],en:n[0][1],who:GW_WER.r,w:{def:[9,12,15],spd:[1,1,2]},v:{t:'leder',k:'gw'+k,...v}},
+  [k+'_gewand']:{n:n[1][0],en:n[1][1],who:GW_WER.g,w:{def:[6,8,10],mag:[4,6,8]},v:{t:'robe',k:'gw'+k,...v}},
+  [k+'_harnisch']:{n:n[2][0],en:n[2][1],who:GW_WER.h,w:{def:[8,11,14],spd:[1,1,2]},v:{t:'wolf',k:'gw'+k,...v}}},fx,fxEn)}
 gwTracht('faehrte','pirsch',[['Pirschleder','Stalker’s Leather'],['Pirschgewand','Stalker’s Garb'],['Pirschharnisch','Stalker’s Harness']],{c:'#4e6a3a',trim:'#8a6a3e',sash:'#6a4a2a',glow:'#e8dcb0'},'echte Ungeheuer richten ein Viertel weniger Schaden an','real monsters deal a quarter less damage');
 gwTracht('handel','reise',[['Fernreisemantel','Wayfarer’s Coat'],['Fernreisegewand','Wayfarer’s Garb'],['Fernreiseharnisch','Wayfarer’s Harness']],{c:'#3e587c',trim:'#c8983a',sash:'#8a5a30',glow:'#ffd870'},'Tränke heilen um die Hälfte mehr','potions heal half as much again');
 gwTracht('hand','nacht',[['Nachtleder','Night Leather'],['Nachtgewand','Night Garb'],['Nachtharnisch','Night Harness']],{c:'#3a4258',trim:'#5e6880',sash:'#262c40',glow:'#a8c0f0'},'weicht jedem siebten Angriff aus','dodges one attack in seven');
@@ -83,7 +83,7 @@ const gwSaum=(a,c)=>a.st?smGold:smR(c||a.trim);
 const GW_ZIER={
  // Pirschtracht: Federn an der Schulter, Krallen am Kragen
  pirsch:{b(M,a){for(const x of[9,11.4,14,16.4])M.v([[x-.9,14.4],[x+.9,14.4],[x,17.4]],smR(a.glow),{rand:1,h:.66});M.s([[8.6,21,.8],[13,23,.8],[17,24.6,.7]],smR('#5a3a20'),{rand:1});M.ln(8,26,17,26,gwSaum(a)[4])},
-  s(M,a){M.k(13,15.6,4,2.8,smR(a.c),{rand:1,h:.62});for(const[x,y,c]of[[9.6,10.6,'#c8b890'],[12,9,'#6a5030'],[14.6,10,'#c8b890']])M.s([[12.6,15,.9],[x,y,.6]],smR(c),{rand:1,h:.66});M.s([[9.4,17.8,.6],[17,17.6,.5]],gwSaum(a),{rand:1})},
+  s(M,a){M.k(13,15.6,4,2.8,smR(a.c),{rand:1,h:.62});for(const[x,y,c]of[[13,12.8,'#c8b890'],[15.2,11.8,'#6a5030'],[17.2,12.8,'#c8b890']])M.s([[14,15.6,.9],[x,y,.6]],smR(c),{rand:1,h:.66});M.s([[9.4,17.8,.6],[17,17.6,.5]],gwSaum(a),{rand:1})},
   v(A,a,r){for(const x of[1,11])A(x,11,4,2,a.c,1);A(0,9,1,3,'#c8b890');A(2,8,1,3,'#8a6a40');if(!r)for(const x of[5,7,9])A(x,12,1,2,a.glow);A(4,17,8,1,a.st?'#f0b840':'#6a4a2a')},q(A,a){A(6,10,4,2,a.c,1);A(6,8,1,3,'#c8b890');A(8,7,1,3,'#8a6a40');A(5,17,6,1,a.st?'#f0b840':'#6a4a2a')},
   p(M,a){smSeiten((X,h)=>{M.k(X(21),57,10.6,6,smR(a.c),{rand:1,h});for(const[d,y,c]of[[10,42,'#c8b890'],[15,38,'#6a5030'],[20,42,'#c8b890']])M.s([[X(d+3),56,1.6],[X(d),y,1]],smR(c),{rand:1,h:h+.06});M.s([[X(11),60,.8],[X(31),59,.7]],gwSaum(a),{rand:1})});for(const x of[25,30,35,40])M.v([[x-1.8,52],[x+1.8,52],[x,59]],smR(a.glow),{rand:1,h:.66})}},
  // Fernreisetracht: Mantelkragen, Messingknöpfe, Taschen
@@ -97,10 +97,10 @@ const GW_ZIER={
   v(A,a,r){A(3,10,10,2,a.c,1);for(const[x,y]of r?[[4,13],[6,15],[8,17]]:[[4,13],[6,14],[8,15],[10,16],[10,13],[8,14],[6,15],[4,16]])A(x,y,2,1,a.sash);if(!r)A(7,14,2,2,a.st?'#f0b840':a.glow)},q(A,a){A(5,10,6,2,a.c,1);A(6,13,2,1,a.sash);A(8,15,2,1,a.st?'#f0b840':a.glow)},
   p(M,a){smSeiten((X,h)=>{M.s([[X(8),58,4],[X(18),52,5.4],[X(28),54,4]],smR(a.c),{rand:1,h:h-.04});M.s([[X(12),62,1],[X(30),58,.9]],gwSaum(a),{rand:1})});M.s([[22,50,1.2],[32,58,1.2],[42,63,1.2]],smR(a.sash),{rand:1});smBrosche(M,a.glow,a.st?smGold:smR('#5a6076'))}}
 };
-for(const k in GW_ZIER){const z=GW_ZIER[k],e=ERUEST[k]||(ERUEST[k]={});for(const t of['b','s'])e[t]=(A,a)=>z[t](smAuf(A),a);e.p=(D,a)=>z.p(smAufP(D),a);e.v=z.v;e.q=z.q}
-SM_NOX.pirsch=(M,y,ar)=>{for(const[x,c]of[[10,'#c8b890'],[13.4,'#6a5030'],[17,'#c8b890']])M.s([[x,16+y,1],[x+1.6,10.6+y,.6]],smR(c),{rand:1,h:.66});M.ln(9,18+y,18,18+y,gwSaum(ar)[4])};
-SM_NOX.reise=(M,y,ar)=>{for(const x of[10,15.4]){M.v([[x-2,14+y],[x+2.4,14+y],[x+2.4,19+y],[x-2,19+y]],smR(ar.sash),{rand:1,h:.62});M.p(Math.round(x),16+y,'#ffd870')}M.ln(8,14+y,18,14+y,gwSaum(ar)[4])};
-SM_NOX.nacht=(M,y,ar)=>{M.s([[9,14.4+y,1.6],[13.6,13.4+y,1.9],[18,14.4+y,1.4]],smR(ar.c),{rand:1,h:.6});M.ln(9,18+y,18,18+y,gwSaum(ar)[3]);M.p(13,14+y,ar.st?'#f0b840':ar.glow,2,1)};
+for(const n in GW_ZIER){const z=GW_ZIER[n],k='gw'+n,e=ERUEST[k]={};for(const t of['b','s'])e[t]=(A,a)=>z[t](smAuf(A),a);e.p=(D,a)=>z.p(smAufP(D),a);e.v=z.v;e.q=z.q}
+SM_NOX.gwpirsch=(M,y,ar)=>{for(const[x,c]of[[10,'#c8b890'],[13.4,'#6a5030'],[17,'#c8b890']])M.s([[x,16+y,1],[x+1.6,10.6+y,.6]],smR(c),{rand:1,h:.66});M.ln(9,18+y,18,18+y,gwSaum(ar)[4])};
+SM_NOX.gwreise=(M,y,ar)=>{for(const x of[10,15.4]){M.v([[x-2,14+y],[x+2.4,14+y],[x+2.4,19+y],[x-2,19+y]],smR(ar.sash),{rand:1,h:.62});M.p(Math.round(x),16+y,'#ffd870')}M.ln(8,14+y,18,14+y,gwSaum(ar)[4])};
+SM_NOX.gwnacht=(M,y,ar)=>{M.s([[9,14.4+y,1.6],[13.6,13.4+y,1.9],[18,14.4+y,1.4]],smR(ar.c),{rand:1,h:.6});M.ln(9,18+y,18,18+y,gwSaum(ar)[3]);M.p(13,14+y,ar.st?'#f0b840':ar.glow,2,1)};
 
 /* ---------- Vorteile und Meisterstücke ---------- */
 const GW_ALLE=['kael','lyra','brann','sigrun','ivette','morla','cassian','wolf','serana','tarek'];

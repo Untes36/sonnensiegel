@@ -272,6 +272,28 @@ async function wirkung(f) {
   gleich('Gluttracht', await satz(['kael', 'lyra'], 1, "const k=P('kael');k.eq.a='gt_ruestung';const h=k.hp,e=B.en[0],eh=e.hp;B.gFeuer=1;B.tid=99;hurt(k,40,0);B.gFeuer=0;const a=h-k.hp;await konter(e);return[a,e.hp<eh]"), [20, true]);
   ergebnisse.push({ name: f.name, abw, texte: [] }); log('Ende', f.name, abw.join('; ') || 'ok'); await ctx.close();
 }
+// Vorteile, Trachten und Meisterstücke der drei anderen Gilden
+async function vorteile(f) {
+  log('Start', f.name); const { ctx, page } = await seite(f), abw = [];
+  await ev(page, KAP(3, 24)); await ev(page, alleDa);
+  await ev(page, "for(const p of['gs','gf','gl']){S.flags[p+'_ein']=1;for(let n=1;n<8;n++)S.flags[p+'_m'+n]=3}EN.geTest={...EN.golem,hp:60000,atk:14,mag:14,lvS:0,real:1,boss:0};EN.geMensch={...EN.geTest,real:0};S.items.trank=20;S._p=S.party.slice();0");
+  const gleich = (n, a, b) => { log(n, JSON.stringify(a)); if (JSON.stringify(a) !== JSON.stringify(b)) abw.push(`${n}: ${JSON.stringify(a)} statt ${JSON.stringify(b)}`); };
+  const kampf = async (vor, code) => {
+    await ev(page, `S.party=['kael','lyra'].map(id=>S._p.find(m=>m.id===id));for(const m of S.party){delete m.sts;delete m.buf}${heil};${vor};(async()=>{await battle(['geTest'])})();0`);
+    if (!await warteAuf(page, '!!B&&!!UI.querySelector(".menu.cmd")', 20000)) { abw.push('Kampf startet nicht'); return null; }
+    const r = await ev(page, `(async()=>{const k=B.pa.find(m=>m.id==='kael');${code}})()`); await ev(page, 'for(const e of B.en)e.hp=1;0'); if (await bis(page, ruhig, 60000) !== 'ok') abw.push('Kampf endet nicht'); return r; };
+  gleich('Ränge', await ev(page, "['hand','faehrte','handel'].map(geRang)"), [4, 4, 4]);
+  gleich('Pirschtracht', await kampf("S.party[0].eq.a='pirsch_ruestung'", "k.hp=200;const h=k.hp,e=B.en[0];B.gWer=e;B.tid=98;hurt(k,40,0);const a=h-k.hp;e.d={...e.d,real:0};B.tid=99;hurt(k,40,0);B.gWer=null;return[a,h-k.hp-a]"), [30, 40]);
+  gleich('Nachttracht', await kampf("S.party[0].eq.a='nacht_ruestung'", "const z=Math.random,h=k.hp;Math.random=()=>.05;B.tid=98;hurt(k,40,0);const a=h-k.hp;Math.random=()=>.9;B.tid=99;hurt(k,40,0);Math.random=z;return[a,h-k.hp-a]"), [0, 40]);
+  const trank = r => kampf(`S.party[0].eq.a='${r}'`, "k.hp=5;await doCmd(B.pa.find(m=>m.id==='lyra'),{type:'it',k:'trank',t:k});return k.hp");
+  const ohne = await trank('pirsch_ruestung'), mit = await trank('reise_ruestung'); gleich('Fernreisetracht', mit - ohne, 30);
+  gleich('Pfeife', await kampf("S.party[0].eq.r='reinhildspfeife'", "return gwPfeife()"), true);
+  gleich('Dietrich', await kampf("S.party[0].eq.r='bertoldsdietrich'", "const z=Math.random;Math.random=()=>.15;let w=0;const p=crit;const a=crit();const alt=GW_KRIT;GW_KRIT=.15;w=crit();GW_KRIT=alt;Math.random=z;phys(k,B.en[0],1);return[a,w,GW_KRIT]"), [false, true, 0]);
+  gleich('Beute, Rabatt, Fahrt', await ev(page, "[gwBeute(),gwRabatt(),gwFahrt()]"), [.75, .9, true]);
+  gleich('Leise vorbei', await ev(page, "(()=>{const a=avgLv,b=enLv;const v=gwLeise(['geTest']);S.flags.gs_laut=1;const l=gwLeise(['geTest']);delete S.flags.gs_laut;return[v===(enLv('geTest')<=avgLv()-3),l,gwLeise([])]})()"), [true, false, false]);
+  gleich('Anfänger ohne Vorteile', await ev(page, "(()=>{const f=S.flags;for(const p of['gs','gf','gl'])for(let n=1;n<8;n++)delete f[p+'_m'+n];return[gwBeute(),gwRabatt(),gwFahrt(),gwLeise(['geTest']),!!EQ.nacht_ruestung.gfx]})()"), [.55, 1, false, false, false]);
+  ergebnisse.push({ name: f.name, abw, texte: [] }); log('Ende', f.name, abw.join('; ') || 'ok'); await ctx.close();
+}
 const nur = ARG.nur ? String(ARG.nur).split(',') : null;
 const AUFG = [
   ['weg-de', () => weg({ name: 'weg-de', lang: 'de', ludo: 3, bilder: 1 })],
@@ -279,6 +301,7 @@ const AUFG = [
   ['weg-en2', () => weg({ name: 'weg-en2', lang: 'en', ludo: 1 })],
   ...['hand', 'faehrte', 'handel'].flatMap(g => [[g + '-de', { lang: 'de', w: 1, bilder: 1 }], [g + '-en', { lang: 'en', w: 2, fem: 1, handy: 1, kalt: 1 }], [g + '-en3', { lang: 'en', w: 3 }]].map(([n, o]) => [n, () => weg2({ name: n, g, ...o })])),
   ['wirkung', () => wirkung({ name: 'wirkung', lang: 'de' })],
+  ['vorteile', () => vorteile({ name: 'vorteile', lang: 'de' })],
   ['bilder', () => bilder({ name: 'bilder', lang: 'de' })],
 ].filter(([n]) => !nur || nur.includes(n));
 const par = Number(ARG.parallel || 3);

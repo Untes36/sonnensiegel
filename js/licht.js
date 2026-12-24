@@ -42,6 +42,7 @@ const LI_ORT={
   unterstadt:{...LI_WARM,t:['#ffe6c8','#b0a2b8'],s:[.6,.38,.3,'#1c1420'],strahl:['255,214,160',.24,4],sonne:['255,180,110',.16]},
   korn:{art:'innen',t:['#fff0cc','#d0b8a0'],kante:['255,222,140',.7],strahl:['255,232,160',.5,6]},
   kornkeller:{art:'innen',t:['#ffffff','#e0d8dc'],kante:['255,190,110',.5]},
+  gildenhof:{...LI_WARM,t:['#ffeed0','#c8bcd8'],s:[.64,.4,.32,'#1c1628'],sonne:['255,190,110',.24]},
   versteck:{art:'innen',t:['#ffeacc','#b8a8c8'],kante:['255,190,110',.55]},
   schreib:{art:'innen',t:['#d8d8ff','#8c88b8'],kante:['160,180,255',.5]},
   lager:{art:'innen',t:['#d8dcff','#8c90b8'],kante:['160,180,255',.5]}};
