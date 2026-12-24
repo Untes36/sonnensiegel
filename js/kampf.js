@@ -46,7 +46,7 @@ function skala(id){const u=unterStufe(),x=ueberLv(id);if(!x)return u;const n=gru
 function mkEnemy(id,i,n){
   const d=EN[id];
   const pos=d.big?(n===1?[[30,50]]:n===2?[[6,30],[84,78]]:[[2,14],[86,50],[18,100]]):d.sz?[[26,26]]:d.boss?[[36,38]]:n===1?[[72,84]]:n===2?[[56,72],[96,104]]:n===3?[[44,64],[98,86],[52,114]]:[[30,62],[92,74],[38,104],[104,116]];
-  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=(allein()?GRAD_ALLEIN:GRAD)[S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,((S.diff??1)>=1?Math.max(avgLv(),sollLv()):avgLv())/24)):1),us=skala(id),es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*us[0]*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]*us[1]);
+  const q=S&&S.ng&&!d.noNg?Math.min(S.ng,3):0,df=(allein()?GRAD_ALLEIN:GRAD)[S&&S.diff!=null?S.diff:1]||[1,1],lk=(d.lvS?Math.max(.55,Math.min(1.6,((S.diff??1)>=1?Math.max(avgLv(),sollLv()):avgLv())/24)):1),us=skala(id),ar=ARENA_LV?ARENA_GRAD:1,es=escOf(d),c12=chapBoost(d),ab=(S&&!ESC&&MAPS[S.map]&&MAPS[S.map].boost)||[1,1],hp=Math.round(d.hp*(1+q*.9)*df[0]*lk*es*c12[0]*ab[0]*us[0]*ar*(S&&S.party.length>=4?1.25:1)),sc=v=>Math.round(v*(1+q*.45)*df[1]*(.5+.5*lk)*(.55+.45*es)*c12[1]*ab[1]*us[1]*ar);
   const pp=pos[i]||[[30,62],[118,18],[118,22],[104,116]][i%4];return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pp[0],y:pp[1],s:d.sz||(d.boss&&(d.human||d.person)?HUMAN_BOSS_S:d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 // Ein einzelner Gegner steht mittig vor der Gruppe. Ruft er Helfer, stellen sie sich neben ihn statt auf ihn.
@@ -56,7 +56,10 @@ function helferPlatz(e){if(!ALLEIN)return e;const belegt=p=>B.en.some(x=>x.hp>0&
 // Stufe der Gegner für die Kampfleiste: Gebietsstufe, je nach Stärke im Gebiet etwas darüber oder darunter.
 // Bosse haben eine feste Stufe, mitwachsende Gegner richten sich nach der Gruppe.
 const BOSS_LV={minenwyrm:15,huegelkoenig:21,kraehenkoenigin:4,jost:5,hirte:6,aschwurm:6,hauke:8,gunnar:9,bertold:9,hexe:10,koloss:12,archivar:11,lyra:13,steinwaechter:13,sternkoloss:16,aurelian:18,sturmkoenigin:26,arenawyrm:30,urdrache:35};
-let ARENA_LV=null;const MEDXP={};
+let ARENA_LV=null;
+// Arena: alle Gegner mit so viel mehr LP, Angriff und Magie (David: „zu einfach, um 60 % erhöhen“)
+const ARENA_GRAD=1.6;
+const MEDXP={};
 function medXp(mk){if(MEDXP[mk])return MEDXP[mk];const l=[...new Set(((MAPS[mk]&&MAPS[mk].enc)||[]).flat())].map(k=>EN[k]&&EN[k].xp).filter(Boolean).sort((a,b)=>a-b);return MEDXP[mk]=l.length?l[l.length>>1]:20}
 function enLv(id){
   const d=EN[id];if(!d||!S)return 1;
