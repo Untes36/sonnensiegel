@@ -262,7 +262,8 @@ function ortEnts(){
 {const alt=mutterEnts;mutterEnts=function(){const a=alt();for(const e of a)if(e.id==='livgrab'){delete e.spot;e.prop='g7stein';e.talk=grabSieben}return a}}
 {const alt=fraktionEnts;fraktionEnts=function(){const a=alt();
   // Wo eine Figur der Geschichte steht, treten Siedler und Requisiten zurück
-  const da=new Set([...ents0(),...a].map(e=>e.x+','+e.y));
+  // Übrig gebliebene „Schatten“ stehen dort nicht mehr (siehe unten), sonst verschwände ein Siedler, der über ihr leeres Feld geht
+  const da=new Set([...ents0(),...a].filter(e=>!(besiedelt(S.map)&&e.foe&&'shadow'in e)).map(e=>e.x+','+e.y));
   for(const e of ortEnts())if(!da.has(e.x+','+e.y))a.push(e);return a}}
 // Wo schon Siedler wohnen, stehen keine übrig gebliebenen „Schatten“ mehr herum
 {const alt=ents;ents=function(){const a=alt();return S&&besiedelt(S.map)?a.filter(e=>!(e.foe&&'shadow'in e)):a}}
