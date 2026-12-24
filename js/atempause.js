@@ -11,7 +11,7 @@ function finaleStufe(){
 }
 // Wer erholt in den Kampf geht, trifft auf stärkere Gegner, damit die Rast das Finale nicht entschärft: [LP, Angriff und Magie] je Schwierigkeit.
 // Gemessen mit tests/balance-test.mjs --nur=finale-kette
-const RAST_GRAD=[[1,1],[1.3,1.25],[1.25,1.2]],RAST_BOSS=new Set(['magnus','mondlose']);
+const RAST_GRAD=[[1,1],[1.3,1.25],[1.25,1.2],[1.25,1.2]],RAST_BOSS=new Set(['magnus','mondlose']);
 {const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);
   if(RAST_BOSS.has(id)&&S&&S.map==='dom'){const[l,a]=RAST_GRAD[S.diff??1]||[1,1];e.hp=e.mhp=Math.round(e.mhp*l);e.st.atk=Math.round(e.st.atk*a);e.st.mag=Math.round(e.st.mag*a)}
   return e}}

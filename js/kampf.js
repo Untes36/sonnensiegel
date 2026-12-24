@@ -14,14 +14,17 @@ function escOf(d){if(d.noEsc)return 1;if(ESC)return ESC;if(S&&S.map==='turm')ret
 // Bosse zäher und stärker, je Schwierigkeit [LP, Angriff und Magie] (David: Bosse waren auf Normal zu leicht).
 // Leicht: nur mehr LP, damit ein Boss seine Angriffe überhaupt zeigen kann. Gemessen mit tests/balance-test.mjs.
 const HUMAN_BOSS_S=1.5;// Menschen als Bosse nicht riesig (David)
-const BOSS_GRAD=[[1.5,1],[1.7,1.25],[1.8,1.4]];
+const BOSS_GRAD=[[1.5,1],[1.7,1.25],[1.8,1.4],[1.9,1.65]];
 // Grundstärke aller Gegner je Schwierigkeit [LP, Angriff und Magie]
 // Normal seit Dezember 2026 stärker (David: „fühlt sich zu leicht an“)
-const GRAD=[[.7,.8],[1.35,1.27],[1.7,1.4]];
+const GRAD=[[.7,.8],[1.35,1.27],[1.7,1.4],[2.1,2]];
+// Alptraum: Gegner setzen ihre Fähigkeiten öfter ein und holen schneller wieder zum starken Angriff aus (js/faehigkeiten.js)
+const ALP_AURELIAN=.8;// Er trifft schon auf Schwer am härtesten; ungebremst war er auf Alptraum kaum zu schaffen
+const alptraum=()=>!!S&&S.diff===3;
 // Wer allein kämpft (Tareks Zwischenspiel), hat niemanden zum Heilen: deshalb eigene, mildere Werte und kein Aufschlag für fehlende Stufen
-const GRAD_ALLEIN=[[.7,.8],[1,1],[1.2,1.08]],allein=()=>!!S&&S.party.length===1;
+const GRAD_ALLEIN=[[.7,.8],[1,1],[1.2,1.08],[1.35,1.15]],allein=()=>!!S&&S.party.length===1;
 function chapBoost(d){if(!S||ESC||d.noEsc)return[1,1];const r=S.chap<=2?(d.boss?[1.2,1.1]:[1.3,1.15]):(d.boss?[1.15,1.08]:[1.25,1.12]);
-  if(d.boss){const b=BOSS_GRAD[S.diff??1];r[0]*=b[0];r[1]*=b[1]}return r}
+  if(d.boss){const b=BOSS_GRAD[S.diff??1];r[0]*=b[0];r[1]*=b[1];if(alptraum()&&d===EN.aurelian)r[1]*=ALP_AURELIAN}return r}
 // Mindeststufe je Gebiet (David: auf Mittel mit Stufe 12 durchgespielt, viel zu leicht).
 // Liegt die Gruppe darunter, werden die Gegner ab Mittel pro fehlender Stufe zäher und stärker.
 const SOLL_LV={feld:2,wacht:3,dorf:4,kessel:6,bucht:7,pass:8,moor:8,mine:12,wald:9,garten:9,kloster:8,archiv:11,kerker:11,grab:16,klamm:13,hoehle:15,stadt:10,burg:10,thron:16,dom:20};
@@ -34,7 +37,7 @@ function sollLv(){if(!S||ESC)return 0;if(S.map==='turm')return turmLv();if(S.fla
 function unterStufe(){const d=S&&S.diff!=null?S.diff:1;if(d<1||allein())return[1,1];const gap=Math.max(0,Math.min(SOLL_MAX,sollLv()-avgLv()));const k=d>=2?1.3:1;return[1+.07*gap*k,1+.045*gap*k]}
 // Mitwachsen nach oben: Ist die Gruppe stärker als das Gebiet (oder der Boss), ziehen die Gegner zum größten Teil nach.
 // So bleiben alte Gebiete und Bosse ein Kampf, aufleveln lohnt sich aber weiterhin.
-const MITWACHS=[.4,.8,1],MITWACHS_MAX=15;
+const MITWACHS=[.4,.8,1,1],MITWACHS_MAX=15;
 function grundLv(id){if(!S)return 1;const m=MAPS[S.map];if(S.map==='turm')return turmLv();
   return BOSS_LV[id]||(S.flags.route?sollLv():Math.max((m&&m.lv)||0,SOLL_LV[S.map]||0)||sollLv()||Math.round(avgLv()))}
 function ueberLv(id){if(!S||ESC||ARENA_LV||EN[id].lvS)return 0;return MITWACHS[S.diff??1]*Math.max(0,Math.min(MITWACHS_MAX,avgLv()-grundLv(id)))}
@@ -57,7 +60,7 @@ let ARENA_LV=null;const MEDXP={};
 function medXp(mk){if(MEDXP[mk])return MEDXP[mk];const l=[...new Set(((MAPS[mk]&&MAPS[mk].enc)||[]).flat())].map(k=>EN[k]&&EN[k].xp).filter(Boolean).sort((a,b)=>a-b);return MEDXP[mk]=l.length?l[l.length>>1]:20}
 function enLv(id){
   const d=EN[id];if(!d||!S)return 1;
-  const al=Math.round(avgLv()),q=S.ng&&!d.noNg?Math.min(S.ng,3):0,df=S.diff===0?-1:S.diff===2?1:0;
+  const al=Math.round(avgLv()),q=S.ng&&!d.noNg?Math.min(S.ng,3):0,df=[-1,0,1,2][S.diff??1];
   const rel=med=>Math.max(-2,Math.min(3,Math.round(Math.log2((d.xp||med)/med)*2)));
   let lv;
   if(d.lvS)lv=al+(d.boss?2:1);

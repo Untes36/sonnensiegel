@@ -1,10 +1,11 @@
-// Schnelle Probekämpfe für die Balance auf Leicht, Normal und Schwer
-// Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2] [--nur=benedikt,hexe] [--json=datei] [--bund=kreis|daemmerung]
+// Schnelle Probekämpfe für die Balance auf allen vier Schwierigkeiten
+// Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2,3] [--nur=benedikt,hexe] [--json=datei] [--bund=kreis|daemmerung]
 // Die Kämpfe laufen im echten Spielcode, nur ohne Bilder und Wartezeiten.
 // Zwei Spielweisen: „auto“ (Auto-Knopf im Spiel) und „klug“ (nutzt Techniken, heilt, wehrt angekündigte Angriffe ab).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -13,8 +14,8 @@ const { chromium } = require('playwright');
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HIER, '..');
 const ARG = Object.fromEntries(process.argv.slice(2).map(a => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.length ? v.join('=') : true]; }));
-const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2').split(',').map(Number), BUND = ARG.bund || '', NUR = ARG.nur ? String(ARG.nur).split(',') : null;
-const NAME = ['Leicht', 'Normal', 'Schwer'];
+const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2,3').split(',').map(Number), BUND = ARG.bund || '', NUR = ARG.nur ? String(ARG.nur).split(',') : null;
+const NAME = ['Leicht', 'Normal', 'Schwer', 'Alptraum'];
 
 const EINSTIEG = 'window.claude?.hot?.ready';
 const haken = t => { const i = t.lastIndexOf(EINSTIEG); return i < 0 ? t : t.slice(0, i) + 'window.__ev=c=>eval(c);' + t.slice(i); };
@@ -141,19 +142,21 @@ window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Erro
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/opt/pw-browsers/chromium' });
 const erg = {}, gemeldet = new Set();
-await Promise.all(GRADE.map(async d => {
+// Jeder Kampf ist unabhängig: je Prozessorkern arbeitet eine Seite die Liste ab
+const liste = F.flatMap(f => GRADE.map(d => [f, d]));
+await Promise.all(Array.from({ length: Math.min(os.cpus().length, liste.length) }, async () => {
   const ctx = await browser.newContext({ viewport: { width: 500, height: 400 }, serviceWorkers: 'block' });
   await ctx.addInitScript(() => { localStorage.setItem('sonnensiegel-opt', JSON.stringify({ lang: 'de', lsel: 1, pcv: 1, txt: 3, fast: 2, mus: 0, sfx: 0, voice: 0 })); localStorage.setItem('sonnensiegel-mute', '1'); });
   const page = await ctx.newPage(); await page.goto(URL_); await page.waitForFunction(() => window.__ev);
   await page.evaluate(c => window.__ev(c), SIM);
-  for (const f of F) for (const [off, art] of [[-3, 'auto'], [0, 'auto'], [-3, 'klug'], [0, 'klug'], [4, 'klug']]) {
+  for (let j; (j = liste.shift());) { const [f, d] = j; for (const [off, art] of [[-3, 'auto'], [0, 'auto'], [-3, 'klug'], [0, 'klug'], [4, 'klug']]) {
     const r = await page.evaluate(c => window.__ev(c), `__sim(${JSON.stringify(f)},${d},${off},'${art}',${N})`);
     if (r.f && !gemeldet.has(f.k)) { gemeldet.add(f.k); console.log('FEHLER', f.k, r.msg); }
     ((erg[f.k] ??= {})[d] ??= {})[art + off] = r;
-  }
+  } }
 }));
 await browser.close(); server.close();
 const zelle = r => `${String(r.win).padStart(3)}% ${String(r.rd).padStart(4)}R ${String(r.hp).padStart(3)}LP ${r.ko}†`.padEnd(23);
-console.log('Kampf'.padEnd(24) + 'Grad   ' + ['auto −3', 'auto', 'klug −3', 'klug', 'klug +4'].map(s => s.padEnd(23)).join('') + 'angekündigt/unterbrochen, Schaden davon in % der LP (Schnitt/höchstens)');
-for (const f of F) for (const d of GRADE) { const e = erg[f.k][d]; console.log(f.k.padEnd(24) + NAME[d].padEnd(7) + ['auto-3', 'auto0', 'klug-3', 'klug0', 'klug4'].map(k => zelle(e[k])).join('') + `${e.klug0.gr}/${e.klug0.br}%  Wucht ${e.auto0.wu}/${e.auto0.wm}%` + (f.kette ? ` geschafft ${e.auto0.wo}/${e.klug0.wo}` : '')); }
+console.log('Kampf'.padEnd(24) + 'Grad     ' + ['auto −3', 'auto', 'klug −3', 'klug', 'klug +4'].map(s => s.padEnd(23)).join('') + 'angekündigt/unterbrochen, Schaden davon in % der LP (Schnitt/höchstens)');
+for (const f of F) for (const d of GRADE) { const e = erg[f.k][d]; console.log(f.k.padEnd(24) + NAME[d].padEnd(9) + ['auto-3', 'auto0', 'klug-3', 'klug0', 'klug4'].map(k => zelle(e[k])).join('') + `${e.klug0.gr}/${e.klug0.br}%  Wucht ${e.auto0.wu}/${e.auto0.wm}%` + (f.kette ? ` geschafft ${e.auto0.wo}/${e.klug0.wo}` : '')); }
 if (ARG.json) fs.writeFileSync(ARG.json, JSON.stringify(erg));
