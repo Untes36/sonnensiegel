@@ -48,7 +48,7 @@ async function lauf(lang, fast, teil, teile) {
       doCmd(u,{type:'sk',k,t:T==='en'?B.en[0]:T==='self'?u:fr}).then(()=>window.__f=1).catch(e=>{window.__f=2;console.error(e.stack)})}0`);
     let ms = 0; while (!(await ev('__f')) && ms < 9000) { await vor(100); ms += 100; }
     const r = await ev(`(()=>{const u=B.pa.find(m=>m.id==='${h}');return{f:__f,ruhe:!u.ox&&!u.oy&&!u.rot&&!u.pose&&!u.cast&&!u.run&&!u.back,dim:B.dimT,an:!!TK_AN,dmg:B.en.some(e=>e.hp<e.mhp),wirkt:B.pa.some((m,i)=>m.hp>__hp[i]||m.mp>__mp[i]||m.buf||m.wolfG||m.vampG)||B.en.some(e=>e.hp<e.mhp||e.buf||e.sts||e.an||e.stolen)}})()`);
-    const angriff = await ev(`!['analyse','siegelbruch','faehrte','stehlen','schlummer','blendpulver','heulen'].includes('${k}')&&['en','all'].includes(SK['${k}'].t)`);
+    const angriff = await ev(`!['analyse','siegelbruch','faehrte','stehlen','schlummer','blendpulver','heulen','saatkorn'].includes('${k}')&&['en','all'].includes(SK['${k}'].t)`);
     // Gift, Blindheit, Wucht und Diebstahl gelingen nicht immer
     const ok = r.f === 1 && r.ruhe && !r.dim && !r.an && ms <= 5200 && (r.wirkt || ['stehlen', 'schlummer', 'wucht', 'menschengestalt', 'vierpfoten'].includes(k)) && (!angriff || r.dmg || k === 'wucht');
     if (!ok) soll(false, `${name}: ${h}/${k} gegen ${g.length} Gegner${tot ? ', tödlich' : ''}: ${ms} ms ${JSON.stringify(r)}`); else gut++;

@@ -1,6 +1,7 @@
 // Schnelle Probekämpfe für die Balance auf allen vier Schwierigkeiten
 // Aufruf (im Ordner tests):  node balance-test.mjs [--n=30] [--grad=0,1,2,3] [--nur=benedikt,hexe] [--json=datei] [--bund=kreis|daemmerung] [--gestalt] [--ng=1]
 // --gestalt: Kael und Nox verwandeln sich in Runde 1 (die Gegner geraten in Panik); --ng: Durchgang von Neues Spiel+ (Stufe 21 und Ausrüstung vom Ende des ersten Durchgangs)
+// --tausch=brann:hasel: in jeder Gruppe Brann durch Hasel ersetzen, für den Vergleich zweier Gefährten
 // Die Kämpfe laufen im echten Spielcode, nur ohne Bilder und Wartezeiten.
 // Zwei Spielweisen: „auto“ (Auto-Knopf im Spiel) und „klug“ (nutzt Techniken, heilt, wehrt angekündigte Angriffe ab).
 import http from 'node:http';
@@ -15,7 +16,7 @@ const { chromium } = require('playwright');
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HIER, '..');
 const ARG = Object.fromEntries(process.argv.slice(2).map(a => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.length ? v.join('=') : true]; }));
-const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2,3').split(',').map(Number), BUND = ARG.bund || '', GESTALT = ARG.gestalt ? 1 : 0, NG = +(ARG.ng || 0), NUR = ARG.nur ? String(ARG.nur).split(',') : null;
+const N = +(ARG.n || 30), GRADE = String(ARG.grad || '0,1,2,3').split(',').map(Number), BUND = ARG.bund || '', GESTALT = ARG.gestalt ? 1 : 0, NG = +(ARG.ng || 0), TAUSCH = ARG.tausch ? String(ARG.tausch).split(':') : null, NUR = ARG.nur ? String(ARG.nur).split(',') : null;
 const NAME = ['Leicht', 'Normal', 'Schwer', 'Alptraum'];
 
 const EINSTIEG = 'window.claude?.hot?.ready';
@@ -76,6 +77,7 @@ const F = [
   { k: 'arena-bronze', map: 'stadt', ch: 2, lv: 10, g: A, arena: 0 }, { k: 'arena-silber', map: 'stadt', ch: 3, lv: 20, g: C3, arena: 1 }, { k: 'arena-gold', map: 'stadt', ch: 4, lv: 30, g: C3, arena: 2 },
   { k: 'finale-kette', map: 'dom', ch: 4, lv: 19, g: R, r: 1, rast: 1, kette: [['aurelian'], ['magnus', 'wolfsritter', 'kriegswolf'], ['mondlose']] },
 ].filter(f => !NUR || NUR.some(n => f.k === n || n.endsWith('*') && f.k.startsWith(n.slice(0, -1))));
+if (TAUSCH) for (const f of F) f.g = f.g.map(id => id === TAUSCH[0] ? TAUSCH[1] : id);
 
 const SIM = `
 window.setTimeout=()=>0;
@@ -88,17 +90,18 @@ waCut=leer;
 S=newState();S.flags.planTipp=1;S.flags.fb=1;
 // Ausrüstung, die man bis hierhin kaufen kann; kn: ein Kapitel hinterher
 window.__ruest=(m,ch)=>{const best=(s,f)=>{let b=null;for(const k in EQ){const q=EQ[k];if(q.s!==s||!q.p||!q.who.includes(m.id)||(q.ch||1)>ch||q.p>[0,130,270,430,620][ch])continue;if(!b||f(q)>f(EQ[b]))b=k}return b};
-  const mag=['lyra','ivette','morla'].includes(m.id),w=best('w',q=>mag?(q.mag||0):(q.atk||0)+(q.mag||0)*.3),a=best('a',q=>q.def+(mag?(q.mag||0):0)),h=best('h',q=>(q.def||0)+(mag?(q.mag||0)*1.5:0));
+  const mag=['lyra','ivette','morla','hasel'].includes(m.id),w=best('w',q=>mag?(q.mag||0):(q.atk||0)+(q.mag||0)*.3),a=best('a',q=>q.def+(mag?(q.mag||0):0)),h=best('h',q=>(q.def||0)+(mag?(q.mag||0)*1.5:0));
   const alt={...DEF_EQ[m.id]},wert=k=>k&&EQ[k]?mag?(EQ[k].mag||0)+(EQ[k].def||0)*.5:(EQ[k].atk||0)+(EQ[k].def||0):-1;
   m.eq={...alt};for(const[s,k]of[['w',w],['a',a],['h',h]])if(wert(k)>wert(alt[s]))m.eq[s]=k};
 /* ---------- Kluge Spielweise ---------- */
-const EIN={licht:1.7,schattenhieb:1.7,rankenhieb:1.7,mondsichel:2.2,mondspeer:['m',2.2],wurzelspeer:['m',2.2],sonnenspeer:['m',2.2],sturm:1.9,wucht:1.72,glut:1.6,lanze:1.65,sonnenlanze:2.6,klingenstoss:1.8,biss:1.6,reissen:2.2,nachtjagd:3.2,schulter:1.7,schwur:3.1,frostklinge:1.6,hinterhalt:2.4,giftklinge:1.4,laeut:['m',1.9],frost:['m',2.1],feuerball:['m',2],seelenraub:['m',1.2],speerwurf:1.84,himmelsspeer:2.4,sonnenkreuz:2.1,hornissen:2.1,schattenbild:2.1,helmspalter:1.8,heiligeflamme:['m',2.1],sturmtanz:2.5,schattenschritt:2.4,schemenlauf:2.2,scherbentanz:2.2},
- ALLE={schattenflut:['m',1.6],dornensturm:['m',1.6],schwarzmond:['m',1.7],waldzorn:['m',2.1],urteil:['m',1.6],sonnenzorn:['m',2.1],wirbel:.85,erdstoss:1,rudel:1.1,ansturm:.95,dolchregen:1.5,kesselschwur:1.05,hexenkessel:['m',1.5],kettenblitz:['m',1.2],sternlicht:['m',1.4],lichtregen:['m',1.15],speerflug:1.2,goldketten:['m',1.35],hirschruf:['m',1.4],sichelregen:['m',1.6],eisblumen:['m',1.35],glutspalte:1.4,rabenschwarm:['m',1.3],glockenschlag:['m',1.35],donnerhieb:1.45,silberfaeden:1.35,frostatem:1.35};
+const EIN={dornenstich:['m',1.7],wurzelgriff:['m',1.75],saatkorn:['m',2.7],licht:1.7,schattenhieb:1.7,rankenhieb:1.7,mondsichel:2.2,mondspeer:['m',2.2],wurzelspeer:['m',2.2],sonnenspeer:['m',2.2],sturm:1.9,wucht:1.72,glut:1.6,lanze:1.65,sonnenlanze:2.6,klingenstoss:1.8,biss:1.6,reissen:2.2,nachtjagd:3.2,schulter:1.7,schwur:3.1,frostklinge:1.6,hinterhalt:2.4,giftklinge:1.4,laeut:['m',1.9],frost:['m',2.1],feuerball:['m',2],seelenraub:['m',1.2],speerwurf:1.84,himmelsspeer:2.4,sonnenkreuz:2.1,hornissen:2.1,schattenbild:2.1,helmspalter:1.8,heiligeflamme:['m',2.1],sturmtanz:2.5,schattenschritt:2.4,schemenlauf:2.2,scherbentanz:2.2},
+ ALLE={blaettersturm:['m',1.45],bluetenmeer:['m',1.8],schattenflut:['m',1.6],dornensturm:['m',1.6],schwarzmond:['m',1.7],waldzorn:['m',2.1],urteil:['m',1.6],sonnenzorn:['m',2.1],wirbel:.85,erdstoss:1,rudel:1.1,ansturm:.95,dolchregen:1.5,kesselschwur:1.05,hexenkessel:['m',1.5],kettenblitz:['m',1.2],sternlicht:['m',1.4],lichtregen:['m',1.15],speerflug:1.2,goldketten:['m',1.35],hirschruf:['m',1.4],sichelregen:['m',1.6],eisblumen:['m',1.35],glutspalte:1.4,rabenschwarm:['m',1.3],glockenschlag:['m',1.35],donnerhieb:1.45,silberfaeden:1.35,frostatem:1.35};
 const wert=(m,t,x,el)=>{let d=Array.isArray(x)?m.st.mag*x[1]-t.st.def*.25:m.st.atk*x-t.st.def*.5;if(el){if(t.d.wk===el)d*=1.6;else if(t.d.rs===el)d*=.5}return Math.max(1,d*bufM(m,t,Array.isArray(x)))};
 const besteTat=(m,ziel,boss)=>{const ks=skillsOf(m).filter(k=>SK[k].mp<=m.mp),en=aliveEn(),z=ziel||en.slice().sort((a,b)=>(a.d.boss?1:0)-(b.d.boss?1:0)||a.hp-b.hp)[0];let b={d:wert(m,z,1),c:{type:'atk',t:z}};
   if(!boss&&m.mp<m.st.mmp*.4)return b;
   const heiler=ks.some(k=>k==='heil'||k==='segen');
   for(const k of ks){if(heiler&&m.mp-SK[k].mp<m.st.mmp*.3)continue;
+    if(k==='saatkorn'&&(z.saatD||z.hp<z.mhp*.12))continue;
     if(EIN[k]){const d=wert(m,z,EIN[k],SK[k].el);if(d>b.d*1.12)b={d,c:{type:'sk',k,t:z}}}
     else if(ALLE[k]){const d=en.reduce((a,t)=>a+Math.min(t.hp,wert(m,t,ALLE[k],SK[k].el)),0);if(d>b.d*1.12)b={d,c:{type:'sk',k}}}}
   return b};

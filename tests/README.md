@@ -88,6 +88,10 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node kuenste-test.mjs` (etwa eine halbe Minute) prüft die Techniken aus js/kuenste.js: wer sie lernt, Cassians Speerwürfe (Speer verlässt die Hand und kommt zurück), Wirkungen und englische Texte, mit einem alten Spielstand. Das Aussehen aller Techniken prüft `techniken-test.mjs`.
 
+## Hasel
+
+`node hasel-test.mjs` (etwa eine Minute) prüft Hasel aus js/hasel.js und js/haselstory.js auf Deutsch und Englisch: Beitritt im neuen Spiel und im alten Spielstand, ihre Zauber (Saatkorn, Dornenhecke, Wurzelgriff, Ultimate), die Begleiterquest „Der Knoten“, beide Enden, den Abspann und alle englischen Texte. Wie stark sie im Vergleich zu Brann ist, zeigt `node balance-test.mjs --grad=1 --tausch=brann:hasel`.
+
 ## Waffen und Rüstungen
 
 `node sense-test.mjs` prüft Kaelas Sensen (unter einer Minute): Bild und Name jeder Waffe, Schwung, Techniken, Ultimate, Rückblende, alter Spielstand, deutsch und englisch, und dass Kael sein Schwert behält. Ein neues Schwert für Kael braucht einen Eintrag in `SENSE` (js/sense.js).
