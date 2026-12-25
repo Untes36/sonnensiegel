@@ -27,7 +27,8 @@ async function figuren(){const[p,ev]=await seite();
   const g=JSON.parse(await ev(`JSON.stringify(Object.keys(EN).flatMap(id=>[1,2,3,4].flatMap(n=>{if(EN[id].boss&&n>1)return[];const r=[];for(let i=0;i<n;i++){const e=mkEnemy(id,i,n);if(!e.lk||e.lk.eigen)continue;if(n===1)mittig(e);const k=gbKasten(e.lk);if(e.y+32*e.s>172||e.x+k.x*e.s<-14||!(e.s>0))r.push(id+' '+n+'/'+i+' x '+e.x+' y '+e.y+' s '+e.s)}return r})))`));
   pruef(!g.length,'Gegner am Rand: '+g.slice(0,8).join(' | '));
   pruef(await ev(`mkEnemy('horn',0,2).s>1.3&&mkEnemy('horn',0,2).y+32*mkEnemy('horn',0,2).s>100`),'gewöhnliche Gegner sind größer');
-  await ev(`B={pa:[{},{},{},{}],en:[]};0`);pruef(await ev(`[1,2,3].every(i=>pPos(i)[0]-pPos(i-1)[0]>=22)&&pPos(3)[0]<=272`),'Gruppe steht ohne Überlappen');await p.context().close()}
+  await ev(`B={pa:[{},{},{},{}],en:[]};0`);pruef(await ev(`[1,2,3].every(i=>pPos(i)[0]-pPos(i-1)[0]>=22)&&pPos(3)[0]<=272`),'Gruppe steht ohne Überlappen');
+  pruef(await ev(`[1,2,3,4].every(n=>{B.pa=Array.from({length:n},()=>({}));return B.pa.every((m,i)=>pPos(i)[1]+32>=90&&pPos(i)[1]+32<=162)})`),'Alle Helden stehen auf dem Boden, der bei etwa 82 bis 88 beginnt');await p.context().close()}
 // 3. Kämpfe laufen durch: Kaela mit Sense, Gestalten, Wächter
 async function kampf(name,vor,gegner,bed){const[p,ev]=await seite();
   await ev(`S.flags.planTipp=1;onEnter=async()=>{};S.seal=${name.includes('Siegel')};S.map='wald';stack.length=0;UI.innerHTML='';busy=true;gKampfStart=async()=>{};OPT.fast=0;${vor};for(const m of S.party){m.hp=stats(m).mhp;m.mp=99}

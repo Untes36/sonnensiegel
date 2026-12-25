@@ -85,7 +85,7 @@ function enLv(id){
 // Bis zu vier Helden kämpfen
 const FIGHTERS=4;
 // Die Reihe steht schräg und so weit auseinander, dass niemand den anderen verdeckt
-function pPos(i){const n=B.pa.length;return[(n===4?202:n===3?212:226)+i*(n===4?23:26),(n===1?70:n===2?60:n===4?45:50)+i*(n===2?40:n===4?27:34)]}
+function pPos(i){const n=B.pa.length;return[(n===4?196:n===3?208:226)+i*(n===4?25:n===3?28:26),(n===1?70:n===2?62:58)+i*(n===2?38:n===4?22:30)]}
 function bmsg(t,ms=1000){t=gT(t);
   if(!B)return Promise.resolve();
   B.msgEl.textContent=t;B.msgEl.style.visibility='visible';

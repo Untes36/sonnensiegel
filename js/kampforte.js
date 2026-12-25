@@ -61,7 +61,7 @@ function kgDorf(K,art){
   K.flaeche(0,86,320,136,(x,y)=>{const k=(y-86)/50,m=132+k*30,b=7+k*k*34,d=Math.abs(x-m)/b+(lsRausch(x,y*2,8,91)-.5)*.4;return d>1?0:t(x,y)});K.fleck(165,138,122,21,t,hell?'#7c7a40':'#44342e',92);
   // Zaun, Brunnen, Korn, Karren
   for(let i=0;i<5;i++){const x=i*12+1;if(leer&&i===3)continue;K.R(x-1,88,4,12,'#1c1218');K.R(x,88,2,11,hell?'#a07a50':'#6a4c3c')}K.R(0,91,leer?34:52,2,hell?'#8a6440':'#543a30');K.R(0,95,52,2,hell?'#8a6440':'#543a30');
-  {const G=gbBrunnen(0,2);K.bild(G.c,176,78,{dunst:D||undefined})}
+  {const G=gbBrunnen(0,2);K.bild(G.c,148,78,{dunst:D||undefined})}
   if(hell)for(let i=0;i<150;i++){const x=262+lsRnd(i,1,93)*58,y=92+lsRnd(i,2,93)*12;K.R(x,y-5,1,6,i%3?'#d8a838':'#b0842c');K.px(x,y-6,'#f8dc78')}
   else{for(let i=0;i<9;i++)for(const x of kgWdh(lsRnd(i,1,94)*320)){const y=96+lsRnd(i,2,94)*78;K.schein(x,y,12+lsRnd(i,3,94)*12,'#181018',.55,5)}for(const[x,y]of[[34,112],[282,106],[24,160],[300,168]]){K.R(x-1,y-1,15,4,'#1a1016');K.R(x,y-1,13,2,'#4c362c');K.R(x+5,y-4,2,6,'#5c4234')}}
   if(hell)kgWiese(K,110,95,['#ffffff','#f4d84c','#f08aa8'],100);else for(let i=0;i<34;i++)for(const x of kgWdh(lsRnd(i,1,96)*320|0)){const y=94+lsRnd(i,2,96)*82|0;if(Math.hypot((x-165)/125,(y-136)/34)>1)K.gras(x,y,4+(y-94)/26,['#2e2a24','#4a4030','#6a5a3c'],3)}}
@@ -102,7 +102,7 @@ KG_BILD.wald=K=>{
   K.boden(84,(u,v)=>{const n=lsRausch(u,v,24,145)*.7+lsRausch(u,v,6,146)*.3,r=lsRnd(u,v,147);return kgC(r<.03?'#1c3820':r>.985?'#8a6a32':r>.965?'#5c8440':n<.38?'#28492a':n<.58?'#305632':n<.74?'#3a643a':'#4a6c3a')},{s:7});
   K.fleck(165,138,118,19,kgWeg('#40452c','#4e5032','#5e5c3a'),'#2c4a2a',148);
   // große Bäume vorn an den Rändern
-  for(const[x,y,w]of[[18,100,20],[92,88,11],[206,87,10],[304,104,24]])K.stamm(x,0,y,w,KGF.rinde,x,1);
+  for(const[x,y,w]of[[18,100,20],[92,88,11],[172,87,10],[304,104,24]])K.stamm(x,0,y,w,KGF.rinde,x,1);
   for(const[x,y]of[[18,100],[304,104]])for(let i=0;i<7;i++){const s=i%2?1:-1;K.linie(x+s*6,y-5,x+s*(14+i*2.4),y+2+i%3*2,'#1c1210',4);K.linie(x+s*6,y-6,x+s*(13+i*2.4),y+1+i%3*2,'#523626',2)}
   for(const[x,y]of[[10,60],[25,40],[298,50],[312,72],[94,50]])K.krone(x,y,4,7,['#2a5a30','#3f7a3c','#64a04c'],x);
   // Blätterdach
@@ -111,7 +111,7 @@ KG_BILD.wald=K=>{
   // Farn, Pilze, Stämmchen
   for(let i=0;i<30;i++)for(const x of kgWdh(lsRnd(i,1,150)*320|0)){const y=94+lsRnd(i,2,150)*82|0;if(Math.hypot((x-165)/122,(y-136)/32)<1)continue;kgFarn(K,x,y,6+(y-90)/12,i)}
   for(const[x,y,s]of[[44,108,1],[52,111,.7],[276,112,1],[30,168,1.4],[292,164,1.3],[284,167,.8]])kgPilz(K,x,y,s,'#c8443c','#f0e4d0');
-  {const x=236,y=98;K.R(x-1,y-6,32,9,'#1a1210');K.R(x,y-5,30,7,'#4c3424');K.R(x,y-5,30,2,'#5a8a44');K.R(x+26,y-5,4,7,'#a07c54');K.R(x+27,y-3,2,3,'#6e4c34')}
+  {const x=262,y=93;K.R(x-1,y-6,32,9,'#1a1210');K.R(x,y-5,30,7,'#4c3424');K.R(x,y-5,30,2,'#5a8a44');K.R(x+26,y-5,4,7,'#a07c54');K.R(x+27,y-3,2,3,'#6e4c34')}
   K.strahlen([[70,120,5,24],[118,186,4,18],[196,250,6,26]],'#e0f4b0',.2);
   K.hauch({vx:6},t=>kgSchwaden(t,6,70,96,'214,232,214',.1));K.hauch({vx:13},t=>kgSchwaden(t,4,150,174,'214,232,214',.08))};
 function kgFarn(K,x,y,h,s,F=['#1e4a28','#33703a','#58984a']){for(let i=-3;i<=3;i++){const l=h*(1.1-Math.abs(i)*.1);for(let j=0;j<l;j++){const k=j/l,a=x+i*k*l*.3,b=y-Math.sin(k*2.1)*l*.75;K.px(a,b,F[1]);if(j%2&&j<l-1){K.px(a-1,b+1,F[0]);K.px(a+1,b,k>.4?F[2]:F[1])}}}}
@@ -148,8 +148,8 @@ KG_BILD.klamm=K=>{
   K.schicht({f:4,ms:110},(q,i)=>q.flaeche(154,32,178,90,(x,y)=>{const b=8+(y-32)*.05,d=Math.abs(x-166)/b+(lsRnd(y>>2,x>158?1:0,249)-.5)*.25;if(d>1)return 0;const v=lsRausch(x*3,(y-i*4)*.55+4000,4,250)+((y-i*4+800)%16<2?.1:0);return v>.66?'#ffffff':v>.48?'#d0e6f0':v>.32?'#a4c8dc':'#7caac6'}));
   K.boden(86,(u,v)=>{const n=lsRausch(u,v,22,251)*.7+lsRausch(u,v,6,252)*.3,r=lsRnd(u,v,253);return kgC(r<.04?'#4a4238':r>.975?'#a49678':n<.34?'#4c6a38':n<.46?'#5c6e40':n<.66?'#746a50':'#82765a')},{s:9});
   // Wasserbecken und Bach
-  const teich=(x,y,d)=>d>.84?'#c4dce4':['#2c5c78','#38708c','#4a88a4'][kgStufe(lsRausch(x,y*4,9,254),3,x,y)];K.fleck(166,91,46,6,teich,'#5c6450',255);
-  K.schicht({f:3,ms:260},(q,i)=>{for(let k=0;k<12;k++){const x=130+((k*23+i*3)%72),y=88+(k*5%7);q.R(x,y,5,1,'#d8ecf4')}for(let k=0;k<9;k++)q.R(154+k*3,88+((k+i)%3),3,2,'#ffffff')});
+  const teich=(x,y,d)=>d>.84?'#c4dce4':['#2c5c78','#38708c','#4a88a4'][kgStufe(lsRausch(x,y*4,9,254),3,x,y)];K.fleck(162,91,33,6,teich,'#5c6450',255);
+  K.schicht({f:3,ms:260},(q,i)=>{for(let k=0;k<12;k++){const x=134+((k*23+i*3)%54),y=88+(k*5%7);q.R(x,y,5,1,'#d8ecf4')}for(let k=0;k<9;k++)q.R(154+k*3,88+((k+i)%3),3,2,'#ffffff')});
   K.fleck(165,140,116,18,kgWeg('#6a5e48','#7c6e54','#908064'),'#4c5a36',256);
   // Dornenranken als Rahmen
   const ranke=(P,w,s)=>{const Z=[];for(let i=0;i<=90;i++){const k=i/90,f=n=>(1-k)**3*P[n]+3*(1-k)**2*k*P[n+2]+3*(1-k)*k*k*P[n+4]+k**3*P[n+6];Z.push([f(0),f(1),Math.max(2,Math.round(w*(1-k*.6)))])}
@@ -198,7 +198,7 @@ KG_BILD.pass=K=>{
   for(const[x,y,r]of[[24,106,16],[50,110,8],[300,106,15],[276,110,7],[14,166,13],[308,168,12]])K.stein(x,y,r,r*.72,['#2c3448','#4c5874','#64728e','#7e8ca6','#a0aec4'],x,['#ffffff','#e4ecf6']);
   K.tanne(72,104,42,KGF.nadel,1);K.tanne(6,112,62,KGF.nadel,1);K.tanne(314,108,58,KGF.nadel,1);
   // Wegstange mit rotem Tuch
-  K.R(211,62,4,32,'#2a1c18');K.R(212,63,2,30,'#8a6440');K.R(212,62,2,2,'#ffffff');for(let j=0;j<6;j++)K.R(214,65+j,11-j*1.3+(j%2),1,j<2?'#d05040':'#a03830');
+  K.R(150,62,4,32,'#2a1c18');K.R(151,63,2,30,'#8a6440');K.R(151,62,2,2,'#ffffff');for(let j=0;j<6;j++)K.R(153,65+j,11-j*1.3+(j%2),1,j<2?'#d05040':'#a03830');
   K.hauch({vx:16},t=>kgSchwaden(t,6,86,104,'240,246,255',.16));K.hauch({vx:28},t=>kgSchwaden(t,4,150,176,'240,246,255',.14))};
 
 /* ---------- Kloster Morgenstein ---------- */
@@ -225,14 +225,14 @@ KG_BILD.moor=K=>{
   for(const[x,y,h]of[[14,96,86],[304,98,92]])kgKahl(K,x,y,h,['#161412','#40362a'],x+7,11);
   K.boden(84,(u,v)=>{const n=lsRausch(u,v,22,333)*.7+lsRausch(u,v,6,334)*.3,r=lsRnd(u,v,335);return kgC(r<.04?'#26281c':r>.975?'#7c7c4c':n<.36?'#2e3a24':n<.56?'#3e4229':n<.74?'#4c4c30':'#5a5638')},{s:16});
   // Tümpel mit Spiegelung
-  const T=[[62,106,46,8],[250,104,44,7],[36,152,40,9],[292,150,34,9],[150,95,34,4]];
+  const T=[[62,106,46,8],[278,101,30,6],[36,152,40,9],[308,167,24,7],[150,95,34,4]];
   for(const[x,y,a,b]of T)K.fleck(x,y,a,b,(i,j,d)=>d>.8?'#1c2620':['#1a3232','#223e3c','#305048','#4c6c5a'][kgStufe(.75-(j-y+b)/(b*2)*.6+(lsRausch(i,j*5,12,336)-.5)*.5,4,i,j)],'#161c16',x+y);
   K.schicht({f:3,ms:520},(q,i)=>{T.forEach(([x,y,a,b],n)=>{for(let k=0;k<6;k++){const u=(lsRnd(k,n,337)-.5)*a*1.2,v=(lsRnd(n,k,338)-.5)*b;q.R(x+u+i*2,y+v,4+k%3*2,1,k%2?'#6a8c74':'#48685a')}})});
   K.fleck(165,138,96,17,kgWeg('#444028','#514b30','#5e573a'),'#2e3220',339);
   // Rohrkolben, Seerosen, Moospolster
   const rohr=(x,y,h,n)=>{for(let i=0;i<n;i++){const a=x+i*4-n*2,l=h*(.7+lsRnd(i,x,340)*.4);for(let j=0;j<l;j++)K.px(a+Math.sin(j*.06+i)*2,y-j,j%4?'#5a6a38':'#7c8c4a');K.R(a+Math.sin(l*.06+i)*2-1,y-l-6,3,7,'#1c1410');K.R(a+Math.sin(l*.06+i)*2-1,y-l-5,2,5,'#6c4628');K.gras(a+1,y,h*.6,['#2e3c20','#54683a','#80904c'],3)}};
-  rohr(28,112,24,5);rohr(98,110,16,4);rohr(222,108,16,4);rohr(288,110,24,5);rohr(12,166,28,5);rohr(310,164,26,4);
-  for(const[x,y]of[[52,106],[76,108],[244,104],[262,106],[42,154],[24,150],[286,152]]){K.R(x-3,y,7,2,'#3a6a3c');K.R(x-3,y,5,1,'#64964c');if(x%4===0){K.R(x-1,y-2,3,2,'#f0d0e0');K.px(x,y-2,'#ffffff')}}
+  rohr(28,112,24,5);rohr(98,110,16,4);rohr(250,104,16,4);rohr(288,110,24,5);rohr(12,166,28,5);rohr(310,164,26,4);
+  for(const[x,y]of[[52,106],[76,108],[264,102],[284,103],[42,154],[24,150],[300,168]]){K.R(x-3,y,7,2,'#3a6a3c');K.R(x-3,y,5,1,'#64964c');if(x%4===0){K.R(x-1,y-2,3,2,'#f0d0e0');K.px(x,y-2,'#ffffff')}}
   for(const[x,y,r]of[[100,92,8],[206,92,7],[290,122,8]])K.stein(x,y,r,r*.6,['#1c1e1a','#3a3e34','#50564a','#6a7060','#848a74'],x,['#4a6a34','#68884a']);
   // Irrlichter
   K.leuchten([[92,74,16,'#b0ff90',.8],[212,70,14,'#a0f0c0',.7]],{ps:2700,pulse:[.1,1]});K.leuchten([[44,92,14,'#a0f0c0',.7],[266,88,16,'#b0ff90',.8],[158,72,10,'#b0ff90',.6]],{ps:3900,pulse:[.05,1]});
