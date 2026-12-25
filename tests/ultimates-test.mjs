@@ -39,7 +39,7 @@ async function lauf(lang, fast) {
   for (let i = 0; i < 40 && !(await ev('!!B&&!!__los')); i++) await vor(200);
   await ev('window.__pa=B.pa;0');
   const helden = await ev('Object.keys(LB)'), faelle = [['golem', 'skelett', 'skelett', 'ratte'], ['sturmkoenigin']];
-  soll(helden.length === 14 && await ev('Object.keys(LB).every(k=>LBK[k]&&UL_FARBE[k])'), `${name}: jeder Held hat sein eigenes Bild`);
+  soll(helden.length === 15 && await ev('Object.keys(LB).every(k=>LBK[k]&&UL_FARBE[k])'), `${name}: jeder Held hat sein eigenes Bild`);
   for (const h of helden) for (const g of faelle) for (const tot of [0, 1]) {
     await ev(`{const wf='${h}'==='halbwolf',bd={weltenbaum:'kreis',ewigenacht:'daemmerung'}['${h}'],id=wf||bd||'${h}'==='vampir'?'kael':'${h}',o=['kael',id,'lyra','brann'].filter((x,i,a)=>a.indexOf(x)===i);B.pa=o.map(k=>mkMember(k,20));for(const m of B.pa){m.lv=20;m.st=stats(m);m.hp=Math.ceil(m.st.mhp/2);m.lb=100}if(id!=='brann')B.pa[B.pa.length-1].hp=0;
       B.en=${JSON.stringify(g)}.map((k,i,a)=>mkEnemy(k,i,a.length));for(const e of B.en)e.hp=e.mhp=${tot}?1:99999;B.eff=[];B.parts=[];window.__f=0;delete B.pa[0].vampG;if(wf)B.pa[0].wolfG=1;if('${h}'==='vampir')B.pa[0].vampG=1;if(bd)S.flags.bund=bd;else delete S.flags.bund;if(lbId(B.pa.find(m=>m.id===id))!=='${h}')console.error('falsche Ultimate');doLB(B.pa.find(m=>m.id===id)).then(()=>window.__f=1).catch(e=>{window.__f=2;console.error(e.stack)})}0`);

@@ -141,7 +141,7 @@ async function lauf(f) {
   soll(await ev(page, 'BGM===null'), 'Musik bleibt nach dem Lied hängen');
   for (const id of ['tvhund', 'tvkamin', 'tvstamm', 'tvgarde', 'tvtreppe']) await reden(page, f, abw, 'taverne', id);
   await ev(page, 'window.__pt=S.party;0');
-  for (const s of [true, false]) { await T(s ? 3 : 4, s); await ev(page, "S.party=[window.__pt[0],...['brann','lyra','cassian','serana','wolf','sigrun','ivette','morla','tarek'].map(id=>mkMember(id,1))];0"); for (let i = 0; i < 9; i++) { await ev(page, 'run(tvTisch);0'); await sleep(50); if (s && i === 0) { await sleep(300); await shot(page, `${f.name}-gruppentisch`); } await bis(page, ruhig, 20000); } soll(await ev(page, `TV_TISCH.every(t=>!!S.flags['tvt_'+t.id]===(t.siegel==null||!!t.siegel===${s}))`), 'Gruppentisch: Gespräche fehlen, Siegel ' + s); }
+  for (const s of [true, false]) { await T(s ? 3 : 4, s); await ev(page, "S.party=[window.__pt[0],...['brann','lyra','cassian','serana','wolf','sigrun','ivette','morla','tarek','hasel'].map(id=>mkMember(id,1))];0"); for (let i = 0; i < 10; i++) { await ev(page, 'run(tvTisch);0'); await sleep(50); if (s && i === 0) { await sleep(300); await shot(page, `${f.name}-gruppentisch`); } await bis(page, ruhig, 20000); } soll(await ev(page, `TV_TISCH.every(t=>!!S.flags['tvt_'+t.id]===(t.siegel==null||!!t.siegel===${s}))`), 'Gruppentisch: Gespräche fehlen, Siegel ' + s); }
   await ev(page, 'S.party=window.__pt;0');
   // Küchenjunge: wegsehen und melden, danach ohne Siegel
   for (const w of [0, 1]) {
