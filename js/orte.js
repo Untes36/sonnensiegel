@@ -126,7 +126,7 @@ const SIEDLER={
    3:[['Wenn wir die Laterne ausmachen, geht draußen im Moor eine an. Jede Nacht.','When we put the lantern out, another one goes on out in the bog. Every night.']],
    4:[['Wir zünden jetzt alle Laternen an. Jede einzelne. Falls noch jemand den Weg sucht.','We light all the lanterns now. Every single one. In case somebody is still looking for the way.']]}}],
  wald:[
-  {id:'holz1',x:15,y:2,look:'holzfaeller',n:['Holzfäller Kuno','Woodcutter Kuno'],t:{
+  {id:'holz1',x:15,y:3,look:'holzfaeller',n:['Holzfäller Kuno','Woodcutter Kuno'],t:{
    3:[['Der Nebel ist weg, die Bäume sind dick, der Orden braucht Balken. Schade um den Wald, gut für mich.','The fog is gone, the trees are thick, the Order needs beams. Bad for the forest, good for me.'],['Hier stand eine Hütte. Wir haben sie abgerissen. Unter den Dielen lagen Kinderdecken.','There was a cottage here. We tore it down. There were children’s blankets under the floorboards.']],
    4:[['Ich habe die Axt weggelegt. In der Rinde da drüben sind Herzen und Namen. So etwas fällt man nicht.','I’ve put the axe away. There are hearts and names in the bark over there. You don’t cut that down.']]}},
   {id:'holz2',x:11,y:3,look:'szimmer',w:1,n:['Säger Oswin','Sawyer Oswin'],t:{
@@ -197,6 +197,17 @@ function gangEnt(s){const w=GANG[s.id];if(!s.w||!w||gangMap!==S.map)return{x:s.x
   const k=(now-w.t0)/w.ms;if(k>=1)return{x:w.x,y:w.y};
   return{x:w.x,y:w.y,wx:(w.fx-w.x)*T*(1-k),wy:(w.fy-w.y)*T*(1-k),geh:{x:w.x-w.fx,y:w.y-w.fy}}}
 const ortLeute=()=>(S.map==='thron'?HOF:S.map==='stadt'?stadtLeute():besiedelt(S.map)?SIEDLER[S.map]||[]:[]).filter(s=>ortStufe()>=(s.ab||0));
+// Würde jemand auf (x,y) einen Durchgang oder den einzigen Platz vor einer Figur, Truhe oder Tür versperren?
+// (vx,vy) ist das Feld, das dabei frei wird.
+const RING=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
+function engstelle(x,y,vx,vy){
+  const frei=(a,b)=>a===vx&&b===vy||!solidAt(a,b),r=RING.map(([a,b])=>frei(x+a,y+b));
+  // Freie Nachbarfelder, die um (x,y) herum nicht zusammenhängen: dann ist (x,y) die Verbindung
+  let teile=0;for(let i=0;i<8;i+=2)if(r[i]&&!(r[(i+7)%8]&&r[(i+6)%8]))teile++;
+  if(teile>1)return true;
+  for(let i=0;i<8;i+=2){const a=x+RING[i][0],b=y+RING[i][1];if(a===vx&&b===vy||r[i]||!entAt(a,b))continue;
+    if(![0,2,4,6].some(j=>{const c=a+RING[j][0],d=b+RING[j][1];return(c!==x||d!==y)&&frei(c,d)}))return true}
+  return false}
 function ortTick(){
   if(gangMap!==S.map){gangMap=S.map;for(const k in GANG)delete GANG[k]}
   if(mode!=='walk'||busy||stack.length||S.tt||S.rb)return;
@@ -206,7 +217,7 @@ function ortTick(){
     if(now<w.n)continue;
     w.n=now+(s.flott?rnd(450,1500):rnd(1600,5200));
     const[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]),x=w.x+dx,y=w.y+dy;
-    if(Math.abs(x-s.x)>s.w||Math.abs(y-s.y)>s.w||solidAt(x,y))continue;
+    if(Math.abs(x-s.x)>s.w||Math.abs(y-s.y)>s.w||solidAt(x,y)||engstelle(x,y,w.x,w.y))continue;
     if(x===S.x&&y===S.y||P.moving&&x===P.tx&&y===P.ty)continue;
     if((MAPS[S.map].exits||[]).some(e=>Math.abs(e.x-x)+Math.abs(e.y-y)<=1))continue;
     Object.assign(w,{fx:w.x,fy:w.y,x,y,t0:now,ms:s.flott?300:460});
