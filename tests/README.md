@@ -166,3 +166,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 `node weissdorngilde-test.mjs` (etwa eine Minute) prüft die Vampirjäger (js/weissdorngilde.js) auf dieselbe Weise wie die Silbergilde, dazu ihre Stärke (drei Viertel der Silbergilde) und dass immer nur eine der beiden Gilden jagt. Den Vergleich im Kampf zeigt `node balance-test.mjs --nur='silber-*,dorn-*,silbermeisterin,vampirmeister'`.
 
 `node aelis-test.mjs` (unter einer Minute) prüft Aelis (js/aelis.js): ihre drei Künste, die Ultimate und ihre zwei mächtigen Angriffe als Gegnerin, in jedem Kampftempo, gegen viele Gegner, gegen einen Boss und mit tödlichem Treffer.
+
+## Kampfhinweise
+
+`node kampfhilfe-test.mjs` (etwa 30 Sekunden) prüft die Hinweise für Neulinge: jeder zur rechten Zeit und nur einmal, abschaltbar, still bei alten Spielständen, im Neuen Spiel+ und im Auto-Kampf.

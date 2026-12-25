@@ -102,7 +102,7 @@ function vorKael(){
 // Liste aus [Tasten, Bedeutung, was ein Klick auslöst]
 function tastenListe(){
   const zur=[document.fullscreenElement&&!pcEsc?'X':'Esc','Zurück','cancel'];
-  if(stack.length){const l=[],m=UI.querySelector('.menu'),pan=UI.lastElementChild;
+  if(stack.length){if(UI.querySelector('.kh'))return[['Enter','Weiter','ok']];const l=[],m=UI.querySelector('.menu'),pan=UI.lastElementChild;
     if(m){l.push(['↑↓','Wählen']);if(m.querySelector('.mr'))l.push(['←→','Seite wechseln']);else if(m.querySelector('.on em')&&m.querySelector('.on em').textContent.includes('◂'))l.push(['←→','Ändern']);l.push(['Enter','OK','ok']);if(mode!=='title'||UI.querySelector('.menu .mt'))l.push(zur)}
     else if(pan&&pan.matches('.panel'))l.push(['Enter','Weiter','ok'],zur);else l.push(['Enter','Weiter','ok']);
     if(mode==='battle'&&B&&B.spdEl)l.push(['Q','Tempo','tempo']);return l}
