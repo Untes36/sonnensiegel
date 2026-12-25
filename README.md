@@ -56,6 +56,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/gildenfaehrte.js` | Fährtengilde: Hadwig und acht Missionen |
 | `js/gildenhandel.js` | Handelsgilde: Barthel, Käthe, Wagen und acht Missionen |
 | `js/gildenschluss.js` | gemeinsamer Schluss: Tisch der vier Gilden, Glocke von Kessel, Abspann |
+| `js/offeneaugen.js` | zweiter Durchgang „Mit offenen Augen“: neue Sätze in bekannten Szenen, Namen aus dem Traum |
 | `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |
 | `js/pc.js` | am PC: großes Breitbild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön“ |
 | `js/kapitel.js` | Kapitelanzeige: Zeile auf der Karte, Zeile im Menü, Titelkarten |

@@ -31,6 +31,7 @@ szNeu({
   ['','An ihrem Handgelenk hängt ein kleiner Ring aus geflochtenen Wurzeln. Brann sieht ihn einen Moment zu lange an.','A little ring of braided roots hangs from her wrist. Brann looks at it a moment too long.',()=>has('brann')],
   ['Brann','Woher hast du den Knoten?','Where’d you get that knot?',()=>has('brann')],
   ['Hasel','Den? Den mache ich immer beim Nachdenken. Meine Finger können das von allein. Schön, oder?','This? I always tie them when I’m thinking. My fingers do it all by themselves. Pretty, isn’t it?',()=>has('brann')],
+  ['K','So einen Ring habe ich im Traum gesehen. An einer sehr kleinen Hand.','I saw a ring like that in my dream. On a very small hand.',()=>!!S.augen],
   ['Brann','...Ja. Schön.','...Yeah. Pretty.',()=>has('brann')],
   ['K','Dann komm mit, Hasel. Das Licht braucht jede Hand.','Then come along, Hazel. The Light needs every hand.']],
  haRudger:[['','Rudger will noch etwas sagen. Er sieht hinaus zum Weg, wo die Reste einer Dornenhecke stehen. Dann schweigt er.','Rudger is about to say something else. He looks out at the path, where the remains of a thorn hedge still stand. Then he falls silent.']],
