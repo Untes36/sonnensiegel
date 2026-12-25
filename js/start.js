@@ -67,11 +67,13 @@ function drawWalk(){
   landZeichnen(ox,oy);
   ortTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
-  list.push(...gebaeudeListe());
+  list.push(...gebaeudeListe(),...stadtTauben());
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
   if(lichtAn())liAnfang(list,ox,oy);
+  naturAnfang(landBild(S.map),ox,oy,list);
   for(const e of list){
+    naturBis(e.py);
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){
       const kw=auKael(),st=kw?kw.st:P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=(kw||P.moving)&&st===0?-1:0,px_=Math.round(P.px-ox+(kw?kw.x:0)),py_=Math.round(P.py-oy+(kw?kw.y:0));
@@ -134,6 +136,7 @@ function drawWalk(){
     if(lk.mon){figLicht({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
     figLicht({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
+  naturEnde();
   // Schilder über Händlern, Schmiede, Gasthaus usw.
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
     svcBubble(g,k,sx+8,e.board?sy:sy-8)}

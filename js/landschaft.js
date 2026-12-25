@@ -85,9 +85,9 @@ function lsWelle(art){ // vier Bilder von 32 × 32 Pixeln, nahtlos
 
 /* ---------- Eine Karte malen ---------- */
 const lsObj={};
-// Alte Kachel ohne ihren Untergrund, für Dinge wie Netze, Marktstände oder Gräber
+// Alte Kachel ohne ihren Untergrund, für Dinge wie Trümmer oder Gräber
 function lsFrei(ch,v){const k=ch+v;if(lsObj[k])return lsObj[k];
-  const weg={N:['#e0c890'],M:['#9f9a8c'],Z:['#4a4a32','#3a3a26'],b:['#1e4a8a'],p:['#1e4a8a'],u:['#6a625a'],B:['#6a625a','#5a524a','#7a726a'],g:['#6a625a','#5a524a','#7a726a'],U:['#6a625a','#5a524a']}[ch].map(lsC);
+  const weg={u:['#6a625a'],B:['#6a625a','#5a524a','#7a726a'],g:['#6a625a','#5a524a','#7a726a'],U:['#6a625a','#5a524a']}[ch].map(lsC);
   const c=document.createElement('canvas');c.width=c.height=16;const t=c.getContext('2d');t.drawImage(tileImg(ch,v),0,0);
   const d=t.getImageData(0,0,16,16),p=new Uint32Array(d.data.buffer);for(let i=0;i<256;i++)if(weg.includes(p[i]))p[i]=0;t.putImageData(d,0,0);return lsObj[k]=c}
 const lsSpeicher=new Map();
@@ -181,23 +181,21 @@ function lsMalen(key,rows,rand){
   // Beete auf dem Pflaster bekommen eine Steinkante
   if(stadt)for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(Z[i]!==A.stein||N[i]>20)continue;
     let g=0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(Z[i+a+b*w]===A.gras)g=1;if(g)P[i]=lsC((x+y)%7===0?'#8a8576':'#dcd6c8');else if(Z[i-w]===A.stein&&y>2&&Z[i-2*w]===A.gras)P[i]=lsC('#857f72')}
+  naturBoden(P,Z,w,h,mw,mh,at);
   t.putImageData(D,0,0);st.putImageData(SD,0,0);
   /* 4. Feste Kacheln und Kleinkram */
   const R=(x,y,a,b,q)=>{t.fillStyle=q;t.fillRect(x,y,a,b)};
   const nur=(x,y,a,b,m)=>{for(let j=y;j<y+b;j++)for(let i=x;i<x+a;i++)if(i<0||j<0||i>=w||j>=h||Z[j*w+i]!==m)return false;return true};
   for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y),X=x*16,Y=y*16,v=(x*7+y*13)%3,rr=k=>lsRnd(x*7+k,y*5+k*3,241);
     if(!B[y*mw+x]){t.drawImage(tileImg(ch,v),X,Y);continue}
-    if(ch==='N')lsNetz(R,X,Y);else if('MZuBgU'.includes(ch))t.drawImage(lsFrei(ch,v),X,Y);
+    if(ch==='N')lsNetz(R,X,Y);else if('uBgU'.includes(ch))t.drawImage(lsFrei(ch,v),X,Y);
     else if(ch==='r')lsStein(R,X,Y,rr(1),B[y*mw+x]===A.schnee);
     else if(ch==='S'){t.drawImage(tileImg(ch,v),X,Y)}
-    if(ch==='F')lsBlumen(R,X,Y,rr,nur,A.gras);
-    // Grasbüschel, Kiesel, Schilf
-    const nah=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>art(x+a,y+b)===WA);
+    // Kurzes Gras und Kiesel; hohes Gras, Blumen und Schilf bewegen sich (natur.js)
     if('.,q'.includes(ch))for(let k=0;k<3;k++){const a=X+1+(rr(k+2)*11|0),b=Y+2+(rr(k+6)*10|0),z=rr(k+10);
       if(ch==='.'&&z<.5&&nur(a-1,b-1,6,5,A.gras)){R(a,b+1,1,2,'#3a6e2e');R(a+1,b,1,3,'#6ab352');R(a+2,b+1,1,2,'#5a9e46');if(z<.2){R(a+3,b,1,3,'#74bc5a');R(a+4,b+2,1,1,'#3a6e2e')}}
       else if(ch==='.'&&z>.93&&nur(a,b,3,3,A.gras)){R(a,b,2,1,'#b0acb4');R(a,b+1,3,1,'#7c7884')}
       else if(ch===','&&z<.3&&nur(a,b,4,3,A.weg)){R(a,b,2,1,'#d8bc90');R(a,b+1,3,1,'#8a6a42')}}
-    if((ch==='q'||ch==='.'&&!see)&&nah&&!stadt&&rr(20)<.38)for(let k=0;k<4;k++){const a=X+2+k*3+(rr(k+21)*2|0),b=Y+3+(rr(k+25)*5|0);if(!nur(a,b+6,1,1,A.schlamm)&&!nur(a,b+6,1,1,A.gras))continue;R(a,b,1,8,k%2?'#8aa850':'#6c8a3c');if(k%2)R(a,b-1,1,3,'#6a4426')}
     if(ch==='s'){if(rr(30)<.16&&nur(X+5,Y+8,4,3,A.sand)){R(X+5,Y+9,4,2,'#f6eee6');R(X+6,Y+8,2,1,'#f6eee6');R(X+6,Y+10,1,1,'#c09080')}}
     if(ch==='n'&&rr(31)<.3){const a=X+3+(rr(32)*7|0),b=Y+5+(rr(33)*6|0);if(nur(a,b,6,2,A.schnee)){R(a,b,5,1,'#ffffff');R(a+1,b+1,5,1,'#bccadc')}}
     if(ch==='c'&&key!=='hoehle'&&rr(34)<.2){const a=X+4+(rr(35)*6|0),b=Y+5+(rr(36)*6|0);if(nur(a,b,4,3,A.hoehlenboden)){R(a,b,3,2,'#7d748a');R(a,b+2,4,1,'#353040')}}
@@ -207,39 +205,17 @@ function lsMalen(key,rows,rand){
     R(X-2,Y-3,20,22,'#2c1c10');for(let k=0;k<5;k++){R(X-1,Y-2+k*4,18,3,k%2?'#8a6238':'#9a7044');R(X-1,Y-2+k*4,18,1,'#b88a58')}for(const a of[-2,16]){R(X+a,Y-6,2,24,'#6a4626');R(X+a,Y-6,1,24,'#a47848');for(const b of[-7,5,16])R(X+a-(a<0?1:0),Y+b,3,4,'#4a2e18')}}
   // Stege und Boote schwimmen über dem Wasser
   for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y),X=x*16,Y=y*16;if(ch==='p')lsSteg(R,X,Y,at(x+1,y)!=='p',(x+y)%2);else if(ch==='b')lsBoot(R,X,Y)}
-  // Bäume zuletzt, von hinten nach vorn, damit die Kronen sich überlappen
-  const kahl=key==='kessel';
-  for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y);if(ch==='T'){const T_=(a,b)=>at(x+a,y+b)==='T';lsBaum(R,x*16,y*16,lsRnd(x,y,251),y===0||T_(0,-1)?6:2,T_(0,1)&&T_(1,0)&&T_(-1,0)&&T_(0,-1),key,kahl)}else if(ch==='Y')lsTanne(R,x*16,y*16,at(x,y-1)==='Y'||at(x,y-1)==='G'?6:3,1);
-    else if((ch==='J'||ch==='G')&&key!=='grab'&&[[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1]].every(([a,b])=>at(x+a,y+b)===ch)){const z=lsRnd(x,y,261);if(ch==='J'){if(z<.62)lsDorn(R,x*16+(z*20|0)-4,y*16+(z*50|0)%7-2,z)}else if(z<.42)lsZacke(R,x*16+(z*20|0)-3,y*16,z)}}
-  const L={rows,c,w,h,nass:nassFelder,schaum:schaumDa?schaum:null,wasser:lsWelle(lsWasserArt(key)),mw,B};
+  for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y);
+    if((ch==='J'||ch==='G')&&key!=='grab'&&[[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1]].every(([a,b])=>at(x+a,y+b)===ch)){const z=lsRnd(x,y,261);if(ch==='J'){if(z<.62)lsDorn(R,x*16+(z*20|0)-4,y*16+(z*50|0)%7-2,z)}else if(z<.42)lsZacke(R,x*16+(z*20|0)-3,y*16,z)}}
+  const natur=naturPflanzen(key,rows,at,art,nur,A,R,stadt,see);
+  const L={rows,c,w,h,nass:nassFelder,schaum:schaumDa?schaum:null,wasser:lsWelle(lsWasserArt(key)),mw,B,natur};
   if(LS_NACH[key]&&!rand)LS_NACH[key](t,L,R);
   return L}
 
-/* ---------- Bäume, Steine, Blumen, Stege ---------- */
-function lsBaum(R,x,y,z,hoch,dicht,key,kahl){
-  if(kahl){// verkohlter Baum
-    R(x+3,y+13,11,3,'rgba(10,6,6,.35)');R(x+6,y+1,4,14,'#1a1210');R(x+7,y+2,2,13,'#3a2c26');R(x+2,y+3,5,2,'#1a1210');R(x+2,y,2,4,'#1a1210');R(x+9,y+6,5,2,'#1a1210');R(x+12,y+2,2,5,'#1a1210');R(x+5,y-2,2,4,'#1a1210');R(x+5,y+14,7,2,'#1a1210');return}
-  if(/wald|garten|moor/.test(key)?z<.34:z<.16)return lsTanne(R,x,y,hoch,0);
-  const F=dicht?['#17401f','#1f5128','#2a6330','#37753a']:z<.5?['#1d4c24','#28642e','#38803a','#5aa84e']:z<.8?['#224f22','#336b2c','#4a8636','#74ae50']:['#1a4a30','#23603a','#327a48','#54a05c'],o=y-hoch;
-  R(x+2,y+13,13,3,'rgba(16,30,12,.4)');R(x+6,y+9,5,6,'#2a1a10');R(x+7,y+9,3,6,'#6a4629');R(x+7,y+9,1,6,'#8a6040');R(x+5,y+14,7,1,'#3e2817');
-  // Krone aus gestapelten Reihen: [Abstand oben, links, Breite]
-  const H=11+hoch,K=[[5,7],[3,11],[2,13],[1,14]];
-  for(let j=0;j<H;j++){const r=K[Math.min(j,3)],u=H-1-j,s=u===0?[4,9]:u===1?[2,13]:r,zx=(j%5===3?-1:0),a=x+s[0]+zx,b=s[1]-zx;R(a-1,o+j,b+2,1,'#0f2a16');R(a,o+j,b,1,j>H-4?F[0]:F[1])}
-  R(x+5,o-1,7,1,'#0f2a16');
-  for(const[a,b,c,d]of[[3,1,8,4],[2,5,6,3],[9,4,5,3]])R(x+a,o+b,c,d,F[2]);
-  for(const[a,b,c]of[[4,1,4],[3,3,3],[10,4,3],[3,6,2]])R(x+a,o+b,c,1,F[3]);
-  for(const[a,b]of[[8,3],[6,6],[12,8],[4,9],[9,9]])R(x+a,o+b,2,1,F[0]);
-  if(z>.93&&!dicht)for(const[a,b]of[[4,5],[10,2],[8,7],[12,6]])R(x+a,o+b,2,2,'#d8483a')}
-function lsTanne(R,x,y,hoch,schnee){const o=y-hoch,F=schnee?['#1c3a32','#2a5244','#3c6a56']:['#143a22','#1e4e2c','#2f6a3c'];
-  R(x+2,y+13,13,3,schnee?'rgba(90,110,140,.4)':'rgba(16,30,12,.4)');R(x+6,y+11,4,4,'#3e2817');R(x+7,y+11,1,4,'#6a4629');
-  const H=13+hoch;for(let j=0;j<H;j++){const st=j%Math.ceil(H/3),q=Math.min(7,Math.round(1+j*.32+st*.55));R(x+8-q-1,o+j,q*2+2,1,'#0c2216');R(x+8-q,o+j,q*2,1,st>Math.ceil(H/3)-2?F[0]:F[1]);R(x+8-q+1,o+j,Math.max(1,q-1),1,F[2]);if(schnee&&st<3)R(x+8-Math.max(1,q-1),o+j,Math.max(2,q+(st?0:1)),1,st===2?'#c8d6e6':'#ffffff')}
-  R(x+7,o-1,2,1,'#0c2216')}
+/* ---------- Steine, Netze, Stege (Bäume und Gras: natur.js) ---------- */
 function lsStein(R,x,y,z,schnee){R(x+1,y+12,15,3,'rgba(20,24,16,.35)');const G=['#4a4856','#6e6c7c','#8c8a9a','#b0aebc'];
   for(const[a,b,w,h]of z<.5?[[2,4,11,10],[9,8,6,6]]:[[1,8,7,6],[5,3,10,11]]){R(x+a+1,y+b-1,w-2,h+2,'#23212c');R(x+a-1,y+b+1,w+2,h-1,'#23212c');R(x+a,y+b+1,w,h-1,G[1]);R(x+a+1,y+b,w-2,2,G[2]);R(x+a+1,y+b,Math.max(2,w>>1),1,schnee?'#ffffff':G[3]);R(x+a,y+b+3,2,h-5,G[2]);R(x+a+w-3,y+b+3,3,h-4,G[0]);R(x+a,y+b+h-2,w,2,G[0])}
   if(!schnee){R(x+4,y+11,3,2,'#5a8a44');R(x+5,y+11,1,1,'#7aae5a')}}
-function lsBlumen(R,x,y,rr,nur,gras){const F=[['#f4e25c','#d89a28'],['#f08aa8','#c04a70'],['#ffffff','#e8c850'],['#9ad0ff','#4a80c8'],['#c89aff','#7a4ab8']];
-  for(let k=0;k<6;k++){const a=x+1+(k%3)*5+(rr(k+40)*3|0),b=y+2+(k>2?7:0)+(rr(k+50)*4|0),[c,d]=F[rr(k+60)*5|0];if(!nur(a-1,b-1,5,6,gras))continue;
-    R(a+1,b+3,1,2,'#2f6b2a');R(a,b+4,1,1,'#3f7f34');R(a+1,b,1,3,c);R(a,b+1,3,1,c);R(a+1,b+1,1,1,d)}}
 function lsNetz(R,x,y){R(x+1,y+14,15,2,'rgba(20,24,16,.3)');for(const a of[1,13]){R(x+a,y,3,16,'#2c1a0e');R(x+a+1,y,1,15,'#9a7044')}R(x+2,y+1,13,2,'#2c1a0e');R(x+2,y+1,13,1,'#9a7044');
   for(let j=0;j<9;j++)for(let i=0;i<9;i++)if((i+j)%3===0||(i-j+12)%3===0)R(x+4+i,y+3+j,1,1,j%4===0?'#f0e4c4':'#c4b48c');for(const i of[4,8,12])R(x+i-1,y+12,2,2,'#c8542e')}
 function lsDorn(R,x,y,z){// Dornbusch auf den Felsen der Klamm
@@ -268,7 +244,7 @@ function randZeichnen(r,ox,oy,wasser){
   for(const[q,x]of[[0,-ox-b],[r.w-b,r.kw-ox]]){
     if(wasser){for(const i of r.nass){const a=(i%r.mw)*16-q,c=(i/r.mw|0)*16-oy;if(a>=0&&a<b&&c>-16&&c<H)g.drawImage(wasser,(i%r.mw&1)*16,((i/r.mw|0)&1)*16,16,16,x+a,c,16,16)}continue}
     if(r.schaum){g.globalAlpha=.55+.4*Math.sin(now/900);g.drawImage(r.schaum,q,oy,b,h,x,0,b,h);g.globalAlpha=1}
-    g.drawImage(r.c,q,oy,b,h,x,0,b,h);
+    g.drawImage(r.c,q,oy,b,h,x,0,b,h);naturRand(r,q,b,x,oy);
     const G=g.createLinearGradient(q?r.kw-ox:-ox,0,q?W:0,0);G.addColorStop(0,'rgba(8,6,20,0)');G.addColorStop(1,'rgba(8,6,20,.45)');g.fillStyle=G;g.fillRect(x,0,b,h)}}
 function landZeichnen(ox,oy){
   const L=landBild(S.map),f=Math.floor(now/400)%4,b=L.wasser[f];

@@ -24,6 +24,7 @@ function gebaeude(key){
     else if(ch==='C'&&!OHNE_KIRCHE.has(key)){let w=1;while(at(x+w,y)==='C')w++;let h=1;while('CE'.includes(at(x,y+h)||'-'))h++;
       for(let j=0;j<h;j++)for(let i=0;i<w;i++)zu.add(x+i+','+(y+j));let t=w>>1;for(let i=0;i<w;i++)if(at(x+i,y+h-1)==='E')t=i;l.push(gbKirche(key,x,y,w,h,t))}
     else if(ch==='P')l.push(gbSaeule(x,y));
+    else if(ch==='M'){let w=1;while(at(x+w,y)==='M')w++;for(let i=0;i<w;i++)zu.add(x+i+','+y);l.push(gbStand(key,x,y,w))}
     else if(ch==='~'&&at(x-1,y)===','&&![[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>at(x+a,y+b)==='~'))l.push(gbBrunnen(x,y))}
   gbSpeicher.set(key,{rows,l});return l}
 // Im Inneren der Kathedrale sind dieselben Kacheln Wände
@@ -132,7 +133,7 @@ function gbSaeule(x,y){const X=x*16,Y=y*16,G=gbLeinwand(X-2,Y-22,20,40),{R}=G,K=
 /* ---------- Auf den Bildschirm ---------- */
 // Gebäude kommen in dieselbe Liste wie die Figuren, damit man hinter einem Dach verschwindet
 const gebaeudeListe=()=>gebaeude(S.map).map(b=>({id:'gb_',bau:b,x:-99,y:-99,py:b.y+.5}));
-function bauZeichnen(b,ox,oy){const x=b.x0-ox,y=b.y0-oy;if(x>W||y>H||x+b.c.width<0||y+b.c.height<0)return;g.drawImage(b.c,x,y);
+function bauZeichnen(b,ox,oy){const x=b.x0-ox,y=b.y0-oy;if(x>W||y>H||x+b.c.width<0||y+b.c.height<0)return;g.drawImage(b.leer&&owArt('stadt')==='a3'?b.leer:b.c,x,y);
   if(b.rauch&&wxOn()&&gbBewohnt(b.key)){const[rx,ry,z]=b.rauch;for(let i=0;i<5;i++){const k=(now/3600+i/5+z*.13)%1,q=2+Math.round(k*3);g.globalAlpha=.42*(1-k)*Math.min(1,k*8);g.fillStyle='#d8d4dc';g.fillRect(Math.round(rx-ox+Math.sin(k*5+z+i)*2+k*7)-(q>>1),Math.round(ry-oy-k*24),q,q)}g.globalAlpha=1}}
 // Das Sonnenzeichen an der Kathedrale rückt mittig neben das Portal
 function schildRuecken(e){if(!e.emblem)return e;const b=gebaeude(S.map).find(b=>b.id==='kirche'&&Math.abs(e.x*16+8-b.mitte)<b.breite&&e.y*16>=b.y&&e.y*16<b.y+b.c.height);
@@ -145,4 +146,4 @@ function schildRuecken(e){if(!e.emblem)return e;const b=gebaeude(S.map).find(b=>
   g.globalAlpha=1}}
 // Kleine Ansicht für die Gebietskarte im Menü, z = Pixel je Feld
 function landKlein(x,mk,z){const L=landBild(mk),k=z/16;for(const i of L.nass){const a=i%L.mw,b=i/L.mw|0;x.drawImage(L.wasser[0],(a&1)*16,(b&1)*16,16,16,a*z,b*z,z,z)}
-  x.drawImage(L.c,0,0,L.w*k,L.h*k);for(const b of gebaeude(mk))x.drawImage(b.c,b.x0*k,b.y0*k,b.c.width*k,b.c.height*k)}
+  x.drawImage(L.c,0,0,L.w*k,L.h*k);naturKlein(x,L,k);for(const b of gebaeude(mk))x.drawImage(b.c,b.x0*k,b.y0*k,b.c.width*k,b.c.height*k)}

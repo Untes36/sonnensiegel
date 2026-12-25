@@ -126,16 +126,17 @@ function liVorab(){const f=LI.frei;if(!f)return;LI.frei=null;if(!lichtAn()||mode
   g.globalAlpha=1;liMerken(f.key,()=>b)}
 
 /* ---------- Karte: feste Schatten und Spiegelbilder ---------- */
-// Bäume, Boote und Netze sind im Kartenbild schon eingemalt. Beim Malen wird mitgeschrieben, wo sie stehen.
+// Felsen, Boote und Netze sind im Kartenbild schon eingemalt. Beim Malen wird mitgeschrieben, wo sie stehen.
 let liMit=null;
 {const wrap=(alt,h,o={})=>(R,x,y,...r)=>{if(liMit)liMit.push({x,y,h,o,m:(Q,a,b)=>alt(Q,a,b,...r)});return alt(R,x,y,...r)};
-  const tanne=lsTanne;lsBaum=wrap(lsBaum,15);lsTanne=wrap(tanne,15);lsStein=wrap(lsStein,14);lsNetz=wrap(lsNetz,15);lsBoot=wrap(lsBoot,14,{boot:1});lsZacke=wrap(lsZacke,15);
+  lsStein=wrap(lsStein,14);lsNetz=wrap(lsNetz,15);lsBoot=wrap(lsBoot,14,{boot:1});lsZacke=wrap(lsZacke,15);
   const alt=lsMalen;lsMalen=function(key,rows,rand){liMit=[];try{const L=alt(key,rows,rand);const zu=new Set();L.ding=liMit.filter(d=>{const k=d.x+','+d.y;if(zu.has(k))return false;zu.add(k);return true});return L}finally{liMit=null}}}
 function liKarte(L,key){
   if(L.li&&L.li.key===key&&L.li.anz===gebaeude(key))return L.li;
   const p=liOrt(key),I=L.li={key,anz:gebaeude(key)},ding=[];
   // Umriss und Bild je Ding, die gemalten Bodenschatten bleiben weg
   for(const d of L.ding||[]){const[c,t]=liLein(36,48),[s,z]=liLein(36,48);z.fillStyle='#000';d.m((x,y,w,h,q)=>{if(q[0]!=='#')return;t.fillStyle=q;t.fillRect(x,y,w,h);z.fillRect(x,y,w,h)},8,28);ding.push({c,s,x:d.x-8,y:d.y-28,f:28+d.h,boot:d.o.boot})}
+  ding.push(...naturDinge(L));
   for(const b of I.anz){const w=b.c.width,h=b.c.height,[s,z]=liLein(w,h);z.drawImage(b.c,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#000';z.fillRect(0,0,w,h);ding.push({c:b.c,s,x:b.x0,y:b.y0,f:h-2,bau:1})}
   if(p.s){const[c,t]=liLein(L.w,L.h);t.imageSmoothingEnabled=false;
     for(const d of ding){const f=d.f>40?Math.max(.45,40/d.f):1,kx=p.s[0]*f,ky=p.s[1]*f,F=d.y+d.f;t.setTransform(1,0,kx,-ky,d.x-kx*d.f,F+ky*d.f);t.drawImage(d.s,0,0,d.s.width,d.f,0,0,d.s.width,d.f)}

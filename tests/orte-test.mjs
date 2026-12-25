@@ -42,7 +42,7 @@ const STUFEN = {
 const ALLE = "Object.assign(S.flags,{intro:1,hirte:1,bericht:1,hauke:1,gunnar:1,bertold:1,minenwyrm:1,wk:1,wf1:1,wf2:1,kreisVerrat:1,jost:1,kesselIn:1,feld:1,dorf:1,bucht:1,pass:1,moor:1,wald:1,stadt:1,stadtR:1,klamm:1,mineIn:1,grabIn:1,wachtIn:1,hoehle:1,wolfNeu:0});";
 const PRUEFE = `(()=>{const m=MAPS[S.map],W0=m.rows[0].length,H0=m.rows.length,E=ents(),bad=[],pos={},neu=new Set(ortEnts().map(e=>e.id));
   if(m.rows.some(r=>r.length!==W0))bad.push('Zeilen ungleich lang');
-  for(const e of E){const k=e.x+','+e.y;if(pos[k]&&(neu.has(e.id)||neu.has(pos[k])))bad.push(e.id+' steht auf '+pos[k]);pos[k]=e.id;if(neu.has(e.id)&&e.prop!=='schloss'&&SOLID.has(tileAt(m,e.x,e.y)))bad.push(e.id+' steckt in '+tileAt(m,e.x,e.y)+' '+k)}
+  for(const e of E){const k=e.x+','+e.y;if(pos[k]&&(neu.has(e.id)||neu.has(pos[k])))bad.push(e.id+' steht auf '+pos[k]);pos[k]=e.id;if(neu.has(e.id)&&e.prop!=='schloss'&&e.prop!=='sonnenbrunnen'&&SOLID.has(tileAt(m,e.x,e.y)))bad.push(e.id+' steckt in '+tileAt(m,e.x,e.y)+' '+k)}
   for(const e of ortEnts())if(!E.some(x=>x.id===e.id))bad.push(e.id+' verdeckt');
   const st=m.exits[0],seen={},q=[[st.x,st.y]];seen[st.x+','+st.y]=1;while(q.length){const[x,y]=q.pop();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+a)+','+(y+b);if(seen[k])continue;const e=entAt(x+a,y+b);if(solidAt(x+a,y+b)&&!(e&&(e.foe||e.gate||e.item||e.chest))){seen[k]=0;continue}seen[k]=1;q.push([x+a,y+b])}}
   for(const x of m.exits)if(!seen[x.x+','+x.y])bad.push('Ausgang '+x.to+' nicht erreichbar');

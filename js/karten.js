@@ -116,7 +116,7 @@ const MAPS={
   "#fHDHHfffCCCCCCCCCCff###D###",
   "#ffFfffPfCCCCECCCCCfPfffFff#",
   "#fffffffffff,,,,ffffffffff##",
-  "#ffMfMffffff,,ffffffffMfMff#",
+  "#ffMMMffffff,,ffffffffMMMff#",
   "#fffffffffff,,fffffffffffff#",
   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,",
   "#fffFffffff,,,,,ffffffFffff#",
