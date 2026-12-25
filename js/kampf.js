@@ -2,7 +2,7 @@
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach, die Reihenfolge ist wichtig.
 /* ---------- Kampf ---------- */
 const unveil=()=>!!(B&&B.rev);
-const GP=()=>S.seal&&!unveil()?[0,.78,.5,.26,.05][S.chap]:0;
+const GP=()=>S.seal&&!unveil()?[0,.78,.5,.26,.05][S.chap]*(S.augen?.3:1):0;// S.augen: js/offeneaugen.js
 const garble=(s,p)=>(s=tr(s),p<=0?s:s.replace(/[a-zäöüß]/gi,c=>Math.random()<p?pick(['r','h','g','k','z','x','rr']):c));
 const trueF=d=>!!(d&&(d.human||d.real));
 const eName=e=>S.seal&&!trueF(e.d)&&!unveil()?e.d.n:e.d.tn;
