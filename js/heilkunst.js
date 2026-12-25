@@ -31,11 +31,11 @@ const REITER=[['angriff','Angriff'],['heilung','Heilung'],['hilfe','Unterstützu
 // Reiter für das Technik-Menü: nur Gruppen, in denen der Held etwas kann. Jeder Held merkt sich seinen letzten Reiter.
 function technikReiter(m,ks){
   const L=REITER.map(([a,l])=>({a,l,ks:ks.filter(k=>skArt(k)===a)})).filter(r=>r.ks.length);
-  for(const r of L)r.items=r.ks.map(k=>({l:SK[k].n,r:SK[k].mp,dis:m.mp<SK[k].mp}));
+  for(const r of L)r.items=r.ks.map(k=>({l:SK[k].n,el:r.ks.some(q=>SK[q].el)?SK[k].el||'':undefined,r:SK[k].mp,dis:m.mp<SK[k].mp}));
   return L}
 async function technikMenu(m,ks,titel){
   const R=technikReiter(m,ks),o={cls:'sub rt',title:titel,reiter:R,ri:Math.max(0,R.findIndex(r=>r.a===REITER_ZULETZT[m.id])),
-    move(i){const r=R[o.ri],k=r.ks[i],sk=SK[k];REITER_ZULETZT[m.id]=r.a;B.msgEl.textContent=`${gT(sk.n)} (${sk.mp} MP): ${sk.el?tr(ELN[sk.el])+' · ':''}${gT(tgtTxt(sk.t))}${sk.d?' · '+gT(sk.d):''}`;B.msgEl.style.visibility='visible'}};
+    move(i){const r=R[o.ri],k=r.ks[i],sk=SK[k];REITER_ZULETZT[m.id]=r.a;B.msgEl.innerHTML=`${esc(gT(sk.n))} (${sk.mp} MP): ${sk.el?elWort(sk.el)+' · ':''}${esc(gT(tgtTxt(sk.t))+(sk.d?' · '+gT(sk.d):''))}`;B.msgEl.style.visibility='visible'}};
   const s=await menu(R[o.ri].items,o);
   B.msgEl.style.visibility='hidden';return s<0?null:R[o.ri].ks[s]}
 

@@ -343,9 +343,9 @@ const waGesperrt=(m,k)=>m.letzte===k||(k==='asche'&&(m.asche||m.ascheX))||(k==='
 {const alt=chooseCmd;chooseCmd=async function(m){
   if(!m.wm)return alt(m);
   while(true){
-    const its=WA[m.wm].k.map(f=>({l:f.n[0],f,dis:!!waGesperrt(m,f.k)}));
+    const its=WA[m.wm].k.map(f=>({l:f.n[0],f,el:f.z==='selbst'?undefined:EL_KUNST[f.k]||WA[m.wm].el||EL_WAECHTER[m.wm],dis:!!waGesperrt(m,f.k)}));
     const l=[{l:'Angriff',a:'atk'},...its,{l:'Abwehr',a:'def'},{l:'⟳ Auto',a:'auto'}],tip=i=>{const x=l[i];if(x&&x.f)note(x.f.d[0]);else{const p=planText();if(p)note(p);else quiet()}};tip(0);
-    const r=await menu(l.map(x=>({l:gT(x.l),dis:x.dis})),{cls:'cmd',title:gT(m.n),move:tip});
+    const r=await menu(l.map(x=>({l:gT(x.l),el:x.el,dis:x.dis})),{cls:'cmd',title:gT(m.n),move:tip});
     if(r<0)return'back';const x=l[r];
     if(x.a==='auto'){autoOn();return autoCmd(m)}
     if(x.a==='def')return{type:'def'};

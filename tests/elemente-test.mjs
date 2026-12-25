@@ -91,6 +91,24 @@ for (const f of [{ n: 'pc-de', lang: 'de', vp: { width: 1000, height: 800 } }, {
   if (await ev("!B.msgEl.textContent.includes('MP)')")) { await taste('Escape'); await taste('ArrowDown'); await taste('Enter'); await sleep(200); }
   await bild('technik');
   const te = await ev('B.msgEl.textContent'); pruef(te.includes(de ? 'Licht' : 'Light'), f.n + ': Technik „' + te + '“');
+  const zeilen = await ev("[...document.querySelectorAll('.sub button[data-j]')].map(b=>[b.querySelector('span').textContent,(b.querySelector('img.elsym')||{}).alt||''].join('=')).join()");
+  pruef(zeilen.split(',').length > 3 && zeilen.split(',').every(z => z.endsWith(de ? '=Licht' : '=Light')), f.n + ': Symbole im Technik-Menü ' + zeilen);
+  pruef(await ev("Object.keys(ELN).every(e=>elSymbol(e).length>100)&&new Set(Object.keys(ELN).map(elSymbol)).size===6"), f.n + ': jedes Element hat ein eigenes Symbol');
+  // Wurfgegenstände und Ultimate
+  await taste('Escape'); await ev("Object.assign(S.items,{feuerfl:1,eissp:1,dornsa:1,nachtst:1});for(const m of B.pa)m.lb=100;0"); await taste('Escape'); await sleep(300);
+  const knopf = async i => { await page.locator('.menu.box button[data-j]').nth(i).click(); await sleep(250); };
+  const liste = () => ev("[...document.querySelectorAll('.menu.box button[data-j]')].map(b=>[b.querySelector('span').textContent,(b.querySelector('img.elsym')||{}).alt||''].join('=')).join()");
+  const haupt = (await liste()).split(','), ui = haupt.findIndex(z => z.includes('Ultimate'));
+  pruef(ui > 0 && !haupt[ui].endsWith('='), f.n + ': Ultimate zeigt ihr Element ' + haupt[ui]);
+  await knopf(ui); await bild('ultimate'); await taste('Escape'); await knopf(ui + 1); await bild('gegenstand');
+  const ge = await liste(); pruef((de ? ['Feuer', 'Eis', 'Blitz', 'Natur', 'Dunkelheit'] : ['Fire', 'Ice', 'Lightning', 'Nature', 'Darkness']).every(e => ge.includes('=' + e)), f.n + ': Wurfgegenstände zeigen ihr Element ' + ge);
+  await taste('Escape');
+  // Technik-Menü verschiedener Helden
+  for (const id of ['lyra', 'brann', 'wolf', 'morla', 'sigrun', 'serana', 'hasel']) {
+    await ev(`window.__m=mkMember('${id}',20);__m.st=stats(__m);technikMenu(__m,skillsOf(__m),'x');0`); await sleep(150); await bild('technik-' + id);
+    pruef(await ev("[...document.querySelectorAll('.sub button[data-j]')].every(b=>b.scrollWidth<=b.clientWidth+1)"), f.n + ': Zeilen passen bei ' + id);
+    await taste('Escape');
+  }
   await taste('Escape');
   await ev("__halt=0;for(const e of B.en)e.hp=1;chooseCmd=async m=>({type:'atk',t:aliveEn()[0]});0"); await taste('Escape'); await taste('Enter'); await taste('Enter');
   for (let i = 0; i < 100 && !await ev('__erg'); i++) { await sleep(200); await taste('Enter'); }
