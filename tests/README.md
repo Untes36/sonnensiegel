@@ -178,3 +178,5 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Elemente
 
 `node elemente-test.mjs` (etwa 45 Sekunden) prüft Schwächen und Schutz bei Gegnern und Helden, die Wurfgegenstände und die Anzeige in Kampf, Status und Monsterbuch, auf Deutsch (PC) und Englisch (Handy) mit einem alten Spielstand. Ein neuer Gegner oder Held ohne Zeile in js/elemente.js wird gemeldet.
+
+`node bewegung-test.mjs` (etwa eine Minute) malt jede Figur des Spiels in jeder Haltung mit allen Übergängen, auch als Schatten, prüft Größe und Platz der Gegner und lässt Kaela mit der Sense, Kaela unter dem Siegel und den Halbwolf kämpfen (js/bewegung.js).

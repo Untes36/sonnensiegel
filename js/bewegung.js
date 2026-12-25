@@ -259,7 +259,9 @@ const BW_GROSS=1.4;
   const k=gbKasten(e.lk),f=Math.round(Math.max(1,Math.min(BW_GROSS,54/k.h,66/k.w))*20)/20;
   e.s=f;e.x-=Math.round(12*(f-1));e.y-=Math.round(32*(f-1));
   // mehrere rücken etwas auseinander
-  e.x+=({3:[-8,8,-6],4:[-6,4,-4,6]}[n]||[])[i]||0;e.x+=Math.max(0,Math.round(4-(e.x+k.x*f)));return e}}
+  e.x+=({3:[-8,8,-6],4:[-6,4,-4,6]}[n]||[])[i]||0;e.x+=Math.max(0,Math.round(4-(e.x+k.x*f)));
+  // Angreifer bleiben vor breiten Tieren stehen statt in ihnen
+  if(!e.breit)e.breit=Math.round(Math.max(0,k.x+k.w-26)*f*.75);return e}}
 // niemand steht mit den Füßen unter dem Fenster
 {const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);if(e.s<2)e.y=Math.min(e.y,Math.round(166-32*e.s));return e}}
 {const alt=helferPlatz;helferPlatz=function(e){const h=e.helfer;alt(e);if(e.helfer!==h&&e.s<2){e.x-=Math.round(12*(e.s-1));e.y-=Math.round(32*(e.s-1))}return e}}
