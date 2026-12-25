@@ -84,12 +84,12 @@ lookOf=function(m){const l=lookOf0_nw(m);if(m&&m.id==='kael'&&m.wolfG)return{...
 
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
-  werwolf:{real:1,lvS:1,noEsc:1,big:1,n:'Werwolf',tn:'Werwolf',look:'werwolf',hp:330,atk:26,def:9,mag:6,spd:13,xp:95,g:40,wk:'feuer',lines:['*Ein Heulen, das die Grillen verstummen lässt*','*Gelbe Augen im Unterholz*','*Krallen kratzen über Stein*']},
-  werwolfalt:{real:1,lvS:1,noEsc:1,big:1,n:'Grauer Werwolf',tn:'Grauer Werwolf',look:'werwolfalt',hp:400,atk:28,def:11,mag:6,spd:12,xp:120,g:55,wk:'feuer',lines:['*Ein altes, tiefes Knurren*','*Narben unter grauem Fell*','*Er wartet. Er hat Zeit.*','„Das war unser Hain.“']},
-  vampir:{real:1,lvS:1,noEsc:1,n:'Vampir',tn:'Vampir',look:'vampir',hp:210,atk:21,def:7,mag:24,spd:16,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein höfliches Lächeln mit zu langen Zähnen*','*Der Umhang verschluckt das Mondlicht*','„Welch warmes Blut ihr habt.“','„Das Sonnensiegel? Ich trug es zuerst.“']},
-  vampirin:{real:1,lvS:1,noEsc:1,n:'Vampirin',tn:'Vampirin',look:'vampirin',hp:185,atk:18,def:6,mag:26,spd:18,xp:70,g:60,wk:'licht',rs:'eis',lines:['*Ein Lachen wie Glas*','„Komm näher, Ritter. Ich beiße nur ein bisschen.“','*Ihre Augen glühen rot*','„Mein Bild hängt in eurer Kathedrale.“']},
-  halbwolf:{real:1,lvS:1,noEsc:1,n:'Halbwolf',tn:'Halbwolf',look:'halbwolf',hp:135,atk:21,def:7,mag:4,spd:16,xp:40,g:22,wk:'feuer',lines:['*Er schnuppert in die Luft*','„Ihr riecht nach Orden.“','*Ein Knurren hinter gefletschten Zähnen*']},
-  halbwoelfin:{real:1,lvS:1,noEsc:1,n:'Halbwölfin',tn:'Halbwölfin',look:'halbwoelfin',hp:120,atk:19,def:6,mag:6,spd:19,xp:40,g:22,wk:'feuer',lines:['*Sie lacht mit spitzen Zähnen*','„Am Tag sind wir fast wie ihr.“','*Ihr Schweif peitscht durchs Gras*']}
+  werwolf:{real:1,lvS:1,noEsc:1,big:1,n:'Werwolf',tn:'Werwolf',look:'werwolf',hp:330,atk:26,def:9,mag:6,spd:13,xp:95,g:40,lines:['*Ein Heulen, das die Grillen verstummen lässt*','*Gelbe Augen im Unterholz*','*Krallen kratzen über Stein*']},
+  werwolfalt:{real:1,lvS:1,noEsc:1,big:1,n:'Grauer Werwolf',tn:'Grauer Werwolf',look:'werwolfalt',hp:400,atk:28,def:11,mag:6,spd:12,xp:120,g:55,lines:['*Ein altes, tiefes Knurren*','*Narben unter grauem Fell*','*Er wartet. Er hat Zeit.*','„Das war unser Hain.“']},
+  vampir:{real:1,lvS:1,noEsc:1,n:'Vampir',tn:'Vampir',look:'vampir',hp:210,atk:21,def:7,mag:24,spd:16,xp:70,g:60,lines:['*Ein höfliches Lächeln mit zu langen Zähnen*','*Der Umhang verschluckt das Mondlicht*','„Welch warmes Blut ihr habt.“','„Das Sonnensiegel? Ich trug es zuerst.“']},
+  vampirin:{real:1,lvS:1,noEsc:1,n:'Vampirin',tn:'Vampirin',look:'vampirin',hp:185,atk:18,def:6,mag:26,spd:18,xp:70,g:60,lines:['*Ein Lachen wie Glas*','„Komm näher, Ritter. Ich beiße nur ein bisschen.“','*Ihre Augen glühen rot*','„Mein Bild hängt in eurer Kathedrale.“']},
+  halbwolf:{real:1,lvS:1,noEsc:1,n:'Halbwolf',tn:'Halbwolf',look:'halbwolf',hp:135,atk:21,def:7,mag:4,spd:16,xp:40,g:22,lines:['*Er schnuppert in die Luft*','„Ihr riecht nach Orden.“','*Ein Knurren hinter gefletschten Zähnen*']},
+  halbwoelfin:{real:1,lvS:1,noEsc:1,n:'Halbwölfin',tn:'Halbwölfin',look:'halbwoelfin',hp:120,atk:19,def:6,mag:6,spd:19,xp:40,g:22,lines:['*Sie lacht mit spitzen Zähnen*','„Am Tag sind wir fast wie ihr.“','*Ihr Schweif peitscht durchs Gras*']}
 });
 Object.assign(EN.harpyie,{lines:['*Ein lockendes Lachen*','*Ein süßes, fremdes Lied*','*Sie wirft dir einen Blick zu*']});
 Object.assign(LORE,{

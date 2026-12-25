@@ -160,11 +160,11 @@ ORT_BILD.gkglaeser=function(R,x,y){
 
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
-  gkecho:{boss:1,real:1,lvS:1,n:'Das Echo',tn:'Das Echo',look:'gkecho',hp:820,atk:22,def:10,mag:25,spd:11,xp:380,g:0,wk:'feuer',rs:'eis',lines:['Komm ins Bett, es ist spät... spät... spät...','Bist du das, Lyra? Bist du das, Lyra?','Hierher! Hierher! Hierher!']},
+  gkecho:{boss:1,real:1,lvS:1,n:'Das Echo',tn:'Das Echo',look:'gkecho',hp:820,atk:22,def:10,mag:25,spd:11,xp:380,g:0,lines:['Komm ins Bett, es ist spät... spät... spät...','Bist du das, Lyra? Bist du das, Lyra?','Hierher! Hierher! Hierher!']},
   runhild:{boss:1,human:1,lvS:1,n:'Runhild',tn:'Runhild',look:'runhild',hp:860,atk:28,def:11,mag:8,spd:15,xp:400,g:0,lines:['Hinter Euch ist Platz. Hinter uns war keiner.','Sieben Löcher im Gürtel. Ich zähle immer noch.','Steht still. Das könnt Ihr doch so gut!']},
-  grimbald:{boss:1,human:1,lvS:1,n:'Profos Grimbald',tn:'Profos Grimbald',look:'grimbald',hp:900,atk:28,def:14,mag:6,spd:8,xp:420,g:0,wk:'feuer',lines:['Ich habe noch fünf Seile übrig.','Ordnung muss sein. Meine Ordnung.','Zwanzig Jahre, Hauptmann. Keiner hat je nachgezählt.']},
-  balduin:{boss:1,human:1,lvS:1,n:'Balduin',tn:'Balduin',look:'balduin',hp:900,atk:28,def:11,mag:18,spd:10,xp:380,g:0,wk:'eis',lines:['Vorsicht, das ist Ware!','Alles hat seinen Preis, junge Dame!','Ich habe niemandem etwas getan! Ich habe nur aufgeräumt!']},
-  heimweh:{boss:1,real:1,lvS:1,n:'Das Heimweh',tn:'Das Heimweh',look:'heimweh',hp:1040,atk:23,def:12,mag:31,spd:9,xp:440,g:0,wk:'feuer',rs:'eis',lines:['Wann holt ihr mich ab?','Ich war auch brav.','Ist Mama schon da?']}
+  grimbald:{boss:1,human:1,lvS:1,n:'Profos Grimbald',tn:'Profos Grimbald',look:'grimbald',hp:900,atk:28,def:14,mag:6,spd:8,xp:420,g:0,lines:['Ich habe noch fünf Seile übrig.','Ordnung muss sein. Meine Ordnung.','Zwanzig Jahre, Hauptmann. Keiner hat je nachgezählt.']},
+  balduin:{boss:1,human:1,lvS:1,n:'Balduin',tn:'Balduin',look:'balduin',hp:900,atk:28,def:11,mag:18,spd:10,xp:380,g:0,lines:['Vorsicht, das ist Ware!','Alles hat seinen Preis, junge Dame!','Ich habe niemandem etwas getan! Ich habe nur aufgeräumt!']},
+  heimweh:{boss:1,real:1,lvS:1,n:'Das Heimweh',tn:'Das Heimweh',look:'heimweh',hp:1040,atk:23,def:12,mag:31,spd:9,xp:440,g:0,lines:['Wann holt ihr mich ab?','Ich war auch brav.','Ist Mama schon da?']}
 });
 Object.assign(LORE,{
   gkecho:['Ein Dämon des Irrmoors. Er lockt Reisende mit den Stimmen ihrer Lieben ins Wasser.','Ein Wesen ohne eigene Stimme. Es sammelt, was über das Moor gerufen wird. Die meisten haben ihre Kinder gerufen.'],

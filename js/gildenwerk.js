@@ -116,7 +116,7 @@ const gwBeute=()=>geRang('faehrte')>=4?.75:.55;// matDrop in story.js
 const gwRabatt=()=>geRang('handel')>=3?.9:1;// auPreis in aufstand.js
 // Altgeselle der Stillen Hand: An deutlich schwächeren Gegnern kommt die Gruppe unbemerkt vorbei (onStep in welt.js)
 const gwLeise=E=>geRang('hand')>=4&&!S.flags.gs_laut&&E.length>0&&E.reduce((a,k)=>a+enLv(k),0)/E.length<=avgLv()-3;
-{const alt=gKampfStart;gKampfStart=async function(){if(geRang('faehrte')>=3)for(const e of B.en)if(e.d.real&&!e.d.boss){const b=bes(e.id);if(e.d.wk)b.wk=1;if(e.d.rs)b.rs=1}return alt()}}
+{const alt=gKampfStart;gKampfStart=async function(){if(geRang('faehrte')>=3)for(const e of B.en)if(e.d.real&&!e.d.boss){const b=bes(e.id);b.wk=b.rs=1}return alt()}}
 {const alt=enemyTurn;enemyTurn=async function(e){if(B)B.gWer=e;try{return await alt(e)}finally{if(B)B.gWer=null}}}
 {const alt=hurt;hurt=function(t,dmg,isEnemy,o={}){
   if(B&&!isEnemy&&t&&dmg>0&&!o.poison){

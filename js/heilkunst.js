@@ -35,7 +35,7 @@ function technikReiter(m,ks){
   return L}
 async function technikMenu(m,ks,titel){
   const R=technikReiter(m,ks),o={cls:'sub rt',title:titel,reiter:R,ri:Math.max(0,R.findIndex(r=>r.a===REITER_ZULETZT[m.id])),
-    move(i){const r=R[o.ri],k=r.ks[i],sk=SK[k];REITER_ZULETZT[m.id]=r.a;B.msgEl.textContent=`${gT(sk.n)} (${sk.mp} MP): ${gT(tgtTxt(sk.t))}${sk.d?' · '+gT(sk.d):''}`;B.msgEl.style.visibility='visible'}};
+    move(i){const r=R[o.ri],k=r.ks[i],sk=SK[k];REITER_ZULETZT[m.id]=r.a;B.msgEl.textContent=`${gT(sk.n)} (${sk.mp} MP): ${sk.el?tr(ELN[sk.el])+' · ':''}${gT(tgtTxt(sk.t))}${sk.d?' · '+gT(sk.d):''}`;B.msgEl.style.visibility='visible'}};
   const s=await menu(R[o.ri].items,o);
   B.msgEl.style.visibility='hidden';return s<0?null:R[o.ri].ks[s]}
 

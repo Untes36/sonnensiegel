@@ -164,7 +164,7 @@ async function magnusLivia(){
 
 /* ---------- Die Mondlose: letzte Gegnerin nach Magnus ---------- */
 LK.livia={hair:'#2a1e3a',hs:'long',fem:1,skin:'#9a8ab0',a:{t:'robe',c:'#140c22',trim:'#8a6ad0',sash:'#3a2a5a'},cape:'#0a0614',h:{t:'krone',c:'#5a4a7a'},legs:'#140c22',w:{t:'stab',c:'#2a1e3a',o:'#cfc0ff'}};
-EN.mondlose={boss:1,real:1,lvS:1,noEsc:1,n:'Die Mondlose',tn:'Die Mondlose',look:'livia',hp:4800,atk:44,def:15,mag:44,spd:11,xp:0,g:0,wk:'licht',
+EN.mondlose={boss:1,real:1,lvS:1,noEsc:1,n:'Die Mondlose',tn:'Die Mondlose',look:'livia',hp:4800,atk:44,def:15,mag:44,spd:11,xp:0,g:0,
  lines:['*Ein Wiegenlied, rückwärts gesungen*','Mein Licht... warum trägst du {ein Schwert|eine Sense}?','*Hundert Stimmen weinen mit ihr*']};
 LORE.mondlose=['Die Herrin der echten Schatten. Wo sie geht, folgen ihr die Toten, um die keiner weint.','Livia, Kaels Mutter. Man nahm ihr das Kind, und ihre Trauer wurde größer als die Nacht.'];
 PHASE.mondlose=['Die Schatten um sie werden dichter. Das Wiegenlied wird lauter.'];

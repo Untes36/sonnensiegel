@@ -161,12 +161,14 @@ function mbBild(c,id,art){
 
 /* ---------- Die Seiten ---------- */
 const mbWahl=(L,id)=>{let h=0;for(const c of id)h=h*31+c.charCodeAt(0)>>>0;return L[h%L.length][0]};
+// Was noch nicht ausprobiert ist, steht als ??? da
+const mbEl=(b,d,art)=>{const l=d[art]||[],k=elKennt(b,d,art);return l.length?[...k.map(e=>tr(ELN[e])),...(k.length<l.length?['???']:[])].join(', '):'keine'};
 function mbVorn(id){
   const d=EN[id],b=bes(id),L=LORE[id]||['',''],f=(FAEH[id]||[]).filter(f=>b.f&&b.f[f.n[0]]).map(f=>gT(f.n[0]));
   return`<div class="mbk"><img src="${symURL('orden')}" alt=""><span>Lehre des Ordens</span></div><h3>${esc(d.n)}</h3>`+
    `<div class="mbg"><canvas></canvas><p class="mbt">${esc(L[0])}</p></div><div class="mbw">`+
    (b.an?`<p>Lebenspunkte: <b>${d.hp}</b>${d.lvS?' (wächst mit der Gruppe)':''}</p>`:'')+
-   `<p>Schwäche: <b>${d.wk?(b.wk?ELN[d.wk]:'???'):'keine'}</b></p>`+(d.rs&&b.rs?`<p>Widerstand: <b>${ELN[d.rs]}</b></p>`:'')+
+   `<p>Schwäche: <b>${esc(mbEl(b,d,'wk'))}</b></p>`+(elKennt(b,d,'rs').length?`<p>Widerstand: <b>${esc(mbEl(b,d,'rs'))}</b></p>`:'')+
    `<p>Besiegt: ${b.k||0}</p>`+(f.length?`<p>${esc(gT(`Fähigkeiten: ${f.join(', ')}`))}</p>`:'')+'</div>';
 }
 function mbHinten(id){

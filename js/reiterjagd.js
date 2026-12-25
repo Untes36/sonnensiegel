@@ -83,7 +83,7 @@ ORT_BILD.reiterlanze=function(R,x,y){
 
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
-  rittmeister:{boss:1,real:1,lvS:1,n:'Rittmeister Roderich',tn:'Rittmeister Roderich',look:'rittmeister',hp:950,atk:28,def:12,mag:20,spd:12,xp:700,g:0,wk:'licht',rs:'eis',
+  rittmeister:{boss:1,real:1,lvS:1,n:'Rittmeister Roderich',tn:'Rittmeister Roderich',look:'rittmeister',hp:950,atk:28,def:12,mag:20,spd:12,xp:700,g:0,
     lines:['Macht den Weg frei!','Schwadron, Linie halten!','Hört ihr sie nicht rufen?']}
 });
 Object.assign(LORE,{rittmeister:['Der Anführer der Schattenreiter. Er griff nach der Krone und wurde zu Eis. So steht es in den Büchern des Ordens.','Roderich, Rittmeister der sechsten Schwadron. Er sollte zusehen, wie Kessel brennt. Er ist umgekehrt.']});
