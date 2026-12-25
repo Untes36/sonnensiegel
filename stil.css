@@ -431,5 +431,7 @@ body.pc.hinweise #tasten{position:fixed;left:0;right:0;bottom:0;height:30px;disp
 #screen .neuv.an{opacity:1;visibility:visible}
 #screen .neuv::after{content:"";position:absolute;inset:-.7em}/* größere Tippfläche fürs Handy */
 .neuv i{font-style:normal}.neuv kbd{font:inherit;font-size:.85em;padding:0 .4em;border-radius:.3em;background:#2a160426}
-.card.ttl .vnr{position:absolute;left:2.5%;bottom:2.5%;font-size:.68em;color:#e9d9b6;opacity:.75}
+.card.ttl .vnr{position:absolute;left:2.5%;bottom:2.5%;max-width:28%;margin:0;padding:.5em 0;border:0;background:none;font:inherit;font-size:.68em;line-height:1.25;text-align:left;color:#e9d9b6;opacity:.8;cursor:pointer}
+.neul p{margin:.5em 0 .1em;color:var(--gold)}.neul p:first-child{margin-top:0}.neul ul{margin:0;padding-left:1.5em}.neul li{margin:.15em 0}
+.panel.updp{display:flex;flex-direction:column;cursor:default}.updp h3{flex:none}.updp .neul{flex:1;min-height:0;overflow-y:auto}.updp .hint{flex:none;margin:.4em 0}.updp .box.menu{position:static;flex:none;transform:none;margin:0;width:auto}
 body.pc #screen .neuv{font-size:calc(var(--q)*2);right:calc(var(--q)*2)}

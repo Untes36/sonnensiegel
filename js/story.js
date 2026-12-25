@@ -2306,7 +2306,7 @@ async function title_(){
     c.remove();OPT.lang=LANGS[r];OPT.lsel=1;I18N_C.clear();trAll();saveOpt()}
   const sv=loadSave();let fem=0,dif=1;
   const M=meta(),ng=M.carry;
-  const d=el('card ttl','<h2>Sunseal</h2><p>Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>'+((M.ends||[]).length?endsHTML(M):'')+(VNR?`<span class="vnr">Version ${VNR}</span>`:''));
+  const d=el('card ttl','<h2>Sunseal</h2><p>Ein Feldzug. Ein Siegel, das die Wahrheit zeigt.</p>'+((M.ends||[]).length?endsHTML(M):'')+(VNR?`<button type="button" class="vnr">Version ${VNR} · Was ist neu?</button>`:''));
   while(true){
     const its=[{l:'Neues Spiel'},{l:'Fortsetzen',dis:!sv},{l:'Spielstand laden',dis:!sv},{l:'Einstellungen'}];if(ng)its.push({l:'Neues Spiel+',r:'Durchgang '+(ng.ng+1)});its.push({l:'Erfolge',r:((M.ach||[]).length)+'/'+ACH.length});
     const r=await menu(its,{host:d,cancel:false});

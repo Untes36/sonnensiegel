@@ -133,7 +133,7 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 ## Hinweis auf eine neue Version
 
-`node update-test.mjs` (etwa eine Minute) tut so, als käme eine neue Version heraus (js/update.js, sw.js), und prüft den Knopf im Titelbild und auf der Karte, „Später“, Speichern und Neuladen, einen alten Spielstand, eine noch alte Seite im Netz und den Start ohne Internet, auf Deutsch am PC und auf Englisch in Handygröße.
+`node update-test.mjs` (etwa eine Minute) tut so, als käme eine neue Version heraus (js/update.js, sw.js), und prüft den Knopf im Titelbild und auf der Karte, „Später“, Speichern und Neuladen, einen alten Spielstand, eine noch alte Seite im Netz den Start ohne Internet und die Liste „Das ist neu“ aus `neues.json`, auf Deutsch am PC und auf Englisch in Handygröße.
 
 ## Vampirgestalt
 
