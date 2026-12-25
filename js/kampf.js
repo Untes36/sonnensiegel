@@ -446,11 +446,11 @@ async function meleeP(u,t,hit,o={}){
     await anim(90,k=>{u.oy=dy-38*(1-k);u.ox=dx+6-10*k;u.rot=.2-.45*k},EASE.i);
   }else if(seHaelt(u)){await seSchwung(u,dx)}
   else{
-    u.pose='wind';
-    await anim(160,k=>{u.ox=dx+6*k;u.rot=.12*k},EASE.o);
+    const bw=bwDabei(u);u.pose='wind';
+    await anim(bw?220:160,k=>{u.ox=dx+6*k;u.rot=.12*k},EASE.o);
     await sleep(50);
     u.pose='strike';
-    await anim(70,k=>{u.ox=dx+6-14*k;u.rot=.12-.3*k},EASE.i);
+    await anim(bw?90:70,k=>{u.ox=dx+6-14*k;u.rot=.12-.3*k},EASE.i);
   }
   await hit();
   await sleep(90);                       // Trefferstopp
