@@ -376,6 +376,7 @@ function autoCmd(m){
   if(pl&&(pl.plan.f.a==='alle'||pl.plan.t===m)&&m.hp<m.st.mhp*.45)return{type:'def'};
   const t=pl||aliveEn().sort((a,b)=>a.hp-b.hp)[0];
   if(m.id==='morla'&&m.mp>=SK.feuerball.mp+4)return{type:'sk',k:aliveEn().length>2&&ks.includes('hexenkessel')&&m.mp>=SK.hexenkessel.mp?'hexenkessel':'feuerball',t};
+  if(m.id==='hasel'){const c=haAuto(m);if(c)return c}
   return{type:'atk',t};
 }
 // Verwandlungen stehen als eigener Punkt im Kampfmenü, nicht unter Technik
@@ -758,7 +759,7 @@ async function battle(ids,o={}){
     for(const x of cmds)if(x.c.type==='def')x.u.guard=1;
     if(B.wa&&B.wa.m.doppelt&&cmds.length)cmds.push({...cmds[0]});
     const turns=[...cmds.map(x=>({w:x.u,c:x.c,p:1})),...aliveEn().flatMap(e=>e.ph>=3?[{w:e,p:0},{w:e,p:0}]:[{w:e,p:0}])];
-    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&(t.c.type==='def'||t.c.type==='swap'||t.c.vor)?99:t.p&&B.runde===1&&gwPfeife()?50:0));
+    turns.forEach(t=>t.ini=t.w.st.spd+rnd(0,5)+(t.c&&(t.c.type==='def'||t.c.type==='swap'||t.c.vor)?99:t.p&&B.runde===1&&gwPfeife()?50:0)-(t.w.buf&&t.w.buf.lahm?60:0));
     turns.sort((a,b)=>b.ini-a.ini);
     for(const t of turns){
       if(t.w.hp<=0)continue;

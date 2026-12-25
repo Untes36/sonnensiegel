@@ -19,7 +19,7 @@ const matDa=m=>Object.entries(m).every(([q,n])=>(S.mat[q]||0)>=n);
 const matTxt=m=>Object.entries(m).map(([q,n])=>`${tr(MAT[q])} ${S.mat[q]||0}/${n}`).join(', ');
 
 // Auch wer die Gruppe gerade verlassen hat, trägt seine Rüstung noch
-const smTraegt=id=>[...S.party,S.lyraM,S.brannM,S.cassianM].some(m=>m&&m.eq&&Object.values(m.eq).includes(id));
+const smTraegt=id=>[...S.party,S.lyraM,S.brannM,S.cassianM,S.haselM].some(m=>m&&m.eq&&Object.values(m.eq).includes(id));
 // Verbesserungen gelten für alle gleichen Stücke. Sie fließen erst mit dem letzten in den Tiegel.
 const smLetztes=id=>S.gear[id]===1&&!smTraegt(id);
 const smErtrag=id=>Math.max(1,Math.round(rzPow(EQ[id])/4))+(smLetztes(id)?upOf(id):0);

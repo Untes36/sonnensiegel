@@ -1,4 +1,4 @@
-// Sunseal · Rüstungen der Essegilde: zehn persönliche Stücke in drei Stufen, dazu die Gluttracht der Gilde
+// Sunseal · Rüstungen der Essegilde: elf persönliche Stücke in drei Stufen, dazu die Gluttracht der Gilde
 // Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach waechter.js, vor gilden.js und monsterbuch.js).
 /* Jede Figur hat genau ein Stück: rs_<Figur>. Die Stufe steht in S.flags.rs_<Figur>:
      1 Grundform (ab Geselle), 2 vollendet mit Erinnerungsstück und Wirkung (ab Altgeselle), 3 mit Namen (Meister, stärkere Wirkung)
@@ -7,7 +7,7 @@
    Ränge und Gildenhof stehen in gilden.js (geRang, geMeister). Zustand im Kampf: B.gx. */
 
 /* ---------- Stufen und Werte ---------- */
-const RS_IDS=['kael','lyra','brann','cassian','sigrun','ivette','morla','tarek','serana','wolf'];
+const RS_IDS=['kael','lyra','brann','cassian','sigrun','ivette','morla','tarek','serana','wolf','hasel'];
 let RS_VOR={};// Vorschau an der Esse: so sieht das Stück auf der nächsten Stufe aus
 const rsSt=id=>RS_VOR[id]||(S&&S.flags&&S.flags['rs_'+id])||1;
 const rsHat=id=>!!S&&((S.gear['rs_'+id]||0)>0||S.party.some(m=>m.eq&&m.eq.a==='rs_'+id));
@@ -53,7 +53,11 @@ const RS={
  wolf:{n:'Asches Harnisch',en:'Asche’s Harness',w:{def:[9,11,13,16],atk:[0,1,1,2]},m:[{knochen:3,hfeder:2},{knochen:4,schuppe:2}],
   v:{t:'wolf',k:'rsasche',c:'#5a5664',trim:'#8a8698'},v2:{c:'#3e3a52',trim:'#c8ccdc',glow:'#ffd890'},
   fx:['beißt härter zu, wenn Kael unter der Hälfte der LP ist','bites harder while Kael is below half HP'],fx3:['beißt viel härter zu, wenn Kael unter der Hälfte der LP ist','bites much harder while Kael is below half HP'],
-  stk:['Ein Ring vom Halsband seiner Mutter Asche','A ring from the collar of his mother, Asche']}
+  stk:['Ein Ring vom Halsband seiner Mutter Asche','A ring from the collar of his mother, Asche']},
+ hasel:{n:'Erste Ernte',en:'First Harvest',w:{def:[5,6,8,10],mag:[5,7,8,9]},m:[{holz:3,seide:2},{holz:4,hfeder:2}],
+  v:{t:'robe',k:'rsernte',c:'#7a6238',trim:'#a89a6a',sash:'#5a7a3a'},v2:{c:'#c89a3a',trim:'#f4e4b0',sash:'#4a8a3a',glow:'#fff0a0'},
+  fx:['ihre Saatkörner platzen mit der Hälfte mehr Kraft','her seeds burst with half as much force again'],fx3:['ihre Saatkörner platzen mit doppelter Kraft','her seeds burst with twice the force'],
+  stk:['Eine Haselnuss, die nie keimen wollte','A hazelnut that never would sprout']}
 };
 const RS_PREIS=[0,250,500,0],RS_BUND=2;
 for(const id of RS_IDS){const z=RS[id],e={n:z.n,s:'a',who:[id]};
@@ -138,6 +142,11 @@ const RS_ZIER={
   s(M,a){M.k(13,15,3.8,2.6,smR(a.c),{rand:1,h:.64});M.k(15.6,13.4,2,1.4,smR('#2a1a22'),{rand:1});const c=a.st?'#ffffff':'#a89a8a';for(const[x,y]of[[10,17],[12,18],[14,18],[16,17]])M.p(x,y,c);M.s([[9.6,13.4,.5],[12.6,12.6,.5]],rsG(a),{rand:1})},
   v(A,a,r){const c=a.st?'#e4e8f4':'#8a7a6a';for(const x of[4,6,8,10])A(x,17,1,2,c);A(2,11,3,1,c);A(11,11,3,1,c);if(!r&&a.st)A(7,13,2,2,'#e4e8f4',1)},q(A,a){const c=a.st?'#e4e8f4':'#8a7a6a';for(const x of[5,7,9])A(x,17,1,2,c);A(6,11,4,1,c)},
   p(M,a){const c=a.st?smR('#e4e8f4','#4a4a6a','#ffffff'):smR('#8a7a6a');smSeiten((X,h)=>{M.k(X(21),57,10.4,5.6,smR(a.c),{rand:1,h:h+.04});for(const d of[12,17,22,27])M.k(X(d),58-(d===12||d===27?1:0),1.5,2.2,c,{rand:1,h:h+.08})});M.k(32,56,3.2,3.2,c,{rand:1,h:.64});M.p(31,54,'#5a4a6a',2,4)}},
+ // Hasel: Ähren am Saum und über der Brust, vollendet mit der Haselnuss als Brosche
+ rsernte:{b(M,a){const w=smR(a.st?'#f0c848':'#b8a060','#5a3a10','#fff8d0');for(const x of[8,11,14,17]){M.s([[x,31,.4],[x+.3,26,.5]],w,{h:.6});for(const y of[24.4,26.2,28])M.k(x+.3,y,1.1,.9,w,{rand:1,h:.64})}M.s([[9,21,.6],[13,21.8,.6],[16.6,20.8,.5]],rsG(a),{rand:1});if(a.st)M.k(12.6,17.4,1.5,1.7,smR('#c8783a','#4a2410','#ffe8b0'),{rand:1,h:.66})},
+  s(M,a){M.k(12.8,14.8,3.8,2.3,smR(a.c),{rand:1,h:.6});const w=smR(a.st?'#f0c848':'#b8a060','#5a3a10','#fff8d0');for(const[x,y]of[[9.6,12.6],[12.6,11.6],[15.6,12.6]])M.k(x,y,1.1,1.5,w,{rand:1,h:.64});M.s([[9.6,17,.5],[16.6,17,.5]],rsG(a),{rand:1})},
+  v(A,a,r){const c=a.st?'#f0c848':'#b8a060';for(const x of[4,7,10])A(x,20,1,3,c);if(!r)A(7,13,2,2,a.st?'#c8783a':c,1)},q(A,a){const c=a.st?'#f0c848':'#b8a060';for(const x of[6,9])A(x,20,1,3,c)},
+  p(M,a){const w=smR(a.st?'#f0c848':'#b8a060','#5a3a10','#fff8d0');smSeiten((X,h)=>{M.k(X(21),57,10.6,5.6,smR(a.c),{rand:1,h});for(const[d,y]of[[13,53],[18,51],[23,52],[28,55]]){M.k(X(d),y,1.5,2.4,w,{rand:1,h:h+.08});M.k(X(d+1),y+3.4,1.4,2,w,{rand:1,h:h+.04})}});if(a.st){M.k(32,56,3.4,3.8,smR('#c8783a','#4a2410','#ffe8b0'),{rand:1,h:.64});M.p(30,53,'#fff0c8',2,2)}}},
  // Gluttracht: geschwärzter Stahl, glühende Nähte
  glut:{b(M,a){const g=a.glow;for(const[x,y,u,v]of[[9,15,11,18],[11,18,10,22],[14,15,15,19],[15,19,14,23]])M.ln(x,y,u,v,g);M.p(11,18,'#ffe08a');M.p(15,19,'#ffe08a');M.ln(8,25,17,25,a.st?smGold[4]:'#ffb060')},
   s(M,a){M.k(13,15.4,4.2,3.1,smR(a.c,'#0c080c','#a89088'),{rand:1,h:.64});M.s([[9.4,17.8,.6],[13.4,18.6,.7],[17,17.6,.5]],a.st?smGold:smR('#8a4a2a','#2a0c08','#ffc080'),{rand:1});M.ln(10,15,13,14,a.glow);M.ln(13,14,16,15,'#ffb060')},
@@ -218,7 +227,8 @@ const RS_SPRUCH={// Beim Einarbeiten des Erinnerungsstücks
  morla:[['Morla','In der Schürze hat meine Mutter zweihundert Kinder auf die Welt geholt. Dann hat der Orden sie eine Hexe genannt.','My mother brought two hundred children into the world in this apron. Then the Order called her a witch.'],['Thekla','Meine Schwester war eins von den zweihundert.','My sister was one of the two hundred.'],['','Danach arbeiten die beiden, ohne zu reden.','After that, the two of them work without talking.']],
  tarek:[['Tarek','Vorsicht. Der ist noch scharf.','Careful. It’s still sharp.'],['Thekla','Das Metall kenne ich. Mondsilber mit Gold darüber. Warum setzt man so etwas unter Druck?','I know this metal. Moonsilver under gold. Why would anyone put that under so much strain?'],['Tarek','Fragt lieber, was passiert, wenn der Druck aufhört.','Better to ask what happens when the strain stops.']],
  serana:[['Serana','Ein Silberstück. So viel war ich wert. Elf Türen, ein Silberstück.','One silver piece. That’s what I was worth. Eleven doors, one silver piece.'],['Thekla','Ich kann es flach hämmern, bis man das Gesicht nicht mehr sieht.','I can hammer it flat until you can’t see the face anymore.'],['Serana','Mach elf Stücke daraus.','Make eleven pieces out of it.']],
- wolf:[['','Nox hält still, als Thekla den Ring einsetzt. Dann riecht er daran und jault einmal, ganz leise.','Nox holds still as Thekla sets the ring in place. Then he sniffs it and whines once, very softly.'],['K','Er weiß, von wem das ist.','He knows whose it was.'],['Thekla','Natürlich weiß er das. Eisen vergisst keinen Geruch.','Of course he knows. Iron never forgets a scent.']]
+ wolf:[['','Nox hält still, als Thekla den Ring einsetzt. Dann riecht er daran und jault einmal, ganz leise.','Nox holds still as Thekla sets the ring in place. Then he sniffs it and whines once, very softly.'],['K','Er weiß, von wem das ist.','He knows whose it was.'],['Thekla','Natürlich weiß er das. Eisen vergisst keinen Geruch.','Of course he knows. Iron never forgets a scent.']],
+ hasel:[['Hasel','Die habe ich überall eingepflanzt. In fünf Dörfern. Sie ist die Einzige, die bei mir nie gekeimt hat.','I’ve planted this one everywhere. In five villages. It’s the only one that never sprouted for me.'],['Thekla','Vielleicht wartet sie auf den richtigen Boden.','Maybe it’s waiting for the right soil.'],['Hasel','Dann soll sie mitkommen und selbst aussuchen.','Then it can come along and choose for itself.']],
 };
 szNeu(Object.fromEntries(RS_IDS.map(id=>['rs2_'+id,RS_SPRUCH[id]])));
 szNeu({
