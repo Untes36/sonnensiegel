@@ -13,7 +13,7 @@ const KH=[
   {k:'ultimate',t:'Ultimate bereit',x:'Der goldene Balken unter {N} ist voll. Er wächst mit jedem Treffer, den ein Held einsteckt. „Ultimate“ ist die stärkste Kunst eines Helden. Du kannst sie dir auch für einen Boss aufheben, sie bleibt geladen.',zeig:'✦ Ultimate',feld:'.pr.on .nm',
     wann:m=>(m.lb||0)>=100&&!!LB[lbId(m)]},
   {k:'schwaeche',t:'Schwäche gefunden',x:'Dieser Gegner verträgt ein Element schlecht und nimmt davon viel mehr Schaden. Was du herausgefunden hast, steht ab jetzt oben im Bild, wenn du ihn als Ziel wählst.',zeig:'Technik',
-    wann:()=>aliveEn().some(e=>e.d.wk&&bes(e.id).wk)},
+    wann:()=>aliveEn().some(e=>elKennt(bes(e.id),e.d,'wk').length)},
   {k:'technik',t:'Techniken',x:'Techniken sind stärker als ein Angriff, kosten aber MP. Links und rechts wechselst du zwischen Angriff, Heilung und Unterstützung. Probier verschiedene Elemente aus, jeder Gegner reagiert anders.',zeig:'Technik',feld:'.pr.on>span:nth-child(3)',
     wann:m=>B.runde>1&&!m.wolfG&&!m.vampG&&skillsOf(m).some(k=>!GESTALTEN.includes(k)&&SK[k].mp<=m.mp)},
   {k:'wirkung',t:'Kleine Symbole',x:'Die Symbole an den Figuren zeigen, was gerade wirkt: Ein goldener Rand hilft, ein roter schadet. Die Zahl sagt, wie viele Runden es noch anhält.',

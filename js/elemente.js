@@ -47,6 +47,7 @@ const EL_GEGNER={
 };
 const elListe=s=>s?s.split(' '):[];
 for(const id in EL_GEGNER){const d=EN[id],[wk,rs]=EL_GEGNER[id];if(d){d.wk=elListe(wk);d.rs=elListe(rs)}}
+for(const id in EN)for(const a of['wk','rs'])if(typeof EN[id][a]==='string')EN[id][a]=elListe(EN[id][a]);// wk:'eis' direkt am Gegner geht auch
 
 /* ---------- Helden ---------- */
 const EL_HELD={
