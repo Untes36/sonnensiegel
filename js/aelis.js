@@ -6,14 +6,6 @@
 // Letzter großer Blitz: Er hellt für einen Moment Wolken, Regen und den nassen Boden auf
 let aeHellT=-1e9;
 const aeHell=()=>Math.max(0,1-(now-aeHellT)/260);
-// Donner: ein harter Schlag, der dumpf ausrollt
-function aeDonner(st=1){
-  buzzL();if(muted||!OPT.sfx||!AC||AC.state!=='running')return;
-  try{const c=AC.currentTime,d=1.1+st*.5,b=AC.createBuffer(1,Math.ceil(AC.sampleRate*d),AC.sampleRate),D=b.getChannelData(0);let v=0;
-    for(let i=0;i<D.length;i++){v=v*.6+rnd(-1,1)*.4;D[i]=v*(.7+.3*Math.sin(i/2600))}
-    const n=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain();n.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(3800,c);f.frequency.exponentialRampToValueAtTime(90,c+d*.7);
-    a.gain.setValueAtTime(.4*st*VOL[OPT.sfx],c);a.gain.exponentialRampToValueAtTime(.0001,c+d);n.connect(f).connect(a).connect(AC.destination);n.start(c)}catch(x){}
-}
 // Zackenlinie von A nach E: wird immer wieder halbiert und verschoben
 function aeWeg(x0,y0,x1,y1,w){let P=[[x0,y0],[x1,y1]];const l=Math.hypot(x1-x0,y1-y0)||1,nx=-(y1-y0)/l,ny=(x1-x0)/l;
   for(let i=0;i<5&&w>.8;i++,w*=.54){const N=[P[0]];for(let j=1;j<P.length;j++){const[a,b]=P[j-1],[c,d]=P[j],v=rnd(-w,w);N.push([(a+c)/2+nx*v,(b+d)/2+ny*v],[c,d])}P=N}return P}
@@ -87,7 +79,7 @@ Object.assign(WA_KUNST,{
     tkStern(b[0],b[1],44,'#a8f8ff',10,300);tkRing(b[0],b[1],40,'#7af0ff',340,1,4);shake(6,200);sfx('hit');await sleep(190);
     // Der Himmel antwortet
     aeBlitz(b[0]+34,-40,f[0],f[1],6.5,760);aeBlitz(b[0]-46,-40,f[0]-8,f[1],2.4,420,70);await sleep(50);
-    ulBlitz(300,'#d8f8ff',.8);ulSaeule(f[0],f[1],17,'#c8ffff','#3a80ff',620,.8);aeDonner(1);baGrollen();waSchaden(u,t,1.35,{mag:1,krit:.9});aeEin(f[0],f[1],1);ulWucht(b[0],b[1],13,620,.16);
+    ulBlitz(300,'#d8f8ff',.8);ulSaeule(f[0],f[1],17,'#c8ffff','#3a80ff',620,.8);baGrollen();waSchaden(u,t,1.35,{mag:1,krit:.9});aeEin(f[0],f[1],1);ulWucht(b[0],b[1],13,620,.16);
     await sleep(620);u.pose=null;await aeHoch(u,0,240)},
   // Ein Flügelschlag, und eine Windhose reißt alle Gegner in die Luft
   async sturmboee(u,t,ts){
@@ -95,7 +87,7 @@ Object.assign(WA_KUNST,{
     aeSchwingen(u,1500,1,1);u.cast=1;aeHoch(u,-18,420);
     // Der Wind strömt zu ihr
     const P=tkRnd(44,()=>[rnd(0,.5),rnd(-190,40),rnd(-70,60),rnd(12,34)]);tkBild(620,k=>{const[x,y]=pC(u);for(const[d,dx,dy,l]of P){const q=ulK(k,d,d+.5);if(q<=0||q>=1)continue;const v=1-q*q;g.globalAlpha=Math.sin(q*Math.PI)*.8;g.fillStyle='#c8ecff';g.fillRect(x+dx*v,y-16+dy*v,l*v+2,1)}},{hell:1});
-    await sleep(520);u.cast=0;u.pose='strike';u.oy+=6;shake(9,1500*spdF());aeDonner(.55);sfx('hit');
+    await sleep(520);u.cast=0;u.pose='strike';u.oy+=6;shake(9,1500*spdF());sfx('hit');
     // Drei Sicheln aus Wind
     for(let i=0;i<3;i++)tkBild(560,k=>{const X=196-EASE.i(k)*330,Y=96+(i-1)*10,R=58+i*12+k*24;for(const[f,c,al]of[[1.5,'#4a90ff',.3],[1,'#a8e0ff',.8],[.4,'#ffffff',1]]){const A=[],I=[];for(let j=0;j<=14;j++){const w=2.05+j/14*2.2,b=15*f*Math.sin(j/14*Math.PI);A.push([X+Math.cos(w)*R*.6,Y+Math.sin(w)*R]);I.unshift([X+Math.cos(w)*(R*.6-b),Y+Math.sin(w)*(R-b*.4)])}g.globalAlpha=al*ulA(k,.1,.3);ulVieleck(A.concat(I),c)}},{hell:1,warten:i*110});
     await sleep(240);
@@ -107,7 +99,7 @@ Object.assign(WA_KUNST,{
       await anim(720,(_,k)=>{for(const[i,e]of ts.entries()){const q=EASE.o(k),h=hub(e);e.oy=-h*q;e.ox=Math.sin(k*13+i*2)*h*.32*q;e.rot=e.s>=3||e.hoch?0:Math.sin(k*10+i)*.4*q}},EASE.l);
       const S_=ts.map(e=>[e.oy,e.ox,e.rot]);await anim(110,k=>{ts.forEach((e,i)=>{e.oy=S_[i][0]*(1-k);e.ox=S_[i][1]*(1-k);e.rot=S_[i][2]*(1-k)})},EASE.i);
     }finally{for(const e of ts)e.ox=e.oy=e.rot=0}
-    ulBlitz(260,'#d8f4ff',.55);aeDonner(.9);
+    ulBlitz(260,'#d8f4ff',.55);
     for(const e of ts){const[x,y]=eF(e);aeBlitz(x+rnd(-50,50),-40,x,y,3,480);ulWelle(x,y,'#a8e8ff',78,560);fxDust(x,y);waSchaden(u,e,1.12,{mag:1});await sleep(60)}
     aeEin(mx,my,1);ulWucht(mx,my-16,12,620,.12);await sleep(560);u.pose=null;await aeHoch(u,0,240)},
   // Das Auge des Sturms öffnet sich über ihr und gibt ihr alles
@@ -117,9 +109,9 @@ Object.assign(WA_KUNST,{
     for(let i=0;i<6;i++)aeBlitz(X+rnd(-90,90),-40,X+rnd(-7,7),y-68,1.6+i*.45,300,140+i*140,0);shake(5,1100*spdF());
     // Ringe aus Strom ziehen sich um sie zusammen
     tkBild(1150,k=>{const[a,b]=pC(u);for(let i=0;i<4;i++){const q=ulK(k,i*.16,i*.16+.5);if(q<=0||q>=1)continue;const R=110*(1-q)+16;g.globalAlpha=Math.sin(q*Math.PI);for(const[l,c]of[[5,'#3a80ff'],[1.6,'#ffffff']]){g.strokeStyle=c;g.lineWidth=l*(1-q)+.6;g.beginPath();g.ellipse(a-14,b-10,R,R*.34,(i%2?1:-1)*.3,0,7);g.stroke()}}},{hell:1});
-    sfx('blip');await sleep(460);aeDonner(.4);await sleep(560);
+    sfx('blip');await sleep(460);await sleep(560);
     ulBlitz(320,'#c8f8ff',.6);aeBlitz(X+20,-40,X,y-66,6,560,0,0);aeSchwingen(u,1000,1.05);aeBoden(x,fy,130,13,1000);ulWelle(x,fy,'#7ae8ff',170,800);tkRing(X,y-20,96,'#a8f8ff',620,1,6);tkFunken(X,y-20,46,['#ffffff','#a8f8ff','#7af0ff'],{vmin:70,vmax:230,g:0,lmin:300,lmax:800});ulWucht(X,y-20,9,520,.12);
-    u.laden=1;aeDonner(1);fx(x,y-40,'Aufgeladen','#a8f8ff');sfx('lvl');await sleep(560);await aeHoch(u,0,240)}
+    u.laden=1;fx(x,y-40,'Aufgeladen','#a8f8ff');sfx('lvl');await sleep(560);await aeHoch(u,0,240)}
 });
 // Solange sie aufgeladen ist, springt der Strom sichtbar über ihren Körper
 {const alt=waMalen;waMalen=function(m){alt(m);if(m.wm!=='aelis'||m.hp<=0||!(m.laden||m.doppelt)||m.al!=null&&m.al<1)return;
@@ -129,19 +121,19 @@ Object.assign(WA_KUNST,{
 /* ---------- Die Ultimate ---------- */
 // Der Himmel dreht sich, ihre Krone wächst darin zur Größe eines Berges. Jede Zacke schlägt ein, dann stürzt die ganze Krone herab
 WA_ULT.aelis=async function(q){
-  const u=q.u,{mx,my}=q,X=Math.max(84,Math.min(W-84,mx));aeSturm(7000,X,1.1);u.cast=1;ulAura(u,'#a8f8ff',1500);aeSchwingen(u,5200,1.1);aeHoch(u,-22,700);aeDonner(.4);
+  const u=q.u,{mx,my}=q,X=Math.max(84,Math.min(W-84,mx));aeSturm(7000,X,1.1);u.cast=1;ulAura(u,'#a8f8ff',1500);aeSchwingen(u,5200,1.1);aeHoch(u,-22,700);
   // K: Lage der Krone, wird unten bewegt
   const K={y:-30,r:20,h:14,a:0,d:0},R0=78,Y0=44;let aus=0;for(const v of[0,1])tkBild(6600,()=>{if(K.a>0&&!aus)aeKrone(X,K.y,K.r,K.h,K.a,v,K.d)},{hinten:!v});
   await sleep(650);for(let i=0;i<4;i++)aeBlitz(aeHand(u)[0],aeHand(u)[1],X+rnd(-60,60),20,1.8,260,i*110,0);
-  await anim(720,k=>{K.a=Math.min(1,k*2);K.y=-30+(Y0+30)*k;K.r=20+(R0-20)*k;K.h=14+22*k;K.d=(1-k)*5},EASE.o);tkRing(X,Y0,150,'#a8f8ff',620,.3,5);shake(6,2300*spdF());aeDonner(.6);await sleep(220);
+  await anim(720,k=>{K.a=Math.min(1,k*2);K.y=-30+(Y0+30)*k;K.r=20+(R0-20)*k;K.h=14+22*k;K.d=(1-k)*5},EASE.o);tkRing(X,Y0,150,'#a8f8ff',620,.3,5);shake(6,2300*spdF());await sleep(220);
   // Acht Zacken, immer schneller und schwerer
-  for(let i=0;i<8;i++){const p=q.zap();if(!p)break;const w=rnd(.2,2.9);aeBlitz(X+Math.cos(w)*K.r,K.y+Math.sin(w)*K.r*.27,p[0],p[1],2.6+i*.4,430);aeBoden(p[0],p[1],38+i*5,6,420);tkSplitter(p[0],p[1]-6,8,['#ffffff','#a8f8ff','#50a0ff'],.8);tkStern(p[0],p[1]-14,34,'#c8ffff',8,320);aeDonner(.35+i*.05);await sleep(290-i*14)}
+  for(let i=0;i<8;i++){const p=q.zap();if(!p)break;const w=rnd(.2,2.9);aeBlitz(X+Math.cos(w)*K.r,K.y+Math.sin(w)*K.r*.27,p[0],p[1],2.6+i*.4,430);aeBoden(p[0],p[1],38+i*5,6,420);tkSplitter(p[0],p[1]-6,8,['#ffffff','#a8f8ff','#50a0ff'],.8);tkStern(p[0],p[1]-14,34,'#c8ffff',8,320);await sleep(290-i*14)}
   // Stille: nur die Krone leuchtet noch
   tkBild(560,k=>{g.globalAlpha=.86*ulA(k,.35,.08);ulVoll('#01020a')},{hinten:1});await anim(480,k=>{K.y=Y0-14*k;K.r=R0+10*k;K.h=36+26*k;K.d=k*2},EASE.io);
   u.cast=0;u.pose='strike';await anim(150,k=>{K.y=Y0-14+(my-Y0+14)*k;K.r=R0+10+16*k;K.d=2+k},EASE.i);
   // Einschlag: der neunte Treffer
   q.zap();aeBlitz(X+30,-50,mx,my,10,1000);for(const[i,p]of q.P.entries())aeBlitz(p[0]+(i%2?-70:70),-40,p[0],p[1],4.5,720,40+i*50);for(const d of[-1,1])aeBlitz(X+d*120,-40,X+d*K.r,my+4,3.5,620,120);
-  ulBlitz(420,'#e8fcff',.9);aeDonner(1.4);baGrollen();for(const[x,y]of q.P)ulSaeule(x,y,20,'#a8f0ff','#3a70ff',900,.6);
+  ulBlitz(420,'#e8fcff',.9);baGrollen();for(const[x,y]of q.P)ulSaeule(x,y,20,'#a8f0ff','#3a70ff',900,.6);
   aeEin(mx,my,2);ulWelle(mx,my,'#a8f8ff',270,1100);tkBild(900,k=>tkSchein(mx,my-20,150*(.5+k*.5),'#a8f8ff',(1-k)**2),{hell:1});ulTruemmer(mx,my-4,44,['#ffffff','#a8f8ff','#50a0ff','#2a3870'],1.15);ulWucht(mx,my-16,21,1300,.24);
   // Die Krone steht noch einen Moment um die Gegner und zerspringt dann
   await anim(760,k=>{K.h=62*(1-k*.35);K.a=1-k*k;K.r=K.r+.25;K.d+=.03},EASE.l);aus=1;tkFunken(X,my-24,50,['#ffffff','#a8f8ff','#fff0b0'],{w:80,h:14,vmin:10,vmax:60,vy:-30,g:-10,lmin:500,lmax:1200});
@@ -152,14 +144,14 @@ WA_ULT.aelis=async function(q){
 BA_BILD.sturmkoenigin={
   // Der ganze Himmel läuft in ihr Zepter und entlädt sich in einem Punkt
   async 'Zepterblitz'(e,z){
-    aeSturm(4300,z.tx,1.05);e.cast=1;ulAura(e,'#a8f8ff',1500);const[x,y]=ulPC(e);for(let i=0;i<7;i++)aeBlitz(rnd(0,320),-40,x+14,y-44,1.5+i*.3,280,i*170,0);aeBoden(eF(e)[0],eF(e)[1],110,10,1400);shake(5,1300*spdF());aeDonner(.5);await sleep(1250);
+    aeSturm(4300,z.tx,1.05);e.cast=1;ulAura(e,'#a8f8ff',1500);const[x,y]=ulPC(e);for(let i=0;i<7;i++)aeBlitz(rnd(0,320),-40,x+14,y-44,1.5+i*.3,280,i*170,0);aeBoden(eF(e)[0],eF(e)[1],110,10,1400);shake(5,1300*spdF());await sleep(1250);
     tkBild(420,k=>{g.globalAlpha=.8*ulA(k,.3,.1);ulVoll('#01020a')},{hinten:1});tkBild(420,k=>{const q=EASE.i(k);tkSchein(x+14,y-44,10+34*q,'#a8f8ff',1);ulKreis(x+14,y-44,3+6*q,'#ffffff',1)},{hell:1});await sleep(400);
     e.cast=0;e.pose='strike';aeBlitz(z.tx-44,-50,z.tx,z.ty,11,900);for(const d of[-1,1])aeBlitz(z.tx+d*90,-40,z.tx+d*30,z.ty+3,3.4,600,60);await sleep(60);
-    aeDonner(1.3);baEin(z,z.tx,z.ty,'#a8f8ff',['#ffffff','#a8f8ff','#fff6a0','#50a0ff'],20,'#e8fcff');ulSaeule(z.tx,z.ty,24,'#c8ffff','#3a70ff',900,.85);aeEin(z.tx,z.ty,1.6);await sleep(420);aeBlitz(z.tx+60,-40,z.tx+8,z.ty,4,460);aeDonner(.5);await sleep(950)},
+    baEin(z,z.tx,z.ty,'#a8f8ff',['#ffffff','#a8f8ff','#fff6a0','#50a0ff'],20,'#e8fcff');ulSaeule(z.tx,z.ty,24,'#c8ffff','#3a70ff',900,.85);aeEin(z.tx,z.ty,1.6);await sleep(420);aeBlitz(z.tx+60,-40,z.tx+8,z.ty,4,460);await sleep(950)},
   // Erst Stille, dann eine Windhose, die bis in das Auge am Himmel reicht
   async 'Auge des Sturms'(e,z){
-    const br=Math.max(62,...z.ziele.map(m=>Math.abs(pF(m)[0]-z.mx)+30));aeSturm(5000,z.mx,1.15,.8);e.cast=1;ulAura(e,'#a8f8ff',1200);await sleep(1050);shake(9,2300*spdF());aeDonner(.7);
+    const br=Math.max(62,...z.ziele.map(m=>Math.abs(pF(m)[0]-z.mx)+30));aeSturm(5000,z.mx,1.15,.8);e.cast=1;ulAura(e,'#a8f8ff',1200);await sleep(1050);shake(9,2300*spdF());
     const wo=k=>40+EASE.io(ulK(k,0,.45))*(z.mx-40);for(const v of[0,1])tkBild(2700,k=>aeHose(wo(k),z.my+8,k,ulA(k,.1,.18),br*(.6+.5*ulK(k,0,.5)),v),{hinten:!v});
     for(let i=0;i<5;i++)aeBlitz(60+i*26,-40,60+i*30,z.my-rnd(0,40),2,300,240+i*170,0);await sleep(1260);
-    aeDonner(1.1);baEin(z,z.mx,z.my,'#a8f8ff',['#ffffff','#a8d8e8','#8a7a5a'],18,'#e0fcff');z.ziele.forEach((m,i)=>{const[x,y]=pF(m);aeBlitz(x+rnd(-60,60),-40,x,y,3.6,520,i*110)});aeEin(z.mx,z.my,1.5);await sleep(1650)}
+    baEin(z,z.mx,z.my,'#a8f8ff',['#ffffff','#a8d8e8','#8a7a5a'],18,'#e0fcff');z.ziele.forEach((m,i)=>{const[x,y]=pF(m);aeBlitz(x+rnd(-60,60),-40,x,y,3.6,520,i*110)});aeEin(z.mx,z.my,1.5);await sleep(1650)}
 };
