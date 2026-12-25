@@ -264,9 +264,7 @@ for(const l of new Set(Object.values(FAEH)))for(const f of l){
 for(const[de,en]of[['{0} holt weit aus.','{0} winds up for a heavy blow.'],['{0} sammelt Kraft.','{0} gathers strength.'],['{0} taumelt und verliert den Zug.','{0} staggers and loses the turn.'],
   ['{0} stiehlt {1} Gold!','{0} steals {1} gold!'],['{0} kommt dazu!','{0} joins the fight!'],
   ['Achtung: {0} bereitet „{1}“ vor. Ziel: {2}','Watch out: {0} is preparing “{1}”. Target: {2}'],['Fähigkeiten: {0}','Abilities: {0}']])fRegel(de,en);
-Object.assign(I18N_D,{'alle':'everyone','Unterbrochen!':'Interrupted!','Abgewehrt':'Blocked','Angst':'Fear','Schutzlos':'Exposed','Stärkung weg':'Boosts gone',
-  'Ein starker Angriff kündigt sich an! Er kommt in der nächsten Runde. Geh in Abwehr, heile vorher oder unterbrich ihn.':'A powerful attack is coming! It will hit next round. Defend, heal up first or interrupt it.',
-  'Genug Schaden füllt den Balken unter dem Gegner und bricht den Angriff ab. Seine Schwäche zählt mehr, Schlaf wirkt sofort.':'Enough damage fills the bar below the enemy and breaks the attack. Its weakness counts for more, and sleep works at once.'});
+Object.assign(I18N_D,{'alle':'everyone','Unterbrochen!':'Interrupted!','Abgewehrt':'Blocked','Angst':'Fear','Schutzlos':'Exposed','Stärkung weg':'Boosts gone'});
 
 /* ---------- Angekündigte Angriffe ---------- */
 const PLAN_ERST=2;// frühestens ab dieser Runde
@@ -410,11 +408,8 @@ async function angriffE(e,t){
   await lungeE(e,t,async()=>{const[x,y]=pC(t);if(e.lk&&e.lk.dog)fxClaw(x,y,'#ff6a6a');else fxSlash(x,y,'#ff9a9a',c);hurt(t,d,0,{crit:c})},{jump:e.lk&&e.lk.dog?14:5});
   if(c)await bmsg('Volltreffer!',500);quiet();await alleKo();
 }
-async function planTipp(){
-  if(S.flags.planTipp)return;S.flags.planTipp=1;
-  await bmsg('Ein starker Angriff kündigt sich an! Er kommt in der nächsten Runde. Geh in Abwehr, heile vorher oder unterbrich ihn.',4200);
-  await bmsg('Genug Schaden füllt den Balken unter dem Gegner und bricht den Angriff ab. Seine Schwäche zählt mehr, Schlaf wirkt sofort.',4200);
-}
+// Erklärung beim ersten Mal: js/kampfhilfe.js
+let planTipp=async()=>{};
 async function enemyTurn(e){
   const al=alivePa();if(!al.length)return;const boss=e.d.boss?1:0;
   // Nach der dritten Strophe des Wiegenlieds greift die Mondlose nur noch einfach an (js/mutter.js)

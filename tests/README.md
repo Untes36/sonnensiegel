@@ -131,6 +131,10 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 `node kapitel-test.mjs` (etwa eine Minute) prüft die Kapitelzeile auf der Karte und im Menü, die Titelkarten bei jedem Kapitelwechsel, das Überspringen und einen alten Spielstand, auf Deutsch am PC und auf Englisch in Handygröße.
 
 
+## Hinweis auf eine neue Version
+
+`node update-test.mjs` (etwa eine Minute) tut so, als käme eine neue Version heraus (js/update.js, sw.js), und prüft den Knopf im Titelbild und auf der Karte, „Später“, Speichern und Neuladen, einen alten Spielstand, eine noch alte Seite im Netz den Start ohne Internet und die Liste „Das ist neu“ aus `neues.json`, auf Deutsch am PC und auf Englisch in Handygröße.
+
 ## Vampirgestalt
 
 `node vampir-test.mjs` (etwa eine Minute) prüft das Angebot der Vampirfürstin (js/vampir.js, Aussehen in js/vampirbild.js), Ablehnen, den Wechsel vom Wolfsblut und zurück, die LP am Tag und in der Nacht, Verwandlung, alle Blutkünste, die Ultimate „Karmesinnacht“, Auto-Kampf und einen alten Spielstand, mit Kael und Kaela auf Deutsch und mit Kaela auf Englisch in Handygröße.
@@ -162,3 +166,11 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 `node weissdorngilde-test.mjs` (etwa eine Minute) prüft die Vampirjäger (js/weissdorngilde.js) auf dieselbe Weise wie die Silbergilde, dazu ihre Stärke (drei Viertel der Silbergilde) und dass immer nur eine der beiden Gilden jagt. Den Vergleich im Kampf zeigt `node balance-test.mjs --nur='silber-*,dorn-*,silbermeisterin,vampirmeister'`.
 
 `node aelis-test.mjs` (unter einer Minute) prüft Aelis (js/aelis.js): ihre drei Künste, die Ultimate und ihre zwei mächtigen Angriffe als Gegnerin, in jedem Kampftempo, gegen viele Gegner, gegen einen Boss und mit tödlichem Treffer.
+
+## Kampfhinweise
+
+`node kampfhilfe-test.mjs` (etwa 30 Sekunden) prüft die Hinweise für Neulinge: jeder zur rechten Zeit und nur einmal, abschaltbar, still bei alten Spielständen, im Neuen Spiel+ und im Auto-Kampf.
+
+## Elemente
+
+`node elemente-test.mjs` (etwa 45 Sekunden) prüft Schwächen und Schutz bei Gegnern und Helden, die Wurfgegenstände und die Anzeige in Kampf, Status und Monsterbuch, auf Deutsch (PC) und Englisch (Handy) mit einem alten Spielstand. Ein neuer Gegner oder Held ohne Zeile in js/elemente.js wird gemeldet.
