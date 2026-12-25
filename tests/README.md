@@ -131,6 +131,10 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 `node kapitel-test.mjs` (etwa eine Minute) prüft die Kapitelzeile auf der Karte und im Menü, die Titelkarten bei jedem Kapitelwechsel, das Überspringen und einen alten Spielstand, auf Deutsch am PC und auf Englisch in Handygröße.
 
 
+## Hinweis auf eine neue Version
+
+`node update-test.mjs` (etwa eine Minute) tut so, als käme eine neue Version heraus (js/update.js, sw.js), und prüft den Knopf im Titelbild und auf der Karte, „Später“, Speichern und Neuladen, einen alten Spielstand, eine noch alte Seite im Netz und den Start ohne Internet, auf Deutsch am PC und auf Englisch in Handygröße.
+
 ## Vampirgestalt
 
 `node vampir-test.mjs` (etwa eine Minute) prüft das Angebot der Vampirfürstin (js/vampir.js, Aussehen in js/vampirbild.js), Ablehnen, den Wechsel vom Wolfsblut und zurück, die LP am Tag und in der Nacht, Verwandlung, alle Blutkünste, die Ultimate „Karmesinnacht“, Auto-Kampf und einen alten Spielstand, mit Kael und Kaela auf Deutsch und mit Kaela auf Englisch in Handygröße.
