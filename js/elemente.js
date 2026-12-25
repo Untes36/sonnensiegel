@@ -52,7 +52,7 @@ for(const id in EN)for(const a of['wk','rs'])if(typeof EN[id][a]==='string')EN[i
 /* ---------- Helden ---------- */
 const EL_HELD={
   kael:['dunkel','licht'],lyra:['natur','eis'],brann:['eis','feuer'],morla:['licht','dunkel'],ivette:['feuer','licht'],sigrun:['dunkel','blitz'],
-  cassian:['blitz','natur'],wolf:['feuer','dunkel'],serana:['licht','dunkel'],tarek:['eis','feuer'],
+  cassian:['blitz','natur'],wolf:['feuer','dunkel'],serana:['licht','dunkel'],tarek:['eis','feuer'],hasel:['feuer','natur'],
   // Kael trägt, wozu er gehört: Fraktion und Gestalt gehen vor
   kreis:['feuer','natur'],daemmerung:['licht','dunkel'],halbwolf:['feuer','eis'],vampir:['licht feuer','dunkel']
 };
@@ -68,7 +68,7 @@ const EL_TECHNIK={
   feuer:'kesselschwur',licht:'scherbentanz'
 };
 for(const el in EL_TECHNIK)for(const k of elListe(EL_TECHNIK[el]))if(SK[k])SK[k].el=el;
-const EL_ULTIMATE={weltenbaum:'natur',ewigenacht:'dunkel',vampir:'dunkel',brann:'natur',sigrun:'blitz'};
+const EL_ULTIMATE={weltenbaum:'natur',ewigenacht:'dunkel',vampir:'dunkel',brann:'natur',sigrun:'blitz',hasel:'natur'};
 // Solange ein Held handelt, trägt jeder Treffer das Element seiner Technik, außer der Treffer nennt ein eigenes
 let EL_JETZT;
 {const alt=doCmd;doCmd=async function(u,c){

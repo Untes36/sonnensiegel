@@ -85,7 +85,6 @@ ANIME.hasel={haut:'#f6cfac',auge:['#2a3410','#6a7a1e','#b8a83a','#ffe48a'],brauf
     for(const[x,y]of[[338,84],[352,92]]){M.x.beginPath();M.x.ellipse(x,y,11,12,0,0,7);M.x.fillStyle=M.rad(x-4,y-4,16,[[0,'#f4c88a'],[.5,'#b87838'],[1,'#6a3a18']]);M.x.fill();M.x.lineWidth=2.6;M.x.strokeStyle=M.INK;M.x.stroke()}}};
 
 /* ---------- Zauber: Werte ---------- */
-if(!ELN.natur){ELN.natur='Natur';ELC.natur='#a8e07a';I18N_D.Natur='Nature'}
 Object.assign(SK,{
   dornenstich:{n:'Dornenstich',mp:4,t:'en',el:'natur',d:'Ein Pfeil aus Dornen durchbohrt einen Gegner.'},
   wurzelgriff:{n:'Wurzelgriff',mp:7,t:'en',el:'natur',d:'Wurzeln packen den Gegner. Er handelt 2 Runden lang als Letzter.'},
@@ -102,9 +101,6 @@ Object.assign(WK_B,{
   schnecke:['.........','..eee..n.','.eEEEe.n.','eEeeEe.nn','eEeEEe.nn','eEEEe.nnn','.eee.nnn.','nnnnnnnn.','.........'],
   saat:['.........','.ee...ee.','.eEe.eEe.','..eEeEe..','...eEe...','....E....','..nnnnn..','.nNnnnNn.','..NNNNN..'],
   dornen:['...w.....','...nw..E.','.wnn..Ee.','...nn.e..','....nnw..','.E.w.nn..','.eE...nn.','..e.wnn..','......w..']});
-// Mit elemente.js bekommen Hasel und ihre Ultimate dort ein Element
-if(typeof EL_HELD!=='undefined')EL_HELD.hasel=['feuer','natur'];
-if(typeof EL_ULTIMATE!=='undefined')EL_ULTIMATE.hasel='natur';
 
 /* ---------- Zauber: Wirkung ---------- */
 const HA_SAAT=2.7,HA_HECKE=.65;
