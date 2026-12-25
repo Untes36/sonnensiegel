@@ -67,7 +67,10 @@ function liLesen(c,t,x0,y0,seite,rgb){
     let k=!da(x+a+seite,y+b)?1:!da(x+a,y+b-1)?.62:!da(x+a+seite*2,y+b)?.42:0;if(!k)continue;if(y>H1*.86)k*=.4;R1.data[n]=q[0];R1.data[n+1]=q[1];R1.data[n+2]=q[2];R1.data[n+3]=k*190}
   st.putImageData(S1,0,0);rt.putImageData(R1,0,0);const[k,kt]=liLein(W1,H1);kt.drawImage(c,-a,-b);
   liMenge+=W1*H1;return{s,r,c:k,x:a+x0,y:b+y0,w:W1,h:H1}}
-function liMerken(key,mach){let b=liBilder.get(key);if(!b){if(liBilder.size>260||liMenge>2.4e6){liBilder=new Map();liMenge=0}liBilder.set(key,b=mach())}return b}
+// Voll: das am längsten nicht gebrauchte Drittel vergessen, sonst stockt der Kampf beim Neumalen aller Bilder
+function liMerken(key,mach){let b=liBilder.get(key);if(b){if(liBilder.size>200){liBilder.delete(key);liBilder.set(key,b)}return b}
+  if(liBilder.size>600||liMenge>4.5e6){let n=liBilder.size/3|0;for(const[k,v]of liBilder){if(n--<=0)break;liBilder.delete(k);liMenge-=(v.w||0)*(v.h||0)}}
+  liBilder.set(key,b=mach());return b}
 function liUmriss(o,s,opt,seite,rgb){
   const key=JSON.stringify({...o,eye:0})+'|'+s+(opt.hd?'k':opt.side?'s':opt.back?'r':'v')+(opt.flip?'f':'')+(opt.shadow?'d':'')+seite+rgb;
   return liMerken(key,()=>{const px=Math.ceil((opt.hd?36:10)*s),ob=Math.ceil((opt.hd?34:14)*s),[c,t]=liLein(Math.ceil((opt.hd?24:16)*s)+px*2,Math.ceil((opt.hd?32:24)*s)+ob+8,true);

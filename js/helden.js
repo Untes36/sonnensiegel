@@ -35,9 +35,11 @@ function hePinsel(P,hat){
     s(pt,ra,o={}){const eins=typeof ra==='string',Q=[],n=pt.length;
       for(let i=0;i<n-1;i++){const a=pt[Math.max(0,i-1)],b=pt[i],c=pt[i+1],d=pt[Math.min(n-1,i+2)],m=Math.max(2,Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])*1.6));
         for(let j=0;j<m+(i===n-2?1:0);j++){const t=j/m,q=v=>.5*(2*b[v]+(c[v]-a[v])*t+(2*a[v]-5*b[v]+4*c[v]-d[v])*t*t+(3*b[v]-a[v]-3*c[v]+d[v])*t*t*t);Q.push([q(0),q(1),Math.max(.5,b[2]+(c[2]-b[2])*t),(i+t)/(n-1)])}}
-      let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y,r]of Q){x0=Math.min(x0,x-r);y0=Math.min(y0,y-r);x1=Math.max(x1,x+r);y1=Math.max(y1,y+r)}
+      let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of Q)q[4]=1/(q[2]*q[2]);
+      for(const[x,y,r]of Q){x0=Math.min(x0,x-r);y0=Math.min(y0,y-r);x1=Math.max(x1,x+r);y1=Math.max(y1,y+r)}
       for(let y=Math.floor(y0)-1;y<=y1+1;y++)for(let x=Math.floor(x0)-1;x<=x1+1;x++){if(o.wo&&!o.wo(x,y))continue;let be=null,bd=1e9;
-        for(const q of Q){const e=Math.hypot(x-q[0],y-q[1])/q[2];if(e<bd){bd=e;be=q}}
+        for(let i=0;i<Q.length;i++){const q=Q[i],a=x-q[0],b=y-q[1],e=(a*a+b*b)*q[4];if(e<bd){bd=e;be=q}}
+        bd=Math.sqrt(bd);
         if(bd>1.02){if(o.rand&&!eins&&da(x,y)&&bd*be[2]<=be[2]+.85)setz(x,y,ra[o.rand]);continue}
         if(eins){setz(x,y,ra);continue}
         const a=(x-be[0])/be[2],b=(y-be[1])/be[2],g=o.glanz;
@@ -60,7 +62,7 @@ function hePinsel(P,hat){
 function heBlatt(L,ux=0,uy=0){
   const D=gfRaster(100,92),M=hePinsel((x,y,c)=>D.P(x+38,y+42,c),(x,y)=>{const r=D.G[Math.round(y)+42];return!!(r&&r[Math.round(x)+38])});
   M.ruck(ux,uy);
-  M.leeren=()=>{D.out(L,-38,-42);for(const r of D.G)r.fill(null)};
+  M.leeren=()=>{D.out(L,-38,-42);D.leer()};
   return M;
 }
 // Oberflächen
@@ -262,7 +264,8 @@ HELD.kampf=function(o,P,pose,fr,sw){
   const legC=heRamp(plate?gbMix(c,'#1a1034',.12):(o.legs||'#4a3a2a')),boot=heRamp(plate?gbMix(c,'#1a1034',.28):(o.boots||'#3a2618'));
   const bar=ar.t==='leder'||ar.bare,armC=HA.ruest?HA.ruest.stoff(ar).arm:bar?sk:r,schnell=pose==='run'||pose==='strike',z=bw?bw.z:schnell?2.2:pose==='wind'?.8:0,w=bw?bw.w:schnell?fr:sw;
   const M=heBlatt(P,UX,UY),kap=hv&&hv.t==='kapuze',cap=hv&&['helm','kapuze','mitra'].includes(hv.t),wh=hv&&hv.t==='hut'&&!hv.k&&!HA.hut;
-  const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell,kneel,H:PS.h};
+  // q: 0 hängender Stoff bis 1 wehender Stoff, ph: Welle
+  const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell:schnell&&!bw,kneel,H:PS.h,q:bw?Math.max(0,Math.min(1,z/2.2)):schnell?1:0,ph:bw?bw.ph*Math.PI/6:null};
   /* hinter dem Körper */
   if(kap)M.k(14.4,8,6,8.6,(o.nf?heTuch:heRamp)(hv.c),{h:.36});
   HA.hinten(M,HC);
@@ -290,7 +293,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
     M.s([[a[0]+1.2,23,2],[a[2]+1.4,27-(a[5]||0)*.7,1.6],...(bw?[[a[4]+2.2,28.6-a[5],1.5]]:[])],dk(legC));M.ruck(0,-(a[5]||0));stiefel(a[4],dk(boot));M.ruck(0,0);
     M.s([[b[0]+1.6,23,2.2],[b[2]+1.6,27-(b[5]||0)*.7,1.7],...(bw?[[b[4]+2.2,28.6-b[5],1.6]]:[])],legC,{rand:1});M.ruck(0,-(b[5]||0));stiefel(b[4],boot);M.ruck(0,0);
     if(plate){M.k(b[2]+1.2,26.6,1.7,1.4,legC,{rand:1,h:.64});M.p(b[2]+.4,26,'#ffffff');M.p(b[4],31,ar.trim,4,1)}else{M.p(b[4]+1,28,'#c8a050',3,1)}}
-  else{const x=pose==='run'?LG[1][4]:5;M.v([[x+7,29.4],[x+11,29.4],[x+11,32],[x+6,32]],dk(boot));M.v([[x-.6,29.6],[x+3.6,29.2],[x+4,32],[x-1,32]],boot)}
+  else{const x=bw?5+(bw.lg[1][4]-5)*.4:pose==='run'?LG[1][4]:5;M.v([[x+7,29.4],[x+11,29.4],[x+11,32],[x+6,32]],dk(boot));M.v([[x-.6,29.6],[x+3.6,29.2],[x+4,32],[x-1,32]],boot)}
   M.ruck(UX,UY);
   /* hinterer Arm */
   M.s([[15.6,15.6,1.8],[17,18.6,1.5],[15.6,21.4,1.2]],dk(armC));M.k(15.2,22.2,1.3,1.2,plate?dk(r):sk,{h:.4});
@@ -299,7 +302,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
   const rumpf=[[9,13.6],[16.4,13.6],[17.4,17],[16.6,22.6],[9.2,22.6],[8.4,18]];
   if(HA.ruest)HA.ruest.leib(M,HC,ar,cape);
   else switch(ar.t){
-    case 'robe':{const sa=heRamp(ar.sash||gbMix(ar.trim||c,'#1a1034',.18)),bo=schnell?2:0,un=kneel?29:32;
+    case 'robe':{const sa=heRamp(ar.sash||gbMix(ar.trim||c,'#1a1034',.18)),bo=bw?HC.q*2.4:schnell?2:0,un=kneel?29:32;
       M.v([[9,13.6],[16,13.6],[17.4,18],[17.6,22],[19.4+bo+w*.4,un],[5.8,un],[8.2,22],[8.4,17]],r,{h:.64,vy:.2,vx:.3,tx:(x,y)=>y<21?0:Math.sin((x-(y-21)*.12*(x-12))*1.35)*.16});
       M.ln(6,un-2,19+bo,un-2,tr[3]);M.ln(6,un-1,19+bo,un-1,tr[1]);for(let x=7;x<18+bo;x+=3)M.p(x,un-2,tr[5]);
       M.ln(10,14,10,21,tr[4]);M.ln(11,14,11,21,tr[2]);M.ln(9.6,22,8.8,un-3,tr[4]);M.ln(10.6,22,9.8,un-3,tr[2]);
@@ -381,7 +384,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
     else if(!H){hdWeapon((x,y,ww,h,cc,s)=>W.push([x+UX,y+UY,ww,h,cc,s]),wv);P.push(...W)}
     else{hdWeapon((x,y,ww,h,cc,s)=>W.push([x,y,ww,h,cc,s]),wv);const base=['stab','gabel','speer','krumm','stock','sense'].includes(wv.t)?-90:-135;
       if(wv.t==='sense'&&PS.hinten)P.unshift(...rotWeapon(W,PS.a+90,[hx+UX,hy+UY]));
-      else if(wv.t==='korb')for(const p of W)P.push([p[0]+hx-3+UX,p[1]+hy-19+UY,p[2],p[3],p[4],p[5]]);
+      else if(wv.t==='korb')for(const p of W)P.push([p[0]+Math.round(hx)-3+UX,p[1]+Math.round(hy)-19+UY,p[2],p[3],p[4],p[5]]);
       else for(const p of rotWeapon(W,(PS.a||base)-base,[hx+UX,hy+UY]))P.push(p)}
     // Finger um den Griff
     if(wv.t!=='klaue'){M.p(hx-1,hy,(plate?r:sk)[4],2,1);M.p(hx-1,hy+1,(plate?r:sk)[2],2,1);M.leeren()}}

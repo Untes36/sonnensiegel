@@ -21,14 +21,15 @@ const kaStoff=(ar,cape)=>{
 const kaRuest={
   stoff:ar=>kaStoff(ar),
   // Rock: vorn offen, hinten lang und vom Wind getragen
-  hinten(M,{w,schnell,kneel},ar,cape){const f=kaStoff(ar,cape),q=schnell?[[13,20],[17.4,21],[23,22+w],[29.4,24-w],[27,26.4+w],[29,28.4],[21,29],[14,26]]:kneel?[[12,21],[17.4,21.6],[22,26],[24.4+w,30.6],[18,31.4],[13,28]]:[[12,20.6],[17,21],[20.6,24.6],[25+w,30.4],[22.4+w,30],[21+w,31.6],[18+w,30.4],[14.6,31.4],[12.6,26]];
-    M.v(q.map(([x,y])=>[x+(schnell?-1:-1.6),y]),f.unter,{h:.56,tx:(x,y)=>Math.sin((x-y*.4)*1.5)*.12});
-    M.v(q,f.rock,{h:.58,tx:schnell?(x,y)=>Math.sin(y*1.4-x*.5)*.15:(x,y)=>Math.sin((x-y*.42)*1.35)*.17,wo:(x,y)=>x>13.4+(y-21)*.12});
+  hinten(M,{w,q:wind,ph,kneel},ar,cape){const f=kaStoff(ar,cape),weh=i=>ph==null?0:Math.sin(ph-i*.8)*.75*Math.min(1,i/3),q=kneel&&!wind?[[12,21],[17.4,21.6],[22,26],[24.4+w,30.6],[18,31.4],[13,28]]:
+    bwMix([[12,20.6],[17,21],[20.6,24.6],[25+w,30.4],[22.4+w,30],[21+w,31.6],[18+w,30.4],[14.6,31.4],[12.6,26]],[[13,20],[17.4,21],[23,22+w],[29.4,24-w],[27,26.4+w],[29,28.4],[21,29],[17,28.6],[14,26]],wind).map(([x,y],i)=>i>1&&i<8?[x+weh(i)*(1-wind),y+weh(i)*wind]:[x,y]);
+    M.v(q.map(([x,y])=>[x-1.6+wind*.6,y]),f.unter,{h:.56,tx:(x,y)=>Math.sin((x-y*.4)*1.5)*.12});
+    M.v(q,f.rock,{h:.58,tx:(x,y)=>Math.sin(y*1.4-x*.5)*.15*wind+Math.sin((x-y*.42)*1.35)*.17*(1-wind),wo:(x,y)=>x>13.4+(y-21)*.12});
     // Borte am Saum
-    const z=f.zier;if(schnell){M.ln(23,22+w,29,24-w,z[4]);M.ln(27,26+w,29,28,z[3])}else if(!kneel){M.ln(20.6,25,25+w,30,z[4]);M.ln(22+w,30,21+w,31,z[3]);M.ln(21+w,31,18+w,30,z[2])}},
-  leib(M,{w,kneel,schnell},ar,cape){const f=kaStoff(ar,cape),{leib:r,bahn:b,ruesche:u,zier:z}=f,plate=ar.t==='platte';
+    const z=f.zier;if(!kneel||wind>0){M.ln(...q[2],q[3][0],q[3][1]-.4,z[4]);M.ln(q[4][0],q[4][1],...q[5],z[3]);if(wind<.5)M.ln(q[5][0],q[5][1]-.6,q[6][0],q[6][1]-.4,z[2])}},
+  leib(M,{w,kneel,q:wind},ar,cape){const f=kaStoff(ar,cape),{leib:r,bahn:b,ruesche:u,zier:z}=f,plate=ar.t==='platte';
     // kurze Schöße über der Hüfte, vorn offen
-    M.v([[13.4,21.4],[17,21.4],[19.6+(schnell?1.4:0),26.6],[17.6,26],[16,28],[14.6,25.6]],f.rock,{rand:1,h:.62,tx:(x,y)=>Math.sin((x-y*.3)*1.6)*.12});
+    M.v([[13.4,21.4],[17,21.4],[19.6+wind*1.4,26.6],[17.6,26],[16,28],[14.6,25.6]],f.rock,{rand:1,h:.62,tx:(x,y)=>Math.sin((x-y*.3)*1.6)*.12});
     M.v([[8.8,21.4],[10.8,22.4],[9,24],[7,25.4],[6.4,24],[7.4,22.6]],f.rock,{rand:1,h:.7});
     M.p(16,27,z[4]);M.p(17,26,z[4],2,1);M.p(7,25,z[4]);
     // Mieder mit schmaler Taille und spitzem Abschluss

@@ -203,7 +203,7 @@ function drawBattle(){
     if(e.dying!==undefined&&now>e.dying){const k=(now-e.dying)/(trueF(e.d)||!S.seal?1100:700);if(k>=1)continue;a=trueF(e.d)||!S.seal?Math.min(1,2-2*k):1-k;sink=trueF(e.d)||!S.seal?0:k*e.s*3}
     const human=trueF(e.d)||!S.seal||unveil()||flick('b'+e.x+e.y);
     const breath=e.hp>0&&!e.ox?(human||e.lk.dog?(Math.floor(now/1000+e.x*.1)%2):Math.round(Math.sin(now/420+e.x)*2.2)-2):0;
-    const bwE=bwGegnerDabei(e);
+    const bwE=bwGegnerDabei(e)&&e.hp>0;
     const jit=e.jit>now?Math.round(rnd(-2,2))*e.s/2:0;
     const x=e.x+(e.ox||0)+(e.kx||0)+jit,y=e.y+(e.oy||0)+(bwE?0:breath)+sink;
     if(e.dying!==undefined&&human)e.rot=-Math.min(1,(now-e.dying)/380)*Math.PI/2*.9;
@@ -233,7 +233,7 @@ function drawBattle(){
     if(B.act===i&&alive){const p=.5+.5*Math.sin(now/200);g.save();g.globalAlpha=.35+.25*p;g.fillStyle='#ffe07a';g.beginPath();g.ellipse(x+12,py+31,11+p*2,2.6,0,0,7);g.fill();g.globalAlpha=.6;g.fillStyle='#fff6c0';g.fillRect(Math.round(x+12+Math.cos(now/300)*10),Math.round(py+30-((now/30)%14)),1,1);g.restore()}
     const ko=m.id==='wolf'?0:(m.koR||0);
     const mp=!alive?'ko':m.pose||(m.hurtT>now?'hurt':B.win?'victory':m.cast?'cast':m.run?'run':m.guard?'guard':m.hp<(m.st?m.st.mhp:stats(m).mhp)*.25?'kneel':'idle');
-    const mrot=bwKipp(bwDabei(m),m.rot),plk=bwHeld(m,{...lookOf(m),pose:mp,...(m.wa&&alive?{wa:m.wa}:{}),fr:Math.floor(now/85)%2,eye:mp==='hurt'?'hurt':mp==='ko'?'closed':(now+i*1371)%3200<120?'blink':'open',sw:bph});
+    const mrot=bwKipp(bwDabei(m)&&alive,m.rot),plk=bwHeld(m,{...lookOf(m),pose:mp,...(m.wa&&alive&&!bwDabei(m)?{wa:m.wa}:{}),fr:Math.floor(now/85)%2,eye:mp==='hurt'?'hurt':mp==='ko'?'closed':(now+i*1371)%3200<120?'blink':'open',sw:bph});
     const po={hd:1,flip:!!m.back};
     trail(m,x,y,m.run&&(m.ox||0)!==0||mp==='strike',null,plk,1,po,'#9ad0ff',(mrot||0)-ko*Math.PI/2);
     if(alive&&m.guard){const p=.5+.3*Math.sin(now/140);g.save();g.globalAlpha=p;g.strokeStyle='#8ac8ff';g.lineWidth=1.5;g.beginPath();g.ellipse(x+12,y+16,15,18,0,0,7);g.stroke();g.globalAlpha=p*.18;g.fillStyle='#8ac8ff';g.fill();g.restore()}

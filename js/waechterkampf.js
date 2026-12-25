@@ -93,7 +93,7 @@ function waMalen(m){
   if(m.guard||m.panzer||m.stolz||m.doppelt||m.zorn||m.asche){const p=.5+.5*Math.sin(now/170);g.save();g.globalAlpha=(.1+.1*p)*al;g.fillStyle=WA[m.wm].c[0];g.beginPath();g.ellipse(x+10,y-6,54+p*3,46+p*3,0,0,7);g.fill();g.restore()}
   if(m.lautlos)g.globalAlpha=.5;
   g.save();if(m.steigt){g.beginPath();g.rect(-60,-60,W+120,205);g.clip()}
-  drawActor({...waLook(m.wm),pose,fr:Math.floor(now/85)%2,eye:pose==='hurt'?'hurt':now%3400<120?'blink':'open',sw:Math.floor(now/520)%2},x,y,1,{hd:1,flip:!m.back,alpha:al*(m.lautlos?.5:1),tint:m.flash>now?'#ffffff':null},m.rot||0);
+  drawActor(bwGegner(m,{...waLook(m.wm),pose,fr:Math.floor(now/85)%2,eye:pose==='hurt'?'hurt':now%3400<120?'blink':'open',sw:Math.floor(now/520)%2}),x,y,1,{hd:1,flip:!m.back,alpha:al*(m.lautlos?.5:1),tint:m.flash>now?'#ffffff':null},BW.an?bwKipp(1,m.rot)||0:m.rot||0);
   g.restore();g.globalAlpha=1;
   if(m.hp>0&&Math.random()<.2)B.parts.push({x:x+rnd(-34,50),y:y+rnd(-50,28),vx:0,vy:-16,g:0,t0:T0(),life:700,col:pick([WA[m.wm].c[0],'#ffffff']),sz:1});
   planMarke(m,x,y-46);

@@ -6,7 +6,8 @@
 /* ---------- Malraster ---------- */
 function gfRaster(w,h,oben=0){
   const G=Array.from({length:h},()=>Array(w).fill(null));
-  const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y)+oben;if(x>=0&&x<w&&y>=0&&y<h)G[y][x]=c};
+  let von=h,bis=-1;// bemalte Zeilen, damit leere nicht durchsucht werden
+  const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y)+oben;if(x>=0&&x<w&&y>=0&&y<h){G[y][x]=c;if(y<von)von=y;if(y>bis)bis=y}};
   const R=(x,y,ww,hh,c)=>{for(let j=0;j<hh;j++)for(let i=0;i<ww;i++)P(x+i,y+j,c)};
   const Ln=(x0,y0,x1,y1,c,t=1)=>{const n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0)))||1;for(let i=0;i<=n;i++)R(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),t,t,c)};
   const T=(ax,ay,bx,by,cx,cy,c)=>{const s=(px,py,x1,y1,x2,y2)=>(px-x2)*(y1-y2)-(x1-x2)*(py-y2);
@@ -19,8 +20,11 @@ function gfRaster(w,h,oben=0){
       let k=(-dy*.75+dx*.2+1)/2*ramp.length;if(scales&&y%2===0&&(x+(y%4?2:0))%4===0)k-=1.1;if(scales&&y%2===1&&(x+(y%4===3?2:0))%4===1)k+=.6;
       P(x,y,ramp[Math.max(0,Math.min(ramp.length-1,Math.floor(k)))])}};
   // in waagerechte Streifen gleicher Farbe zerlegen
-  const out=(L,ox,oy)=>{for(let y=0;y<h;y++)for(let x=0;x<w;){const c=G[y][x];if(!c){x++;continue}let n=1;while(x+n<w&&G[y][x+n]===c)n++;L.push([x+ox,y+oy,n,1,c]);x+=n}return L};
-  return{G,P,R,Ln,T,E,out,w,h};
+  const out=(L,ox,oy)=>{for(let y=von;y<=bis;y++)for(let x=0;x<w;){const c=G[y][x];if(!c){x++;continue}let n=1;while(x+n<w&&G[y][x+n]===c)n++;L.push([x+ox,y+oy,n,1,c]);x+=n}return L};
+  // Auf: nur über schon Gemaltem
+  const Auf=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(G[y+oben]&&G[y+oben][x])P(x,y,c)};
+  const leer=()=>{for(let y=von;y<=bis;y++)G[y].fill(null);von=h;bis=-1};
+  return{G,P,R,Ln,T,E,Auf,out,leer,w,h};
 }
 const gfRamp=b=>[adj(b,.42),adj(b,.6),adj(b,.8),b,adj(b,1.2),adj(b,1.42)];
 
@@ -45,7 +49,7 @@ function gfWyrm(o,L,pose,fr,sw){
   // Rumpf
   E(24,36,14,10,r,1);E(33,34,8,9,r,1);
   // Bauchplatten
-  for(let x=17;x<37;x++){const y0=Math.round(41+Math.sin((x-16)/21*3.14)*2.4);for(let y=y0;y<=y0+3;y++)if(D.G[y]&&D.G[y][x])P(x,y,x%4===0?bD:y===y0?bL:be)}
+  for(let x=17;x<37;x++){const y0=Math.round(41+Math.sin((x-16)/21*3.14)*2.4);for(let y=y0;y<=y0+3;y++)D.Auf(x,y,x%4===0?bD:y===y0?bL:be)}
   // Hals
   const nk=[[35,30],[38+hx*.25,26+hy*.2],[41+hx*.5,21+hy*.5],[43+hx*.8,17+hy*.8]];
   nk.forEach(([x,y],i)=>E(x,y,7-i*.7,7-i*.6,r,1));

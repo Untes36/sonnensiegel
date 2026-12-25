@@ -84,7 +84,8 @@ function enLv(id){
 }
 // Bis zu vier Helden kämpfen
 const FIGHTERS=4;
-function pPos(i){const n=B.pa.length;return[(n===4?228:234)+i*12,(n===1?70:n===2?56:n===4?52:48)+i*(n===2?40:n===4?26:32)]}
+// Die Reihe steht schräg und so weit auseinander, dass niemand den anderen verdeckt
+function pPos(i){const n=B.pa.length;return[(n===4?202:n===3?212:226)+i*(n===4?23:26),(n===1?70:n===2?60:n===4?45:50)+i*(n===2?40:n===4?27:34)]}
 function bmsg(t,ms=1000){t=gT(t);
   if(!B)return Promise.resolve();
   B.msgEl.textContent=t;B.msgEl.style.visibility='visible';
@@ -659,14 +660,15 @@ async function afterHit(t){
   if(Math.random()<.33){const l=pick(t.d.lines);await bmsg(`${eName(t)}: »${trueF(t.d)||(t.lk&&t.lk.dog)?gT(l):garble(gT(l),GP())}«`,1500)}
 }
 async function lungeE(e,t,hit,o={}){
+  const bw=bwGegnerDabei(e);// fließende Figuren brauchen für das Ausholen etwas länger
   const[tx,ty]=pF(t),[fx_,fy]=eF(e);
   const dx=tx-20-fx_,dy=Math.max(-40,Math.min(40,ty-fy));
   e.run=1;
   await anim(o.slow?320:250,k=>{e.ox=dx*k;e.oy=dy*k-Math.sin(k*Math.PI)*(o.jump||5)},EASE.i);
   e.run=0;e.pose='wind';
-  await anim(150,k=>{e.ox=dx-6*k;e.rot=.12*k},EASE.o);
+  await anim(bw?210:150,k=>{e.ox=dx-6*k;e.rot=.12*k},EASE.o);
   e.pose='strike';
-  await anim(70,k=>{e.ox=dx-6+14*k;e.rot=.12-.3*k},EASE.i);
+  await anim(bw?90:70,k=>{e.ox=dx-6+14*k;e.rot=.12-.3*k},EASE.i);
   await hit();
   await sleep(240);
   e.pose=null;e.back=1;e.run=1;const r0=e.rot,ox0=e.ox,oy0=e.oy;

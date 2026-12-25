@@ -39,7 +39,7 @@ async function lauf(name, sicht, opt) {
     if (q[0] < 12 || q[1] < 14 || fehler.length > v) soll(false, `${name}: ${k} Uhr ${uhr} Siegel ${siegel}: ${q[0]} Farben, Helligkeit ${q[1].toFixed(0)} ${fehler.slice(v, v + 2).join(' | ')}`);
   }
   soll(!fehler.length, `${name}: ${anz} Ansichten auf ${karten.length} Karten ohne Fehler`);
-  soll(await ev('lsSpeicher.size<=5&&liBilder.size<=261'), `${name}: der Bildspeicher bleibt klein`);
+  soll(await ev('lsSpeicher.size<=5&&liBilder.size<=601'), `${name}: der Bildspeicher bleibt klein`);
   if (opt.licht !== 0) {
     soll(await ev("[...new Set(Object.values(MAPS).map(m=>m.bg))].every(k=>LI_KAMPF[k])") && await ev("Object.keys(MAPS).every(k=>LI_ORT[k]||LI_ORT[k.replace(/^(tt|gs)_/,'')])"), `${name}: jeder Ort und jedes Kampfbild hat eigenes Licht`);
     await ev("S.map='bucht';S.clk=20;placePlayer(17,12);0"); await vor(200); soll(await ev("!WX.p.some(p=>p.t==='r')"), `${name}: Möwenbucht tagsüber ohne Regen`);
