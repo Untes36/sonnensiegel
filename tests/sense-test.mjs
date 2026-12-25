@@ -70,7 +70,7 @@ await Promise.all(LAEUFE.map(async ([lang, fem, viewport]) => {
   schaden[wer] = {};
   for (const k of ['atk', 'licht', 'sonnenspeer', 'schattenhieb', 'mondsichel', 'mondspeer', 'rankenhieb', 'ordensultimate']) {
     await ev(`window.__f=0;window.__wa=0;for(const e of B.en){e.hp=99999;e.sts=null;e.buf=null}B.pa[0].hp=B.pa[0].st.mhp;Math.random=()=>.5;
-      (async()=>{const u=B.pa[0];const w=setInterval(()=>{if(u.wa)window.__wa=1},15);if('${k}'==='ordensultimate')await LBK.kael(u);else await doCmd(u,'${k}'==='atk'?{type:'atk',t:B.en[0]}:{type:'sk',k:'${k}',t:B.en[0]});clearInterval(w);window.__f=1})().catch(e=>{window.__f='Fehler '+e.stack});0`);
+      (async()=>{const u=B.pa[0];const w=setInterval(()=>{if(u.wa||u.pose==='strike'&&u.bwS&&u.bwS.ist.a<-150)window.__wa=1},15);if('${k}'==='ordensultimate')await LBK.kael(u);else await doCmd(u,'${k}'==='atk'?{type:'atk',t:B.en[0]}:{type:'sk',k:'${k}',t:B.en[0]});clearInterval(w);window.__f=1})().catch(e=>{window.__f='Fehler '+e.stack});0`);
     for (let i = 0; i < 150 && !(await ev('window.__f')); i++) await sleep(100);
     schaden[wer][k] = await ev('B.en.map(e=>99999-e.hp).join()');
     soll(await ev('window.__f') === 1, `${wer}: ${k} läuft durch, Schaden ${schaden[wer][k]}`);

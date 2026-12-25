@@ -290,14 +290,14 @@ const POSE={run:{h:[4,19],a:-112,dx:-1},wind:{h:[14,10],a:-38,dx:1},strike:{h:[1
 const LEGS={idle:[[14,24,15,27,15],[9,24,7,27,5]],run0:[[14,24,16,27,17],[9,24,6,27,3]],run1:[[13,24,12,27,11],[10,24,11,27,10]],
   strike:[[14,24,16,27,17],[8,24,5,27,2]],wind:[[14,24,15,27,15],[10,24,9,27,7]]};
 function rotWeapon(W,deg,H){
-  const m=new Map();for(const[x,y,w,h,c]of W)for(let i=0;i<w;i++)for(let j=0;j<h;j++)m.set((x+i)+','+(y+j),c);
+  const m=new Map(),K=(x,y)=>(x+512)*1024+y+512;for(const[x,y,w,h,c]of W)for(let i=0;i<w;i++)for(let j=0;j<h;j++)m.set(K(x+i,y+j),c);
   const th=deg*Math.PI/180,co=Math.cos(th),si=Math.sin(th),cx=3.5,cy=19.5,hx=H[0]+.5,hy=H[1]+.5;
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  for(const k of m.keys()){const[x,y]=k.split(',').map(Number);for(const[ax,ay]of[[x,y],[x+1,y],[x,y+1],[x+1,y+1]]){
+  for(const k of m.keys()){const x=Math.floor(k/1024)-512,y=k%1024-512;for(const[ax,ay]of[[x,y],[x+1,y],[x,y+1],[x+1,y+1]]){
     const rx=hx+(ax-cx)*co-(ay-cy)*si,ry=hy+(ax-cx)*si+(ay-cy)*co;x0=Math.min(x0,rx);y0=Math.min(y0,ry);x1=Math.max(x1,rx);y1=Math.max(y1,ry)}}
   const out=[];
   for(let ty=Math.floor(y0);ty<Math.ceil(y1);ty++)for(let tx=Math.floor(x0);tx<Math.ceil(x1);tx++){
-    const px=tx+.5-hx,py=ty+.5-hy,sx=Math.floor(cx+px*co+py*si),sy=Math.floor(cy-px*si+py*co),c=m.get(sx+','+sy);
+    const px=tx+.5-hx,py=ty+.5-hy,sx=Math.floor(cx+px*co+py*si),sy=Math.floor(cy-px*si+py*co),c=m.get(K(sx,sy));
     if(c)out.push([tx,ty,1,1,c,0]);
   }
   return out;
@@ -315,8 +315,9 @@ function headScale(L,pv){
 }
 const HDC=new Map();
 function hdBuild(o){
-  const key=JSON.stringify(o);let r=HDC.get(key);if(r)return r;
-  r=hdMake(o);if(HDC.size>600)HDC.clear();HDC.set(key,r);return r;
+  const key=JSON.stringify(o);let r=HDC.get(key);if(r){if(HDC.size>300){HDC.delete(key);HDC.set(key,r)}return r}
+  // voll: das am längsten nicht gebrauchte Drittel vergessen
+  r=hdMake(o);if(HDC.size>700){let n=230;for(const k of HDC.keys()){if(!n--)break;HDC.delete(k)}}HDC.set(key,r);return r;
 }
 function hdEyes(A,x,y,st,sk,pid){
   const K='#2a1424';
@@ -830,6 +831,7 @@ function fig(o,x,y,s,opt={}){
   }
   c2.restore();
 }
+const figRoh=fig; // der Maler ohne die Zwischenspeicher, die spätere Dateien darüberlegen
 
 /* ---------- Kacheln ---------- */
 const SOLID=new Set('#TR~HDECrWKIwbNMPYGZOAJuBgUQ');

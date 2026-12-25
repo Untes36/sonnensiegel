@@ -86,10 +86,13 @@ const SE_ZEIGEN={h:[3,17],a:-108};
 const SE_SCHWUNG=[{h:[12,13],a:-34,dx:1,hinten:1},{h:[14,9],a:4,dx:2,hinten:1},{h:[8,7],a:-66},{h:[2,10],a:-128,dx:-1},{h:[0,17],a:-178,dx:-2},{h:[3,21],a:-214,dx:-2}];
 const seHaelt=u=>{if(!mitSense(u)||u.wolfG)return false;const w=lookOf(u).w;return !!w&&w.t==='sense'};
 async function seSchwung(u,dx){
+  if(bwDabei(u)){// bewegung.js führt das Blatt; hier nur der Weg des Körpers
+    u.pose='wind';await anim(250,k=>{u.ox=dx+9*k},EASE.o);await sleep(70);
+    u.pose='strike';sfx('blip');await anim(150,k=>{u.ox=dx+9-20*k},EASE.io);return}
   u.pose='wind';await anim(190,k=>{u.ox=dx+8*k;u.rot=.1*k;u.wa=SE_SCHWUNG[k<.45?0:1]},EASE.o);await sleep(70);
   u.pose='strike';sfx('blip');await anim(150,k=>{u.ox=dx+8-18*k;u.rot=.1-.2*k;u.wa=SE_SCHWUNG[Math.min(5,2+Math.floor(k*4))]},EASE.l);u.wa=SE_SCHWUNG[5]}
 // zweiter Hieb: die Sense kommt auf demselben Weg zurück
-function seZurueck(u){if(seHaelt(u))anim(130,k=>{if(u.pose==='strike')u.wa=SE_SCHWUNG[Math.max(2,5-Math.floor(k*4))]},EASE.l)}
+function seZurueck(u){if(seHaelt(u)&&bwDabei(u))anim(150,(_,k)=>{if(u.pose)u.pose=k<.55?'wind':'strike'},EASE.l);else if(seHaelt(u))anim(130,k=>{if(u.pose==='strike')u.wa=SE_SCHWUNG[Math.max(2,5-Math.floor(k*4))]},EASE.l)}
 
 // Die kleine Holzsense in der Rückblende: liegt im Gras und blinkt wie andere Fundstücke
 function seHolz(x,y){const R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)},k=Math.floor(now/250)%2;

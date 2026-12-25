@@ -35,9 +35,11 @@ function hePinsel(P,hat){
     s(pt,ra,o={}){const eins=typeof ra==='string',Q=[],n=pt.length;
       for(let i=0;i<n-1;i++){const a=pt[Math.max(0,i-1)],b=pt[i],c=pt[i+1],d=pt[Math.min(n-1,i+2)],m=Math.max(2,Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])*1.6));
         for(let j=0;j<m+(i===n-2?1:0);j++){const t=j/m,q=v=>.5*(2*b[v]+(c[v]-a[v])*t+(2*a[v]-5*b[v]+4*c[v]-d[v])*t*t+(3*b[v]-a[v]-3*c[v]+d[v])*t*t*t);Q.push([q(0),q(1),Math.max(.5,b[2]+(c[2]-b[2])*t),(i+t)/(n-1)])}}
-      let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y,r]of Q){x0=Math.min(x0,x-r);y0=Math.min(y0,y-r);x1=Math.max(x1,x+r);y1=Math.max(y1,y+r)}
+      let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of Q)q[4]=1/(q[2]*q[2]);
+      for(const[x,y,r]of Q){x0=Math.min(x0,x-r);y0=Math.min(y0,y-r);x1=Math.max(x1,x+r);y1=Math.max(y1,y+r)}
       for(let y=Math.floor(y0)-1;y<=y1+1;y++)for(let x=Math.floor(x0)-1;x<=x1+1;x++){if(o.wo&&!o.wo(x,y))continue;let be=null,bd=1e9;
-        for(const q of Q){const e=Math.hypot(x-q[0],y-q[1])/q[2];if(e<bd){bd=e;be=q}}
+        for(let i=0;i<Q.length;i++){const q=Q[i],a=x-q[0],b=y-q[1],e=(a*a+b*b)*q[4];if(e<bd){bd=e;be=q}}
+        bd=Math.sqrt(bd);
         if(bd>1.02){if(o.rand&&!eins&&da(x,y)&&bd*be[2]<=be[2]+.85)setz(x,y,ra[o.rand]);continue}
         if(eins){setz(x,y,ra);continue}
         const a=(x-be[0])/be[2],b=(y-be[1])/be[2],g=o.glanz;
@@ -60,7 +62,7 @@ function hePinsel(P,hat){
 function heBlatt(L,ux=0,uy=0){
   const D=gfRaster(100,92),M=hePinsel((x,y,c)=>D.P(x+38,y+42,c),(x,y)=>{const r=D.G[Math.round(y)+42];return!!(r&&r[Math.round(x)+38])});
   M.ruck(ux,uy);
-  M.leeren=()=>{D.out(L,-38,-42);for(const r of D.G)r.fill(null)};
+  M.leeren=()=>{D.out(L,-38,-42);D.leer()};
   return M;
 }
 // Oberflächen
@@ -74,12 +76,12 @@ const HE_KETTE=(x,y)=>(y&1)?((x+(y>>1))&1?-.2:.08):-.05,
 HELD.haar={
   kael:{
     hinten(M,c){},
-    vorn(M,{h,w}){
+    vorn(M,{h,w,z,o}){const fl=o.bw;
       M.k(13.6,4.6,5,5,h,{h:.36});
       M.s([[14.4,5,1.5],[15.2,7.4,1],[14.8,9,.5]],h,{rand:1,h:.44});
       // nach hinten gekämmte Strähnen, von unten nach oben; die Spitzen legen sich in den Nacken
       for(const[a,b,mx,my,x,y,g]of[[12.6,5,16,6.6,17,10.4,.1],[11.6,4.2,16.4,4.4,18.4,8.6,.2],[9.8,3.6,15.2,1.6,18.8,5.8,.26],[8,3.4,13,-.6,18.4,3.4,.3],[6.4,3.6,9.4,-.8,15.4,-.4,.32]])
-        M.s([[a,b,1.2],[mx,my,2],[x+(y>9?w*.4:0),y,.7]],h,{rand:2,h:.56,glanz:[.45,g,.18]});
+        M.s([[a,b,1.2],[mx,my,2],[x+(fl?w*.6+Math.max(0,z)*1.7:y>9?w*.4:0),y-(fl?Math.max(0,z)*(y>4?1:.1)-w*.4:0),.7]],h,{rand:2,h:.56,glanz:[.45,g,.18]});
       // eine lose Strähne in der Stirn
       M.s([[7.6,2.4,.8],[5.4,3.4,.7],[4.4,5.4,.6],[5,7,.5]],h,{h:.62});
     }},
@@ -245,41 +247,53 @@ function heHexenhut(M,c,w){const h=heRamp(c,'#08040f','#c8a8f0');
   M.k(12,1.6,10.4,1.9,h,{rand:1,h:.56});M.k(12.4,2.4,7,1,h[0]);
   M.s([[12,.4,5.2],[13,-4,3.6],[15,-8,2],[18.4,-9.6+w*.3,1],[20.6,-7.6+w*.6,.5]],h,{rand:1,h:.54,glanz:[.3,.14,.2]});
   M.ln(7.4,-.6,17,-.6,'#8a5ac8');M.ln(7.4,.4,17.4,.4,'#5a3490');M.p(10,-1,'#ffe07a',2,2);M.p(11,-1,'#8a5ac8');M.p(20,-6+w*.6,'#ffe07a');M.p(20,-5+w*.6,'#e0a92c')}
+// Umhang in Bewegung (bewegung.js): zwischen hängend und wehend, eine Welle läuft durch den Saum
+function heUmhang(M,cr,b,kneel,gold){
+  const q=Math.max(0,Math.min(1,b.z/2.2)),ph=b.ph*Math.PI/6,A=kneel?[[12,13],[18,13.4],[20.6,20],[22,24],[23,27],[21,28],[17,27.6],[14,27]]:[[12,13],[18,13.4],[20.4,20],[21.6,25],[22.4,28.6],[20,30.4],[16,30],[13,24]],
+    B=[[12,13],[18,13],[23,16.4],[27,18.4],[30,21.6],[26.6,25.6],[21,26],[14,22]],G=[0,0,.35,.7,1,1,.9,.3];
+  const pt=A.map((p,i)=>[p[0]+(B[i][0]-p[0])*q+G[i]*(b.w*(1-q*.5)+Math.sin(ph-i*.9)*.7*(1-q)),p[1]+(B[i][1]-p[1])*q+G[i]*(Math.sin(ph-i*.8)*(.35+q*1.5))]);
+  M.v(pt,cr,{h:.54,tx:(x,y)=>Math.sin((x-y*.18)*1.45*(1-q)+(y*1.5-x*.5)*q-ph*.5)*.16});
+  if(gold){M.ln(pt[4][0]-.6,pt[4][1]-.6,pt[5][0],pt[5][1]-.8,gold[4]);M.ln(pt[5][0],pt[5][1]-.8,pt[6][0],pt[6][1]-.8,gold[3])}}
 HELD.kampf=function(o,P,pose,fr,sw){
-  const HA=HELD.haar[heId(o)],PS=o.wa||(o.w&&o.w.t==='sense'&&SE_POSE[pose])||POSE[pose]||{},UX=PS.dx||0,ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
+  const HA=HELD.haar[heId(o)],bw=o.bw,PS=bw||o.wa||(o.w&&o.w.t==='sense'&&SE_POSE[pose])||POSE[pose]||{},UX=PS.dx||0,ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
   const plate=ar.t==='platte',robe=ar.t==='robe',kneel=pose==='kneel',UY=robe&&kneel?2:(PS.dy||0);
   P.ho=[UX,UY];
   const A=(x,y,w,h,c,s)=>P.push([x+UX,y+UY,w,h,c,s]);
   const c=ar.c||'#777777',r=heRamp(c),sk=heHaut(o.skin),hr=heHaar(o.hair),gold=heRamp('#e0a92c','#4a2010','#fffbe0'),leder=heRamp('#6a4426','#1a0c14');
   const cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null),tr=ar.trim?heRamp(ar.trim):heRamp(gbMix(c,'#1a1034',.4));
   const legC=heRamp(plate?gbMix(c,'#1a1034',.12):(o.legs||'#4a3a2a')),boot=heRamp(plate?gbMix(c,'#1a1034',.28):(o.boots||'#3a2618'));
-  const bar=ar.t==='leder'||ar.bare,armC=HA.ruest?HA.ruest.stoff(ar).arm:bar?sk:r,schnell=pose==='run'||pose==='strike',z=schnell?2.2:pose==='wind'?.8:0,w=schnell?fr:sw;
+  const bar=ar.t==='leder'||ar.bare,armC=HA.ruest?HA.ruest.stoff(ar).arm:bar?sk:r,schnell=pose==='run'||pose==='strike',z=bw?bw.z:schnell?2.2:pose==='wind'?.8:0,w=bw?bw.w:schnell?fr:sw;
   const M=heBlatt(P,UX,UY),kap=hv&&hv.t==='kapuze',cap=hv&&['helm','kapuze','mitra'].includes(hv.t),wh=hv&&hv.t==='hut'&&!hv.k&&!HA.hut;
-  const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell,kneel,H:PS.h};
+  // q: 0 hängender Stoff bis 1 wehender Stoff, ph: Welle
+  const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell:schnell&&!bw,kneel,H:PS.h,q:bw?Math.max(0,Math.min(1,z/2.2)):schnell?1:0,ph:bw?bw.ph*Math.PI/6:null};
   /* hinter dem Körper */
   if(kap)M.k(14.4,8,6,8.6,(o.nf?heTuch:heRamp)(hv.c),{h:.36});
   HA.hinten(M,HC);
   if(HA.ruest)HA.ruest.hinten(M,HC,ar,cape);
+  else if(cape&&bw)heUmhang(M,heRamp(cape),bw,kneel,o.hero||ar.gold?gold:null);
   else if(cape){const cr=heRamp(cape),fl=w;
     const pt=schnell?[[12,13],[18,13],[22,17],[26,20+fl],[29,24-fl],[25,26+fl],[20,26],[14,22]]:kneel?[[12,13],[18,13.4],[20.6,20],[23+fl,27],[21+fl,28],[14,27]]:[[12,13],[18,13.4],[20.4,20],[22.4+fl,28.6],[21+fl,30.6],[18+fl,29.6],[15+fl,30.4],[13,24]];
     M.v(pt,cr,{h:.54,tx:schnell?(x,y)=>Math.sin(y*1.5-x*.5)*.15:(x,y)=>Math.sin((x-y*.18)*1.45)*.17});
     if(o.hero||ar.gold){if(schnell){M.ln(26,20+fl,29,24-fl,gold[4]);M.ln(29,24-fl,25,26+fl,gold[2])}else if(!kneel){M.ln(22+fl,28,21+fl,30,gold[4]);M.ln(21+fl,30,18+fl,29,gold[3]);M.ln(18+fl,29,15+fl,30,gold[2])}}}
   if(o.scarf&&!HA.ruest){const sr=heRamp(o.scarf,'#2a0a24');
-    if(z)M.s([[15,12.6,1.6],[19,11.4,1.5],[23,10.4+fr,1.3],[26.4,11.4-fr,.6]],sr,{rand:1,h:.56}),M.s([[15,13.4,1.2],[19,13.4,1.2],[23.4,14+fr,.6]],sr,{rand:1,h:.44});
+    if(bw){const q=Math.max(0,Math.min(1,z/2.2)),l=(a,b)=>a.map((p,i)=>[p[0]+(b[i][0]-p[0])*q+(i?Math.sin(bw.ph*Math.PI/6-i*1.1)*i*.32*(1-q)+w*.2*i:0),p[1]+(b[i][1]-p[1])*q+(i?Math.sin(bw.ph*Math.PI/6-i*1.3)*i*.5*q:0),p[2]+(b[i][2]-p[2])*q]);
+      M.s(l([[15.4,13.2,1.1],[17,16,1.1],[17.2,18.4,.7],[17,19.6,.5]],[[15,13.4,1.2],[19,13.6,1.2],[22.4,14.4,.8],[24.4,15,.5]]),sr,{rand:1,h:.44});
+      M.s(l([[15.4,12.6,1.5],[17.8,15,1.4],[18.4,19,1.3],[18,21.6,.9]],[[15,12.6,1.6],[19,11.4,1.5],[23,10.6,1.3],[26.4,11,.7]]),sr,{rand:1,h:.56})}
+    else if(z)M.s([[15,12.6,1.6],[19,11.4,1.5],[23,10.4+fr,1.3],[26.4,11.4-fr,.6]],sr,{rand:1,h:.56}),M.s([[15,13.4,1.2],[19,13.4,1.2],[23.4,14+fr,.6]],sr,{rand:1,h:.44});
     else{M.s([[15.4,12.6,1.5],[17.8,15,1.4],[18.4+w*.5,19,1.3],[18+w,21.6,1]],sr,{rand:1,h:.54});M.p(17+w,22,gold[4],3,1)}}
   M.leeren();ERD(ar,'h',A,ar);
   if(ar.shield){const s=heRamp(ar.shield);M.v([[14,14],[21,14],[21.4,21],[18,26],[14.4,22]],s,{h:.62});M.ln(17.6,15,17.6,24,gold[4]);M.ln(15,18.4,20.6,18.4,gold[3]);M.k(17.6,18.4,1.5,1.5,gold)}
   /* Beine */
   M.ruck(0,0);
-  const LG=LEGS[pose==='run'?'run'+fr:pose==='hurt'?'wind':pose]||LEGS.idle,dk=q=>q.map(e=>gbMix(e,'#140c28',.3));
+  const LG=bw?bw.lg:LEGS[pose==='run'?'run'+fr:pose==='hurt'?'wind':pose]||LEGS.idle,dk=q=>q.map(e=>gbMix(e,'#140c28',.3));
   const stiefel=(x,q)=>{M.s([[x+2.2,27.4,1.7],[x+2.3,29.4,1.6]],q,{h:.52});M.v([[x-.4,29.4],[x+4.4,28.8],[x+4.8,32],[x-.8,32]],q,{h:.6});M.p(x,31,q[0],5,1);M.p(x+1,27,q[5],3,1);if(plate)M.p(x,30,q[5],2,1)};
   if(kneel&&!robe){M.s([[14.4,26,2],[14,29.4,1.9],[18.6,30.4,1.5]],dk(legC));M.k(19.6,30.6,1.8,1.2,dk(boot));
     M.s([[11,26.6,2.1],[6.8,27.2,2],[6.4,30,1.6]],legC,{rand:1});M.v([[3,29.4],[8.4,29],[8.6,32],[2.6,32]],boot)}
   else if(!robe){const[a,b]=LG;
-    M.s([[a[0]+1.2,23,2],[a[2]+1.4,27,1.6]],dk(legC));stiefel(a[4],dk(boot));
-    M.s([[b[0]+1.6,23,2.2],[b[2]+1.6,27,1.7]],legC,{rand:1});stiefel(b[4],boot);
+    M.s([[a[0]+1.2,23,2],[a[2]+1.4,27-(a[5]||0)*.7,1.6],...(bw?[[a[4]+2.2,28.6-a[5],1.5]]:[])],dk(legC));M.ruck(0,-(a[5]||0));stiefel(a[4],dk(boot));M.ruck(0,0);
+    M.s([[b[0]+1.6,23,2.2],[b[2]+1.6,27-(b[5]||0)*.7,1.7],...(bw?[[b[4]+2.2,28.6-b[5],1.6]]:[])],legC,{rand:1});M.ruck(0,-(b[5]||0));stiefel(b[4],boot);M.ruck(0,0);
     if(plate){M.k(b[2]+1.2,26.6,1.7,1.4,legC,{rand:1,h:.64});M.p(b[2]+.4,26,'#ffffff');M.p(b[4],31,ar.trim,4,1)}else{M.p(b[4]+1,28,'#c8a050',3,1)}}
-  else{const x=pose==='run'?LG[1][4]:5;M.v([[x+7,29.4],[x+11,29.4],[x+11,32],[x+6,32]],dk(boot));M.v([[x-.6,29.6],[x+3.6,29.2],[x+4,32],[x-1,32]],boot)}
+  else{const x=bw?5+(bw.lg[1][4]-5)*.4:pose==='run'?LG[1][4]:5;M.v([[x+7,29.4],[x+11,29.4],[x+11,32],[x+6,32]],dk(boot));M.v([[x-.6,29.6],[x+3.6,29.2],[x+4,32],[x-1,32]],boot)}
   M.ruck(UX,UY);
   /* hinterer Arm */
   M.s([[15.6,15.6,1.8],[17,18.6,1.5],[15.6,21.4,1.2]],dk(armC));M.k(15.2,22.2,1.3,1.2,plate?dk(r):sk,{h:.4});
@@ -288,7 +302,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
   const rumpf=[[9,13.6],[16.4,13.6],[17.4,17],[16.6,22.6],[9.2,22.6],[8.4,18]];
   if(HA.ruest)HA.ruest.leib(M,HC,ar,cape);
   else switch(ar.t){
-    case 'robe':{const sa=heRamp(ar.sash||gbMix(ar.trim||c,'#1a1034',.18)),bo=schnell?2:0,un=kneel?29:32;
+    case 'robe':{const sa=heRamp(ar.sash||gbMix(ar.trim||c,'#1a1034',.18)),bo=bw?HC.q*2.4:schnell?2:0,un=kneel?29:32;
       M.v([[9,13.6],[16,13.6],[17.4,18],[17.6,22],[19.4+bo+w*.4,un],[5.8,un],[8.2,22],[8.4,17]],r,{h:.64,vy:.2,vx:.3,tx:(x,y)=>y<21?0:Math.sin((x-(y-21)*.12*(x-12))*1.35)*.16});
       M.ln(6,un-2,19+bo,un-2,tr[3]);M.ln(6,un-1,19+bo,un-1,tr[1]);for(let x=7;x<18+bo;x+=3)M.p(x,un-2,tr[5]);
       M.ln(10,14,10,21,tr[4]);M.ln(11,14,11,21,tr[2]);M.ln(9.6,22,8.8,un-3,tr[4]);M.ln(10.6,22,9.8,un-3,tr[2]);
@@ -370,7 +384,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
     else if(!H){hdWeapon((x,y,ww,h,cc,s)=>W.push([x+UX,y+UY,ww,h,cc,s]),wv);P.push(...W)}
     else{hdWeapon((x,y,ww,h,cc,s)=>W.push([x,y,ww,h,cc,s]),wv);const base=['stab','gabel','speer','krumm','stock','sense'].includes(wv.t)?-90:-135;
       if(wv.t==='sense'&&PS.hinten)P.unshift(...rotWeapon(W,PS.a+90,[hx+UX,hy+UY]));
-      else if(wv.t==='korb')for(const p of W)P.push([p[0]+hx-3+UX,p[1]+hy-19+UY,p[2],p[3],p[4],p[5]]);
+      else if(wv.t==='korb')for(const p of W)P.push([p[0]+Math.round(hx)-3+UX,p[1]+Math.round(hy)-19+UY,p[2],p[3],p[4],p[5]]);
       else for(const p of rotWeapon(W,(PS.a||base)-base,[hx+UX,hy+UY]))P.push(p)}
     // Finger um den Griff
     if(wv.t!=='klaue'){M.p(hx-1,hy,(plate?r:sk)[4],2,1);M.p(hx-1,hy+1,(plate?r:sk)[2],2,1);M.leeren()}}

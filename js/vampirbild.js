@@ -27,21 +27,20 @@ function vpFluegel(M,w,h,F,ra){
   M.s([[w[0],w[1],1.7],[(w[0]+h[0])/2+(h[0]>w[0]?-.6:.6),(w[1]+h[1])/2,1.5],[h[0],h[1],1.3]],VP_KNOCHEN,{rand:1,h:.64,glanz:[.5,.16,.2]});M.k(h[0],h[1],1.5,1.5,VP_KNOCHEN,{rand:1,h:.66});
   const s=h[0]>w[0]?1:-1;M.s([[h[0],h[1]-1,.8],[h[0]-s*.4,h[1]-3,.7],[h[0]+s*1.4,h[1]-4.6,.4]],VP_GEBEIN,{h:.66});
 }
-function vpFluegelpaar(M,pose,fl){
-  const d=[0,1.4,2.8,1.4][fl%4];
-  if(pose==='hurt'||pose==='kneel'||pose==='ko'){// angelegt
-    vpFluegel(M,[14,15],[18,5],[[23,9],[24,18],[21,26]],VP_HAUT2);vpFluegel(M,[15.4,15],[21,7],[[28,13],[28,22],[24,30]],VP_HAUT);return}
-  if(pose==='run'||pose==='strike'){// nach hinten gerissen
-    vpFluegel(M,[14,14],[19,1+d],[[33,-7+d],[38,1+d],[33,8+d]],VP_HAUT2);vpFluegel(M,[15,15],[23,6+d],[[40,2+d*1.5],[43,11+d*1.3],[38,19+d],[28,22]],VP_HAUT);return}
-  const hoch=pose==='cast'||pose==='victory'?5:0;
-  vpFluegel(M,[11,14],[4,1-hoch+d],[[-8,-8-hoch+d*1.6],[-13,1-hoch+d*1.3],[-11,10-hoch*.6+d],[-3,16]],VP_HAUT2);
-  vpFluegel(M,[15.4,15],[23,0-hoch+d],[[34,-9-hoch+d*1.6],[41,0-hoch+d*1.4],[40,10-hoch*.6+d],[31,18]],VP_HAUT);
+function vpFluegelpaar(M,pose,fl,bw){
+  const d=bw?1.4-1.4*Math.cos(bw.ph*Math.PI/6):[0,1.4,2.8,1.4][fl%4],hoch=bw?Math.max(0,bw.o)*5:pose==='cast'||pose==='victory'?5:0;
+  // je Flügel: Wurzel, Gelenk, vier Fingerspitzen; angelegt, nach hinten gerissen, ausgebreitet
+  const an=[[[14,15],[18,5],[23,9],[24,18],[23,23],[21,26]],[[15.4,15],[21,7],[28,13],[28,22],[27,26],[24,30]]],
+    zug=[[[14,14],[19,1+d],[33,-7+d],[38,1+d],[33,8+d],[25,16]],[[15,15],[23,6+d],[40,2+d*1.5],[43,11+d*1.3],[38,19+d],[28,22]]],
+    aus=[[[11,14],[4,1-hoch+d],[-8,-8-hoch+d*1.6],[-13,1-hoch+d*1.3],[-11,10-hoch*.6+d],[-3,16]],[[15.4,15],[23,0-hoch+d],[34,-9-hoch+d*1.6],[41,0-hoch+d*1.4],[40,10-hoch*.6+d],[31,18]]];
+  const q=bw?Math.max(0,Math.min(1,bw.z/2-.2)):pose==='run'||pose==='strike'?1:0,l=bw?Math.max(0,-bw.o):pose==='hurt'||pose==='kneel'||pose==='ko'?1:0;
+  for(const i of[0,1]){const[w,h,...F]=bwMix(bwMix(aus[i],zug[i],q),an[i],l);vpFluegel(M,w,h,F,i?VP_HAUT:VP_HAUT2)}
 }
 
 /* ---------- Gewand ---------- */
 // Umhang, außen schwarz, innen rot, der Saum läuft in Spitzen aus
-function vpUmhang(M,{w,schnell,kneel},z){const f=w,
-  Q=schnell?[[12,13],[18,13],[23,16],[29,19.6+f],[33,20-f],[30,22.6],[32,25+f],[27.4,25],[27,28.4-f],[22.6,26.4],[20,28.6],[13,23]]:kneel?[[12,13],[18,13.4],[21,20],[25+f,26],[25.6+f,29.4],[22+f,27.6],[20+f,29.6],[14,27]]:[[12,13],[18,13.4],[21,20],[24+f,26],[26+f,31.4],[23+f,29.4],[21.4+f,32],[19.2+f,29.6],[16.8+f,32],[15,29.4],[13,31],[12.4,20]];
+function vpUmhang(M,{w,q:wind,kneel},z){const f=w,schnell=wind>.5,
+  Q=kneel&&!wind?[[12,13],[18,13.4],[21,20],[25+f,26],[25.6+f,29.4],[22+f,27.6],[20+f,29.6],[14,27]]:bwMix([[12,13],[18,13.4],[21,20],[24+f,26],[26+f,31.4],[23+f,29.4],[21.4+f,32],[19.2+f,29.6],[16.8+f,32],[15,29.4],[13,31],[12.4,20]],[[12,13],[18,13],[23,16],[29,19.6+f],[33,20-f],[30,22.6],[32,25+f],[27.4,25],[27,28.4-f],[22.6,26.4],[20,28.6],[13,23]],wind);
   M.v(Q.map(([x,y])=>[x-1.8,y+.4]),VP_SAMT,{h:.5,tx:(x,y)=>Math.sin((x-y*.16)*1.6)*.16});
   M.v(Q,VP_SCHWARZ,{h:.54,wo:schnell?(x,y)=>y<17+(x-12)*.62:(x,y)=>x>14.6+(y-14)*.16+w*.4,tx:schnell?(x,y)=>Math.sin(y*1.4-x*.55)*.18:(x,y)=>Math.sin((x-y*.24)*1.5)*.2});
   if(!schnell&&!kneel){M.ln(21,21,24+f,26,VP_SCHWARZ[6]);M.ln(24+f,26,26+f,31,z[4]);M.p(26+f,31,z[6]);M.p(21+f,31,z[5]);M.p(17+f,31,z[4]);M.p(13,30,VP_SAMT[5])}
@@ -52,9 +51,9 @@ function vpKragen(M,z){M.v([[12.6,15],[14,9],[23.4,3],[23.2,7.4],[24.6,10.4],[21
 const vpKael={
   stoff:()=>({arm:VP_SCHWARZ}),
   hinten(M,c,ar){vpUmhang(M,c,vpZier(ar))},
-  leib(M,{w,schnell,kneel},ar){const z=vpZier(ar),S=VP_SCHWARZ,un=kneel?27:30;
+  leib(M,{w,q:wind,kneel},ar){const z=vpZier(ar),S=VP_SCHWARZ,un=kneel?27:30;
     // lange Schöße des Gehrocks, innen rot
-    if(!kneel){M.v([[13,22],[17,22],[20+(schnell?2:0)+w*.4,un-1],[17,un+.6],[14.4,26.4]],S,{rand:1,h:.56,tx:(x,y)=>Math.sin((x-y*.2)*1.7)*.14});M.ln(13.4,23,15,26.6,VP_SAMT[4]);M.ln(15,27,17,un,z[4])}
+    if(!kneel){M.v([[13,22],[17,22],[20+wind*2+w*.4,un-1],[17,un+.6],[14.4,26.4]],S,{rand:1,h:.56,tx:(x,y)=>Math.sin((x-y*.2)*1.7)*.14});M.ln(13.4,23,15,26.6,VP_SAMT[4]);M.ln(15,27,17,un,z[4])}
     M.v([[8.8,22],[11,22.6],[9.8,27],[7.6,un-2.6],[6.8,26]],S,{rand:1,h:.62});M.ln(10.6,23,8.4,un-3.4,z[4]);
     // Weste aus rotem Brokat
     M.v([[9,13.6],[14,13.6],[14.4,18],[13.6,23],[11.4,24.6],[9.2,22.8],[8.4,18]],VP_SAMT,{h:.62,tx:(x,y)=>(x+y)%4===0&&(x-y)%4===0?.24:(x+y)%4===2&&(x-y)%4===0?-.1:0});
@@ -77,14 +76,14 @@ const vpKael={
 const vpKaela={
   stoff:()=>({arm:VP_SCHWARZ}),
   // Kleid mit Schleppe: roter Unterrock mit Spitzensaum, darüber schwarze Seide in Spitzen
-  hinten(M,{w,schnell,kneel},ar){const z=vpZier(ar),f=w,
-      Q=schnell?[[12.6,20],[17.4,20.6],[23,21+f],[30,21.6-f],[34,22+f],[30,25.4],[32,28-f],[26,28.6],[21,30],[14,27]]:kneel?[[12,20.6],[17.4,21],[22,25],[26+f,30.4],[20,32],[13,29]]:[[12,20.4],[17,20.6],[20.6,24],[24.6+f,28.6],[28+f,31.4],[24+f,31.8],[21+f,32],[16,32],[12.6,30]];
+  hinten(M,{w,q:wind,kneel},ar){const z=vpZier(ar),f=w,schnell=wind>.5,
+      Q=kneel&&!wind?[[12,20.6],[17.4,21],[22,25],[26+f,30.4],[20,32],[13,29]]:bwMix([[12,20.4],[17,20.6],[20.6,24],[24.6+f,28.6],[28+f,31.4],[24+f,31.8],[21+f,32],[18.6+f,31.6],[16,32],[12.6,30]],[[12.6,20],[17.4,20.6],[23,21+f],[30,21.6-f],[34,22+f],[30,25.4],[32,28-f],[26,28.6],[21,30],[14,27]],wind);
     M.v(Q,VP_SAMT,{h:.52,tx:schnell?(x,y)=>Math.sin(y*1.6-x*.4)*.2:(x,y)=>Math.sin((x-y*.42)*1.7)*.22});
-    if(!kneel){const E=schnell?[[23,21+f],[30,21.6-f],[34,22+f]]:[[20.6,24],[24.6+f,28.6],[28+f,31]];
+    if(!kneel){const E=bwMix([[20.6,24],[24.6+f,28.6],[28+f,31]],[[23,21+f],[30,21.6-f],[34,22+f]],wind);
       if(!schnell)for(let x=13;x<28;x++)M.p(x+f,31-(x&1),VP_SPITZE[x&1?5:3]);
-      M.v(schnell?[[12.6,20],[17.4,20.4],[23,20.6+f],[28,21.6-f],[25,23.4],[26.6,25.6],[21,25],[20,27.6],[16,24.6]]:[[12.6,20],[17,20.4],[20,23.6],[23.6+f,28.4],[20.6+f,27.4],[20+f,30.2],[17.4+f,27.6],[15.6+f,30],[13.6,26]],VP_SCHWARZ,{rand:1,h:.56,tx:(x,y)=>Math.sin((x-y*.4)*1.5)*.18});
+      M.v(bwMix([[12.6,20],[17,20.4],[20,23.6],[23.6+f,28.4],[20.6+f,27.4],[20+f,30.2],[17.4+f,27.6],[15.6+f,30],[13.6,26]],[[12.6,20],[17.4,20.4],[23,20.6+f],[28,21.6-f],[25,23.4],[26.6,25.6],[21,25],[20,27.6],[16,24.6]],wind),VP_SCHWARZ,{rand:1,h:.56,tx:(x,y)=>Math.sin((x-y*.4)*1.5)*.18});
       for(let i=1;i<E.length;i++)M.ln(...E[i-1],...E[i],i===1?VP_SCHWARZ[5]:z[4])}},
-  leib(M,{w,schnell,kneel},ar){const z=vpZier(ar),S=VP_SCHWARZ,s=schnell?1.4:0;
+  leib(M,{w,q:wind,kneel},ar){const z=vpZier(ar),S=VP_SCHWARZ,s=wind*1.4;
     // geteilte Schöße
     if(!kneel)M.v([[13,21.6],[17,21.6],[20+s,27],[18+s,27],[18+s,30],[15.6,28],[14.4,25.4]],S,{rand:1,h:.6,tx:(x,y)=>Math.sin((x-y*.3)*1.6)*.14});
     M.v([[8.8,21.6],[11,22.6],[9.6,26],[7.4,28],[7.2,25.6],[6,25],[7.4,22.8]],S,{rand:1,h:.66});M.ln(11,23,8,27.4,z[4]);if(!kneel)M.ln(14,24,16,28,z[4]);
@@ -149,7 +148,7 @@ const HELD_KAELA0=HELD.haar.kaela;
   try{return alt({...o,a:{t:'vampir',c:'#33263e',trim:o.a&&o.a.trim||'#e0a92c'},cape:'#1c0a16',legs:k==='kaela'?'#2a1c30':'#241a2c',boots:'#1c1020'},P,pose,fr,sw)}finally{HELD.haar[k]=a}}}
 {const alt=hdMake;hdMake=function(o){
   const P=alt(o);if(!o.vampX||o.mon||o.wolf||o.child)return P;
-  const[ux,uy]=P.ho||[0,0],L=[],M=heBlatt(L,ux,uy);vpFluegelpaar(M,o.pose||'idle',o.vampX.fl||0);M.leeren();P.unshift(...L);
+  const[ux,uy]=P.ho||[0,0],L=[],M=heBlatt(L,ux,uy);vpFluegelpaar(M,o.pose||'idle',o.vampX.fl||0,o.bw);M.leeren();P.unshift(...L);
   for(const p of P)if(p[4]==='IRI')p[4]='#ff2440';else if(p[4]==='EYE')p[4]='#4a0414';else if(p[4]==='#9ae8ee')p[4]='#ffb0bc';
   return P}}
 

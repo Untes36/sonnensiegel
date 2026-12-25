@@ -11,9 +11,13 @@ const WG_SCHWEIF={
 };
 // Fellfarben: m Grundton, l Längen, s helle Spitzen; Kaela behält die Töne ihres Haars
 const wgFarben=(o,f)=>o.pid==='kaela'?kaHaar(f):{o:heHaar(gbMix(f,'#2a1420',.2)),m:heHaar(f),l:heHaar(gbMix(f,'#fff0d0',.25)),s:heRamp(gbMix(f,'#fff6e4',.72),'#6a4a3a','#ffffff')};
-function wgSchweif(M,q,pose,wag){
-  const L=pose==='run'||pose==='strike'?WG_SCHWEIF.lauf:pose==='cast'||pose==='victory'||pose==='wind'?WG_SCHWEIF.hoch:pose==='hurt'||pose==='kneel'||pose==='ko'?WG_SCHWEIF.tief:WG_SCHWEIF.steh;
-  const n=L.length,p=L[n<3?wag%n:[0,1,2,1][wag%4]],z=p.length-1;
+// Schweif zwischen allen Haltungen; eine Welle läuft bis zur Spitze (bewegung.js)
+function wgSchweifWeich(bw){const S=WG_SCHWEIF,q=Math.max(0,Math.min(1,bw.z/2.2)),wl=Math.sin(bw.ph*Math.PI/6)*.5+.5,T=[[17,24,1],[19,26,2],[22,28,2],[25,29,2],[28,30,1.8],[30,30,1.4],[32,29,.8]];
+  let p=bwMix(bwMix(S.steh[0],S.steh[2],wl),bwMix(S.lauf[0],S.lauf[1],wl),q);p=bw.o>0?bwMix(p,bwMix(S.hoch[0],S.hoch[1],wl),bw.o):bwMix(p,T,-bw.o);
+  return p.map(([x,y,r],i)=>[x+Math.sin(bw.ph*Math.PI/6-i*.8)*i*.16+bw.w*i*.12,y,r])}
+function wgSchweif(M,q,pose,wag,bw){
+  const L=bw?0:pose==='run'||pose==='strike'?WG_SCHWEIF.lauf:pose==='cast'||pose==='victory'||pose==='wind'?WG_SCHWEIF.hoch:pose==='hurt'||pose==='kneel'||pose==='ko'?WG_SCHWEIF.tief:WG_SCHWEIF.steh;
+  const n=L.length,p=bw?wgSchweifWeich(bw):L[n<3?wag%n:[0,1,2,1][wag%4]],z=p.length-1;
   // hinten dunkler als das Haar, damit sich die Rute davon abhebt; erst die Spitze wird hell
   const du=q.o.map(c=>gbMix(c,'#3a1020',.22));
   M.s(p.map(([x,y,r],i)=>[x,y,i===z?.7:r]),du,{rand:1,h:.54});
@@ -37,8 +41,8 @@ const WG_KRALLE={ // je Kralle: Pixel [dx, dy] ab der Handmitte, von der Wurzel 
   vor:[[[-2,-1],[-3,-2],[-4,-2],[-5,-2],[-6,-1]],[[-2,0],[-3,0],[-4,0],[-5,0],[-6,0],[-7,1]],[[-2,1],[-3,2],[-4,2],[-5,2],[-6,3]]],
   hoch:[[[-2,-1],[-2,-2],[-2,-3],[-3,-4]],[[0,-2],[0,-3],[-1,-4],[-1,-5]],[[2,-1],[2,-2],[2,-3],[1,-4]]]
 };
-function wgKlauen(A,M,q,pose,fr){
-  const H=(POSE[pose]||{}).h,[x,y]=H||[3.4,19.4],sx=12.4,sy=16.4;
+function wgKlauen(A,M,q,pose,fr,bw){
+  const H=bw?bw.h:(POSE[pose]||{}).h,[x,y]=H||[3.4,19.4],sx=12.4,sy=16.4;
   const art=pose==='strike'?'vor':['cast','victory','guard','wind'].includes(pose)?'hoch':'tief';
   // Fell vom Ellbogen bis zur Pranke, mit abstehenden Büscheln
   const ex=H?(sx+x)/2+(y<sy-3?1.2:.4):8.8,ey=H?(sy+y)/2+(y<sy-3?1.4:1.2):19.8,d=Math.hypot(x-ex,y-ey)||1,u=(x-ex)/d,v=(y-ey)/d,s=u<0?-1:1;
@@ -48,9 +52,9 @@ function wgKlauen(A,M,q,pose,fr){
   const X=Math.round(x),Y=Math.round(y);for(const k of WG_KRALLE[art])k.forEach(([a,b],i)=>A(X+a,Y+b,1,1,i===0?'#b8a888':i<k.length-1?'#efe6d2':'#ffffff',2));
   // Hinterläufe: Fell am Schienbein, breite Pfoten mit drei kleinen Krallen
   if(pose==='kneel'||pose==='ko')return;
-  (LEGS[pose==='run'?'run'+fr:pose==='hurt'?'wind':pose]||LEGS.idle).forEach((L,i)=>{const F=i?q.m:q.o,a=L[4];
-    M.s([[L[2]+1.6,25.6,1.7],[a+2.6,28.6,1.5]],F,{rand:1,h:i?.6:.42});M.s([[a+3.6,26.4,1],[a+5,28.6,.5]],i?q.l:q.m,{h:.5});M.k(a+1.4,30.2,2.9,1.7,F,{rand:1,h:i?.64:.46});if(i)M.p(a,29,q.s[3],2,1);M.leeren();
-    for(let j=0;j<3;j++)A(a-1+j*2,31,1,1,i?'#efe6d2':'#b8a888',2)});
+  (bw?bw.lg:LEGS[pose==='run'?'run'+fr:pose==='hurt'?'wind':pose]||LEGS.idle).forEach((L,i)=>{const hb=L[5]||0;const F=i?q.m:q.o,a=L[4];
+    M.s([[L[2]+1.6,25.6-hb*.5,1.7],[a+2.6,28.6-hb,1.5]],F,{rand:1,h:i?.6:.42});M.s([[a+3.6,26.4-hb,1],[a+5,28.6-hb,.5]],i?q.l:q.m,{h:.5});M.k(a+1.4,30.2-hb,2.9,1.7,F,{rand:1,h:i?.64:.46});if(i)M.p(a,29-hb,q.s[3],2,1);M.leeren();
+    for(let j=0;j<3;j++)A(Math.round(a)-1+j*2,31-Math.round(hb),1,1,i?'#efe6d2':'#b8a888',2)});
 }
 // Im Kampf: kein Schwert, dafür Klauen; der Schweif wedelt
 {const alt=lookOf;lookOf=function(m){const l=alt(m);if(!l.wolfX||!m||m.id!=='kael')return l;
