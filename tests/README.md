@@ -174,3 +174,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Kampfhinweise
 
 `node kampfhilfe-test.mjs` (etwa 30 Sekunden) prüft die Hinweise für Neulinge: jeder zur rechten Zeit und nur einmal, abschaltbar, still bei alten Spielständen, im Neuen Spiel+ und im Auto-Kampf.
+
+## Elemente
+
+`node elemente-test.mjs` (etwa 45 Sekunden) prüft Schwächen und Schutz bei Gegnern und Helden, die Wurfgegenstände und die Anzeige in Kampf, Status und Monsterbuch, auf Deutsch (PC) und Englisch (Handy) mit einem alten Spielstand. Ein neuer Gegner oder Held ohne Zeile in js/elemente.js wird gemeldet.

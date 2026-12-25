@@ -172,9 +172,9 @@ Object.assign(LK,{
   rwbleich:{mon:'werwolfelite',dog:1,art:'bleich',body:'#b4c4d4',dark:'#5a6a84',alt:1},
   rwkette:{mon:'werwolfelite',dog:1,art:'kette',body:'#3a3a48',dark:'#14141c'}});
 Object.assign(EN,{
-  rwblut:{boss:1,real:1,lvS:1,noEsc:1,n:'Blutklaue',tn:'Blutklaue',look:'rwblut',hp:1950,atk:37,def:13,mag:14,spd:18,xp:620,g:260,wk:'feuer',lines:['*Rote Augen, die nicht blinzeln*','*Sie leckt sich die Krallen*','*Ein Knurren, das nur Kael meint*']},
-  rwbleich:{boss:1,real:1,lvS:1,noEsc:1,n:'Bleichfell',tn:'Bleichfell',look:'rwbleich',hp:2100,atk:36,def:14,mag:38,spd:15,xp:620,g:260,wk:'feuer',rs:'eis',lines:['*Es macht kein Geräusch im Laub*','*Kalter Atem in Kaels Nacken*','*Es heult, und der Wald wird still*']},
-  rwkette:{boss:1,real:1,lvS:1,noEsc:1,n:'Kettenbrecher',tn:'Kettenbrecher',look:'rwkette',hp:2150,atk:37,def:17,mag:10,spd:11,xp:660,g:300,wk:'feuer',lines:['*Eine zerrissene Kette schleift über den Boden*','*Er schlägt nach der Sonne auf Kaels Brust*','*Eisen klirrt bei jedem Schritt*']}});
+  rwblut:{boss:1,real:1,lvS:1,noEsc:1,n:'Blutklaue',tn:'Blutklaue',look:'rwblut',hp:1950,atk:37,def:13,mag:14,spd:18,xp:620,g:260,lines:['*Rote Augen, die nicht blinzeln*','*Sie leckt sich die Krallen*','*Ein Knurren, das nur Kael meint*']},
+  rwbleich:{boss:1,real:1,lvS:1,noEsc:1,n:'Bleichfell',tn:'Bleichfell',look:'rwbleich',hp:2100,atk:36,def:14,mag:38,spd:15,xp:620,g:260,lines:['*Es macht kein Geräusch im Laub*','*Kalter Atem in Kaels Nacken*','*Es heult, und der Wald wird still*']},
+  rwkette:{boss:1,real:1,lvS:1,noEsc:1,n:'Kettenbrecher',tn:'Kettenbrecher',look:'rwkette',hp:2150,atk:37,def:17,mag:10,spd:11,xp:660,g:300,lines:['*Eine zerrissene Kette schleift über den Boden*','*Er schlägt nach der Sonne auf Kaels Brust*','*Eisen klirrt bei jedem Schritt*']}});
 Object.assign(LORE,{
   rwblut:['Die schnellsten Jäger des Rudels. Sie töten aus reiner Mordlust.','Blutklauen jagen nur einen. Den, der ihren Ältesten getötet hat.'],
   rwbleich:['Ein weißer Werwolf. Wer ihn hört, ist schon verloren.','Bleichfelle tragen die Totenwache des Rudels. Sie trauern so lange, bis sie jemanden finden, der schuld ist.'],

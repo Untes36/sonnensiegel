@@ -52,12 +52,12 @@ for(const k of['goldaehre','brotbeutel','aschering'])RZ_NO.add(k);
 
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
-  hungerschatten:{n:'Hungerschatten',tn:'Tagelöhner',look:'taglohn',hp:112,atk:20,def:9,mag:6,spd:8,xp:62,g:0,wk:'licht',lines:['Brot...','Weg von der Gasse!','Wir haben nichts mehr!']},
-  fackelgeist:{n:'Fackelteufel',tn:'Wäscherin',look:'waeschfrau',hp:92,atk:15,def:7,mag:19,spd:10,xp:62,g:0,wk:'licht',lines:['Bleibt weg von den Häusern!','Licht. Wir brauchen nur Licht.','Kommt nicht näher!']},
+  hungerschatten:{n:'Hungerschatten',tn:'Tagelöhner',look:'taglohn',hp:112,atk:20,def:9,mag:6,spd:8,xp:62,g:0,lines:['Brot...','Weg von der Gasse!','Wir haben nichts mehr!']},
+  fackelgeist:{n:'Fackelteufel',tn:'Wäscherin',look:'waeschfrau',hp:92,atk:15,def:7,mag:19,spd:10,xp:62,g:0,lines:['Bleibt weg von den Häusern!','Licht. Wir brauchen nur Licht.','Kommt nicht näher!']},
   kellerratte:{real:1,n:'Kornratte',tn:'Kornratte',look:'ratte',hp:66,atk:19,def:6,mag:0,spd:13,xp:46,g:8,lines:['*fiept*','*knirscht mit den Zähnen*']},
-  rattenkoenig:{boss:1,real:1,n:'Rattenkönig',tn:'Rattenkönig',look:'rattenkoenig',hp:640,atk:23,def:11,mag:10,spd:8,xp:300,g:220,wk:'feuer',lines:['Meins. Alles meins.','*schmatzt*','Mehr!']},
-  schattenpaar:{boss:1,n:'Schatten mit zwei Köpfen',tn:'Wendel und Grit',look:'schattenpaar',hp:690,atk:24,def:12,mag:20,spd:10,xp:320,g:0,wk:'licht',lines:['Lauf! Ich halte ihn auf!','Nicht ohne dich!','Du hast doch geholfen!']},
-  hungerkoenigin:{boss:1,n:'Hungerkönigin',tn:'Dorte',look:'hungerkoenigin',hp:870,atk:25,def:13,mag:24,spd:10,xp:420,g:0,wk:'licht',lines:['Es ist genug für alle da!','Kael. Hör doch auf.','Sie haben nur Hunger!']},
+  rattenkoenig:{boss:1,real:1,n:'Rattenkönig',tn:'Rattenkönig',look:'rattenkoenig',hp:640,atk:23,def:11,mag:10,spd:8,xp:300,g:220,lines:['Meins. Alles meins.','*schmatzt*','Mehr!']},
+  schattenpaar:{boss:1,n:'Schatten mit zwei Köpfen',tn:'Wendel und Grit',look:'schattenpaar',hp:690,atk:24,def:12,mag:20,spd:10,xp:320,g:0,lines:['Lauf! Ich halte ihn auf!','Nicht ohne dich!','Du hast doch geholfen!']},
+  hungerkoenigin:{boss:1,n:'Hungerkönigin',tn:'Dorte',look:'hungerkoenigin',hp:870,atk:25,def:13,mag:24,spd:10,xp:420,g:0,lines:['Es ist genug für alle da!','Kael. Hör doch auf.','Sie haben nur Hunger!']},
   torhauptmann:{fac:'orden',boss:1,human:1,n:'Hauptmann Gernot',tn:'Hauptmann Gernot',look:'torhauptmann',hp:850,atk:27,def:14,mag:6,spd:9,xp:420,g:150,lines:['Das Tor bleibt zu!','Befehl ist Befehl.','Schließt die Reihe!']}
 });
 MAPS.kornkeller.enc=[['kellerratte','kellerratte'],['kellerratte','kellerratte','kellerratte'],['flatter','kellerratte']];

@@ -67,7 +67,7 @@ async function lauf(lang, name, geraet) {
   await bild('3-not'); await zu();
   await ev('B.pa[2].hp=B.pa[2].st.mhp;B.pa[0].lb=100;updPanel();0'); await runde();
   soll(await da_() === T.ultimate, `${da}: voller Balken erklärt die Ultimate`); await bild('4-ultimate'); await zu();
-  await ev("B.pa[0].lb=0;B.en[0].d={...B.en[0].d,wk:'eis'};bes(B.en[0].id).wk=1;0"); await runde();
+  await ev("B.pa[0].lb=0;B.en[0].d={...B.en[0].d,wk:['eis']};bes(B.en[0].id).wk=1;0"); await runde();
   soll(await da_() === T.schwaeche, `${da}: gefundene Schwäche wird erklärt`); await bild('5-schwaeche'); await zu();
   await ev("B.pa[1].buf={atk:9};B.pa[0].sts={gift:1};0"); await runde();
   soll(await da_() === T.wirkung, `${da}: Symbole werden erklärt`); await bild('6-wirkung'); await zu();

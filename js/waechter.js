@@ -22,13 +22,13 @@ const waHirsch=()=>kgSt('kghirsch')===2||kgSt('kghirsch')===4;
 /* ---------- Gegner ---------- */
 EN.urdrache.look='vharn';EN.sturmkoenigin.look='aelis';
 Object.assign(EN,{
-  wvesper:{boss:1,real:1,lvS:1,n:'Der Nachtfalter',tn:'Vesper',look:'vesper',hp:1020,atk:26,def:12,mag:28,spd:15,xp:105,g:0,wk:'licht',lines:['*Hunderte Gesichter flüstern durcheinander*','*Seine Flügel machen kein Geräusch*','*Ein Gesicht auf dem Flügel öffnet den Mund*']},
-  wilvar:{boss:1,real:1,lvS:1,n:'Der Sonnenlöwe',tn:'Ilvar',look:'ilvarkette',hp:1000,atk:29,def:14,mag:24,spd:12,xp:100,g:0,wk:'eis',rs:'licht',lines:['*Etwas klirrt an seinem Hals*','*Die Mähne lodert auf*','*Er sieht zum Fenster, nicht zu Kael*']},
-  wlinnar:{boss:1,real:1,lvS:1,n:'Der Lindenbär',tn:'Linnar',look:'linnar',hp:1280,atk:30,def:14,mag:20,spd:8,xp:110,g:0,wk:'feuer',lines:['*Lindenblüten rieseln aus seinem Fell*','*Ein Brummen, das man in den Füßen spürt*','*Wurzeln knacken unter seinen Tatzen*']},
-  wmarun:{boss:1,real:1,lvS:1,n:'Die Flut',tn:'Marun',look:'marun',hp:1200,atk:28,def:13,mag:29,spd:12,xp:110,g:0,wk:'feuer',rs:'eis',lines:['*Das Wasser steigt bis zu den Knien*','*Sie schiebt sich zwischen Kael und das Meer*','*Ein tiefer Ton, wie in einer Muschel*']},
-  wodrun:{boss:1,real:1,lvS:1,n:'Die Bergschildkröte',tn:'Odrun',look:'odrun',hp:1650,atk:30,def:21,mag:20,spd:4,xp:130,g:0,wk:'eis',rs:'feuer',lines:['Noch. Nicht. Genug.','Ich trage. Mehr als dich.','Zeig. Es. Mir.']},
-  wysmera:{boss:1,real:1,lvS:1,n:'Der Phönix',tn:'Ysmera',look:'ysmera',hp:1000,atk:28,def:13,mag:32,spd:15,xp:150,g:0,wk:'eis',rs:'feuer',lines:['Diesen Hieb kenne ich noch.','Beim letzten Mal hast du hier gezögert.','Du wirst besser. Jedes Mal ein wenig.']},
-  wrhovan:{boss:1,real:1,lvS:1,n:'Der alte Werwolf',tn:'Der alte Werwolf',look:'rhovan',hp:1280,atk:31,def:13,mag:18,spd:15,xp:130,g:0,wk:'feuer',lines:['Zeig mir, warum einer bei dir bleibt.','Bei Tag mit dem Speer. Bei Nacht mit den Zähnen.','Der Kleine sieht zu. Also streng dich an.']}
+  wvesper:{boss:1,real:1,lvS:1,n:'Der Nachtfalter',tn:'Vesper',look:'vesper',hp:1020,atk:26,def:12,mag:28,spd:15,xp:105,g:0,lines:['*Hunderte Gesichter flüstern durcheinander*','*Seine Flügel machen kein Geräusch*','*Ein Gesicht auf dem Flügel öffnet den Mund*']},
+  wilvar:{boss:1,real:1,lvS:1,n:'Der Sonnenlöwe',tn:'Ilvar',look:'ilvarkette',hp:1000,atk:29,def:14,mag:24,spd:12,xp:100,g:0,lines:['*Etwas klirrt an seinem Hals*','*Die Mähne lodert auf*','*Er sieht zum Fenster, nicht zu Kael*']},
+  wlinnar:{boss:1,real:1,lvS:1,n:'Der Lindenbär',tn:'Linnar',look:'linnar',hp:1280,atk:30,def:14,mag:20,spd:8,xp:110,g:0,lines:['*Lindenblüten rieseln aus seinem Fell*','*Ein Brummen, das man in den Füßen spürt*','*Wurzeln knacken unter seinen Tatzen*']},
+  wmarun:{boss:1,real:1,lvS:1,n:'Die Flut',tn:'Marun',look:'marun',hp:1200,atk:28,def:13,mag:29,spd:12,xp:110,g:0,lines:['*Das Wasser steigt bis zu den Knien*','*Sie schiebt sich zwischen Kael und das Meer*','*Ein tiefer Ton, wie in einer Muschel*']},
+  wodrun:{boss:1,real:1,lvS:1,n:'Die Bergschildkröte',tn:'Odrun',look:'odrun',hp:1650,atk:30,def:21,mag:20,spd:4,xp:130,g:0,lines:['Noch. Nicht. Genug.','Ich trage. Mehr als dich.','Zeig. Es. Mir.']},
+  wysmera:{boss:1,real:1,lvS:1,n:'Der Phönix',tn:'Ysmera',look:'ysmera',hp:1000,atk:28,def:13,mag:32,spd:15,xp:150,g:0,lines:['Diesen Hieb kenne ich noch.','Beim letzten Mal hast du hier gezögert.','Du wirst besser. Jedes Mal ein wenig.']},
+  wrhovan:{boss:1,real:1,lvS:1,n:'Der alte Werwolf',tn:'Der alte Werwolf',look:'rhovan',hp:1280,atk:31,def:13,mag:18,spd:15,xp:130,g:0,lines:['Zeig mir, warum einer bei dir bleibt.','Bei Tag mit dem Speer. Bei Nacht mit den Zähnen.','Der Kleine sieht zu. Also streng dich an.']}
 });
 const WA_FEIND={vesper:'wvesper',ilvar:'wilvar',linnar:'wlinnar',marun:'wmarun',odrun:'wodrun',ysmera:'wysmera',rhovan:'wrhovan',vharn:'urdrache',aelis:'sturmkoenigin'};
 // David, 24.12.2026: Die Wächter waren als Gegner zu stark, LP und Angriff (auch Magie) sind halbiert. Gerufen kämpfen sie unverändert, siehe waWerte.

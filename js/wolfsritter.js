@@ -88,7 +88,7 @@ monMake=function(o,P,pose,fr,sw){
 Object.assign(EN,{
   wolfsritter:{human:1,lvS:1,n:'Wolfsritter',tn:'Wolfsritter',look:'wolfsritter',hp:300,atk:25,def:12,mag:8,spd:11,xp:90,g:60,lines:['Im Namen des Sonnenkönigs!','Lauf ruhig. Mein Wolf mag es, wenn sie laufen.','Ein Ritter, ein Wolf. Ein Leben lang.']},
   wolfsritterin:{human:1,lvS:1,n:'Wolfsritterin',tn:'Wolfsritterin',look:'wolfsritterin',hp:270,atk:23,def:10,mag:10,spd:14,xp:90,g:60,lines:['Für Severus!','Mein Wolf hat deine Spur seit Tagen.','Steh still, dann geht es schneller.']},
-  kriegswolf:{real:1,lvS:1,n:'Kriegswolf',tn:'Kriegswolf',look:'kriegswolf',hp:210,atk:23,def:9,mag:4,spd:16,xp:60,g:10,wk:'feuer',lines:['*Ein tiefes, geduldiges Knurren*','*Stahl klirrt bei jedem Schritt*','*Er sieht zu seinem Ritter, dann zu dir*']},
+  kriegswolf:{real:1,lvS:1,n:'Kriegswolf',tn:'Kriegswolf',look:'kriegswolf',hp:210,atk:23,def:9,mag:4,spd:16,xp:60,g:10,lines:['*Ein tiefes, geduldiges Knurren*','*Stahl klirrt bei jedem Schritt*','*Er sieht zu seinem Ritter, dann zu dir*']},
   wulfhart:{boss:1,big:1,sz:2.4,human:1,lvS:1,n:'Marschall Wulfhart',tn:'Marschall Wulfhart',look:'wulfhart',hp:1250,atk:31,def:14,mag:12,spd:13,xp:900,g:400,lines:['Ich habe dich auf Magnus\' Knien sitzen sehen. Steh auf, Kind.','Grau! Halt sie fest!','Ich jage seit vierzig Jahren. Du bist nicht die schwerste Beute.']}
 });
 BOSS_LV.wulfhart=19;

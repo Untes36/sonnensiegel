@@ -264,6 +264,8 @@ function fxEmbers(ms=1200){
 }
 function fx(x,y,txt,col,big){txt=tr(String(txt));const f={x,y,txt,col,t:T0(),big,px:zZahl(txt)?big?18:13:12};zPlatz(f);B.fx.push(f)}
 function knock(t,dist){anim(80,k=>t.kx=dist*k,EASE.o).then(()=>anim(220,k=>t.kx=dist*(1-k)))}
+// Schwächen und Widerstände (Tabellen: elemente.js). d.wk und d.rs sind Listen; b.el merkt sich, welche Elemente der Spieler schon ausprobiert hat
+const elIn=(l,el)=>!!(el&&l&&l.includes(el)),elKennt=(b,d,art)=>(d[art]||[]).filter(e=>b[art]||b.el&&b.el[e]);
 function hurt(t,dmg,isEnemy,o={}){
   if(!B)return;
   // Treuer Schutz: Nox fängt die Hälfte des Schadens ab
@@ -272,11 +274,11 @@ function hurt(t,dmg,isEnemy,o={}){
   if(!isEnemy&&dmg>0&&!o.poison)t.hitT=B.tid;
   if(dmg===0&&!o.poison){const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*4:12),'Daneben','#c0c0d0');return}
   let tag=null;const lp0=t.hp;
-  if(isEnemy&&o.el){const b=bes(t.id);if(t.d.wk===o.el){dmg=Math.round(dmg*1.6);b.wk=1;tag=['Schwäche!',ELC[o.el]]}else if(t.d.rs===o.el){dmg=Math.max(1,Math.round(dmg*.5));b.rs=1;tag=['Widerstand','#b0b0c0']}}
+  if(isEnemy&&o.el){const b=bes(t.id),w=elIn(t.d.wk,o.el);if(w||elIn(t.d.rs,o.el))(b.el=b.el||{})[o.el]=1;if(w){dmg=Math.round(dmg*1.6);tag=['Schwäche!',ELC[o.el]]}else if(elIn(t.d.rs,o.el)){dmg=Math.max(1,Math.round(dmg*.5));tag=['Widerstand','#b0b0c0']}}
   if(t.sts&&t.sts.schlaf&&!o.poison){delete t.sts.schlaf;if(!Object.keys(t.sts).length)delete t.sts}
   if(!isEnemy&&dmg>0)t.lb=Math.min(100,(t.lb||0)+Math.max(4,dmg/(t.st?t.st.mhp:stats(t).mhp)*120));
   if(tag){const[x,y]=isEnemy?eC(t):pC(t);setTimeout(()=>B&&fx(x,y-t.s*12-4,tag[0],tag[1]),120)}
-  t.hp=Math.max(0,t.hp-dmg);if(!isEnemy&&t.hp<=0&&t.buf&&t.buf.engel)engelRettet(t);if(isEnemy&&!o.poison)planTreffer(t,lp0-t.hp,o.el&&t.d.wk===o.el);t.flash=T0()+170;t.hurtT=T0()+340;t.jit=T0()+260;sfx('hit');
+  t.hp=Math.max(0,t.hp-dmg);if(!isEnemy&&t.hp<=0&&t.buf&&t.buf.engel)engelRettet(t);if(isEnemy&&!o.poison)planTreffer(t,lp0-t.hp,elIn(t.d.wk,o.el));t.flash=T0()+170;t.hurtT=T0()+340;t.jit=T0()+260;sfx('hit');
   if(o.crit){shake(5,280);B.flashAll=T0()+90}
   if(isEnemy){
     const[x,y]=eC(t);fx(x,y-t.s*4,dmg,o.crit?'#ffe07a':'#ffffff',o.crit);knock(t,-(o.heavy?14:8));fxStar(x+t.s*3,y-t.s*2,o.crit||o.heavy);
@@ -336,7 +338,7 @@ function magi(u,t,mult){let d=u.st.mag*mult*rnd(.9,1.1)-t.st.def*.25;if(t.guard)
 const aliveEn=()=>B.en.filter(e=>e.hp>0),alivePa=()=>B.pa.filter(m=>m.hp>0);
 async function pickEnemy(){
   const al=aliveEn();
-  const tip=e=>{const b=bes(e.id),t=[e.d.wk&&b.wk?'Schwäche: '+ELN[e.d.wk]:'',e.d.rs&&b.rs?'Widerstand: '+ELN[e.d.rs]:'',e.an?`${e.hp}/${e.mhp} LP`:''].filter(Boolean).join(' · ');const w=wkText(e);if(t||w){note(t?eName(e)+' – '+t:eName(e));if(w)B.msgEl.textContent+=(t?' · ':' – ')+w}else quiet()};
+  const tip=e=>{const b=bes(e.id),sw=elKennt(b,e.d,'wk'),rs=elKennt(b,e.d,'rs'),t=[sw.length?tr('Schwäche:')+' '+elText(sw):'',rs.length?tr('Widerstand:')+' '+elText(rs):'',e.an?`${e.hp}/${e.mhp} ${tr('LP')}`:''].filter(Boolean).join(' · ');const w=wkText(e);if(t||w){note(t?gT(eName(e))+' – '+t:eName(e));if(w)B.msgEl.textContent+=(t?' · ':' – ')+w}else quiet()};
   tip(al[0]);
   const r=await menu(al.map(e=>({l:eName(e)+(e.suf||'')})),{cls:'tgt',move:i=>{B.hl=al[i];tip(al[i])}});quiet();
   B.hl=null;return r<0?null:al[r];
@@ -500,7 +502,7 @@ async function doCmd(u,c){
     if(IT[k].en){t=retarget(t);if(!t)return;S.items[k]--;note(`${u.n} wirft ${IT[k].n}.`);
       u.pose='wind';await anim(140,k2=>u.rot=.1*k2);u.pose='strike';const el=IT[k].el;
       await fxOrb(pC(u),eC(t),ELC[el],380,4);await anim(140,k2=>u.rot=.1*(1-k2));u.pose=null;
-      const[x,y]=eC(t);burst(x,y,26,el==='feuer'?['#ff8a40','#ffd060','#ff4020']:['#8ad8ff','#ffffff','#4a9ad8'],{vmax:140});fxImpact(x,y,ELC[el],true);
+      const[x,y]=eC(t);burst(x,y,26,{feuer:['#ff8a40','#ffd060','#ff4020'],eis:['#8ad8ff','#ffffff','#4a9ad8'],blitz:['#c8b0ff','#ffffff','#ffe07a'],natur:['#a8e07a','#4a8a3a','#5a3a20'],dunkel:['#b088f0','#4a2a6a','#1a0e30']}[el]||[ELC[el],'#ffffff'],{vmax:140});fxImpact(x,y,ELC[el],true);
       hurt(t,40+S.chap*12,1,{el});await sleep(400);quiet();await afterHit(t);B.stepI=-1;return}
     if(k!=='feder'&&t.hp<=0){await bmsg(`${t.n} kann nicht mehr reagieren.`,700);return}
     S.items[k]--;const s=stats(t);
@@ -522,9 +524,9 @@ async function doCmd(u,c){
     u.mp-=sk.mp;updPanel();B.dimT=1;
     note(`${u.n}: ${sk.n}!`);
     if(k==='analyse'){const t=retarget(c.t);if(t){await castP(u,'#9af0ff');const[x,y]=eC(t);fxRing(x,y,'#9af0ff');burst(x,y,14,['#9af0ff','#ffffff'],{vmax:50,g:-20});
-      t.an=1;const b=bes(t.id);b.an=1;if(t.d.wk)b.wk=1;if(t.d.rs)b.rs=1;sfx('heal');await sleep(300);await uncastP(u);quiet();
+      t.an=1;const b=bes(t.id);b.an=1;b.wk=b.rs=1;sfx('heal');await sleep(300);await uncastP(u);quiet();
       await bmsg(`${eName(t)}: ${t.hp}/${t.mhp} LP`,1100);
-      await bmsg(`Schwäche: ${t.d.wk?ELN[t.d.wk]:'keine'} · Widerstand: ${t.d.rs?ELN[t.d.rs]:'keine'}`,1700)}}
+      await bmsg(`Schwäche: ${elText(t.d.wk)} · Widerstand: ${elText(t.d.rs)}`,1700)}}
     if(k==='licht'){const t=retarget(c.t);if(t){const{d}=phys(u,t,1.7);await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#ffd050',true);fxPillar(x,eF(t)[1]-8,'#ffe07a',14);fxArc(x,y,'#ffd050',true);zoom(x,y,.16,460);B.flashAll=T0()+120;hurt(t,d,1,{heavy:1,el:'licht'})},{hold:300});quiet();await afterHit(t)}}
     if(k==='sturm'){const t=retarget(c.t);if(t){const{d,c:cr}=phys(u,t,1.9);
       await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#cfe8ff',true);setTimeout(()=>B&&fxSlash(x,y-6,'#ffffff',true),90);fxArc(x,y,'#cfe8ff',true);zoom(x,y,.14,400);shake(5,260);hurt(t,d,1,{heavy:1,crit:cr})},{jump:1});
@@ -620,7 +622,7 @@ async function doCmd(u,c){
       updPanel();await sleep(650);await uncastP(u);quiet()}
     if(k==='schulter'){const t=retarget(c.t);if(t){const kael=B.pa.find(x=>x.id==='kael'&&x.hp>0);
       await meleeP(u,t,async()=>{const[x,y]=eC(t);fxImpact(x,y,'#ffd080',true);shake(5,260);hurt(t,phys(u,t,1.7).d,1,{heavy:1});
-        if(kael&&t.hp>0){await sleep(160);kael.pose='strike';const kc=KUNST_FARBE[kunstVon(kael)]||'#ffe07a';fxSlash(x,y-4,kc,true);fxArc(x,y,kc,true);zoom(x,y,.15,420);hurt(t,phys(kael,t,1.6).d,1,{heavy:1,el:kunstVon(kael)?undefined:'licht'});await sleep(200);kael.pose=null}},{jump:1});
+        if(kael&&t.hp>0){await sleep(160);kael.pose='strike';const kc=KUNST_FARBE[kunstVon(kael)]||'#ffe07a';fxSlash(x,y-4,kc,true);fxArc(x,y,kc,true);zoom(x,y,.15,420);hurt(t,phys(kael,t,1.6).d,1,{heavy:1,el:{kreis:'natur',daemmerung:'dunkel'}[kunstVon(kael)]||'licht'});await sleep(200);kael.pose=null}},{jump:1});
       quiet();await afterHit(t)}}
     if(k==='schwur'){const t=retarget(c.t);if(t){
       await meleeP(u,t,async()=>{const[x,y]=eC(t);for(let i=0;i<3;i++){if(t.hp<=0)break;fxSlash(x,y-6+i*6,i===2?'#ffffff':'#cfe8ff',true);if(i===2){zoom(x,y,.14,380);shake(5,240)}hurt(t,phys(u,t,.8+i*.25).d,1,{heavy:i===2});await sleep(170)}});

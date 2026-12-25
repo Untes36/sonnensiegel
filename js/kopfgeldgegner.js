@@ -178,12 +178,12 @@ ORT_BILD.kgkorb=function(R,x,y,e){// drei Kupfer auf einem Stein, eine Decke, ei
 
 /* ---------- Werte ---------- */
 Object.assign(EN,{
-  kgkeiler:{boss:1,real:1,lvS:1,n:'Borstenkönig',tn:'Borstenkönig',look:'kgkeiler',hp:820,atk:26,def:14,mag:6,spd:9,xp:65,g:0,wk:'feuer',lines:['*schnaubt*','*scharrt mit den Hufen*','*Ein Wagenrad knarrt*']},
-  kgfaehr:{boss:1,human:1,lvS:1,n:'Der Fährmann',tn:'Ruppert',look:'kgfaehr',hp:950,atk:27,def:11,mag:18,spd:12,xp:68,g:0,wk:'licht',lines:['Steigt ruhig ein, es ist nicht tief.','Schöne Stiefel habt Ihr da.','Bisher hat sich keiner beschwert.']},
-  kgghul:{boss:1,lvS:1,n:'Knochensammler',tn:'Lambert',look:'kgghul',hp:980,atk:28,def:13,mag:18,spd:9,xp:72,g:0,wk:'licht',lines:['Nicht auf die Reihe treten!','Der hier war noch nicht dran.','Leise! Sie liegen doch gerade erst.']},
-  kgwurm:{boss:1,lvS:1,n:'Lindwurm vom Pass',tn:'Adele',look:'kgwurm',hp:1080,atk:26,def:13,mag:23,spd:9,xp:76,g:0,wk:'feuer',rs:'eis',lines:['Festhalten! Alle festhalten!','Nicht stehen bleiben!','Wer ist der Letzte? Durchzählen!']},
-  kgsack:{boss:1,lvS:1,n:'Der Sackmann',tn:'Eckhart',look:'kgsack',hp:1000,atk:30,def:12,mag:20,spd:12,xp:79,g:0,wk:'licht',lines:['Leise. Sie schläft.','Den Sack bekommt Ihr nicht!','Nur noch bis zum Waldrand!']},
-  kghirsch:{boss:1,real:1,lvS:1,n:'Der Weiße Hirsch',tn:'Der Weiße Hirsch',look:'kghirsch',hp:1060,atk:26,def:13,mag:29,spd:14,xp:83,g:0,wk:'eis',rs:'licht',lines:['*Moos rieselt aus dem Geweih*','*Ein Atemzug, warm wie Sommer*','*Die kleinen Lichter flackern*']},
+  kgkeiler:{boss:1,real:1,lvS:1,n:'Borstenkönig',tn:'Borstenkönig',look:'kgkeiler',hp:820,atk:26,def:14,mag:6,spd:9,xp:65,g:0,lines:['*schnaubt*','*scharrt mit den Hufen*','*Ein Wagenrad knarrt*']},
+  kgfaehr:{boss:1,human:1,lvS:1,n:'Der Fährmann',tn:'Ruppert',look:'kgfaehr',hp:950,atk:27,def:11,mag:18,spd:12,xp:68,g:0,lines:['Steigt ruhig ein, es ist nicht tief.','Schöne Stiefel habt Ihr da.','Bisher hat sich keiner beschwert.']},
+  kgghul:{boss:1,lvS:1,n:'Knochensammler',tn:'Lambert',look:'kgghul',hp:980,atk:28,def:13,mag:18,spd:9,xp:72,g:0,lines:['Nicht auf die Reihe treten!','Der hier war noch nicht dran.','Leise! Sie liegen doch gerade erst.']},
+  kgwurm:{boss:1,lvS:1,n:'Lindwurm vom Pass',tn:'Adele',look:'kgwurm',hp:1080,atk:26,def:13,mag:23,spd:9,xp:76,g:0,lines:['Festhalten! Alle festhalten!','Nicht stehen bleiben!','Wer ist der Letzte? Durchzählen!']},
+  kgsack:{boss:1,lvS:1,n:'Der Sackmann',tn:'Eckhart',look:'kgsack',hp:1000,atk:30,def:12,mag:20,spd:12,xp:79,g:0,lines:['Leise. Sie schläft.','Den Sack bekommt Ihr nicht!','Nur noch bis zum Waldrand!']},
+  kghirsch:{boss:1,real:1,lvS:1,n:'Der Weiße Hirsch',tn:'Der Weiße Hirsch',look:'kghirsch',hp:1060,atk:26,def:13,mag:29,spd:14,xp:83,g:0,lines:['*Moos rieselt aus dem Geweih*','*Ein Atemzug, warm wie Sommer*','*Die kleinen Lichter flackern*']},
   kgjaegerin:{boss:1,lvS:1,n:'Schattenschützin',tn:'Swantje',look:'kgswantje',hp:1020,atk:31,def:12,mag:12,spd:16,xp:83,g:0,lines:['Du bist es wirklich.','Sie haben gesagt, du lächelst dabei.','Drei Kupfer. Mehr hatten sie nicht.']}
 });
 Object.assign(LORE,{
