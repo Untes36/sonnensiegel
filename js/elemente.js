@@ -68,7 +68,7 @@ const EL_TECHNIK={
   feuer:'kesselschwur',licht:'scherbentanz'
 };
 for(const el in EL_TECHNIK)for(const k of elListe(EL_TECHNIK[el]))if(SK[k])SK[k].el=el;
-const EL_ULTIMATE={weltenbaum:'natur',ewigenacht:'dunkel',vampir:'dunkel',brann:'natur',sigrun:'blitz',hasel:'natur'};
+const EL_ULTIMATE={kael:'licht',cassian:'licht',morla:'feuer',weltenbaum:'natur',ewigenacht:'dunkel',vampir:'dunkel',brann:'natur',sigrun:'blitz',hasel:'natur'};
 // Solange ein Held handelt, trägt jeder Treffer das Element seiner Technik, außer der Treffer nennt ein eigenes
 let EL_JETZT;
 {const alt=doCmd;doCmd=async function(u,c){
@@ -78,7 +78,7 @@ let EL_JETZT;
   if(EL_JETZT&&isEnemy&&!o.poison&&!('el' in o))o={...o,el:EL_JETZT};
   return alt(t,dmg,isEnemy,o)}}
 // Die Wächter schlagen mit ihrem eigenen Element zu, wenn die Kunst kein anderes nennt
-const EL_WAECHTER={vesper:'dunkel',linnar:'natur',aelis:'blitz',odrun:'natur',marun:'eis',ysmera:'dunkel',rhovan:'natur'};
+const EL_WAECHTER={vesper:'dunkel',linnar:'natur',aelis:'blitz',odrun:'natur',marun:'eis',ysmera:'dunkel',rhovan:'natur'},EL_KUNST={tagschwinge:'feuer'};
 {const alt=waSchaden;waSchaden=(u,t,f,o={})=>alt(u,t,f,{...o,el:o.el||EL_WAECHTER[u.wm]})}
 
 /* ---------- Angriffe der Gegner ---------- */
@@ -111,10 +111,29 @@ Object.assign(IT,{
 
 /* ---------- Anzeige ---------- */
 const elText=l=>l&&l.length?l.map(e=>tr(ELN[e])).join(', '):tr('keine');
+// Symbole, 9x9 Punkte: Flamme, Eiskristall, Blitz, Blatt, Sonne, Mond. Neues Element: Muster in EL_MUSTER, Farben [Grund, hell, dunkel]
+const EL_MUSTER={
+  feuer:['....h....','...hh....','...hhh...','..hhhh.h.','.hhhhhhh.','.hhwwhhh.','.hwwwwhh.','.hhwwwh..','..hhhh...'],
+  eis:['....h....','.h..h..h.','..h.h.h..','...hwh...','hhhwwwhhh','...hwh...','..h.h.h..','.h..h..h.','....h....'],
+  blitz:['.....hhh.','....hhh..','...hhh...','..hhhhhh.','....hhh..','...hhw...','..hhw....','..hw.....','..h......'],
+  natur:['......hhh','...hhhhhh','..hhhhwhh','.hhhhwhh.','.hhhwhhh.','.hhwhhh..','.hwhhh...','.wh......','w........'],
+  licht:['....h....','.h.....h.','...hhh...','..hwwwh..','h.hwwwh.h','..hwwwh..','...hhh...','.h.....h.','....h....'],
+  dunkel:['...hhh...','..hhh....','.hhh.....','.hhh.....','.hhh.....','.hhhh...h','..hhhhhh.','...hhhh..','.........']
+},EL_FARBE={feuer:['#a82410','#ffb050'],eis:['#1a5aa8','#a8e8ff'],blitz:['#5a3aa8','#ffe860'],natur:['#1e6a2a','#a8f078'],licht:['#a87410','#ffe890'],dunkel:['#2a1048','#c898ff']},elUrl={};
+function elSymbol(e){
+  if(elUrl[e])return elUrl[e];
+  const c=document.createElement('canvas');c.width=c.height=13;const x=c.getContext('2d'),[gr,h]=EL_FARBE[e];
+  x.fillStyle=h;x.fillRect(1,0,11,13);x.fillRect(0,1,13,11);x.fillStyle=gr;x.fillRect(1,1,11,11);
+  EL_MUSTER[e].forEach((z,j)=>{for(let i=0;i<9;i++)if(z[i]!=='.'){x.fillStyle=z[i]==='w'?'#ffffff':h;x.fillRect(i+2,j+2,1,1)}});
+  return elUrl[e]=c.toDataURL();
+}
+// Symbol vor einem Menüpunkt; ohne Element bleibt der Platz frei, damit die Namen untereinander stehen
+const elBild=e=>e?`<img class="elsym" src="${elSymbol(e)}" alt="${esc(tr(ELN[e]))}" title="${esc(tr(ELN[e]))}">`:'<i class="elsym"></i>';
+const elWort=e=>`${elBild(e)}<b style="color:${ELC[e]}">${esc(tr(ELN[e]))}</b>`;
 // Zeile im Status-Menü
 function elZeile(m){
   const[sw,st]=elHeld(m);if(!sw)return'';
-  const f=l=>l.map(e=>`<b style="color:${ELC[e]}">${esc(tr(ELN[e]))}</b>`).join(', ');
+  const f=l=>l.map(e=>elWort(e)).join(', ');
   return`<p><span>Geschützt vor:</span> ${f(st)} · <span>Anfällig für:</span> ${f(sw)}</p>`}
 
 /* ---------- Englisch ---------- */

@@ -388,12 +388,12 @@ async function chooseCmd(m){
   while(true){
     const pt=planText();if(pt)note(pt);else if(!wkNote(m,m.n))quiet();
     const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
-    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(m.vampG)its.push({l:'Blutkünste',k:'blut'});else{const v=gestaltVon(m);if(v)its.push({l:SK[v].kurz||SK[v].n,r:SK[v].mp+' MP',k:'verwandeln',dis:m.mp<SK[v].mp})}its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(m.vampG)its.push({l:'Blutkünste',k:'blut'});else{const v=gestaltVon(m);if(v)its.push({l:SK[v].kurz||SK[v].n,r:SK[v].mp+' MP',k:'verwandeln',dis:m.mp<SK[v].mp})}its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb',el:EL_ULTIMATE[lbId(m)]});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
     // Ultimate im eigenen Untermenü, damit man sie nicht aus Versehen einsetzt
-    if(r==='lb'){note('Die Ultimate ist bereit. Mit „Zurück“ bleibt sie aufgeladen.');const u=await menu([{l:'✦ '+LB[lbId(m)].n},{l:'Zurück'}],{cls:'sub',title:'Ultimate'});quiet();if(u)continue;return{type:'lb'}}
+    if(r==='lb'){note('Die Ultimate ist bereit. Mit „Zurück“ bleibt sie aufgeladen.');const u=await menu([{l:'✦ '+LB[lbId(m)].n,el:EL_ULTIMATE[lbId(m)]},{l:'Zurück'}],{cls:'sub',title:'Ultimate'});quiet();if(u)continue;return{type:'lb'}}
     if(r==='verwandeln')return{type:'sk',k:gestaltVon(m),t:m};
     if(r==='auto'){autoOn();return autoCmd(m)}
     if(r==='ruf'){const id=await waWahl();if(!id)continue;return{type:'ruf',id}}
@@ -411,7 +411,7 @@ async function chooseCmd(m){
     if(r===2){
       const ks=Object.keys(IT).filter(k=>S.items[k]>0);
       if(!ks.length){await bmsg('Keine Gegenstände.',700);continue}
-      const s=await menu(ks.map(k=>({l:IT[k].n,r:'×'+S.items[k]})),{cls:'sub',title:'Gegenstand'});
+      const s=await menu(ks.map(k=>({l:IT[k].n,el:IT[k].el||'',r:'×'+S.items[k]})),{cls:'sub',title:'Gegenstand'});
       if(s<0)continue;const k=ks[s];
       const t=IT[k].en?await pickEnemy():await pickAlly(k==='feder');if(!t)continue;
       return{type:'it',k,t};
