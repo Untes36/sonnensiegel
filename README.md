@@ -60,6 +60,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/titelchor.js` | Frauenchor im Titelmenü, die Aufnahme liegt in `musik/titelchor.mp3` |
 | `js/pc.js` | am PC: großes Breitbild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön“ |
 | `js/kapitel.js` | Kapitelanzeige: Zeile auf der Karte, Zeile im Menü, Titelkarten |
+| `js/update.js` | meldet im Titelbild und auf der Karte, wenn eine neue Version bereitliegt; die eigene Nummer steht im Titelbild unten links |
 | `js/start.js` | Zeichnen, Zielhilfe und Spielstart |
 
-Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden.
+Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden. Dazu oben in `neues.json` einen Eintrag mit dieser Zahl ergänzen (deutsch und englisch, ein bis drei kurze Sätze, nichts aus der Geschichte verraten): Das Spiel zeigt ihn beim Aktualisieren unter „Das ist neu“.
