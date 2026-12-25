@@ -67,7 +67,7 @@ function drawWalk(){
   landZeichnen(ox,oy);
   ortTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
-  list.push(...gebaeudeListe(),...stadtTauben());
+  list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
   if(lichtAn())liAnfang(list,ox,oy);
@@ -137,6 +137,7 @@ function drawWalk(){
     figLicht({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   naturEnde();
+  ortsLeben(ox,oy);
   // Schilder über Händlern, Schmiede, Gasthaus usw.
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
     svcBubble(g,k,sx+8,e.board?sy:sy-8)}
@@ -148,6 +149,7 @@ function drawWalk(){
       g.fillStyle='rgba(190,215,200,.07)';g.beginPath();g.ellipse(fx,fy,50,9,0,0,7);g.fill()}
   }
   drawNight(ox,oy);
+  ortsDunkel(ox,oy);
   lichtDrueber(ox,oy);
   drawGoal(ox,oy);
 }
