@@ -123,7 +123,9 @@ addEventListener('keydown',e=>{
   const a=KEYS[e.code];if(!a)return;
   if(e.target.closest&&e.target.closest('input,textarea'))return;
   e.preventDefault();
-  if(['up','down','left','right'].includes(a)&&!held.includes(a))held.push(a);
+  const dir=['up','down','left','right'].includes(a);
+  if(e.repeat&&!dir)return;// Gedrückt halten überspringt nichts: jeder Druck zählt einmal
+  if(dir&&!held.includes(a))held.push(a);
   act(a);
 });
 addEventListener('keyup',e=>{const a=KEYS[e.code];const i=held.indexOf(a);if(i>=0)held.splice(i,1)});

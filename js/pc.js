@@ -63,7 +63,7 @@ const KURZ={
   KeyG:['G','Gruppe',()=>info(statusHTML())],
   KeyN:['N','Ziele',()=>zieleMenu()],
   KeyB:['B','Monsterbuch',()=>besMenu()],
-  KeyH:['H','Alle Tasten',()=>tastenHilfe()]};
+  KeyH:['H','Steuerung',()=>tastenHilfe()]};
 let kurzOffen=null; // Taste, die das offene Fenster geöffnet hat: noch einmal gedrückt schließt sie es wieder
 const kurzFrei=()=>mode==='walk'&&S&&!busy&&!stack.length&&!P.moving&&!pending;
 function kurz(code){
@@ -88,7 +88,7 @@ function tastenHilfe(){
   const z=(t,n)=>`<span class="tz">${t.map(x=>`<kbd>${esc(gT(x))}</kbd>`).join(' ')} <i>${esc(gT(n))}</i></span>`;
   const el_=l=>`<div class="row tasten">${l.map(x=>z(...x)).join('')}</div>`;
   return info('<h3>Steuerung</h3>'+el_([[['Pfeile','WASD'],'Laufen und wählen'],[['Enter','Leertaste'],'Sprechen, OK'],[['Esc','X'],'Zurück'],[['Rechte Maustaste'],'Zurück']])+
-    '<h3>Schnelltasten</h3>'+el_([[['M'],'Menü'],[['K'],'Karte'],...Object.values(KURZ).filter(k=>k[0]!=='H').map(k=>[[k[0]],k[1]]),[['Q'],'Kampftempo'],[['F'],'Vollbild'],[['L'],'Ton an/aus'],[['H'],'Alle Tasten']])+
+    '<h3>Schnelltasten</h3>'+el_([[['M'],'Menü'],[['K'],'Karte'],...Object.values(KURZ).filter(k=>k[0]!=='H').map(k=>[[k[0]],k[1]]),[['Q'],'Kampftempo'],[['F'],'Vollbild'],[['L'],'Ton an/aus'],[['H'],'Steuerung']])+
     '<p>Dieselbe Taste noch einmal schließt das Fenster wieder.</p>');
 }
 
@@ -111,7 +111,7 @@ function tastenListe(){
   const v=vorKael(),l=v?[['Enter',v,'ok']]:[['Pfeile','Laufen']];
   if(S.rb||S.tt)return l;
   l.push(['M','Menü','menu']);for(const k of['KeyI','KeyR','KeyT'])l.push([KURZ[k][0],KURZ[k][1],k]);
-  l.push(['K','Karte','map'],['F','Vollbild','voll'],['H','Alle Tasten','KeyH']);return l}
+  l.push(['K','Karte','map'],['F','Vollbild','voll'],['H','Steuerung','KeyH']);return l}
 let tastenAlt='',tastenZeit=0;
 function tastenTick(){
   if(!PC.an||now-tastenZeit<90)return;tastenZeit=now;document.body.classList.toggle('hinweise',!!OPT.tast);
@@ -172,6 +172,6 @@ function glanz(){
   g.save();g.globalCompositeOperation='screen';g.imageSmoothingEnabled=true;const a=S&&mode!=='title'&&GLANZ[S.map]||.42;g.globalAlpha=a;g.drawImage(glB,0,0,W,H);g.globalAlpha=a*.9;g.drawImage(glC,0,0,W,H);g.restore()}
 
 Object.assign(I18N_D,{'Sehr schön':'Stunning','Bildgröße':'Picture size','Ganze Pixel':'Whole pixels','Fenster füllen':'Fill window','Tastenhinweise':'Key hints','Weiter mit Enter':'Press Enter to continue',
-  'Leertaste':'Space','Pfeile':'Arrows','Rechte Maustaste':'Right-click','Gruppe':'Party','Alle Tasten':'All keys','Schnelltasten':'Shortcuts','Steuerung':'Controls','Laufen und wählen':'Move and select','Sprechen, OK':'Talk, OK','Kampftempo':'Battle speed','Ton an/aus':'Sound on/off','Ton an':'Sound on','Ton aus':'Sound off',
+  'Leertaste':'Space','Pfeile':'Arrows','Rechte Maustaste':'Right-click','Gruppe':'Party','Schnelltasten':'Shortcuts','Steuerung':'Controls','Laufen und wählen':'Move and select','Sprechen, OK':'Talk, OK','Kampftempo':'Battle speed','Ton an/aus':'Sound on/off','Ton an':'Sound on','Ton aus':'Sound off',
   'Dieselbe Taste noch einmal schließt das Fenster wieder.':'Press the same key again to close the window.','Kämpfen':'Fight','Öffnen':'Open','Lesen':'Read','Aufheben':'Pick up','Rasten':'Rest','Sprechen':'Talk','Ansehen':'Look','Laufen':'Move','Wählen':'Select','Ändern':'Change','Seite wechseln':'Switch tab','Weiter':'Continue','Tempo':'Speed'});
 fitFS();

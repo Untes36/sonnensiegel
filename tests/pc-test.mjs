@@ -40,7 +40,7 @@ async function pc() {
   let b = await bild(p);
   soll(b.h >= 918 && Math.abs(b.w / b.h - 440 / 240) < .01 && !b.pad && !b.kopf, `PC: Bild ${b.w.toFixed(0)}x${b.h.toFixed(0)} füllt die Höhe im Breitbild, keine Handytasten`);
   soll(await ev('OPT.licht===2&&OPT.fsm===1&&PC.k===4&&cv.width===1760&&W===440'), 'PC: alte Einstellungen werden einmal auf „Sehr schön" und „Fenster füllen" gestellt');
-  soll(b.hinweis && b.text.includes('Menü') && b.text.includes('Alle Tasten'), `PC: Hinweise: ${b.text}`);
+  soll(b.hinweis && b.text.includes('Menü') && b.text.includes('Steuerung'), `PC: Hinweise: ${b.text}`);
   // Schnelltasten: öffnen und mit derselben Taste schließen
   for (const [k, w] of [['i', ''], ['r', 'ausrüsten'], ['t', ''], ['g', 'Kael'], ['n', ''], ['b', ''], ['h', 'Schnelltasten'], ['m', 'Schließen'], ['k', '']]) {
     await druck(k); const auf_ = await ev('stack.length>0&&busy'), t = await ev('UI.innerText'); await druck(k);
@@ -50,6 +50,14 @@ async function pc() {
   await p.page.click('#tasten [data-a=menu]'); await vor(300); soll(await ev('stack.length>0'), 'PC: Klick auf einen Hinweis wirkt'); await druck('Escape');
   await ev('S.rb=1;0'); await druck('i'); soll(await ev('stack.length===0'), 'PC: in einer Erinnerung bleiben die Schnelltasten zu'); await ev('S.rb=0;0');
   await ev("S.map='stadt';placePlayer(12,12);{const e=ents().find(e=>e.look&&e.talk&&!e.foe);placePlayer(e.x,e.y+1);S.dir=0}0"); await vor(400); soll((await bild(p)).text.includes('Sprechen'), 'PC: vor einer Figur steht „Sprechen"');
+  // Gespräch: Halten geht nur einen Schritt weiter, jeder neue Druck einen
+  for (const [taste, name] of [['Space', 'Leertaste'], ['Enter', 'Enter'], ['Escape', 'Esc']]) {
+    await ev("window.__n=0;run(async()=>{for(let i=0;i<4;i++){await say('Lyra','Satz '+i);window.__n++}});0"); await vor(3000);
+    for (let i = 0; i < 25; i++) { await p.page.keyboard.down(taste); await vor(100); } const nHalt = await ev('__n'); await p.page.keyboard.up(taste); await vor(2000);
+    for (let i = 0; i < 12 && await ev('__n') < 4; i++) { await p.page.keyboard.press(taste); await vor(2000); }
+    soll(nHalt === 1 && await ev('__n===4&&!busy'), `PC: ${name} halten geht nur einen Satz weiter (${nHalt}), einzeln drücken bis zum Ende`);
+  }
+  await ev("S.map='stadt';placePlayer(12,12);0"); const x0 = await ev('S.x+S.y*100'); for (let i = 0; i < 8; i++) { await p.page.keyboard.down('ArrowDown'); await vor(100); } await p.page.keyboard.up('ArrowDown'); await vor(300); soll(await ev('S.x+S.y*100') !== x0, 'PC: Laufen mit gehaltener Taste geht weiter');
   // Zuschneide-Effekt der Ultimates auf der feinen Zeichenfläche, danach Kampf und Tempo
   await ev("busy=true;battle(['bandit','banditin']);0"); for (let i = 0; i < 20; i++) await vor(200);
   soll(await ev("mode==='battle'") && (await bild(p)).text.includes('Tempo'), 'PC: Kampf mit Tempo-Hinweis');

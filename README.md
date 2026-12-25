@@ -22,7 +22,7 @@ Das Spiel speichert automatisch, sobald du wieder frei laufen kannst. Zusätzlic
 
 ## Steuerung
 
-Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, M für das Menü, Escape oder X zum Abbrechen. Am PC gibt es dazu Schnelltasten: I Gegenstände, R Ausrüstung, T Tagebuch, G Gruppe, N Ziele, B Monsterbuch, K Karte, Q Kampftempo, F Vollbild, L Ton, H zeigt alle Tasten. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
+Pfeiltasten oder WASD zum Laufen, Leertaste oder Enter zum Sprechen und Bestätigen, M für das Menü, Escape oder X zum Abbrechen. Am PC gibt es dazu Schnelltasten: I Gegenstände, R Ausrüstung, T Tagebuch, G Gruppe, N Ziele, B Monsterbuch, K Karte, Q Kampftempo, F Vollbild, L Ton, H zeigt die Steuerung. Auf dem Handy nutzt du das Steuerkreuz und die Tasten A und B.
 
 ## Aufbau
 
