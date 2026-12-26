@@ -36,6 +36,8 @@ const KS_SCHILD={
   gwnacht:{f:'rund',c:'#343a52',r:'#6a7490',w:'buckel',wc:'#a8b4d4'}
 };
 const ksVon=ar=>{const a=kpArt(ar||{});return{k:a,...(KS_SCHILD[a]||{...KS_SCHILD[''],c:ar.cape||ar.tab||'#2b49b8',r:ar.trim||ar.c||'#c4cad6'})}};
+// In der Vampirgestalt wird auch der Schild dunkel und rot
+const KS_VAMP={k:'vampir',f:'drachen',c:'#5a1022',r:'#3a3044',w:'stein',wc:'#ff5a6a',fx:'#ff6a7a'};
 const KS_FORM={
   wappen:[[-4.7,-5.6],[0,-6.8],[4.7,-5.6],[4.9,-.6],[3.4,3.8],[0,7.4],[-3.4,3.8],[-4.9,-.6]],
   rund:Array.from({length:14},(_,i)=>[Math.cos(i*Math.PI/7+.2)*5.5,Math.sin(i*Math.PI/7+.2)*5.8]),
@@ -80,7 +82,7 @@ const KS_POSE={
   v.s=[x+d*2,y-(d>0?d:0),w+d*8,b];return v}}
 // Wer trägt den Schild? Nur Kael als Mensch mit Waffe in der Hand; u.ohneS = der Schild fliegt gerade
 const ksTraegt=m=>!!(m&&m.id==='kael'&&S&&!S.fem&&!m.wolfG);
-{const alt=lookOf;lookOf=function(m){const l=alt(m);if(!ksTraegt(m)||l.pid!=='kael'||l.wolfX)return l;return m.ohneS?{...l,ohneSch:1}:{...l,sch:ksVon(l.a)}}}
+{const alt=lookOf;lookOf=function(m){const l=alt(m);if(!ksTraegt(m)||l.pid!=='kael'||l.wolfX)return l;return m.ohneS?{...l,ohneSch:1}:{...l,sch:l.vampX?KS_VAMP:ksVon(l.a)}}}
 {const alt=battle;battle=async function(ids,o){try{return await alt(ids,o)}finally{if(S&&S.party)for(const m of S.party)delete m.ohneS}}}
 
 /* ---------- Kampffigur: Haar und Rüstung ---------- */
@@ -168,14 +170,14 @@ function ksPortraet(M,F){
 ANIME.kael.kleid=ksPortraet;ANIME.kael.brauf='#7a4c14';
 ANIME.kael.hinten=(M,q)=>{M.form([[212,330],[196,220],[226,112],[330,62],[436,108],[468,220],[448,340],[430,400],[238,400]],q.tief);
   for(const s of[-1,1])M.locks([[[334+s*104,230],[334+s*122,300],[334+s*120,356],[334+s*146,408],46],[[334+s*92,290],[334+s*104,350],[334+s*98,398],[334+s*118,440],42]],q,{h:1,n:9})};
-ANIME.kael.vorn=(M,q)=>{
+ANIME.kael.vorn=(M,q,F)=>{
   aKappe(M,q,[[212,300],[194,226],[206,152],[250,107],[330,85],[410,97],[460,147],[474,226],[456,300],[442,244],[424,206],[388,182],[336,176],[282,184],[244,212],[226,256]]);
   // kurze Seiten vor den Ohren
   M.locks([[[222,210],[210,250],[216,290],[212,326],30],[[446,208],[458,250],[450,290],[456,326],30]],q,{n:7});
   // breite Bahnen, vom Ansatz schräg nach hinten über den Kopf gelegt
   const P={n:11,pr:t=>Math.min(1,.5+t*1.6)*Math.pow(1-t,.45)};
   M.locks([[[232,240],[202,206],[190,164],[214,117],46],[[250,214],[212,172],[214,120],[270,82],54]],q,P);
-  M.locks([[[432,232],[462,214],[482,250],[474,318],40],[[420,212],[462,177],[492,206],[490,268],46],[[398,196],[440,147],[482,157],[494,214],54],[[368,188],[404,117],[456,115],[486,157],60],
+  if(!F||!F.h)M.locks([[[432,232],[462,214],[482,250],[474,318],40],[[420,212],[462,177],[492,206],[490,268],46],[[398,196],[440,147],[482,157],[494,214],54],[[368,188],[404,117],[456,115],[486,157],60],
     [[338,186],[350,100],[410,78],[464,110],64],[[306,190],[300,100],[352,60],[424,73],66],[[276,200],[250,120],[290,65],[366,53],64]],q,P);
   M.glanz(q,{y:200,ry:74,rx:104,a:1.12,b:.76,al:.7});
   // lose Strähnen in der Stirn
@@ -216,7 +218,7 @@ const KS_WEHR=.7,KS_WALL=1/3;
   return c&&c.type==='atk'&&c.t&&c.t.plan&&m.id==='kael'&&ksTraegt(m)&&!m.vampG&&m.mp>=SK.schildstoss.mp&&skillsOf(m).includes('schildstoss')?{type:'sk',k:'schildstoss',t:c.t}:c}}
 
 /* ---------- Der Schild als Bild: im Flug und als Lichtgestalt ---------- */
-const ksSchildVon=u=>ksVon(u&&u.eq&&EQ[u.eq.a]||null),ksFx=u=>ksSchildVon(u).fx||'#9ad0ff',KS_BILD=new Map();
+const ksSchildVon=u=>u&&u.vampG?KS_VAMP:ksVon(u&&u.eq&&EQ[u.eq.a]||null),ksFx=u=>ksSchildVon(u).fx||'#9ad0ff',KS_BILD=new Map();
 // 32x32, Mitte des Schilds auf 16/16
 function ksBild(s){const key=JSON.stringify(s);let c=KS_BILD.get(key);if(c)return c;
   c=document.createElement('canvas');c.width=c.height=32;const z=c.getContext('2d'),L=[],M=heBlatt(L);ksSchild(M,s,[12,16,0,1]);M.leeren();
