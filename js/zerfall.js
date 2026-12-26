@@ -16,6 +16,8 @@ const ZF_ART={
   schatten:'rauch',nachtmahr:'rauch',schattenhund:'rauch',schattenreiter:'rauch',gkecho:'rauch',
   sirene:'schaum',sirenep:'schaum',sirenem:'schaum',
   sternkoloss:'stern',
+  scheuche:'stroh',rostwache:'panzer',glutgeist:'glut',eisgeist:'eis',moorhexe:'schlamm',nebeleule:'federn',alraune:'duerr',fangbluete:'laub',buchbeisser:'seiten',
+  eisenjungfrau:'panzer',kristallskorpion:'panzer',grabwicht:'rauch',grottenolm:'wasser',marmorengel:'stein',
   kroete:'tier',spinne:'tier',flatter:'tier',kriegswolf:'tier',kellerratte:'tier',
   // Menschen in anderer Gestalt und der Keiler, der in der Geschichte einfach umfällt
   werwolf:'fall',werwolfalt:'fall',halbwolf:'fall',halbwoelfin:'fall',rwblut:'fall',rwbleich:'fall',rwkette:'fall',kgkeiler:'fall'};
@@ -33,7 +35,7 @@ function zfArt(e){
 const ZF_TEXT={asche:['{0} zerfällt zu Asche.'],fall:['{0} bricht zusammen.'],tier:['{0} bricht zusammen.'],
   bleibt:['{0} sinkt zu Boden.','{0} sinks to the ground.'],stein:['{0} zerbirst zu Geröll.','{0} shatters into rubble.'],eis:['{0} zerbirst in Eis und Schnee.','{0} bursts into ice and snow.'],
   knochen:['{0} fällt klappernd auseinander.','{0} falls apart with a clatter.'],panzer:['{0} zerspringt in Scherben.','{0} cracks to pieces.'],
-  laub:['{0} zerfällt zu Laub.','{0} scatters into leaves.'],duerr:['{0} verdorrt.','{0} withers away.'],federn:['{0} vergeht in einer Wolke aus Federn.','{0} vanishes in a cloud of feathers.'],
+  laub:['{0} zerfällt zu Laub.','{0} scatters into leaves.'],duerr:['{0} verdorrt.','{0} withers away.'],stroh:['{0} fällt zu einem Haufen Stroh zusammen.','{0} collapses into a heap of straw.'],seiten:['{0} zerfällt in lose Seiten.','{0} falls apart into loose pages.'],federn:['{0} vergeht in einer Wolke aus Federn.','{0} vanishes in a cloud of feathers.'],
   schleim:['{0} zerfließt.','{0} melts into a puddle.'],glut:['{0} verglüht.','{0} burns away to embers.'],rauch:['{0} verweht wie Rauch.','{0} drifts away like smoke.'],
   schaum:['{0} wird zu Meerschaum.','{0} turns to sea foam.'],stern:['{0} zerfällt zu Sternenstaub.','{0} crumbles into stardust.'],
   wasser:['{0} stürzt ins Wasser.','{0} plunges into the water.'],schlamm:['{0} versinkt im Schlamm.','{0} sinks into the mud.']};
@@ -57,6 +59,8 @@ const ZF_WERK={
   federn:{ms:1900,klang:['bandpass',1100,.7,.5,.1]},
   laub:{ms:1900,c:['#5a8a3a','#8aa83e','#c08a34','#7a5a2a'],klang:['bandpass',2800,.6,.9,.08]},
   duerr:{ms:1900,c:['#6a5038','#8a6a40','#4a3828','#a08050'],klang:['bandpass',2300,.6,1,.08]},
+  stroh:{ms:1900,c:['#d8b04c','#f0d078','#b08838','#8a6430'],klang:['bandpass',2600,.6,.9,.08]},
+  seiten:{ms:2100,c:['#f4e8c8','#e0cca0','#ffffff','#c8b088'],klang:['bandpass',3000,.5,1,.08]},
   schleim:{ms:1500,klang:['lowpass',700,4,.6,.2]},
   stein:{ms:1700,klang:['lowpass',260,1.2,.8,.4]},eis:{ms:1700,klang:['highpass',3600,2,.6,.09]},
   knochen:{ms:1700,klang:['bandpass',1700,5,.12,.3]},panzer:{ms:1600,klang:['bandpass',1200,3,.2,.25]},
@@ -115,7 +119,7 @@ function zfVorbereiten(e,z){
   zfBild(e,z);const sparsam=OPT.licht===0,art=z.art;
   if(art==='stein'||art==='eis'||art==='knochen'||art==='panzer')zfBrocken(z,Math.min(34,Math.max(12,Math.round(z.n/(art==='knochen'?38:70)))),art==='eis'?[190,232,255]:null);
   else if(art==='federn')zfZellen(z,sparsam?45:80);
-  else if(art==='laub'||art==='duerr')zfZellen(z,sparsam?110:220);
+  else if(art==='laub'||art==='duerr'||art==='stroh'||art==='seiten')zfZellen(z,sparsam?110:220);
   else if(art!=='bleibt'&&art!=='schleim'&&art!=='wasser'&&art!=='schlamm')zfZellen(z,sparsam?220:e.s>2?1000:560);
   if(art==='schleim'){const v=[0,0,0];let n=0;for(let i=0;i<z.D.length;i+=16)if(z.D[i+3]>40){n++;for(let j=0;j<3;j++)v[j]+=z.D[i+j]}z.f=v.map(q=>q/Math.max(1,n))}
   z.D=null}
@@ -199,7 +203,7 @@ const ZF_MALEN={
     if(!z.dkl){z.dkl=zfLein(z.w,z.h);const t=z.dkl.getContext('2d');t.drawImage(z.c,0,0);t.globalCompositeOperation='source-in';t.fillStyle='#0a0614';t.fillRect(0,0,z.w,z.h)}
     g.globalAlpha=.3*f;g.drawImage(z.dkl,X-mx,Y-by,z.w*s,z.h*s);g.restore();g.globalAlpha=1}
 };
-ZF_MALEN.eis=ZF_MALEN.knochen=ZF_MALEN.panzer=ZF_MALEN.stein;ZF_MALEN.duerr=ZF_MALEN.laub;ZF_MALEN.wasser=ZF_MALEN.schlamm;
+ZF_MALEN.eis=ZF_MALEN.knochen=ZF_MALEN.panzer=ZF_MALEN.stein;ZF_MALEN.duerr=ZF_MALEN.stroh=ZF_MALEN.seiten=ZF_MALEN.laub;ZF_MALEN.wasser=ZF_MALEN.schlamm;
 const ZF_LIEGT={stein:1,eis:1,knochen:1,panzer:1,bleibt:1};
 // Wird aus drawBattle gerufen, sobald e.dying erreicht ist. true = fertig gemalt, die alte Art entfällt
 function zfMalen(e){
