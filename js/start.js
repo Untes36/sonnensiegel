@@ -69,6 +69,7 @@ function drawWalk(){
   ortTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
+  list.push(...tiereListe(list));
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
   if(lichtAn())liAnfang(list,ox,oy);
