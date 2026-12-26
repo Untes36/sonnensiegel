@@ -113,7 +113,7 @@ function liRichtung(x,y){
 // Ersatz für fig() auf der Karte: Schatten, Figur, Lichtkante
 function figLicht(lk,x,y,s,opt){
   if(!lichtAn()||!LI.p)return fig(lk,x,y,s,opt);
-  const al=opt.alpha==null?1:opt.alpha,fy=y+(opt.hd?32:24)*s,r=liRichtung(x+8,fy),b=liUmriss(lk,s,opt,r.seite,r.rgb);if(opt.ich)LI.ich=b;
+  const al=opt.alpha==null?1:opt.alpha,fy=y+(opt.hd?32:24)*s,r=liRichtung(x+8,fy),b=liUmriss(lk,s,opt,r.seite,r.rgb);wsMerken(b,x,y,opt.shadow?.5:al);
   liSchatten(b,x,y,r.kx,r.ky,r.a*al);fig(lk,x,y,s,opt);
   if(!b.leer&&!opt.shadow){g.globalAlpha=r.k*al*.8;g.drawImage(b.r,x+b.x,y+b.y);g.globalAlpha=1}}
 // Dinge auf der Karte. Ihr Umriss wird zu Beginn eines Bildes einmal abgenommen (liVorab), bevor etwas zu sehen ist.
@@ -121,9 +121,9 @@ const LI_KLOTZ={sign:[2,12,14],board:[0,16,16],chest:[2,12,10],lantern:[4,8,16],
 let liKlotz=null;
 function dingLicht(e,sx,sy){
   if(!lichtAn()||!LI.p||sx<-60||sx>W+60||sy<-10||sy>H+60)return;let b;
-  if(e.prop){if(LI_FLACH.has(e.prop)||e.flach)return;const key='ding|'+S.map+e.id+e.prop+(e.leer?1:0)+(e.an?1:0)+(e.wer||'');b=liBilder.get(key);if(!b){LI.frei=LI.frei||{key,e:{...e}};return}}
+  if(e.prop){const boot=e.prop==='owkutter';if((LI_FLACH.has(e.prop)||e.flach)&&!boot)return;const key='ding|'+S.map+e.id+e.prop+(e.leer?1:0)+(e.an?1:0)+(e.wer||'');b=liBilder.get(key);if(!b){LI.frei=LI.frei||{key,e:{...e}};return}}
   else{const k=Object.keys(LI_KLOTZ).find(k=>e[k]);if(!k)return;if(!liKlotz){liKlotz=liLein(16,24)[0];const t=liKlotz.getContext('2d');t.fillStyle='#000';t.fillRect(0,0,16,24)}const[x,w,h]=LI_KLOTZ[k];b={s:liKlotz,x,y:16-h,w,h,klotz:1}}
-  if(b.leer||b.w>90)return;const r=liRichtung(sx+8,sy+15);
+  wsMerken(b,sx,sy);if(b.leer||b.w>90||e.prop==='owkutter')return;const r=liRichtung(sx+8,sy+15);
   if(b.klotz){g.save();g.globalAlpha=r.a;g.transform(1,0,r.kx,-r.ky,sx+b.x-r.kx*b.h,sy+15+r.ky*b.h);g.drawImage(b.s,0,0,16,24,0,0,b.w,b.h);g.restore()}else liSchatten(b,sx,sy,r.kx,r.ky,r.a)}
 function liVorab(){const f=LI.frei;if(!f)return;LI.frei=null;if(!lichtAn()||mode!=='walk'||!S)return;
   g.clearRect(0,0,W,H);const X=140,Y=130;let b={leer:1};
@@ -143,6 +143,7 @@ function liKarte(L,key){
   for(const d of L.ding||[]){const[c,t]=liLein(36,48),[s,z]=liLein(36,48);z.fillStyle='#000';d.m((x,y,w,h,q)=>{if(q[0]!=='#')return;t.fillStyle=q;t.fillRect(x,y,w,h);z.fillRect(x,y,w,h)},8,28);ding.push({c,s,x:d.x-8,y:d.y-28,f:28+d.h,boot:d.o.boot})}
   ding.push(...naturDinge(L));
   for(const b of I.anz){const w=b.c.width,h=b.c.height,[s,z]=liLein(w,h);z.drawImage(b.c,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#000';z.fillRect(0,0,w,h);ding.push({c:b.c,s,x:b.x0,y:b.y0,f:h-2,bau:1})}
+  I.ding=ding;
   if(p.s){const[c,t]=liLein(L.w,L.h);t.imageSmoothingEnabled=false;
     for(const d of ding){const f=d.f>40?Math.max(.45,40/d.f):1,kx=p.s[0]*f,ky=p.s[1]*f,F=d.y+d.f;t.setTransform(1,0,kx,-ky,d.x-kx*d.f,F+ky*d.f);t.drawImage(d.s,0,0,d.s.width,d.f,0,0,d.s.width,d.f)}
     t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='destination-out';for(const d of ding)if(!d.bau)t.drawImage(d.s,d.x,d.y);
@@ -163,18 +164,13 @@ function liBuntglas(L,key,p){
   return n?c:null}
 // Zwischen Wasser und Ufer (Aufruf in landZeichnen): Himmel und Spiegelbilder
 function lichtWasser(ox,oy,L){
-  if(!lichtAn()||mode!=='walk'||!L.nass.size)return;const p=liOrt(S.map),I=liKarte(L,S.map);if(!p.see)return;
-  const na=Math.min(1,nightA()/.62),ab=p.mond?0:p.immerAbend?1:liAbend(p),G=g.createLinearGradient(0,0,0,H),q=ab>.5?LI_ABEND.see:p.see;
+  if(!lichtAn()||mode!=='walk'||!WS.sicht)return;const p=liOrt(S.map),I=liKarte(L,S.map),see=p.see||['190,170,255,.12','60,50,120,.1'];
+  const na=Math.min(1,nightA()/.62),ab=p.mond?0:p.immerAbend?1:liAbend(p),G=g.createLinearGradient(0,0,0,H),q=ab>.5?LI_ABEND.see:see;
   G.addColorStop(0,`rgba(${q[0]})`);G.addColorStop(1,`rgba(${q[1]})`);g.globalAlpha=(1-na*.75)*(ab>.5?.35+.65*ab:1)*(1-WE.grau*.8);g.fillStyle=G;g.fillRect(0,0,W,H);g.globalAlpha=1;
   if(LI.stufe<1)return;
   const rk=licht2()?PC.k:1,st=rk>1?1:2,welle=y=>Math.round((Math.sin(y*.45+now/520)*1.1+Math.sin(y*.19-now/760)*.9)*rk)/rk;
   if(I.spiegel){const sx=Math.max(0,ox),sw=Math.min(W,L.w-sx);g.globalAlpha=.46;for(let y=Math.max(0,-oy);y<H&&y+oy<L.h;y+=st)g.drawImage(I.spiegel,sx,y+oy,sw,st,sx-ox+welle(y+oy),y,sw,st)}
-  // Figuren und Schiffe am Ufer
-  const nass=(x,y)=>L.nass.has(y*L.mw+x);g.globalAlpha=.42;
-  for(const e of LI.liste){let b,x,y;if(e.bau||e.item||e.spot||e.fire)continue;
-    if(e.player){if(!nass(S.x,S.y+1)&&!nass(S.x,S.y))continue;x=Math.floor(P.px+.001)-ox;y=Math.floor(P.py+.001)-oy-8;b=LI.ich}
-    else{const X=Math.round(e.x),Y=Math.round(e.y);if(!nass(X,Y+1)&&!nass(X,Y))continue;x=Math.round(e.x*T-ox+(e.wx||0));y=Math.round(e.y*T-oy+(e.wy||0));if(e.prop==='owkutter'){b=liBilder.get('ding|'+S.map+e.id+e.prop+'00');if(!b)LI.frei=LI.frei||{key:'ding|'+S.map+e.id+e.prop+'00',e:{...e}}}else if(e.look||e.lk){const lk=e.lk||LK[e.look];if(!lk||lk.mon)continue;y-=8;b=liUmriss({...lk,fr:0},1,{},1,liOrt(S.map).kante[0])}}
-    if(!b||b.leer||x<-60||x>W+60)continue;const F=y+b.y+b.h-1;for(let j=0;j<b.h;j++)g.drawImage(b.c,0,b.h-1-j,b.w,1,x+b.x+welle(F+j+oy),F+j,b.w,1)}
+  wsSpiegel(ox,oy,L,p,welle);
   g.globalAlpha=1}
 // Nach dem Ufer: Glitzern und die festen Schatten
 function lichtBoden(ox,oy,L){

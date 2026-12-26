@@ -12,13 +12,13 @@ function lfTakt(id,x,y){
   let s=LF.wer.get(id);
   if(!s){if(LF.wer.size>120)LF.wer.clear();LF.wer.set(id,s={x,y,p:.3,a:0,v:0,zu:now,seit:-1e9,r:null});return null}
   if(s.zu===now)return s.r;
-  const dt=Math.min(100,now-s.zu);let d=Math.abs(x-s.x)+Math.abs(y-s.y);
+  const dt=Math.min(100,now-s.zu);let mx=x-s.x,my=y-s.y,d=Math.abs(mx)+Math.abs(my);
   if(d>20||now-s.zu>400){d=0;s.a=0}// versetzt oder lange nicht im Bild
   s.x=x;s.y=y;s.zu=now;
   if(d>.01){
     const v=d/dt*1000;s.v=s.a?s.v+(v-s.v)*.3:v;s.seit=now;
     if(!s.a)s.g=s.v<62?1:0;else if(s.v<55)s.g=1;else if(s.v>70)s.g=0;
-    s.p=(s.p+d/(s.g?15:24))%1;s.a=Math.min(1,s.a+dt/70)}
+    const h=Math.floor(s.p*2);s.p=(s.p+d/(s.g?15:24))%1;if(Math.floor(s.p*2)!==h)wsTritt(id,x,y,mx,my,h,!s.g);s.a=Math.min(1,s.a+dt/70)}
   else if(now-s.seit>45)s.a=Math.max(0,s.a-dt/130);
   return s.r=s.a<.12?null:{p:Math.floor(s.p*LF_N)%LF_N,a:s.a>.65?1:.5,g:s.g}}
 

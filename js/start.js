@@ -66,6 +66,7 @@ function drawWalk(){
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
   landZeichnen(ox,oy);
   wetterBoden(ox,oy);
+  wsBoden(ox,oy);
   ortTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
@@ -140,6 +141,7 @@ function drawWalk(){
     figLicht({...lk,fr:0,...(lf?{lf}:{}),eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8,1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   naturEnde();
+  wsVorn(ox,oy);
   ortsLeben(ox,oy);
   // Schilder über Händlern, Schmiede, Gasthaus usw.
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
