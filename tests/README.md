@@ -194,3 +194,4 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node begegnungen-test.mjs` (etwa eine Minute) prüft die zufälligen Begegnungen unterwegs (js/begegnungen.js) mit einem alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela: eine Begegnung mit echtem Kampf, alle Begegnungen mit allen Antworten, freie Plätze auf sieben Karten, Abstand zu Reitern und Jägern auf 6000 Schritten.
 - `node ortsruf-test.mjs`: Ruf in den Orten (js/ortsruf.js): Stufen, Grüßen, Tuscheln, Weglaufen und Zurückkommen, Preise, Gasthaus, Menü, Englisch, etwa anderthalb Minuten
+- `node frisuren-test.mjs`: Frisuren und Barbier (js/frisuren.js, js/barbier.js): fünf Frisuren je Held in Porträt, Kampf und Karte, Ablauf, Gold, Speichern, Deutsch und Englisch, PC und Handy, etwa eine Minute
