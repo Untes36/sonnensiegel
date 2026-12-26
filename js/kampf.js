@@ -735,12 +735,14 @@ async function battle(ids,o={}){
   const pan=el('bp','<div class="bx"></div><div class="bx"></div>');B.enEl=pan.children[0];B.paEl=pan.children[1];
   B.msgEl=el('bm','');B.msgEl.style.visibility='hidden';spdBtn();
   updPanel();
-  for(const e of B.en)e.ox=-190;B.pa.forEach(m=>{m.ox=130;m.run=1});
+  // Der Boss kommt nicht mit den anderen herein, er hat seinen eigenen Auftritt (js/bossauftritt.js)
+  const boss=o.boss?boaDraussen():null;
+  for(const e of B.en)if(e!==boss)e.ox=-190;B.pa.forEach(m=>{m.ox=130;m.run=1});
   if(o.boss){pan.style.transition='opacity .3s';pan.style.opacity='0';B.lbk=1}
   await fadeTo(0,200);
-  await Promise.all([...B.en.map((e,i)=>anim(520+i*90,k=>e.ox=-190*(1-k),EASE.o)),...B.pa.map((m,i)=>anim(480+i*90,k=>m.ox=130*(1-k),EASE.o))]);
+  await Promise.all([...B.en.filter(e=>e!==boss).map((e,i)=>anim(520+i*90,k=>e.ox=-190*(1-k),EASE.o)),...B.pa.map((m,i)=>anim(480+i*90,k=>m.ox=130*(1-k),EASE.o))]);
   B.pa.forEach(m=>{m.ox=0;m.run=0});
-  if(o.boss)await bossIntro(pan);
+  if(boss){await bossIntro(pan);boaFertig()}
   await bmsg(o.intro||(en.every(e=>trueF(e.d))?(en.some(e=>e.d.real)?'Wilde Biester greifen an!':'Räuber versperren den Weg!'):S.seal?'Die Schatten greifen an!':'Sie stellen sich euch in den Weg.'),900);
   let res=null;B.runde=0;await gKampfStart();
   while(!res){
@@ -796,36 +798,6 @@ async function battle(ids,o={}){
     if(pool.length){const k=pick(pool);await Nar(S.seal?'Zwischen der Asche glänzt etwas...':'Einer der Fliehenden hat etwas fallen lassen...');await gainGear(k,'Gefunden')}
   }
   return res;
-}
-/* ---------- Boss-Auftritt: Letterbox-Balken, Blitz, Namenseinblendung ---------- */
-async function bossIntro(pan){
-  const e=B.en.find(x=>x.d.boss)||B.en[0];if(!e)return;
-  B.dimT=.6;
-  if((B.lbk||0)<1)await anim(380,k=>B.lbk=k,EASE.o);
-  const[cx,cy]=eC(e);
-  eff(420,k=>{g.fillStyle=`rgba(255,250,235,${(1-k)*.9})`;g.fillRect(-40,-40,W+80,H+80)});
-  shake(5,520);zoom(cx,cy,.16,1100);sfx('hit');buzzL();
-  burst(cx,cy,18,['#ffffff','#ffe07a',S.seal&&!trueF(e.d)?'#6c3399':'#e8bf5a'],{vmin:40,vmax:140,g:40,lmin:500,lmax:900});
-  B.bname={t0:T0(),n:tr(eName(e)),loc:tr(MAPS[S.map].name)};
-  await sleep(1700);
-  B.dimT=0;
-  await anim(320,k=>{B.lbk=1-k;if(B.bname)B.bname.out=k},EASE.i);
-  B.lbk=0;B.bname=null;
-  if(pan)pan.style.opacity='';
-}
-function drawBossBars(){
-  if(!B.lbk)return;
-  const h=Math.round(30*B.lbk);g.fillStyle='#000';g.fillRect(0,0,W,h);g.fillRect(0,180-h,W,H-180+h);
-  const n=B.bname;if(!n)return;
-  const k=Math.min(1,(now-n.t0)/450),e=1-(1-k)**3,a=1-(n.out||0);
-  g.save();g.globalAlpha=Z.globalAlpha=a;
-  // Ort oben rechts, klein
-  zText(n.loc,W-10+(1-e)*40,h/2+1,9,'#c8bce8',{titel:1,al:'right',bl:'middle',rand:0});
-  // Name unten links, gleitet herein, goldene Linie darunter
-  const x=12-Math.round((1-e)*120),y=180-h/2-2;
-  zText(n.n,x,y,15,'#ffe07a',{titel:1,al:'left',bl:'middle',rand:3,rc:'#2a1806'});
-  const tw=Math.round(Z.measureText(n.n).width*e);Z.globalAlpha=1;g.fillStyle='#e8bf5a';g.fillRect(x,y+9,tw+20,1);g.fillStyle='#fff6c0';g.fillRect(x+tw+18,y+8,3,3);
-  g.restore();
 }
 function endBattleUI(){if(!B)return;if(B.autoEl)B.autoEl.remove();if(B.spdEl)B.spdEl.remove();B.enEl.parentNode.remove();B.msgEl.remove();B=null}
 const FUNDE=['Gefunden: ein halber Laib Brot, noch warm.','Gefunden: ein Holzpferd mit drei Beinen.','Gefunden: eine Haarspange aus Messing.','Gefunden: ein Fingerhut.','Gefunden: ein zerkauter Kinderlöffel.','Gefunden: eine Sichel mit abgegriffenem Griff.','Gefunden: ein Bündel Briefe, mit Schnur verknotet.','Im Fallen flüstert einer der Schatten: »Anna...«','Im Fallen flüstert einer der Schatten: »Mama?«','Im Fallen flüstert einer der Schatten: »Tomek, lauf...«'];

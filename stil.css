@@ -115,6 +115,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rend
 .vision.on canvas{background:radial-gradient(circle at 50% 35%,#7a8aa8,#1a2232 75%);border-color:#9ab8d8}
 .vision.on p{opacity:1}
 /* Das große Siegel beim Riss (js/risseffekt.js) */
+#ui .boatipp{position:absolute;inset:0;cursor:pointer}
 #ui .rissbild{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;image-rendering:auto}
 #cv{transition:filter .18s}
 body.truth #cv{filter:grayscale(.9) sepia(.3) hue-rotate(175deg) saturate(1.5) brightness(.82) contrast(1.1)}

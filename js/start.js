@@ -211,6 +211,7 @@ function drawBattle(){
   for(const e of ens){
     let a=1,sink=0;
     if(e.dying!==undefined&&now>e.dying){const k=(now-e.dying)/(trueF(e.d)||!S.seal?1100:700);if(k>=1)continue;a=trueF(e.d)||!S.seal?Math.min(1,2-2*k):1-k;sink=trueF(e.d)||!S.seal?0:k*e.s*3}
+    if(e.boa){if(!boaVor(e))continue;if(e.boa.a!=null)a*=e.boa.a}// Boss-Auftritt: js/bossauftritt.js
     const human=trueF(e.d)||!S.seal||unveil()||flick('b'+e.x+e.y);
     const breath=e.hp>0&&!e.ox?(human||e.lk.dog?(Math.floor(now/1000+e.x*.1)%2):Math.round(Math.sin(now/420+e.x)*2.2)-2):0;
     const bwE=bwGegnerDabei(e)&&e.hp>0;
@@ -224,6 +225,7 @@ function drawBattle(){
     const eo={hd:1,flip:!e.lk.dog!==!!e.back,shadow:!human};
     trail(e,x,y,e.run||ep==='strike',lk2=>drawActor(lk2,x,y,e.s,eo,erot||0),elk,e.s,eo,human?'#ffffff':'#c060ff');
     actorLicht(elk,x,y,e.s,{...eo,alpha:a,tint:e.flash>now?(e.hp<=0&&!human?'#ff7aa0':'#ffffff'):null},erot||0,e.y+(e.oy>0?e.oy:0)+e.s*32);
+    if(e.boa){if(e.boa.ts>0)drawActor(elk,x,y,e.s,{...eo,alpha:a*e.boa.ts,tint:e.boa.ton},erot||0);g.restore();continue}
     stVis(e,x+e.s*12,y+e.s*2);
     if(!human&&e.hp>0&&Math.random()<.12*e.s)B.parts.push({x:x+rnd(5,19)*e.s,y:y+rnd(6,30)*e.s,vx:rnd(-6,6),vy:rnd(-28,-14),g:-8,t0:T0(),life:rnd(600,1100),col:pick(['#2a1040','#4b206b','#170823','#6c3399']),sz:e.s});
     if((e.lk.mon==='schatten'||e.lk.mon==='reiter')&&e.hp>0&&Math.random()<.18*e.s)B.parts.push({x:x+rnd(4,22)*e.s,y:y+rnd(4,28)*e.s,vx:rnd(-5,5),vy:rnd(-24,-10),g:-6,t0:T0(),life:rnd(700,1200),col:pick(['#1e1830','#3e2e66','#0c0816','#5a4a90']),sz:e.s});
