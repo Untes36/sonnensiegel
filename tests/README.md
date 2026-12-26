@@ -48,6 +48,8 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 ## Sirenen
 
+`node gebietsgegner-test.mjs` (etwa 1 Minute) prüft die 14 Gebietsgegner: Auftauchen je Gebiet, Zeichnung, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
+
 `node sirenen-test.mjs` (etwa 30 Sekunden) prüft die Sirenen der Möwenbucht: Auftauchen bei Tag und Nacht, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
 
 ## Balance auf allen Schwierigkeiten
@@ -187,3 +189,5 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 - `node laufen-test.mjs`: Laufen auf der Karte (js/laufen.js), alle Figuren in allen Bildern, gleichmäßiges Tempo, etwa eine halbe Minute
 - `node schwertschild-test.mjs`: Kael mit Schwert und Schild (js/schwertschild.js), alle Rüstungen, fünf Techniken, Kaela unverändert, etwa eine Viertelminute
 - `node wasser-test.mjs`: Wasser (js/wasser.js): Brandung, Spiegelbilder, Pfützen, Spritzer und Spuren auf allen Karten, PC, Handy und Licht „Einfach“, etwa anderthalb Minuten
+
+`node begegnungen-test.mjs` (etwa eine Minute) prüft die zufälligen Begegnungen unterwegs (js/begegnungen.js) mit einem alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela: eine Begegnung mit echtem Kampf, alle Begegnungen mit allen Antworten, freie Plätze auf sieben Karten, Abstand zu Reitern und Jägern auf 6000 Schritten.
