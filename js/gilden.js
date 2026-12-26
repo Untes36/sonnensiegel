@@ -21,7 +21,8 @@ function geRang(g){
   const p=GE_P[g];if(!p||!geFl()[p+'_ein'])return 0;
   if(geMeister()===g)return 5;const zu=n=>geFl()[p+'_m'+n]===3;
   return[5,6,7].every(zu)?4:[2,3,4].every(zu)?3:zu(1)?2:1}
-const gOffen=()=>{const f=geFl();return !!(S&&f.hirte&&!S.tt&&!S.rb&&!S.auR&&!f.endA&&!f.lichtWeg&&!(f.endB&&!f.route)&&!auAktiv())};
+let G_ZEIGT=0;// 1, solange questwechsel.js die ruhenden Aufträge für die Liste sammelt
+const gOffen=()=>{const f=geFl();return !!(S&&f.hirte&&!S.tt&&!S.rb&&!S.auR&&!f.endA&&!f.lichtWeg&&!(f.endB&&!f.route)&&(G_ZEIGT||!auAktiv()))};
 // Schmiede: ab Geselle 15 Prozent Nachlass, ab Altgeselle ein Stück je Held eine Stufe weiter, Waffe +4, Rüstung +5 (smithMenu in story.js, Schmelzstahl in schmelze.js)
 const GE_VIER={g:600,m:{schuppe:3,splitter:3}};
 const upMax=(m,id)=>(geRang('esse')>=4&&(!geFl()['vier_'+m.id]||geFl()['vier_'+m.id]===id)?1:0)+upBasis(EQ[id]&&EQ[id].s);

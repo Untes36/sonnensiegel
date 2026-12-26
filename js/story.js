@@ -453,6 +453,12 @@ async function questDrop(o){
   const st=(S.quest||{}).kraut;if(!st||st.done||o.boss||(S.herb||0)>=3||!['moor','pass'].includes(S.map)||Math.random()>.45)return;
   S.herb=(S.herb||0)+1;await bmsg(`Gefunden: Mondkraut (${S.herb}/3)`,1000);
 }
+async function qZahlen(q){
+  S.quest[q.id].done=1;S.gold+=q.gold;for(const[k,n] of Object.entries(q.it))S.items[k]=(S.items[k]||0)+n;if(q.herb)S.herb=0;
+  sfx('lvl');await Nar(`Auftrag erledigt! Belohnung: ${q.gold} Gold`+Object.entries(q.it).map(([k,n])=>`, ${IT[k].n} ×${n}`).join('')+'.');
+  if(q.id==='moor'){await Nar('Auf der Quittung steht: „Torfstecher, Irrmoor, 4 Köpfe.“ Kael liest es zweimal.');await addRiss('torf')}
+  save();
+}
 async function questBoard(){
   if(!S.seal){
     if(!S.flags.brettR){S.flags.brettR=1;await Nar('Das Anschlagbrett des Ordens. Ohne Siegel liest Kael, was wirklich darunter steht.');
@@ -470,10 +476,7 @@ async function questBoard(){
       if(a===0){S.quest[q.id]={base:q.kill?((S.kills||{})[q.kill]||0):0};sfx('ok');toast('Auftrag angenommen');if(q.herb)S.herb=0}continue}
     if(st.done){await info(`<h3>${esc(q.t)}</h3><p>Erledigt.</p>`);continue}
     if(qProg(q)<q.n){await info(`<h3>${esc(q.t)}</h3><p>${esc(q.d)}</p><p>Fortschritt: ${qProg(q)}/${q.n}<br>Belohnung: ${esc(rew)}</p>`);continue}
-    st.done=1;S.gold+=q.gold;for(const[k,n] of Object.entries(q.it))S.items[k]=(S.items[k]||0)+n;if(q.herb)S.herb=0;
-    sfx('lvl');await Nar(`Auftrag erledigt! Belohnung: ${rew}.`);
-    if(q.id==='moor'){await Nar('Auf der Quittung steht: „Torfstecher, Irrmoor, 4 Köpfe.“ Kael liest es zweimal.');await addRiss('torf')}
-    save();
+    await qZahlen(q);
   }
 }
 async function bossJost(){

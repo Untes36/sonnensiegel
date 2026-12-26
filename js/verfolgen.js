@@ -23,12 +23,15 @@ function zielTgts(){
 const zielTgt=()=>zielTgts()[0]||null;
 const zielText=g=>g.neben?gT('Nebenziel')+': '+gT(g.t):gT(g.t);
 // Geschaffte Nebenziele geben ihren Platz frei. War es das letzte, führt der Pfeil wieder zum Hauptziel.
+// S.zielTeil merkt sich den Abschnitt der Geschichte: Verschwindet ein Ziel beim Wechsel, ist es zu Ende gegangen und nicht geschafft.
+// Ziele, die nur ruhen (ohne Ort in der Liste), behalten ihren Platz.
 function zielPruefen(){
-  if(S.rb||S.tt)return;const P_=zielPlaetze();if(!P_.some(k=>k))return;
-  const da=nebenziele().map(x=>x.k),weg=P_.filter(k=>k&&!da.includes(k));if(!weg.length)return;
+  if(S.rb||S.tt)return;const teil=S.flags.endB||S.flags.lichtWeg?2:S.flags.auW?1:0,wechsel=S.zielTeil!==teil;S.zielTeil=teil;
+  const P_=zielPlaetze();if(!P_.some(k=>k))return;
+  const da=goalTeile().side.map(x=>x.k),uebrig=P_.some(k=>k&&da.includes(k)),weg=P_.filter(k=>k&&!da.includes(k));if(!weg.length)return;
   S.ziele=P_.map(k=>da.includes(k)?k:null);GPc=null;
-  const ohne=S.zielOhne;if(!da.length)S.zielOhne=0;
-  toast(!da.length&&ohne?'Nebenziel abgeschlossen. Der Pfeil zeigt wieder zum Hauptziel.':'Nebenziel abgeschlossen.');
+  const ohne=S.zielOhne;if(!uebrig)S.zielOhne=0;
+  toast(wechsel?'Einige Nebenziele sind mit diesem Abschnitt zu Ende gegangen.':!uebrig&&ohne?'Nebenziel abgeschlossen. Der Pfeil zeigt wieder zum Hauptziel.':'Nebenziel abgeschlossen.');
 }
 Object.assign(MI,{
  zHaupt:['..kk........','.kykkkkk....','.kykyyykkk..','.kykyyyyyyk.','.kykyyyyyk..','.kykyyyyyyk.','.kykggyyyyk.','.kykkkgggk..','.kyk..kkk...','.kyk........','.kGk........','.kkk........'],
@@ -54,14 +57,14 @@ async function zieleMenu(){
     const d=UI.querySelector('.zielm');if(d){d.scrollTop=oben;d.addEventListener('scroll',()=>{if(d.isConnected)oben=d.scrollTop})}
     const r=await wahl;
     if(r<0||r===it.length-1)return;st=r;
-    const P_=zielPlaetze().map(k=>N.some(n=>n.k===k)?k:null);
+    const P_=zielPlaetze().map(k=>side.some(n=>n.k===k)?k:null);
     if(!r){
       if(!N.length){toast('Ohne Nebenziel bleibt das Hauptziel markiert.');continue}
       S.zielOhne=haupt?1:0;
     }else{
       const k=L[r-1].k,i=P_.indexOf(k);
       if(i>=0)P_[i]=null;
-      else{let f=Z_ART.findIndex((_,i)=>!P_[i]);if(f<0){toast('Mehr als vier Nebenziele gehen nicht. Wähle erst eins ab.');continue}
+      else{let f=Z_ART.findIndex((_,i)=>!P_[i]);if(f<0)f=P_.findIndex(k=>!N.some(n=>n.k===k));/* ein ruhendes Ziel macht Platz */if(f<0){toast('Mehr als vier Nebenziele gehen nicht. Wähle erst eins ab.');continue}
         P_[f]=k;if(!OPT.guide)toast('Der Pfeil ist in den Einstellungen unter „Zielhilfe“ ausgeschaltet.')}
       if(!P_.some(k=>k))S.zielOhne=0;
     }

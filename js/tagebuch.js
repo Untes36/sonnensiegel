@@ -279,8 +279,8 @@ async function tarekBitte(){
 async function tarekFamilie(){
   const f=S.flags,sh=S.seal;
   if((S.items.trank||0)<3){await Nar(sh?'Im Schatten des Bootshauses kauern dunkle Gestalten. Sie zucken zurück.':'Im Schatten des Bootshauses kauert eine Familie. Das Kind hustet.');return Nar(`Kael hat nur ${S.items.trank||0} Heiltränke dabei. Tarek hat um drei gebeten.`)}
-  const r=await ask(sh?'Dunkle Gestalten kauern am Bootshaus. Eine davon ist klein und hustet.':'Eine Familie kauert am Bootshaus. Das Kind glüht vor Fieber.',['Drei Heiltränke geben','Dem Orden melden','Später']);
-  if(r===2||r<0)return;
+  const r=await ask(sh?'Dunkle Gestalten kauern am Bootshaus. Eine davon ist klein und hustet.':'Eine Familie kauert am Bootshaus. Das Kind glüht vor Fieber.',sh?['Drei Heiltränke geben','Dem Orden melden','Später']:['Drei Heiltränke geben','Später']);
+  if(r===(sh?2:1)||r<0)return;
   if(r===1){f.tq=3;f.tarekB=(f.tarekB||0)+1;addRuf('ruf_orden',1);S.gold+=150;
     await Nar('Kael meldet das Bootshaus. Am Abend legen Ordensritter Ketten an. Der Orden zahlt 150 Gold.');
     if(has('lyra'))await Ly('Hundertfünfzig Gold. Für ein Kind mit Fieber.');save();return}
