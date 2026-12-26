@@ -137,6 +137,7 @@ function drawWalk(){
     const al=e.alpha==null?1:e.alpha;
     if(al>.5)gshadow(sx,sy);
     if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T+(e.wx||0),e.y*T-8+(e.wy||0));else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
+    if(!sh&&tiFigur(e,lk,sx,sy,{lf,side,back,rechts,al}))continue;// Hunde und Wölfe, die als Figuren dastehen
     if(lk.mon){const mk={...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'};
       // Ungeheuer laufen mit den fließenden Bildern aus dem Kampf
       figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
