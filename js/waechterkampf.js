@@ -64,7 +64,8 @@ const waName=id=>waKette(id)?'Sonnenlöwe':WA[id].n[0];
 const waLook=id=>waKette(id)&&!S.seal?LK.ilvarkette:LK[id];
 
 /* ---------- Werte ---------- */
-const WA_LP=.85,WA_KRAFT=[1.3,.24],WA_ABWEHR=1.15,WA_SCHWACH=.75;
+// David, 26.12.2026: Gerufene Wächter waren zu stark. Vorher WA_LP .85, WA_KRAFT [1.3,.24], Aelis’ Ultimate .62 je Blitz (WA_ENDE)
+const WA_LP=.75,WA_KRAFT=[.94,.17],WA_ABWEHR=1.15,WA_SCHWACH=.75;
 function waWerte(id,helden){
   const st=helden.map(stats),mx=k=>Math.max(...st.map(s=>s[k])),su=st.reduce((a,s)=>a+s.mhp,0),f=WA[id].f,q=id==='ilvar'&&S.flags.waSchwach?WA_SCHWACH:1,
     kr=Math.max(mx('atk'),mx('mag'))*(WA_KRAFT[0]+WA_KRAFT[1]*helden.length)*q;
@@ -312,7 +313,7 @@ const WA_ENDE={
   vesper:{m:3.6,mag:1,folge:t=>{if(WA_SCHATTEN.has(t.id)&&!t.d.boss){hurt(t,t.hp,1);B.waHeimweg=1}}},
   ilvar:{m:3.1,mag:1,el:'licht',folge:t=>addSt(t,'blind',3,1)},
   linnar:{m:2.7,nach:l=>{for(const m of l)if(m.hp>0)waHeld(m,.6)},sagt:'Ein Blatt fällt auf jeden, der noch steht.'},
-  aelis:{m:.62,mag:1,nach:l=>{for(const m of l)if(m.hp>0){m.eilig=3;m.st.spd+=6;const[x,y]=pC(m);fx(x,y-20,'Schneller','#a8f8ff')}},sagt:'Der Wind schiebt die Helden nach vorn.'},
+  aelis:{m:.4,mag:1,nach:l=>{for(const m of l)if(m.hp>0){m.eilig=3;m.st.spd+=6;const[x,y]=pC(m);fx(x,y-20,'Schneller','#a8f8ff')}},sagt:'Der Wind schiebt die Helden nach vorn.'},
   odrun:{m:2.8,nach:l=>{for(const m of l)if(m.hp>0){setBuf(m,'def',4);const[x,y]=pC(m);fxDome(x,y,'#ffc070');fx(x,y-20,'Abwehr ↑','#ffc070')}},sagt:'Der Berg steht jetzt vor den Helden.'},
   marun:{m:3,mag:1,el:'eis'},
   vharn:{m:3.7,mag:1,el:'feuer'},
