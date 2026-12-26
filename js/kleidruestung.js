@@ -101,6 +101,13 @@ const kpPortraet=function(M,F){for(const s of[-1,1])kpSchulter(M,F,F.a,s);kpBrus
 
 /* ---------- Einbau ---------- */
 HELD.haar.kaela.ruest=kpRuest;HE_KARTE.kaela.kleid=kpKarte;ANIME.kaela.kleid=kpPortraet;
+// Schulter- und Gürtelschmuck der besonderen Rüstungen ist für Kaels breite Schultern gemalt: bei ihr kleiner, damit das Kleid zu sehen bleibt
+let kpKlein=0;
+const kpSchmal=(mal,k,cx,cy)=>function(A,...r){
+  if(!kpKlein)return mal(A,...r);
+  const B=new Map();mal((x,y,w,h,c)=>{x=Math.round(x);y=Math.round(y);for(let j=0;j<h;j++)for(let i=0;i<w;i++)B.set((x+i)+','+(y+j),c)},...r);
+  for(let y=-4;y<36;y++)for(let x=-6;x<34;x++){const c=B.get(Math.round(cx+(x-cx)/k)+','+Math.round(cy+(y-cy)/k));if(c)A(x,y,1,1,c)}};
+for(const k of Object.keys(ERUEST)){const e=ERUEST[k];if(e.s)e.s=kpSchmal(e.s,.7,13.2,14.4);if(e.b&&/^gw/.test(k))e.b=kpSchmal(e.b,.72,12,20)}
 // Strumpfhose und Stiefel in der Farbe der Rüstung
-{const alt=HELD.kampf;HELD.kampf=function(o,...r){if(heId(o)==='kaela'&&!o.vampX&&HELD.haar.kaela.ruest===kpRuest&&o.a){const f=kpFarben(o.a);o={...o,legs:gbMix(f.tuch,'#1a1430',f.orden||o.a.gold?.86:.68),boots:f.leder||o.a.t==='schuppe'?gbMix(f.metall,'#1a1034',.2):f.metall}}return alt.call(this,o,...r)}}
+{const alt=HELD.kampf;HELD.kampf=function(o,...r){if(heId(o)==='kaela'&&!o.vampX&&HELD.haar.kaela.ruest===kpRuest&&o.a){const f=kpFarben(o.a);o={...o,legs:gbMix(f.tuch,'#1a1430',f.orden||o.a.gold?.86:.68),boots:f.leder||o.a.t==='schuppe'?gbMix(f.metall,'#1a1034',.2):f.metall};kpKlein=1;try{return alt.call(this,o,...r)}finally{kpKlein=0}}return alt.call(this,o,...r)}}
 {const alt=heKarte;heKarte=function(o,...r){if(heId(o)==='kaela'&&!o.vampX&&o.a){const f=kpFarben(o.a);o={...o,legs:gbMix(f.tuch,'#1a1430',f.orden||o.a.gold?.86:.68),boots:gbMix(f.metall,'#1a1034',.12)}}return alt.call(this,o,...r)}}
