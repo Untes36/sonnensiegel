@@ -245,7 +245,7 @@ function uwWahl(){
   return r}}
 
 /* ---------- Sprechblase ---------- */
-const UW={S:null,map:null,ort:0,r:null,st:null,i:0,rest:0,el:null,mund:null,weg:0};
+const UW={S:null,map:null,ort:0,r:null,st:null,i:0,rest:0,el:null,weg:0};
 function uwStart(r){UW.r=r;UW.st=S;UW.i=0;UW.rest=0;UW.weg=0;uwZeile()}
 function uwEnde(){UW.r=null;if(UW.el)UW.el.classList.remove('an')}
 const uwDauer=t=>Math.max(2400,1100+t.length*[75,58,50,50][OPT.txt??1]);
@@ -254,9 +254,7 @@ function uwZeile(){
   if(!UW.el){UW.el=document.createElement('div');UW.el.setAttribute('role','status');document.getElementById('screen').appendChild(UW.el)}
   const text=gT(de),d=UW.el;
   d.innerHTML=`<canvas width="64" height="60"></canvas><div><b>${esc(gT(m.n))}</b><p>${esc(text)}</p></div>`;
-  // Mund auf und zu: beide Bilder einmal zeichnen, danach nur noch umschalten
-  const ex=exprOf(de),bilder=[0,1].map(k=>{const c=document.createElement('canvas');c.width=64;c.height=60;drawPortrait(c,{o:lookOf(m)},0,ex,k);return c});
-  const uc=d.querySelector('canvas');uc.width=bilder[0].width;uc.height=bilder[0].height;uc.className=bilder[0].className;UW.mund={c:uc.getContext('2d'),bilder,k:-1};
+  const uc=d.querySelector('canvas');if(!lebendig(uc,{o:lookOf(m)},{text,de}))drawPortrait(uc,{o:lookOf(m)},0,exprOf(de));
   // Steht Kael oben im Bild, rückt die Blase nach unten
   d.className='uw nt'+(P.py-auKamera()[1]<H*.4?' unten':'');
   UW.rest=UW.ges=uwDauer(text);mumBurst(m.n,text)}
@@ -271,8 +269,6 @@ function uwTick(dt){if(slUhr(dt))return;
   UW.el.classList.add('an');
   UW.el.classList.toggle('tief',!!UI.querySelector('.toast'));
   UW.rest-=dt;
-  const redet=UW.ges-UW.rest<UW.ges*.6,k=redet&&Math.floor(now/130)%2?1:0,M=UW.mund;
-  if(M.k!==k){M.k=k;M.c.clearRect(0,0,M.c.canvas.width,M.c.canvas.height);M.c.drawImage(M.bilder[k],0,0)}
   if(UW.rest>0)return;
   if(++UW.i<UW.r.z.length)return uwZeile();
   const u=uwMerken();u.g[UW.r.id]=1;u.n=0;uwEnde()}
