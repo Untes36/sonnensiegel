@@ -75,7 +75,10 @@ function liMerken(key,mach){let b=liBilder.get(key);if(b){if(liBilder.size>200){
   liBilder.set(key,b=mach());return b}
 function liUmriss(o,s,opt,seite,rgb){
   const key=JSON.stringify({...o,eye:0})+'|'+s+(opt.hd?'k':opt.side?'s':opt.back?'r':'v')+(opt.flip?'f':'')+(opt.shadow?'d':'')+seite+rgb;
-  return liMerken(key,()=>{const px=Math.ceil((opt.hd?36:10)*s),ob=Math.ceil((opt.hd?34:14)*s),[c,t]=liLein(Math.ceil((opt.hd?24:16)*s)+px*2,Math.ceil((opt.hd?32:24)*s)+ob+8,true);
+  return liMerken(key,()=>{let px=Math.ceil((opt.hd?36:10)*s),ob=Math.ceil((opt.hd?34:14)*s);
+    // groß gemalte Bosse ragen weit über das Grundmaß hinaus: Platz auch für Hieb und Zauber lassen, sonst wird die Kante abgeschnitten
+    if(opt.hd&&o.mon){let l=0,r=0,h=0;for(const p of hdBuild({...o,eye:'open'})){l=Math.max(l,-p[0]);r=Math.max(r,p[0]+p[2]-24);h=Math.max(h,-p[1])}px=Math.max(px,Math.ceil((Math.max(l,r)+8)*s));ob=Math.max(ob,Math.ceil((h+8)*s))}
+    const[c,t]=liLein(Math.ceil((opt.hd?24:16)*s)+px*2,Math.ceil((opt.hd?32:24)*s)+ob+8,true);
     fig({...o,eye:'open'},px,ob,s,{...opt,alpha:null,tint:null,noAura:1,still:1,ctx:t});return liLesen(c,t,-px,-ob,seite,rgb)})}
 // Schatten eines Bildes: kx = nach links je Pixel Höhe, ky = nach unten je Pixel Höhe
 function liSchatten(b,x,y,kx,ky,a){

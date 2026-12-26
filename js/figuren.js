@@ -485,28 +485,7 @@ function monMake(o,P,pose,fr,sw){
     A(20,-1+q+ry,3,3,ca?'#c8ffff':orb,1);A(21,0+q+ry,1,1,'#ffffff');
     if(ca){A(23,-2+q+ry,1,2,zz);A(22,-3+q+ry,1,1,zz);A(19,-3+q+ry,1,1,zz);A(23,4+q+ry,1,2,zz)}
     return P}
-  if(o.mon==='mondlose'){const q=sw?-1:0,t=fr?1:0,hr='#2c2042',hs='#463a6a',hh='#8a7ac0',sk='#cfc4e8',skd='#9a8ec0',gw='#2a1e48',gd='#140c26',gt='#7a6ab8',
-      pale='#f0ecff',ca=st||pose==='cast';if(st)ox=1;
-    // schwarzer Mond mit fahlem Kranz hinter dem Kopf
-    for(let y=-6;y<=12;y++){const w=Math.round(Math.sqrt(Math.max(0,81-(y-3)**2)));if(w>0){A(13-w,y+q,w*2,1,'#b8a8f0');if(w>1)A(14-w,y+q,w*2-2,1,'#4a3c80');if(w>2)A(15-w,y+q,w*2-4,1,'#06030c')}}
-    A(9,-5+q,3,1,'#ffffff');A(5,1+q,1,2,'#ffffff');
-    // die Toten hinter ihr: blasse Gesichter im Dunkel
-    [[0,5,0],[-1,13,1],[1,20,0]].forEach(([x,y,k])=>{const b=(fr+k)%2;A(x+1,y+b,3,1,'#6a6298');A(x,y+1+b,5,3,'#6a6298');A(x+1,y+4+b,3,1,'#4a4278');A(x+2-b,y+5+b,2,2,'#3a3466');A(x+1,y+2+b,1,1,'#f0ecff');A(x+3,y+2+b,1,1,'#f0ecff');A(x+2,y+3+b,1,1,'#1a1428')});
-    // langes Haar, weht nach hinten
-    A(10,1+q,6,4,hr);A(8,3+q,6,8,hr);A(6-t,8+q,5,8,hr,1);A(5-t,15+q,4,7,hs,1);A(4,21+q,3,5,hs);A(7,10+q,3,10,hr);A(9,4+q,2,1,hh);A(7-t,10+q,1,5,hh);A(6-t,17+q,1,3,hh);A(5,22+q,1,2,hh);
-    // Kleid aus Schatten mit fahlen Borten, unten in Fetzen
-    A(10,11+q,7,8,gw,1);A(9,18+q,9,5,gw,1);A(8,22,11,4,gw,1);A(7,24,13,2,gw);A(18,20+q,1,4,gd);A(11,12+q,1,10,gt);A(16,13+q,1,8,gd);A(10,11+q,7,1,gt);A(9,22,9,1,gt);A(13,15+q,2,1,pale);
-    for(let i=0;i<6;i++){const l=2+((i+fr)%3);A(7+i*2,26,2,l,i%2?gd:gw);A(7+i*2+(i%2),26+l,1,1,gt)}
-    // Hals und Kopf (Blick nach rechts)
-    A(13,9+q,2,2,sk);A(12,2+q,6,8,sk,1);A(11,1+q,7,2,hr);A(11,2+q,2,8,hr);A(13,3+q,1,1,hh);A(17,8+q,1,1,skd);
-    if(hu||bl)A(15,5+q,2,1,'#3a2a5a');else{A(15,5+q,2,1,'#a8f0ff');A(16,5+q,1,1,'#ffffff')}
-    A(15,6+q,1,3,'#24183a');A(16,8+q,1,1,'#7a4a7a');
-    // Stirnreif mit Mondsichel
-    A(11,1+q,7,1,'#e8e4f4');A(14,-1+q,3,2,pale);A(15,-1+q,2,1,'#06030c');
-    // Arm nach vorn, eine kalte Mondflamme in der Hand
-    const ry=st?-3:ca?-5:0;A(16,12+q,2,3,gw,1);A(18,13+q+ry,3,2,gw);A(21,13+q+ry,1,2,sk);
-    A(21,10+q+ry,2,3,ca?'#ffffff':'#c8f4ff',1);A(22,9+q+ry,1,1,pale);if(ca){A(23,8+q+ry,1,1,pale);A(20,8+q+ry,1,1,hh);A(23,12+q+ry,1,1,hh)}
-    return P}
+  // Mondlose: js/mondwolf.js
   if(o.mon==='kraehe'){const q=sw?-2:0,up=fr===1,bk='#d8a040';if(st)ox=2;
     if(up){A(2,4+q,4,3,d);A(4,6+q,6,4,b);A(7,9+q,5,4,b);A(3,5+q,2,1,l)}else{A(1,18+q,6,3,d);A(3,15+q,8,4,b);A(2,19+q,3,2,d)}
     A(4,20+q,5,2,d);A(1,21+q,4,2,d);A(8,13+q,10,9,b,1);A(9,12+q,7,1,b);A(10,15+q,4,4,l);

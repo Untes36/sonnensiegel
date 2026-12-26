@@ -117,16 +117,7 @@ const ZG_BILD={
       for(const l of[[[38,14],[42,18],[40,24],[45,30]],[[34,42],[40,46],[37,54]],[[52,40],[50,48],[55,55]]])zgRiss(M,l,['#1a2a80','#6ae0ff','#ffffff']);M.ruck();
       for(const l of q2(z.q))for(let i=0;i<l.length-1;i++){M.ln(...l[i],...l[i+1],'#3a70ff',3);M.ln(...l[i],...l[i+1],'#f0ffff',1)}
       function q2(q){return q?[[[-24,-34],[-18,-12],[-25,-10],[-16,20]],[[92,-36],[86,-8],[94,-6],[84,28]]]:[[[-24,-34],[-30,-14],[-23,-12],[-30,16]],[[92,-36],[98,-10],[90,-8],[99,22]]]}}},
-  mondlose:{ton:c=>zgHell(c)>.75?c:zgTon('#050210','#2c1c60','#c8c0ff',.35)(c),
-    hinten(M,z){// schwarzer Mond, langes Haar, die Toten hinter ihr
-      M.k(41,35,25,25,'#4a3a8a',null,0);M.k(41,35,23.6,23.6,'#e0dcff',null,0);M.k(41,35,21.6,21.6,'#a8a0e0',null,0);for(const[a,b,n]of[[27,27,4],[56,45,4.4],[54,24,3],[28,46,2.6]])M.k(a,b,n,n*.8,'#8a80c8',null,0);const h=gbRamp('#2a1e48','#05020c','#7a68c0'),k=z.q?1.6:-1.6;
-      for(const l of[[[38,34,1.6],[27,29+k,1.2],[16,33-k,.8],[7,28+k,.3]],[[38,38,1.6],[26,40-k,1.2],[13,45+k,.8],[3,42-k,.3]],[[44,34,1.6],[56,30-k,1.2],[66,34+k,.8],[75,29-k,.3]],[[44,38,1.6],[57,41+k,1.2],[69,46-k,.8],[79,43+k,.3]]])M.kette(l,h);
-      for(const[a,b]of[[12,56],[20,59],[62,59],[70,56],[4,60],[78,60]]){M.k(a,b-(z.q?1:0),2.6,3,gbRamp('#6a5ca8','#120c28','#e8e0ff'));M.p(a-1,b-(z.q?1:0),'#0a0618');M.p(a+1,b-(z.q?1:0),'#0a0618')}},
-    vorn(M,z){M.ruck(z.X,z.Y);for(const[a,b]of[[33,28],[38,24],[43,23],[48,25],[52,29]])zgZacke(M,a,b+4,a+(a-42)*.3,b-3,.9,'#e8e0ff');M.ruck();zgFunken(M,[[18,20,1],[64,18,1],[10,46,.9],[74,44,.9],[42,8,1]],ZG_F.mond,z.q);for(const[a,c]of[[22,'#c8c0ff'],[32,'#8a7ad0'],[52,'#8a7ad0'],[60,'#c8c0ff']])M.ln(a,61,a+8,61,c)}},
-  wulfhart:{ton:c=>zgWarm(c)>60?c:zgTon('#08080e','#4a4c5a','#d8e4f8',.4)(c),
-    hinten(M,z){M.ruck(z.X,0);const r=gbRamp('#7a1828','#1a0410','#ff9a88'),k=z.q?1.4:-1.4;for(const l of[[[36,34,3],[22,32+k,3],[12,38-k,1.6],[4,36+k,.5]],[[36,38,3],[20,40-k,2.6],[9,46+k,.5]]])M.kette(l,r);for(const[a,b,h]of[[26,46,15],[31,42,16],[46,38,14]])zgZunge(M,a,b,h,2.6,ZG_F.blut,z.q,-.3)},
-    vorn(M,z){const e=gbRamp('#c8d0e0','#2a3048','#ffffff');M.ruck(z.X,z.q);for(const[a,b,c,d]of[[48,38,43,31],[51,36,49,29],[45,42,39,37]])zgZacke(M,a,b,c,d,1.3,e);M.k(51.6,37.6,1.9,1.4,'#ff2a2a',null,0);M.p(51.6,37,'#ffffff');for(const[a,b,c,d]of[[53,35,56,40],[55,34,58,39]])M.ln(a,b,c,d,'#d82038');
-      for(const a of[55,58])M.v([[a,41],[a+1.6,41],[a+.8,45]],'#ffffff');for(const l of[[[30,46],[33,50]],[[40,45],[43,49]]])zgRiss(M,l,ZG_F.blut);M.ruck();for(const[a,b]of[[60,46],[63,43]])M.k(a,b+(z.q?1:0),1.7,1.1,'#d8e8ff',null,0);zgFunken(M,[[20,24,.9],[66,30,.9]],ZG_F.blut,z.q)}},
+  // mondlose und wulfhart: js/mondwolf.js
   rittmeister:{ton:c=>zgTon('#04081c','#3a68b0','#e8ffff',.4)(c),
     hinten(M,z){const P=ZG_F.eis;for(const[a,b,h]of[[10,42,24],[20,34,26],[27,18,30],[36,10,26],[52,28,24],[60,14,22]])zgZunge(M,a+z.X*.5,b+z.Y,h,4.6,P,z.q,-.35)},
     vorn(M,z){const P=ZG_F.eis,k=gbRamp('#a8e4ff','#2a5a98','#ffffff');M.ruck(z.X,z.Y);for(const[a,b,h]of[[36,-5,14],[41,-7,17],[46,-4,12]])zgZunge(M,a,b+2,h,2.4,P,z.q,-.3);M.k(38.6,16,3.6,4,P[1],null,0);M.k(38.6,16,2,2.4,'#ffffff',null,0);for(const l of[[[38,17],[34,22],[36,27]],[[40,14],[45,12]],[[40,18],[44,22]]])zgRiss(M,l,P);for(const a of[42.6,45.6])zgZunge(M,a,3,6,1.1,P,z.q,-.4);
@@ -363,7 +354,7 @@ function zgMenschMalen(o,P,f){const z={X:P.ho?P.ho[0]:0,Y:P.ho?P.ho[1]:0,q:o.bw?
   if(A.hinten){const M=gbMal(1,170,144,80,84),L=[];A.hinten(M,z);M.aus(L);P.unshift(...L)}if(A.vorn){const M=gbMal(1,170,144,80,84);A.vorn(M,z);M.aus(P)}P.ho=ho;return P}
 {const alt=hdMake;hdMake=function(o){if(!o.zgm||!ZG_MENSCH[o.zgm])return alt(o);const{zgm,...r}=o;return zgMenschMalen(o,alt(r),zgm)}}
 // Lage des Oberkörpers je Maler, damit alles Zusätzliche mitgeht: [Hieb x, getroffen x, Hieb y, Zauber y, getroffen y, Ruhe y im zweiten Takt, Ruhe y im ersten]
-const ZG_LAGE={golem:[0,-3,0,0,2,1],schrat:[0,-2,0,0,0,1],kraehe:[4,-2,0,0,4,-2],wurm:[8,-3,6,-4,4,1],archivar:[3,-3,0,0,2,-1.4],skelett:[3,-2,0,0,2,1],wyrm:[7,-4,6,-5,3,1],huegelk:[3,-2,0,0,2,1],mondlose:[0,0,0,0,0,0],wolfreiter:[3,0,0,0,0,1],
+const ZG_LAGE={golem:[0,-3,0,0,2,1],schrat:[0,-2,0,0,0,1],kraehe:[4,-2,0,0,4,-2],wurm:[8,-3,6,-4,4,1],archivar:[3,-3,0,0,2,-1.4],skelett:[3,-2,0,0,2,1],wyrm:[7,-4,6,-5,3,1],huegelk:[3,-2,0,0,2,1],
   vharn:[7,-4,8,-6,4,1],aelis:[7,-4,-8,-8,-5,1,-8],linnar:[9,-6,5,-4,5,1],marun:[12,-4,14,-6,4,1],ilvar:[7,-4,5,-6,4,1],vesper:[8,-4,-8,-8,-4,2,-8],ysmera:[8,-4,-6,-6,-2,1,-6],rhovan:[9,-6,6,-3,4,1],odrun:[9,-7,2,-7,5,1],
   gkecho:[5,-3,0,-3,0,1],heimweh:[4,-3,0,0,0,1],rattenkoenig:[6,-3,0,-3,2,1],rittmeister:[4,-3,0,-3,2,1],kgkeiler:[6,-3,0,0,2,1],kghirsch:[5,-3,12,-3,3,1]};
 {const alt=monMake;monMake=function(o,P,pose,fr,sw){

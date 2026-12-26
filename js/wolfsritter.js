@@ -41,48 +41,7 @@ hdMake=function(o){
   return P;
 };
 
-// Marschall Wulfhart auf seinem Riesenwolf (zeigt nach rechts)
-const monMake0_wr=monMake;
-monMake=function(o,P,pose,fr,sw){
-  if(o.mon!=='wolfreiter')return monMake0_wr(o,P,pose,fr,sw);
-  let ox=0,oy=0;const A=(x,y,w,h,c,s)=>P.push([x+ox,y+oy,w,h,c,s]);
-  const b=o.body,d=o.dark,l=adj(b,1.35),q=sw?1:0,t=fr?1:0,st=pose==='strike',ca=pose==='cast',hu=o.eye==='hurt'||pose==='hurt',bl=o.eye==='blink',
-    ar=WR_STAHL,arL=adj(ar,1.35),arD=adj(ar,.7),tr=WR_SILBER,rd=WR_ROT,cl='#ece4d4',ey=bl||hu?d:'#ffd23a';
-  if(st)ox=3;
-  // Schwanz
-  A(-5,14+q,4,3,b,1);A(-6,12+q,3,3,b);A(-7,11+q,2,2,l);A(-4,17+q,2,2,d);
-  // hintere Beine (dunkler)
-  if(t){A(0,24,3,6,d);A(14,24,3,6,d)}else{A(1,24,3,6,d);A(13,24,3,6,d)}
-  // Rumpf
-  A(-2,15,22,10,b,1);A(0,15,18,1,l);A(1,23,16,2,d);A(-1,17,1,6,l);
-  // vordere Beine mit Krallen
-  for(const x of t?[4,18]:[3,19]){A(x,24,3,6,b,1);A(x-1,29,5,2,d);A(x+3,30,1,1,cl);A(x+1,30,1,1,cl)}
-  // Satteldecke und Brustpanzer
-  A(2,13,12,8,rd,1);A(2,13,12,1,tr);A(2,20,12,1,tr);A(7,15,2,3,tr);
-  A(16,15,5,7,ar,1);A(16,15,5,1,arL);A(16,21,5,1,tr);
-  // Hals und Kopf mit Stirnplatte
-  const hy=ca?-3:0;
-  A(16,8+q+hy,6,10,b,1);A(16,10+q+hy,1,6,l);
-  A(19,5+q+hy,8,8,b,1);A(20,2+q+hy,2,4,d);A(24,2+q+hy,2,4,d);A(20,3+q+hy,1,2,'#8a5a5a');A(24,3+q+hy,1,2,'#8a5a5a');
-  if(ca){A(26,2+q+hy,3,5,b,1);A(28,1+q+hy,2,2,'#120c0c')}
-  else{A(26,8+q,5,3,b,1);A(30,8+q,1,1,'#120c0c');A(26,10+q,4,1,l);
-    if(st){A(26,11+q,5,3,'#5a1a1a');A(27,11+q,1,1,cl);A(29,11+q,1,1,cl);A(27,13+q,1,1,cl)}else{A(26,11+q,4,1,d);A(27,11+q,1,1,cl);A(29,11+q,1,1,cl)}}
-  A(20,5+q+hy,6,2,ar,1);A(20,5+q+hy,6,1,arL);A(26,7+q+hy,2,1,ar);A(22,4+q+hy,1,1,tr);
-  A(23,8+q+hy,2,1,ey);if(!bl&&!hu)A(24,8+q+hy,1,1,'#ffffff');
-  // Reiter: Umhang
-  A(1,2+q,6,13,rd,1);A(0,13+q,4,4,adj(rd,.75));A(1,2+q,1,11,adj(rd,1.25));
-  // Rumpf in Rüstung, Bein am Wolfsflanken
-  A(6,3+q,8,11,ar,1);A(6,3+q,1,10,arL);A(9,3+q,1,10,arD);A(6,10+q,8,1,tr);A(10,6+q,2,3,rd);
-  A(9,14,4,6,ar,1);A(9,19,5,2,arD);A(13,19,1,1,tr);
-  // Kopf: Helm mit Wolfsohren, weißer Bart
-  A(6,-5+q,9,8,ar,1);A(6,-5+q,9,1,arL);A(7,-8+q,2,3,ar);A(12,-8+q,2,3,ar);A(8,-7+q,1,2,rd);A(12,-7+q,1,2,rd);
-  A(10,-2+q,5,3,'#e0b890');A(13,-2+q,1,1,hu||bl?'#3a2a2a':'#2a1424');A(10,1+q,5,3,'#e0e0e8',1);A(14,0+q,1,1,'#e0e0e8');A(6,-1+q,9,1,tr);
-  // Lanze mit Wimpel
-  if(st){A(10,6,25,2,'#8a6a4a');A(35,5,4,4,'#e8ecf4');A(38,6,2,2,'#ffffff');A(14,5,3,4,ar,1);A(16,8,5,2,rd)}
-  else if(ca){A(14,-1+q,3,3,ar,1);A(16,-12+q,1,14,'#8a6a4a');A(15,-15+q,3,3,'#e8ecf4');A(17,-12+q,5,3,rd)}
-  else{A(14,4+q,3,4,ar,1);A(16,-10+q,1,26,'#8a6a4a');A(15,-13+q,3,3,'#e8ecf4');A(17,-10+q,5,2,rd);A(17,-8+q,3,1,rd)}
-  return P;
-};
+// Marschall Wulfhart auf seinem Riesenwolf: js/mondwolf.js
 
 /* ---------- Gegner ---------- */
 Object.assign(EN,{
