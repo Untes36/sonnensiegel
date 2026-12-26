@@ -98,6 +98,8 @@ Die Stufen, bei denen die Kämpfe stattfinden, sind geschätzt (Tabelle `F` im T
 
 `node hasel-test.mjs` (etwa eine Minute) prüft Hasel aus js/hasel.js und js/haselstory.js auf Deutsch und Englisch: Beitritt im neuen Spiel und im alten Spielstand, ihre Zauber (Saatkorn, Dornenhecke, Wurzelgriff, Ultimate), die Begleiterquest „Der Knoten“, beide Enden, den Abspann und alle englischen Texte. Wie stark sie im Vergleich zu Brann ist, zeigt `node balance-test.mjs --grad=1 --tausch=brann:hasel`.
 
+`node levin-test.mjs` (etwa eine Minute) prüft Levin aus js/levin.js und js/levinstory.js auf Deutsch und Englisch: Beitritt im alten Spielstand mit und ohne Siegel, seine Zauber, die sechs Kugeln, das Arsenal, die Begleiterquest „Das letzte Schwert“, den Abspann und alle englischen Texte. Seine Stärke zeigt `node balance-test.mjs --grad=1 --tausch=brann:levin`.
+
 ## Waffen und Rüstungen
 
 `node sense-test.mjs` prüft Kaelas Sensen (unter einer Minute): Bild und Name jeder Waffe, Schwung, Techniken, Ultimate, Rückblende, alter Spielstand, deutsch und englisch, und dass Kael sein Schwert behält. Ein neues Schwert für Kael braucht einen Eintrag in `SENSE` (js/sense.js).
