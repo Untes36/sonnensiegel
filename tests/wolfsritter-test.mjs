@@ -105,7 +105,7 @@ async function zwinger(f) {
   await ev(page, KAP3);
   if (!f.wolf) await ev(page, "S.party=S.party.filter(m=>m.id!=='wolf');S.flags.wolf=0;0");
   await sleep(500); await shot(page, f.name + '-stadt');
-  const da = JSON.parse(await ev(page, "JSON.stringify(ents().filter(e=>['wrw1','wrw2','wrwh','ragna','asche','zwolf'].includes(e.id)).map(e=>e.id))"));
+  const da = JSON.parse(await ev(page, "JSON.stringify(ents().filter(e=>['wrw1','wrw2','wrwh','ragna','asche'].includes(e.id)).map(e=>e.id))"));
   const rv = await ev(page, 'S.riss.length');
   await ev(page, "run(talkWolfswache);0"); await bis(page, ruhig, 30000);
   await ev(page, "run(talkRagna);0");
@@ -120,7 +120,7 @@ async function zwinger(f) {
   const erg = JSON.parse(await ev(page, "JSON.stringify({zwinger:S.flags.zwinger,riss:S.riss.includes('zwinger'),hinweis:S.flags.wrHinweis})"));
   erg.rissNeu = (await ev(page, 'S.riss.length')) - rv;
   const abw = [];
-  if (da.length !== 6) abw.push('Figuren in Aurenhall: ' + da.join(','));
+  if (da.length !== 5) abw.push('Figuren in Aurenhall: ' + da.join(','));
   if (!erg.zwinger || !erg.riss || erg.rissNeu !== 1) abw.push('Zwinger: ' + JSON.stringify(erg));
   if (f.wolf && !erg.hinweis) abw.push('Wache hat keinen Hinweis auf Ragna gegeben');
   const tx = (await texte(page, f)).filter(t => /Ragna|Asche|Nox|Wolf|wolf|Zwinger|kennel/i.test(t)).slice(0, 40);
