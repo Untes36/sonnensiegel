@@ -56,7 +56,7 @@ for(const id in EN)for(const a of['wk','rs'])if(typeof EN[id][a]==='string')EN[i
 /* ---------- Helden ---------- */
 const EL_HELD={
   kael:['dunkel','licht'],lyra:['natur','eis'],brann:['eis','feuer'],morla:['licht','dunkel'],ivette:['feuer','licht'],sigrun:['dunkel','blitz'],
-  cassian:['blitz','natur'],wolf:['feuer','dunkel'],serana:['licht','dunkel'],tarek:['eis','feuer'],hasel:['feuer','natur'],
+  cassian:['blitz','natur'],wolf:['feuer','dunkel'],serana:['licht','dunkel'],tarek:['eis','feuer'],hasel:['feuer','natur'],levin:['dunkel','licht'],
   // Kael trägt, wozu er gehört: Fraktion und Gestalt gehen vor
   kreis:['feuer','natur'],daemmerung:['licht','dunkel'],halbwolf:['feuer','eis'],vampir:['licht feuer','dunkel']
 };

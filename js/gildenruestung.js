@@ -7,7 +7,7 @@
    Ränge und Gildenhof stehen in gilden.js (geRang, geMeister). Zustand im Kampf: B.gx. */
 
 /* ---------- Stufen und Werte ---------- */
-const RS_IDS=['kael','lyra','brann','cassian','sigrun','ivette','morla','tarek','serana','wolf','hasel'];
+const RS_IDS=['kael','lyra','brann','cassian','sigrun','ivette','morla','tarek','serana','wolf','hasel','levin'];
 let RS_VOR={};// Vorschau an der Esse: so sieht das Stück auf der nächsten Stufe aus
 const rsSt=id=>RS_VOR[id]||(S&&S.flags&&S.flags['rs_'+id])||1;
 const rsHat=id=>!!S&&((S.gear['rs_'+id]||0)>0||S.party.some(m=>m.eq&&m.eq.a==='rs_'+id));
@@ -57,7 +57,11 @@ const RS={
  hasel:{n:'Erste Ernte',en:'First Harvest',w:{def:[5,6,8,10],mag:[5,7,8,9]},m:[{holz:3,seide:2},{holz:4,hfeder:2}],
   v:{t:'robe',k:'rsernte',c:'#7a6238',trim:'#a89a6a',sash:'#5a7a3a'},v2:{c:'#c89a3a',trim:'#f4e4b0',sash:'#4a8a3a',glow:'#fff0a0'},
   fx:['ihre Saatkörner platzen mit der Hälfte mehr Kraft','her seeds burst with half as much force again'],fx3:['ihre Saatkörner platzen mit doppelter Kraft','her seeds burst with twice the force'],
-  stk:['Eine Haselnuss, die nie keimen wollte','A hazelnut that never would sprout']}
+  stk:['Eine Haselnuss, die nie keimen wollte','A hazelnut that never would sprout']},
+ levin:{n:'Letztes Gesellenstück',en:'Last Journeyman’s Piece',w:{def:[7,8,10,12],mag:[5,7,8,9]},m:[{seide:3,panzer:2},{schuppe:3,seide:3}],
+  v:{t:'robe',k:'rsguss',c:'#3a3e54',trim:'#8a7a6a',sash:'#6a3a2a'},v2:{c:'#2a3058',trim:'#f0b05a',sash:'#8a3a5a',glow:'#ffd890'},
+  fx:['„Arsenal der Sechs“ trifft, als hätte er ein Element mehr geladen','“Arsenal of Six” hits as if one more element were charged'],fx3:['„Arsenal der Sechs“ trifft, als hätte er zwei Elemente mehr geladen','“Arsenal of Six” hits as if two more elements were charged'],
+  stk:['Der Schlagstempel aus seiner Lehrzeit','The maker’s stamp from his apprenticeship']}
 };
 const RS_PREIS=[0,250,500,0],RS_BUND=2;
 for(const id of RS_IDS){const z=RS[id],e={n:z.n,s:'a',who:[id]};
@@ -143,6 +147,11 @@ const RS_ZIER={
   v(A,a,r){const c=a.st?'#e4e8f4':'#8a7a6a';for(const x of[4,6,8,10])A(x,17,1,2,c);A(2,11,3,1,c);A(11,11,3,1,c);if(!r&&a.st)A(7,13,2,2,'#e4e8f4',1)},q(A,a){const c=a.st?'#e4e8f4':'#8a7a6a';for(const x of[5,7,9])A(x,17,1,2,c);A(6,11,4,1,c)},
   p(M,a){const c=a.st?smR('#e4e8f4','#4a4a6a','#ffffff'):smR('#8a7a6a');smSeiten((X,h)=>{M.k(X(21),57,10.4,5.6,smR(a.c),{rand:1,h:h+.04});for(const d of[12,17,22,27])M.k(X(d),58-(d===12||d===27?1:0),1.5,2.2,c,{rand:1,h:h+.08})});M.k(32,56,3.2,3.2,c,{rand:1,h:.64});M.p(31,54,'#5a4a6a',2,4)}},
  // Hasel: Ähren am Saum und über der Brust, vollendet mit der Haselnuss als Brosche
+ // Levin: erstarrte Tropfen aus geschmolzenem Stahl laufen über Schultern und Saum, darin sechs Farben
+ rsguss:{b(M,a){const F=['#ff6a24','#4ab0f0','#a878ff','#4aa83a','#ffc83c','#6a34a8'];M.s([[9,14.6,.7],[12.6,17.4,.8],[16.8,14.8,.7]],smStahl,{rand:1,h:.66});for(let i=0;i<6;i++){const x=7.4+i*2.4,y=28.4-(i%2)*1.6;M.s([[x,31,.9],[x,y,.6]],smStahl,{rand:1,h:.62});if(a.st)M.k(x,y-.6,.9,.9,smR(F[i]),{rand:1,h:.66})}M.s([[9,21,.6],[13,21.8,.6],[16.6,20.8,.5]],rsG(a),{rand:1});if(a.glow)M.p(12,17,a.glow,2,1)},
+  s(M,a){M.k(12.8,14.6,4.1,2.8,smStahl,{rand:1,h:.62});for(const[x,y]of[[10.4,17.4],[13,18.6],[15.8,17.2]])M.s([[x,y-1.6,1],[x,y,.6]],smStahl,{rand:1,h:.66});if(a.glow)M.p(12,13,a.glow,2,1)},
+  v(A,a,r){for(const x of[1,12])A(x,11,3,2,'#aab2c8',1);for(let i=0;i<6;i++)A(2+i*2,21,1,2,'#aab2c8');if(!r)A(7,13,2,2,a.glow||a.trim)},q(A,a){A(6,10,4,2,'#aab2c8',1);for(let i=0;i<4;i++)A(5+i*2,21,1,2,'#aab2c8')},
+  p(M,a){smSeiten((X,h)=>{M.k(X(21),56,10.6,5.6,smStahl,{rand:1,h});for(const[d,y]of[[12,59],[18,61],[25,60]])M.s([[X(d),55,2],[X(d),y,1.1]],smStahl,{rand:1,h:h+.05})});smBrosche(M,a.glow||a.trim,rsG(a))}},
  rsernte:{b(M,a){const w=smR(a.st?'#f0c848':'#b8a060','#5a3a10','#fff8d0');for(const x of[8,11,14,17]){M.s([[x,31,.4],[x+.3,26,.5]],w,{h:.6});for(const y of[24.4,26.2,28])M.k(x+.3,y,1.1,.9,w,{rand:1,h:.64})}M.s([[9,21,.6],[13,21.8,.6],[16.6,20.8,.5]],rsG(a),{rand:1});if(a.st)M.k(12.6,17.4,1.5,1.7,smR('#c8783a','#4a2410','#ffe8b0'),{rand:1,h:.66})},
   s(M,a){M.k(12.8,14.8,3.8,2.3,smR(a.c),{rand:1,h:.6});const w=smR(a.st?'#f0c848':'#b8a060','#5a3a10','#fff8d0');for(const[x,y]of[[9.6,12.6],[12.6,11.6],[15.6,12.6]])M.k(x,y,1.1,1.5,w,{rand:1,h:.64});M.s([[9.6,17,.5],[16.6,17,.5]],rsG(a),{rand:1})},
   v(A,a,r){const c=a.st?'#f0c848':'#b8a060';for(const x of[4,7,10])A(x,20,1,3,c);if(!r)A(7,13,2,2,a.st?'#c8783a':c,1)},q(A,a){const c=a.st?'#f0c848':'#b8a060';for(const x of[6,9])A(x,20,1,3,c)},
@@ -229,6 +238,7 @@ const RS_SPRUCH={// Beim Einarbeiten des Erinnerungsstücks
  serana:[['Serana','Ein Silberstück. So viel war ich wert. Elf Türen, ein Silberstück.','One silver piece. That’s what I was worth. Eleven doors, one silver piece.'],['Thekla','Ich kann es flach hämmern, bis man das Gesicht nicht mehr sieht.','I can hammer it flat until you can’t see the face anymore.'],['Serana','Mach elf Stücke daraus.','Make eleven pieces out of it.']],
  wolf:[['','Nox hält still, als Thekla den Ring einsetzt. Dann riecht er daran und jault einmal, ganz leise.','Nox holds still as Thekla sets the ring in place. Then he sniffs it and whines once, very softly.'],['K','Er weiß, von wem das ist.','He knows whose it was.'],['Thekla','Natürlich weiß er das. Eisen vergisst keinen Geruch.','Of course he knows. Iron never forgets a scent.']],
  hasel:[['Hasel','Die habe ich überall eingepflanzt. In fünf Dörfern. Sie ist die Einzige, die bei mir nie gekeimt hat.','I’ve planted this one everywhere. In five villages. It’s the only one that never sprouted for me.'],['Thekla','Vielleicht wartet sie auf den richtigen Boden.','Maybe it’s waiting for the right soil.'],['Hasel','Dann soll sie mitkommen und selbst aussuchen.','Then it can come along and choose for itself.']],
+ levin:[['Levin','Mein Stempel. Den hat jeder Lehrling im Zeughaus. Damit schlägt man seinen Namen in den Stahl.','My stamp. Every apprentice in the armory has one. You use it to strike your name into the steel.'],['Thekla','Das L mit dem Funken? Davon hatte ich mal eins in der Hand. Beste Klinge, die ich je flicken durfte.','The L with the spark? I once held one of those. Finest blade I ever got to mend.'],['Levin','Schmelz ihn ein, bitte.','Melt it down, please.'],['Thekla','Nein. Den setze ich dir in den Kragen. Diesmal steht dein Name auf etwas, das schützt.','No. I’ll set it in your collar. This time your name will be on something that protects.']],
 };
 szNeu(Object.fromEntries(RS_IDS.map(id=>['rs2_'+id,RS_SPRUCH[id]])));
 szNeu({
