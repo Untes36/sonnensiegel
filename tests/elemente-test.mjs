@@ -104,7 +104,7 @@ for (const f of [{ n: 'pc-de', lang: 'de', vp: { width: 1000, height: 800 } }, {
   const ge = await liste(); pruef((de ? ['Feuer', 'Eis', 'Blitz', 'Natur', 'Dunkelheit'] : ['Fire', 'Ice', 'Lightning', 'Nature', 'Darkness']).every(e => ge.includes('=' + e)), f.n + ': Wurfgegenstände zeigen ihr Element ' + ge);
   await taste('Escape');
   // Technik-Menü verschiedener Helden
-  for (const id of ['lyra', 'brann', 'wolf', 'morla', 'sigrun', 'serana', 'hasel']) {
+  for (const id of ['lyra', 'brann', 'wolf', 'morla', 'sigrun', 'serana', 'hasel', 'levin']) {
     await ev(`window.__m=mkMember('${id}',20);__m.st=stats(__m);technikMenu(__m,skillsOf(__m),'x');0`); await sleep(150); await bild('technik-' + id);
     pruef(await ev("[...document.querySelectorAll('.sub button[data-j]')].every(b=>b.scrollWidth<=b.clientWidth+1)"), f.n + ': Zeilen passen bei ' + id);
     await taste('Escape');
