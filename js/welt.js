@@ -96,6 +96,8 @@ async function sealGlimpse(lk,text){
   await sleep(350);
   if(!red)for(const ms of[90,140,70,200,60]){set(true);await sleep(ms);set(false);await sleep(110)}
   set(true);GL=now+600;
+  // Der letzte Blick lebt: Kael erschrickt, der Mensch gegenüber weint
+  lebendig(ck,{o:{...kl,seal:false}},{ex:'traurig'});if(sub)lebendig(cs,{o:sub},{ex:'traurig',stark:1});
   if(text){await sleep(900);await new Promise(res=>{const h={on(a){if(a!=='ok'&&a!=='cancel')return;fin()}};const fin=()=>{const i=stack.indexOf(h);if(i>=0)stack.splice(i,1);d.removeEventListener('click',fin);res()};stack.push(h);d.addEventListener('click',fin)})}
   else await sleep(1100);
   if(!red){set(false);await sleep(80);set(true);await sleep(60)}
@@ -455,14 +457,7 @@ function drawPort(c,o,ex,talk,blink){
   for(let y=0;y<60;y++)for(let i=0;i<64;i++){const v=G[y][i];if(v){x.fillStyle=v;x.fillRect(i,y,1,1)}}
 }
 
-function exprOf(t){
-  const s=(t||'').toLowerCase();
-  if(/(haha|danke|gut gemacht|freu|schön|lach|lächel|willkommen|endlich wieder)/.test(s))return'freundlich';
-  if(/!/.test(s)&&/(nein|genug|stirb|verräter|schweig|monster|brut|verflucht|verdammt|weg da|beiseite|lügner|niemals|bestie|ketzer)/.test(s))return'wuetend';
-  if(/(tot\b|tote|weint|weinen|tut mir leid|verzeih|vermiss|verloren|allein|nie wieder|vergib|angst)/.test(s))return'traurig';
-  if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
-  return'neutral';
-}
+// exprOf (Gefühl aus dem Text) und lebendig (Gesicht in Bewegung) stehen in lebendig.js
 const SHADOW_NAMES=new Set(['Schatten','Schattenkind','Schattenklinge']);
 const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Imperia:'imperia','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'gesa','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
@@ -488,7 +483,7 @@ function say(name,text,o={}){
     const pl=!o.narr&&portraitLook(gn);
     const d=el('dlg'+(o.narr?' narr':'')+(pl?' pt':'')+' typing',(name?`<b>${symTag(rn)}${esc(name)}</b>`:'')+(pl?'<canvas class="por" width="64" height="60"></canvas>':'')+'<p class="nt"></p><i>▼</i>');
     const p=d.querySelector('p');let i=0,done=false,bl=null;if(!o.narr)mumStart(rn);else MUM=null;
-    if(pl){const c=d.querySelector('.por'),ex=o.ex||exprOf(rn===name?text:tx0);drawPortrait(c,pl,0,ex,1);let k=0;bl=setInterval(()=>{k++;drawPortrait(c,pl,k%17===0||k%43===0,ex,!done&&k%2===1)},120)}
+    if(pl){const c=d.querySelector('.por');if(!lebendig(c,pl,{text,de:tx0,ex:o.ex})){const ex=o.ex||exprOf(tx0);drawPortrait(c,pl,0,ex,1);let k=0;bl=setInterval(()=>{k++;drawPortrait(c,pl,k%17===0||k%43===0,ex,!done&&k%2===1)},120)}}
     const sp=[[1,34],[2,22],[4,16],[999,1]][OPT.txt]||[2,22];
     if(OPT.txt>=3&&!o.narr)mumBurst(rn,text);
     const tick=setInterval(()=>{const i0=i;i+=sp[0];p.textContent=text.slice(0,i);if(i<=text.length)mumble(text[i-1],text[i]);if(i>=text.length)finish()},sp[1]);
