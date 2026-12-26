@@ -135,7 +135,7 @@ const IMP_H=(()=>{const o=heRamp('#8e3a2e','#360e18','#ee806a'),m=heRamp('#c04e3
 function impZopf(M,pt,r,h=.56){const n=pt.length;pt.forEach(([x,y],i)=>{const k=i/(n-1),q=k<.35?IMP_H.o:k<.7?IMP_H.m:IMP_H.l,b=r*(1-k*.3),e=i&1?1:-1;
   M.s([[x+e*b*.9,y-b*.75,b*.5],[x+e*b*.2,y,b*.8],[x-e*b*.7,y+b*.7,b*.45]],q,{rand:1,h:h+(i&1?.03:-.04),bis:k>.5?IMP_H.l:IMP_H.m,glanz:[.4,.2,.2]})})}
 NF_HAAR.imperia={karte:{l:8,glatt:1,pony:1,farbe:()=>IMP_H.m,
-    mehr(M,o,art){const w=o.fr?.5:0,{o:a,m,l}=IMP_H,Z=(P)=>P.forEach(([x,y],i)=>M.k(x,y,1.5-i*.08,1.2,i<2?m:l,{rand:1,h:.56}));
+    mehr(M,o,art){const w=lfWehen(o),{o:a,m,l}=IMP_H,Z=(P)=>P.forEach(([x,y],i)=>M.k(x,y,1.5-i*.08,1.2,i<2?m:l,{rand:1,h:.56}));
       if(art==='seite'){M.s([[6.4,5,.7],[6,9,.7],[5.8+w*.5,13.4,.5]],m,{rand:1,h:.58,bis:l});Z([[11.6,10],[12.4,12],[12.4+w,14],[12+w,16]]);M.p(11+w,17,'#d02040',2,1);M.s([[12+w,18.4,.8],[12.4+w,20,.5]],l)}
       else if(art==='rücken'){Z([[7.5,10],[7.9,12],[7.3+w*.5,14],[7.8+w,16]]);M.p(7+w,17,'#d02040',2,1);M.s([[7.6+w,18.4,.8],[7.6+w,20,.5]],l)}
       else{for(const d of[-1,1])M.s([[7.5+d*3.9,5,.7],[7.5+d*4.3,9,.7],[7.5+d*4.1,13.6,.5]],m,{rand:1,h:d<0?.6:.5,bis:l});Z([[11.4,12],[11.8,14],[11.4+w*.5,16]]);M.p(11,17,'#d02040',2,1);M.s([[11.6+w*.5,18.2,.7],[11.4+w,19.8,.5]],l)}}},
@@ -400,7 +400,7 @@ for(const id in NF)nfAnmelden(id);
 /* ---------- Rückblende: die kleine Kaela und Nox als Welpe ---------- */
 // Kaela als Kind: dasselbe Kupferhaar wie die große (kaela.js), aber nur schulterlang, dazu ein blaues Kleidchen
 Object.assign(HE_KARTE.kaelakind={l:8,pony:1,farbe:c=>kaHaar(c).m},{mehr(M,o,art){
-  const h=kaHaar(o.hair),w=o.fr?.5:0,r=heRamp(o.a.c),Z=(x,y,c)=>[...c].forEach((e,i)=>{const n={d:r[2],b:r[3],l:r[4],D:r[1],u:'#f4eef4',U:'#c8bcd0',z:'#e8b440',s:o.skin,w:'#d8d0dc',W:'#a89cb4'}[e];if(n)M.p(x+i,y,n)});
+  const h=kaHaar(o.hair),w=lfWehen(o),r=heRamp(o.a.c),Z=(x,y,c)=>[...c].forEach((e,i)=>{const n={d:r[2],b:r[3],l:r[4],D:r[1],u:'#f4eef4',U:'#c8bcd0',z:'#e8b440',s:o.skin,w:'#d8d0dc',W:'#a89cb4'}[e];if(n)M.p(x+i,y,n)});
   if(art==='seite'){
     Z(5,15,'ubbd');Z(5,16,'lbbd');Z(5,17,'zzzz');Z(5,18,'lbbdD');Z(4,19,'lbbbdD');Z(4,20,'uUuUuU');Z(5,21,'w..W');
     M.p(6,15,r[4],2,2);M.p(5,17,r[4],2,1);M.p(4,18,o.skin);
@@ -425,14 +425,14 @@ Object.assign(HELD.gesicht.kaelakind,{brauF:'#a84a1c',
 LK.wolfjung.welpe=1;
 function heKarteWelpe(o){
   const key='welpe'+JSON.stringify(o);let r=HE_KC.get(key);if(r)return r;
-  const L=[],M=heBlatt(L),f=heRamp('#332e46','#08060e','#a8a4dc'),d=heRamp('#1e1a2a','#07060c','#7a76a8'),br=heRamp('#4c4664','#14101e','#d0ccf4'),g=o.fr===1?1:o.fr===2?-1:0;
+  const L=[],M=heBlatt(L),f=heRamp('#332e46','#08060e','#a8a4dc'),d=heRamp('#1e1a2a','#07060c','#7a76a8'),br=heRamp('#4c4664','#14101e','#d0ccf4'),g=lfSin(o)*1.4,[,za]=lfPfote(o,0),[,zb]=lfPfote(o,.5);
   // buschige Rute, hochgestellt
   M.s([[11.6,17,1.2],[14,15,1.5],[14.6+g*.5,12.4,1.1],[13.8+g,10.8,.5]],f,{h:.56});M.p(14+g*.5,12,br[4]);
   // Beine der hinteren Seite, Leib, Beine vorn
-  M.s([[10.6,19,1.2],[10.8-g,22.4,1]],d);M.s([[6.6,19,1.2],[6.4+g,22.4,1]],d);
+  M.s([[10.6,19,1.2],[10.8-g,22.4-zb,1]],d);M.s([[6.6,19,1.2],[6.4+g,22.4-za,1]],d);
   M.s([[6.6,17.4,2.5],[9.4,17.6,2.3],[11.2,18,2.1]],f,{h:.56});
-  M.s([[11.8,19,1.4],[12+g,22.2,1]],f,{rand:1,h:.56});M.s([[5.4,19,1.4],[5-g,22.2,1]],f,{rand:1,h:.6});
-  M.p(11+g,23,br[4],2,1);M.p(4-g,23,br[4],2,1);
+  M.s([[11.8,19,1.4],[12+g,22.2-za,1]],f,{rand:1,h:.56});M.s([[5.4,19,1.4],[5-g,22.2-zb,1]],f,{rand:1,h:.6});
+  M.p(11+g,23-za,br[4],2,1);M.p(4-g,23-zb,br[4],2,1);
   // helles Brustfell, Kopf und Schnauze
   M.s([[5,16,1.5],[4.4,18.2,1],[4.6,19.4,.5]],br,{h:.58});
   M.v([[7,10],[9.4,10.6],[9.6,6.6]],d);M.k(5.2,12.2,3.7,3.2,f,{rand:1,h:.6});
@@ -468,7 +468,7 @@ const NF_BILD=new Map();
   if(!b){const gw=opt.hd?24:16,rx=opt.hd?34:8,ry=opt.hd?34:12,W1=(gw+rx*2)*s,H1=((opt.hd?32:24)+ry+8)*s,mal=q=>{const c=document.createElement('canvas');c.width=W1;c.height=H1;alt(o,rx*s,ry*s,s,{...opt,alpha:null,ctx:c.getContext('2d'),still:1,...q});return c};
     b={c:mal({noAura:1}),x:rx*s,y:ry*s};
     if(opt.shadow&&!opt.tint&&!opt.noAura&&!o.child){const t=mal({noAura:1,tint:'#b050ff'}),a=document.createElement('canvas');a.width=W1;a.height=H1;const z=a.getContext('2d');for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]])z.drawImage(t,Math.round(i*s*1.4),Math.round(j*s*1.4));z.globalCompositeOperation='source-in';z.fillStyle='#b050ff';z.fillRect(0,0,W1,H1);b.a=a}
-    if(NF_BILD.size>500)NF_BILD.clear();NF_BILD.set(key,b)}
+    if(NF_BILD.size>800){let n=260;for(const k of NF_BILD.keys()){if(!n--)break;NF_BILD.delete(k)}}NF_BILD.set(key,b)}
   const z=opt.ctx||g,X=Math.round(x-b.x),Y=Math.round(y-b.y),a0=opt.alpha!=null?opt.alpha:1;z.save();z.imageSmoothingEnabled=false;
   if(b.a){z.globalAlpha=a0*(.3+.1*Math.sin(now/240+x*.07));z.drawImage(b.a,X,Y)}
   z.globalAlpha=a0;z.drawImage(b.c,X,Y);

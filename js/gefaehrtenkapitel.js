@@ -231,7 +231,7 @@ szNeu({
   ['Profos Grimbald','Ich habe eine.','I have one.'],
   ['Cassian','Eine sind nicht drei.','One is not three.'],
   ['Profos Grimbald','Junge, das hat in zwanzig Jahren noch keiner nachgezählt.','Boy, in twenty years nobody has ever counted.'],
-  ['','Cassian zieht sein Schwert. Seine Hand zittert, aber das Schwert zeigt auf den Profos.','Cassian draws his sword. His hand is shaking, but the sword points at the provost.'],
+  ['','Cassian senkt seinen Speer. Seine Hand zittert, aber die Spitze zeigt auf den Profos.','Cassian lowers his spear. His hand is shaking, but the point is aimed at the provost.'],
   ['Cassian','Ich zähle nach.','I am counting.']],
  gkC4:[['','Grimbald sitzt an der Stollenwand und hält sich die Rippen. Die Stricke liegen im Staub.','Grimbald sits against the tunnel wall, holding his ribs. The ropes lie in the dust.'],
   ['Profos Grimbald','Ihr habt Euer Gesetz verteidigt. Und jetzt? Bringt Ihr sie vor Euer Gericht? Dann hängen sie eben am Freitag.','You’ve defended your law. And now? Will you take them to your trial? Then they’ll hang on Friday instead.'],

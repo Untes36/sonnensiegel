@@ -55,7 +55,7 @@ function mkEnemy(id,i,n){
   const pp=pos[i]||[[30,62],[118,18],[118,22],[104,116]][i%4];return{id,d,lv:enLv(id),hp,mhp:hp,st:{atk:sc(d.atk),def:Math.round(d.def*(1+q*.3)),mag:sc(d.mag),spd:d.spd+q*2},x:pp[0],y:pp[1],s:d.sz||(d.boss&&(d.human||d.person)?HUMAN_BOSS_S:d.boss||d.big?2:1),heals:0,guard:0,lk:id==='lyra'?lookOf(S.lyraM||mkMember('lyra')):LK[d.look]};
 }
 // Ein einzelner Gegner steht mittig vor der Gruppe. Ruft er Helfer, stellen sie sich neben ihn statt auf ihn.
-let ALLEIN=false;const MITTE_X=116,MITTE_FUSS=128,HELFER=[[14,56],[18,110],[166,112],[58,122]];
+let ALLEIN=false;const MITTE_X=116,MITTE_FUSS=128,HELFER=[[14,62],[18,110],[166,112],[58,122]];
 function mittig(e){e.x=Math.round(MITTE_X-e.s*12);e.y=Math.max(e.y,Math.round(MITTE_FUSS-e.s*32))}
 function helferPlatz(e){if(!ALLEIN)return e;const belegt=p=>B.en.some(x=>x.hp>0&&x.helfer===p),i=Math.max(0,HELFER.findIndex((_,k)=>!belegt(k)));e.helfer=i;e.x=HELFER[i][0];e.y=HELFER[i][1];return e}
 // Stufe der Gegner für die Kampfleiste: Gebietsstufe, je nach Stärke im Gebiet etwas darüber oder darunter.

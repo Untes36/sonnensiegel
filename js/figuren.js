@@ -106,7 +106,7 @@ function adj(c,k){
 }
 function armor(A,ar,o,back){
   const c=ar.c||'#777777',d=adj(c,.68),l=adj(c,1.3),sk=o.skin;
-  const fr=o.fr||0,la=fr===1?-1:0,ra=fr===2?-1:0;
+  const[la,ra]=lfArme(o);
   const arms=(col,bare)=>{A(2,12,2,6+la,bare?sk:col,1);A(12,12,2,6+ra,bare?sk:col,1);A(2,18+la,2,1,sk);A(12,18+ra,2,1,sk)};
   switch(ar.t){
     case 'leder':arms(c,1);A(4,12,8,6,c,1);for(let i=0;i<5;i++)A(5+i,12+i,1,1,d);A(1,11,3,3,d,1);A(12,11,3,3,d,1);A(2,16,2,2,'#5a3a20');A(12,16,2,2,'#5a3a20');A(11,13,1,1,l);A(11,15,1,1,l);
@@ -122,8 +122,8 @@ function armor(A,ar,o,back){
       if(ar.gold){A(7,13,2,2,'#e0a92c');A(6,14,4,1,'#f4d060');A(4,12,8,1,'#e0a92c')}
       break;
     case 'robe':A(1,13,3,6,c,1);A(12,13,3,6,c,1);A(2,19,2,1,sk);A(12,19,2,1,sk);
-      A(4,12,8,11,c,1);A(4,22,8,1,d);A(7,12,2,11,ar.trim||d);A(4,16,8,1,ar.sash||adj(ar.trim||c,.8));
-      A(1,18,3,1,ar.trim||d);A(12,18,3,1,ar.trim||d);for(let x=4;x<12;x+=2)A(x,21,1,1,ar.trim||d);A(6,11,4,1,ar.trim||d);if(ar.sash)A(7,13,2,1,'#e0a92c');A(10,17,1,4,ar.sash||d);break;
+      if(o.lf){A(4,12,8,6,c,1);A(7,12,2,6,ar.trim||d);lfRockVorn(A,o,c,d,ar.trim)}else{A(4,12,8,11,c,1);A(4,22,8,1,d);A(7,12,2,11,ar.trim||d)}A(4,16,8,1,ar.sash||adj(ar.trim||c,.8));
+      A(1,18,3,1,ar.trim||d);A(12,18,3,1,ar.trim||d);if(!o.lf)for(let x=4;x<12;x+=2)A(x,21,1,1,ar.trim||d);A(6,11,4,1,ar.trim||d);if(ar.sash)A(7,13,2,1,'#e0a92c');A(10,17,1,4,ar.sash||d);break;
     case 'schuppe':arms(d);A(4,12,8,6,c,1);for(let y=12;y<17;y+=2)for(let x=4+(y/2)%2;x<12;x+=2)A(x,y+1,2,1,d);
       A(1,11,3,3,l,1);A(12,11,3,3,l,1);A(4,17,8,1,'#3a2a18');A(7,17,2,1,'#c0a050');A(5,11,6,1,'#c0a050');for(let x=4;x<12;x+=2)A(x,13,1,1,l);break;
     default:arms(adj(c,.9),ar.bare);A(4,12,8,6,c,1);A(7,12,2,1,sk);A(4,17,8,1,o.belt||adj(c,.5));A(7,17,2,1,'#c0a050');A(5,13,1,3,adj(c,1.12));A(8,13,1,2,adj(c,.72));A(10,17,2,2,'#6a4426');
@@ -134,13 +134,13 @@ function armor(A,ar,o,back){
 const HS0={braid:'long',wild:'short',back:'short',tail:'short',curl:'short',tied:'short'};
 function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   const P=[],A=(x,y,w,h,c,s)=>P.push([x,y,w,h,c,s]);
-  if(o.dog){const b=o.body,d=o.dark;A(1,13,2,1,b);A(0,12,1,1,b);A(3,13,9,6,b,1);A(5,14,5,2,adj(b,1.2));A(11,10,5,5,b,1);A(15,13,1,2,d);A(11,9,1,2,d);A(14,9,1,2,d);A(4,19,2,4,d);A(7,19,1,4,d);A(9,19,1,4,d);A(11,19,2,4,d);A(13,11,1,1,'EYE');return P}
+  if(o.dog){const b=o.body,d=o.dark;A(1,13,2,1,b);A(0,12,1,1,b);A(3,13,9,6,b,1);A(5,14,5,2,adj(b,1.2));A(11,10,5,5,b,1);A(15,13,1,2,d);A(11,9,1,2,d);A(14,9,1,2,d);for(const[x,w,v]of[[4,2,0],[7,1,.5],[9,1,.5],[11,2,0]]){const[a,l]=lfPfote(o,v);A(Math.round(x-a*.5),19,w,2,d);A(Math.round(x-a),21-Math.round(l),w,2,d)}A(13,11,1,1,'EYE');return P}
   const sk=o.skin,hair=o.hair,hd=adj(hair,.65),hl=adj(hair,1.35);
   if(o.child){
     const c=(o.a&&o.a.c)||'#888888',lg=o.legs||'#4a3a2a';
-    A(6,20,1,2,lg);A(9,20,1,2,lg);A(5,22,2,2,'#3a2618');A(9,22,2,2,'#3a2618');
+    P.bein=[0,0];if(o.lf){for(const[x,v]of[[5,0],[9,.5]]){const l=Math.round(lfFuss(o,v)[1]*.8);A(x===5?6:9,19,1,Math.max(1,3-l),lg);A(x,22-l,2,2,'#3a2618')}}else{A(6,20,1,2,lg);A(9,20,1,2,lg);A(5,22,2,2,'#3a2618');A(9,22,2,2,'#3a2618')}P.bein[1]=P.length;const[la,ra]=lfArme(o);
     P.haar=P.length;if(o.hs==='long'&&!back)A(4,9,8,8,hair,1);
-    A(5,15,6,5,c,1);A(4,15,1,4,c);A(11,15,1,4,c);A(4,19,1,1,sk);A(11,19,1,1,sk);A(5,19,6,1,adj(c,.7));
+    A(5,15,6,5,c,1);A(4,15,1,4+la,c);A(11,15,1,4+ra,c);A(4,19+la,1,1,sk);A(11,19+ra,1,1,sk);A(5,19,6,1,adj(c,.7));
     A(5,9,6,6,sk,1);
     if(back){if(o.hs!=='bald')A(4,8,8,6,hair,1)}
     else{if(o.hs!=='bald'){A(4,8,8,2,hair,1);A(6,8,2,1,hl);A(4,10,1,2,hair);A(11,10,1,2,hair)}A(6,11,1,2,'EYE');A(9,11,1,2,'EYE');A(7,13,2,1,adj(sk,.7));A(5,13,1,1,'#f0a0a0');A(10,13,1,1,'#f0a0a0')}
@@ -151,16 +151,18 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   if(hv&&hv.t==='kapuze')A(3,2,10,10,hv.c,1);
   P.haar=P.length;
   if(o.hs==='long'&&!back)A(3,4,10,10,hair,1);
-  if(cape&&!back)A(2,12,12,10,cape,1);
+  if(cape&&!back){if(o.lf)lfUmhangBreit(A,o,2,12,12,10,cape);else A(2,12,12,10,cape,1)}
   const plate=ar.t==='platte',legC=plate?ar.c:(o.legs||'#4a3a2a'),boot=plate?adj(ar.c,.75):(o.boots||'#3a2618');
-  const fr=o.fr||0,lu=fr===1?1:0,ru=fr===2?1:0;
+  const fr=o.fr||0,lu=fr===1?1:0,ru=fr===2?1:0;P.bein=[P.length,0];
+  if(o.lf)lfBeineVorn(A,o,ar.t==='robe'?null:legC,boot,back);
+  else{
   if(ar.t!=='robe'){A(5,18,2,3-lu,legC,1);A(9,18,2,3-ru,legC,1);A(6,18,1,1,adj(legC,.8));A(9,18,1,1,adj(legC,.8))}
-  A(5,21-lu,2,1,boot);A(4,22-lu,3,2,boot,1);A(9,21-ru,2,1,boot);A(9,22-ru,3,2,boot,1);A(5,22-lu,1,1,adj(boot,1.45));A(10,22-ru,1,1,adj(boot,1.45));
-  if(wv&&back)weapon(A,wv);
+  A(5,21-lu,2,1,boot);A(4,22-lu,3,2,boot,1);A(9,21-ru,2,1,boot);A(9,22-ru,3,2,boot,1);A(5,22-lu,1,1,adj(boot,1.45));A(10,22-ru,1,1,adj(boot,1.45))}P.bein[1]=P.length;
+  if(wv&&back)weapon(o.lf?lfVersatz(A,[0,-Math.round(Math.max(0,lfSin(o,.25)))]):A,wv);
   armor(A,ar,o,back);
-  if(back&&cape){A(3,11,10,11,cape,1);A(4,12,1,9,adj(cape,1.2));if(o.hero)A(3,21,10,1,'#e0a92c')}
+  if(back&&cape){if(o.lf){lfUmhangBreit(A,o,3,11,10,11,cape);A(4,12,1,5,adj(cape,1.2));if(o.hero)A(3+Math.round(lfSin(o,-.3)*1.3),21,10,1,'#e0a92c')}else{A(3,11,10,11,cape,1);A(4,12,1,9,adj(cape,1.2));if(o.hero)A(3,21,10,1,'#e0a92c')}}
   A(7,11,2,1,adj(sk,.8));
-  if(o.scarf){const sc=o.scarf,sd=adj(sc,.7);A(5,11,6,2,sc,1);A(5,11,6,1,adj(sc,1.25));if(back){A(7,13,2,5+(fr?1:0),sc,1);A(9,13,1,4,sd)}else{A(10,13,2,3,sc,1);A(11,15,1,2,sd)}}
+  if(o.scarf){const sc=o.scarf,sd=adj(sc,.7);A(5,11,6,2,sc,1);A(5,11,6,1,adj(sc,1.25));if(back){const v=Math.round(lfSin(o,.1)*1.2);A(7,13,2,5+(fr?1:0),sc,1);A(9,13,1,4,sd);if(o.lf)A(7+v,17,2,2,sc)}else{A(10,13,2,3,sc,1);A(11+Math.round(Math.max(0,lfSin(o,.1))),15,1,2,sd)}}
   if(o.seal&&!back)A(7,14,2,2,'SEAL');
   A(5,4,6,7,sk,1);A(4,7,1,2,sk);A(11,7,1,2,sk);
   const hs=o.hs||'short';
@@ -197,7 +199,7 @@ function build(o,back){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
     if(hv.t==='mitra'){A(5,-1,6,4,c,1);A(7,-2,2,1,c);A(7,0,2,3,'#ffffff')}
     EHD(hv,'v',A,hv,back);
   }
-  if(wv&&!back)weapon(A,wv);
+  if(wv&&!back)weapon(o.lf?lfVersatz(A,[0,-Math.round(Math.max(0,lfSin(o,.25)))]):A,wv);
   return P;
 }
 function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
@@ -205,9 +207,10 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   const sk=o.skin,hair=o.hair,hd=adj(hair,.65),hl=adj(hair,1.35),skD=adj(sk,.8);
   if(o.child){
     const c=(o.a&&o.a.c)||'#888888',lg=o.legs||'#4a3a2a';
-    A(8,20,2,2,adj(lg,.8));A(8,22,3,2,'#2a1a10');A(5,20,2,2,lg);A(4,22,3,2,'#3a2618');
+    P.bein=[0,0];if(o.lf){const k={lf:{...o.lf,a:o.lf.a*.7}};for(const[x,v,b,s]of[[8.4,.5,adj(lg,.8),'#2a1a10'],[6,0,lg,'#3a2618']]){const[r,l]=lfFuss(k,v),y=22-Math.round(l);lfGlied(A,[[x-.6,18.4],[x+r,y-2]],b);A(Math.round(x+r)-1,y,3,2,s)}}
+    else{A(8,20,2,2,adj(lg,.8));A(8,22,3,2,'#2a1a10');A(5,20,2,2,lg);A(4,22,3,2,'#3a2618')}P.bein[1]=P.length;
     P.haar=P.length;if(o.hs==='long')A(8,8,4,8,hair,1);
-    A(8,15,2,4,adj(c,.8));A(5,14,5,6,c,1);A(5,15,2,3,c);A(4,18,2,1,sk);
+    A(8,15,2,4,adj(c,.8));A(5,14,5,6,c,1);if(o.lf){const s=Math.round(lfSin(o,.75)*1.6);A(5,15,2,2,adj(c,.88));A(5+s,17-(s<0?1:0),2,1,adj(c,.88));A(5+s*2-(s<0?0:1),18-(s<0?1:0),2,1,sk)}else{A(5,15,2,3,c);A(4,18,2,1,sk)}
     A(5,8,6,6,sk,1);A(4,11,1,1,sk);A(6,10,1,2,'EYE');A(6,13,1,1,'#f0a0a0');A(9,11,1,1,skD);
     if(o.hs!=='bald'){A(5,7,6,2,hair,1);A(9,8,2,4,hair);A(5,9,2,1,hair);A(6,7,2,1,hl)}
     P.kopf=P.length;return P;
@@ -219,23 +222,29 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
   if(hv&&hv.t==='kapuze')A(6,2,7,9,hv.c,1);
   P.haar=P.length;
   if(o.hs==='long')A(8,3,5,12,hair,1);
-  if(cape)A(9,11,4,11,cape,1);
+  if(cape){if(o.lf)lfUmhang(A,o,cape);else A(9,11,4,11,cape,1)}
   if(ar.shield){A(8,12,5,8,ar.shield,1);A(9,13,3,6,adj(ar.shield,1.2));A(10,13,1,6,'#f4d060');A(9,15,3,1,'#f4d060')}
   const fr=o.fr||0,fL=adj(legC,.8),fB=adj(boot,.8);
-  if(o.scarf){const sc=o.scarf;A(9,10,3,2,sc,1);A(11,11-(fr?1:0),2,2,adj(sc,.75));A(12,12,1,1,adj(sc,.75))}
-  if(ar.t!=='robe'){
+  if(o.scarf){const sc=o.scarf;A(9,10,3,2,sc,1);if(o.lf)lfSchal(A,o,adj(sc,.8));else{A(11,11-(fr?1:0),2,2,adj(sc,.75));A(12,12,1,1,adj(sc,.75))}}
+  const robe=ar.t==='robe';P.bein=[P.length,0];
+  if(o.lf)lfBeinSeite(A,o,8.2,.5,robe?null:fL,fB);
+  else if(!robe){
     if(fr===1){A(9,18,2,3,fL,1);A(10,20,2,2,fL);A(10,22,3,2,fB)}
     else if(fr===2){A(6,18,2,3,fL,1);A(5,20,2,2,fL);A(4,22,3,2,fB)}
     else{A(8,18,2,4,fL,1);A(8,22,3,2,fB)}
   }else A(fr===1?9:8,22,3,2,fB);
-  A(8,12,2,5,adj(armC,.78));A(8,17,2,1,skD);
-  if(ar.t!=='robe'){
+  P.bein[1]=P.length;
+  const fern=P.length;if(o.lf)lfArm(A,o,7.6,0,adj(armC,.78),skD);else{A(8,12,2,5,adj(armC,.78));A(8,17,2,1,skD)}
+  const nah=P.length;if(o.lf){lfBeinSeite(A,o,5.8,0,robe?null:legC,boot);
+    // der ferne Arm liegt hinter beiden Beinen, damit die Beine ein Stück bilden
+    P.splice(P.bein[0],0,...P.splice(fern,nah-fern));P.bein=[P.bein[0]+nah-fern,P.length]}
+  else if(!robe){
     if(fr===1){A(4,18,2,3,legC,1);A(3,20,2,2,legC);A(2,22,3,2,boot,1);A(3,22,1,1,adj(boot,1.45))}
     else if(fr===2){A(7,18,2,3,legC,1);A(8,20,2,2,legC);A(8,22,3,2,boot,1);A(9,22,1,1,adj(boot,1.45))}
     else{A(5,18,2,4,legC,1);A(5,21,2,1,boot);A(4,22,3,2,boot,1);A(5,22,1,1,adj(boot,1.45))}
   }
   switch(ar.t){
-    case 'robe':A(5,11,6,8,c,1);A(4,18,8,5,c,1);A(4,22,8,1,d);for(let x=4;x<12;x+=2)A(x,21,1,1,ar.trim||d);A(8,18,1,4,adj(c,.86));A(5,11,1,12,ar.trim||d);A(5,16,6,1,ar.sash||adj(ar.trim||c,.8));A(fr===2?6:fr===1?2:4,22,3,2,boot,1);break;
+    case 'robe':A(5,11,6,8,c,1);if(o.lf){lfRock(A,o,c,d,ar.trim);A(5,11,1,7,ar.trim||d)}else{A(4,18,8,5,c,1);A(4,22,8,1,d);for(let x=4;x<12;x+=2)A(x,21,1,1,ar.trim||d);A(8,18,1,4,adj(c,.86));A(5,11,1,12,ar.trim||d)}A(5,16,6,1,ar.sash||adj(ar.trim||c,.8));if(!o.lf)A(fr===2?6:fr===1?2:4,22,3,2,boot,1);break;
     case 'platte':A(5,11,6,7,c,1);A(5,12,2,4,l);A(5,15,6,1,adj(c,.78));A(5,18,4,2,adj(c,.85),1);A(6,10,4,3,c,1);A(6,12,4,1,ar.trim);A(5,17,6,1,ar.trim);A(7,10,1,1,'#ffffff');if(ar.gold){A(5,13,1,2,'#e0a92c')}break;
     case 'kette':A(5,11,6,7,c,1);for(let y=11;y<18;y+=2)for(let x=5+((y-1)/2)%2;x<11;x+=2)A(x,y,1,1,d);if(ar.tab){A(5,11,3,8,ar.tab,1);A(5,13,2,2,ar.trim||'#e0a92c')}A(5,17,6,1,'#5a3a1a');break;
     case 'leder':A(5,11,6,7,c,1);for(let i=0;i<5;i++)A(5+i,12+i,1,1,d);A(6,10,3,2,d,1);
@@ -276,10 +285,12 @@ function sideBuild(o){if(HS0[o.hs])o={...o,hs:HS0[o.hs]};
     EHD(hv,'q',A,hv);
   }
   ERD(ar,'q',A,ar);
-  if(ar.t==='robe'){A(3,12,3,4,c,1);A(2,15,3,2,c,1);A(2,16,2,1,ar.trim||d);A(1,15,2,2,sk)}
+  const trag=lfTrag(o),H=lfVersatz(A,trag);
+  if(ar.t==='robe'){A(3,12,3,4,c,1);H(2,15,3,2,c,1);H(2,16,2,1,ar.trim||d);H(1,15,2,2,sk)}
+  else if(!wv&&o.lf)lfArm(A,o,5.4,.5,armC,plate?d:sk);
   else if(!wv&&fr){const b=fr===1;A(b?6:4,12,2,3,armC,1);A(b?7:2,14,b?2:3,2,armC,1);A(b?8:1,14,2,2,plate?d:sk)}
-  else{A(5,12,2,3,armC,1);A(3,14,3,2,armC,1);A(2,14,2,2,plate?d:sk);if(o.hero)A(4,14,1,2,'#e0a92c')}
-  if(wv)sideWeapon(A,wv);
+  else{A(5,12,2,3,armC,1);H(3,14,3,2,armC,1);H(2,14,2,2,plate?d:sk);if(o.hero)H(4,14,1,2,'#e0a92c')}
+  if(wv)sideWeapon(H,wv);
   return P;
 }
 const SH=['#170823','#26103b','#381753','#4b206b'],shC={};
@@ -790,6 +801,7 @@ function fig(o,x,y,s,opt={}){
   if(opt.alpha!=null)c2.globalAlpha=opt.alpha;
   let horns=hd?(ch?[[9,4,2,4],[14,4,2,4],[8,3,1,1],[16,3,1,1]]:o.dog?[]:[[8,-6,2,4],[15,-6,2,4],[7,-7,1,1],[17,-7,1,1]]):opt.side?(ch?[[6,6,1,2],[9,6,1,2],[5,5,1,1],[10,5,1,1]]:[[7,0,1,2],[10,0,1,2],[6,-1,1,1],[11,-1,1,1]]):ch?[[5,6,1,2],[10,6,1,2],[4,5,1,1],[11,5,1,1]]:[[4,0,1,2],[11,0,1,2],[3,-1,1,1],[12,-1,1,1]];
   if(hd&&P.ho)horns=horns.map(h=>[h[0]+P.ho[0],h[1]+P.ho[1],h[2],h[3]]);
+  if(!hd&&P.hub)horns=horns.map(h=>[h[0],h[1]+P.hub,h[2],h[3]]);
   const oc=c=>sh?'#07020d':c[0]==='#'?adj(c,hd?.34:.3):'#1a1020';
   if(sh&&!opt.tint&&!o.child&&!opt.noAura){
     // pulsierende Schattenaura: Silhouette, vergrößert, auf eigener Ebene

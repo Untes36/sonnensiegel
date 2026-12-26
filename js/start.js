@@ -65,6 +65,7 @@ function drawWalk(){
   const[cxp,cyp]=kamera(mw*T,mh*T);
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
   landZeichnen(ox,oy);
+  wetterBoden(ox,oy);
   ortTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
@@ -76,9 +77,9 @@ function drawWalk(){
     naturBis(e.py);
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){
-      const kw=auKael(),st=kw?kw.st:P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=(kw||P.moving)&&st===0?-1:0,px_=Math.round(P.px-ox+(kw?kw.x:0)),py_=Math.round(P.py-oy+(kw?kw.y:0));
+      const kw=auKael(),kx=P.px+(kw?kw.x:0),ky=P.py+(kw?kw.y:0),lf=lfTakt('_p',kx,ky),px_=Math.floor(kx+.001)-ox,py_=Math.floor(ky+.001)-oy;
       gshadow(px_,py_);
-      figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
+      figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:0,...(lf?{lf}:{}),eye:now%3600<110?'blink':'open'},px_,py_-8,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
       continue;
     }
     const sx=Math.round(e.x*T-ox+(e.wx||0)),sy=Math.round(e.y*T-oy+(e.wy||0));
@@ -128,13 +129,15 @@ function drawWalk(){
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];
     // Figuren drehen sich zu Kael, wenn er nah ist
     const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog&&!e.geh;
-    const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,schritt=e.geh&&!e.geh.steh?[1,0,2,0][Math.floor(now/110)%4]:0;
+    const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,lf=lfTakt(e.id,e.x*T+(e.wx||0),e.y*T+(e.wy||0));
     const ph=(e.x*131+e.y*71)%3000;
     const al=e.alpha==null?1:e.alpha;
     if(al>.5)gshadow(sx,sy);
     if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T+(e.wx||0),e.y*T-8+(e.wy||0));else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
-    if(lk.mon){figLicht({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
-    figLicht({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
+    if(lk.mon){const mk={...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'};
+      // Ungeheuer laufen mit den fließenden Bildern aus dem Kampf
+      figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
+    figLicht({...lk,fr:0,...(lf?{lf}:{}),eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8,1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   naturEnde();
   ortsLeben(ox,oy);
@@ -142,7 +145,7 @@ function drawWalk(){
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
     svcBubble(g,k,sx+8,e.board?sy:sy-8)}
   drawWisps(ox,oy);
-  drawWeather(ox,oy,FDT);
+  drawWeather(ox,oy);
   if(S.map==='moor'){// Moornebel: dunkler Schleier und treibende Schwaden
     g.fillStyle='rgba(18,30,26,.42)';g.fillRect(0,0,W,H);
     for(let i=0;i<7;i++){const fx=((now/60+i*97)%(W+120))-60,fy=20+i*31+Math.sin(now/1500+i)*6;
@@ -151,6 +154,7 @@ function drawWalk(){
   drawNight(ox,oy);
   ortsDunkel(ox,oy);
   lichtDrueber(ox,oy);
+  wetterLeuchten();
   drawGoal(ox,oy);
 }
 function goalOff(){if(GCel)GCel.style.opacity='0'}
@@ -189,7 +193,7 @@ function drawPen(){
 }
 function effZeichnen(h){B.eff=B.eff.filter(f=>{if(!f.h!==!h)return true;const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true})}
 function drawBattle(){
-  const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
+  wetterTick();const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
   // Beim Schattenhirten steht ein Stall davor: Die Fensterlichter kommen dann zuerst
   const stall=B.en.some(e=>e.id==='hirte');if(stall){drawBGLicht(ort);drawPen()}
   B.dimV=(B.dimV||0)+((B.dimT||0)-(B.dimV||0))*.12;
@@ -197,6 +201,7 @@ function drawBattle(){
   if(S.map==='hoehle'&&S.seal){g.fillStyle='rgba(255,58,92,.08)';g.fillRect(0,0,W,H)}
   if(B.night){g.fillStyle='rgba(12,16,56,.38)';g.fillRect(0,0,W,H)}
   if(!stall)drawBGLicht(ort);
+  wetterHinten(ort);
   g.save();
   if(B.shk){const k=(now-B.shk.t0)/B.shk.ms;if(k<1){const m=B.shk.mag*(1-k);g.translate(Math.round(rnd(-m,m)),Math.round(rnd(-m,m)))}else B.shk=null}
   if(B.zm){const z=B.zm,k=(now-z.t0)/z.ms;if(k<1&&k>=0){const q=1+z.z*Math.sin(Math.min(1,k*3)*Math.PI/2)*(1-Math.max(0,k-.5)*2);g.translate(z.x,z.y);g.scale(q,q);g.translate(-z.x,-z.y)}else if(k>=1)B.zm=null}
@@ -248,6 +253,7 @@ function drawBattle(){
     if(B.hlp===i){g.fillStyle='#ffe07a';const k=Math.floor(now/200)%2;g.fillRect(x-8-k,y+14,4,4)}
   });
   kampfLichtVorn(ort);
+  wetterVorn(ort);
   if(B.orb){const o=B.orb;g.save();g.fillStyle=o.col;g.globalAlpha=.35;g.beginPath();g.arc(o.x,o.y,o.size+4,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(o.x,o.y,o.size,0,7);g.fill();g.fillStyle='#ffffff';g.fillRect(o.x-1,o.y-1,2,2);g.restore()}
   effZeichnen(0);
   B.parts=B.parts.filter(p=>{
@@ -349,12 +355,16 @@ let last=performance.now(),FDT=16;
 function update(dt){
   if(S&&(mode==='walk'||mode==='battle'))S.pt=(S.pt||0)+dt;
   if(mode!=='walk'||!S)return;
+  // Hält man die Richtung, schließt das nächste Feld ohne Pause an: Was am Feldrand vom Weg übrig ist, geht schon ins neue Feld
+  if(!P.moving&&!busy&&!stack.length&&held.length)tryMove(held[held.length-1]);
   if(P.moving){
-    const sp=88*dt/1000,tx=P.tx*T,ty=P.ty*T;
+    const sp=80*dt/1000,tx=P.tx*T,ty=P.ty*T,rest=sp-Math.abs(tx-P.px)-Math.abs(ty-P.py);
     P.px+=Math.sign(tx-P.px)*Math.min(sp,Math.abs(tx-P.px));
     P.py+=Math.sign(ty-P.py)*Math.min(sp,Math.abs(ty-P.py));
-    if(P.px===tx&&P.py===ty){P.moving=false;S.x=P.tx;S.y=P.ty;stepSfx(tileAt(MAPS[S.map],S.x,S.y));run(onStep)}
-  }else if(!busy&&!stack.length&&held.length){tryMove(held[held.length-1])}
+    if(P.px===tx&&P.py===ty){P.moving=false;S.x=P.tx;S.y=P.ty;
+      const d=held.length&&!busy&&!stack.length&&DV[held[held.length-1]];if(d&&d[2]===S.dir&&rest>0&&!solidAt(S.x+d[0],S.y+d[1])){P.px+=d[0]*rest;P.py+=d[1]*rest}
+      stepSfx(tileAt(MAPS[S.map],S.x,S.y));run(onStep)}
+  }else if(P.px!==S.x*T||P.py!==S.y*T){P.px=S.x*T;P.py=S.y*T}
 }
 function loop(t){
   const dt=Math.min(50,t-last);last=t;now=t;FDT=dt;

@@ -263,6 +263,10 @@ const BW_GROSS=1.4;
   e.x+=({3:[-8,8,-6],4:[-6,4,-4,6]}[n]||[])[i]||0;e.x+=Math.max(0,Math.round(4-(e.x+k.x*f)));
   // Angreifer bleiben vor breiten Tieren stehen statt in ihnen
   if(!e.breit)e.breit=Math.round(Math.max(0,k.x+k.w-26)*f*.75);return e}}
-// niemand steht mit den Füßen unter dem Fenster
-{const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);if(e.s<2)e.y=Math.min(e.y,Math.round(166-32*e.s));return e}}
+// Bosse in Menschengröße mit Begleitern stehen auf denselben Plätzen wie gewöhnliche Gegner: [Mitte, Füße]
+const BW_PLATZ={2:[[68,104],[114,142]],3:[[54,100],[112,122],[62,150]],4:[[42,96],[108,110],[48,140],[114,152]]};
+// Niemand steht mit den Füßen unter dem Fenster oder über dem Boden, der in den Bildern bei etwa 82 bis 90 beginnt
+{const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n),p=(BW_PLATZ[n]||[])[i];
+  if(p&&e.d.boss&&!e.d.big&&e.s<=1.5&&!(e.lk&&e.lk.mon==='reiter')){e.x=Math.round(p[0]-12*e.s);e.y=Math.round(p[1]-32*e.s)}
+  if(e.s<2||n>1)e.y=Math.min(e.y,Math.round(166-32*e.s));e.y=Math.max(e.y,Math.round(94-32*e.s));return e}}
 {const alt=helferPlatz;helferPlatz=function(e){const h=e.helfer;alt(e);if(e.helfer!==h&&e.s<2){e.x-=Math.round(12*(e.s-1));e.y-=Math.round(32*(e.s-1))}return e}}

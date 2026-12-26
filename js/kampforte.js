@@ -6,13 +6,13 @@
 const KG_KARTE={burg:'burg',stadt:'stadt',kloster:'kloster',klamm:'klamm',garten:'garten',wacht:'wacht',turm:'turm',kessel:'kessel',archiv:'archiv',thron:'thron',grab:'grab',mine:'mine',hoehle:'urhoehle',rueck:'burg',wurzelgrund:'wurzelgrund',glashalle:'glashalle'};
 for(const k in KG_KARTE)if(MAPS[k])MAPS[k].bg=KG_KARTE[k];
 Object.assign(KG_AMB,{
-  urhoehle:{n:22,col:['#fff0c0','#c8f4ee'],vy:[-4,2],vx:[-3,3],sz:[1,1]},pass:{n:44,col:['#ffffff','#e8f0ff'],vy:[14,26],vx:[4,10],sz:[1,2]},kloster:{n:26,col:['#ffffff','#e8f0ff'],vy:[9,16],vx:[2,6],sz:[1,2]},
+  urhoehle:{n:22,col:['#fff0c0','#c8f4ee'],vy:[-4,2],vx:[-3,3],sz:[1,1]},
   mine:{n:16,col:['#b8a890','#8a7a66'],vy:[-3,3],vx:[-4,4],sz:[1,1]},kerker:{n:10,col:['#8a8a96'],vy:[-3,3],vx:[-3,3],sz:[1,1]},wacht:{n:14,col:['#e8dcb8','#b8a888'],vy:[-3,2],vx:[-3,3],sz:[1,1]},
   dom:{n:20,col:['#fff0c0','#ffe8a0'],vy:[-4,2],vx:[-3,3],sz:[1,1]},archiv:{n:16,col:['#ffe8b0','#c8b088'],vy:[-3,2],vx:[-3,3],sz:[1,1]},thron:{n:14,col:['#fff0c0','#ffe8a0'],vy:[-4,2],vx:[-3,3],sz:[1,1]},
   moor:{n:12,col:['#c8ffa0','#a8e080'],vy:[-6,-1],vx:[-4,4],sz:[1,1]},grab:{n:12,col:['#a8c8ff','#7a90d0'],vy:[-7,-2],vx:[-3,3],sz:[1,1]},turm:{n:22,col:['#ffffff','#a8c8ff','#ffe8a0'],vy:[-7,-1],vx:[-2,2],sz:[1,1]},
   feld:{n:12,col:['#ffffff','#f8f0b0'],vy:[-3,3],vx:[4,10],sz:[1,1]},wald:{n:12,col:['#d8f0a0','#f0e890'],vy:[-4,3],vx:[-4,4],sz:[1,1]},garten:{n:14,col:['#f0f0c0','#e8c8e8'],vy:[-4,3],vx:[-2,6],sz:[1,1]},klamm:{n:10,col:['#d8e8c0','#a8c080'],vy:[8,14],vx:[-6,4],sz:[1,2]},
   dorf:{n:16,col:['#ff9a40','#ffc860','#c85a30'],vy:[-14,-5],vx:[-3,6],sz:[1,1]},kessel:{n:18,col:['#8a8490','#6a6472','#c86a3a'],vy:[6,11],vx:[-5,3],sz:[1,1]},dorfneu:{n:8,col:['#ffffff','#f8f0b0'],vy:[-3,3],vx:[3,8],sz:[1,1]},
-  bucht:{n:26,col:['#c4d6f4','#a8bce0'],vy:[190,250],vx:[-50,-40],sz:[1,1],lang:5},wurzelgrund:{n:20,col:['#7affc0','#c8ffe0'],vy:[-6,-1],vx:[-3,3],sz:[1,1]},glashalle:{n:16,col:['#c8b0ff','#8a68d8'],vy:[-5,-1],vx:[-2,2],sz:[1,1]}});
+  wurzelgrund:{n:20,col:['#7affc0','#c8ffe0'],vy:[-6,-1],vx:[-3,3],sz:[1,1]},glashalle:{n:16,col:['#c8b0ff','#8a68d8'],vy:[-5,-1],vx:[-2,2],sz:[1,1]}});
 
 /* ---------- Farbreihen, dunkel nach hell ---------- */
 const KGF={laub:['#1a3a24','#24502c','#316a34','#458540','#64a24c'],laubfern:['#2c5a4c','#3a6e58','#4c8464','#629a70'],nebellaub:['#0f2a20','#17382a','#214a32','#2f5f3a','#457644'],
