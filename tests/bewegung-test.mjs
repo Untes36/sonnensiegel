@@ -13,7 +13,7 @@ async function seite(){const ctx=await b.newContext({viewport:{width:900,height:
   for(const k of['ArrowDown','Enter']){await p.keyboard.press(k);await p.waitForTimeout(400)}await p.waitForTimeout(1200);return[p,c=>p.evaluate(c=>window.__ev(c),c)]}
 // 1. alle Aussehen, alle Haltungen, alle Übergänge vom Stand aus
 async function figuren(){const[p,ev]=await seite();
-  await ev(`draw=()=>{};window.F={l:[],n:0,bilder:{}};window.LISTE=[...Object.entries(LK),...['kael','lyra','brann','cassian','serana','ivette','wolf','hasel','tarek'].filter(k=>{try{mkMember(k);return 1}catch(e){return 0}}).map(k=>['held '+k,lookOf(mkMember(k))])].filter(([,l])=>l&&typeof l==='object'&&(l.mon||l.dog||l.wolf||l.skin||l.hair));0`);
+  await ev(`draw=()=>{};window.F={l:[],n:0,bilder:{}};window.LISTE=[...Object.entries(LK),...['kael','lyra','brann','cassian','serana','ivette','wolf','hasel','levin','tarek'].filter(k=>{try{mkMember(k);return 1}catch(e){return 0}}).map(k=>['held '+k,lookOf(mkMember(k))])].filter(([,l])=>l&&typeof l==='object'&&(l.mon||l.dog||l.wolf||l.skin||l.hair));0`);
   const n=await ev('LISTE.length');pruef(n>100,'nur '+n+' Aussehen gefunden');
   for(let i=0;i<n;i+=12)await ev(`{const c=document.createElement('canvas');c.width=300;c.height=260;const x=c.getContext('2d',{willReadFrequently:true});for(const[id,lk]of LISTE.slice(${i},${i+12})){const m={};let T=1e6;
     for(const pose of['idle','run','wind','strike','idle','cast','hurt','guard','victory','kneel','ko','idle'])for(let j=0;j<4;j++){now=T+=45;try{
