@@ -5,24 +5,24 @@
 /* ---------- Bausteine ---------- */
 // Leuchtfarbe und dunkle Farbe für den Einschub
 const UL_FARBE={weltenbaum:['#a8e07a','#1e4a20'],ewigenacht:['#b8a0ff','#1c1048'],halbwolf:['#ff6a4a','#6a0c18'],kael:['#ffe07a','#9a4a08'],lyra:['#ffb090','#8a2c3c'],ivette:['#c0d8ff','#24387c'],morla:['#c890ff','#4a1468'],brann:['#ffb060','#6a3010'],sigrun:['#bfe8ff','#1e4a68'],cassian:['#ffd060','#7a1818'],wolf:['#c8c0ff','#28225c'],serana:['#ffd84a','#3a1420'],tarek:['#dce8ff','#2c3a68']};
-// In der Wolfsgestalt und in der Vampirgestalt (vampir.js) haben Kael und Kaela eine eigene Ultimate
+// In der Wolfsgestalt und in der Vampirgestalt (vampir.js) haben Kael und Kaela eine eigene Ultimate, Nox als Werwolf ebenso (noxultimate.js)
 // und bei Altem Kreis und Letzter Dämmerung je eine der Fraktion (BUND_LB in bund.js)
-const lbId=m=>m.wolfG&&m.id==='kael'?'halbwolf':m.vampG&&m.id==='kael'?'vampir':BUND_LB[kunstVon(m)]||m.id;
+const lbId=m=>m.wolfG&&m.id==='kael'?'halbwolf':m.wolfG&&m.id==='wolf'?'noxwolf':m.vampG&&m.id==='kael'?'vampir':BUND_LB[kunstVon(m)]||m.id;
 const UL_BODEN=86;// Höhe des Horizonts
 // Wie eff(), folgt aber dem Kampftempo. hinten=1 zeichnet hinter die Figuren.
 function ulBild(ms,draw,hinten,warten=0){if(B)B.eff.push({t0:T0()+warten*spdF(),ms:ms*spdF(),draw,h:hinten?1:0})}
 const ulA=(k,ein=.1,aus=.15)=>Math.max(0,Math.min(1,k/ein,(1-k)/aus));
 const ulK=(k,a,b)=>Math.max(0,Math.min(1,(k-a)/(b-a)));
-const ulVoll=c=>{g.fillStyle=c;g.fillRect(-60,-60,W+120,H+120)};
+const ulVoll=c=>{g.fillStyle=c;g.fillRect(-96,-60,W+192,H+120)};
 function ulKreis(x,y,r,c,a=1){g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()}
 function ulVieleck(p,c){g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
 // Bühne: ersetzt für die Dauer der Ultimate Himmel und Boden. mal(k,a) zeichnet die Einzelheiten.
 function ulBuehne(ms,himmel,boden,mal){
   const verlauf=(y0,y1,f)=>{const v=g.createLinearGradient(0,y0,0,y1);f.forEach((c,i)=>v.addColorStop(i/(f.length-1),c));return v};
   ulBild(ms,k=>{const a=ulA(k,.09,.12);g.save();g.globalAlpha=a;
-    g.fillStyle=verlauf(0,UL_BODEN,himmel);g.fillRect(-60,-60,W+120,UL_BODEN+60);
-    g.save();g.beginPath();g.rect(-60,-60,W+120,UL_BODEN+60);g.clip();mal&&mal(k,a);g.restore();
-    g.globalAlpha=a;g.fillStyle=verlauf(UL_BODEN,180,boden);g.fillRect(-60,UL_BODEN,W+120,H);
+    g.fillStyle=verlauf(0,UL_BODEN,himmel);g.fillRect(-96,-60,W+192,UL_BODEN+60);
+    g.save();g.beginPath();g.rect(-96,-60,W+192,UL_BODEN+60);g.clip();mal&&mal(k,a);g.restore();
+    g.globalAlpha=a;g.fillStyle=verlauf(UL_BODEN,180,boden);g.fillRect(-96,UL_BODEN,W+192,H);
     g.restore()},1);
 }
 // Greller Blitz über das ganze Bild, der weich ausklingt
@@ -103,7 +103,7 @@ function ulSichel(x,y,r,w,c){const P=[];for(let i=0;i<=18;i++){const v=.62+(6.28
 const ulSterne=Array.from({length:90},(_,i)=>[(i*73+11)%340-10,(i*47+5)%92,i%7===0?2:1,i*1.7]);
 function ulSternhimmel(a){for(const[x,y,s,p]of ulSterne){g.globalAlpha=a*(.45+.55*Math.sin(now/300+p)**2);g.fillStyle=s>1?'#ffffff':'#c8d4ff';g.fillRect(x,y,s,s)}g.globalAlpha=a}
 // Bergkette am Horizont
-function ulBerge(c,h,ph,a){g.globalAlpha=a;const P=[[-60,UL_BODEN+2]];for(let x=-60;x<=W+60;x+=12)P.push([x,UL_BODEN-h*(.45+.55*Math.abs(Math.sin(x*.031+ph)*Math.cos(x*.013+ph*2)))]);P.push([W+60,UL_BODEN+2]);ulVieleck(P,c)}
+function ulBerge(c,h,ph,a){g.globalAlpha=a;const P=[[-96,UL_BODEN+2]];for(let x=-96;x<=W+96;x+=12)P.push([x,UL_BODEN-h*(.45+.55*Math.abs(Math.sin(x*.031+ph)*Math.cos(x*.013+ph*2)))]);P.push([W+96,UL_BODEN+2]);ulVieleck(P,c)}
 // Zauberkreis flach auf dem Boden
 function ulBannkreis(x,y,r,col,ms,zacken=7){
   ulBild(ms,k=>{const a=ulA(k,.12,.18),R=r*EASE.o(Math.min(1,k*5)),P=(i,q)=>{const w=i/zacken*Math.PI*2+now/1500;return[x+Math.cos(w)*R*q,y+Math.sin(w)*R*q*.36]};g.save();g.globalCompositeOperation='lighter';g.strokeStyle=col;
@@ -385,27 +385,7 @@ const LBK={
     ulSchnitt(x,y,0,'#ffc840',11,560);ulSaeule(x,fy-2,34+t.s*12,'#ffd060','#ff8a20',1100);fxStar(x,y,1,'#fff4c0');ulBlitz(480,'#fff4d0');ulWelle(x,fy,'#ffd060',190,850);ulRisse(x,fy,1200,'#ffb040',9,90);
     hurt(t,lbd(u,t,2.6),1,{heavy:1,crit:1,el:'licht'});ulWucht(x,y,16,850);ulTruemmer(x,fy-8,32,['#ffe07a','#ffffff','#ff9a30']);
     await sleep(820);await lbHeim(u)},
-  // Mondgeheul: Der Vollmond füllt den Himmel, ein Rudel jagt durch die Reihen, dann schnappt der große Geisterwolf zu.
-  // Schwächt alle und setzt eine Fährte.
-  async wolf(u){
-    const ens=aliveEn(),[mx,my]=ulMitte(ens);
-    ulBuehne(4500,['#04040f','#141444','#4a4690'],['#1e1c48','#06060f'],(k,a)=>{ulSternhimmel(a);ulMond(150,82-EASE.o(ulK(k,0,.28))*42,37,a,['#f0f2ff','#c4cae8','#a0a8ff']);
-      for(let i=0;i<5;i++){const x=(i*91+now/45)%430-55;g.globalAlpha=a*.4;g.fillStyle='#0c0c28';g.beginPath();g.ellipse(x,26+i*13,46,4,0,0,7);g.fill()}ulBerge('#0a0a24',30,2.7,a);
-      // Heulender Wolf auf dem Felsen, mitten vor dem Mond
-      g.globalAlpha=a;g.save();g.translate(152,64);ulVieleck([[-34,24],[-26,8],[-12,2],[14,0],[24,9],[44,24]],'#0a0a24');
-      ulVieleck([[12,2],[15,-8],[10,-19],[2,-25],[-3,-32],[-12,-41],[-14,-39],[-9,-31],[-8,-25],[-9,-14],[-8,2],[-4,2],[-3,-7],[2,-3],[2,2]],'#0a0a24');ulVieleck([[-4,-31],[5,-33],[1,-25]],'#0a0a24');ulVieleck([[-10,-31],[-18,-36],[-17,-34],[-9,-27]],'#0a0a24');ulVieleck([[10,1],[20,2],[27,-5],[23,4],[12,5]],'#0a0a24');g.restore()});
-    ulAura(u,'#c0b8e8',1000);await castP(u,'#c0b8e8');
-    const[hx,hy]=pC(u);u.rot=-.25;for(let i=0;i<4;i++)ulBild(900,k=>{g.save();g.globalAlpha=(1-k)*.8;g.strokeStyle='#c8c0ff';g.lineWidth=4*(1-k)+.5;g.beginPath();g.arc(hx-8,hy-8,8+k*200,0,7);g.stroke();g.restore()},0,i*170);shake(5,800*spdF());await sleep(850);u.rot=0;
-    const R=Array.from({length:9},(_,i)=>[(i*67)%150,102+i*9.5,1.15+i*.08,rnd(0,6)]);
-    ulBild(1150,k=>{for(const[d,y,s,p]of R)schattenWolf(W+30+d-k*(W+290),y-Math.abs(Math.sin(k*17+p))*6,k*46+p,s)});
-    await sleep(520);
-    for(const t of ens){const[x,y]=eC(t);fxClaw(x,y,'#d0d0ff');fxSlash(x+3,y+2,'#8a84a8',true);burst(x,y,18,['#2c2838','#8a84a8','#ffffff'],{vmax:140,g:150})}shake(8,500);await sleep(420);
-    // Der Geisterwolf stürzt sich auf die Gegner
-    ulBild(1000,k=>{const q=EASE.i(ulK(k,0,.42)),x=350-(350-(mx-18))*q;ulWolfskopf(x,my-32,1.45,.5*(1-ulK(k,.4,.47)),k<.55?Math.min(.94,k*8):.94*(1-ulK(k,.55,1)))});
-    await sleep(455);ulBlitz(420,'#e0dcff');for(const[d,w]of[[-24,.92],[0,.98],[24,1.04]])ulSchnitt(mx+d,my-24,Math.PI-w,'#a89cff',6,640);
-    for(const t of ens){const[x,y]=eC(t);hurt(t,lbd(u,t,1.9),1,{heavy:1});if(t.hp>0){setBuf(t,'schwach',3);setBuf(t,'mark',3);fx(x,y-t.s*10-8,'Angriff ↓ Fährte','#d0c0ff')}}
-    ulWelle(mx,my,'#a89cff',190,850);ulTruemmer(mx,my-10,28,['#2c2838','#8a84d8','#ffffff']);ulWucht(mx,my-20,16,850);
-    await sleep(950);await uncastP(u)},
+  // Mondgeheul (Nox) und Mondbrecher (Nox als Werwolf) stehen in noxultimate.js
   // Goldener Schnitt: Alles wird schwarz, ein einziger Schnitt teilt das ganze Bild, dann regnet es Gold. Trifft den stärksten Gegner.
   async serana(u){
     const t=aliveEn().sort((a,b)=>b.hp-a.hp)[0];if(!t)return;const[x,y]=eC(t),[fx_,fy]=eF(t),w=-.56;
