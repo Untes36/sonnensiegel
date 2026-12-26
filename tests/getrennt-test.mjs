@@ -282,7 +282,36 @@ async function waechter() {
   fertig(f.name, abw, {}); await ctx.close();
 }
 
-const LAEUFE = [...NACHT.map(f => [f.name, () => nacht(f)]), ...HOEHLE.map(f => [f.name, () => hoehle(f)]), ...DOM.map(f => [f.name, () => dom(f)]), ['abspann', abspann], ['speichern-laden', speichern], ['altstand', altstand], ['nach-dem-waechter', waechter]];
+// Alle Wege, in jedem Abschnitt, nach jeder Entscheidung: Jedes Ziel ist erreichbar, und keine Figur zwingt zu einem Umweg
+async function wege() {
+  const f = { name: 'wege', lang: 'de' }; log('Start', f.name);
+  const { ctx, page } = await seite(f), abw = [];
+  await ev(page, KLAMM(['brann', 'cassian']));
+  const r = await js(page, `(()=>{
+    const o=[];let n=0;
+    const weite=(x,y,occ)=>{const m=MAPS[S.map],von={[x+','+y]:0},q=[[x,y]];while(q.length){const[x,y]=q.shift();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(k in von||X<0||Y<0||Y>=m.rows.length||X>=m.rows[0].length||SOLID.has(tileAt(m,X,Y))||occ.has(k))continue;von[k]=von[x+','+y]+1;q.push([X,Y])}}return von};
+    const pruefe=(name,x,y,felder)=>{n++;const es=ents(),alle=new Set(es.map(e=>e.x+','+e.y)),fest=new Set(es.filter(e=>!/^nk/.test(e.id)||e.prop||e.fire||e.spot).map(e=>e.x+','+e.y));
+      if(alle.has(x+','+y))o.push(name+': Start belegt');
+      const mit=weite(x,y,alle),ohne=weite(x,y,fest);
+      const ziel=(w,a,b)=>Math.min(...[[1,0],[-1,0],[0,1],[0,-1]].map(([c,d])=>w[(a+c)+','+(b+d)]??999));
+      for(const e of es)if(/^nk/.test(e.id)&&e.talk){const a=ziel(mit,e.x,e.y),b=ziel(ohne,e.x,e.y);if(a>=999)o.push(name+': '+e.id+' unerreichbar');else if(a-b>2)o.push(name+': '+e.id+' Umweg '+(a-b))}
+      for(const[a,b]of felder||[]){const c=mit[a+','+b]??999,d=ohne[a+','+b]??999;if(c>=999)o.push(name+': Feld '+a+','+b+' unerreichbar');else if(c-d>2)o.push(name+': Feld '+a+','+b+' Umweg '+(c-d))}
+      const g=S.nk&&nkGoal();if(g&&g.id&&!es.some(e=>e.id===g.id))o.push(name+': Ziel '+g.id+' fehlt')};
+    const f=S.flags;f.nkDone=0;
+    for(const A of[0,1,2])for(const C of[0,1,2,3]){f.nkA=A;f.nkC=C;
+      for(const[t,F]of[[1,{}],[1,{spur:1}],[1,{spur:1,pat:1}],[2,{}],[2,{lutz:1}],[2,{lutz:1,grete:1}],[2,{utz:1}],[2,{utz:1,thea:1}],[3,{}],[3,{hanne:1}],[3,{hanne:1,spalt:1}]]){
+        S.nk=t;S.tt=1;S.ttF=F;S.map=NK_START[t][0];const[,x,y]=NK_START[t];pruefe('Teil '+t+' '+JSON.stringify(F)+' A'+A+' C'+C,x,y);
+        const g=nkGoal();if(g.id){const z=ents().find(e=>e.id===g.id);for(const e of ents().filter(e=>/^nk/.test(e.id)&&e.talk&&e!==z)){const w=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[e.x+a,e.y+b]).find(([a,b])=>!SOLID.has(tileAt(MAPS[S.map],a,b))&&!entAt(a,b));if(w)pruefe('Teil '+t+' '+JSON.stringify(F)+' von '+e.id,w[0],w[1])}}}}
+    S.nk=0;S.tt=0;S.ttF=null;f.nkDone=1;f.hoehle=1;S.map='hoehle';
+    for(const A of[1,2])for(const F of[1,2,3])for(const end of[0,1]){f.nkA=A;f.nkF=F;f.endB=end;S.seal=!end;
+      pruefe('Höhle A'+A+' F'+F+' E'+end,18,11,[[18,12],[11,14],[7,3],[11,0]].filter(([a,b])=>!SOLID.has(tileAt(MAPS.hoehle,a,b))&&!entAt(a,b)));
+      pruefe('Höhle vom Eingang A'+A+' F'+F+' E'+end,11,1,[[18,12]])}
+    return{o:[...new Set(o)],n}})()`);
+  abw.push(...r.o); if (r.n < 100) abw.push('Zu wenige Lagen: ' + r.n);
+  fertig(f.name, abw, r); await ctx.close();
+}
+
+const LAEUFE = [['wege', wege], ...NACHT.map(f => [f.name, () => nacht(f)]), ...HOEHLE.map(f => [f.name, () => hoehle(f)]), ...DOM.map(f => [f.name, () => dom(f)]), ['abspann', abspann], ['speichern-laden', speichern], ['altstand', altstand], ['nach-dem-waechter', waechter]];
 const nur = ARG.nur ? String(ARG.nur).split(',') : null, liste = LAEUFE.filter(([n]) => !nur || nur.some(x => n.startsWith(x)));
 await Promise.all(Array.from({ length: +ARG.parallel || 3 }, async () => { while (liste.length) { const [n, fn] = liste.shift(); try { await fn(); } catch (e) { fertig(n, ['Absturz: ' + String(e.stack || e).slice(0, 400)], {}); } } }));
 fs.writeFileSync(path.join(OUT, 'bericht.json'), JSON.stringify({ ergebnisse, fehler, deutsch: [...deutschReste] }, null, 1));

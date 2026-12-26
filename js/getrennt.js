@@ -149,7 +149,7 @@ function nkDecke(lk){return(x,y)=>{
   const R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};gshadow(x,y);nkHalb(lk,x,y,5);
   R(-1,8,20,8,'#1a1020');R(0,9,18,6,'#7a4a3a');R(0,9,18,1,'#a87050');R(4,9,1,6,'#c8a060');R(12,9,1,6,'#c8a060');R(15,12,6,3,'#1a1020');R(15,12,5,2,'#c8b08a')}}
 // Der Felsspalt, durch den man in die Klamm sieht
-function nkSpaltBild(x,y){
+function nkSpaltBild(x,y){y+=8;
   const R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)},f=nkWissen(),k=.6+.4*Math.sin(now/180);
   [[7,-15,2],[6,-13,4],[5,-10,5],[6,-7,5],[5,-4,6],[4,-1,6],[5,2,4]].forEach(([a,b,w])=>{R(a-1,b-1,w+2,4,'#1a1626');R(a,b,w,3,'#26345a')});
   R(7,-8,1,1,'#8a9cd0');R(8,-12,1,1,'#c8d4f4');if(f){g.globalAlpha=k;R(6,-3,1,2,'#ff9a3a');R(8,-2,1,2,'#ffc060');R(9,-5,1,2,'#ff9a3a');g.globalAlpha=1}}
@@ -176,10 +176,10 @@ function nkEnts(){
     p('nktomek',11,16,{look:'tomek',talk:()=>say('Tomek','Wenn der Ritter kommt, haue ich ihn. Mit dem Löffel.')});
     p('nkhanne',13,15,{look:'hanne',talk:nkHanne});
     p('nkroswitha',16,14,{look:'roswitha',talk:nkRoswitha});
-    p('nkfl1',17,12,{look:'fluechtlingin',talk:()=>say('Flüchtende','Ich habe die Schuhe schon an. Seit drei Wochen.')});
+    p('nkfl1',6,16,{look:'fluechtlingin',talk:()=>say('Flüchtende','Ich habe die Schuhe schon an. Seit drei Wochen.')});
     p('nkfl2',5,15,{look:'alter',talk:()=>say('Alter Mann','In Weidenau hatte ich zwei Kühe. Ich frage mich, wer sie jetzt melkt.')});
     if(f.nkA===1)p('nkarndt',10,13,{look:'arndt',bild:nkDecke(LK.arndt),talk:()=>say('Arndt','Der Axtmann hat nicht gefragt, wo wir sind. Er hat mich gebeten, es ihm nicht zu sagen.')});
-    p('nkspalt',17,10,{bild:nkSpaltBild,talk:nkSpalt});
+    p('nkspalt',17,11,{bild:nkSpaltBild,talk:nkSpalt});
   }
   return a;
 }
