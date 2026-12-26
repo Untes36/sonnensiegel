@@ -69,6 +69,7 @@ function drawWalk(){
   wetterBoden(ox,oy);
   wsBoden(ox,oy);
   ortTick();
+  rfTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
   list.push(...tiereListe(list));
@@ -86,7 +87,7 @@ function drawWalk(){
       figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:0,...(lf?{lf}:{}),eye:now%3600<110?'blink':'open'},px_,py_-8,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
       continue;
     }
-    const sx=Math.round(e.x*T-ox+(e.wx||0)),sy=Math.round(e.y*T-oy+(e.wy||0));
+    const sx=Math.round(e.x*T-ox+(e.wx||0))+(e.zittert?(now/70|0)%2:0),sy=Math.round(e.y*T-oy+(e.wy||0)+(e.hopp||0));// zittert, hopp, blick: js/ortsruf.js
     if(e.prop){dingLicht(e,sx,sy);ortProp(e,sx,sy);continue}
     if(e.fire){feuerZeichnen(e,sx,sy);continue}
     if(sx<-T||sy<-2*T||sx>W||sy>H+T)continue;
@@ -132,7 +133,7 @@ function drawWalk(){
     if(e.chest){g.fillStyle='#1a1020';g.fillRect(sx+2,sy+5,12,10);g.fillStyle='#8a5a2a';g.fillRect(sx+3,sy+6,10,8);g.fillStyle='#e0a92c';g.fillRect(sx+3,sy+9,10,1);g.fillRect(sx+7,sy+8,2,3);continue}
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];
     // Figuren drehen sich zu Kael, wenn er nah ist
-    const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog&&!e.geh;
+    const bl=e.blick||S,dx=bl.x-e.x,dy=bl.y-e.y,near=(e.blick||Math.abs(dx)+Math.abs(dy)<=2)&&!lk.dog&&!e.geh;
     const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,lf=lfTakt(e.id,e.x*T+(e.wx||0),e.y*T+(e.wy||0));
     const ph=(e.x*131+e.y*71)%3000;
     const al=e.alpha==null?1:e.alpha;
@@ -152,6 +153,7 @@ function drawWalk(){
     svcBubble(g,k,sx+8,e.board?sy:sy-8-(e.ortsname?T+8:0))}
   // Name über einem Eingang, sobald Kael in der Nähe ist (e.ortsname)
   if(mode==='walk'&&!stack.length)for(const e of list)if(e.ortsname&&Math.abs(S.x-e.x)<=2&&S.y>=e.y&&S.y-e.y<=3)zText(tr(e.ortsname),e.x*T-ox+8,e.y*T-oy-22,8.5,'#ffe9b0');
+  rfBlasen(ox,oy);
   drawWisps(ox,oy);
   drawWeather(ox,oy);
   if(S.map==='moor'){// Moornebel: dunkler Schleier und treibende Schwaden
