@@ -64,10 +64,10 @@ const FAC_OF={Aurelian:'orden','Aurelian, der Hohepriester':'orden',Erzbischof:'
  'Mutter Hedda':'kreis','Wurzelhändler':'kreis',
  'Novizin Clara':'orden','Knappe Tobi':'orden','Wäscherin Ute':'kreis','Witwe Gesa':'kreis','Kapuzengestalt':'daemmerung','König Severus':'orden',Palastwache:'orden','Imperia':'daemmerung','Dämmerkultist':'daemmerung','Dämmerkultistin':'daemmerung'};
 function symTag(name){const k=FAC_OF[name];return k?`<img class="sym" src="${symURL(k)}" alt="">`:''}
-let RISSFX=0;
 async function addRiss(k){
   S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;
-  const vor=riss();S.riss.push(k);sfx('hit');RISSFX=now;
+  const vor=riss();S.riss.push(k);
+  await rissBild(vor,vor+1,riss()===vor);
   await sealGlimpse();GL=now+700;
   if(riss()===vor){await Nar('Etwas will brechen. Kael schiebt den Gedanken weg. Noch nicht.');toast(`Verdrängt: ${rissRaw()-riss()}`);save();return}
   if(RISS_K[k])await K(RISS_K[k]);
@@ -79,16 +79,9 @@ async function addRiss(k){
 // Neues Kapitel: verdrängte Zweifel kehren zurück
 async function rissZurueck(alt){
   if(!S.seal)return;const n=riss();if(n<=alt)return;
-  sfx('hit');RISSFX=now;GL=now+700;
+  await rissBild(alt,n);GL=now+700;
   await Nar(`Alles, was Kael weggeschoben hat, kommt zurück. Das Siegel bekommt ${n-alt} ${n-alt>1?'neue Risse':'neuen Riss'}.`);
   toast(`Risse im Siegel: ${n}/${RISS_N}`);save();
-}
-function drawRissFx(){
-  const t=(now-RISSFX)/1200;if(!RISSFX||t>1)return;
-  g.save();g.globalAlpha=(1-t)*.85;g.strokeStyle='#e8f6ff';g.lineWidth=1;
-  let sd=Math.floor(RISSFX)%997+1;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  for(let k=0;k<3;k++){let x=W*(.2+r()*.6),y=H*(.2+r()*.6);g.beginPath();g.moveTo(x,y);for(let i=0;i<7;i++){x+=(r()-.5)*60;y+=(r()-.5)*50;g.lineTo(x,y)}g.stroke()}
-  g.fillStyle='#ffffff';g.globalAlpha=(1-t)*.25;g.fillRect(0,0,W,H);g.restore();
 }
 // Siegel-Moment: Für einen Herzschlag sieht Kael, was wirklich da ist
 async function sealGlimpse(lk,text){
@@ -827,7 +820,7 @@ async function onStep(){
     if(riderOk()&&Math.random()<RIDER_P*(S.flags.rjW===1?RIDER_ALT:1)*(1+ruf('kontakt_daemmerung')*DAEMMER_RIDER)){await riderAmbush()}
     else if(inqOk()&&Math.random()<INQ_P){await inqAmbush()}
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.chap>=2&&Math.random()<.12){await battle(pick([['kultist','schatten'],['kultistin','kultist'],['kultist','kultistin','schattenhund']]),{intro:'Dämmerkultisten tauchen aus der Dunkelheit auf!'})}
-    else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
+    else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(S.map==='bucht'&&Math.random()<SI_NACHT_P?SI_NACHT:NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
     else if(typeof wrJagdOk==='function'&&wrJagdOk())await wrJagd()
     else if(nwTagOk())await nwTagKampf()
     else{const E=pick(encL);if(!gwLeise(E))await battle(E)}}}
@@ -927,7 +920,7 @@ function drawGrade(){
   const c=S&&CHT[S.chap];if(c){g.fillStyle=c;g.fillRect(0,0,W,H)}
   // Je mehr Risse im Siegel, desto kühler und blasser wirkt die Welt
   if(S&&S.seal&&riss()>0){g.fillStyle=`rgba(96,104,140,${Math.min(riss(),RISS_N)/RISS_N*.15})`;g.fillRect(0,0,W,H)}
-  g.drawImage(VG,0,0);drawRissFx();
+  g.drawImage(VG,0,0);
 }
 const ROUTE_ENC={feld:[['ritter'],['inquis'],['ritter','inquis'],['schleim','schleim'],['bandit','banditin']],dorf:[['ritter'],['inquis','ritter'],['schatten','schatten']],stadt:[['ritter'],['inquis']]};
 // Auf dem Weg zum Ende: Hügelgräber, Pass und Turm haben ihre eigenen Gegner
