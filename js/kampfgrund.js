@@ -114,7 +114,7 @@ function kgSchichten(b,art){
     if(l.vx){const x=Math.round(((now/1000*l.vx)%320+320)%320);if(!KG_R){g.drawImage(c,x,y);g.drawImage(c,x-320,y)}else for(const v of[x-320,x,x+320])g.drawImage(c,KG_R,0,320,KG_H,v,y,320,KG_H)}else g.drawImage(c,-KG_R,y)}
   g.globalAlpha=1}
 function drawBG(kind){
-  const b=kgBild(kind,!!B.night);g.drawImage(b.c,-KG_R,0);if(b.v){kgSchichten(b,'himmel');wetterHimmel(kind,1);g.drawImage(b.v,-KG_R,0)}else wetterHimmel(kind,0);kgSchichten(b,'');
+  const b=kgBild(kind,!!B.night);g.drawImage(b.c,-KG_R,0);if(b.v){kgSchichten(b,'himmel');tzHimmel(kind,1);wetterHimmel(kind,1);g.drawImage(b.v,-KG_R,0)}else{tzHimmel(kind,0);wetterHimmel(kind,0)};kgSchichten(b,'');
   const am=KG_AMB[kind];if(!am||!wxOn()||weKampf(kind)&&WE.regen>.2)return;
   // Schwebeteilchen: Schnee, Blätter, Funken, Staub
   const A=B.amb=B.amb||[],s=FDT/1000,rr=v=>v[0]+Math.random()*(v[1]-v[0]),fall=am.vy[0]>5;

@@ -6,6 +6,7 @@
    Spiegelbilder: figLicht und dingLicht (licht.js) melden mit wsMerken, was sie gerade zeichnen; das nächste Bild spiegelt es in
    Wasser und Pfützen. Schritte: lfTakt (laufen.js) meldet mit wsTritt jeden aufgesetzten Fuß. */
 const WS={alt:[],neu:[],ringe:[],tropfen:[],spuren:[],karte:null,sicht:0,ton:0,t:0,front:null};
+const WS_HIMMEL=['190,170,255,.12','60,50,120,.1'];// Schimmer auf Wasser unter der Erde
 const WS_FLUSS={klamm:-1,unterstadt:1};// -1 = fließt nach links, 1 = nach rechts
 
 /* ---------- Die bewegte Fläche ---------- */

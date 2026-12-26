@@ -27,7 +27,7 @@ const auFest=()=>auFrei()&&!!S.flags.auW&&(auN()>0)&&S.chap===3;
 IMMER_NACHT.has=(alt=>m=>alt(m)||auNacht()&&OUTDOOR.has(m))(IMMER_NACHT.has.bind(IMMER_NACHT));
 {const alt=nightA;nightA=function(){
   if(!auFrei())return alt();
-  if(S.map==='unterstadt'){if(auNacht())return .62;if(auAktiv())return 0;const c=(S.clk||0)%DAYN;return c>=200&&c<395?.62:0}
+  if(S.map==='unterstadt'){if(auNacht())return .62;if(auAktiv())return 0;return .62*tzNacht()}
   if(S.map==='stadt'&&auAktiv()&&auN()===4)return .3;
   return alt()}}
 const usDeny=async()=>{if(S.flags.hexe||S.flags.auEnde)return false;await say('Wache','Da unten ist die Unterstadt. Nichts für Ritter. Es riecht.');await stepBack();return true};
