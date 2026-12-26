@@ -130,7 +130,7 @@ RISS_K.zwinger='Wölfe, die auf Menschen abgerichtet sind, die fliehen. In Weide
 /* ---------- Kapitel 4: Die Wolfsritter jagen Kael ---------- */
 const WR_JAGD=[['wolfsritter','kriegswolf'],['wolfsritterin','kriegswolf'],['wolfsritter','wolfsritterin','kriegswolf'],['kriegswolf','kriegswolf','wolfsritterin']];
 const WR_JAGD_P=.16;
-const wrJagdOk=()=>S&&S.flags.route&&!isNight()&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&Math.random()<WR_JAGD_P;
+const wrJagdOk=()=>S&&!zbRuhe()&&S.flags.route&&!isNight()&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&Math.random()<WR_JAGD_P;
 async function wrJagd(){
   const f=S.flags;
   if(!f.wrJagd1){f.wrJagd1=1;
