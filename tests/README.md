@@ -46,6 +46,10 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 `node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Markieren mehrerer Nebenziele, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.
 
+## Sirenen
+
+`node sirenen-test.mjs` (etwa 30 Sekunden) prüft die Sirenen der Möwenbucht: Auftauchen bei Tag und Nacht, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
+
 ## Balance auf allen Schwierigkeiten
 
 `node balance-test.mjs` (auf vier Kernen etwa 2 Minuten je Schwierigkeit, mit `--n=16` rund eine) kämpft alle Bosse, Gebiete und besonderen Kämpfe viele Male durch, im echten Spielcode ohne Bilder und Wartezeiten. Die Tabelle zeigt je Schwierigkeit Siege, Runden, übrige LP und Gefallene, einmal mit dem Auto-Knopf und einmal klug gespielt (Techniken, Heilung, Abwehr), dazu drei Stufen zu niedrig und vier Stufen darüber. Mit `--gestalt` verwandeln sich Kael und Nox gleich in Runde 1, mit `--ng=1` läuft alles als Neues Spiel+. Die ganze Liste auf einmal kann den Arbeitsspeicher sprengen („Target crashed“), dann mit `--nur=` in Teilen messen.
