@@ -199,6 +199,7 @@ function drawPen(){
 }
 function effZeichnen(h){B.eff=B.eff.filter(f=>{if(!f.h!==!h)return true;const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true})}
 function drawBattle(){
+  const nah=kaVor();
   wetterTick();const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
   // Beim Schattenhirten steht ein Stall davor: Die Fensterlichter kommen dann zuerst
   const stall=B.en.some(e=>e.id==='hirte');if(stall){drawBGLicht(ort);drawPen()}
@@ -276,9 +277,10 @@ function drawBattle(){
   g.globalAlpha=1;
   g.restore();
   if(B.flashAll>now){g.fillStyle='rgba(255,245,200,.35)';g.fillRect(0,0,W,H)}
+  if(nah)g.restore();
   drawBossBars();
   wkZeichnen();
-  zahlenZeichnen();
+  kaZahl(zahlenZeichnen);
 }
 // Titelbild: Morgengrauen über den Grenzlanden. Das Siegel geht wie eine Sonne auf,
 // Kaela steht links auf dem Felsen, rechts warten die "Schatten". Manchmal flackert das
