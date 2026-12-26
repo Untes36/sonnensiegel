@@ -213,9 +213,6 @@ const KS_WEHR=.7,KS_WALL=1/3;
   if(m&&e.hp>0){m.hitT=null;note(`${m.n}: Gegenangriff!`);
     await meleeP(m,e,async()=>{ksGegenhieb(m,e);hurt(e,phys(m,e,1.1).d,1)});quiet();await afterHit(e);if(!B)return}
   return alt(e)}}
-// Der Auto-Knopf: ein angekündigter Angriff wird mit dem Schild gestört
-{const alt=autoCmd;autoCmd=function(m){const c=alt(m);
-  return c&&c.type==='atk'&&c.t&&c.t.plan&&m.id==='kael'&&ksTraegt(m)&&!m.vampG&&m.mp>=SK.schildstoss.mp&&skillsOf(m).includes('schildstoss')?{type:'sk',k:'schildstoss',t:c.t}:c}}
 
 /* ---------- Der Schild als Bild: im Flug und als Lichtgestalt ---------- */
 const ksSchildVon=u=>u&&u.vampG?KS_VAMP:ksVon(u&&u.eq&&EQ[u.eq.a]||null),ksFx=u=>ksSchildVon(u).fx||'#9ad0ff',KS_BILD=new Map();

@@ -132,6 +132,7 @@ window.__klug=m=>{const it=S.items,ks=skillsOf(m),kann=k=>ks.includes(k)&&m.mp>=
     if(kann('heulen')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='bann'))return{type:'sk',k:'heulen'};
     if(kann('bann')&&!(z.buf&&z.buf.schwach)&&!schon(c=>c.k==='heulen'))return{type:'sk',k:'bann',t:z};
     if(kann('nachtmantel')&&ohne('nacht')&&B.runde%2===1)return{type:'sk',k:'nachtmantel'};
+    if(kann('bollwerk')&&ohne('bollwerk')&&B.runde%4===1)return{type:'sk',k:'bollwerk'};
     if(m.id==='kael'&&kann('schild')&&ohne('def')&&B.runde%2===1&&!schon(c=>c.k==='banner'))return{type:'sk',k:'schild'}}
   return besteTat(m,null,boss).c};
 window.__sim=async(f,diff,off,art,n)=>{if(f.enc&&!MAPS[f.map].enc)throw new Error('keine Zufallskämpfe: '+f.map);const o={n,win:0,rd:0,hp:0,ko:0,min:0,gross:0,br:0,mg:0,fehler:0,wo:0};const auto=autoCmd;let wucht=0,wn=0,wmax=0;
