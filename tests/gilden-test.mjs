@@ -109,7 +109,15 @@ async function bilder(f) {
     return c.toDataURL('image/png')})()`);
   fs.writeFileSync(path.join(OUT, 'ruestungen.png'), Buffer.from(uri.split(',')[1], 'base64'));
   await ev(page, "S.map='gildenhof';placePlayer(8,7);0"); await sleep(700); await shot(page, 'hof'); await ev(page, "S.clk=0;placePlayer(13,12);0"); await sleep(500); await shot(page, 'hof2');
-  await ev(page, "S.map='stadt';placePlayer(3,5);0"); await sleep(600); await shot(page, 'tuer');
+  await ev(page, "S.map='gildenhof';placePlayer(17,6);0"); await sleep(600); await shot(page, 'hof3');
+await ev(page, "S.map='stadt';placePlayer(3,5);0"); await sleep(600); await shot(page, 'tuer');
+  // Kennzeichnung: Bildzeichen in Aurenhall nur bei offenem Hof, Namen an allen vier Türen, die vierte Gilde bleibt zunächst eine Schlosserei
+  const zeichen = () => ev(page, "S.map='stadt';svcList('stadt').some(e=>e.k==='z')"), namen = () => ev(page, "entsOf('gildenhof').filter(e=>e.ortsname).map(e=>tr(e.ortsname)).join()");
+  if (!await zeichen()) abw.push('Bildzeichen fehlt'); await ev(page, 'S.flags.hirte=0;0'); if (await zeichen()) abw.push('Bildzeichen vor Weidenau'); await ev(page, 'S.flags.hirte=1;0');
+  const vor = await namen(); await ev(page, 'S.flags.gs_ein=1;0'); const nach = await namen(); await ev(page, 'delete S.flags.gs_ein;0');
+  if (vor !== 'Essegilde,Fährtengilde,Handelsgilde,Schlosserei' || nach !== 'Essegilde,Fährtengilde,Handelsgilde,Stille Hand') abw.push('Namen: ' + vor + ' / ' + nach);
+  const en = await ev(page, "['Gildenhof','Gilden','Essegilde','Fährtengilde','Handelsgilde','Stille Hand','Schlosserei'].filter(t=>!I18N_D[t]).join()"); if (en) abw.push('ohne Englisch: ' + en);
+  for (const [m, x, y] of [['stadt', 4, 5], ['gildenhof', 12, 7]]) { await ev(page, `S.map='${m}';placePlayer(${x},${y});S.fog={};S.fogOld=1;run(()=>mapView('${m}'));0`); await sleep(500); await shot(page, 'karte-' + m); await page.keyboard.press('Escape'); await sleep(300); }
   for (const [w, h, n] of [[1000, 800, 'pc'], [390, 780, 'handy']]) {
     await page.setViewportSize({ width: w, height: h }); await ev(page, "S.map='gildenhof';placePlayer(8,7);S.gold=900;S.mat={schuppe:4,splitter:3};for(const id of RS_IDS)delete S.flags['rs_'+id];S.gear.rs_kael=1;S.flags.rsZuerst=1;addMemo('kette');run(rsSchmieden);0"); await sleep(900); await shot(page, 'esse-' + n);
     await page.keyboard.press('Escape'); await sleep(400); await ev(page, 'run(()=>geTakt(5));0'); await sleep(700); await shot(page, 'takt-' + n);
@@ -152,11 +160,11 @@ async function weg(f) {
   await ev(page, 'run(()=>__rs(2));0'); if (await bis(page, 'S.flags.rsT===2&&' + ruhig, 120000) !== 'ok') abw.push('Vollenden hängt');
   let st = await ev(page, "RS_IDS.map(id=>S.flags['rs_'+id]).join()"); log(f.name, 'Stufen', st);
   await ev(page, 'run(()=>__rs(3));0'); await bis(page, 'S.flags.rsT===3&&' + ruhig, 120000);
-  st = await ev(page, "RS_IDS.map(id=>S.flags['rs_'+id]).join()"); if (st !== Array(10).fill(2).join()) abw.push('Stufen als Altgeselle: ' + st);
+  st = await ev(page, "RS_IDS.map(id=>S.flags['rs_'+id]).join()"); if (st !== Array(11).fill(2).join()) abw.push('Stufen als Altgeselle: ' + st);
   // Kapitel 5 ohne Siegel: das Meisterstück
   await ev(page, "S.chap=4;S.seal=false;S.flags.route=1;0"); await ziel('schmiedin'); await thekla('S.flags.ge_m8===1'); await ziel('geamboss'); await zu(page, f, abw, 'gildenhof', 'geamboss', 'S.flags.ge_s8'); await ziel('geketten');
   await zu(page, f, abw, 'kerker', 'geketten', 'S.flags.ge_m8===2', 120000); await thekla('S.flags.ge_m8===3'); await rang(5); if (!await ev(page, "S.gear.ansgarhammer>0||S.party.some(m=>m.eq.r==='ansgarhammer')")) abw.push('Hammer fehlt');
-  await ev(page, 'run(()=>__rs(4));0'); if (await bis(page, 'S.flags.rsT===4&&' + ruhig, 90000) !== 'ok') abw.push('Namen hängen'); st = await ev(page, "RS_IDS.map(id=>S.flags['rs_'+id]).join()"); if (st !== Array(10).fill(3).join()) abw.push('Stufen als Meister: ' + st);
+  await ev(page, 'run(()=>__rs(4));0'); if (await bis(page, 'S.flags.rsT===4&&' + ruhig, 90000) !== 'ok') abw.push('Namen hängen'); st = await ev(page, "RS_IDS.map(id=>S.flags['rs_'+id]).join()"); if (st !== Array(11).fill(3).join()) abw.push('Stufen als Meister: ' + st);
   // Alles, was im Hof noch zu lesen ist
   for (const id of ['getuerf', 'getuerh', 'getuers', 'getuers', 'geesse', 'getisch', 'gewand', 'gekammer', 'geludo', 'gerochus', 'geamboss']) await zu(page, f, abw, 'gildenhof', id, '1', 15000);
   await zu(page, f, abw, 'stadt', 'schmiedin', 'S.flags.ge_jette', 20000); await zu(page, f, abw, 'gildenhof', 'gebuch', '1', 10000);

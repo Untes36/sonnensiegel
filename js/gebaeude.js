@@ -3,8 +3,9 @@
 // Die Gebäude werden aus den Kacheln R, H, D (Haus) und C, E (Kathedrale) erkannt und einmal vorgemalt.
 
 /* ---------- Baustile je Ort ---------- */
+// je: festes Dach für das Haus, das in dieser Spalte beginnt
 // Dach: [dunkel, mittel, hell, Kante] · Wand: [Putz, Schatten, Licht] · Balken: Fachwerkfarbe
-const GB_DACH={rot:['#7a2a24','#a3443a','#c4604e','#4e1814'],braun:['#5c3a24','#7e5434','#a07048','#38210f'],blau:['#2c4064','#40598a','#5f7cae','#1a2740'],stroh:['#94702e','#b8924a','#d8b668','#5e4418'],moos:['#4a5a2c','#66783a','#8a9c50','#2c3818'],schiefer:['#3c4254','#555d72','#747e94','#242838']};
+const GB_DACH={rot:['#7a2a24','#a3443a','#c4604e','#4e1814'],braun:['#5c3a24','#7e5434','#a07048','#38210f'],gruen:['#2c4e2c','#43703c','#649650','#1a301c'],blau:['#2c4064','#40598a','#5f7cae','#1a2740'],stroh:['#94702e','#b8924a','#d8b668','#5e4418'],moos:['#4a5a2c','#66783a','#8a9c50','#2c3818'],schiefer:['#3c4254','#555d72','#747e94','#242838']};
 const GB_STIL={
  burg:{dach:['rot','blau'],wand:['#e2d3b0','#b8a57e','#f2e8cc'],balken:'#6e4a2c'},stadt:{dach:['blau','rot'],wand:['#e6dcc8','#bcae92','#f6f0e0'],balken:'#5a4238'},
  dorf:{dach:['stroh','rot','braun'],wand:['#dbcaa6','#ae9a72','#ece0c0'],balken:'#6e4a2c'},bucht:{dach:['schiefer','blau'],wand:['#b8a684','#8a7a5c','#d0c0a0'],balken:'#5c4a38',bretter:1},
@@ -34,7 +35,7 @@ function gbLeinwand(x0,y0,w,h){const c=document.createElement('canvas');c.width=
 
 /* ---------- Wohnhaus ---------- */
 function gbHaus(key,x,y,w,h,tuer){
-  const st=GB_STIL[key.replace(/^(tt|gs)_/,'')]||GB_STIL.dorf,z=lsRnd(x,y,301),D=GB_DACH[st.dach[Math.floor(z*st.dach.length)]],[P,PS,PH]=st.wand,B=st.balken,K='#1a1020';
+  const st=GB_STIL[key.replace(/^(tt|gs)_/,'')]||GB_STIL.dorf,z=lsRnd(x,y,301),D=GB_DACH[st.je&&st.je[x]||st.dach[Math.floor(z*st.dach.length)]],[P,PS,PH]=st.wand,B=st.balken,K='#1a1020';
   const X=x*16,Y=y*16,BW=w*16,u=(y+h)*16,first=Y-7,traufe=Y+18,G=gbLeinwand(X-6,Y-30,BW+16,h*16+32),{R}=G,licht=[],stroh=D===GB_DACH.stroh||D===GB_DACH.moos;
   R(X+3,u-1,BW+4,2,'rgba(0,0,0,.3)');R(X+BW,traufe,4,u-traufe,'rgba(0,0,0,.22)');
   // Wand
