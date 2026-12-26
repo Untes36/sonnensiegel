@@ -112,12 +112,12 @@ function wolfsritterEnts(){
   // Vor Kapitel 3 stehen einfache Wachen am Palasttor, danach lösen die Wolfsritter sie ab
   if(S.chap<3){if(!f.route)for(const[id,x]of[['pw1',23],['pw2',25]])a.push({id,x,y:4,look:'wache',talk:()=>say('Palastwache','Der Palast des Königs. Ohne Ruf Seiner Majestät kommt hier niemand hinein.')});return a}
   if(!f.route){
-    a.push({id:'wrw1',x:23,y:4,look:'wolfsritter',talk:talkWolfswache},{id:'wrw2',x:25,y:4,look:'wolfsritterin',talk:talkWolfswache},{id:'wrwh',x:25,y:5,look:'kriegswolfK',talk:()=>Nar('Ein grauer Kriegswolf in Rüstung. Er lässt dich nicht aus den Augen.')});
+    a.push({id:'wrw1',x:23,y:4,look:'wolfsritter',talk:talkWolfswache},{id:'wrw2',x:25,y:4,look:'wolfsritterin',talk:talkWolfswache},{id:'wrwh',x:25,y:5,wx:5,look:'kriegswolfK',talk:()=>Nar('Ein grauer Kriegswolf in Rüstung. Er lässt dich nicht aus den Augen.')});
   }else{
     if(!f.wrw1)a.push({id:'wrw1',x:23,y:4,look:'wolfsritter',foe:['wolfsritter','kriegswolf'],flag:'wrw1'});
     if(!f.wrw2)a.push({id:'wrw2',x:25,y:4,look:'wolfsritterin',foe:['wolfsritterin','kriegswolf'],flag:'wrw2'});
   }
-  a.push({id:'ragna',x:4,y:4,look:'ragna',talk:talkRagna},{id:'asche',x:1,y:5,look:'asche',talk:talkAsche},{id:'zwolf',x:2,y:5,look:'kriegswolfK',talk:()=>Nar('Ein junger Kriegswolf. Er kaut auf einem Lederriemen und tut so, als würde er dich nicht bemerken.')});
+  a.push({id:'ragna',x:4,y:4,look:'ragna',talk:talkRagna},{id:'asche',x:1,y:5,look:'asche',talk:talkAsche});// der junge Wolf läuft frei herum (tiere.js)
   return a;
 }
 {const alt=fraktionEnts;fraktionEnts=function(){const a=alt();a.push(...wolfsritterEnts());return a}}
