@@ -170,7 +170,7 @@ function lichtWasser(ox,oy,L){
   // Figuren und Schiffe am Ufer
   const nass=(x,y)=>L.nass.has(y*L.mw+x);g.globalAlpha=.42;
   for(const e of LI.liste){let b,x,y;if(e.bau||e.item||e.spot||e.fire)continue;
-    if(e.player){if(!nass(S.x,S.y+1)&&!nass(S.x,S.y))continue;x=Math.round(P.px-ox);y=Math.round(P.py-oy)-8;b=LI.ich}
+    if(e.player){if(!nass(S.x,S.y+1)&&!nass(S.x,S.y))continue;x=Math.floor(P.px+.001)-ox;y=Math.floor(P.py+.001)-oy-8;b=LI.ich}
     else{const X=Math.round(e.x),Y=Math.round(e.y);if(!nass(X,Y+1)&&!nass(X,Y))continue;x=Math.round(e.x*T-ox+(e.wx||0));y=Math.round(e.y*T-oy+(e.wy||0));if(e.prop==='owkutter'){b=liBilder.get('ding|'+S.map+e.id+e.prop+'00');if(!b)LI.frei=LI.frei||{key:'ding|'+S.map+e.id+e.prop+'00',e:{...e}}}else if(e.look||e.lk){const lk=e.lk||LK[e.look];if(!lk||lk.mon)continue;y-=8;b=liUmriss({...lk,fr:0},1,{},1,liOrt(S.map).kante[0])}}
     if(!b||b.leer||x<-60||x>W+60)continue;const F=y+b.y+b.h-1;for(let j=0;j<b.h;j++)g.drawImage(b.c,0,b.h-1-j,b.w,1,x+b.x+welle(F+j+oy),F+j,b.w,1)}
   g.globalAlpha=1}

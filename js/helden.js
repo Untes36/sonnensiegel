@@ -452,7 +452,7 @@ HELD.wolf=function(o,A0,P,pose,fr,sw){
    l = Länge der Haare (Zeile), zopf/schweif = Flechtzopf oder Pferdeschwanz, wild = Stacheln, pony = Fransen */
 const HE_KARTE={kael:{l:6,glatt:1},kaela:{l:17,schleife:'#e8483c'},lyra:{l:10,zopf:'#5ab46e',pony:1},brann:{l:9,wild:1},cassian:{l:8},ivette:{l:12,pony:1,reif:1},morla:{l:17},sigrun:{l:9,zopf:'#c08040',glatt:1},serana:{l:13,pony:1},tarek:{l:9,schweif:1,glatt:1}};
 function heKarteHaar(M,o,art,teil){
-  const e=HE_KARTE[heId(o)],h=e.farbe?e.farbe(o.hair):heHaar(o.hair),cap=!e.hutHaar&&o.h&&['helm','kapuze','mitra'].includes(o.h.t),w=o.fr?.5:0,lang=e.l>11,q=art==='seite',L=e.l;
+  const e=HE_KARTE[heId(o)],h=e.farbe?e.farbe(o.hair):heHaar(o.hair),cap=!e.hutHaar&&o.h&&['helm','kapuze','mitra'].includes(o.h.t),w=lfWehen(o),lang=e.l>11,q=art==='seite',L=e.l;
   if(e.kahl){if(teil!=='hinten'&&!cap){if(q){M.s([[9.6,5,1.2],[10.6,7.4,1.1],[10,9.6,.6]],h,{h:.5})}else if(art==='rücken'){const s=heHaut(o.skin);M.k(7.5,5.4,4.4,4.4,s,{h:.58});M.p(5,2,s[6],2,1);M.s([[3.8,6.6,1],[5.4,8.6,1.4],[7.5,9.2,1.6],[9.6,8.6,1.4],[11.2,6.6,1]],h,{rand:1,h:.52})}else for(const d of[-1,1])M.s([[7.5+d*3.6,5.4,.8],[7.5+d*3.8,8,.7]],h,{h:d<0?.6:.46})}return}
   if(teil==='hinten'){
     if(q){if(lang)M.s([[10.4,4,2.2],[11.2+w,9,2.2],[11+w,L-2,1.7],[11.6+w*2,L,.6]],h,{h:.44,glanz:[.4,.2,.15]})}
@@ -507,21 +507,23 @@ function heLicht(P,L){
 const HE_KC=new Map();
 function heKarte(o,art,bau){
   const key=art+JSON.stringify(o);let r=HE_KC.get(key);if(r)return r;
-  const id=heId(o),hut=o.h&&(HE_KARTE[id].hut||o.h.t==='hut'&&!o.h.k),dy=o.child?5:0,KL=HE_KARTE[id].kleid,P=bau({...o,hs:'bald',h:hut?null:o.h,...(KL?{rock:1,scarf:null}:{})}),H=[],V=[],m1=heBlatt(H,0,dy),m2=heBlatt(V,0,dy);
-  if(KL){m1.ruck(0,0);m2.ruck(0,0);KL(m1,o,art,'hinten');KL(m2,o,art,'vorn');m1.ruck(0,dy);m2.ruck(0,dy)}if(art!=='rücken')heKarteHaar(m1,o,art,'hinten');heKarteHaar(m2,o,art,'vorn');if(hut)(HE_KARTE[id].hut?HE_KARTE[id].hut(m2,o.h,art):heKarteHut(m2,o.h.c,art));if(HE_KARTE[id].mehr){m2.ruck(0,0);HE_KARTE[id].mehr(m2,o,art)}m1.leeren();m2.leeren();
+  const id=heId(o),hut=o.h&&(HE_KARTE[id].hut||o.h.t==='hut'&&!o.h.k),dy=o.child?5:0,KL=HE_KARTE[id].kleid,P=lfHeben(bau({...o,hs:'bald',h:hut?null:o.h,...(KL?{rock:1,scarf:null}:{})}),o),hub=P.hub||0,H=[],V=[],m1=heBlatt(H,0,dy+hub),m2=heBlatt(V,0,dy+hub);
+  if(KL){m1.ruck(0,hub);m2.ruck(0,hub);KL(m1,o,art,'hinten');KL(m2,o,art,'vorn');m1.ruck(0,dy+hub);m2.ruck(0,dy+hub)}if(art!=='rücken')heKarteHaar(m1,o,art,'hinten');heKarteHaar(m2,o,art,'vorn');if(hut)(HE_KARTE[id].hut?HE_KARTE[id].hut(m2,o.h,art):heKarteHut(m2,o.h.c,art));if(HE_KARTE[id].mehr){m2.ruck(0,hub);HE_KARTE[id].mehr(m2,o,art)}m1.leeren();m2.leeren();
   // farbige Augen: oben Wimper, unten Iris
   for(let i=0;i<P.kopf;i++)if(P[i][4]==='EYE'&&P[i][3]===2){const[x,y]=P[i];P[i]=[x,y,1,1,'#24121e'];P.splice(i+1,0,[x,y+1,1,1,'IRI']);P.kopf++}
   const k=P.kopf,b=P.haar;r=heLicht([...P.slice(0,b),...H,...P.slice(b,k),...V,...P.slice(k)],[]);
-  if(HE_KC.size>300)HE_KC.clear();HE_KC.set(key,r);return r;
+  r.hub=hub;if(art==='seite')r=lfNeigen(r,o);
+  // voll: das am längsten nicht neu gemalte Drittel vergessen
+  if(HE_KC.size>600){let n=200;for(const k of HE_KC.keys()){if(!n--)break;HE_KC.delete(k)}}HE_KC.set(key,r);return r;
 }
 // Nox auf der Karte; schaut wie die anderen Tiere nach rechts
 function heKarteWolf(o){
   const key='wolf'+JSON.stringify(o);let r=HE_KC.get(key);if(r)return r;
-  const L=[],M=heBlatt(L),f=heRamp('#332e44','#08060e','#a8a4dc'),d=heRamp('#1c1826','#05040a','#7a76a8'),ar=o.a&&o.a.t==='wolf'?o.a:null,g=o.fr===1?1.4:o.fr===2?-1.4:0;
-  M.s([[13,14,.9],[15.4,12,1.3],[15.6,9,.6]],f,{h:.56});
-  M.s([[12,17,1.3],[12.6-g,20,.8],[12-g,22.6,.7]],d);M.s([[6.4,17,1.2],[6.2+g,20,.8],[5.6+g,22.6,.7]],d);
+  const L=[],M=heBlatt(L),f=heRamp('#332e44','#08060e','#a8a4dc'),d=heRamp('#1c1826','#05040a','#7a76a8'),ar=o.a&&o.a.t==='wolf'?o.a:null,[a,q]=lfPfote(o,0,2),[b,z]=lfPfote(o,.5,2),w=lfWehen(o);
+  M.s([[13,14,.9],[15.4+w*.6,12+w*.8,1.3],[15.6+w*1.4,9+w*1.6,.6]],f,{h:.56});
+  M.s([[12,17,1.3],[12.6+b*.5,20-z*.5,.8],[12+b,22.6-z,.7]],d);M.s([[6.4,17,1.2],[6.2+a*.5,20-q*.5,.8],[5.6+a,22.6-q,.7]],d);
   M.s([[6,15.4,2.7],[9,15.4,2.4],[12,15.6,2.2]],f,{h:.56});
-  M.s([[12.6,17,1.4],[13.4+g,20,.9],[12.8+g,22.8,.7]],f,{rand:1});M.s([[5.4,17,1.3],[5.2-g,20,.9],[4.6-g,22.8,.7]],f,{rand:1});
+  M.s([[12.6,17,1.4],[13.4+a*.5,20-q*.5,.9],[12.8+a,22.8-q,.7]],f,{rand:1});M.s([[5.4,17,1.3],[5.2+b*.5,20-z*.5,.9],[4.6+b,22.8-z,.7]],f,{rand:1});
   if(ar){const c=heRamp(ar.c),t=ar.trim||'#e0a92c';M.k(11.4,13.8,1.9,1.5,c,{rand:1,h:.64});M.k(8.6,13.6,2.1,1.6,c,{rand:1,h:.64});M.ln(7,15,13,15,t);if(ar.tab)M.p(8,16,ar.tab,3,2)}
   M.s([[6,12.6,1.8],[4.4,15.6,1.4],[4.6,17.4,.5]],f,{h:.56});if(ar)M.ln(3,15,6,16,ar.trim||'#e0a92c');
   M.v([[5.4,8],[7.4,9],[7.2,5]],d);M.k(4.6,10.4,2.5,2.1,f,{h:.6});M.s([[3.4,11.4,1.2],[.8,12,.7]],f,{h:.6});M.v([[3.4,8.6],[5.8,8.4],[4.8,4.4]],f,{rand:1,h:.64});M.p(0,11,'#05040a');
@@ -530,8 +532,8 @@ function heKarteWolf(o){
   r=L.map(([x,y,w,h,c])=>[16-x-w,y,w,h,c]);HE_KC.set(key,r);return r;
 }
 {const b0=build,s0=sideBuild;
- build=function(o,back){return o.wolf&&o.pid==='wolf'?heKarteWolf(o):HE_KARTE[heId(o)]?heKarte(o,back?'rücken':'vorn',q=>b0(q,back)):b0(o,back)};
- sideBuild=function(o){return HE_KARTE[heId(o)]?heKarte(o,'seite',q=>s0(q)):s0(o)}}
+ build=function(o,back){return o.wolf&&o.pid==='wolf'?heKarteWolf(o):HE_KARTE[heId(o)]?heKarte(o,back?'rücken':'vorn',q=>b0(q,back)):lfHeben(b0(o,back),o)};
+ sideBuild=function(o){return HE_KARTE[heId(o)]?heKarte(o,'seite',q=>s0(q)):lfNeigen(lfHeben(s0(o),o),o)}}
 
 /* ---------- Porträts (64x60) ----------
    Haare: hinten = hinter Hals und Schultern, vorn = über dem Gesicht. Gesicht x 18..46, Augen etwa Zeile 28 */

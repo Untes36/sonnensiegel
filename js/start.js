@@ -76,9 +76,9 @@ function drawWalk(){
     naturBis(e.py);
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){
-      const kw=auKael(),st=kw?kw.st:P.moving?[1,0,2,0][Math.floor((P.px+P.py)/4)%4]:0,bob=(kw||P.moving)&&st===0?-1:0,px_=Math.round(P.px-ox+(kw?kw.x:0)),py_=Math.round(P.py-oy+(kw?kw.y:0));
+      const kw=auKael(),kx=P.px+(kw?kw.x:0),ky=P.py+(kw?kw.y:0),lf=lfTakt('_p',kx,ky),px_=Math.floor(kx+.001)-ox,py_=Math.floor(ky+.001)-oy;
       gshadow(px_,py_);
-      figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:st,eye:now%3600<110?'blink':'open'},px_,py_-8+bob,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
+      figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:0,...(lf?{lf}:{}),eye:now%3600<110?'blink':'open'},px_,py_-8,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
       continue;
     }
     const sx=Math.round(e.x*T-ox+(e.wx||0)),sy=Math.round(e.y*T-oy+(e.wy||0));
@@ -128,13 +128,15 @@ function drawWalk(){
     const sh=e.shadow&&!flick(e.id),lk=e.lk||LK[e.look];
     // Figuren drehen sich zu Kael, wenn er nah ist
     const dx=S.x-e.x,dy=S.y-e.y,near=Math.abs(dx)+Math.abs(dy)<=2&&!lk.dog&&!e.geh;
-    const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,schritt=e.geh&&!e.geh.steh?[1,0,2,0][Math.floor(now/110)%4]:0;
+    const side=e.geh?e.geh.x!==0:near&&Math.abs(dx)>Math.abs(dy),back=e.geh?e.geh.y<0:near&&!side&&dy<0,rechts=e.geh?e.geh.x>0:dx>0,lf=lfTakt(e.id,e.x*T+(e.wx||0),e.y*T+(e.wy||0));
     const ph=(e.x*131+e.y*71)%3000;
     const al=e.alpha==null?1:e.alpha;
     if(al>.5)gshadow(sx,sy);
     if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T+(e.wx||0),e.y*T-8+(e.wy||0));else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
-    if(lk.mon){figLicht({...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'},sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
-    figLicht({...lk,fr:schritt,eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8-(e.geh&&!schritt?1:0),1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
+    if(lk.mon){const mk={...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'};
+      // Ungeheuer laufen mit den fließenden Bildern aus dem Kampf
+      figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
+    figLicht({...lk,fr:0,...(lf?{lf}:{}),eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8,1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   naturEnde();
   ortsLeben(ox,oy);
@@ -349,12 +351,16 @@ let last=performance.now(),FDT=16;
 function update(dt){
   if(S&&(mode==='walk'||mode==='battle'))S.pt=(S.pt||0)+dt;
   if(mode!=='walk'||!S)return;
+  // Hält man die Richtung, schließt das nächste Feld ohne Pause an: Was am Feldrand vom Weg übrig ist, geht schon ins neue Feld
+  if(!P.moving&&!busy&&!stack.length&&held.length)tryMove(held[held.length-1]);
   if(P.moving){
-    const sp=88*dt/1000,tx=P.tx*T,ty=P.ty*T;
+    const sp=80*dt/1000,tx=P.tx*T,ty=P.ty*T,rest=sp-Math.abs(tx-P.px)-Math.abs(ty-P.py);
     P.px+=Math.sign(tx-P.px)*Math.min(sp,Math.abs(tx-P.px));
     P.py+=Math.sign(ty-P.py)*Math.min(sp,Math.abs(ty-P.py));
-    if(P.px===tx&&P.py===ty){P.moving=false;S.x=P.tx;S.y=P.ty;stepSfx(tileAt(MAPS[S.map],S.x,S.y));run(onStep)}
-  }else if(!busy&&!stack.length&&held.length){tryMove(held[held.length-1])}
+    if(P.px===tx&&P.py===ty){P.moving=false;S.x=P.tx;S.y=P.ty;
+      const d=held.length&&!busy&&!stack.length&&DV[held[held.length-1]];if(d&&d[2]===S.dir&&rest>0&&!solidAt(S.x+d[0],S.y+d[1])){P.px+=d[0]*rest;P.py+=d[1]*rest}
+      stepSfx(tileAt(MAPS[S.map],S.x,S.y));run(onStep)}
+  }else if(P.px!==S.x*T||P.py!==S.y*T){P.px=S.x*T;P.py=S.y*T}
 }
 function loop(t){
   const dt=Math.min(50,t-last);last=t;now=t;FDT=dt;

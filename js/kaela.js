@@ -88,13 +88,13 @@ HELD.haar.kaela={fem:1,ruest:kaRuest,
 
 /* ---------- Karte ---------- */
 HE_KARTE.kaela={l:17,pony:1,farbe:c=>kaHaar(c).m,
-  mehr(M,o,art){const h=kaHaar(o.hair),w=o.fr?.5:0,cap=o.h&&['helm','kapuze','mitra'].includes(o.h.t);
+  mehr(M,o,art){const h=kaHaar(o.hair),w=lfWehen(o),cap=o.h&&['helm','kapuze','mitra'].includes(o.h.t);
     if(!cap){const x=art==='seite'?8:7;M.p(x,0,h.o[2]);M.p(x,-1,h.o[2]);M.p(x+1,-2,h.o[3],2,1);M.p(x+2,0,h.o[4]);M.p(x+3,-1,h.o[4])}
     // helle, wehende Spitzen
     if(art==='seite')M.s([[11,9,1.6],[13+w,13,1.5],[15+w*2,16,.6]],h.m,{rand:2,h:.54,bis:h.s,glanz:[.4,.18,.15]});
     else if(art==='rücken')for(const x of[-3.6,-1.2,1.2,3.6])M.s([[7.5+x*.9,5,1.2],[7.5+x*1.1,9,1.3],[7.5+x*1.2+w,14,1.2],[8+x*1.4+w,18.4,.5]],h.m,{rand:2,h:.54-x*.02,bis:h.s});
     else for(const d of[-1,1])M.s([[7.5+d*4.8,8,.6],[7.5+d*5.4,12,.6],[7.5+d*6.6+w,15.4,.5]],h.m,{h:d<0?.6:.5,bis:h.s})},
-  kleid(M,o,art,teil){const ar=o.a||{t:'tunic',c:'#777777'},f=kaStoff(ar,ar.cape||o.cape),q=o.fr===1?1:o.fr===2?-1:0,{leib:r,ruesche:u,zier:z,pelz:p,rock:k,arm:a}=f,Z=(x,y,c)=>[...c].forEach((e,i)=>{const n={d:r[1],r:r[3],l:r[5],m:r[2],b:f.bahn[4],u:u[5],U:u[3],z:z[4],Z:z[2],k:k[3],K:k[1],h:k[5],p:p[3],P:p[1],q:p[5],a:a[3],A:a[2],i:a[5]}[e];if(n)M.p(x+i,y,n)});
+  kleid(M,o,art,teil){const ar=o.a||{t:'tunic',c:'#777777'},f=kaStoff(ar,ar.cape||o.cape),q=lfSchwung(o),{leib:r,ruesche:u,zier:z,pelz:p,rock:k,arm:a}=f,Z=(x,y,c)=>[...c].forEach((e,i)=>{const n={d:r[1],r:r[3],l:r[5],m:r[2],b:f.bahn[4],u:u[5],U:u[3],z:z[4],Z:z[2],k:k[3],K:k[1],h:k[5],p:p[3],P:p[1],q:p[5],a:a[3],A:a[2],i:a[5]}[e];if(n)M.p(x+i,y,n)});
     if(teil==='hinten'){ // Schöße hinter den Beinen
       if(art==='seite')M.v([[7,16],[11,16],[14+q*.5,22],[12,21.6],[10,23],[8,21]],k,{h:.56,tx:(x,y)=>Math.sin((x-y*.4)*1.6)*.15}),M.ln(10,22,13,21,z[3]);
       else if(art!=='rücken')M.v([[4,16],[12,16],[14,22],[12,21.4],[10.6,23],[5,23],[3.6,21.4],[2,22]],k,{h:.38,tx:(x,y)=>Math.sin((x-7.5)*1.5)*.12});
@@ -114,7 +114,7 @@ HE_KARTE.kaela={l:17,pony:1,farbe:c=>kaHaar(c).m,
     if(ar.t==='platte')for(const x of[1,11])Z(x,12,x<5?'lrrz':'zrrm');
     if(ar.gold){M.p(7,12,z[5],2,2);M.p(6,13,z[4]);M.p(9,13,z[4])}
     // Stulpen und Pelz
-    const l=o.fr===1?-1:0,re=o.fr===2?-1:0;Z(1,16+l,'iaa');Z(0,17+l,'iaAz');Z(12,16+re,'iaA');Z(12,17+re,'zaaA');
+    const[l,re]=lfArme(o);Z(1,16+l,'iaa');Z(0,17+l,'iaAz');Z(12,16+re,'iaA');Z(12,17+re,'zaaA');
     Z(3,11,'qpp....ppP');Z(2,12,'pPp......pPp');M.p(6,11,f.bahn[5],4,1)}};
 
 /* ---------- Porträt ---------- */
