@@ -47,8 +47,9 @@ function rpKoerper(M,art){
   for(let i=0;i<4;i++){const b=460+i*22,F=[[572,b-10],[536,b-13],[508,b-7],[502,b+4],[516,b+11],[552,b+11],[576,b+9]];form(F,lin(0,b-12,0,b+12,[[0,r.spitze],[.5,r.hell],[1,r.mittel]]));ink(F,2.8);const C=[[512,b-6],[494,b-3],[480,b+10],[498,b+9],[511,b+6]];form(C,lin(480,b,512,b,[[0,'#ffffff'],[1,'#c8b890']]));ink(C.concat([C[0]]),2.4)}
 }
 
-function rpKopf(M,art,ex,talk,blink){
-  const{x,form,ink,lin,rad,rnd}=M,P=RP_FELL[art],q=rpHaar(P.r),m=rpHaar(P.m),W=rpSpitz,wut=ex==='wuetend',trau=ex==='traurig',froh=ex==='freundlich',ernst=ex==='ernst',oh=trau?1:wut?.6:0;
+// Der Kopf ohne Augen und Maul, je Ohrenstellung und mit oder ohne Kinnbart (offenes Maul) einmal gezeichnet
+function rpKopf(M,art,oh,talk){
+  const{x,form,ink,lin,rad,rnd}=M,P=RP_FELL[art],q=rpHaar(P.r),m=rpHaar(P.m),W=rpSpitz;M.keim(777);
   const S=(p,w,f=q,o={})=>M.lock(p,w,f,{n:6,iw:1.9,h:1,pr:W,...o});
   // Ohren, das linke mit Kerbe
   for(const s of[-1,1]){const p=(a,b)=>[330+s*(a+oh*(200-b)*.3),b+oh*(200-b)*.25],O=s<0?[p(44,196),p(58,128),p(100,44),p(124,8),p(134,44),p(114,66),p(140,84),p(148,146),p(138,218)]:[p(44,196),p(58,128),p(100,44),p(128,2),p(142,62),p(150,140),p(138,218)];
@@ -68,35 +69,39 @@ function rpKopf(M,art,ex,talk,blink){
   // Schnauze
   form([[290,306],[308,262],[330,252],[352,262],[370,306],[386,352],[396,396],[370,428],[330,436],[290,428],[264,396],[274,352]],lin(270,270,394,430,[[0,P.sch],[.45,P.hell],[1,q.mittel]]));
   form([[312,266],[330,256],[348,266],[353,330],[330,344],[307,330]],aRgb(q.tief,.34));ink([[291,310],[276,352],[264,392]],3.2,M.INK,.8);ink([[369,310],[384,352],[396,392]],3.2,M.INK,.8);
-  for(let i=0;i<90;i++){const s=i%2?1:-1,a=330+s*(12+rnd()*42),b=288+rnd()*98;ink([[a,b],[a+s*5,b+9],[a+s*11,b+15]],2.2,rnd()>.4?'#ffffff':q.tief,.4,M.spitz)}
-  for(const s of[-1,1])for(const k of[0,1,2])ink([[330+s*(20+k*4),306-k*15],[330+s*(33+k*4),310-k*14],[330+s*(41+k*3),320-k*13]],wut?3.4:2.2,M.INK,wut?.75:.4);
+  for(let i=0;i<90;i++){const s=i%2?1:-1,a=330+s*(12+rnd()*42),b=288+rnd()*98;ink([[a,b],[a+s*5,b+9],[a+s*11,b+15]],2.2,rnd()>.4?'#ffffff':q.tief,.4,M.spitz)}}
+// Falten, Maul, Nase und Augen: alles, was sich bewegt
+function rpMiene(M,art,G){
+  const{x,form,ink,lin,rad,rnd}=M,P=RP_FELL[art],q=rpHaar(P.r),m=rpHaar(P.m),W=rpSpitz,A=G.auf,Y=b=>404+(b-404)*Math.min(1,.25+A*.75);M.keim(99);
+  const S=(p,w,f=q,o={})=>M.lock(p,w,f,{n:6,iw:1.9,h:1,pr:W,...o});
+  for(const s of[-1,1])for(const k of[0,1,2])ink([[330+s*(20+k*4),306-k*15],[330+s*(33+k*4),310-k*14],[330+s*(41+k*3),320-k*13]],2.2+1.4*G.w,M.INK,.4+.38*G.w);
   // Maul mit Fängen
-  const my=froh?388:trau?416:400,zahn=(a,b,l,w=8)=>{const Z=[[a-w,b],[a+w,b],[a+w*.2,b+l]];M.eck(Z,lin(0,b,0,b+l,[[0,'#fffdf2'],[1,'#e4d8b8']]));ink([[a-w,b],[a+w*.2,b+l],[a+w,b]],2,M.INK,.9,()=>1)};
-  if(talk){for(const[a,c]of[[-30,-10],[30,10],[0,0]])S([[330+a,446],[330+a+c*.4,474],[330+a*.5+c,512]],34,m);
-    form([[280,406],[330,402],[380,406],[366,452],[330,466],[294,452]],'#4a1420');form([[304,440],[330,428],[356,440],[330,460]],'#e07a86');
-    form([[284,440],[304,456],[330,461],[356,456],[376,440],[362,478],[330,488],[298,478]],q.hell);ink([[282,436],[298,474],[330,488],[362,474],[378,436]],3.2);
-    for(const s of[-1,1]){zahn(330+s*38,407,30);zahn(330+s*20,408,13,5);zahn(330+s*28,455,-20,6)}}
+  const my=400-13*G.f+17*G.t,zahn=(a,b,l,w=8)=>{const Z=[[a-w,b],[a+w,b],[a+w*.2,b+l]];M.eck(Z,lin(0,b,0,b+l,[[0,'#fffdf2'],[1,'#e4d8b8']]));ink([[a-w,b],[a+w*.2,b+l],[a+w,b]],2,M.INK,.9,()=>1)};
+  if(A>.12){for(const[a,c]of[[-30,-10],[30,10],[0,0]])S([[330+a,Y(446)],[330+a+c*.4,Y(474)],[330+a*.5+c,Y(480)+32]],34,m);
+    form([[280,406],[330,402],[380,406],[366,Y(452)],[330,Y(466)],[294,Y(452)]],'#4a1420');form([[304,Y(440)],[330,Y(428)],[356,Y(440)],[330,Y(460)]],'#e07a86');
+    form([[284,Y(440)],[304,Y(456)],[330,Y(461)],[356,Y(456)],[376,Y(440)],[362,Y(478)],[330,Y(488)],[298,Y(478)]],q.hell);ink([[282,Y(436)],[298,Y(474)],[330,Y(488)],[362,Y(474)],[378,Y(436)]],3.2);
+    for(const s of[-1,1]){zahn(330+s*38,407,30*Math.min(1,.3+A));zahn(330+s*20,408,13*A,5);if(A>.6)zahn(330+s*28,Y(455),-20*A,6)}}
   ink([[330,384],[330,406]],3.4);ink([[258,my],[290,416],[330,406],[370,416],[402,my]],4.2);
-  if(!talk)for(const s of[-1,1])zahn(330+s*46,wut?410:412,wut?28:17,wut?8:6);
+  if(A<=.12)for(const s of[-1,1])zahn(330+s*46,412-2*G.w,17+12*G.w,6+2*G.w);
   // Nase
   const N=[[298,346],[314,333],[330,331],[346,333],[362,346],[353,369],[330,385],[307,369]];form(N,lin(298,332,360,382,[[0,'#585872'],[.45,'#1e1c2c'],[1,'#06050a']]));ink(N.concat([N[0]]),3);ink([[309,345],[325,339],[341,340]],5,'#d8def4',.85);for(const s of[-1,1])ink([[330+s*19,357],[330+s*13,366],[330+s*19,371]],4,'#000',.9);
   // Augen: schmal und müde unter schweren Brauen
-  for(const s of[-1,1]){const p=(a,b)=>[330+s*a,b],k=wut?7:trau?-7:froh?-2:1;if(blink)ink([p(36,293),p(60,299),p(90,279)],6.6,'#06050a');
-    else{const zu=wut?6:ernst?5:3,E=[p(36,292+k*.5),p(48,275+k*.5+zu),p(68,265+zu),p(90,268-k*.3),p(82,286),p(58,297)];form([p(26,300+k),p(44,268+k*.6),p(70,255),p(102,262-k*.4),p(86,293),p(56,305)],'#08060c');form(E,rad(...p(64,282),28,[[0,'#fff8c0'],[.35,'#ffd23c'],[.8,'#e08c12'],[1,'#8a4a08']]));
-      M.clip(E,()=>{const[a,b]=p(65,282);for(let i=0;i<26;i++){const w=i/26*6.283;ink([[a+Math.cos(w)*8,b+Math.sin(w)*8],[a+Math.cos(w)*19,b+Math.sin(w)*19]],1.6,i%2?'#fff0a0':'#a8560c',.5,()=>1)}x.beginPath();x.ellipse(a,b,6.4,8.6,0,0,7);x.fillStyle='#0a0710';x.fill();form([p(30,262),p(104,250),p(94,270+zu),p(66,269+zu),p(44,281+zu)],'rgba(20,14,40,.5)');x.fillStyle='#fff';x.beginPath();x.ellipse(a-5,b-3,3.6,4.2,0,0,7);x.fill();x.beginPath();x.arc(a+5,b+6,1.9,0,7);x.fill()})}
+  for(const s of[-1,1]){const p=(a,b)=>[330+s*a,b],k=1+7*G.w-9*G.t-3*G.f,Zu=Math.max(G.zu,G.lach),z=(b,u)=>aZw(b,u,Zu*.94);if(Zu>.93)ink([p(36,293),p(60,299),p(90,279)],6.6,'#06050a');
+    else{const zu=3+3*G.w+2*G.e+2*G.t,E=[p(36,292+k*.5),p(48,z(275+k*.5+zu,294)),p(68,z(265+zu,292)),p(90,z(268-k*.3,280)),p(82,286),p(58,297-4*G.f)];form([p(26,300+k),p(44,z(268+k*.6,288)),p(70,z(255,284)),p(102,z(262-k*.4,274)),p(86,293),p(56,305)],'#08060c');form(E,rad(...p(64,282),28,[[0,'#fff8c0'],[.35,'#ffd23c'],[.8,'#e08c12'],[1,'#8a4a08']]));
+      M.clip(E,()=>{const a=330+s*65+G.bx*.8,b=282+G.by*.7;for(let i=0;i<26;i++){const w=i/26*6.283;ink([[a+Math.cos(w)*8,b+Math.sin(w)*8],[a+Math.cos(w)*19,b+Math.sin(w)*19]],1.6,i%2?'#fff0a0':'#a8560c',.5,()=>1)}x.beginPath();x.ellipse(a,b,6.4,8.6,0,0,7);x.fillStyle='#0a0710';x.fill();form([p(30,262),p(104,250),p(94,z(270+zu,284)),p(66,z(269+zu,296)),p(44,z(281+zu,298))],'rgba(20,14,40,.5)');x.fillStyle='#fff';x.beginPath();x.ellipse(a-5,b-3,3.6,4.2,0,0,7);x.fill();x.beginPath();x.arc(a+5,b+6,1.9,0,7);x.fill()})}
     ink([p(44,310),p(62,312),p(82,302)],2.2,M.INK,.45);// Tränensack
-    S([p(22,280+k*1.7),p(54,250+k*.8),p(112,228-k)],24,m,{n:4,pr:t=>Math.min(1,.35+t*2)*(1-t*.75)})}
+    S([p(22,280+k*1.7-G.br*5),p(54,250+k*.8-G.br*7),p(112,228-k-G.br*5)],24,m,{n:4,pr:t=>Math.min(1,.35+t*2)*(1-t*.75)})}
   // zwei alte Narben am linken Auge
   for(const Q of[[[246,224],[258,250],[262,262]],[[272,304],[280,328],[278,352]],[[226,250],[238,270],[242,282]],[[252,308],[262,330],[262,346]]]){ink(Q,7.5,'#6a3a4c',.9);ink(Q,3.4,'#f4ccd0',.95)}
   for(const s of[-1,1])for(let i=0;i<3;i++)ink([[330+s*46,392+i*8],[330+s*102,386+i*14],[330+s*146,396+i*20]],1.8,'#f0f2ff',.55,M.spitz);
 }
 
-const RP_KOERPER={};
-AN_TIER.rhovan=(M,o,ex,talk,blink)=>{
-  const x=M.x,art=o.rp||'hain';let k=RP_KOERPER[art];
+const RP_KOERPER={},RP_KOPF=new Map();
+AN_TIER.rhovan=(M,o,G)=>{
+  const x=M.x,art=o.rp||'hain',oh=aOhr(G),auf=G.auf>.12?1:0;let k=RP_KOERPER[art];const klein=fn=>{x.save();x.translate(330,14);x.scale(.94,.94);x.translate(-330,0);fn();x.restore()};
   if(!k){k=RP_KOERPER[art]=document.createElement('canvas');k.width=x.canvas.width;k.height=x.canvas.height;rpKoerper(animeWerk(k,1),art)}
-  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(k,0,0);x.restore();
-  x.save();x.translate(330,14);x.scale(.94,.94);x.translate(-330,0);rpKopf(M,art,ex,talk,blink);x.restore()};
+  aLegen(M,k);x.save();aHaltung(M,G,330,470);
+  aLegen(M,aLage(RP_KOPF,art+oh+auf,x,K=>{K.x.translate(330,14);K.x.scale(.94,.94);K.x.translate(-330,0);rpKopf(K,art,oh,auf)}),1);klein(()=>rpMiene(M,art,G));x.restore()};
 
 // Der „Werwolf“ der Angebote ist derselbe, nur kennt Kael seinen Namen noch nicht
 {const alt=portraitLook;portraitLook=function(name){

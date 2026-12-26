@@ -123,7 +123,7 @@ function ulMitte(ens){return[ens.reduce((a,e)=>a+eF(e)[0],0)/ens.length,ens.redu
 async function lbCut(u){
   const[c,d2]=UL_FARBE[lbId(u)]||UL_FARBE.kael,d=el('lbcut',`<canvas class="por" width="64" height="60"></canvas><div><small>${esc(gT(u.n))}</small><b>${esc(gT(LB[lbId(u)].n))}</b></div>`);
   d.style.setProperty('--uf',c);d.style.setProperty('--ud',d2);
-  drawPortrait(d.querySelector('canvas'),{o:lookOf(u)},0,'wuetend');sfx('lvl');buzzL();ulBlitz(260,c,.6);
+  if(!lebendig(d.querySelector('canvas'),{o:lookOf(u)},{ex:'wuetend',stark:1,ruf:1}))drawPortrait(d.querySelector('canvas'),{o:lookOf(u)},0,'wuetend');sfx('lvl');buzzL();ulBlitz(260,c,.6);
   await sleep(1150);d.classList.add('out');setTimeout(()=>d.remove(),260);
 }
 
