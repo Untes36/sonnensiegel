@@ -836,7 +836,7 @@ function auHaupt(){
   return G}}
 
 /* ---------- Preise in Aurenhall ---------- */
-const auPreis=p=>{const q=S&&S.flags.auEnde&&S.map==='stadt'?{1:1.1,2:.85,3:1.25}[S.flags.auKorn]||1:1;return Math.max(1,Math.round(p*q*gwRabatt()))};// gwRabatt: Geselle der Handelsgilde (gildenwerk.js)
+const auPreis=p=>{const q=S&&S.flags.auEnde&&S.map==='stadt'?{1:1.1,2:.85,3:1.25}[S.flags.auKorn]||1:1;return Math.max(1,Math.round(p*q*gwRabatt()*rfFaktor()))};// gwRabatt: Geselle der Handelsgilde (gildenwerk.js), rfFaktor: Ruf im Ort (ortsruf.js)
 
 /* ---------- Der nächste Brief des Königs ---------- */
 const AU_BRIEF={2:['Kael','Ihr verschenkt, was mir gehört, und man singt Lieder darüber. Ich habe gezählt. Fünf Winter. Ich ziehe sie Euch ab, einen nach dem anderen.','S.'],

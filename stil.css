@@ -452,3 +452,6 @@ body.pc .kh .box{left:max(7%,calc(50% - var(--q)*50));right:max(7%,calc(50% - va
 .neul p{margin:.5em 0 .1em;color:var(--gold)}.neul p:first-child{margin-top:0}.neul ul{margin:0;padding-left:1.5em}.neul li{margin:.15em 0}
 .panel.updp{display:flex;flex-direction:column;cursor:default}.updp h3{flex:none}.updp .neul{flex:1;min-height:0;overflow-y:auto}.updp .hint{flex:none;margin:.4em 0}.updp .box.menu{position:static;flex:none;transform:none;margin:0;width:auto}
 body.pc #screen .neuv{font-size:calc(var(--q)*2);right:calc(var(--q)*2)}
+/* Ruf in den Orten (js/ortsruf.js) */
+.rfh{font-size:.86em;opacity:.85}.rfo{border-top:1px solid rgba(255,255,255,.2);padding:.4em 0;line-height:1.35}.rfo b{color:var(--gold)}.rfo em{font-style:normal;font-weight:800;margin-left:.6em}.rfo small{float:right;opacity:.9}
+.rfo ul{list-style:none;margin:.2em 0 0;padding:0;font-size:.9em}.rfo li{padding-left:1.1em;position:relative}.rfo li.gut::before,.rfo li.arg::before{position:absolute;left:0;font-weight:800}.rfo li.gut::before{content:'+';color:#8ae08a}.rfo li.arg::before{content:'–';color:#ff8a7a}

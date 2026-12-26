@@ -191,3 +191,4 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 - `node wasser-test.mjs`: Wasser (js/wasser.js): Brandung, Spiegelbilder, Pfützen, Spritzer und Spuren auf allen Karten, PC, Handy und Licht „Einfach“, etwa anderthalb Minuten
 
 `node begegnungen-test.mjs` (etwa eine Minute) prüft die zufälligen Begegnungen unterwegs (js/begegnungen.js) mit einem alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela: eine Begegnung mit echtem Kampf, alle Begegnungen mit allen Antworten, freie Plätze auf sieben Karten, Abstand zu Reitern und Jägern auf 6000 Schritten.
+- `node ortsruf-test.mjs`: Ruf in den Orten (js/ortsruf.js): Stufen, Grüßen, Tuscheln, Weglaufen und Zurückkommen, Preise, Gasthaus, Menü, Englisch, etwa anderthalb Minuten
