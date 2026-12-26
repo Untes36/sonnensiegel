@@ -19,6 +19,9 @@ const EL_GEGNER={
   ratte:['feuer'],gefangen:['blitz','eis'],fluester:['natur','dunkel'],koloss:['blitz eis','feuer'],
   netz:['blitz'],gischt:['blitz','eis'],salz:['natur','eis'],hauke:['blitz feuer','eis'],krabbe:['blitz','eis'],
   sirene:['blitz','eis'],sirenep:['dunkel','licht eis'],sirenem:['licht blitz','dunkel eis'],
+  // Gebietsgegner (gebietsgegner.js)
+  scheuche:['feuer','natur'],rostwache:['blitz','dunkel'],glutgeist:['eis','feuer'],eisgeist:['feuer blitz','eis'],moorhexe:['licht','natur'],nebeleule:['blitz','dunkel'],alraune:['eis','natur'],
+  fangbluete:['feuer','natur'],buchbeisser:['feuer','dunkel'],eisenjungfrau:['blitz','eis'],kristallskorpion:['dunkel','licht feuer'],grabwicht:['licht','dunkel eis'],grottenolm:['blitz','eis'],marmorengel:['dunkel natur','licht'],
   // Pass, Moor, Wald
   pilz:['feuer','natur'],kerze:['dunkel','feuer'],schnee:['feuer','eis'],frostwolf:['feuer','eis'],frosttroll:['feuer','eis'],gunnar:['feuer blitz','eis'],
   harpyie:['eis','blitz'],golem:['natur','feuer'],wyrm:['eis','feuer'],
@@ -55,7 +58,7 @@ for(const id in EN)for(const a of['wk','rs'])if(typeof EN[id][a]==='string')EN[i
 /* ---------- Helden ---------- */
 const EL_HELD={
   kael:['dunkel','licht'],lyra:['natur','eis'],brann:['eis','feuer'],morla:['licht','dunkel'],ivette:['feuer','licht'],sigrun:['dunkel','blitz'],
-  cassian:['blitz','natur'],wolf:['feuer','dunkel'],serana:['licht','dunkel'],tarek:['eis','feuer'],hasel:['feuer','natur'],
+  cassian:['blitz','natur'],wolf:['feuer','dunkel'],serana:['licht','dunkel'],tarek:['eis','feuer'],hasel:['feuer','natur'],levin:['dunkel','licht'],
   // Kael trägt, wozu er gehört: Fraktion und Gestalt gehen vor
   kreis:['feuer','natur'],daemmerung:['licht','dunkel'],halbwolf:['feuer','eis'],vampir:['licht feuer','dunkel']
 };

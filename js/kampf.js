@@ -380,6 +380,7 @@ function autoCmd(m){
   const t=pl||aliveEn().sort((a,b)=>a.hp-b.hp)[0];
   if(m.id==='morla'&&m.mp>=SK.feuerball.mp+4)return{type:'sk',k:aliveEn().length>2&&ks.includes('hexenkessel')&&m.mp>=SK.hexenkessel.mp?'hexenkessel':'feuerball',t};
   if(m.id==='hasel'){const c=haAuto(m);if(c)return c}
+  if(m.id==='levin')return lvAuto(m);
   return{type:'atk',t};
 }
 // Verwandlungen stehen als eigener Punkt im Kampfmenü, nicht unter Technik
