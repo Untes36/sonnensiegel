@@ -255,14 +255,14 @@ function heUmhang(M,cr,b,kneel,gold){
   M.v(pt,cr,{h:.54,tx:(x,y)=>Math.sin((x-y*.18)*1.45*(1-q)+(y*1.5-x*.5)*q-ph*.5)*.16});
   if(gold){M.ln(pt[4][0]-.6,pt[4][1]-.6,pt[5][0],pt[5][1]-.8,gold[4]);M.ln(pt[5][0],pt[5][1]-.8,pt[6][0],pt[6][1]-.8,gold[3])}}
 HELD.kampf=function(o,P,pose,fr,sw){
-  const HA=HELD.haar[heId(o)],bw=o.bw,PS=bw||o.wa||(o.w&&o.w.t==='sense'&&SE_POSE[pose])||POSE[pose]||{},UX=PS.dx||0,ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
+  const HA=HELD.haar[heId(o)],bw=o.bw,PZ=HA.panzer,PS=bw||o.wa||(o.sch&&KS_POSE[pose])||(o.w&&o.w.t==='sense'&&SE_POSE[pose])||POSE[pose]||{},UX=PS.dx||0,ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
   const plate=ar.t==='platte',robe=ar.t==='robe',kneel=pose==='kneel',UY=robe&&kneel?2:(PS.dy||0);
   P.ho=[UX,UY];
   const A=(x,y,w,h,c,s)=>P.push([x+UX,y+UY,w,h,c,s]);
   const c=ar.c||'#777777',r=heRamp(c),sk=heHaut(o.skin),hr=heHaar(o.hair),gold=heRamp('#e0a92c','#4a2010','#fffbe0'),leder=heRamp('#6a4426','#1a0c14');
   const cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null),tr=ar.trim?heRamp(ar.trim):heRamp(gbMix(c,'#1a1034',.4));
   const legC=heRamp(plate?gbMix(c,'#1a1034',.12):(o.legs||'#4a3a2a')),boot=heRamp(plate?gbMix(c,'#1a1034',.28):(o.boots||'#3a2618'));
-  const bar=ar.t==='leder'||ar.bare,armC=HA.ruest?HA.ruest.stoff(ar).arm:bar?sk:r,schnell=pose==='run'||pose==='strike',z=bw?bw.z:schnell?2.2:pose==='wind'?.8:0,w=bw?bw.w:schnell?fr:sw;
+  const bar=ar.t==='leder'||ar.bare,armC=HA.ruest?HA.ruest.stoff(ar).arm:PZ?PZ.stoff(ar):bar?sk:r,schnell=pose==='run'||pose==='strike',z=bw?bw.z:schnell?2.2:pose==='wind'?.8:0,w=bw?bw.w:schnell?fr:sw;
   const M=heBlatt(P,UX,UY),kap=hv&&hv.t==='kapuze',cap=hv&&['helm','kapuze','mitra'].includes(hv.t),wh=hv&&hv.t==='hut'&&!hv.k&&!HA.hut;
   // q: 0 hängender Stoff bis 1 wehender Stoff, ph: Welle
   const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell:schnell&&!bw,kneel,H:PS.h,q:bw?Math.max(0,Math.min(1,z/2.2)):schnell?1:0,ph:bw?bw.ph*Math.PI/6:null};
@@ -282,7 +282,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
     else if(z)M.s([[15,12.6,1.6],[19,11.4,1.5],[23,10.4+fr,1.3],[26.4,11.4-fr,.6]],sr,{rand:1,h:.56}),M.s([[15,13.4,1.2],[19,13.4,1.2],[23.4,14+fr,.6]],sr,{rand:1,h:.44});
     else{M.s([[15.4,12.6,1.5],[17.8,15,1.4],[18.4+w*.5,19,1.3],[18+w,21.6,1]],sr,{rand:1,h:.54});M.p(17+w,22,gold[4],3,1)}}
   M.leeren();ERD(ar,'h',A,ar);
-  if(ar.shield){const s=heRamp(ar.shield);M.v([[14,14],[21,14],[21.4,21],[18,26],[14.4,22]],s,{h:.62});M.ln(17.6,15,17.6,24,gold[4]);M.ln(15,18.4,20.6,18.4,gold[3]);M.k(17.6,18.4,1.5,1.5,gold)}
+  if(ar.shield&&!o.sch){const s=heRamp(ar.shield);M.v([[14,14],[21,14],[21.4,21],[18,26],[14.4,22]],s,{h:.62});M.ln(17.6,15,17.6,24,gold[4]);M.ln(15,18.4,20.6,18.4,gold[3]);M.k(17.6,18.4,1.5,1.5,gold)}
   /* Beine */
   M.ruck(0,0);
   const LG=bw?bw.lg:LEGS[pose==='run'?'run'+fr:pose==='hurt'?'wind':pose]||LEGS.idle,dk=q=>q.map(e=>gbMix(e,'#140c28',.3));
@@ -295,12 +295,14 @@ HELD.kampf=function(o,P,pose,fr,sw){
     if(plate){M.k(b[2]+1.2,26.6,1.7,1.4,legC,{rand:1,h:.64});M.p(b[2]+.4,26,'#ffffff');M.p(b[4],31,ar.trim,4,1)}else{M.p(b[4]+1,28,'#c8a050',3,1)}}
   else{const x=bw?5+(bw.lg[1][4]-5)*.4:pose==='run'?LG[1][4]:5;M.v([[x+7,29.4],[x+11,29.4],[x+11,32],[x+6,32]],dk(boot));M.v([[x-.6,29.6],[x+3.6,29.2],[x+4,32],[x-1,32]],boot)}
   M.ruck(UX,UY);
+  if(PZ&&!kneel)PZ.bein(M,LG,ar);
   /* hinterer Arm */
-  M.s([[15.6,15.6,1.8],[17,18.6,1.5],[15.6,21.4,1.2]],dk(armC));M.k(15.2,22.2,1.3,1.2,plate?dk(r):sk,{h:.4});
+  if(!o.sch)M.s([[15.6,15.6,1.8],[17,18.6,1.5],[15.6,21.4,1.2]],dk(armC));if(!o.sch)M.k(15.2,22.2,1.3,1.2,plate?dk(r):sk,{h:.4});
   /* Leib */
   const guert=(q='#4a2e1c',s=1)=>{M.ln(9,22,16.4,22,q);M.ln(9,21.4,9,21.4,q);if(s){M.p(11,21,gold[4],2,2);M.p(11,21,gold[6])}};
   const rumpf=[[9,13.6],[16.4,13.6],[17.4,17],[16.6,22.6],[9.2,22.6],[8.4,18]];
   if(HA.ruest)HA.ruest.leib(M,HC,ar,cape);
+  else if(PZ)PZ.leib(M,HC,ar);
   else switch(ar.t){
     case 'robe':{const sa=heRamp(ar.sash||gbMix(ar.trim||c,'#1a1034',.18)),bo=bw?HC.q*2.4:schnell?2:0,un=kneel?29:32;
       M.v([[9,13.6],[16,13.6],[17.4,18],[17.6,22],[19.4+bo+w*.4,un],[5.8,un],[8.2,22],[8.4,17]],r,{h:.64,vy:.2,vx:.3,tx:(x,y)=>y<21?0:Math.sin((x-(y-21)*.12*(x-12))*1.35)*.16});
@@ -360,6 +362,8 @@ HELD.kampf=function(o,P,pose,fr,sw){
   if(hv&&kap&&!HA.hut)smOhren(M,hv);
   if(hv&&!wh&&!kap&&!HA.hut&&!smKopf(M,hv,o))heHut(P,hv,UX,UY);
   M.leeren();
+  /* Schild am hinteren Arm, vor dem Leib (schwertschild.js) */
+  if(o.sch&&PS.s){ksSchild(M,o.sch,PS.s);M.leeren()}
   /* Schulter, vorderer Arm, Waffe */
   const schulter=()=>{
     if(plate){M.k(13,15.4,3.8,3.2,r,{rand:1,h:.62});M.ln(10,17,16,17.4,ar.trim);M.p(11,13,'#ffffff',2,1);M.p(13,15,r[1]);M.p(10,15,r[5])}
@@ -374,10 +378,10 @@ HELD.kampf=function(o,P,pose,fr,sw){
     const tx=hx+(sx-hx)*.2,ty=hy+(sy-hy)*.2;M.s([[tx+(H?1:.4),ty-2,.8],[tx+(H?0:.2),ty+2,.8]],tr,{h:.58})}
   else{M.s([[sx,sy,2.2],[ex,ey,1.8],[hx+1,hy,1.5]],armC,{rand:1,h:.6,tx:HA.ruest?null:ar.t==='kette'?HE_KETTE:ar.t==='schuppe'?HE_SCHUPPE:null});
     // Armschiene
-    if(HA.ruest)HA.ruest.stulpe(M,HC,ar,[ex,ey],[hx,hy]);else{const q=plate?r:heRamp(o.pid==='serana'?'#3a2a48':o.pid==='cassian'?'#7a8090':'#6a4426'),a1=ex+(hx-ex)*.35,b1=ey+(hy-ey)*.35,a2=ex+(hx-ex)*.85,b2=ey+(hy-ey)*.85;
+    if(HA.ruest||PZ)(HA.ruest||PZ).stulpe(M,HC,ar,[ex,ey],[hx,hy]);else{const q=plate?r:heRamp(o.pid==='serana'?'#3a2a48':o.pid==='cassian'?'#7a8090':'#6a4426'),a1=ex+(hx-ex)*.35,b1=ey+(hy-ey)*.35,a2=ex+(hx-ex)*.85,b2=ey+(hy-ey)*.85;
     M.s([[a1,b1,1.8],[a2,b2,1.6]],q,{h:.6});if(o.hero)M.p(a1,b1-1,gold[4],1,3);else M.p(a2,b2-1,q[5],1,2);
     if(plate)M.k(ex,ey,1.7,1.6,r,{rand:1,h:.64})}}
-  if(HA.ruest)HA.ruest.schulter(M,HC,ar);else schulter();M.leeren();ERD(ar,'s',A,ar);zeichen();
+  if(HA.ruest||PZ)(HA.ruest||PZ).schulter(M,HC,ar);else schulter();M.leeren();ERD(ar,'s',A,ar);zeichen();
   M.k(hx,hy,1.7,1.6,plate?heRamp(gbMix(c,'#1a1034',.25)):sk,{rand:1,h:.6});M.leeren();
   if(wv){const W=[];
     if(!H&&o.pid==='cassian'&&wv.t==='speer'){hdWeapon((x,y,ww,h,cc,s)=>W.push([x,y,ww,h,cc,s]),wv);P.push(...rotWeapon(W,-24,[hx+UX,hy+UY]))}
