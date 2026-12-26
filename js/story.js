@@ -2149,8 +2149,8 @@ async function mainMenu(){
 // Monsterbuch: gefüllt in js/monsterbuch.js
 let besMenu=async()=>{};
 async function optMenu(){
-  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],licht:PC.an?['Einfach','Schön','Sehr schön']:['Einfach','Schön'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],uw:['Aus','An'],guide:['Aus','An'],kh:['Aus','An'],fsm:['Ganze Pixel','Fenster füllen'],tast:['Aus','An']};
-  const keys=['lang','voice','uw','guide','kh','mus','sfx','amb','txt','fast','vib','wx','licht'],names=['Sprache / Language','Stimmen','Gespräche unterwegs','Zielhilfe','Kampfhinweise','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Licht'];
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],kam:['Aus','An'],licht:PC.an?['Einfach','Schön','Sehr schön']:['Einfach','Schön'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],uw:['Aus','An'],guide:['Aus','An'],kh:['Aus','An'],fsm:['Ganze Pixel','Fenster füllen'],tast:['Aus','An']};
+  const keys=['lang','voice','uw','guide','kh','mus','sfx','amb','txt','fast','vib','wx','kam','licht'],names=['Sprache / Language','Stimmen','Gespräche unterwegs','Zielhilfe','Kampfhinweise','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Kamerafahrten','Licht'];
   if(PC.an){keys.push('fsm','tast');names.push('Bildgröße','Tastenhinweise')}
   if(S&&mode!=='title'){keys.push('diff');names.push('Schwierigkeit');L.diff=DIFF}
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):Math.min(OPT[k],L[k].length-1);

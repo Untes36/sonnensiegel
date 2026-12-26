@@ -199,6 +199,7 @@ function drawPen(){
 }
 function effZeichnen(h){B.eff=B.eff.filter(f=>{if(!f.h!==!h)return true;const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true})}
 function drawBattle(){
+  const nah=kaVor();
   wetterTick();const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
   // Beim Schattenhirten steht ein Stall davor: Die Fensterlichter kommen dann zuerst
   const stall=B.en.some(e=>e.id==='hirte');if(stall){drawBGLicht(ort);drawPen()}
@@ -218,6 +219,7 @@ function drawBattle(){
     let a=1,sink=0;
     if(e.dying!==undefined&&now>e.dying&&zfMalen(e))continue;// js/zerfall.js
     if(e.dying!==undefined&&now>e.dying){const k=(now-e.dying)/(trueF(e.d)||!S.seal?1100:700);if(k>=1)continue;a=trueF(e.d)||!S.seal?Math.min(1,2-2*k):1-k;sink=trueF(e.d)||!S.seal?0:k*e.s*3}
+    if(e.boa){if(!boaVor(e))continue;if(e.boa.a!=null)a*=e.boa.a}// Boss-Auftritt: js/bossauftritt.js
     const human=trueF(e.d)||!S.seal||unveil()||flick('b'+e.x+e.y);
     const breath=e.hp>0&&!e.ox?(human||e.lk.dog?(Math.floor(now/1000+e.x*.1)%2):Math.round(Math.sin(now/420+e.x)*2.2)-2):0;
     const bwE=bwGegnerDabei(e)&&e.hp>0;
@@ -231,6 +233,7 @@ function drawBattle(){
     const eo={hd:1,flip:!e.lk.dog!==!!e.back,shadow:!human};
     trail(e,x,y,e.run||ep==='strike',lk2=>drawActor(lk2,x,y,e.s,eo,erot||0),elk,e.s,eo,human?'#ffffff':'#c060ff');
     actorLicht(elk,x,y,e.s,{...eo,alpha:a,tint:e.flash>now?(e.hp<=0&&!human?'#ff7aa0':'#ffffff'):null},erot||0,e.y+(e.oy>0?e.oy:0)+e.s*32);
+    if(e.boa){if(e.boa.ts>0)drawActor(elk,x,y,e.s,{...eo,alpha:a*e.boa.ts,tint:e.boa.ton},erot||0);g.restore();continue}
     stVis(e,x+e.s*12,y+e.s*2);
     if(!human&&e.hp>0&&Math.random()<.12*e.s)B.parts.push({x:x+rnd(5,19)*e.s,y:y+rnd(6,30)*e.s,vx:rnd(-6,6),vy:rnd(-28,-14),g:-8,t0:T0(),life:rnd(600,1100),col:pick(['#2a1040','#4b206b','#170823','#6c3399']),sz:e.s});
     if((e.lk.mon==='schatten'||e.lk.mon==='reiter')&&e.hp>0&&Math.random()<.18*e.s)B.parts.push({x:x+rnd(4,22)*e.s,y:y+rnd(4,28)*e.s,vx:rnd(-5,5),vy:rnd(-24,-10),g:-6,t0:T0(),life:rnd(700,1200),col:pick(['#1e1830','#3e2e66','#0c0816','#5a4a90']),sz:e.s});
@@ -274,9 +277,10 @@ function drawBattle(){
   g.globalAlpha=1;
   g.restore();
   if(B.flashAll>now){g.fillStyle='rgba(255,245,200,.35)';g.fillRect(0,0,W,H)}
+  if(nah)g.restore();
   drawBossBars();
   wkZeichnen();
-  zahlenZeichnen();
+  kaZahl(zahlenZeichnen);
 }
 // Titelbild: Morgengrauen über den Grenzlanden. Das Siegel geht wie eine Sonne auf,
 // Kaela steht links auf dem Felsen, rechts warten die "Schatten". Manchmal flackert das
