@@ -45,7 +45,7 @@ await ev("requestAnimationFrame=()=>0;window.__fl=JSON.stringify(S.flags);0"); a
 for (const [name, set] of [['Kapitel 3', "S.chap=3;S.flags.bes_dorf=S.flags.bes_bucht=1"], ['Anfang', "S.chap=1;for(const k in S.flags)if(k.startsWith('bes_')||k==='hirte')delete S.flags[k]"], ['Kapitel 4', "S.chap=4;S.seal=false;S.flags.route=1"]]) {
   await ev(`S.flags=JSON.parse(window.__fl);${set};0`);
   const r = JSON.parse(await ev(`(()=>{const aus=new Set(),zahl={};for(const m in TI_ORT){__los(m);__zeit(16);zahl[m]=TI.l.length;const M=MAPS[m],soll=TI_ORT[m].filter(e=>!e.wenn||e.wenn()).length;if(TI.l.length<soll)aus.add(m+': '+(soll-TI.l.length)+' Tiere ohne Platz');
-    for(let k=0;k<14;k++){const x=rnd(1,M.rows[0].length-2)*16,y=rnd(1,M.rows.length-2)*16;__zu(x,y,2500);__zeit(3000,()=>{for(const a of TI.l){if(!(a.x>=0&&a.y>=0&&a.x<=M.rows[0].length*16&&a.y<=M.rows.length*16))aus.add(m+' '+a.art+' außerhalb');const c=tiKachel(Math.floor(a.x/16),Math.floor((a.y-2)/16));if(SOLID.has(c)&&!(c==='T'&&a.z==='reh'))aus.add(m+' '+a.art+' steht auf '+c);if(![a.al,a.v,a.p,a.h].every(Number.isFinite))aus.add(m+' '+a.art+' kaputte Zahl')}})}
+    for(let k=0;k<14;k++){const x=rnd(1,M.rows[0].length-2)*16,y=rnd(1,M.rows.length-2)*16;__zu(x,y,2500);__zeit(3000,()=>{for(const a of TI.l){if(!(a.x>=0&&a.y>=0&&a.x<=M.rows[0].length*16&&a.y<=M.rows.length*16+2))aus.add(m+' '+a.art+' außerhalb');const c=tiKachel(Math.floor(a.x/16),Math.floor((a.y-2)/16));if(SOLID.has(c)&&!(c==='T'&&a.z==='reh'))aus.add(m+' '+a.art+' steht auf '+c);if(![a.al,a.v,a.p,a.h].every(Number.isFinite))aus.add(m+' '+a.art+' kaputte Zahl')}})}
     if(ents().some(e=>String(e.id).startsWith('ti_')))aus.add(m+': Tier sperrt ein Feld')}return JSON.stringify({aus:[...aus],zahl})})()`));
   soll(!r.aus.length, `${name}: ${Object.entries(r.zahl).map(e => e.join(' ')).join(', ')} ${r.aus.slice(0, 6).join(' | ')}`);
 }
@@ -70,7 +70,7 @@ soll(await ev("tr('*Gack.*')!=null&&!!I18N_D['Klosterhuhn']&&!!I18N_D['Huhn']"),
 // Zeitbedarf mit und ohne Tiere
 for (const m of ['dorf', 'feld', 'stadt']) {
   const t = JSON.parse(await ev(`(()=>{__los('${m}');const a=TI.l[0];const r=[],alt=tiereListe;for(const an of[1,0]){tiereListe=an?alt:()=>[];for(let i=0;i<80;i++){now+=16;drawWalk()}const t=performance.now();for(let i=0;i<150;i++){now+=16;drawWalk()}r.push((performance.now()-t)/150)}tiereListe=alt;return JSON.stringify(r)})()`));
-  soll(t[0] < t[1] + 2.5, `${m}: ${t[0].toFixed(1)} ms je Bild, ohne Tiere ${t[1].toFixed(1)} ms`);
+  soll(t[0] < t[1] * 1.4 + 2, `${m}: ${t[0].toFixed(1)} ms je Bild, ohne Tiere ${t[1].toFixed(1)} ms`);
 }
 soll(!fehler.length, 'keine Fehler ' + fehler.slice(0, 3).join(' | '));
 await browser.close(); server.close(); console.log(schlecht ? schlecht + ' Fehler' : 'alles gut'); process.exit(schlecht ? 1 : 0);

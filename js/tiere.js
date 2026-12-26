@@ -180,7 +180,7 @@ function tiereListe(list){
   return L}
 function tiMalen(a){
   const X=Math.round(a.x+(a.vor||0)-NT.ox),Y=Math.round(a.y-NT.oy),o=a.o,b=tbBild(a.art,o),y=Y-Math.round(a.h);
-  const br=a.z==='huhn'?4:o.a!=='s'?4:a.z==='katze'?6:8;g.fillStyle=`rgba(10,8,24,${(.26-a.h*.015)*a.al})`;g.beginPath();g.ellipse(X+.5,Y+.5,br,2,0,0,7);g.fill();
+  const br=a.z==='huhn'?4:o.a!=='s'?4:a.z==='katze'?6:8;g.fillStyle=`rgba(10,8,24,${(.26-a.h*.015)*a.al})`;g.fillRect(X-br,Y,br*2+1,1);g.fillRect(X-br+2,Y-1,br*2-3,3);
   if(lichtAn()&&LI.p){const r=liRichtung(X,Y),u=liMerken('tier|'+b.key+r.seite+r.rgb,()=>liLesen(b.c,b.t,-TB_X,-TB_Y,r.seite,r.rgb));
     liSchatten(u,X,Y,r.kx,r.ky,r.a*a.al*.9);g.globalAlpha=a.al;g.drawImage(b.c,X-TB_X,y-TB_Y);if(!u.leer){g.globalAlpha=r.k*a.al*.6;g.drawImage(u.r,X+u.x,y+u.y)}g.globalAlpha=1;return}
   g.globalAlpha=a.al;g.drawImage(b.c,X-TB_X,y-TB_Y);g.globalAlpha=1}
