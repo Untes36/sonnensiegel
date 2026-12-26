@@ -12,7 +12,7 @@ const SI_AB_KAPITEL=2,SI_SPUR=[35,90],SI_NAH=[8,14],SI_MEISTERIN=5,SI_SELTEN=6,S
 const siHaelfte=()=>Math.floor((S.clk||0)/(DAYN/2));// gerade Zahl: Tag, ungerade: Nacht
 const siBlut=()=>!!S&&!!S.flags.halbwolf;
 const siFrei=()=>waNormal()&&!S.flags.endA&&!(S.flags.endB&&!S.flags.route)&&S.chap>=SI_AB_KAPITEL;
-const siJagdOk=()=>siFrei()&&siBlut()&&mode==='walk'&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&!!MAPS[S.map].enc&&S.flags.siAb!=null&&siHaelfte()>=S.flags.siAb
+const siJagdOk=()=>!zbRuhe()&&siFrei()&&siBlut()&&mode==='walk'&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&!!MAPS[S.map].enc&&S.flags.siAb!=null&&siHaelfte()>=S.flags.siAb
   &&(S.flags.siZul==null||siHaelfte()-S.flags.siZul>=(S.flags.siM===1?SI_SELTEN:1))&&!rwJagdOk()&&!(isNight()&&S.flags.rwNacht===nachtNr());
 
 /* ---------- Aussehen ---------- */

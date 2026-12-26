@@ -218,7 +218,7 @@ GB_BILD.werwolfelite=function(o,L,pose,fr,sw){
 // Wer vorher ein Haus oder eine Stadt erreicht, schüttelt ihn ab, bis er wieder draußen ist.
 const RW_SPUR=[35,70],RW_NAH=[9,16],RW_ART=['rwblut','rwbleich','rwkette'];
 const RW_INTRO={rwblut:'Eine Blutklaue hat Kael gefunden!',rwbleich:'Ein Bleichfell hat Kael gefunden!',rwkette:'Ein Kettenbrecher hat Kael gefunden!'};
-const rwJagdOk=()=>rwTot()&&rwFrei()&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&!!MAPS[S.map].enc&&S.flags.rwNacht!==nachtNr();
+const rwJagdOk=()=>!zbRuhe()&&rwTot()&&rwFrei()&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&!!MAPS[S.map].enc&&S.flags.rwNacht!==nachtNr();
 const rwZahl=([a,b])=>a+Math.floor(Math.random()*(b-a+1));
 async function rwAngriff(){
   const f=S.flags,id=RW_ART[(f.rwN||0)%RW_ART.length];f.rwNacht=nachtNr();delete S.rw;
