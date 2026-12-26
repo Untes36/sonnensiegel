@@ -284,7 +284,7 @@ function hurt(t,dmg,isEnemy,o={}){
   if(isEnemy){
     const[x,y]=eC(t);fx(x,y-t.s*4,dmg,o.crit?'#ffe07a':'#ffffff',o.crit);knock(t,-(o.heavy?14:8));fxStar(x+t.s*3,y-t.s*2,o.crit||o.heavy);
     if(t.hp<=0&&t.dying===undefined){t.dying=T0()+120;const hu=trueF(t.d)||!S.seal;{const b=bes(t.id);b.k=(b.k||0)+1}if(t.sts)delete t.sts;
-      setTimeout(()=>{if(!B)return;if(hu){const[fx_,fy]=eF(t);fxDust(fx_-t.s*8,fy);sfx('back')}else{fxAsh(t);fxRing(x,y,'#d070ff');B.flashAll=T0()+70}},hu?300:120)}
+      if(!zfBeginn(t))setTimeout(()=>{if(!B)return;if(hu){const[fx_,fy]=eF(t);fxDust(fx_-t.s*8,fy);sfx('back')}else{fxAsh(t);fxRing(x,y,'#d070ff');B.flashAll=T0()+70}},hu?300:120)}
   }else{
     const[x,y]=pC(t);fx(x,y-12,dmg,'#ffb0b0',o.crit);knock(t,o.heavy?12:7);fxStar(x-4,y,o.crit||o.heavy,'#ffc0c0');
     if(t.hp<=0){t.guard=0;delete t.sts;anim(380,k=>t.koR=k,EASE.o);fxDust(x,y+22)}
@@ -603,7 +603,7 @@ async function doCmd(u,c){
       u.pose=null;u.back=1;
       await anim(320,k2=>{u.ox=cx*(1-k2);u.oy=cy*(1-k2);u.rot=(u.rot||0)*(1-k2)});
       u.ox=0;u.oy=0;u.rot=0;u.run=0;u.back=0;await sleep(250);quiet();
-      for(const t of ts)if(t.hp<=0){await bmsg(S.seal&&!trueF(t.d)?`${eName(t)} zerfällt zu Asche.`:`${eName(t)} bricht zusammen.`,650)}
+      for(const t of ts)if(t.hp<=0){await bmsg(zfText(t),650)}
     }
     B.dimT=0;
     if(k==='heil'){const t=c.t;await castP(u,'#9fff9f');if(t.hp<=0){await bmsg('Zu spät für Heilung.',600)}else{const s=stats(t),v=Math.min(Math.round(u.st.mag*2.4+12),s.mhp-t.hp);const[x,y]=pC(t);fxFeathers(x,y,'#c8ffc8');fxHeal(x,y);t.hp+=v;delete t.sts;healFx(t,v);await sleep(450)}await uncastP(u);quiet()}
@@ -656,7 +656,7 @@ async function doCmd(u,c){
   B.stepI=-1;
 }
 async function afterHit(t){
-  if(t.hp<=0){await bmsg(S.seal&&!trueF(t.d)?`${eName(t)} zerfällt zu Asche.`:`${eName(t)} bricht zusammen.`,750);return}
+  if(t.hp<=0){await bmsg(zfText(t),750);return}
   if(Math.random()<.33){const l=pick(t.d.lines);await bmsg(`${eName(t)}: »${trueF(t.d)||(t.lk&&t.lk.dog)?gT(l):garble(gT(l),GP())}«`,1500)}
 }
 async function lungeE(e,t,hit,o={}){
