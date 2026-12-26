@@ -192,7 +192,8 @@ function rfLaufen(){
 /* ---------- Reaktionen: läuft in jedem Bild (Aufruf in drawWalk, start.js) ---------- */
 function rfTick(){
   if(RF.S!==S||RF.map!==S.map)Object.assign(RF,{S,map:S.map,l:{},sp:[],bl:{},ruhe:{},vor:new Set(),t:now+400,ein:now,wort:now+900,wichtig:null});
-  if(mode!=='walk'||busy||stack.length||B||fade>.05){RF.sp=[];return}
+  if(mode!=='walk'||B||fade>.05){RF.sp=[];return}
+  if(busy||stack.length)return;// nach jedem Schritt ist kurz „busy“, die Blasen bleiben dann stehen
   if(!rfAn()){RF.l={};RF.sp=[];return}
   rfLaufen();if(now<RF.t)return;RF.t=now+140;
   const st=rfStufe(),o=rfOrt();
@@ -225,7 +226,7 @@ function rfTick(){
 /* ---------- Sprechblasen, scharf über dem Bild ---------- */
 const RF_BLASE={gruss:['#fffaf0','#1a1020','#1a1020',8.6],angst:['#ffe9b0','#7a1020','#7a1020',8.6],leise:['#d6d8ea','#3a3e5c','#2c3050',8],still:['#d6d8ea','#3a3e5c','#2c3050',9]};
 function rfBlasen(ox,oy){
-  if(!RF.sp.length||mode!=='walk'||busy||stack.length)return;
+  if(!RF.sp.length||mode!=='walk'||stack.length)return;
   const wo=new Map(ents().map(e=>[e.id,e])),da=[];
   for(const b of RF.sp){const e=wo.get(b.id);if(!e||now<b.ab||now>=b.bis)continue;
     const X=e.x*T-ox+8+(e.wx||0),Y=e.y*T-oy+(e.wy||0);if(X<-8||Y<0||X>W+8||Y>H+8)continue;

@@ -187,3 +187,4 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 - `node laufen-test.mjs`: Laufen auf der Karte (js/laufen.js), alle Figuren in allen Bildern, gleichmäßiges Tempo, etwa eine halbe Minute
 - `node schwertschild-test.mjs`: Kael mit Schwert und Schild (js/schwertschild.js), alle Rüstungen, fünf Techniken, Kaela unverändert, etwa eine Viertelminute
 - `node wasser-test.mjs`: Wasser (js/wasser.js): Brandung, Spiegelbilder, Pfützen, Spritzer und Spuren auf allen Karten, PC, Handy und Licht „Einfach“, etwa anderthalb Minuten
+- `node ortsruf-test.mjs`: Ruf in den Orten (js/ortsruf.js): Stufen, Grüßen, Tuscheln, Weglaufen und Zurückkommen, Preise, Gasthaus, Menü, Englisch, etwa anderthalb Minuten

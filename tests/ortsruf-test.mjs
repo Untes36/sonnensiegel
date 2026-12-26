@@ -41,7 +41,7 @@ await ev(`window.__pr=()=>{const L=ents(),m=MAPS[S.map];for(const id in RF.l){co
 const weg = ziel => ev(`(()=>{const w=rfWege(S.x,S.y,60,rfZu('${ziel}')),e=ents().find(e=>e.id==='${ziel}');if(!e)return 'null';const n=[...w.values()].filter(n=>Math.abs(n[0]-e.x)+Math.abs(n[1]-e.y)===1).sort((a,b)=>a[2]-b[2])[0];return JSON.stringify(n?rfPfad(n):null)})()`).then(JSON.parse);
 async function hin(ziel, max = 40) {
   for (let i = 0; i < max; i++) { const w = await weg(ziel); if (!w) return false; if (!w.length) return true; const [x, y] = w[0];
-    await ev(`tryMove(${x}>S.x?'right':${x}<S.x?'left':${y}>S.y?'down':'up');0`); for (let t = 0; t < 12; t++) { await vor(34); await ev('__pr();0'); if (BILDER && !hin.b && await ev("S.map==='dorf'&&Object.values(RF.l).some(r=>now-r.t0<200)&&RF.sp.some(b=>b.art==='angst'&&now-b.ab>250)")) { hin.b = 1; await bild('flucht'); } if (!(await ev('P.moving'))) break; } }
+    await ev(`tryMove(${x}>S.x?'right':${x}<S.x?'left':${y}>S.y?'down':'up');0`); for (let t = 0; t < 12; t++) { await vor(34); await ev('__pr();0'); if (BILDER && !hin.b && await ev("S.map==='dorf'&&Object.values(RF.l).some(r=>now-r.t0<200)&&RF.sp.some(b=>b.art==='angst'&&now-b.ab>250)")) { hin.b = 1; await ev("for(const b of RF.sp)b.bis=now+4000;0"); await bild('flucht'); } if (!(await ev('P.moving'))) break; } }
   return false;
 }
 const neu = () => ev('__F=[];__SP=new Set();__MAX=0;0'), stand = async () => JSON.parse(await ev("JSON.stringify({F:__F,SP:[...__SP],MAX:__MAX,st:rfStufe(),p:rfProzent()})"));
@@ -62,6 +62,8 @@ soll(await hin('hilde', 60), 'Kael kann Leute trotzdem erreichen');
 await ev("window.__h=JSON.stringify(Object.entries(RF.l).map(([k,r])=>[k,r.hx,r.hy]));{const q=MAPS.dorf.exits[0];placePlayer(Math.max(1,Math.min(MAPS.dorf.rows[0].length-2,q.x)),Math.max(1,Math.min(MAPS.dorf.rows.length-2,q.y)))};0"); for (let i = 0; i < 50; i++) { await vor(500); await ev('__pr();0'); }
 soll(await ev("Object.keys(RF.l).length===0"), 'danach sind alle wieder auf ihrem Platz ' + await ev('JSON.stringify(RF.l)')); e = await stand(); soll(!e.F.length, 'auch der Rückweg ist sauber ' + e.F.slice(0, 4));
 
+await ev("RF.sp=[];rfSag('hilde','angst',RF_SATZ.lauf[0]);busy=true;0"); await vor(100); const bleibt = await ev("RF.sp.length===1"); await ev("busy=false;0"); soll(bleibt, 'Blasen überstehen Kaels nächsten Schritt');
+
 // 3. Tuscheln (gemieden) und Grüßen (beliebt)
 await ev(`__los('stadt',{auEnde:1,auKorn:1,tvJunge:2,hirte:1,ruf_orden:0},{x:9,y:10})`); await vor(600); await neu(); let tb = 0;
 for (let i = 0; i < 90; i++) { await vor(150); await ev('__pr();0'); if (!tb && await ev("RF.sp.filter(b=>b.art==='leise'&&b.ab<now-300).length>1")) { tb = 1; await bild('tuscheln'); } }
@@ -72,7 +74,7 @@ e = await stand(); soll(gb && !e.MAX && !e.SP.includes('leise'), 'Weidenau belie
 const text = () => page.evaluate(() => document.querySelector('#ui')?.innerText || ''), weiter = async n => { for (let i = 0; i < n; i++) { await page.keyboard.press('Enter'); await vor(1200); } };
 await ev("window.__g=S.items.trank||0;run(()=>ents().find(e=>e.id==='hilde').talk());0"); await vor(1500); const t1 = await text(); await weiter(8);
 soll(/Lieblings|Nur Gutes|immer Zeit/.test(t1) && await ev("S.items.trank===__g+3&&S.flags.rfg_dorf===1"), 'ein freundlicher Satz und einmal ein Geschenk: ' + t1.replace(/\s+/g, ' ').slice(0, 90));
-await ev("window.__g=S.items.trank;run(()=>ents().find(e=>e.id==='bertram').talk());0"); await vor(1500); await weiter(6); soll(await ev("S.items.trank===__g&&!stack.length"), 'kein zweites Geschenk');
+await ev("window.__g=S.items.trank;run(()=>ents().find(e=>e.id==='bertram').talk());0"); await vor(1500); for (let i = 0; i < 20 && await ev('stack.length>0||busy'); i++) await weiter(1); soll(await ev("S.items.trank===__g&&!stack.length"), 'kein zweites Geschenk ' + await ev("JSON.stringify([__g,S.items.trank,stack.length])") + (await text()).slice(0, 80));
 
 // 4. Händler und Gasthaus
 await ev(`__los('feld',${JSON.stringify(ARG)},{x:4,y:8});S.gold=500;run(()=>ents().find(e=>e.id==='haendler').talk());0`); await vor(1500); await page.keyboard.press('Enter'); await vor(1500); const t2 = await text(); await page.keyboard.press('Enter'); await vor(900); const t3 = await text(); await bild('laden');
