@@ -10,7 +10,16 @@ const TB_W=48,TB_H=44,TB_X=24,TB_Y=38,TB_N=12;
 const TB_HUND={z:'hund',L:11,H:5,D:5,b:2,hals:[3,3],k:[5,5],s:[3,2],R:1};
 const TB_KATZE={z:'katze',L:9,H:3,D:4,b:1,hals:[2,2],k:[5,4],s:[1,2],R:.8};
 const TB_REH={z:'reh',L:11,H:8,D:5,b:1,hals:[4,6],k:[4,4],s:[3,2],R:1.25};
+// Wölfe: größer als Hunde, Rute hängt (tief), Halskrause (mähne); platte = Rüstung der Kriegswölfe [dunkel, Stahl, hell, Rand]
+const TB_WOLF={z:'hund',L:14,H:7,D:6,b:2,hals:[2,3],k:[6,5],s:[3,2],R:1.3,steil:1,busch:1,tief:1,sitz:13};
+const TB_STAHL=['#5a6076','#8c94ac','#d4dcec','#e0a92c'];
 const TB_ART={
+  kriegswolf:{...TB_WOLF,c:['#4c4c58','#74747f','#9c9ca8'],bauch:'#c4c4cc',bein:'#5e5e6a',pfote:'#8c8c98',ohr:'#3a3a46',maehne:'#a8a8b4',auge:'#ffc040',platte:TB_STAHL},
+  kriegswolfjung:{...TB_WOLF,L:11,H:5,D:5,hals:[2,3],k:[6,5],s:[3,2],R:1,sitz:10,c:['#565662','#80808c','#a8a8b4'],bauch:'#d0d0d8',bein:'#6a6a76',pfote:'#a0a0ac',ohr:'#44444e',maehne:'#b4b4c0',auge:'#ffc040',band:'#8e2430'},
+  asche:{...TB_WOLF,c:['#7c7c88','#a6a6b0','#cdcdd6'],bauch:'#ececf0',bein:'#8e8e9a',pfote:'#d4d4dc',ohr:'#62626e',maehne:'#dcdce4',auge:'#ffc040',narbe:'#c89090'},
+  wolfgrau:{...TB_WOLF,c:['#5a5e70','#868c9e','#b4bac8'],bauch:'#e4e8f0',bein:'#6e7486',pfote:'#c4cad6',ohr:'#4a4e5e',maehne:'#c8cedc',auge:'#9ad0ff'},
+  aschhund:{...TB_HUND,L:12,H:6,D:4,steil:1,tief:1,c:['#4e4640','#746a60','#98908a'],bauch:'#a8a098',bein:'#5a5048',pfote:'#8a8278',ohr:'#38302c',auge:'#ff9a4a'},
+  noxjung:{...TB_WOLF,L:9,H:4,D:4,hals:[2,2],k:[5,5],s:[2,2],R:.8,sitz:8,c:['#15121e','#2c2838','#4a4460'],bauch:'#3e3850',bein:'#242030',pfote:'#3a3448',ohr:'#15121e',auge:'#ffc030',rand:'#07050c'},
   hundbraun:{...TB_HUND,c:['#7a4a26','#a8703c','#cc9658'],bauch:'#ecd2a4',bein:'#a8703c',pfote:'#ecd2a4',ohr:'#5e3820',band:'#c8383a'},
   hundbunt:{...TB_HUND,L:12,c:['#26222e','#3e3848','#5c5668'],bauch:'#f4f0ea',bein:'#3e3848',pfote:'#f4f0ea',ohr:'#26222e',bless:'#f4f0ea',kragen:'#f4f0ea',busch:1,steil:1},
   hundgold:{...TB_HUND,c:['#b07e3a','#dcae60','#f4d490'],bauch:'#f8e6bc',bein:'#dcae60',pfote:'#f4d490',ohr:'#b07e3a',band:'#3a68b0',busch:1},
@@ -77,6 +86,8 @@ function tbKopf(P,A,x,y,o){
   // Auge
   if(zu)P(x+w-2,y+2,2,1,F[0]);else{P(x+w-2,y+1+(A.z==='katze'?0:0),1,2,K);if(A.auge)P(x+w-2,y+1,1,1,A.auge);else P(x+w-3,y+1,1,1,F[2])}
   if(A.bart)P(x+w-1,y+h-1,1,3,'#fff');
+  if(A.platte){P(x+2,y-1,w-2,1,A.platte[2]);P(x+w-1,y,2,1,A.platte[1]);P(x+w,y,1,1,A.platte[3])}
+  if(A.maehne)P(x-1,y+h-2,2,2,A.maehne);
   // Ohr der nahen Seite
   const an=o.d?1:0;
   if(A.z==='katze'){if(an)P(x-1,y,2,1,F[0]);else{P(x,y-2,1,2,A.ohr);P(x+1,y-1,1,1,A.ohr)}P(x+w-2,y-(an?0:2),1,2-an,A.ohr);if(!an)P(x+w-3,y-1,1,1,A.ohr)}
@@ -95,6 +106,7 @@ function tbSchweif(P,A,x,y,o){
     P.linie([[x,y],[x-2,y-2],[x-2,y-5],[x-3+w,y-8]],1,F[1]);if(A.tiger)for(const j of[-3,-5,-7])P(x-2+(j<-6?Math.round(w*.6)-1:0),y+j,1,1,A.tiger);P(x-3+w,y-8,1,1,A.pfote);return}
   // Hund
   if(o.d)return P.linie([[x,y+1],[x-1,y+4],[x+1,y+6]],A.busch?2:1,F[0]);
+  if(A.tief){const v=o.g==='lauf'?-1:o.g==='trab'?1:4;P.linie([[x,y+1],[x-3,y+1+v*.5],[x-5+w*.3,y+1+v]],2,F[0]);P.linie([[x-1,y],[x-3,y+v*.5],[x-5+w*.3,y+v]],2,F[1]);P(x-6+Math.round(w*.3),y+v,2,2,A.bauch);return}
   const e=[x-4+Math.abs(w)*.4,y-5+w*1.6];P.linie([[x,y],[x-2,y-2+w*.4],e],2,F[1],A.busch?F[2]:F[0]);if(A.busch){P(e[0]-1,e[1],3,2,F[1]);P(e[0]-1,e[1]-1,2,1,A.bauch)}else P(e[0],e[1]-1,1,1,F[1])}
 
 /* ---------- Vierbeiner von der Seite ---------- */
@@ -108,13 +120,16 @@ function tbSeite(P,A,o){
   bein(0);bein(1);
   // Hals und Kopf: k = 0 oben .. 4 unten am Boden
   const k=(o.k|0)/4,[hv0,hh0]=A.hals,rad=o.g==='lauf'?.55:o.g==='trab'?.2:0,kx=x1-1+hv0*(1-k*.1)+rad*2+(k>.9?0:0),kob=ov-hh0+Math.round(rad*hh0*.7)+(o.d?3:0),kun=-A.k[1]-(A.z==='reh'?1:0),ky=Math.round(kob+(kun-kob)*k),kx2=Math.round(kx+Math.sin(k*Math.PI)*2);
-  const hd=A.z==='reh'?2:3,hn=(a,b,c)=>P.linie([[x1-hd+a,ov+1+b],[kx2+(k>.5?1:0)+a,ky+A.k[1]-2+(k>.6?-2:0)]],hd,c,F[0]);
+  const hd=A.z==='reh'?2:A.maehne?A.H>6?6:4:3,hn=(a,b,c)=>P.linie([[x1-hd+a,ov+1+b],[kx2+(k>.5?1:0)+a,ky+A.k[1]-2+(k>.6?-2:0)]],hd,c,F[0]);
   if(A.z!=='katze'||k>.3)hn(0,0,F[1]);if(A.z==='reh'){P.linie([[x1-1,ov+D-2],[kx2+2,ky+A.k[1]-1]],1,A.bauch)}
   P.rumpf([[x0,oh+1],[x0+2,oh],[x1-3,ov],[x1,ov+(A.z==='ziege'?0:1)]],[[x0,oh+D-1],[x0+3,oh+D-(A.z==='reh'||A.z==='hund'?1:0)],[x1-3,ov+D],[x1,ov+D-1]],F,A.bauch);
   // Fellzeichnung
   if(A.tiger)for(let i=0;i<3;i++)P(x0+2+i*2,oh,1,2,A.tiger);
   if(A.fleck){P(x0+1,oh,3,2,A.fleck[1]);P(x1-4,ov,2,2,A.fleck[0])}
   if(A.kragen){P(x1-2,ov+1,3,D-1,A.kragen);P(x1-1,ov,2,1,A.kragen)}
+  if(A.maehne){const m=A.H>6?1:0;P(x1-3-m,ov-1,3,1,F[2]);P(x1-2-m,ov+1,1,3,A.maehne);P(x1-m,ov+2,1,D-1,A.maehne);P(x1+1,ov+2,1,D-2,A.bauch);P(x1-1-m,ov+D-1,2,2,A.bauch)}
+  if(A.platte){const[d,m,h,z]=A.platte;for(const[a,y,b]of[[x0+2,oh,4],[x1-7,ov,5]]){P(a,y-1,b,1,h);P(a,y,b,3,m);P(a+b-1,y,1,3,d);P(a,y+3,b,1,z)}P(x1-1,ov+1,3,3,m);P(x1-1,ov+1,3,1,h);P(x1-1,ov+4,2,1,z)}
+  if(A.narbe){P.linie([[x0+4,oh+1],[x0+6,oh+3]],1,A.narbe);P.linie([[x0+6,oh+1],[x0+8,oh+3]],1,A.narbe)}
   if(A.punkte)for(const[a,b]of[[2,1],[4,1],[3,2],[6,1],[5,2]])P(x0+a,oh+b,1,1,'#fdf0d8');
   if(A.spiegel){P(x0-(o.g==='lauf'?1:0),oh+1,1,3,'#fff');if(o.g==='lauf')tbSchweif(P,A,x0,oh,o)}
   if(A.band&&k<.6){P(x1-1,ov-1+(o.d?1:0),3,1,A.band);P(x1+1,ov+(o.d?1:0),1,1,'#ffe48a')}
@@ -122,14 +137,14 @@ function tbSeite(P,A,o){
 
 /* ---------- Sitzen, liegen, putzen, schlafen ---------- */
 function tbSitz(P,A,o){
-  const F=A.c,hu=A.z==='hund',h=hu?11:8,w=o.w|0,pu=o.g==='putz';
+  const F=A.c,hu=A.z==='hund',h=A.sitz||(hu?11:8),w=o.w|0,pu=o.g==='putz';
   // Schweif liegt am Boden: der Hund fegt damit, die Katze legt ihn um die Pfoten
   if(hu)P.linie([[-4,-2],[-7,-1-Math.abs(w)],[-9,-2-Math.abs(w)*1.6]],2,F[1],A.busch?A.bauch:F[0]);else P.linie([[-4,-2],[-6,-1],[-7,-2-Math.max(0,w)],[-6-(w<0?1:0),-3-Math.max(0,w)]],1,F[1]);
   P(2,-3,A.b,3,adj(A.bein,.72));
-  for(let y=0;y<h;y++){const k=y/(h-1),a=Math.round(-4+k*k*3.5+k*1.5),b=Math.round(2.6-k*.4);P(a,-y-1,b-a+1,1,F[1]);P(a,-y-1,1,1,y>h*.45?F[2]:F[1]);P(b,-y-1,1,1,A.bauch)}
+  for(let y=0;y<h;y++){const k=y/(h-1),a=Math.round(-4+k*k*3.5+k*1.5),b=Math.round(2.6-k*.4+(A.maehne&&h>9?k>.35?1.4:.6:0));P(a,-y-1,b-a+1,1,F[1]);P(a,-y-1,1,1,y>h*.45?F[2]:F[1]);P(b,-y-1,1,1,A.bauch)}
   P.kugel(-2,-3,2.6,2.6,F);P(-3,-1,4,1,A.pfote);// Keule und Hinterpfote
   if(pu){P.linie([[1,-5],[4,-7+(o.p>5?1:0)]],A.b,A.bein);P(4,-8+(o.p>5?1:0),1,1,A.pfote)}else{P(1,-5,A.b,5,A.bein);P(1,-1,A.b+(hu?1:0),1,A.pfote)}
-  if(A.tiger)for(let i=0;i<3;i++)P(-3+i,-4-i*2,2,1,A.tiger);if(A.fleck)P(-3,-6,2,3,A.fleck[1]);if(A.kragen)P(0,-h+1,3,4,A.kragen);if(A.band)P(-1,-h,4,1,A.band);
+  if(A.tiger)for(let i=0;i<3;i++)P(-3+i,-4-i*2,2,1,A.tiger);if(A.fleck)P(-3,-6,2,3,A.fleck[1]);if(A.kragen)P(0,-h+1,3,4,A.kragen);if(A.maehne){P(1,-h+1,3,h>9?6:4,A.maehne);P(0,-h+2,1,3,F[2])}if(A.platte){P(-2,-h+3,4,4,A.platte[1]);P(-2,-h+3,4,1,A.platte[2]);P(-2,-h+7,4,1,A.platte[3]);P(-4,-5,3,3,A.platte[1]);P(-4,-5,3,1,A.platte[2])}if(A.band)P(-1,-h,4,1,A.band);
   tbKopf(P,A,-1+(pu?1:0),-h-A.k[1]+1+(pu?(o.p>5?2:1):0),{...o,m:pu?1:o.m})}
 function tbLieg(P,A,o){
   const F=A.c,s=o.g==='schlaf',at=s&&o.p>5?1:0,hu=A.z!=='katze',l=hu?6:4;
@@ -137,7 +152,7 @@ function tbLieg(P,A,o){
     P.kugel(0,-3,5.4,3+at*.5,F);P.linie([[-5,-2],[-3,-1],[1,-1]],1,F[0]);if(A.tiger)for(const x of[-2,0,2])P(x,-6-at,1,2,A.tiger);if(A.fleck){P(-3,-5-at,3,2,A.fleck[1])}const K=adj(F[0],.6);P(0,-5,1,4,K);P(1,-6,5,1,K);P(1,-5,5,4,F[1]);P(1,-5,5,1,F[2]);P(1,-7,1,2,A.ohr);P(5,-7,1,2,A.ohr);P(2,-3,1,1,K);P(4,-3,1,1,K);P(3,-2,1,1,'#d88a90');P(2,-1,4,1,A.bauch);P(-4,-1,5,1,F[0]);P(0,-1,2,1,A.pfote);return}
   const w=o.w|0;if(hu)P.linie([[-l,-2],[-l-3,-1-Math.max(0,w)]],A.busch?2:1,F[1]);else P.linie([[-l,-2],[-l-2,-1],[-l-3,-2-Math.max(0,w)]],1,F[1]);
   P.rumpf([[-l,-3],[-l+2,-5-at],[l-3,-5-at],[l-1,-4]],[[-l,0],[l-1,0]],F,F[0]);P.kugel(-l+2,-2,2.4,2.2,F);P(-l+1,-1,4,1,A.pfote);
-  if(A.tiger)for(const x of[-2,0,2])P(x,-5,1,2,A.tiger);if(A.punkte)for(const x of[-2,0,2])P(x,-4,1,1,'#fdf0d8');if(A.fleck)P(-3,-5,3,2,A.fleck[1]);if(A.kragen)P(l-3,-4,2,4,A.kragen);
+  if(A.tiger)for(const x of[-2,0,2])P(x,-5,1,2,A.tiger);if(A.punkte)for(const x of[-2,0,2])P(x,-4,1,1,'#fdf0d8');if(A.fleck)P(-3,-5,3,2,A.fleck[1]);if(A.kragen)P(l-3,-4,2,4,A.kragen);if(A.maehne)P(l-3,-4,2,3,A.maehne);if(A.platte)for(const a of[-3,1]){P(a,-6,3,3,A.platte[1]);P(a,-6,3,1,A.platte[2]);P(a,-3,3,1,A.platte[3])}
   P(l-1,-1,hu?4:3,1,A.pfote);const rh=A.z==='reh';
   if(rh&&!s)P.linie([[l-2,-4],[l,-8]],2,F[1],F[0]);
   tbKopf(P,A,l-1,s?-A.k[1]:rh?-12:-A.k[1]-3,{...o,m:s?1:o.m})}
@@ -162,13 +177,14 @@ function tbVorn(P,A,o,back){
     const sch=A.z==='katze'?0:A.s[0]-1;P(-1,ky+kh-2,3,2+Math.min(1,sch),A.bauch);P(0,ky+kh-2+Math.min(1,sch),1,1,A.z==='katze'?'#d88a90':K);if(A.bless)P(0,ky,1,kh-2,A.bless);
     if(o.m===1){P(x+1,ky+2,1,1,F[0]);P(-x-1,ky+2,1,1,F[0])}else for(const s of[-1,1]){P(s*(hw-1),ky+1,1,2,K);if(A.auge)P(s*(hw-1),ky+1,1,1,A.auge)}
     if(o.m===2&&A.z==='hund')P(0,ky+kh+1,1,2,'#e8707e');if(A.bart)P(0,ky+kh+1,1,2,'#fff');if(A.tiger)P(0,ky,1,1,A.tiger);if(A.fleck)P(x,ky,2,2,A.fleck[0]);
+    if(A.platte){P(-1,ky-1,3,2,A.platte[1]);P(-1,ky-1,3,1,A.platte[2])}
     if(A.band)P(-2,ky+kh+(sch>0?1:0),5,1,A.band)};
   const schweif=()=>{if(A.z==='reh'){if(o.g==='lauf'){P(-2,oy,5,4,'#fff');P(-1,oy-2,3,3,'#fff')}else{P(-2,oy+1,5,3,'#fff');P(0,oy+1,1,2,F[0])}return}
     if(A.z==='ziege')return P(-1,oy-1,2,3,F[2]);
-    if(o.d)return P(0,oy+2,1,4,F[0]);
+    if(o.d)return P(0,oy+2,1,4,F[0]);if(A.tief){for(let i=0;i<6;i++)P(Math.round(w*i*.25)-1,oy+2+i,3,1,i>4?A.bauch:F[i&1?1:2]);return}
     const n=A.z==='katze'?7:6;for(let i=0;i<n;i++)P(Math.round(w*i*.45)-1,oy+2-i,A.busch?4:3,1,adj(F[0],.62));for(let i=0;i<n;i++)P(Math.round(w*i*.45),oy+1-i,A.busch?2:1,1,i>n-2?A.busch?A.bauch:A.pfote:F[2])};
   if(back)kopf();else if(A.z!=='reh')schweif();
-  P.kugel(0,oy+D/2,br+.4,D/2+.3,F);if(!back)P(-1,oy+2,3,D-2,A.bauch);
+  P.kugel(0,oy+D/2,br+.4,D/2+.3,F);if(!back)P(-1,oy+2,3,D-2,A.bauch);if(A.platte){P(-br,oy,br*2+1,3,A.platte[1]);P(-br+1,oy,br*2-1,1,A.platte[2]);P(-br,oy+3,br*2+1,1,A.platte[3])}else if(A.maehne&&!back){P(-2,oy+1,5,2,A.maehne)}
   if(A.tiger&&back)for(const y of[1,3])P(-1,oy+y,3,1,A.tiger);if(A.fleck&&back)P(-2,oy,3,2,A.fleck[1]);
   for(const[s,i]of back?[[-1,0],[1,2]]:[[-1,1],[1,3]]){const l=fu(i),x=s<0?-bx-b+1:bx;P(x,oy+D-2,b,H+1-l,A.bein);P(x,-1-l,b,1,A.pfote)}
   if(back)schweif();else kopf()}

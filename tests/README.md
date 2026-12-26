@@ -185,3 +185,4 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node bewegung-test.mjs` (etwa eine Minute) malt jede Figur des Spiels in jeder Haltung mit allen Übergängen, auch als Schatten, prüft Größe und Platz der Gegner und lässt Kaela mit der Sense, Kaela unter dem Siegel und den Halbwolf kämpfen (js/bewegung.js).
 - `node laufen-test.mjs`: Laufen auf der Karte (js/laufen.js), alle Figuren in allen Bildern, gleichmäßiges Tempo, etwa eine halbe Minute
+- `node wasser-test.mjs`: Wasser (js/wasser.js): Brandung, Spiegelbilder, Pfützen, Spritzer und Spuren auf allen Karten, PC, Handy und Licht „Einfach“, etwa anderthalb Minuten

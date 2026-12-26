@@ -96,6 +96,8 @@ async function sealGlimpse(lk,text){
   await sleep(350);
   if(!red)for(const ms of[90,140,70,200,60]){set(true);await sleep(ms);set(false);await sleep(110)}
   set(true);GL=now+600;
+  // Der letzte Blick lebt: Kael erschrickt, der Mensch gegenüber weint
+  lebendig(ck,{o:{...kl,seal:false}},{ex:'traurig'});if(sub)lebendig(cs,{o:sub},{ex:'traurig',stark:1});
   if(text){await sleep(900);await new Promise(res=>{const h={on(a){if(a!=='ok'&&a!=='cancel')return;fin()}};const fin=()=>{const i=stack.indexOf(h);if(i>=0)stack.splice(i,1);d.removeEventListener('click',fin);res()};stack.push(h);d.addEventListener('click',fin)})}
   else await sleep(1100);
   if(!red){set(false);await sleep(80);set(true);await sleep(60)}
@@ -455,14 +457,7 @@ function drawPort(c,o,ex,talk,blink){
   for(let y=0;y<60;y++)for(let i=0;i<64;i++){const v=G[y][i];if(v){x.fillStyle=v;x.fillRect(i,y,1,1)}}
 }
 
-function exprOf(t){
-  const s=(t||'').toLowerCase();
-  if(/(haha|danke|gut gemacht|freu|schön|lach|lächel|willkommen|endlich wieder)/.test(s))return'freundlich';
-  if(/!/.test(s)&&/(nein|genug|stirb|verräter|schweig|monster|brut|verflucht|verdammt|weg da|beiseite|lügner|niemals|bestie|ketzer)/.test(s))return'wuetend';
-  if(/(tot\b|tote|weint|weinen|tut mir leid|verzeih|vermiss|verloren|allein|nie wieder|vergib|angst)/.test(s))return'traurig';
-  if(/^(\.\.\.|…)/.test(s)||/(vorsicht|pass auf|still|schwör|wir müssen|gefahr)/.test(s))return'ernst';
-  return'neutral';
-}
+// exprOf (Gefühl aus dem Text) und lebendig (Gesicht in Bewegung) stehen in lebendig.js
 const SHADOW_NAMES=new Set(['Schatten','Schattenkind','Schattenklinge']);
 const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Imperia:'imperia','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'gesa','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
@@ -488,7 +483,7 @@ function say(name,text,o={}){
     const pl=!o.narr&&portraitLook(gn);
     const d=el('dlg'+(o.narr?' narr':'')+(pl?' pt':'')+' typing',(name?`<b>${symTag(rn)}${esc(name)}</b>`:'')+(pl?'<canvas class="por" width="64" height="60"></canvas>':'')+'<p class="nt"></p><i>▼</i>');
     const p=d.querySelector('p');let i=0,done=false,bl=null;if(!o.narr)mumStart(rn);else MUM=null;
-    if(pl){const c=d.querySelector('.por'),ex=o.ex||exprOf(rn===name?text:tx0);drawPortrait(c,pl,0,ex,1);let k=0;bl=setInterval(()=>{k++;drawPortrait(c,pl,k%17===0||k%43===0,ex,!done&&k%2===1)},120)}
+    if(pl){const c=d.querySelector('.por');if(!lebendig(c,pl,{text,de:tx0,ex:o.ex})){const ex=o.ex||exprOf(tx0);drawPortrait(c,pl,0,ex,1);let k=0;bl=setInterval(()=>{k++;drawPortrait(c,pl,k%17===0||k%43===0,ex,!done&&k%2===1)},120)}}
     const sp=[[1,34],[2,22],[4,16],[999,1]][OPT.txt]||[2,22];
     if(OPT.txt>=3&&!o.narr)mumBurst(rn,text);
     const tick=setInterval(()=>{const i0=i;i+=sp[0];p.textContent=text.slice(0,i);if(i<=text.length)mumble(text[i-1],text[i]);if(i>=text.length)finish()},sp[1]);
@@ -829,7 +824,7 @@ const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','p
 const DAYN=400;
 // In Kessel ist immer Nacht, egal wie spät es anderswo ist
 const IMMER_NACHT=new Set(['kessel']);
-function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;if(IMMER_NACHT.has(S.map))return .62;const c=(S.clk||0)%DAYN;if(c<190)return 0;if(c<210)return (c-190)/20*.62;if(c<390)return .62;return (DAYN-c)/10*.62}
+function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;if(IMMER_NACHT.has(S.map))return .62;return .62*tzNacht()}// weicher Verlauf: js/tageszeit.js
 const isNight=()=>{if(!S)return false;if(IMMER_NACHT.has(S.map))return true;const c=(S.clk||0)%DAYN;return c>=200&&c<395};
 const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
 // Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2
@@ -841,16 +836,17 @@ const inqOk=()=>S&&S.chap>=2&&!isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.
 const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route;// rjW 1: Roderichs Reiter haben Ruhe gefunden, nur ganz selten kommt noch ein älterer allein (js/reiterjagd.js)
 const NC=document.createElement('canvas');NC.width=320;NC.height=240;const nc=NC.getContext('2d');
 function drawNight(ox,oy){
-  const a=nightA();if(a<=0)return;
-  nc.globalCompositeOperation='source-over';nc.clearRect(0,0,W,H);nc.fillStyle=`rgba(8,12,42,${a})`;nc.fillRect(0,0,W,H);
+  const a=nightA(),licht=tzFensterListe(ox,oy);if(a<=0){tzFensterMalen(licht,0);return}
+  nc.globalCompositeOperation='source-over';nc.clearRect(0,0,W,H);nc.fillStyle=tzNachtfarbe(a);nc.fillRect(0,0,W,H);
   nc.globalCompositeOperation='destination-out';
   const hole=(x,y,r,k)=>{const gr=nc.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(0,0,0,${k})`);gr.addColorStop(.6,`rgba(0,0,0,${k*.6})`);gr.addColorStop(1,'rgba(0,0,0,0)');nc.fillStyle=gr;nc.beginPath();nc.arc(x,y,r,0,7);nc.fill()};
   hole(P.px-ox+8,P.py-oy+6,54,.8);
   const fires=ents().filter(e=>e.fire||(e.rune&&e.lit));
   for(const e of fires)hole(e.x*T-ox+8,e.y*T-oy+8,e.fire?62+Math.sin(now/140+e.x)*3:26,e.fire?.95:.6);
-  g.drawImage(NC,0,0);
+  tzLoecher(nc,licht,ox,oy);
+  g.drawImage(NC,0,0);tzWarm(licht,ox,oy,a);tzFensterMalen(licht,a/.62);
   for(const e of fires)if(e.fire){const x=e.x*T-ox+8,y=e.y*T-oy+8,gr=g.createRadialGradient(x,y,0,x,y,50);gr.addColorStop(0,`rgba(255,150,60,${.22*a/.62})`);gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,50,0,7);g.fill()}
-  if(a>.3){g.fillStyle='rgba(255,255,230,.7)';for(let i=0;i<14;i++){const sx=(i*97+13)%W,sy=(i*53+7)%70;if((now/600+i)%5>.6)g.fillRect(sx,sy,1,1)}}
+  if(a>.3){g.fillStyle=`rgba(255,255,230,${.7*Math.min(1,(a-.3)/.2)})`;for(let i=0;i<14;i++){const sx=(i*97+13)%W,sy=(i*53+7)%70;if((now/600+i)%5>.6)g.fillRect(sx,sy,1,1)}}
 }
 /* ---------- Wetter: Teilchen und Schalter. Alles Weitere steht in js/wetter.js ---------- */
 const WX={map:null,p:[],wisp:[],ox:0,oy:0,avg:16,cap:1};

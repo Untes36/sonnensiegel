@@ -7,7 +7,7 @@ const TI={map:null,l:[],fx:[],t:0,px:0,py:0,still:0,ton:0,zu:new Set(),neu:0};
 const tiBewohnt=()=>gbBewohnt(S.map);
 const TI_ORT={
   burg:[{art:'wachhund',x:16,y:9,r:5},{art:'katzegrau',x:8,y:12,r:3}],
-  stadt:[{art:'katzerot',x:5,y:9,r:3},{art:'katzeschwarz',x:8,y:14,r:3,scheu:1},{art:'katzeweiss',x:19,y:13,r:3},{art:'hundgold',x:16,y:12,r:6}].map(e=>({...e,wenn:()=>!auAktiv()})),
+  stadt:[{art:'katzerot',x:5,y:9,r:3},{art:'katzeschwarz',x:8,y:14,r:3,scheu:1},{art:'katzeweiss',x:19,y:13,r:3},{art:'hundgold',x:16,y:12,r:6}].map(e=>({...e,wenn:()=>!auAktiv()})).concat({art:'kriegswolfjung',x:2,y:7,r:2,zahm:1,wenn:()=>S.chap>=3,text:'Ein junger Kriegswolf. Er kaut auf einem Lederriemen und tut so, als würde er dich nicht bemerken.'}),
   dorf:[{art:'huhnweiss',x:7,y:10,r:2},{art:'huhnbraun',x:9,y:9,r:2},{art:'hahn',x:8,y:10,r:2},{art:'huhnbunt',x:19,y:14,r:2},{art:'huhnweiss',x:20,y:15,r:2},{art:'hundbunt',x:16,y:9,r:6},{art:'katzegrau',x:21,y:9,r:3}].map(e=>({...e,wenn:tiBewohnt})),
   bucht:[{art:'katzerot',x:14,y:10,r:3},{art:'katzeschwarz',x:3,y:15,r:3,scheu:1},{art:'hundbraun',x:7,y:9,r:6,wenn:tiBewohnt}],
   feld:[{art:'reh',x:8,y:11,r:2},{art:'kitz',x:9,y:12,r:2},{art:'rehbock',x:6,y:13,r:2},{art:'reh',x:10,y:2,r:2},{art:'kitz',x:11,y:3,r:2}],
@@ -79,6 +79,7 @@ function tiRuhe(a){// Was tut es, wenn niemand stört?
   if(a.z==='reh'){if(z<.55)return tiTu(a,'gras',rnd(2600,6000));if(z<.72)return tiTu(a,'steh',rnd(900,2200));if(z<.8)return tiTu(a,'lieg',rnd(5000,9000));if(k=zi())return tiTu(a,'geh',7000,k);return tiTu(a,'gras',3000)}
   if(a.z==='ziege'){if(z<.45)return tiTu(a,'gras',rnd(2000,5000));if(z<.62)return tiTu(a,'lieg',rnd(5000,9000));if(k=zi())return tiTu(a,'geh',6000,k);return tiTu(a,'steh',2000)}
   if(a.z==='katze'){if(z<(n?.05:.24))return tiTu(a,'schlaf',rnd(8000,16000));if(z<.45)return tiTu(a,'putz',rnd(2500,5000));if(z<.62)return tiTu(a,'sitz',rnd(2500,6000));if(z<.72)return tiTu(a,'lieg',rnd(4000,8000));if(k=zi())return tiTu(a,'geh',8000,k);return tiTu(a,'sitz',2000)}
+  if(a.zahm&&z>.45&&z<.8)return tiTu(a,'kau',rnd(4000,8000));
   if(z<(n?.55:.25))return tiTu(a,'schlaf',rnd(7000,13000));if(z<.45)return tiTu(a,'lieg',rnd(4000,8000));if(z<.6)return tiTu(a,'sitz',rnd(2000,5000));if(k=zi())return tiTu(a,'geh',7000,k);return tiTu(a,'steh',1500)}
 function tiReagiert(a,pd){
   const lauf=P.moving,still=TI.still;
@@ -89,6 +90,7 @@ function tiReagiert(a,pd){
     if(pd<112&&lauf&&a.tun!=='wach')return tiTu(a,'wach',rnd(1600,2600));
     return}
   if(a.tun==='kraul')return;
+  if(a.zahm)return;// tut so, als würde er Kael nicht bemerken
   if(a.z==='hund'){
     if(tiFurcht()){if(pd<52){if(a.tun!=='duck'||now>a.neu){a.neu=now+600;const z=tiFluchtDuck(a);tiTu(a,'duck',1500,z);tiRuf(a,'knurr',7000)}}else if(pd<92&&a.tun!=='duck')tiTu(a,'duck',1400);return}
     if(a.tun!=='freund'&&pd<72&&now>a.pause){tiTu(a,'freund',rnd(15000,24000));a.gruss=0;tiRuf(a,'wuff')}return}
@@ -133,6 +135,7 @@ function tiSchritt(a,dt,wach){
     case'stups':{tiBlick(a,TI.px,TI.py);const s=a.x<TI.px?-1:1;if(!a.stoss){hin=[TI.px+s*19,TI.py+1];v=V[1];if(tiGehNah(a,hin)){a.stoss=now;a.bis=now+1100}}
       if(a.stoss){hin=null;const q=(now-a.stoss)/1000;o.k=q<.25?1:q<.6?2:0;a.vor=q>.25&&q<.55?-s*4:0;if(q>.3&&!a.maeh){a.maeh=1;tiStimme('maeh',.7);tiFx('ruf',a.x,a.y-20)}}
       break}
+    case'kau':o.g='lieg';o.m=(now/170|0)%3?2:0;o.w=(now/300|0)%3?0:1;break;
     case'kraul':tiBlick(a,TI.px,TI.py);o.g=a.z==='ziege'?'steh':'sitz';o.w=a.z==='hund'?wedel:1;o.m=a.z==='hund'?2:1;break}
   if(a.tun!=='stups'){a.stoss=0;a.maeh=0;a.vor=0}else if(now>a.bis)a.pause=now+18000;
   if(a.z==='ziege'&&!hin&&a.tun!=='gras'&&a.tun!=='kraul'&&(now/2600+a.i|0)%2)o.m=(now/190|0)%2?2:0;// sie kaut
@@ -179,11 +182,29 @@ function tiereListe(list){
   if(TI.fx.length)L.push({id:'ti_fx',x:S.x,y:S.y,py:1e6,tier:1,bild:tiFunken});
   return L}
 function tiMalen(a){
-  const X=Math.round(a.x+(a.vor||0)-NT.ox),Y=Math.round(a.y-NT.oy),o=a.o,b=tbBild(a.art,o),y=Y-Math.round(a.h);
-  const br=a.z==='huhn'?4:o.a!=='s'?4:a.z==='katze'?6:8;g.fillStyle=`rgba(10,8,24,${(.26-a.h*.015)*a.al})`;g.fillRect(X-br,Y,br*2+1,1);g.fillRect(X-br+2,Y-1,br*2-3,3);
+  tiMalenAn(a.art,a.o,a.x+(a.vor||0)-NT.ox,a.y-NT.oy,a.h,a.al);
+  if(a.tun==='kau'){const X=Math.round(a.x-NT.ox),Y=Math.round(a.y-NT.oy),s=a.o.f?-1:1,u=(now/170|0)%3?1:0;g.fillStyle='#1a1020';g.fillRect(X+s*12-1,Y-4-u,3,5+u);g.fillStyle='#a8683a';g.fillRect(X+s*12,Y-3-u,1,3+u)}}
+function tiMalenAn(art,o,mx,my,h,al){
+  const X=Math.round(mx),Y=Math.round(my),b=tbBild(art,o),y=Y-Math.round(h),A=TB_ART[art];
+  const br=!A||o.a!=='s'?4:A.z==='katze'?6:A.L>12?9:8;g.fillStyle=`rgba(10,8,24,${(.26-h*.015)*al})`;g.fillRect(X-br,Y,br*2+1,1);g.fillRect(X-br+2,Y-1,br*2-3,3);
   if(lichtAn()&&LI.p){const r=liRichtung(X,Y),u=liMerken('tier|'+b.key+r.seite+r.rgb,()=>liLesen(b.c,b.t,-TB_X,-TB_Y,r.seite,r.rgb));
-    liSchatten(u,X,Y,r.kx,r.ky,r.a*a.al*.9);g.globalAlpha=a.al;g.drawImage(b.c,X-TB_X,y-TB_Y);if(!u.leer){g.globalAlpha=r.k*a.al*.6;g.drawImage(u.r,X+u.x,y+u.y)}g.globalAlpha=1;return}
-  g.globalAlpha=a.al;g.drawImage(b.c,X-TB_X,y-TB_Y);g.globalAlpha=1}
+    wsMerken(u,X,y,al);liSchatten(u,X,Y,r.kx,r.ky,r.a*al*.9);g.globalAlpha=al;g.drawImage(b.c,X-TB_X,y-TB_Y);if(!u.leer){g.globalAlpha=r.k*al*.6;g.drawImage(u.r,X+u.x,y+u.y)}g.globalAlpha=1;return}
+  g.globalAlpha=al;g.drawImage(b.c,X-TB_X,y-TB_Y);g.globalAlpha=1}
+
+/* ---------- Hunde und Wölfe, die als Figuren auf ihrem Feld stehen (Zwinger, Palastwache, Rückblende, Gegner auf der Karte) ---------- */
+// look → Bild; ruhe = was sie im Stand tun, wechselt alle paar Sekunden
+const TI_LOOK={kriegswolfK:['kriegswolf',['sitz','steh','sitz']],asche:['asche',['lieg','lieg','sitz','schlaf']],wolf:['wolfgrau',['steh','sitz']],hund:['hundbraun',['steh','sitz']],wolfjung:['noxjung',['sitz','steh','lieg']],aschhund:['aschhund',['steh','schnuef']]};
+const tiLk=new Map();for(const k in TI_LOOK)if(LK[k]&&!LK[k].wolf)tiLk.set(LK[k],TI_LOOK[k]);
+function tiFigur(e,lk,sx,sy,{lf,side,back,rechts,al}){
+  const L=tiLk.get(lk);if(!L)return false;
+  const nr=[...String(e.id)].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0,o={a:'s',g:'steh',k:0,w:Math.round(1.4*Math.sin(now/620+nr)),m:0,p:0,f:0};let h=0;
+  if(lf){o.g=lf.g?'geh':'lauf';o.p=lf.p;if(!side&&e.geh)o.a=back?'h':'v';else o.f=rechts?0:1;if(o.g==='lauf')h=Math.max(0,Math.sin((lf.p/TB_N+.55)*Math.PI*2))*1.5}
+  else{// Der Blick folgt Kael, wenn er in der Nähe ist
+    const dx=P.px+8-(e.x*T+8),nah=Math.hypot(dx,P.py-e.y*T)<56,t=Math.floor((now+nr%5000)/5200);let z=L[1][(t*7+nr)%L[1].length];
+    if(nah&&z==='schlaf')z='lieg';if(z==='schnuef'){o.k=(now/220|0)%5?4:3}else o.g=z;
+    o.f=nah&&Math.abs(dx)>3?dx<0?1:0:(t+nr>>1)&1;if(o.g==='schlaf')o.p=(now/1100|0)%2*8;else if((now+nr%3000)%3700<120)o.m=1}
+  tiMalenAn(L[0],o,sx+8,sy+14,h,al);return true}
+
 // Herzen, Ausrufezeichen und Federn
 function tiFunken(){
   TI.fx=TI.fx.filter(f=>now-f.t0<(f.k==='feder'?1500:1000));
@@ -199,6 +220,7 @@ function tiFunken(){
   const kx=P.px+8,ky=P.py+14;let a=null,bd=1e9;for(const t of TI.l){if(t.al<1||t.tun==='flucht')continue;const v=Math.hypot(t.x-kx-dx*14,t.y-ky-dy*13),n=Math.hypot(t.x-kx,t.y-ky)+4,d=v<14?v:n<26?n+14:1e9;if(d<bd){bd=d;a=t}}
   if(!a)return alt();
   const ax=a.x-kx,ay=a.y-ky;S.dir=Math.abs(ax)>=Math.abs(ay)?ax>0?1:3:ay<0?0:2;
+  if(a.text)return Nar(a.text);
   if(a.z==='huhn'){tiStimme('gack');await say(a.name||'Huhn','*Gack.*');tiScheuch(a);return}
   if(a.z==='ziege'){tiTu(a,'kraul',1500);tiStimme('maeh');a.pause=now+12000;return siedlerReden(TI_BERTHA)}
   if(a.z==='reh'){tiFlieh(a,170,2600);return}
