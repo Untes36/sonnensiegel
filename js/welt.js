@@ -829,7 +829,7 @@ const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','p
 const DAYN=400;
 // In Kessel ist immer Nacht, egal wie spät es anderswo ist
 const IMMER_NACHT=new Set(['kessel']);
-function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;if(IMMER_NACHT.has(S.map))return .62;const c=(S.clk||0)%DAYN;if(c<190)return 0;if(c<210)return (c-190)/20*.62;if(c<390)return .62;return (DAYN-c)/10*.62}
+function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;if(IMMER_NACHT.has(S.map))return .62;return .62*tzNacht()}// weicher Verlauf: js/tageszeit.js
 const isNight=()=>{if(!S)return false;if(IMMER_NACHT.has(S.map))return true;const c=(S.clk||0)%DAYN;return c>=200&&c<395};
 const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
 // Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2
@@ -841,16 +841,17 @@ const inqOk=()=>S&&S.chap>=2&&!isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.
 const riderOk=()=>S&&S.chap>=2&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.route;// rjW 1: Roderichs Reiter haben Ruhe gefunden, nur ganz selten kommt noch ein älterer allein (js/reiterjagd.js)
 const NC=document.createElement('canvas');NC.width=320;NC.height=240;const nc=NC.getContext('2d');
 function drawNight(ox,oy){
-  const a=nightA();if(a<=0)return;
-  nc.globalCompositeOperation='source-over';nc.clearRect(0,0,W,H);nc.fillStyle=`rgba(8,12,42,${a})`;nc.fillRect(0,0,W,H);
+  const a=nightA(),licht=tzFensterListe(ox,oy);if(a<=0){tzFensterMalen(licht,0);return}
+  nc.globalCompositeOperation='source-over';nc.clearRect(0,0,W,H);nc.fillStyle=tzNachtfarbe(a);nc.fillRect(0,0,W,H);
   nc.globalCompositeOperation='destination-out';
   const hole=(x,y,r,k)=>{const gr=nc.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(0,0,0,${k})`);gr.addColorStop(.6,`rgba(0,0,0,${k*.6})`);gr.addColorStop(1,'rgba(0,0,0,0)');nc.fillStyle=gr;nc.beginPath();nc.arc(x,y,r,0,7);nc.fill()};
   hole(P.px-ox+8,P.py-oy+6,54,.8);
   const fires=ents().filter(e=>e.fire||(e.rune&&e.lit));
   for(const e of fires)hole(e.x*T-ox+8,e.y*T-oy+8,e.fire?62+Math.sin(now/140+e.x)*3:26,e.fire?.95:.6);
-  g.drawImage(NC,0,0);
+  tzLoecher(nc,licht,ox,oy);
+  g.drawImage(NC,0,0);tzWarm(licht,ox,oy,a);tzFensterMalen(licht,a/.62);
   for(const e of fires)if(e.fire){const x=e.x*T-ox+8,y=e.y*T-oy+8,gr=g.createRadialGradient(x,y,0,x,y,50);gr.addColorStop(0,`rgba(255,150,60,${.22*a/.62})`);gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,50,0,7);g.fill()}
-  if(a>.3){g.fillStyle='rgba(255,255,230,.7)';for(let i=0;i<14;i++){const sx=(i*97+13)%W,sy=(i*53+7)%70;if((now/600+i)%5>.6)g.fillRect(sx,sy,1,1)}}
+  if(a>.3){g.fillStyle=`rgba(255,255,230,${.7*Math.min(1,(a-.3)/.2)})`;for(let i=0;i<14;i++){const sx=(i*97+13)%W,sy=(i*53+7)%70;if((now/600+i)%5>.6)g.fillRect(sx,sy,1,1)}}
 }
 /* ---------- Wetter: Teilchen und Schalter. Alles Weitere steht in js/wetter.js ---------- */
 const WX={map:null,p:[],wisp:[],ox:0,oy:0,avg:16,cap:1};

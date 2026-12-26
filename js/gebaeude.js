@@ -138,12 +138,7 @@ function bauZeichnen(b,ox,oy){const x=b.x0-ox,y=b.y0-oy;if(x>W||y>H||x+b.c.width
 // Das Sonnenzeichen an der Kathedrale rückt mittig neben das Portal
 function schildRuecken(e){if(!e.emblem)return e;const b=gebaeude(S.map).find(b=>b.id==='kirche'&&Math.abs(e.x*16+8-b.mitte)<b.breite&&e.y*16>=b.y&&e.y*16<b.y+b.c.height);
   if(!b)return e;const s=e.x*16+8<b.mitte?-1:1,n=b.breite>60?22:23;return{...e,wx:b.mitte+s*n-8-e.x*16,wy:6}}
-// Nachts leuchten die Fenster
-{const alt=drawNight;drawNight=function(ox,oy){alt(ox,oy);const a=nightA();if(a<=.05||HS_ORTE.has(S.map))return;
-  const zu=ents().filter(e=>e.emblem);// hinter einem Wappen leuchtet nichts
-  for(const b of gebaeude(S.map)){if(!b.licht.length||!gbBewohnt(b.key)||b.x0-ox>W||b.x0+b.c.width<ox||b.y0-oy>H)continue;
-    b.licht.forEach(([x,y,w,h],i)=>{if(b.id==='haus'&&(lsRnd(x,y,321)<.35||zu.some(e=>Math.abs(e.x*16+8-x-w/2)<8&&Math.abs(e.y*16+8-y-h/2)<9)))return;g.globalAlpha=a*(1.2+.12*Math.sin(now/300+i*2));g.fillStyle=b.id==='kirche'?'#ffd890':'#ffc860';g.fillRect(x-ox,y-oy,w,h);if(b.id==='haus'){g.fillStyle='#5a3a20';g.fillRect(x-ox+(w>>1)-1,y-oy,1,h)}g.globalAlpha=a*.2;g.fillStyle='#ffb040';g.fillRect(x-ox-3,y-oy-2,w+6,h+5)})}
-  g.globalAlpha=1}}
+// Wann die Fenster leuchten, steht in js/tageszeit.js
 // Kleine Ansicht für die Gebietskarte im Menü, z = Pixel je Feld
 function landKlein(x,mk,z){const L=landBild(mk),k=z/16;for(const i of L.nass){const a=i%L.mw,b=i/L.mw|0;x.drawImage(L.wasser[0],(a&1)*16,(b&1)*16,16,16,a*z,b*z,z,z)}
   x.drawImage(L.c,0,0,L.w*k,L.h*k);naturKlein(x,L,k);for(const b of gebaeude(mk))x.drawImage(b.c,b.x0*k,b.y0*k,b.c.width*k,b.c.height*k)}

@@ -64,6 +64,7 @@ function drawWalk(){
   const m=MAPS[S.map],mw=m.rows[0].length,mh=m.rows.length;
   const[cxp,cyp]=kamera(mw*T,mh*T);
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
+  tzTick();
   landZeichnen(ox,oy);
   wetterBoden(ox,oy);
   ortTick();
@@ -71,6 +72,7 @@ function drawWalk(){
   list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
+  tzLaternen(list);
   if(lichtAn())liAnfang(list,ox,oy);
   naturAnfang(landBild(S.map),ox,oy,list);
   for(const e of list){
@@ -153,7 +155,7 @@ function drawWalk(){
   }
   drawNight(ox,oy);
   ortsDunkel(ox,oy);
-  lichtDrueber(ox,oy);
+  lichtDrueber(ox,oy);tzEinfach();
   wetterLeuchten();
   drawGoal(ox,oy);
 }
@@ -199,7 +201,7 @@ function drawBattle(){
   B.dimV=(B.dimV||0)+((B.dimT||0)-(B.dimV||0))*.12;
   if(B.dimV>.01){g.fillStyle=`rgba(6,3,20,${B.dimV*.55})`;g.fillRect(0,0,W,H)}
   if(S.map==='hoehle'&&S.seal){g.fillStyle='rgba(255,58,92,.08)';g.fillRect(0,0,W,H)}
-  if(B.night){g.fillStyle='rgba(12,16,56,.38)';g.fillRect(0,0,W,H)}
+  if(B.night){g.fillStyle=`rgba(12,16,56,${tzKampf().an?.2+.18*B.tz.n:.38})`;g.fillRect(0,0,W,H)}
   if(!stall)drawBGLicht(ort);
   wetterHinten(ort);
   g.save();
