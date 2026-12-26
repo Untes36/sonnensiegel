@@ -43,7 +43,8 @@ async function lauf(lang, fast) {
       fremd:Object.keys(BA_BILD).flatMap(k=>Object.keys(BA_BILD[k]).filter(n=>!(FAEH[k]||[]).some(f=>f.gross&&f.n[0]===n)).map(n=>k+' '+n))}})()`);
   soll(!lage.ohne.length && !lage.fremd.length && !lage.farbe.length, `${name}: alle ${lage.alle.length} starken Boss-Angriffe haben eine Szene ${[...lage.ohne, ...lage.fremd, ...lage.farbe]}`);
   // Volle Gruppe mit Abwehr, ein Held allein, tödlicher Treffer
-  for (const [id, nr, an, w] of lage.alle) for (const fall of ['gruppe', 'allein', 'tot']) {
+  const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6); // z. B. --nur=gb nur für Bosse, deren Kennung so anfängt
+  for (const [id, nr, an, w] of lage.alle.filter(x => x[0].startsWith(nur))) for (const fall of ['gruppe', 'allein', 'tot']) {
     await ev(`{S.seal=true;B.pa=(${JSON.stringify(fall)}==='allein'?['kael']:['kael','lyra','brann','wolf']).map(k=>mkMember(k,20));for(const m of B.pa){m.lv=20;m.st=stats(m);m.hp=${fall === 'tot' ? 1 : 99999};m.guard=0}
       if(${fall === 'gruppe'})B.pa[1].guard=1;B.en=[mkEnemy('${id}',0,1)];B.eff=[];B.parts=[];B.fx=[];window.__hp=B.pa.map(m=>m.hp);window.__hz=0;window.__s=fTreffer.__alt||fTreffer;fTreffer=(...a)=>{__hz++;return __s(...a)};fTreffer.__alt=__s;
       window.__f=0;fMach(B.en[0],FAEH['${id}'][${nr}],B.pa[0]).then(()=>window.__f=1).catch(e=>{window.__f=2;console.error(e.stack)})}0`);
