@@ -66,7 +66,7 @@ function aGesicht(M,o,G){
     if(G.w>.02){x.fillStyle=lin(0,200,0,352,[[0,`rgba(46,12,66,${.5*G.w})`],[.55,`rgba(60,14,60,${.26*G.w})`],[1,'rgba(60,14,60,0)']]);x.fillRect(200,130,260,230)}});
   ink([[221,300],...F.slice(2,9),[433,300]],mann?4.2:3.8,M.INK,1,t=>.5+.7*Math.sin(Math.PI*t));
   if(o.vor)o.vor(M);
-  const ac=Array.isArray(o.auge)?o.auge:A_AUGE[o.auge||'blau'],LI=o.lid||'#241014',ho=(mann?.56:o.kind?.82:.76)*(o.offen||1)*fo[0],ay=o.kind?8:0,z=aZw,schmal=1-.17*G.w-.1*G.e-.09*G.t;
+  let ac=Array.isArray(o.auge)?o.auge:A_AUGE[o.auge||'blau'];const LI=o.lid||'#241014',ho=(mann?.56:o.kind?.82:.76)*(o.offen||1)*fo[0],ay=o.kind?8:0,z=aZw,schmal=1-.17*G.w-.1*G.e-.09*G.t;
   const auge=(cx,cy,s,w)=>{const X=u=>cx+s*u*w,O=v=>cy-v*ho*schmal,k=-11*G.w+9*G.t+fo[2],zu=G.zu*(1-G.lach),L=G.lach,u0=mann?.8:1;
     if(zu>.93||L>.93){const P=L>.93?[[X(-36),cy+12],[X(-16),cy-4],[X(10),cy-6],[X(40),cy+9]]:[[X(-36),cy+6],[X(-14),cy+15],[X(12),cy+15],[X(39),cy+2-k*.4]];ink(P,7,LI);if(!mann)for(const[a,b]of[[30,14],[38,8]])ink([[X(a),cy+8],[X(a+9),cy+b]],3.4,LI,1,spitz);
       if(L<=.93)ink([[X(-26),z(O(27),cy+2,.6)],[X(-4),z(O(38),cy+2,.6)],[X(20),z(O(36),cy+2,.6)],[X(34),z(O(25),cy+2,.6)]],1.9,HL,.5);return}
@@ -87,7 +87,7 @@ function aGesicht(M,o,G){
     ink(ob,mann?6.4:7.6,LI,1,t=>.42+t*.75-Math.max(0,t-.86)*4);ink([...un].reverse(),2.2+heb*1.2,HL,.8);
     if(!mann)for(const[a,v,da,dh]of[[22,24,10,11],[31,14,12,9],[37,5,12,5]]){const y=z(z(O(v),cy+9,zu),cy+4,L)+k*.5,d=dh*(1-zu*.4);ink([[X(a),y],[X(a+da*.6),y+d*.4],[X(a+da),y+d]],4.4,LI,1,spitz)}
     const f=zu*.6+L*.4;ink([[X(-26),z(O(27),cy+2,f)-k*.8],[X(-4),z(O(38),cy+2,f)-k*.4],[X(20),z(O(36),cy+2,f)+k*.3],[X(34),z(O(25),cy+2,f)+k*.7]],1.9,HL,.7)};
-  auge(273,318+ay,-1,(mann?.94:o.kind?1.04:.98)*fo[1]);M.keim(4711);auge(384,316+ay,1,(mann?.9:o.kind?.99:.92)*fo[1]);if(o.alt)aFalten(M,o,HL);
+  auge(273,318+ay,-1,(mann?.94:o.kind?1.04:.98)*fo[1]);if(o.auge2)ac=A_AUGE[o.auge2];M.keim(4711);auge(384,316+ay,1,(mann?.9:o.kind?.99:.92)*fo[1]);if(o.alt)aFalten(M,o,HL);
   // Zornesfalten über der Nase
   if(G.w>.3)for(const[a,s]of[[322,1],[338,-1]])ink([[a,276+ay],[a+s*3,288+ay],[a+s,302+ay]],2.8,HL,.8*G.w);
   // Nase und Mund

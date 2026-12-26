@@ -7,7 +7,7 @@
 
 /* ---------- Flacheres Haar ----------
    Alles über einer Linie rückt näher an den Kopf. Die Linie liegt über den Augen, darum bleiben Gesicht und Längen, wie sie sind. */
-const FRI_FLACH={port:.8,kampf:.55,karte:.6},FRI_STARK={brann:.66,kael:.74,kaela:.74,tarek:.76};
+const FRI_FLACH={port:.8,kampf:.55,karte:.6},FRI_STARK={levin:.94,brann:.66,kael:.74,kaela:.74,tarek:.76};
 // Pinsel, der Punkte über der Linie y0 herunterholt; roh = der Pinsel darunter (für Knoten, die abstehen sollen); bis = helle Spitzen (Kaela)
 function friPinsel(M,y0,k,bis){
   const f=y=>y<y0?y0-(y0-y)*k:y,F=Object.create(M);F.roh=M.roh||M;
@@ -194,7 +194,8 @@ const FRI_WAHL={
   sigrun:[['reihen','Flechtreihen','Braided Rows'],['kante','Kurze Seiten','Short Sides'],['offen','Lang und offen','Long and Loose'],['kranz','Flechtkranz','Braided Crown'],['pferd','Pferdeschwanz','Ponytail']],
   serana:[['schief','Schräger Pony','Slanted Fringe'],['bob','Kinnlang','Chin-Length'],['pferd','Pferdeschwanz','Ponytail'],['lockig','Lange Locken','Long Curls'],['schwaenze','Zwei Schwänze','Pigtails']],
   tarek:[['lang','Offen','Worn Loose'],['soldat','Kurz geschnitten','Cut Short'],['kante','Kurze Seiten','Short Sides'],['reihen','Flechtreihen','Braided Rows'],['knoten','Halber Knoten','Half Knot']],
-  hasel:[['lockig','Lange Locken','Long Curls'],['zoepfe','Zwei Zöpfe','Two Braids'],['schulterzopf','Schulterzopf','Shoulder Braid'],['fransig','Kurz und fransig','Short and Choppy'],['schleife','Mit Schleife','With a Bow']]
+  hasel:[['lockig','Lange Locken','Long Curls'],['zoepfe','Zwei Zöpfe','Two Braids'],['schulterzopf','Schulterzopf','Shoulder Braid'],['fransig','Kurz und fransig','Short and Choppy'],['schleife','Mit Schleife','With a Bow']],
+  levin:[['scheitel','Seitenscheitel','Side Parting'],['locken','Locken','Curls'],['vorhang','Mittelscheitel','Middle Parting'],['kante','Kurze Seiten','Short Sides'],['knoten','Halber Knoten','Half Knot']]
 };
 for(const k in FRI_WAHL)for(const[,de,en]of FRI_WAHL[k])I18N_D[de]=en;
 for(const k in LK)if(FRI_WAHL[LK[k].pid])Object.defineProperty(LK[k],'fri',{enumerable:true,configurable:true,get(){return S&&S.fri&&S.fri[this.pid||k]||undefined}});

@@ -63,7 +63,8 @@ szNeu({
   bbsigrun:[['Sigrun','Hält das im Sturm? Gut. Dann ist es fertig.','Will it hold in a storm? Good. Then it’s done.']],
   bbserana:[['Serana','Perfekt. Auf meinen Steckbriefen sehe ich noch aus wie vorher.','Perfect. My wanted posters still show the old me.']],
   bbtarek:[['Tarek','So erkennt mich niemand. ...Ich mich auch nicht.','Nobody will know me like this. ...Neither do I.']],
-  bbhasel:[['Hasel','Die abgeschnittenen Haare nehme ich mit. Vögel bauen gern damit.','I’ll take the cut hair with me. Birds love to build with it.']]
+  bbhasel:[['Hasel','Die abgeschnittenen Haare nehme ich mit. Vögel bauen gern damit.','I’ll take the cut hair with me. Birds love to build with it.']],
+  bblevin:[['Levin','Hält auch bei offenem Feuer? Ich frage aus Erfahrung.','Will it hold up near an open flame? I ask from experience.']]
 });
 
 /* ---------- Gespräch und Auswahl ---------- */
