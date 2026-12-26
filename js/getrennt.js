@@ -64,7 +64,9 @@ function nkParty(t){
   if(m&&m.id==='kael'&&f&&f.nkWunde&&!f.endB&&!f.lichtWeg&&!f.endA)s.mhp=Math.max(1,Math.round(s.mhp*NK_WUNDE));return s}}
 
 /* ---------- Karten: dieselben Orte bei Nacht ---------- */
-MAPS.tt_klamm={name:'Dornenklamm · in derselben Nacht',bg:MAPS.klamm.bg,rows:MAPS.klamm.rows,exits:[]};
+MAPS.tt_klamm={name:'Dornenklamm · in derselben Nacht',bg:MAPS.klamm.bg,rows:[...MAPS.klamm.rows],exits:[]};
+// Der Baum bei (26,15) sperrt sonst das Ufer im Osten, an dem Kael hängt
+MAPS.tt_klamm.rows[15]=MAPS.tt_klamm.rows[15].replace(/^(.{26})T/,'$1.');
 MAPS.tt_hoehle={name:'Alte Höhle · in derselben Nacht',bg:MAPS.hoehle.bg,rows:MAPS.hoehle.rows,exits:[]};
 // Die Höhle sieht aus wie im Finale (js/finalhoehle.js)
 for(const L of[LS_KARTE,LS_NACH,LS_LEBEN])L.tt_hoehle=L.hoehle;

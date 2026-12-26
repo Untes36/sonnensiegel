@@ -95,6 +95,21 @@ const WAHL = { // Antworten je Sprache
   en: { a: v => [['Pull Kaela? out', v === 2 ? 0 : 1], ['Pull the man out', v === 1 ? 0 : 1]], c: v => [['What does Cassian say', v - 1]], l: v => [['What does Lyra decide', v - 1]], s: v => [['What does Brann say', v - 1]] }
 };
 
+// Wege: vom Standort aus alle Felder ablaufen, ohne zu springen
+const WEGE = `(()=>{const m=MAPS[S.map],es=ents(),occ=new Set(es.map(e=>e.x+','+e.y)),von={[S.x+','+S.y]:''},q=[[S.x,S.y]];
+  while(q.length){const[x,y]=q.shift();for(const[d,a,b]of[['ArrowRight',1,0],['ArrowLeft',-1,0],['ArrowDown',0,1],['ArrowUp',0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(k in von||X<0||Y<0||Y>=m.rows.length||X>=m.rows[0].length||SOLID.has(tileAt(m,X,Y))||occ.has(k))continue;von[k]=von[x+','+y]+' '+d;q.push([X,Y])}}
+  return{von,es:es.filter(e=>/^nk/.test(e.id)&&e.talk).map(e=>({id:e.id,x:e.x,y:e.y,n:[['ArrowRight',-1,0],['ArrowLeft',1,0],['ArrowDown',0,-1],['ArrowUp',0,1]].map(([d,a,b])=>[d,(e.x+a)+','+(e.y+b)]).filter(([,k])=>k in von)}))}})()`;
+const UNERREICHBAR = `${WEGE}.es.filter(e=>!e.n.length).map(e=>e.id)`;
+async function gehe(page, id) {
+  const w = await js(page, WEGE), e = w.es.find(e => e.id === id); if (!e || !e.n.length) return;
+  const n = e.n.sort((a, b) => w.von[a[1]].length - w.von[b[1]].length)[0], [zx, zy] = n[1].split(',').map(Number);
+  for (const t of [...w.von[n[1]].trim().split(' ').filter(Boolean), n[0]]) {
+    await page.keyboard.down(t); await sleep(40); await page.keyboard.up(t); await warteAuf(page, '!P.moving', 1500); await sleep(60);
+  }
+  const da = await js(page, '[S.x,S.y]'); log('Zu Fuß bei', id, da.join() === [zx, zy].join() ? 'ja' : 'nein ' + da);
+  await page.keyboard.press('Enter'); await sleep(200);
+}
+
 // ---------- Die Nacht durchspielen ----------
 const NACHT = [
   { name: 'nacht-luege-de', lang: 'de', wer: ['brann', 'cassian', 'levin', 'hasel'], a: 1, c: 2, l: 1, s: 1, soll: { nkA: 1, nkC: 2, nkF: 1, nkSag: 1, nkWunde: 1 }, bilder: 1 },
@@ -111,13 +126,13 @@ async function nacht(f) {
   if (f.verliert) await ev(page, "(()=>{const a=battle;battle=async function(l,o){if(S.nk&&o&&o.safe){(window.__v=window.__v||[]).push(S.nk);for(const m of S.party)m.hp=1;const st=stats;stats=function(m){const s=st(m);return S.nk&&S.party.includes(m)?{...s,atk:1,def:0,mag:1,spd:1}:s};try{return await a(l,o)}finally{stats=st}}return a(l,o)}})();0");
   const vorher = await js(page, "({wer:S.party.map(m=>m.id).join(),lv:S.party.map(m=>m.lv).join(),clk:S.clk})");
   await ev(page, 'run(onStep);0');
-  const teile = {}, gez = {};
+  const teile = {}, gez = {}, unerreichbar = [];
   const r = await bis(page, '!!S.flags.nkDone&&' + ruhig, 100000, async () => {
     const z = await js(page, "({t:S.nk||0,ruhe:" + ruhig + ",wer:S.party.map(m=>m.id+m.lv).join(),map:S.map,sl:S.seal,n:nightA(),pat:!!(S.ttF&&S.ttF.pat)})").catch(() => null);
     if (z && z.t && z.ruhe && !teile[z.t]) teile[z.t] = z;
-    // Der Testspieler sucht ohne Pfeil lange herum: ihn in die Nähe seiner Wahl stellen
-    if (z && z.ruhe && z.t === 1 && z.pat && !gez.nah && gez.nahAb) { gez.nah = 1; await ev(page, f.a === 2 ? 'placePlayer(27,15);S.dir=1;__R.visited={};0' : 'placePlayer(5,15);S.dir=3;0'); }
-    if (z && z.pat) gez.nahAb = 1;
+    if (z && z.ruhe && z.t && !(z.t + '' + z.pat in gez)) { gez[z.t + '' + z.pat] = 1; const zu = await js(page, UNERREICHBAR); if (zu.length) unerreichbar.push(z.t + ': ' + zu); }
+    // Ohne Pfeil sucht der Testspieler lange herum: hier geht er Schritt für Schritt über die Tasten zu seiner Wahl
+    if (z && z.ruhe && z.t === 1 && z.pat && !gez.nah) { gez.nah = 1; await gehe(page, f.a === 2 ? 'nkkael' : 'nkarndt'); }
     const k = z && z.ruhe && z.t ? z.t + (z.pat ? 'b' : '') : 0;
     if (f.bilder && k && !gez[k]) { gez[k] = 1; await sleep(500); await bild(page, f.name + '-teil' + k); }
   });
@@ -125,6 +140,7 @@ async function nacht(f) {
   await sleep(400); if (f.bilder) await bild(page, f.name + '-morgen');
   const e = await js(page, "({fl:Object.fromEntries(Object.entries(S.flags).filter(([k])=>/^nk/.test(k))),map:S.map,x:S.x,y:S.y,wer:S.party.map(m=>m.id).join(),tt:S.tt,nk:S.nk,sl:S.seal,mhp:stats(S.party[0]).mhp,hp:S.party[0].hp,voll:(()=>{const w=S.flags.nkWunde;S.flags.nkWunde=0;const v=stats(S.party[0]).mhp;S.flags.nkWunde=w;return v})(),tag:nightA(),vis:(S.vis||[]).filter(k=>/^tt_/.test(k)).length,v:window.__v||0,ziel:goalTgt()&&goalTgt().t})");
   const abw = [];
+  if (unerreichbar.length) abw.push('Nicht zu Fuß erreichbar: ' + unerreichbar.join('; '));
   if (r !== 'ok') abw.push('Nacht nicht beendet: ' + r + ' ' + JSON.stringify(await js(page, '__info()')));
   for (const k in f.soll) if ((e.fl[k] || 0) !== f.soll[k]) abw.push(`${k}: soll ${f.soll[k]}, ist ${e.fl[k]}`);
   if (Object.keys(teile).join() !== '1,2,3') abw.push('Teile: ' + JSON.stringify(teile));
