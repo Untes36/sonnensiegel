@@ -240,8 +240,8 @@ function uwWahl(){
   if(UW.S!==S||UW.map!==S.map||karte!==S.map){UW.S=S;UW.map=S.map;UW.ort=0}
   UW.ort++;const u=uwMerken();
   if(UW.r)return r;
-  u.n++;
-  if(OPT.uw!==0&&UW.ort>=UW_NACH_ORT&&!B&&!stack.length){const w=uwWahl();if(w)uwStart(w)}
+  if(!zbNah())u.n++;
+  if(OPT.uw!==0&&!zbNah()&&UW.ort>=UW_NACH_ORT&&!B&&!stack.length){const w=uwWahl();if(w)uwStart(w)}
   return r}}
 
 /* ---------- Sprechblase ---------- */

@@ -65,9 +65,9 @@ for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { w
 
   // Kapitel 2 und 3: neue Zelte, Trophäen, Nox' Platz
   await ev("(()=>{S.map='feld';placePlayer(5,6);S.chap=2;Object.assign(S.flags,{hirte:1,ch2:1,wk:1,hauke:1});S.memo=['brief','muschel'];S.party.push(mkMember('cassian',5));return 1})()"); texte.length = 0;
-  await lauf("await go('rastplatz',12,15)"); await durch(); const t2 = texte.join(' '); console.log('     ', t2.slice(0, 260));
+  await lauf("await go('rastplatz',12,15)"); await warte("UI.textContent.length>60"); await durch(); const t2 = texte.join(' '); console.log('     ', t2.slice(0, 260));
   soll(t2.includes('Cassian') && t2.includes(T('3 neue Trophäen', '3 new trophies')), lang + ': Meldung nennt Zelt und Trophäen'); await sleep(1700); await bild('stufe2');
-  await ev("(()=>{S.map='feld';placePlayer(5,6);S.chap=3;Object.assign(S.flags,{hexe:1,gunnar:1,bertold:1,koloss:1,stein:1,archivar:1,minenwyrm:1,huegelkoenig:1,ch3:1});S.memo=['brief','muschel','karte','laterne','kette','buch'];S.kills={aschwurm:1,rattenkoenig:1,arenawyrm:1,urdrache:1};S.lyraM=S.party.find(m=>m.id==='lyra');S.party=S.party.filter(m=>m.id!=='lyra');for(const i of['serana','ivette','sigrun','morla','hasel'])S.party.push(mkMember(i,12));return 1})()");
+  await ev("(()=>{S.map='feld';placePlayer(5,6);S.chap=3;Object.assign(S.flags,{hexe:1,gunnar:1,bertold:1,koloss:1,stein:1,archivar:1,minenwyrm:1,huegelkoenig:1,ch3:1});S.memo=['brief','muschel','karte','laterne','kette','buch'];S.kills={aschwurm:1,rattenkoenig:1,arenawyrm:1,urdrache:1};S.lyraM=S.party.find(m=>m.id==='lyra');S.party=S.party.filter(m=>m.id!=='lyra');for(const i of['serana','ivette','sigrun','morla','hasel','levin'])S.party.push(mkMember(i,12));return 1})()");
   await lauf("await go('rastplatz',12,15)"); await durch(); await ev("(()=>{placePlayer(12,7);S.dir=2;return 1})()"); await sleep(2500); await bild('stufe3');
   await ev("(()=>{placePlayer(12,4+0);placePlayer(14,5);S.dir=0;return 1})()"); await sleep(900); await bild('trophaeen-siegel');
   await ev("(()=>{S.clk=300;placePlayer(14,15);S.dir=1;return 1})()"); await sleep(2500); await bild('nacht'); await ev('S.clk=60;0');

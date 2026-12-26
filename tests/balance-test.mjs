@@ -106,7 +106,7 @@ waCut=leer;
 S=newState();S.flags.planTipp=1;S.flags.fb=1;
 // Ausrüstung, die man bis hierhin kaufen kann; kn: ein Kapitel hinterher
 window.__ruest=(m,ch)=>{const best=(s,f)=>{let b=null;for(const k in EQ){const q=EQ[k];if(q.s!==s||!q.p||!q.who.includes(m.id)||(q.ch||1)>ch||q.p>[0,130,270,430,620][ch])continue;if(!b||f(q)>f(EQ[b]))b=k}return b};
-  const mag=['lyra','ivette','morla','hasel'].includes(m.id),w=best('w',q=>mag?(q.mag||0):(q.atk||0)+(q.mag||0)*.3),a=best('a',q=>q.def+(mag?(q.mag||0):0)),h=best('h',q=>(q.def||0)+(mag?(q.mag||0)*1.5:0));
+  const mag=['lyra','ivette','morla','hasel','levin'].includes(m.id),w=best('w',q=>mag?(q.mag||0):(q.atk||0)+(q.mag||0)*.3),a=best('a',q=>q.def+(mag?(q.mag||0):0)),h=best('h',q=>(q.def||0)+(mag?(q.mag||0)*1.5:0));
   const alt={...DEF_EQ[m.id]},wert=k=>k&&EQ[k]?mag?(EQ[k].mag||0)+(EQ[k].def||0)*.5:(EQ[k].atk||0)+(EQ[k].def||0):-1;
   m.eq={...alt};for(const[s,k]of[['w',w],['a',a],['h',h]])if(wert(k)>wert(alt[s]))m.eq[s]=k};
 /* ---------- Kluge Spielweise ---------- */

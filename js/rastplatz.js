@@ -111,7 +111,9 @@ const LG_ZELT={
  hasel:{x:21,y:5,form:'laub',F:['#5a7a1c','#94b434','#d2e272'],S:['#c84a7a','#f08aa8','#ffd0dc'],
   da:['Hasels Zelt. Sie hat es nicht gebaut, sie hat es gebeten zu wachsen.','Hazel’s tent. She didn’t build it. She asked it to grow.'],leer:['Hasels Zelt. Die Blüten sind zugegangen.','Hazel’s tent. The blossoms have closed.']},
  tarek:{x:8,y:14,form:'spitz',F:['#3c3c48','#5e5e6e','#8c8c9e'],S:['#6a5a3a','#9a8450','#c8b078'],
-  da:['Tareks Zelt. Jeder Flicken ist aus einem anderen Stoff. Er sagt, so vergisst er keinen Ort.','Tarek’s tent. Every patch is a different cloth. He says that way he never forgets a place.'],leer:['Tareks Zelt. Er hat gelernt, nichts zurückzulassen. Nur ein Apfelkern liegt da.','Tarek’s tent. He’s learned to leave nothing behind. There’s only an apple seed.']}
+  da:['Tareks Zelt. Jeder Flicken ist aus einem anderen Stoff. Er sagt, so vergisst er keinen Ort.','Tarek’s tent. Every patch is a different cloth. He says that way he never forgets a place.'],leer:['Tareks Zelt. Er hat gelernt, nichts zurückzulassen. Nur ein Apfelkern liegt da.','Tarek’s tent. He’s learned to leave nothing behind. There’s only an apple seed.']},
+ levin:{x:17,y:9,p:[16,9],form:'spitz',F:['#20224a','#343a72','#565e9c'],S:['#a04a24','#e07a3a','#ffb878'],
+  da:['Levins Zelt. Kein Nagel, kein Hering aus Eisen, alles nur geknotet. Über dem Eingang schweben sechs kleine Lichter.','Levin’s tent. Not one nail, not one iron peg, only knots. Six small lights float above the entrance.'],leer:['Levins Zelt. Die sechs Lichter schweben noch über dem Eingang. Sie warten.','Levin’s tent. The six lights are still floating above the entrance. They’re waiting.']}
 };
 for(const id in LG_ZELT)for(const k of['da','leer'])if(LG_ZELT[id][k])I18N_D[LG_ZELT[id][k][0]]=LG_ZELT[id][k][1];
 const LG_FOLGE=Object.keys(LG_ZELT);
@@ -154,6 +156,7 @@ osDing('lgzelt',[5,34,43,50],(R,v,Z)=>{const id=LG_FOLGE[v]||'kael',k=v>=20?LG_B
   if(id==='ivette'){R(-4,7,8,7,'#e8e0d0');R(-4,7,8,1,'#ffffff');R(-1,8,2,5,'#c8343a');R(-3,9,6,2,'#c8343a')}
   if(id==='sigrun'){for(const s of[-1,1]){Z.linie(16+s*2,-3,16+s*8,-9,1,'#f0e8d0');Z.linie(16+s*5,-6,16+s*5,-11,1,'#f0e8d0');Z.linie(16+s*8,-9,16+s*9,-13,1,'#f0e8d0')}}
   if(id==='morla')for(const[x,y]of[[7,-13],[12,-19],[23,-15]]){R(x+1,y,2,4,'#f0e4cc');R(x-1,y-3,6,3,'#8a4a9a');R(x,y-3,2,1,'#e0b0f0');R(x+3,y-2,1,1,'#f0e4cc')}
+  if(id==='levin')['#ff7a3a','#7ad8ff','#ffe45a','#9ae06a','#d8b48a','#c89aff'].forEach((c,i)=>{const x=3+i*5,y=-9-Math.round(Math.sin((i+.5)/6*Math.PI)*8)*2;R(x-1,y,4,2,LG_K);R(x,y-1,2,4,LG_K);R(x,y,2,2,c);R(x,y,1,1,'#ffffff')});
   if(id==='tarek'){for(const[x,y,c]of[[9,1,'#8a4a3a'],[21,4,'#4a6a8a'],[12,-10,'#7a8a4a'],[19,-5,'#b09a5a']]){R(x,y,4,4,c);R(x-1,y,1,1,'#e8e0d0');R(x+4,y+2,1,1,'#e8e0d0')}}
  },{fuss:[16,14,18]});
 osDing('lgsitz',[2,2,36,20],(R,v,Z)=>{R(0,5,28,8,'#6e4a2e');R(0,5,28,3,'#a87c50');R(0,5,28,1,'#cda274');R(0,11,28,2,'#46301e');Z.kugel(28,9,3,4,['#a87c50','#cda274','#e6c498']);R(28,8,1,2,'#8a5e38');if(v){R(5,2,9,6,'#8a3a3a');R(5,2,9,1,'#c86a5a');R(6,8,7,2,'#6a2a2c')}},{fuss:[15,13,16]});
@@ -219,11 +222,14 @@ const LG_REDE={
   o:[['Morla','Jetzt, wo du siehst: Findest du mein Zelt immer noch hässlich? Ja? Gut. Dann sind deine Augen in Ordnung.','Now that you can see: do you still think my tent is ugly? Yes? Good. Then there’s nothing wrong with your eyes.']]},
  hasel:{s:[['Hasel','Der Boden hier mag uns. Er hat mir heute Nacht Klee unter den Rücken geschoben.','The ground likes us here. Last night it pushed clover under my back.'],['Hasel','Ich habe den Bäumen gesagt, sie sollen aufpassen. Die Birke da hinten schläft aber immer ein.','I told the trees to keep watch. But that birch at the back always nods off.']],
   o:[['Hasel','Neben eurem Gestell wächst nichts mehr. Ich habe es dreimal versucht. Vielleicht wartet der Boden auf etwas.','Nothing grows next to that rack of yours. I’ve tried three times. Maybe the ground is waiting for something.']]},
- tarek:{s:[],o:[['Tarek','Jahrelang habe ich jede Nacht woanders geschlafen. Und jetzt habe ich ein Zelt mit Nachbarn.','For years I slept somewhere different every night. And now I have a tent with neighbors.'],['Tarek','Ich habe einen Apfelkern eingepflanzt. Hinter dem Zelt. Schau nicht so, das dauert zehn Jahre.','I planted an apple seed. Behind the tent. Don’t look at me like that, it’ll take ten years.']]}
+ tarek:{s:[],o:[['Tarek','Jahrelang habe ich jede Nacht woanders geschlafen. Und jetzt habe ich ein Zelt mit Nachbarn.','For years I slept somewhere different every night. And now I have a tent with neighbors.'],['Tarek','Ich habe einen Apfelkern eingepflanzt. Hinter dem Zelt. Schau nicht so, das dauert zehn Jahre.','I planted an apple seed. Behind the tent. Don’t look at me like that, it’ll take ten years.']]},
+ // Mit Siegel deutet Levin nur an; offen spricht er erst nach lvWahr (js/levinstory.js)
+ levin:{s:[['Levin','Mein Zelt hält ohne einen einzigen Nagel. Meistens. Bei Wind schlafe ich angezogen.','My tent holds without a single nail. Mostly. When it’s windy, I sleep in my clothes.'],['Levin','Brann hat mich gefragt, ob ich seine Axt schleife. Ich habe ihm eine aus Eis gemacht. Bis zum Frühstück war sie weg, und keiner hat sich wehgetan.','Brann asked me to sharpen his axe. I made him one out of ice. It was gone by breakfast, and nobody got hurt.'],['Levin','An deinem Gestell klingelt etwas, Kael. Ich sage lieber nicht, was ich dort sehe. Du würdest es ja doch einen Trick nennen.','Something on your rack is ringing, Kael. I’d rather not say what I see there. You’d only call it a trick.',()=>lgS().tro.hirte]],
+  o:[['Levin','Abends zähle ich noch immer meine Klingen. Aber hier redet ihr alle durcheinander, und ich komme nie bis zweihundert.','I still count my blades in the evening. But you all talk at once around here, and I never make it to two hundred.'],['Levin','Ich habe Menschen gesehen und geschwiegen. An diesem Feuer kann ich es laut sagen, und es rückt trotzdem keiner weg.','I saw people, and I kept quiet. At this fire I can say it out loud, and still nobody moves away.',()=>S.flags.lvWahr]]}
 };
 for(const id in LG_REDE)for(const l of[...LG_REDE[id].s,...LG_REDE[id].o])I18N_D[l[1]]=l[2];
 async function lgReden(id){
-  const L=lgS(),k=id+(S.seal?'s':'o'),l=LG_REDE[id][S.seal?'s':'o'];if(!l.length)return;
+  const L=lgS(),k=id+(S.seal?'s':'o'),l=LG_REDE[id][S.seal?'s':'o'].filter(z=>!z[3]||z[3]());if(!l.length)return;
   // Lyras Satz über das Gestell braucht Jorins Stab
   let n=L.g[k]||0;if(id==='lyra'&&S.seal&&n===1&&!L.tro.hirte)n=2;
   const z=l[Math.min(n,l.length-1)];if((L.g[k]||0)<l.length&&!(id==='lyra'&&S.seal&&n===2&&!L.tro.hirte))L.g[k]=n+1;await say(z[0],z[1])}
@@ -325,7 +331,7 @@ function lgEnts(){
   LG_KRAM.forEach(([p,x,y,st,b,v,t],i)=>{if(L.st>=st)e('lgk'+i,p,x,y,b,1,()=>Nar(t[0]),{v})});
   LG_FOLGE.forEach((id,v)=>{const z=LG_ZELT[id];if(id==='kael')return e('lgz_kael','lgzelt',z.x,z.y,2,2,()=>lgSpiel(S.seal?'zeltS':'zeltO'),{v:20+lgBund()});
     if(!L.da[id])return;const da=has(id);e('lgz_'+id,'lgzelt',z.x,z.y,2,2,()=>Nar((da?z.da:z.leer)[0]),{v});
-    if(da)a.push({id:'lgp_'+id,x:z.x+(z.x<12?2:-1),y:z.y+1,lk:lookOf(S.party.find(m=>m.id===id)),talk:()=>lgReden(id)})});
+    if(da)a.push({id:'lgp_'+id,x:z.p?z.p[0]:z.x+(z.x<12?2:-1),y:z.p?z.p[1]:z.y+1,lk:lookOf(S.party.find(m=>m.id===id)),talk:()=>lgReden(id)})});
   const s=lgTro(LG_SCHATTEN),b=lgTro(LG_BEUTE),key=l=>l.map(t=>t.id).join()+o;
   if(L.ab&&s.length)e('lgtuch','lgtuch',8,3,3,1,lgGestell,{liste:s,wer:key(s)});else e('lgtro1','lggestell',8,3,3,1,lgGestell,{liste:s,an:o,wer:key(s)});
   e('lgtro2','lggestell',15,3,3,1,lgBeute,{liste:b,an:0,wer:key(b)});

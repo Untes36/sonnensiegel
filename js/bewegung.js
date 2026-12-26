@@ -20,7 +20,7 @@ const BW_STAND=[[14,24,15,27,15,0],[9,24,7,27,5,0]];
 // Waffen am langen Stiel stehen senkrecht, Klingen schräg nach vorn
 const BW_STIEL=['stab','gabel','speer','krumm','stock'];
 // Gemüt: Brann und schwere Rüstungen atmen langsam und tief, Serana ist unruhig
-const BW_GEMUET={brann:[1960,1.15],cassian:[1760,.95],serana:[1400,.9],hasel:[1480,1.1],ivette:[1820,.9]};
+const BW_GEMUET={brann:[1960,1.15],cassian:[1760,.95],serana:[1400,.9],hasel:[1480,1.1],levin:[1720,.85],ivette:[1820,.9]};
 function bwBein(c,A,p){const x=c+A*Math.cos(p),l=Math.max(0,Math.sin(p))*4.4;return[c<9?9.6:13,24,(x+c)/2+1.6-l*.9,27,x,l]}
 // t: Zeit in dieser Haltung, u: laufende Uhr. h Hand, a Winkel der Waffe, dx/dy Oberkörper, lg Beine, z Fahrtwind, w Wehen, ph Welle im Umhang,
 // o Schweif und Flügel (1 gehoben, -1 gesenkt)
