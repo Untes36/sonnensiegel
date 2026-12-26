@@ -57,8 +57,8 @@ async function teil(t, n) {
   for (let i = t; i < L.length; i += n) {
     const [a, h, j, titel] = L[i]; da++;
     if (a === 'b') { await p.ev(vorbereiten(['kael', 'lyra', 'brann', 'morla'], [h], 99999)); gut += await ablauf(p, `Boss ${h} ${titel}`, boss(h, j), { nah: 1.1 }); }
-    else { const bd = { weltenbaum: 'kreis', ewigenacht: 'daemmerung' }[h], id = bd || h === 'halbwolf' || h === 'vampir' ? 'kael' : h;
-      await p.ev(vorbereiten([...new Set(['kael', id, 'lyra', 'brann'])], ['golem', 'skelett', 'ratte'], 99999)); await p.ev(`{const u=B.pa.find(m=>m.id==='${id}');${h === 'halbwolf' ? 'u.wolfG=1;' : ''}${h === 'vampir' ? 'u.vampG=1;' : ''}${bd ? `S.flags.bund='${bd}';` : 'delete S.flags.bund;'}window.__u=u}0`);
+    else { const bd = { weltenbaum: 'kreis', ewigenacht: 'daemmerung' }[h], id = bd || h === 'halbwolf' || h === 'vampir' ? 'kael' : h === 'noxwolf' ? 'wolf' : h;
+      await p.ev(vorbereiten([...new Set(['kael', id, 'lyra', 'brann'])], ['golem', 'skelett', 'ratte'], 99999)); await p.ev(`{const u=B.pa.find(m=>m.id==='${id}');${h === 'halbwolf' ? 'u.wolfG=1;' : ''}${h === 'noxwolf' ? 'u.wolfG=1;u.wolfVor={atk:u.st.atk,spd:u.st.spd,def:u.st.def};' : ''}${h === 'vampir' ? 'u.vampG=1;' : ''}${bd ? `S.flags.bund='${bd}';` : 'delete S.flags.bund;'}window.__u=u}0`);
       gut += await ablauf(p, `Ultimate ${h}`, 'await doLB(__u)', { nah: 1.8 }); }
   }
   soll(gut === da, `${p.name}: Kamera fährt bei ${gut} von ${da} Ultimates und Bossangriffen heran und kehrt zurück`); await p.ctx.close();
