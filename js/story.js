@@ -431,7 +431,7 @@ async function smithMenu(wer='Schmiedin'){
       if(r===sl.length){await info(matHTML());continue}
       if(r<0||r>sl.length)break;
       const k=sl[r],id=m.eq[k],u=upOf(id);
-      if(u>=upMax(m,id)){await info(`<h3>${esc(eqN(id,m))}</h3><p>${geRang('esse')>=4&&u===upBasis(k)?`${esc(m.n)} trägt schon ein Meisterstück. Mehr gibt der Ofen nicht her.`:u===upBasis(k)&&u>3?'Weiter kommt nur die Essegilde, ab dem Rang Altgeselle.':'Besser geht es nicht mehr.'}</p>`);continue}
+      if(u>=upMax(m,id)){await info(`<h3>${esc(eqN(id,m))}</h3><p>${VW[id]?'Kein Schmied fasst diese Waffe an. Sie wird von allein stärker, mit jedem Kapitel.':geRang('esse')>=4&&u===upBasis(k)?`${esc(m.n)} trägt schon ein Meisterstück. Mehr gibt der Ofen nicht her.`:u===upBasis(k)&&u>3?'Weiter kommt nur die Essegilde, ab dem Rang Altgeselle.':'Besser geht es nicht mehr.'}</p>`);continue}
       const gold=upGold(k,u),wege=upWege(k,u);let weg;
       if(k==='w'){
         weg=wege[0];const ok=S.gold>=gold&&matDa(weg);
@@ -2244,7 +2244,7 @@ async function equipMember(m){
     let pl=null,pex='neutral',leb=null;
     const shut=()=>d.remove();
     const show=trial=>{const tm={...m,zeigH:!!trial.h,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
-      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';if(leb){leb.wer({o:pl});leb.zeige(pex)}else if(!(leb=lebendig(pc,{o:pl},{ex:pex})))drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)};
+      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';if(leb){leb.wer({o:pl});leb.zeige(pex)}else if(!(leb=lebendig(pc,{o:pl},{ex:pex})))drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)+vwZeile(tm)};
     show({});
     const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k],m)})).concat(m.eq.h?[{l:'Kopfschutz anzeigen',r:S.helmAus&&S.helmAus[m.id]?'Aus':'An'}]:[],[{l:'Fertig'}]),{host:d,start:pos});
     if(r<0||r===slots.length+(m.eq.h?1:0)){shut();return}
@@ -2261,7 +2261,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p>${vwZeile(m)}</div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){
