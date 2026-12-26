@@ -496,7 +496,7 @@ async function auRuf(){
   await auBeginn('o',1);
 }
 {const alt=onStep;onStep=async function(){
-  if(auFrei()&&mode==='walk'&&OUTDOOR.has(S.map)&&!S.flags.auWarte&&auFaellig()==='o'&&!MAPS[S.map].exits.some(e=>e.x===S.x&&e.y===S.y))return auRuf();
+  if(auFrei()&&mode==='walk'&&OUTDOOR.has(S.map)&&S.map!=='rastplatz'&&!S.flags.auWarte&&auFaellig()==='o'&&!MAPS[S.map].exits.some(e=>e.x===S.x&&e.y===S.y))return auRuf();
   return alt();
 }}
 {const alt=klammDeny;klammDeny=async function(){

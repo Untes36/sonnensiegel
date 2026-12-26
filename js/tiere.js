@@ -92,7 +92,7 @@ function tiReagiert(a,pd){
   if(a.tun==='kraul')return;
   if(a.zahm)return;// tut so, als würde er Kael nicht bemerken
   if(a.z==='hund'){
-    if(tiFurcht()){if(pd<52){if(a.tun!=='duck'||now>a.neu){a.neu=now+600;const z=tiFluchtDuck(a);tiTu(a,'duck',1500,z);tiRuf(a,'knurr',7000)}}else if(pd<92&&a.tun!=='duck')tiTu(a,'duck',1400);return}
+    if(tiFurcht()&&!a.treu){if(pd<52){if(a.tun!=='duck'||now>a.neu){a.neu=now+600;const z=tiFluchtDuck(a);tiTu(a,'duck',1500,z);tiRuf(a,'knurr',7000)}}else if(pd<92&&a.tun!=='duck')tiTu(a,'duck',1400);return}
     if(a.tun!=='freund'&&pd<72&&now>a.pause){tiTu(a,'freund',rnd(15000,24000));a.gruss=0;tiRuf(a,'wuff')}return}
   if(a.z==='katze'){
     if(a.scheu){if(pd<(lauf?38:17)){if(tiFlieh(a,96,1500))return}if(still>3200&&pd<92&&pd>34&&a.tun!=='naeher')tiTu(a,'naeher',5000);return}
@@ -224,6 +224,6 @@ function tiFunken(){
   if(a.z==='huhn'){tiStimme('gack');await say(a.name||'Huhn','*Gack.*');tiScheuch(a);return}
   if(a.z==='ziege'){tiTu(a,'kraul',1500);tiStimme('maeh');a.pause=now+12000;return siedlerReden(TI_BERTHA)}
   if(a.z==='reh'){tiFlieh(a,170,2600);return}
-  if(a.z==='hund'&&tiFurcht()){tiStimme('knurr');tiTu(a,'duck',1600,tiFluchtDuck(a));return}
+  if(a.z==='hund'&&tiFurcht()&&!a.treu){tiStimme('knurr');tiTu(a,'duck',1600,tiFluchtDuck(a));return}
   if(a.scheu&&a.zutraun==null){a.zutraun=1;tiStimme('miau');tiFlieh(a,80,1200);return}
   tiStimme(a.z==='hund'?'wuff':'schnurr');tiHerz(a);tiTu(a,'kraul',2000);if(a.z==='katze')a.pause=now+9000}}
