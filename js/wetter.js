@@ -82,8 +82,8 @@ function weSpritzer(x,y,k,nass,a){
 /* ---------- Pfützen ---------- */
 let wePf=null;
 function wePfuetzenBilder(){
-  if(wePf)return wePf;return wePf=[0,1,2,3].map(n=>{const b=18+n*4,h=8+n*1.5|0,[c,t]=weLein(b,h),D=t.createImageData(b,h),da=(x,y)=>{const u=(x-b/2+.5)/(b/2-1),v=(y-h/2+.5)/(h/2-.6);return u*u+v*v<.62+lsRausch(x+n*40,y*2,6,1311)*.5};
-    for(let y=0;y<h;y++)for(let x=0;x<b;x++){if(!da(x,y))continue;const i=(y*b+x)*4,rand=!da(x,y-1),k=y/h,q=rand?[34,38,58,150]:!da(x,y+1)?[196,214,236,150]:[96+k*50|0,122+k*46|0,158+k*34|0,176];for(let j=0;j<4;j++)D.data[i+j]=q[j]}
+  if(wePf)return wePf;return wePf=[0,1,2,3].map(n=>{const b=20+n*4,h=10+n*1.5|0,[c,t]=weLein(b,h),D=t.createImageData(b,h),da=(x,y)=>{const u=(x-b/2+.5)/(b/2-1),v=(y-h/2+.5)/(h/2-.6);return u*u+v*v<.62+lsRausch(x+n*40,y*2,6,1311)*.5};
+    for(let y=0;y<h;y++)for(let x=0;x<b;x++){if(!da(x,y))continue;const i=(y*b+x)*4,rand=!da(x,y-1),k=y/h,q=rand?[34,38,58,150]:!da(x,y+1)?[196,214,236,150]:[84+k*50|0,124+k*50|0,176+k*40|0,184];for(let j=0;j<4;j++)D.data[i+j]=q[j]}
     // heller Himmelsstreifen
     t.putImageData(D,0,0);t.fillStyle='rgba(226,238,252,.6)';t.fillRect(b*.3|0,h*.45|0,b*.25|0,1);t.fillRect(b*.55|0,(h*.45|0)+2,b*.14|0,1);return c})}
 const WE_PFUETZE={',':.17,f:.13,'.':.05,F:0,s:.05,q:.16,a:.08,x:.08};
@@ -91,7 +91,7 @@ function wePfuetzen(L,key){
   if(L.pfuetzen)return L.pfuetzen;const R=MAPS[key].rows,a=L.pfuetzen=[];
   for(let y=1;y<R.length-1;y++)for(let x=1;x<R[0].length-1;x++){const c=WE_PFUETZE[R[y][x]];if(!c||lsRnd(x,y,1312)>c)continue;
     // nur, wo ringsum begehbarer Boden liegt
-    if(!(R[y][x-1]in WE_PFUETZE)||!(R[y][x+1]in WE_PFUETZE))continue;a.push([x*16+8+(lsRnd(x,y,1313)-.5)*6|0,y*16+9+(lsRnd(x,y,1314)-.5)*5|0,lsRnd(x,y,1315)*4|0])}
+    if(!(R[y][x-1]in WE_PFUETZE)||!(R[y][x+1]in WE_PFUETZE))continue;a.push([x*16+8+(lsRnd(x,y,1313)-.5)*6|0,y*16+13+(lsRnd(x,y,1314)-.5)*4|0,lsRnd(x,y,1315)*4|0])}
   return a}
 
 // Schnee bleibt liegen, wo der Boden noch keinen hat (Klosterhof)
@@ -110,7 +110,7 @@ function wetterBoden(ox,oy){
   wetterTick();if(WE.decke>.02)weSchneeflecken(ox,oy);if(WE.nass<.02&&WE.regen<.02)return;const L=landBild(S.map),R=MAPS[S.map].rows,al=1-nightA()*.5;
   g.fillStyle=`rgba(16,24,48,${.17*WE.nass})`;g.fillRect(-ox,-oy,L.w,L.h);
   const B4=wePfuetzenBilder(),k=Math.min(1,WE.nass*1.1);
-  for(const[x,y,n]of wePfuetzen(L,S.map)){const c=B4[n],X=x-ox-(c.width>>1),Y=y-oy-(c.height>>1);if(X<-30||Y<-14||X>W||Y>H)continue;g.globalAlpha=k;g.drawImage(c,X,Y);
+  for(const[i,[x,y,n]]of wePfuetzen(L,S.map).entries()){const c=B4[n],X=x-ox-(c.width>>1),Y=y-oy-(c.height>>1);if(X<-30||Y<-14||X>W||Y>H)continue;wsPfuetze(L,i,ox,oy,k);
     if(WE.regen>.1){const t=((now+x*37+y*91)%760)/760;weSpritzer(x-ox+((x*7)%9-4),y-oy+((y*5)%3-1),t,1,.75*WE.regen)}}
   // Tropfen schlagen überall auf, sie bleiben beim Laufen an ihrem Platz
   const n=Math.round(46*WE.regen*WX.cap*W/320);

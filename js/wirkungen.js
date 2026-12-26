@@ -69,7 +69,7 @@ function wkZeichnen(){
   // Leiste nachziehen, sobald sich eine Wirkung ändert
   const alle=[...B.pa,...B.en],sig=alle.map(u=>wkListe(u).map(w=>w.k+w.r).join()).join('|');
   if(sig!==wkAlt){wkAlt=sig;updPanel()}
-  if(B.lbk||B.win)return;
+  if(B.lbk||B.win||kaNah())return;
   for(const e of B.en){const l=wkListe(e);if(!l.length||e.ox||e.oy)continue;
     const je=Math.min(4,l.length),b=je*(WK_G+4.5),z=Math.ceil(l.length/je);
     wkReihe(l,Math.max(2,Math.min(W-b-2,e.x+e.s*12-b/2)),Math.min(172-z*(WK_G+1.5),eF(e)[1]+(e.plan?12:3)),je)}

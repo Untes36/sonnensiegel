@@ -64,14 +64,17 @@ function drawWalk(){
   const m=MAPS[S.map],mw=m.rows[0].length,mh=m.rows.length;
   const[cxp,cyp]=kamera(mw*T,mh*T);
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
+  tzTick();
   landZeichnen(ox,oy);
   wetterBoden(ox,oy);
+  wsBoden(ox,oy);
   ortTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
   list.push(...tiereListe(list));
   list.push({id:'_p',player:1,py:P.py});
   list.sort((a,b)=>a.py-b.py);
+  tzLaternen(list);
   if(lichtAn())liAnfang(list,ox,oy);
   naturAnfang(landBild(S.map),ox,oy,list);
   for(const e of list){
@@ -135,12 +138,14 @@ function drawWalk(){
     const al=e.alpha==null?1:e.alpha;
     if(al>.5)gshadow(sx,sy);
     if(e.shadow&&!lk.mon){if(sh)mapWisp(e.x*T+(e.wx||0),e.y*T-8+(e.wy||0));else fig(lk,sx+(Math.random()<.5?-2:2),sy-8,1,{shadow:true,alpha:.35,noAura:1,side,back,flip:side&&rechts})}
+    if(!sh&&tiFigur(e,lk,sx,sy,{lf,side,back,rechts,al}))continue;// Hunde und Wölfe, die als Figuren dastehen
     if(lk.mon){const mk={...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'};
       // Ungeheuer laufen mit den fließenden Bildern aus dem Kampf
       figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
     figLicht({...lk,fr:0,...(lf?{lf}:{}),eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8,1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   naturEnde();
+  wsVorn(ox,oy);
   ortsLeben(ox,oy);
   // Schilder über Händlern, Schmiede, Gasthaus usw.
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
@@ -154,7 +159,7 @@ function drawWalk(){
   }
   drawNight(ox,oy);
   ortsDunkel(ox,oy);
-  lichtDrueber(ox,oy);
+  lichtDrueber(ox,oy);tzEinfach();
   wetterLeuchten();
   drawGoal(ox,oy);
 }
@@ -194,13 +199,14 @@ function drawPen(){
 }
 function effZeichnen(h){B.eff=B.eff.filter(f=>{if(!f.h!==!h)return true;const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true})}
 function drawBattle(){
+  const nah=kaVor();
   wetterTick();const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
   // Beim Schattenhirten steht ein Stall davor: Die Fensterlichter kommen dann zuerst
   const stall=B.en.some(e=>e.id==='hirte');if(stall){drawBGLicht(ort);drawPen()}
   B.dimV=(B.dimV||0)+((B.dimT||0)-(B.dimV||0))*.12;
   if(B.dimV>.01){g.fillStyle=`rgba(6,3,20,${B.dimV*.55})`;g.fillRect(0,0,W,H)}
   if(S.map==='hoehle'&&S.seal){g.fillStyle='rgba(255,58,92,.08)';g.fillRect(0,0,W,H)}
-  if(B.night){g.fillStyle='rgba(12,16,56,.38)';g.fillRect(0,0,W,H)}
+  if(B.night){g.fillStyle=`rgba(12,16,56,${tzKampf().an?.2+.18*B.tz.n:.38})`;g.fillRect(0,0,W,H)}
   if(!stall)drawBGLicht(ort);
   wetterHinten(ort);
   g.save();
@@ -211,6 +217,7 @@ function drawBattle(){
   const ens=B.en.slice().sort((a,b)=>a.y-b.y);
   for(const e of ens){
     let a=1,sink=0;
+    if(e.dying!==undefined&&now>e.dying&&zfMalen(e))continue;// js/zerfall.js
     if(e.dying!==undefined&&now>e.dying){const k=(now-e.dying)/(trueF(e.d)||!S.seal?1100:700);if(k>=1)continue;a=trueF(e.d)||!S.seal?Math.min(1,2-2*k):1-k;sink=trueF(e.d)||!S.seal?0:k*e.s*3}
     if(e.boa){if(!boaVor(e))continue;if(e.boa.a!=null)a*=e.boa.a}// Boss-Auftritt: js/bossauftritt.js
     const human=trueF(e.d)||!S.seal||unveil()||flick('b'+e.x+e.y);
@@ -270,9 +277,10 @@ function drawBattle(){
   g.globalAlpha=1;
   g.restore();
   if(B.flashAll>now){g.fillStyle='rgba(255,245,200,.35)';g.fillRect(0,0,W,H)}
+  if(nah)g.restore();
   drawBossBars();
   wkZeichnen();
-  zahlenZeichnen();
+  kaZahl(zahlenZeichnen);
 }
 // Titelbild: Morgengrauen über den Grenzlanden. Das Siegel geht wie eine Sonne auf,
 // Kaela steht links auf dem Felsen, rechts warten die "Schatten". Manchmal flackert das

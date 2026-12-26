@@ -2149,8 +2149,8 @@ async function mainMenu(){
 // Monsterbuch: gefüllt in js/monsterbuch.js
 let besMenu=async()=>{};
 async function optMenu(){
-  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],licht:PC.an?['Einfach','Schön','Sehr schön']:['Einfach','Schön'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],uw:['Aus','An'],guide:['Aus','An'],kh:['Aus','An'],fsm:['Ganze Pixel','Fenster füllen'],tast:['Aus','An']};
-  const keys=['lang','voice','uw','guide','kh','mus','sfx','amb','txt','fast','vib','wx','licht'],names=['Sprache / Language','Stimmen','Gespräche unterwegs','Zielhilfe','Kampfhinweise','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Licht'];
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],kam:['Aus','An'],licht:PC.an?['Einfach','Schön','Sehr schön']:['Einfach','Schön'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],uw:['Aus','An'],guide:['Aus','An'],kh:['Aus','An'],fsm:['Ganze Pixel','Fenster füllen'],tast:['Aus','An']};
+  const keys=['lang','voice','uw','guide','kh','mus','sfx','amb','txt','fast','vib','wx','kam','licht'],names=['Sprache / Language','Stimmen','Gespräche unterwegs','Zielhilfe','Kampfhinweise','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Kamerafahrten','Licht'];
   if(PC.an){keys.push('fsm','tast');names.push('Bildgröße','Tastenhinweise')}
   if(S&&mode!=='title'){keys.push('diff');names.push('Schwierigkeit');L.diff=DIFF}
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):Math.min(OPT[k],L[k].length-1);
@@ -2235,10 +2235,10 @@ async function equipMember(m){
   while(true){
     const d=el('panel eqp','<div class="eqg"><canvas class="eqpor" width="64" height="60"></canvas><canvas class="eqfig" width="150" height="166"></canvas><div><h3></h3><div class="est"></div></div></div>');
     const cvs=d.querySelector('.eqfig'),pc=d.querySelector('.eqpor'),est=d.querySelector('.est');d.querySelector('h3').textContent=m.n+' · Stufe '+m.lv;
-    let pl=null,pex='neutral',bk=0;const bl=setInterval(()=>{bk++;if(pl&&(bk%26===0||bk%26===1))drawPort(pc,pl,pex,0,bk%26===0);},120);
-    const shut=()=>{clearInterval(bl);d.remove()};
+    let pl=null,pex='neutral',leb=null;
+    const shut=()=>d.remove();
     const show=trial=>{const tm={...m,zeigH:!!trial.h,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
-      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)};
+      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';if(leb){leb.wer({o:pl});leb.zeige(pex)}else if(!(leb=lebendig(pc,{o:pl},{ex:pex})))drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)};
     show({});
     const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k],m)})).concat(m.eq.h?[{l:'Kopfschutz anzeigen',r:S.helmAus&&S.helmAus[m.id]?'Aus':'An'}]:[],[{l:'Fertig'}]),{host:d,start:pos});
     if(r<0||r===slots.length+(m.eq.h?1:0)){shut();return}

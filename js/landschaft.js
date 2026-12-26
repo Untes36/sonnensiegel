@@ -75,13 +75,7 @@ const LS_LEBEN={};// (ox, oy), in jedem Bild
 /* ---------- Bewegtes Wasser ---------- */
 const LS_WASSER={teich:['#2c5fb0','#2857a4','#3a70c4','#7fb0f0'],see:['#1e4a8a','#1b4480','#2c60a6','#86b2ea'],moor:['#24453f','#1f3c38','#30574c','#7f9e78'],glut:['#0f4a52','#0c3f48','#1a6a6c','#8af0e0'],quell:['#16506e','#124460','#23769a','#9af0ff']};
 const lsWellen={};
-function lsWelle(art){ // vier Bilder von 32 × 32 Pixeln, nahtlos
-  if(lsWellen[art])return lsWellen[art];const[a,b,c,d]=LS_WASSER[art];
-  return lsWellen[art]=[0,1,2,3].map(f=>{const k=document.createElement('canvas');k.width=k.height=32;const t=k.getContext('2d');
-    t.fillStyle=a;t.fillRect(0,0,32,32);const R=(x,y,w,q)=>{t.fillStyle=q;for(const o of[0,-32])t.fillRect((x&31)+o,y&31,w,1)};
-    for(let y=0;y<32;y++)for(let x=0;x<32;x+=2)if(Math.sin((x+y*2)*Math.PI/16+f*Math.PI/2)+Math.sin((y-x)*Math.PI/8)>1.1)R(x,y,2,b);
-    for(let i=0;i<11;i++){const x=lsRnd(i,1,7)*32+Math.round(Math.sin((f+i)*Math.PI/2)*2)|0,y=i*3+(lsRnd(i,2,7)*2|0),w=3+(lsRnd(i,3,7)*5|0);R(x,y,w,c);if((i+f)%4===0)R(x+1,y,Math.max(1,w-3),d)}
-    return k})}
+let lsWelle;// malt die bewegten Bilder, steht in wasser.js
 
 /* ---------- Eine Karte malen ---------- */
 const lsObj={};
@@ -210,6 +204,7 @@ function lsMalen(key,rows,rand){
   const natur=naturPflanzen(key,rows,at,art,nur,A,R,stadt,see);
   const L={rows,c,w,h,nass:nassFelder,schaum:schaumDa?schaum:null,wasser:lsWelle(lsWasserArt(key)),mw,B,natur};
   if(LS_NACH[key]&&!rand)LS_NACH[key](t,L,R);
+  L.key=key;if(nassFelder.size&&!rand)wsKarte(L,Z,P,stadt,see);
   return L}
 
 /* ---------- Steine, Netze, Stege (Bäume und Gras: natur.js) ---------- */
@@ -242,17 +237,16 @@ function landRand(key){
 function randZeichnen(r,ox,oy,wasser){
   const b=LR_N*16,h=Math.min(H,r.h-oy);
   for(const[q,x]of[[0,-ox-b],[r.w-b,r.kw-ox]]){
-    if(wasser){for(const i of r.nass){const a=(i%r.mw)*16-q,c=(i/r.mw|0)*16-oy;if(a>=0&&a<b&&c>-16&&c<H)g.drawImage(wasser,(i%r.mw&1)*16,((i/r.mw|0)&1)*16,16,16,x+a,c,16,16)}continue}
+    if(wasser){for(const i of r.nass){const a=(i%r.mw)*16-q,c=(i/r.mw|0)*16-oy;if(a>=0&&a<b&&c>-16&&c<H)g.drawImage(wasser,(i%r.mw&3)*16,((i/r.mw|0)&3)*16,16,16,x+a,c,16,16)}continue}
     if(r.schaum){g.globalAlpha=.55+.4*Math.sin(now/900);g.drawImage(r.schaum,q,oy,b,h,x,0,b,h);g.globalAlpha=1}
     g.drawImage(r.c,q,oy,b,h,x,0,b,h);naturRand(r,q,b,x,oy);
     const G=g.createLinearGradient(q?r.kw-ox:-ox,0,q?W:0,0);G.addColorStop(0,'rgba(8,6,20,0)');G.addColorStop(1,'rgba(8,6,20,.45)');g.fillStyle=G;g.fillRect(x,0,b,h)}}
 function landZeichnen(ox,oy){
-  const L=landBild(S.map),f=Math.floor(now/400)%4,b=L.wasser[f];
-  if(L.nass.size)for(let y=Math.floor(oy/T);y<=(oy+H)/T;y++)for(let x=Math.floor(ox/T);x<=(ox+W)/T;x++)if(L.nass.has(y*L.mw+x))g.drawImage(b,(x&1)*16,(y&1)*16,16,16,x*T-ox,y*T-oy,16,16);
+  const L=landBild(S.map),b=L.wasser[Math.floor(now/WS_TAKT)%WS_BILDER];wsFlaeche(ox,oy,L);
   const sx=Math.max(0,ox),sy=Math.max(0,oy),sw=Math.min(W,L.w-sx),sh=Math.min(H,L.h-sy);
   const rd=ox<0&&landRand(S.map);if(rd)randZeichnen(rd,ox,oy,b);
   lichtWasser(ox,oy,L);
   if(L.schaum){g.globalAlpha=.55+.4*Math.sin(now/900);g.drawImage(L.schaum,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);g.globalAlpha=1}
-  g.drawImage(L.c,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);if(rd)randZeichnen(rd,ox,oy);
+  g.drawImage(L.c,sx,sy,sw,sh,sx-ox,sy-oy,sw,sh);wsUfer(ox,oy,L);if(rd)randZeichnen(rd,ox,oy);
   lichtBoden(ox,oy,L);
   if(LS_LEBEN[S.map])LS_LEBEN[S.map](ox,oy)}

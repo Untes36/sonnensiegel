@@ -134,8 +134,9 @@ function liSil(b){
   if(!licht2()){g.drawImage(b.s,0,0);return}
   g.imageSmoothingEnabled=true;g.drawImage(liWeich(b),-LW_R,-LW_R,b.w+LW_R*2,b.h+LW_R*2);g.imageSmoothingEnabled=false}
 // Schatten von Häusern und Bäumen: einmal je Karte weichgezeichnet
+const liWeichBild=(L,I)=>{const[c,t]=liLein(L.w*2,L.h*2);if('filter'in t)t.filter='blur(2.2px)';t.drawImage(I.c,0,0,L.w*2,L.h*2);I.weich=c};
 function liWeichKarte(I,L,sx,sy,sw,sh,x,y){
-  if(!I.weich){const[c,t]=liLein(L.w*2,L.h*2);if('filter'in t)t.filter='blur(2.2px)';t.drawImage(I.schatten,0,0,L.w*2,L.h*2);I.weich=c}
+  if(!I.weich)liWeichBild(L,I);
   g.imageSmoothingEnabled=true;g.drawImage(I.weich,sx*2,sy*2,sw*2,sh*2,x,y,sw,sh);g.imageSmoothingEnabled=false}
 // Wolkenschatten: ein Muster, das sich nahtlos wiederholt
 let lsWolke=null;
