@@ -48,6 +48,8 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 ## Sirenen
 
+`node gebietsgegner-test.mjs` (etwa 1 Minute) prüft die 14 Gebietsgegner: Auftauchen je Gebiet, Zeichnung, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
+
 `node sirenen-test.mjs` (etwa 30 Sekunden) prüft die Sirenen der Möwenbucht: Auftauchen bei Tag und Nacht, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
 
 ## Balance auf allen Schwierigkeiten
