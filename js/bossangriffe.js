@@ -26,8 +26,8 @@ function baGrollen(){
 async function baCut(e,f){
   const[c,d2]=BA_FARBE[e.id]||['#ff8a7a','#4a1020'],d=el('lbcut boss',`<canvas class="por" width="96" height="90"></canvas><div><small>${esc(gT(eName(e)))}</small><b>${esc(tr(fName(e,f)))}</b></div>`);
   d.style.setProperty('--uf',c);d.style.setProperty('--ud',d2);
-  const lk={...e.lk,pose:'cast',fr:0,sw:0,eye:'open'},k=gbKasten(lk),s=2,flip=!lk.dog,x0=flip?24-k.x-k.w:k.x,ho=k.h*s;
-  fig(lk,48-(x0+k.w/2)*s,(ho>88?3:88-ho)-k.y*s,s,{hd:1,flip,shadow:S.seal&&!trueF(e.d)&&!unveil(),ctx:d.querySelector('canvas').getContext('2d')});
+  const lk={...e.lk,pose:'cast',fr:0,sw:0,eye:'open'},k=gbKasten(lk),s=2,flip=!lk.dog,x0=flip?24-k.x-k.w:k.x,ho=k.h*s,sc=e.d.schau;// EN[id].schau: Punkt der Figur in der Mitte des Einschubs, wenn das Gesicht sonst nicht zu sehen wäre
+  fig(lk,sc?48-sc[0]*s:48-(x0+k.w/2)*s,sc?45-sc[1]*s:(ho>88?3:88-ho)-k.y*s,s,{hd:1,flip,shadow:S.seal&&!trueF(e.d)&&!unveil(),ctx:d.querySelector('canvas').getContext('2d')});
   sfx('no');buzzL();ulBlitz(260,c,.5);await sleep(900);d.classList.add('out');setTimeout(()=>d.remove(),260);
 }
 async function bossZeig(e,f,t,bild){

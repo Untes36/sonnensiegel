@@ -54,6 +54,7 @@ const MB_OPFER={
 // a neue Vorderseite, b neue Rückseite [Deutsch, Englisch], ok: der Orden hat hier nicht gelogen
 const MB_ECHT_AB=6;
 const MB_ECHT={
+ gbglocke:{ab:8},gbstern:{ab:8},gbspiegel:{ab:14},
  bandit:{ab:2,ok:1,b:['Wegelagerer. Die meisten hatten einen Hof, bis die Straße mehr einbrachte.','Highwaymen. Most of them had a farm, until the road paid better.']},
  banditin:{ab:2,ok:1,b:['Eine Räuberin mit Speer und Sand in der Tasche. Sie zielt auf den Geldbeutel, nicht auf das Herz.','A robber with a spear and a pocketful of sand. She aims for the purse, not the heart.']},
  raeuber:{ab:3,ok:1,b:['Ein ehemaliger Ritter. Den Eid hat er weggeworfen, das Schwert behalten.','A former knight. He threw away the oath and kept the sword.']},

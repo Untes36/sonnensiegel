@@ -49,6 +49,7 @@ const SE_MEHR={
 /* ---------- Alle Sensen ---------- */
 const SE_STAHL=smR('#9aa2b4'),SE_NACHT=smR('#5a4a78','#0a0414','#d8c0ff');
 const SENSE={
+  gbstilleswasser:{v:{c:'#3a4c70',edge:'#e8fbff',bis:'#8ab8d8',l:22,b:5.4,welle:1,s:'#1c2438',g:'S',gem:'#c8f0ff',rune:'#c8f0ff',fx:'#c8f0ff',dorn:0}},
   ordensschwert:{n:'Erntesense',v:{c:'#f0cc68',edge:'#fffbe0',l:18,b:4.8,s:'#a8743c',w:'#2b49b8',m:'aehre',dorn:0}},
   rittersaebel:{n:'Rittersense',v:{c:'#d8dee8',l:19,b:4.6,s:'#7a5634',w:'#8a2430'}},
   langschwert:{n:'Stahlsense',v:{c:'#dfe6ee',l:21,b:5,s:'#5a4432',g:'S'}},
