@@ -707,6 +707,7 @@ async function bossPhase(e,n){
   planWeg(e);const fin=e.ph===3,col=fin?'#ffe07a':'#ff5a5a',[x,y]=eC(e);
   quiet();sfx('lvl');B.flashAll=T0()+(fin?600:350);shake(fin?12:8,fin?900:600);zoom(x,y,.15,700);
   fxRing(x,y,col);burst(x,y,fin?60:40,[col,'#ffffff',fin?'#ffb040':'#a02040'],{vmax:200,g:-30});if(fin)fxRays('#fff0c0');
+  await zgSicher(e);// zweite Gestalt: js/zweitgestalt.js
   const txt=(PHASE[e.id]||[])[e.ph-2]||`${eName(e)} rafft sich noch einmal auf!`;
   await bmsg(gT(txt),1700);
   if(e.ph===2)await bossRuf(e,0);

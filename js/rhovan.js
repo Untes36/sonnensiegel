@@ -206,7 +206,7 @@ GB_BILD.werwolfelite=function(o,L,pose,fr,sw){
     for(const[a,b,c,d,n]of[[30,30,21,24,2.2],[31,23,22,15,2.4],[35,18,28,6,2.6],[41,15,38,2,2.4]])M.v([[a-n,b],[a+n,b+1],[c,d]],rf);for(const[a,b,c,d]of[[45,21,49,30],[40,28,45,37]])M.ln(a,b,c,d,'#8ac8ff',1.2);
     if(!hu)for(const[a,b,c]of[[74,17,2.2],[79,15,1.6],[83,18+(fr?1:0),1.1]])M.k(a,b-(ca?18:0),c,c*.7,'#c8ecff',null,0)}
   else{// gesprengtes Halseisen, Kettenreste und Eisen am Arm
-    M.kette([[42,20,2],[47,26,2.3],[54,25,2]],ei);M.p(47,25,'#ffffff',2,1);
+    if(!o.zg){M.kette([[42,20,2],[47,26,2.3],[54,25,2]],ei);M.p(47,25,'#ffffff',2,1)}
     const kt=(x,y,n,s)=>{for(let i=0;i<n;i++){const a=x+Math.sin(i*.7+s)*2,b=y+i*3.4;M.k(a,b,1.7,2,ei);M.p(a,b,'#14121e',1,2)}};kt(48,29,5+(st?-1:0),q);kt(33,25,6,q+1);
     const[a,b]=st?[56,26]:ca?[35,33]:[43,36];M.k(a,b,4.6,3.6,ei);M.ln(a-3,b-1,a+3,b-1,ei[6]);M.p(a,b+1,'#14121e',2,1);kt(a,b+4,3,q);M.v([[32,18],[38,13],[45,16],[45,21],[36,23]],ei);for(const e of[36,41])M.p(e,17,ei[6],2,2)}
   return M.aus(L)};

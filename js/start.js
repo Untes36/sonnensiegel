@@ -213,7 +213,7 @@ function drawBattle(){
     const x=e.x+(e.ox||0)+(e.kx||0)+jit,y=e.y+(e.oy||0)+(bwE?0:breath)+sink;
     if(e.dying!==undefined&&human)e.rot=-Math.min(1,(now-e.dying)/380)*Math.PI/2*.9;
     g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(x+e.s*12,e.y+(e.oy>0?e.oy:0)+e.s*32-2,e.s*8,e.s*1.5,0,0,7);g.fill();
-    if(e.ph>1&&e.hp>0){const pu=.5+.5*Math.sin(now/180);g.save();g.globalAlpha=.16+.14*pu;g.fillStyle=e.ph>=3?'#ffd860':'#ff4a5a';g.beginPath();g.ellipse(x+e.s*12,y+e.s*18,e.s*15+pu*3,e.s*19+pu*3,0,0,7);g.fill();g.restore();if(Math.random()<.3)B.parts.push({x:x+rnd(2,22)*e.s,y:y+rnd(8,30)*e.s,vx:rnd(-6,6),vy:rnd(-40,-20),g:-8,t0:T0(),life:rnd(500,900),col:e.ph>=3?'#ffe07a':'#ff6a6a',sz:2})}
+    if(e.ph>1&&e.hp>0)zgScheinMalen(e,x,y,human);
     const ep=e.hp<=0?'hurt':e.pose||(e.hurtT>now?'hurt':e.run?'run':e.cast?'cast':'idle');
     const elk=bwGegner(e,{...e.lk,pose:ep,fr:Math.floor(now/85)%2,eye:ep==='hurt'?'hurt':(now+e.x*97)%3400<120?'blink':'open',sw:Math.floor(now/520+e.x*.03)%2}),erot=bwKipp(bwE,e.rot);
     const eo={hd:1,flip:!e.lk.dog!==!!e.back,shadow:!human};

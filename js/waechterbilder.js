@@ -97,7 +97,7 @@ GB_BILD.odrun=function(o,L,pose,fr,sw){
   for(const a of[14,38])M.v([[a-5,-9],[a-4,-34],[a+4,-35],[a+5,-9]],r,GB_STEIN);M.v([[10,-41],[27,-44],[46,-40],[45,-33],[8,-33]],fl,GB_STEIN);M.v([[19,-10],[19,-32],[33,-32],[33,-10]],'#1a1430');M.v([[21,-10],[21,-30],[31,-30],[31,-10]],ca||st?'#ffe9a0':'#a87828');M.v([[23,-10],[24,-27],[28,-27],[29,-10]],ca||st?'#ffffff':'#ffd860');
   M.k(28,-43,13,2.6,mo,GB_FELL);M.kette([[12,-40,1.5],[11+(sw?1:0),-29,.6]],mo);M.kette([[42,-39,1.5],[43+(sw?1:0),-26,.6]],mo);
   // Bäume am Hang
-  const bm=(x,y,n)=>{M.g(x,y,x+1,y-n*1.3,1.5,1.1,gbRamp('#6e4e34','#180e14','#d8a870'));for(const[a,b,c]of[[0,-1.7,.85],[-.7,-1.35,.62],[.75,-1.4,.6],[.1,-2.3,.6]])M.k(x+a*n,y+b*n,c*n,c*n*.78,mo,(u,v)=>gbZ(u>>1,v>>1)>.7?-.2:gbZ(u>>1,v>>1)<.14?.16:0)};bm(-2,-4,9);bm(54,0,8);bm(-17,9,6);
+  const bm=(x,y,n)=>{M.g(x,y,x+1,y-n*1.3,1.5,1.1,gbRamp('#6e4e34','#180e14','#d8a870'));for(const[a,b,c]of[[0,-1.7,.85],[-.7,-1.35,.62],[.75,-1.4,.6],[.1,-2.3,.6]])M.k(x+a*n,y+b*n,c*n,c*n*.78,mo,(u,v)=>gbZ(u>>1,v>>1)>.7?-.2:gbZ(u>>1,v>>1)<.14?.16:0)};if(!o.zg){bm(-2,-4,9);bm(54,0,8);bm(-17,9,6)}
   wbRune(M,'odrun',37,30,ca||st);
   // vordere Beine wie Säulen
   M.ruck(0,0);const v=st?6:0;for(const[a,ra]of[[-12,h],[52+v,h]]){M.kette([[a,45,9.4],[a+1,58,7.6]],ra,haut);M.k(a+2,59,9.6,3.4,ra);for(const c of[-5,0,5])M.k(a+4+c,60.4,2.2,1.7,bh);M.v([[a-7,44],[a+5,43],[a+7,50],[a-1,53],[a-8,50]],r,GB_STEIN)}
@@ -290,9 +290,9 @@ GB_BILD.ysmera=function(o,L,pose,fr,sw){
   // Sonne und Mond im Rücken
   M.ruck(X*.3,Y);for(let i=0;i<48;i++){const w=i/48*6.283-1.57,n=42,tag=Math.cos(w)<0;M.ln(41+Math.cos(w)*n,2+Math.sin(w)*n,41+Math.cos(w)*(n+(i%4===0?7:2)),2+Math.sin(w)*(n+(i%4===0?7:2)),tag?'#ffd860':'#a8a8ff',i%4===0?1.6:1)}
   // Schweif: links Tag, rechts Nacht
-  for(const[d,a,b,c]of[[-1,ta,t2,t3],[1,na,n2,n3]])for(const[u,v,n]of[[5,60,4],[14,58,3.6],[25,52,3.2]]){const x=41+d*u,ex=41+d*(u*1.5+4)+(sw?d:0);M.kette([[41+d*2,30,n],[x,44,n*.9],[ex,v,1.6]],n>3.8?b:a);M.k(ex,v,3.4,4,b);M.k(ex,v,1.8,2.2,c,null,0)}
+  for(const[d,a,b,c]of o.zg?[[-1,na,n2,n3],[1,ta,t2,t3]]:[[-1,ta,t2,t3],[1,na,n2,n3]])for(const[u,v,n]of[[5,60,4],[14,58,3.6],[25,52,3.2]]){const x=41+d*u,ex=41+d*(u*1.5+4)+(sw?d:0);M.kette([[41+d*2,30,n],[x,44,n*.9],[ex,v,1.6]],n>3.8?b:a);M.k(ex,v,3.4,4,b);M.k(ex,v,1.8,2.2,c,null,0)}
   // Schwingen
-  for(const[d,a,b,c]of[[1,na,n2,n3],[-1,ta,t2,t3]]){const sx=41+d*6,sy=8,W2=w=>d>0?w:Math.PI-w;M.kette([[sx,sy,5],[sx+d*17,sy-16+fl*.5,4.6],[sx+d*34,sy-28+fl,3]],a);
+  for(const[d,a,b,c]of o.zg?[[1,ta,t2,t3],[-1,na,n2,n3]]:[[1,na,n2,n3],[-1,ta,t2,t3]]){const sx=41+d*6,sy=8,W2=w=>d>0?w:Math.PI-w;M.kette([[sx,sy,5],[sx+d*17,sy-16+fl*.5,4.6],[sx+d*34,sy-28+fl,3]],a);
     for(let i=0;i<11;i++){const k=i/10,x=sx+d*(34-k*29),y=sy-28+fl*(1-k)+k*28;fd(x,y,W2(-1.1+k*2.3),37-k*9+(i%2?2:0),3.4,.8,i%2?a:b,-d*.25)}
     for(let i=0;i<9;i++){const k=i/8,x=sx+d*(32-k*27),y=sy-27+fl*(1-k)+k*26;fd(x,y,W2(-.8+k*2),20-k*3,3,.9,i%2?b:a,-d*.2)}
     for(let i=0;i<7;i++){const k=i/6,x=sx+d*(30-k*25),y=sy-26+fl*(1-k)+k*23;fd(x,y,W2(-.5+k*1.8),10,2.5,.9,c,-d*.15)}}

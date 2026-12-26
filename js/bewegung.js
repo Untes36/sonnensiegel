@@ -232,7 +232,8 @@ function bwPixel(o,P,opt){
 {const alt=fig;fig=function(o,x,y,s,opt={}){
   if(!opt.hd||!(o.bw||o.zw)||opt.nurPuls)return alt(o,x,y,s,opt);
   // Bosse, hinter deren Schattengestalt Menschen stecken (o.wahr): die wahren Menschen bewegen sich wie alle anderen
-  if(o.eigen){if(!opt.shadow){const n=o.wahr.length;o.wahr.forEach((k,i)=>{const l=LK[k],m=BW_WAHR[k]||(BW_WAHR[k]={});fig(bwFigur(m,{...l,pose:o.pose,eye:o.eye}),Math.round(x+(n>1?(i-.5)*20*s:0)),y,s,opt)});return}opt={...opt,shadow:false}}
+  // und schauen wie sie zur Gruppe (Menschen sind nach links gemalt, Ungeheuer nach rechts)
+  if(o.eigen){if(!opt.shadow){[x,y,s]=zgMenschPlatz(o,x,y,s);const n=o.wahr.length;o.wahr.forEach((k,i)=>{const l=LK[k],m=BW_WAHR[k]||(BW_WAHR[k]={});fig(bwFigur(m,{...l,pose:o.pose,eye:o.eye}),Math.round(x+(n>1?(i-.5)*20*s:0)),Math.round(y),s,{...opt,flip:!opt.flip})});return}opt={...opt,shadow:false}}
   const P=hdBuild(o),sh=!!opt.shadow,key=(opt.flip?'f':'')+(sh?'d':'')+(opt.tint||'');let m=BW_BILD.get(P);if(!m)BW_BILD.set(P,m={});
   let b=m[key];if(!b){const T_=performance.now();b=m[key]=bwPixel(o,P,opt);
     if(sh&&!opt.tint&&!o.child){const a=b.a=bwLeinwand(b.c.width,b.c.height),z=a.getContext('2d');for(const[i,j]of[[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,-1],[-1,1],[1,1]])z.drawImage(b.c,i,j);z.globalCompositeOperation='source-in';z.fillStyle='#b050ff';z.fillRect(0,0,a.width,a.height)}

@@ -181,6 +181,7 @@ async function aurelRuf(e){
   quiet();sfx('lvl');B.flashAll=T0()+600;shake(12,900);zoom(x,y,.15,700);
   fxRing(x,y,'#d02040');burst(x,y,60,['#1e1830','#5a4a90','#d02040','#ffe07a'],{vmax:200,g:-30});
   e.lk=AUREL_NACHT;e.wut=1;if(e.buf)delete e.buf;if(e.sts)delete e.sts;
+  await zgSicher(e);
   await bmsg(gT(PHASE.aurelian[0]),1700);
   note('Aurelian ruft die Nacht!');await castE(e,'#d02040');
   while(aurelSchatten()<AUREL_SCHATTEN&&B.en.length<4)await aurelRuf(e);

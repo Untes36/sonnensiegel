@@ -292,13 +292,13 @@ function gbHungerkoenigin(o,L,pose,fr,sw){
   if(st||ca||hu)M.k(41.6,10.4,2.4,2.8,'#1a0410',null,0);else M.ln(39.6,10.6,44,10.6,h[0]);
   for(const[a,c]of[[33,20],[31,14],[35,24],[49,18],[50,12]])M.kette([[a<41?35:46,0,2],[a+w*.5,c*.55,1.6],[a-(a<41?2:-2),c+4,.6]],f,null,0);
   // Ährenkrone
-  M.kette([[33,-1,1.4],[41,-4,1.6],[49,-1,1.4]],ko);for(const[a,c]of[[33,-13],[37,-17],[41,-20],[45,-17],[49,-13]]){const x0=37+(a-33)*.6;M.g(x0,-3,a,c,.8,.6,ko);for(let i=0;i<4;i++){const k=.5+i*.16,x=x0+(a-x0)*k,yy=-3+(c+3)*k;M.g(x,yy,x-2,yy-2,1,.6,ko,null,0);M.g(x,yy,x+2,yy-2,1,.6,ko,null,0)}}
+  if(!o.zg)M.kette([[33,-1,1.4],[41,-4,1.6],[49,-1,1.4]],ko);if(!o.zg)for(const[a,c]of[[33,-13],[37,-17],[41,-20],[45,-17],[49,-13]]){const x0=37+(a-33)*.6;M.g(x0,-3,a,c,.8,.6,ko);for(let i=0;i<4;i++){const k=.5+i*.16,x=x0+(a-x0)*k,yy=-3+(c+3)*k;M.g(x,yy,x-2,yy-2,1,.6,ko,null,0);M.g(x,yy,x+2,yy-2,1,.6,ko,null,0)}}
   return M.aus(L)}
 GB_BILD.hungerkoenigin=gbHungerkoenigin;
 
 // Schatten mit zwei Köpfen: ein Leib, zwei Hälse, eine Leiter als Speer und eine brennende Laterne
 function gbSchattenpaar(o,L,pose,fr,sw){
-  const M=gbMal(1),{st,ca,hu,zu,q}=gbLage(o,pose,sw),r=gbRamp('#3c2a68','#07020d','#b0a0ff'),f=gbRamp('#2a1c4c','#07020d','#8a78d8'),h=gbRamp('#5a4a8a','#0c0618','#d0c8ff'),ho=gbRamp('#8a5c34','#1a0c18','#ffd8a0'),X=st?5:hu?-4:0,y=hu?2:q;
+  const M=gbMal(1),{st,ca,hu,zu:zu0,q}=gbLage(o,pose,sw),r=gbRamp('#3c2a68','#07020d','#b0a0ff'),f=gbRamp('#2a1c4c','#07020d','#8a78d8'),h=gbRamp('#5a4a8a','#0c0618','#d0c8ff'),ho=gbRamp('#8a5c34','#1a0c18','#ffd8a0'),X=st?5:hu?-4:0,y=hu?2:q;
   for(const[a,c,d]of[[14,57,5],[24,58,8],[54,58,8],[64,57,4]])M.k(a,c,d,2.6,f,null,0);
   M.ruck(X*.4,y*.4);for(const[a,c]of[[24,18],[34,33],[46,47],[56,62]])M.g(a+4,44,c+1,59,5,3,r);
   M.v([[22,18],[58,18],[62,34],[56,48],[40,52],[24,48],[18,34]],r,(x,yy)=>(x*2+yy)%9===0?-.18:0);M.ln(40,20,40,50,f[0]);M.kette([[24,32,1.6],[40,35,1.8],[56,32,1.6]],gbRamp('#b8782a','#1a0c18','#ffe0a0'));
@@ -307,9 +307,9 @@ function gbSchattenpaar(o,L,pose,fr,sw){
   for(let i=1;i<8;i++){const k=i/8,a=l[0][0]+dx*k,c=l[0][1]+dy*k;M.g(a-u[0],c-u[1],a+u[0],c+u[1],.9,.9,ho,null,0)}for(const s of[-1,1])M.g(l[0][0]+u[0]*s,l[0][1]+u[1]*s,l[1][0]+u[0]*s,l[1][1]+u[1]*s,1.3,1.3,ho);
   M.kette([[26,24,5],[18,32,3.8],[st?32:16,st?36:26,3]],r);
   // Laterne
-  const lx=st?58:ca?66:64,ly=st?40:ca?2:34;M.kette([[54,24,5],[62,ca?16:30,3.8],[lx,ly-4,2.8]],r);M.ln(lx,ly-3,lx,ly+3,'#c8b070');M.v([[lx-4,ly+3],[lx+4,ly+3],[lx+5,ly+13],[lx-5,ly+13]],gbRamp('#4a4c5a'));M.k(lx,ly+8,3,3.8,zu?'#8a6020':'#ffb030',null,0);M.k(lx,ly+8.4,1.5,2.2,'#fff4c0',null,0);
+  const lx=st?58:ca?66:64,ly=st?40:ca?2:34;M.kette([[54,24,5],[62,ca?16:30,3.8],[lx,ly-4,2.8]],r);M.ln(lx,ly-3,lx,ly+3,'#c8b070');M.v([[lx-4,ly+3],[lx+4,ly+3],[lx+5,ly+13],[lx-5,ly+13]],gbRamp('#4a4c5a'));M.k(lx,ly+8,3,3.8,zu0?'#8a6020':'#ffb030',null,0);M.k(lx,ly+8.4,1.5,2.2,'#fff4c0',null,0);
   // zwei Köpfe, einander zugewandt
-  for(const[a,c,d,hut]of[[29,6-q*.6,1,1],[52,9+q*.6,-1,0]]){M.g(a+d*3,22,a,c+6,4,3,r);M.k(a,c,7.4,8,h);M.v([[a-5,c-5],[a-9,c-15],[a-1,c-7]],h);M.v([[a+5,c-5],[a+9,c-15],[a+1,c-7]],h);
+  for(const[a,c,d,hut]of[[29,6-q*.6,1,1],[o.zg?56:52,(o.zg?21:9)+q*.6,-1,0]]){const zu=o.zg&&!hut||zu0;M.g(a+d*3,22,a,c+6,4,3,r);M.k(a,c,7.4,8,h);M.v([[a-5,c-5],[a-9,c-15],[a-1,c-7]],h);M.v([[a+5,c-5],[a+9,c-15],[a+1,c-7]],h);
     if(hut){M.v([[a-10,c-4],[a+10,c-4],[a+7,c-7],[a-7,c-7]],f);M.v([[a-6,c-6],[a+6,c-6],[a+4,c-13],[a-4,c-13]],f)}else for(const s of[-1,1])M.kette([[a+s*6,c-2,2.2],[a+s*9,c+6,1.8],[a+s*8,c+13,1]],f);
     if(!zu)for(const s of[-1,1]){M.k(a+s*2.8+1,c+.4,1.7,1.5,'#ff3a5c',null,0);M.p(a+s*2.8+1,c,'#ffd0dc')}
     if(st||ca||hu)M.k(a+1,c+5,2.2,2,'#12040c',null,0);else M.ln(a-1,c+5,a+3,c+5,h[0])}
@@ -318,5 +318,6 @@ GB_BILD.schattenpaar=gbSchattenpaar;
 {const alt=fig;fig=function(o,x,y,s,opt={}){
   if(!o.eigen)return alt(o,x,y,s,opt);
   if(opt.shadow)return alt(o,x,y,s,{...opt,shadow:false});
-  const n=o.wahr.length;o.wahr.forEach((k,i)=>alt({...LK[k],pose:o.pose,eye:o.eye,fr:o.fr,sw:o.sw},Math.round(x+(n>1?(i-.5)*20*s:0)),y,s,opt));
+  [x,y,s]=zgMenschPlatz(o,x,y,s);
+  const n=o.wahr.length;o.wahr.forEach((k,i)=>alt({...LK[k],pose:o.pose,eye:o.eye,fr:o.fr,sw:o.sw},Math.round(x+(n>1?(i-.5)*20*s:0)),Math.round(y),s,{...opt,flip:!opt.flip}));
 }}

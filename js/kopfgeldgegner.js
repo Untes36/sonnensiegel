@@ -48,7 +48,7 @@ GB_BILD.kgkeiler=function(o,L,pose,fr,sw){
   M.kette([[26,46,5],[24+rn,53,3],[25+rn,59,2.4]],f);M.kette([[53,46,5],[55-rn,53,3],[55-rn,59,2.4]],f);
   M.ruck(X*.4,y*.5);M.kette([[13,34,1.6],[8,30-q,1.2],[7,35-q*2,1]],r);
   // Rad im Rücken
-  M.k(27,13,11,11,ho);M.k(27,13,8,8,'#241420',null,0);for(let i=0;i<4;i++){const a=i*.785+.3;M.ln(27-Math.cos(a)*8,13-Math.sin(a)*8,27+Math.cos(a)*8,13+Math.sin(a)*8,ho[3],1.4)}M.k(27,13,2.6,2.6,ho);
+  if(!o.zg){M.k(27,13,11,11,ho);M.k(27,13,8,8,'#241420',null,0);}if(!o.zg)for(let i=0;i<4;i++){const a=i*.785+.3;M.ln(27-Math.cos(a)*8,13-Math.sin(a)*8,27+Math.cos(a)*8,13+Math.sin(a)*8,ho[3],1.4)}if(!o.zg)M.k(27,13,2.6,2.6,ho);
   // Leib mit hohem Widerrist
   M.k(28,37,16.4,13.4,r,t);M.k(43,33,17,16.4,r,t,0);M.g(26,47,46,49,4,4.4,gbRamp('#8a6a54','#1a0e18','#ffe0b8'),t,0);
   // Borstenkamm
@@ -96,9 +96,9 @@ GB_BILD.kgghul=function(o,L,pose,fr,sw){
   const M=gbMal(1),{st,ca,hu,zu,q}=gbLage(o,pose,sw),r=gbRamp('#6a5a84','#0c0618','#d8c0ff'),f=gbRamp('#463a60','#0a0514','#a890d8'),tu=gbRamp('#382848','#07030e','#8a70b0'),kn=gbRamp('#e0d8c0','#3a2c44','#ffffff'),ho=gbRamp('#6a4a34','#140a14','#e0b080'),ei=gbRamp('#8a90a8','#14142a','#ffffff'),X=st?6:hu?-4:0,y=hu?2:q,ff=fr?1:0;
   for(const[a,c]of[[14,8],[36,11],[58,8]])M.k(a,59,c,2.2,'#1c1228',null,0);
   // Bündel auf dem Rücken: Schädel und lange Knochen, mit Schnur verknotet
-  M.ruck(X*.6,y);for(const[a,b,c,d]of[[24,30,5,2],[26,28,14,-5],[28,28,24,-8],[22,34,0,12]]){M.g(a,b,c,d,1.5,1.4,kn);for(const e of[-1,1])M.k(c+e*1.5,d-1,1.7,1.6,kn)}
+  if(!o.zg){M.ruck(X*.6,y);for(const[a,b,c,d]of[[24,30,5,2],[26,28,14,-5],[28,28,24,-8],[22,34,0,12]]){M.g(a,b,c,d,1.5,1.4,kn);for(const e of[-1,1])M.k(c+e*1.5,d-1,1.7,1.6,kn)}
   M.k(19,24,11,12.4,gbRamp('#8a7458','#1a0e1a','#f0d8a8'),(x,yy)=>(x+yy)%4===0?-.16:0);M.ln(10,20,29,28,'#3a2424',1.6);M.ln(13,32,25,15,'#3a2424',1.6);
-  M.k(14,13,5,4.8,kn);M.k(12.8,13,1.2,1.4,'#1a0c20',null,0);M.k(16.4,13,1.2,1.4,'#1a0c20',null,0);M.ln(12,17,17,17,'#5a4a5a');
+  M.k(14,13,5,4.8,kn);M.k(12.8,13,1.2,1.4,'#1a0c20',null,0);M.k(16.4,13,1.2,1.4,'#1a0c20',null,0);M.ln(12,17,17,17,'#5a4a5a')}
   // Beine
   M.ruck(X*.4,0);M.kette([[30,44,4.4],[24,50,3],[25,58,2.4]],f);M.g(24,59,31,59.4,1.8,1.2,f);M.kette([[41,44,4.4],[48,50,3],[45,58,2.4]],r);M.g(44,59,52,59.4,2,1.2,r);
   // krummer Leib in Lumpen
