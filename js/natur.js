@@ -9,7 +9,7 @@
 // Böen ziehen von links nach rechts über die Karte. Ergebnis etwa -0.3 bis 1.4
 function wind(x,y){
   if(!wxOn())return 0;const a=now/1000,b=.5+.5*Math.sin((x*.9+y*.45)/62-a*1.25),q=.45+.55*Math.sin(a*.31+x/340);
-  return .24*Math.sin(a*2.1+x*.071+y*.053)+b*b*b*Math.max(.12,q)*1.15}
+  return(.24*Math.sin(a*2.1+x*.071+y*.053)+b*b*b*Math.max(.12,q)*1.15)*(1+WE.wind*.8)+WE.wind*.35}
 
 /* ---------- Bäume: Farben und Sorten ---------- */
 // Laub von dunkel nach hell, der erste Wert ist der Umriss

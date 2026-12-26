@@ -852,58 +852,9 @@ function drawNight(ox,oy){
   for(const e of fires)if(e.fire){const x=e.x*T-ox+8,y=e.y*T-oy+8,gr=g.createRadialGradient(x,y,0,x,y,50);gr.addColorStop(0,`rgba(255,150,60,${.22*a/.62})`);gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,50,0,7);g.fill()}
   if(a>.3){g.fillStyle='rgba(255,255,230,.7)';for(let i=0;i<14;i++){const sx=(i*97+13)%W,sy=(i*53+7)%70;if((now/600+i)%5>.6)g.fillRect(sx,sy,1,1)}}
 }
-/* ---------- Wetter auf der Karte: Schnee, Regen, Bodennebel ---------- */
-// Partikel liegen im Bildschirmraum und wandern beim Laufen leicht mit (Tiefe d), damit es nicht am Bild klebt.
-const WXMAP={garten:{fog:4},kessel:{fog:2},pass:{snow:64,fog:4},kloster:{snow:30},wald:{fog:5},moor:{fog:3},bucht:{rain:54}};
-const WX={map:null,p:[],fog:[],wisp:[],ox:0,oy:0,avg:16,cap:1};
+/* ---------- Wetter: Teilchen und Schalter. Alles Weitere steht in js/wetter.js ---------- */
+const WX={map:null,p:[],wisp:[],ox:0,oy:0,avg:16,cap:1};
 const wxOn=()=>OPT.wx!==0;
-function wxSnow(p,top){p.d=.5+Math.random()*.8;p.x=Math.random()*W;p.y=top?-2-Math.random()*20:Math.random()*H;p.vy=7+11*p.d;p.ph=Math.random()*7;p.sz=p.d>1.05?2:1;return p}
-function wxRain(p,top){p.d=.6+Math.random()*.6;p.x=Math.random()*(W+40);p.y=top?-8-Math.random()*40:Math.random()*H;p.vy=170+90*p.d;p.gy=20+Math.random()*(H-20);p.sp=0;return p}
-function wxInit(){
-  const c=WXMAP[S.map]||{},k=WX.cap;WX.map=S.map;WX.p=[];WX.fog=[];WX.wisp=[];
-  for(let i=0;i<Math.round((c.snow||0)*k);i++)WX.p.push(wxSnow({t:'s'}));
-  for(let i=0;i<Math.round((c.rain||0)*k);i++)WX.p.push(wxRain({t:'r'}));
-  for(let i=0;i<(c.fog||0);i++)WX.fog.push({x:Math.random()*(W+160)-80,y:30+Math.random()*(H-30),w:70+Math.random()*60,h:10+Math.random()*8,vx:3+Math.random()*6,d:.6+Math.random()*.5});
-}
-function drawWeather(ox,oy,dt){
-  if(!wxOn()){WX.map=null;return}
-  // Wenn es ruckelt: Partikelzahl automatisch halbieren (höchstens zweimal)
-  WX.avg=WX.avg*.97+Math.min(dt,60)*.03;
-  if(WX.avg>27&&WX.cap>.3){WX.cap*=.5;WX.avg=16;WX.map=null}
-  if(WX.map!==S.map){wxInit();WX.ox=ox;WX.oy=oy}
-  const dx=ox-WX.ox,dy=oy-WX.oy;WX.ox=ox;WX.oy=oy;const s=dt/1000;
-  const big=Math.abs(dx)+Math.abs(dy)>40;// Szenenwechsel: nicht mitziehen
-  if(WX.fog.length){
-    for(const f of WX.fog){
-      f.x+=f.vx*s-(big?0:dx*f.d);f.y-=big?0:dy*f.d;
-      if(f.x-f.w/2>W+20)f.x=-f.w/2-20;if(f.x+f.w/2<-20)f.x=W+f.w/2+20;
-      if(f.y>H+20)f.y-=H+40;if(f.y<-20)f.y+=H+40;
-      const x=Math.round(f.x),y=Math.round(f.y);g.fillStyle='rgba(214,226,230,.075)';
-      // gestufte Pixel-Wolke statt weicher Ellipse
-      for(let j=0;j<3;j++){const w=Math.round(f.w*(1-j*.28)),h=Math.round(f.h*(1-j*.3));g.fillRect(x-(w>>1),y-(h>>1),w,h)}
-    }
-  }
-  const na=nightA();
-  for(const p of WX.p){
-    if(!big){p.x-=dx*p.d;p.y-=dy*p.d}
-    if(p.t==='s'){
-      p.y+=p.vy*s;p.x+=(Math.sin(now/900+p.ph)*7+4)*p.d*s;
-      if(p.y>H+2)wxSnow(p,true);if(p.x<-3)p.x+=W+6;else if(p.x>W+3)p.x-=W+6;if(p.y<-30)p.y+=H+30;
-      const x=Math.round(p.x),y=Math.round(p.y);g.globalAlpha=(.5+.45*(p.d-.5)/.8)*(1-na*.5);g.fillStyle='#7f90ac';g.fillRect(x,y+p.sz,p.sz,1);g.fillStyle='#ffffff';g.fillRect(x,y,p.sz,p.sz);
-    }else{
-      if(p.sp){// Spritzer am Boden
-        const k=(now-p.sp)/140;if(k>=1){wxRain(p,true);continue}
-        g.globalAlpha=.5*(1-k);g.fillStyle='#cfe0ff';const x=Math.round(p.x),y=Math.round(p.y);g.fillRect(x-1-Math.round(k*2),y,1,1);g.fillRect(x+1+Math.round(k*2),y,1,1);g.fillRect(x,y-1-Math.round(k*2),1,1);continue}
-      p.y+=p.vy*s;p.x-=p.vy*.22*s;
-      if(p.y>=p.gy){p.sp=now;continue}
-      if(p.x<-6)p.x+=W+40;else if(p.x>W+40)p.x-=W+40;if(p.y<-60)p.y+=H+60;
-      const x=Math.round(p.x),y=Math.round(p.y),l=Math.round(2+2.5*p.d);
-      g.globalAlpha=.42+.3*(p.d-.6)/.6;g.fillStyle='#c4d6f4';g.fillRect(x,y-l,1,l);g.fillRect(x+1,y-2*l,1,l);
-    }
-  }
-  if(WXMAP[S.map]&&WXMAP[S.map].rain){g.globalAlpha=1;g.fillStyle='rgba(30,40,70,.14)';g.fillRect(0,0,W,H)}
-  g.globalAlpha=1;
-}
 // Siegel-Effekt auf der Karte: Schatten-Dorfbewohner geben dunkle Schwaden ab; beim Flackern kurz ein Doppelbild
 function mapWisp(x,y){if(!wxOn()||WX.wisp.length>40||Math.random()>.05)return;WX.wisp.push({x:x+3+Math.random()*10,y:y+Math.random()*14,t0:now,life:700+Math.random()*500,col:pick(['#2a1040','#4b206b','#6c3399'])})}
 function drawWisps(ox,oy){

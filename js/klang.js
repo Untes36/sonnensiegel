@@ -71,8 +71,8 @@ function stepSfx(tile){
 let AMBN=null;
 function ambTick(){
   if(!AC||!NZ||AC.state!=='running')return;
-  const wx=(S&&typeof WXMAP!=='undefined'&&WXMAP[S.map])||{},on=mode==='walk'&&S&&OPT.amb&&OPT.sfx&&!muted;
-  const want={regen:on&&wx.rain?.04:0,wind:on&&(wx.snow||wx.fog)?(wx.snow>40?.2:wx.snow?.12:.07):0};
+  const draussen=S&&(mode==='walk'||mode==='battle'&&B&&weKampf(kgOrt())),wx=draussen&&wxOn()?WE:{},on=draussen&&OPT.amb&&OPT.sfx&&!muted,k=mode==='battle'?.5:1;
+  const want={regen:on&&wx.regen?.055*wx.regen*k:0,wind:on?Math.max((wx.wind||0)*.2,(wx.schnee||0)*.14,(wx.nebel||0)*.07)*k:0};
   if(!AMBN){if(!want.regen&&!want.wind)return;AMBN={};
     const mk=(type,fq,q)=>{const s2=AC.createBufferSource();s2.buffer=NZ;s2.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=fq;fl.Q.value=q;const g2=AC.createGain();g2.gain.value=0;s2.connect(fl).connect(g2).connect(AC.destination);s2.start();return{fl,g:g2}};
     AMBN.regen=mk('highpass',1400,.5);AMBN.regen2=mk('lowpass',380,.7);AMBN.wind=mk('bandpass',520,2.2);
@@ -83,7 +83,7 @@ function ambTick(){
   AMBN.wind.g.gain.setTargetAtTime(want.wind*v*(1+.45*Math.sin(t*.45)),t,.8);
   // Tropfen bei Regen, Grillen in der Nacht
   if(want.regen&&Math.random()<.05)stepPlip(v);
-  if(on&&!wx.snow&&!wx.rain&&typeof isNight==='function'&&isNight()&&OUTDOOR.has(S.map)&&Math.random()<.025)cricket(v);
+  if(on&&mode==='walk'&&!(wx.schnee>.05)&&!(wx.regen>.05)&&typeof isNight==='function'&&isNight()&&OUTDOOR.has(S.map)&&Math.random()<.025)cricket(v);
 }
 function stepPlip(v){const c=AC.currentTime,o=AC.createOscillator(),g2=AC.createGain();o.type='sine';const f=1400+Math.random()*1400;o.frequency.setValueAtTime(f,c);o.frequency.exponentialRampToValueAtTime(f*1.6,c+.04);g2.gain.setValueAtTime(.02*v,c);g2.gain.exponentialRampToValueAtTime(.0001,c+.06);o.connect(g2).connect(AC.destination);o.start(c);o.stop(c+.08)}
 function cricket(v){const c=AC.currentTime,f=4200+Math.random()*600;for(let i=0;i<3;i++){const o=AC.createOscillator(),g2=AC.createGain(),t=c+i*.07;o.type='sine';o.frequency.value=f;g2.gain.setValueAtTime(.0001,t);g2.gain.linearRampToValueAtTime(.012*v,t+.01);g2.gain.exponentialRampToValueAtTime(.0001,t+.045);o.connect(g2).connect(AC.destination);o.start(t);o.stop(t+.06)}}

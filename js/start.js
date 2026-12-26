@@ -65,6 +65,7 @@ function drawWalk(){
   const[cxp,cyp]=kamera(mw*T,mh*T);
   const ox=Math.floor(cxp),oy=Math.floor(cyp);
   landZeichnen(ox,oy);
+  wetterBoden(ox,oy);
   ortTick();
   const list=auftrittListe(ents()).map(e=>({...schildRuecken(e),py:e.flach?-1:e.y*T+(e.wy||0)}));
   list.push(...gebaeudeListe(),...stadtTauben(),...ortsZier());
@@ -144,7 +145,7 @@ function drawWalk(){
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
     svcBubble(g,k,sx+8,e.board?sy:sy-8)}
   drawWisps(ox,oy);
-  drawWeather(ox,oy,FDT);
+  drawWeather(ox,oy);
   if(S.map==='moor'){// Moornebel: dunkler Schleier und treibende Schwaden
     g.fillStyle='rgba(18,30,26,.42)';g.fillRect(0,0,W,H);
     for(let i=0;i<7;i++){const fx=((now/60+i*97)%(W+120))-60,fy=20+i*31+Math.sin(now/1500+i)*6;
@@ -153,6 +154,7 @@ function drawWalk(){
   drawNight(ox,oy);
   ortsDunkel(ox,oy);
   lichtDrueber(ox,oy);
+  wetterLeuchten();
   drawGoal(ox,oy);
 }
 function goalOff(){if(GCel)GCel.style.opacity='0'}
@@ -191,7 +193,7 @@ function drawPen(){
 }
 function effZeichnen(h){B.eff=B.eff.filter(f=>{if(!f.h!==!h)return true;const k=(now-f.t0)/f.ms;if(k>=1)return false;if(k>=0)f.draw(k);return true})}
 function drawBattle(){
-  const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
+  wetterTick();const ort=kgOrt();drawBG(ort);kampfLichtHinten(ort);
   // Beim Schattenhirten steht ein Stall davor: Die Fensterlichter kommen dann zuerst
   const stall=B.en.some(e=>e.id==='hirte');if(stall){drawBGLicht(ort);drawPen()}
   B.dimV=(B.dimV||0)+((B.dimT||0)-(B.dimV||0))*.12;
@@ -199,6 +201,7 @@ function drawBattle(){
   if(S.map==='hoehle'&&S.seal){g.fillStyle='rgba(255,58,92,.08)';g.fillRect(0,0,W,H)}
   if(B.night){g.fillStyle='rgba(12,16,56,.38)';g.fillRect(0,0,W,H)}
   if(!stall)drawBGLicht(ort);
+  wetterHinten(ort);
   g.save();
   if(B.shk){const k=(now-B.shk.t0)/B.shk.ms;if(k<1){const m=B.shk.mag*(1-k);g.translate(Math.round(rnd(-m,m)),Math.round(rnd(-m,m)))}else B.shk=null}
   if(B.zm){const z=B.zm,k=(now-z.t0)/z.ms;if(k<1&&k>=0){const q=1+z.z*Math.sin(Math.min(1,k*3)*Math.PI/2)*(1-Math.max(0,k-.5)*2);g.translate(z.x,z.y);g.scale(q,q);g.translate(-z.x,-z.y)}else if(k>=1)B.zm=null}
@@ -250,6 +253,7 @@ function drawBattle(){
     if(B.hlp===i){g.fillStyle='#ffe07a';const k=Math.floor(now/200)%2;g.fillRect(x-8-k,y+14,4,4)}
   });
   kampfLichtVorn(ort);
+  wetterVorn(ort);
   if(B.orb){const o=B.orb;g.save();g.fillStyle=o.col;g.globalAlpha=.35;g.beginPath();g.arc(o.x,o.y,o.size+4,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(o.x,o.y,o.size,0,7);g.fill();g.fillStyle='#ffffff';g.fillRect(o.x-1,o.y-1,2,2);g.restore()}
   effZeichnen(0);
   B.parts=B.parts.filter(p=>{
