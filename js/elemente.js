@@ -18,6 +18,7 @@ const EL_GEGNER={
   aschhund:['eis','feuer'],aschwurm:['eis','feuer'],skelett:['licht','dunkel'],
   ratte:['feuer'],gefangen:['blitz','eis'],fluester:['natur','dunkel'],koloss:['blitz eis','feuer'],
   netz:['blitz'],gischt:['blitz','eis'],salz:['natur','eis'],hauke:['blitz feuer','eis'],krabbe:['blitz','eis'],
+  sirene:['blitz','eis'],sirenep:['dunkel','licht eis'],sirenem:['licht blitz','dunkel eis'],
   // Pass, Moor, Wald
   pilz:['feuer','natur'],kerze:['dunkel','feuer'],schnee:['feuer','eis'],frostwolf:['feuer','eis'],frosttroll:['feuer','eis'],gunnar:['feuer blitz','eis'],
   harpyie:['eis','blitz'],golem:['natur','feuer'],wyrm:['eis','feuer'],

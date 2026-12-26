@@ -63,6 +63,7 @@ const MB_ECHT={
  flatter:{ab:3,ok:1,b:['Riesige Fledermäuse. Sie mögen kein Licht, auch kein heiliges.','Giant bats. They don’t like light, holy or otherwise.']},
  golem:{ab:6,ok:1,b:['Lebender Fels aus den Klammwänden. Er will nur, dass niemand auf ihm herumklettert.','Living rock from the gorge walls. It just wants people to stop climbing on it.']},
  schrat:{ab:7,ok:1},skelett:{ab:5},harpyie:{ab:5,ok:1},
+ sirene:{ab:5,r:['muschel']},sirenep:{ab:6},sirenem:{ab:8},
  urdrache:{ab:12,b:['Vharn, der Urdrache. Er hat Könige und Orden kommen und gehen sehen. Keiner war ihm einen Namen wert.','Vharn, the Elder Dragon. He has seen kings and orders come and go. Not one was worth a name to him.']},
  kraehe:{ab:3},kraehenkoenigin:{ab:4,r:['puppe']},aschhund:{ab:5,r:['banner']},aschwurm:{ab:6,r:['banner']},wurzler:{ab:9,r:['buch']},
  tinte:{ab:9},archivar:{ab:12},steinwaechter:{ab:10,r:['morla']},minenwyrm:{ab:7},huegelkoenig:{ab:8},
