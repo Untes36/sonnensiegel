@@ -12,20 +12,20 @@ const NK_WUNDE=.9; // so viel LP bleiben Kael mit der Wunde
 /* ---------- Neue Gesichter ---------- */
 Object.assign(LK,{
   arndt:{hair:'#7a4a28',hs:'short',beard:'#7a4a28',skin:'#dca882',a:{t:'tunic',c:'#5a6a4a',trim:'#8a7a4a'},cape:'#4a4232',legs:'#4a3a2c'},
-  gerlind:{hair:'#c4bcb4',hs:'long',fem:1,skin:'#dcb498',a:{t:'robe',c:'#6a4a3c',trim:'#b08a5a',sash:'#8a6a4a'},w:{t:'stock'}},
+  roswitha:{hair:'#c4bcb4',hs:'long',fem:1,skin:'#dcb498',a:{t:'robe',c:'#6a4a3c',trim:'#b08a5a',sash:'#8a6a4a'},w:{t:'stock'}},
   rotger:{hair:'#3a3034',hs:'short',skin:'#dcb8a0',a:{t:'robe',c:'#5a1420',trim:'#e0c070',sash:'#1c1418'},cape:'#2a1016',w:{t:'stab',c:'#3a2618',o:'#ff8a3a'}},
   utz:{hair:'#d8a860',hs:'short',skin:'#f4ceb0',a:{t:'kette',c:'#9aa0b0',trim:'#2b49b8',tab:'#2b49b8'},w:{t:'speer',c:'#c0c4d0'},legs:'#4a4e64'},
   thea:{hair:'#8a4a34',hs:'long',fem:1,skin:'#e8bc9c',a:{t:'robe',c:'#d8d4cc',trim:'#8a3a34',sash:'#8a3a34'}}
 });
 Object.assign(NF,{
   arndt:{f:'wirr',bart:'voll',auge:'klar',iris:'#5a7a4a',breit:1,schal:'#6a5a3a'},
-  gerlind:{f:'dutt',auge:'klein',iris:'#6a6a8a',alt:2,schal:'#8a5a4a'},
+  roswitha:{f:'dutt',auge:'klein',iris:'#6a6a8a',alt:2,schal:'#8a5a4a'},
   rotger:{f:'kurz',auge:'schmal',iris:'#c07a3a',narbe:1,braue:1.2,kette:'#e0c070'},
   utz:{f:'locken',auge:'rund',iris:'#5a90b0',freck:1},
   thea:{f:'dutt',auge:'klar',iris:'#5a6a4a'}
 });
-for(const id of['arndt','gerlind','rotger','utz','thea'])nfAnmelden(id);
-Object.assign(PORT,{Arndt:'arndt',Gerlind:'gerlind','Inquisitor Rotger':'rotger','Knappe Utz':'utz','Feldscherin Thea':'thea'});
+for(const id of['arndt','roswitha','rotger','utz','thea'])nfAnmelden(id);
+Object.assign(PORT,{Arndt:'arndt',Roswitha:'roswitha','Inquisitor Rotger':'rotger','Knappe Utz':'utz','Feldscherin Thea':'thea'});
 
 /* ---------- Zustand ---------- */
 const nkGruppe=()=>S.ttP||S.party;                          // Kaels Gruppe, auch während sie getrennt ist
@@ -66,6 +66,8 @@ function nkParty(t){
 /* ---------- Karten: dieselben Orte bei Nacht ---------- */
 MAPS.tt_klamm={name:'Dornenklamm · in derselben Nacht',bg:MAPS.klamm.bg,rows:MAPS.klamm.rows,exits:[]};
 MAPS.tt_hoehle={name:'Alte Höhle · in derselben Nacht',bg:MAPS.hoehle.bg,rows:MAPS.hoehle.rows,exits:[]};
+// Die Höhle sieht aus wie im Finale (js/finalhoehle.js)
+for(const L of[LS_KARTE,LS_NACH,LS_LEBEN])L.tt_hoehle=L.hoehle;
 SOLL_LV.tt_klamm=SOLL_LV.klamm;SOLL_LV.tt_hoehle=SOLL_LV.klamm;
 
 /* ---------- Ablauf ---------- */
@@ -125,7 +127,7 @@ function nkGoal(){
   }
   if(!F.hanne)return z('nkhanne','Nach Hanne sehen');
   if(!F.spalt)return z('nkspalt','Durch den Felsspalt am Ausgang der Kammer sehen');
-  return z('nkgerlind','Mit Gerlind sprechen');
+  return z('nkroswitha','Mit Roswitha sprechen');
 }
 
 /* ---------- Figuren ---------- */
@@ -171,7 +173,7 @@ function nkEnts(){
     p('nkmila',9,15,{look:'mila',talk:()=>say('Mila','Ich bin nicht müde. Ich passe auf Hanne auf.')});
     p('nktomek',11,16,{look:'tomek',talk:()=>say('Tomek','Wenn der Ritter kommt, haue ich ihn. Mit dem Löffel.')});
     p('nkhanne',13,15,{look:'hanne',talk:nkHanne});
-    p('nkgerlind',16,14,{look:'gerlind',talk:nkGerlind});
+    p('nkroswitha',16,14,{look:'roswitha',talk:nkRoswitha});
     p('nkfl1',17,12,{look:'fluechtlingin',talk:()=>say('Flüchtende','Ich habe die Schuhe schon an. Seit drei Wochen.')});
     p('nkfl2',5,15,{look:'alter',talk:()=>say('Alter Mann','In Weidenau hatte ich zwei Kühe. Ich frage mich, wer sie jetzt melkt.')});
     if(f.nkA===1)p('nkarndt',10,13,{look:'arndt',bild:nkDecke(LK.arndt),talk:()=>say('Arndt','Der Axtmann hat nicht gefragt, wo wir sind. Er hat mich gebeten, es ihm nicht zu sagen.')});
@@ -221,9 +223,9 @@ async function nkRotger(){
 /* ---------- 3 · Lyra: bleiben oder gehen ---------- */
 async function nkHanne(){const F=S.ttF;if(F.hanne)return say('Hanne','Mir ist warm. Darf ich trotzdem die Decke behalten?');F.hanne=1;await sz('nkHanne')}
 async function nkSpalt(){S.ttF.spalt=1;await sz('nkSpalt')}
-async function nkGerlind(){
-  const F=S.ttF,f=S.flags;if(!F.hanne||!F.spalt)return sz('nkGerlind0');
-  await sz('nkGerlind');
+async function nkRoswitha(){
+  const F=S.ttF,f=S.flags;if(!F.hanne||!F.spalt)return sz('nkRoswitha0');
+  await sz('nkRoswitha');
   const w=await ask('Was entscheidet Lyra?',['Alle bleiben zusammen','Die neun gehen heute Nacht']);
   if(w===1){f.nkF=nkWissen()?3:2;await sz(f.nkF===2?'nkGehenFrei':'nkGehenFang')}
   else if(!nkWissen()){f.nkF=1;await sz('nkBleiben')}
@@ -254,7 +256,7 @@ async function nkGeschenk(k,ding,n,erst,dann,wer){
   const f=S.flags,sl=S.seal,p=(id,x,y,o)=>a.push({id,x,y,shadow:sl,...o});
   if(f.nkA===1)p('nkarndt',15,14,{look:'arndt',...(sl?{}:{bild:nkDecke(LK.arndt)}),talk:f.endB?()=>nkGeschenk('nkGabeA','feder',2,'Ich kann noch nicht laufen, aber packen kann ich. Nehmt das mit.','Hanne hat meine Schiene bemalt. Es soll ein Pferd sein.','Arndt'):null});
   if(f.nkF===1){
-    p('nkgerlind',16,16,{look:'gerlind',talk:f.endB?()=>nkGeschenk('nkGabeW','aether',2,'Das hier wollte ich nie brauchen. Jetzt brauchst du es dringender.','Wir sind noch neun. Ich habe eben erst gezählt.','Gerlind'):null});
+    p('nkroswitha',7,14,{look:'roswitha',talk:f.endB?()=>nkGeschenk('nkGabeW','aether',2,'Das hier wollte ich nie brauchen. Jetzt brauchst du es dringender.','Wir sind noch neun. Ich habe eben erst gezählt.','Roswitha'):null});
     p('nkfl1',18,15,{look:'fluechtlingin',talk:f.endB?()=>say('Flüchtende','Drei Wochen lang hatte ich die Schuhe an. Heute Nacht ziehe ich sie aus.'):null});
     p('nkfl2',5,15,{look:'alter',talk:f.endB?()=>say('Alter Mann','Du hast mich angesehen. Eben. Das war das erste Mal, oder?'):null})}
   return a}}
@@ -286,13 +288,13 @@ async function nkGeschenk(k,ding,n,erst,dann,wer){
 
 /* ---------- Abspann ---------- */
 const NK_TAFEL={
- 1:{n:'Neun Leute',ton:'tag',bg:['berge'],p:[['haus',190]],f:[['gerlind',120,'idle'],['fluechtlingin',80,'idle']],t:['Gerlind und ihre acht Leute erzählen bis heute von der Nacht, in der alle zusammenblieben. Es ist keine lange Geschichte. Keiner fehlt darin.','Gerlind and her eight still tell the story of the night they all stayed together. It isn’t a long story. Nobody is missing from it.']},
- 2:{n:'Neun Leute',ton:'abend',bg:['berge'],p:[['haus',180]],f:[['gerlind',110,'idle']],t:['Gerlind kam mit acht Leuten über die Berge. Drüben bauten sie ein Haus, und die Stube wurde viel zu groß. Sie sagten, da kommen noch welche.','Gerlind crossed the mountains with eight others. On the far side they built a house with a room much too big for them. More are coming, they said.']},
+ 1:{n:'Neun Leute',ton:'tag',bg:['berge'],p:[['haus',190]],f:[['roswitha',120,'idle'],['fluechtlingin',80,'idle']],t:['Roswitha und ihre acht Leute erzählen bis heute von der Nacht, in der alle zusammenblieben. Es ist keine lange Geschichte. Keiner fehlt darin.','Roswitha and her eight still tell the story of the night they all stayed together. It isn’t a long story. Nobody is missing from it.']},
+ 2:{n:'Neun Leute',ton:'abend',bg:['berge'],p:[['haus',180]],f:[['roswitha',110,'idle']],t:['Roswitha kam mit acht Leuten über die Berge. Drüben bauten sie ein Haus, und die Stube wurde viel zu groß. Sie sagten, da kommen noch welche.','Roswitha crossed the mountains with eight others. On the far side they built a house with a room much too big for them. More are coming, they said.']},
  3:{n:'Neun Leute',ton:'nacht',p:[['burg',170]],t:['Neun Leute aus der Höhle blieben in den Zellen unter der Kathedrale. In den Büchern steht: neun Schatten, verwahrt. Mehr steht da nicht.','Nine people from the cave stayed in the cells beneath the cathedral. The books say: nine shadows, in custody. They say nothing more.']},
- '3auf':{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['gerlind',110,'idle']],t:['Als man die Zellen öffnete, waren neun Striche an der Wand, jeden Tag neu gezogen. Gerlind trat als Letzte ins Licht und zählte nach.','When the cells were opened, there were nine marks on the wall, drawn afresh every day. Gerlind was the last to step into the light. She counted again.']},
- 4:{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['gerlind',110,'idle'],['alter',70,'idle']],t:['Kael hatte die Zellen geöffnet, bevor {er|sie} zu Aurelian ging. Gerlind zählte ihre Leute, einmal, zweimal. Neun. Sie zählt sie bis heute, jeden Abend.','The cells had been opened before Kael went on to Aurelian. Gerlind counted her people once, then twice. Nine. She still counts them, every evening.']},
+ '3auf':{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['roswitha',110,'idle']],t:['Als man die Zellen öffnete, waren neun Striche an der Wand, jeden Tag neu gezogen. Roswitha trat als Letzte ins Licht und zählte nach.','When the cells were opened, there were nine marks on the wall, drawn afresh every day. Roswitha was the last to step into the light. She counted again.']},
+ 4:{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['roswitha',110,'idle'],['alter',70,'idle']],t:['Kael hatte die Zellen geöffnet, bevor {er|sie} zu Aurelian ging. Roswitha zählte ihre Leute, einmal, zweimal. Neun. Sie zählt sie bis heute, jeden Abend.','The cells had been opened before Kael went on to Aurelian. Roswitha counted her people once, then twice. Nine. She still counts them, every evening.']},
  l1:{n:'Neun Leute',ton:'winter',bg:['berge'],p:[['kerze',150]],t:['Neun Leute waren bei Lyra geblieben, weil sie es für sicherer hielt. In Kaels Bericht stand: Nest geräumt.','Nine people had stayed with Lyra because she thought it was safer. Kael’s report read: nest cleared.']},
- l2:{n:'Neun Leute',ton:'nacht',bg:['berge'],p:[['haus',180]],f:[['gerlind',120,'idle']],t:['Neun Leute waren in der Nacht davor gegangen. Sie leben hinter den Bergen. Im Fenster steht eine Laterne, falls noch jemand nachkommt.','Nine people had left the night before. They live beyond the mountains. A lantern stands in the window, in case anyone else is coming.']},
+ l2:{n:'Neun Leute',ton:'nacht',bg:['berge'],p:[['haus',180]],f:[['roswitha',120,'idle']],t:['Neun Leute waren in der Nacht davor gegangen. Sie leben hinter den Bergen. Im Fenster steht eine Laterne, falls noch jemand nachkommt.','Nine people had left the night before. They live beyond the mountains. A lantern stands in the window, in case anyone else is coming.']},
  a1:{n:'Arndt',ton:'tag',bg:['huegel'],p:[['haus',190]],f:[['arndt',110,'idle'],['hanne',150,'victory',1,1.5]],t:['Arndt hinkt. Wenn man ihn fragt, erzählt er von einem Riesen mit einer Axt, der kein Geld wollte. Brann sagt, das müsse ein anderer gewesen sein.','Arndt walks with a limp. If you ask him, he tells you about a giant with an axe who didn’t want any money. Brann says it must have been somebody else.']},
  a1l:{n:'Arndt',ton:'nacht',p:[['haus',180,{w:44}]],f:[['brann',110,'idle']],t:['Brann fragte einmal, ob unter den Schatten einer mit geschientem Bein war. Kael wusste es nicht mehr.','Brann once asked whether one of the shadows had a splint on its leg. Kael couldn’t remember.']},
  a2:{n:'Der Stiefel',ton:'morgen',bg:['wald'],p:[['blumen',130]],t:['Am Bach in der Dornenklamm steht ein einzelner Stiefel auf einem Stein. Im Frühjahr wächst etwas darin. Niemand weiß, wer ihn dort hingestellt hat. Brann weiß es.','By the stream in the Thorn Gorge, a single boot stands on a rock. Something grows in it every spring. Nobody knows who put it there. Brann knows.']}
@@ -427,10 +429,10 @@ szNeu({
   ['','Durch den Spalt sieht man die Klamm. Ein Dutzend Fackeln irrt weit im Osten über die Wiese.','Through the crack you can see the gorge. Far to the east, a dozen torches are wandering around the meadow.',()=>S.flags.nkC===2&&!S.flags.nkDrache],
   ['','Durch den Spalt sieht man die Klamm. Oben am Eingang brennt ein einzelnes Lagerfeuer. Niemand geht davon weg.','Through the crack you can see the gorge. A single campfire burns up at the entrance. No one is leaving it.',()=>S.flags.nkC===3&&!S.flags.nkVerr],
   ['','Der Pfad in die Berge liegt dunkel und leer da.','The trail into the mountains lies dark and empty.',()=>!nkWissen()]],
- nkGerlind0:[['Gerlind','Erst das Kind. Und dann sieh für mich durch den Spalt, meine Augen taugen nichts mehr.','The child first. And then look through the crack for me. My eyes are no good anymore.']],
- nkGerlind:[['Gerlind','Neun von uns können laufen, Lyra. Vielleicht kommt so eine Nacht nicht wieder.','Nine of us can walk, Lyra. We may not get another night like this.'],
+ nkRoswitha0:[['Roswitha','Erst das Kind. Und dann sieh für mich durch den Spalt, meine Augen taugen nichts mehr.','The child first. And then look through the crack for me. My eyes are no good anymore.']],
+ nkRoswitha:[['Roswitha','Neun von uns können laufen, Lyra. Vielleicht kommt so eine Nacht nicht wieder.','Nine of us can walk, Lyra. We may not get another night like this.'],
   ['Lyra','Hanne hat Fieber. Und ohne sie gehen Mila und Tomek keinen Schritt.','Hanne has a fever. And Mila and Tomek won’t take a step without her.'],
-  ['Gerlind','Dann bleibst du mit den dreien, und wir gehen. Oder wir bleiben alle. Du hast uns hergebracht, also sagst du es.','Then you stay with the three of them, and we go. Or we all stay. You brought us here, so it’s your call.'],
+  ['Roswitha','Dann bleibst du mit den dreien, und wir gehen. Oder wir bleiben alle. Du hast uns hergebracht, also sagst du es.','Then you stay with the three of them, and we go. Or we all stay. You brought us here, so it’s your call.'],
   ['Lyra','Kael hätte das sofort gewusst. Kael hat immer alles sofort gewusst. Das war ja das Schlimme.','Kael would have known right away. Kael always knew everything right away. That was the trouble.'],
   ['Morla','Sieh nicht mich an. Ich entscheide hier nur, wann der Brei fertig ist.','Don’t look at me. All I decide around here is when the porridge is done.',nkG('morla')]],
  nkBleiben:[['','Sie löschen das Feuer und rücken zusammen. Sieben Decken reichen, wenn sich niemand umdreht.','They put out the fire and huddle together. Seven blankets are enough, as long as nobody rolls over.'],
@@ -440,13 +442,13 @@ szNeu({
   ['Lyra','Alle hinter mich.','Everyone behind me.'],
   ['Morla','Na endlich. Und ich dachte, ich langweile mich bis zum Frühstück.','At last. And here I thought I’d be bored until breakfast.',nkG('morla')]],
  nkGehalten:[['','Die Ritter lassen die Fässer fallen und rennen. Vor dem Spalt wird es wieder dunkel.','The knights drop the barrels and run. Outside the crack, it goes dark again.'],
-  ['Gerlind','Und wenn sie wiederkommen?','And if they come back?'],['Lyra','Dann stehe ich wieder hier.','Then I’ll be standing here again.']],
+  ['Roswitha','Und wenn sie wiederkommen?','And if they come back?'],['Lyra','Dann stehe ich wieder hier.','Then I’ll be standing here again.']],
  nkVerloren:[['','Als Lyra zu sich kommt, ist es still. Neun Schlafplätze sind leer.','When Lyra comes to, it is quiet. Nine sleeping places are empty.'],
   ['Mila','Wir waren hinter dem Kessel. Wir haben keinen Mucks gemacht.','We were behind the pot. We didn’t make a sound.']],
- nkGehenFrei:[['Gerlind','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
+ nkGehenFrei:[['Roswitha','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
   ['','Neun Leute steigen in die Dunkelheit. Lyra hört ihnen nach, bis nur noch der Regen zu hören ist.','Nine people climb into the darkness. Lyra listens after them until only the rain is left.'],
   ['','Kurz vor dem Morgen blinkt hoch oben am Grat ein Licht, dreimal. Das heißt: Wir sind drüben.','Just before dawn, a light blinks three times high on the ridge. It means: we’re across.']],
- nkGehenFang:[['Gerlind','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
+ nkGehenFang:[['Roswitha','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
   ['','Neun Leute steigen in die Dunkelheit. Unten werden aus einem Dutzend Fackeln zwei Dutzend. Jemand ruft.','Nine people climb into the darkness. Below, a dozen torches become two dozen. Someone calls out.'],
   ['','Dann ruft niemand mehr.','Then no one calls anymore.'],
   ['Lyra','Ich habe die Fackeln gesehen. Ich habe sie gesehen und trotzdem gesagt: Geht.','I saw the torches. I saw them, and I still told them to go.']],
@@ -488,7 +490,7 @@ szNeu({
   ['K','...Ich habe ihn rufen hören.','...I heard him calling.',nkW('nkA',2)],
   ['Lyra','Neun hat der Orden geholt. Sie sitzen in den Zellen unter der Kathedrale. Ich zähle sie jeden Abend mit.','The Order took nine of us. They’re in the cells beneath the cathedral. I still count them every evening.',nkW('nkF',3)],
   ['Lyra','Neun sind schon hinter den Bergen. Das habe ich entschieden, ohne dich. Ich wollte, dass du das weißt.','Nine are already beyond the mountains. I made that decision without you. I wanted you to know.',nkW('nkF',2)],
-  ['Gerlind','So siehst du also aus ohne das Ding. Jünger, als ich dachte.','So that’s what you look like without that thing. Younger than I thought.',nkW('nkF',1)]],
+  ['Roswitha','So siehst du also aus ohne das Ding. Jünger, als ich dachte.','So that’s what you look like without that thing. Younger than I thought.',nkW('nkF',1)]],
  nkRotAusgang:[['','Am Ausgang brennen Fackeln. Dort hat jemand gewartet.','Torches are burning at the exit. Someone has been waiting there.'],
   ['Inquisitor Rotger','Kael. Und kein Siegel. Dann stimmt es also.','Kael. And no seal. So it’s true, then.'],
   ['K','Geht zur Seite. Da unten sind Kinder.','Step aside. There are children down there.'],
@@ -504,9 +506,9 @@ szNeu({
  nkUtzDom:[['','Hinter einem Pfeiler steht ein Knappe. An seinem Kragen fehlt das Siegel.','A squire is standing behind a pillar. The seal is missing from his collar.'],
   ['Knappe Utz','Ich sollte Euch aufhalten. Ich habe gesagt, ich hole Verstärkung.','I was supposed to stop you. I said I’d fetch reinforcements.'],
   ['Knappe Utz','Hauptmann Cassian hat einmal Nein gesagt. Ich wollte wissen, ob ich das auch kann.','Captain Cassian said no once. I wanted to see if I could do it, too.']],
- nkZellenKreis:[['','Unter den Befreiten des Alten Kreises sind neun Leute aus der Höhle. Gerlind geht als Letzte und zählt.','Among those the Old Circle has freed are nine people from the cave. Gerlind walks last, counting.']],
+ nkZellenKreis:[['','Unter den Befreiten des Alten Kreises sind neun Leute aus der Höhle. Roswitha geht als Letzte und zählt.','Among those the Old Circle has freed are nine people from the cave. Roswitha walks last, counting.']],
  nkZellen:[['','Die Tür springt auf. Neun Gesichter blinzeln in das Licht.','The door bursts open. Nine faces blink into the light.'],
-  ['Gerlind','Neun. Du darfst gern nachzählen.','Nine. You’re welcome to count.'],['K','Neun.','Nine.']],
+  ['Roswitha','Neun. Du darfst gern nachzählen.','Nine. You’re welcome to count.'],['K','Neun.','Nine.']],
  nkZellenZu:[['','Kael geht weiter. Hinter {ihm|ihr} fängt die Stimme wieder bei eins an.','Kael walks on. Behind {him|her}, the voice starts again at one.']],
  nkBrann:[['Brann','In der Klamm hab ich einen aus dem Wasser gezogen. Ohne Sold. Seitdem schlafe ich besser. Unheimlich ist das.','I pulled a man out of the water in the gorge. No pay. I’ve slept better ever since. It’s creepy.',nkW('nkA',1)],
   ['Brann','In der Klamm hat einer gerufen, und ich hab dich zuerst geholt. Seinen Stiefel hab ich noch. Ich weiß nicht, wohin damit.','A man was calling in the gorge, and I got you out first. I’ve still got his boot. I don’t know where to put it.',nkW('nkA',2)]]
@@ -517,10 +519,10 @@ wrEN({
  'Eine Nacht lang spielst du die Gefährten, ohne Kael. Was sie entscheiden, gilt, auch später noch.':'For one night you play the companions, without Kael. What they decide will stand, and it will matter later.',
  'Folge dem goldenen Pfeil. Ein Menü gibt es hier nicht.':'Follow the golden arrow. There is no menu here.',
  'Ohne Kael gibt es hier kein Menü':'There is no menu here without Kael',
- 'Arndt':'Arndt','Gerlind':'Gerlind','Inquisitor Rotger':'Inquisitor Rotger','Knappe Utz':'Squire Utz','Feldscherin Thea':'Surgeon Thea','Neun Leute':'Nine People','Der Stiefel':'The Boot','Die fehlende Nacht':'The Missing Night',
+ 'Arndt':'Arndt','Roswitha':'Roswitha','Inquisitor Rotger':'Inquisitor Rotger','Knappe Utz':'Squire Utz','Feldscherin Thea':'Surgeon Thea','Neun Leute':'Nine People','Der Stiefel':'The Boot','Die fehlende Nacht':'The Missing Night',
  'Nach Spuren von Kael suchen':'Search for traces of Kael','Den Rittern im Westen in den Weg treten':'Stand in the way of the knights to the west','Kael im Osten oder den Mann im Westen retten':'Save Kael in the east or the man in the west',
  'Mit dem Knappen am Feuer sprechen':'Talk to the squire by the fire','Die Feldscherin um Hilfe bitten':'Ask the surgeon for help','Mit Inquisitor Rotger sprechen':'Talk to Inquisitor Rotger',
- 'Nach Hanne sehen':'Check on Hanne','Durch den Felsspalt am Ausgang der Kammer sehen':'Look through the crack in the rock by the chamber exit','Mit Gerlind sprechen':'Talk to Gerlind',
+ 'Nach Hanne sehen':'Check on Hanne','Durch den Felsspalt am Ausgang der Kammer sehen':'Look through the crack in the rock by the chamber exit','Mit Roswitha sprechen':'Talk to Roswitha',
  'Was tut Brann?':'What does Brann do?','Kael herausziehen':'Pull Kael out','Erst zu dem Mann im Westen':'Go to the man in the west first','Den Mann herausziehen':'Pull the man out','Erst zu Kael im Osten':'Go to Kael in the east first',
  'Was sagt Cassian?':'What does Cassian say?','Ihm die Höhle zeigen':'Show him the cave','Ihm einen falschen Weg zeigen':'Send him the wrong way','Den Befehl verweigern':'Refuse the order',
  'Was entscheidet Lyra?':'What does Lyra decide?','Alle bleiben zusammen':'Everyone stays together','Die neun gehen heute Nacht':'The nine leave tonight',

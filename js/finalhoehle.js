@@ -70,7 +70,7 @@ function fhSchein(rgb,r){const k=rgb+r;if(fhGlut[k])return fhGlut[k];const c=doc
 LS_LEBEN.hoehle=(ox,oy)=>{for(const[x,y,n]of FH_KRISTALL){const a=x-ox-14,b=y-oy-29;if(a>W||b>H||a<-28||b<-30)continue;g.drawImage(fhKristall(n),a,b);
   const k=(now/1700+x*.37)%5;if(k<.3){g.fillStyle='#ffffff';const c=a+14,d=b+30-[0,9,14,22][n];g.fillRect(c-1,d,3,1);g.fillRect(c,d-1,1,3)}}};
 {const alt=drawNight;drawNight=function(ox,oy){
-  if(!S||S.map!=='hoehle')return alt(ox,oy);
+  if(!S||S.map!=='hoehle'&&S.map!=='tt_hoehle')return alt(ox,oy);
   const loch=(x,y,rx,ry,k)=>{if(x<-rx||x>W+rx||y<-ry||y>H+ry)return;nc.save();nc.translate(x,y);nc.scale(1,ry/rx);const G=nc.createRadialGradient(0,0,0,0,0,rx);G.addColorStop(0,`rgba(0,0,0,${k})`);G.addColorStop(.55,`rgba(0,0,0,${k*.62})`);G.addColorStop(1,'rgba(0,0,0,0)');nc.fillStyle=G;nc.fillRect(-rx,-rx,rx*2,rx*2);nc.restore()};
   nc.globalCompositeOperation='source-over';nc.clearRect(0,0,W,H);nc.fillStyle='rgba(5,6,22,.56)';nc.fillRect(0,0,W,H);nc.globalCompositeOperation='destination-out';
   loch(P.px-ox+8,P.py-oy+6,60,60,.85);loch(184-ox,236-oy,112,66,1);loch(184-ox,186-oy,130,22,.6);loch(128-ox,96-oy,52,34,.7);
@@ -82,7 +82,7 @@ LS_LEBEN.hoehle=(ox,oy)=>{for(const[x,y,n]of FH_KRISTALL){const a=x-ox-14,b=y-oy
   g.globalAlpha=.5*p;g.drawImage(fhSchein('80,190,230',46),128-ox-46,96-oy-46);
   for(const e of feuer){g.globalAlpha=.7+.08*Math.sin(now/130);g.drawImage(fhSchein('255,140,50',52),e.x*T+8-52-ox,e.y*T+8-52-oy)}
   // Tageslicht fällt durch einen Spalt auf den Platz der Kinder
-  const lx=184-ox,ly=262-oy;g.globalAlpha=p;for(const[a,b,k]of[[13,46,.13],[7,28,.12],[3,13,.1]]){const G=g.createLinearGradient(0,ly-108,0,ly);G.addColorStop(0,'rgba(255,244,206,0)');G.addColorStop(.4,`rgba(255,244,206,${k*1.25})`);G.addColorStop(.82,`rgba(255,238,190,${k*.7})`);G.addColorStop(1,'rgba(255,238,190,0)');g.fillStyle=G;g.beginPath();g.moveTo(lx-26-a,ly-108);g.lineTo(lx-26+a,ly-108);g.lineTo(lx+b,ly);g.lineTo(lx-b,ly);g.fill()}
+  const lx=184-ox,ly=262-oy;g.globalAlpha=S.nk?p*.4:p;for(const[a,b,k]of[[13,46,.13],[7,28,.12],[3,13,.1]]){const G=g.createLinearGradient(0,ly-108,0,ly);G.addColorStop(0,'rgba(255,244,206,0)');G.addColorStop(.4,`rgba(255,244,206,${k*1.25})`);G.addColorStop(.82,`rgba(255,238,190,${k*.7})`);G.addColorStop(1,'rgba(255,238,190,0)');g.fillStyle=G;g.beginPath();g.moveTo(lx-26-a,ly-108);g.lineTo(lx-26+a,ly-108);g.lineTo(lx+b,ly);g.lineTo(lx-b,ly);g.fill()}
   g.restore();
   // Staub im Licht, Funken über der Quelle
   for(let i=0;i<20;i++){const k=(now/11000+i*.137)%1,x=lx-24*(1-k)+Math.sin(now/1700+i*2.3)*(12+k*24),y=ly-104+k*100;g.globalAlpha=.75*Math.sin(k*Math.PI);g.fillStyle=i%4?'#fff0c0':'#ffffff';g.fillRect(Math.round(x),Math.round(y),1,1)}

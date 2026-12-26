@@ -97,7 +97,7 @@ const WAHL = { // Antworten je Sprache
 
 // ---------- Die Nacht durchspielen ----------
 const NACHT = [
-  { name: 'nacht-luege-de', lang: 'de', wer: ['brann', 'cassian', 'serana', 'hasel'], a: 1, c: 2, l: 1, s: 1, soll: { nkA: 1, nkC: 2, nkF: 1, nkSag: 1, nkWunde: 1 }, bilder: 1 },
+  { name: 'nacht-luege-de', lang: 'de', wer: ['brann', 'cassian', 'levin', 'hasel'], a: 1, c: 2, l: 1, s: 1, soll: { nkA: 1, nkC: 2, nkF: 1, nkSag: 1, nkWunde: 1 }, bilder: 1 },
   { name: 'nacht-verrat-en', lang: 'en', fem: 1, wer: ['brann', 'cassian', 'ivette'], a: 2, c: 1, l: 2, s: 2, soll: { nkA: 2, nkC: 1, nkF: 3, nkSag: 2, nkWunde: 0 } },
   { name: 'nacht-allein-en', lang: 'en', wer: [], a: 1, c: 3, l: 2, soll: { nkA: 1, nkC: 3, nkF: 2, nkWunde: 1 } },
   { name: 'nacht-hoehle-gehalten', lang: 'de', wer: ['morla', 'brann'], a: 1, c: 1, l: 1, s: 2, soll: { nkA: 1, nkC: 1, nkF: 1, nkWunde: 0 } },
@@ -140,10 +140,10 @@ async function nacht(f) {
 
 // ---------- Höhle: Siegel fällt, Ausgang ----------
 const HOEHLE = [
-  { name: 'hoehle-verrat', lang: 'de', wer: ['cassian', 'brann'], fl: { nkA: 1, nkC: 1, nkF: 1, nkSag: 1, nkWunde: 0, nkDabei: 1 }, rot: 1, rx: [/Ich habe ihnen den Weg hierher gezeigt/, /Euer Axtmann/, /Rotger lässt den Stab/, /Die Mütter passen/], ent: ['nkarndt', 'nkgerlind'] },
+  { name: 'hoehle-verrat', lang: 'de', wer: ['cassian', 'brann'], fl: { nkA: 1, nkC: 1, nkF: 1, nkSag: 1, nkWunde: 0, nkDabei: 1 }, rot: 1, rx: [/Ich habe ihnen den Weg hierher gezeigt/, /Euer Axtmann/, /Rotger lässt den Stab/, /Die Mütter passen/], ent: ['nkarndt', 'nkroswitha'] },
   { name: 'hoehle-gefangen-en', lang: 'en', fem: 1, wer: ['cassian', 'serana'], fl: { nkA: 2, nkC: 3, nkVerr: 1, nkF: 3, nkDabei: 1 }, rot: 1, rx: [/I said no/, /He has big boots/, /The Order took nine/, /Mother Oda knows/], ent: [], treu: 1 },
   { name: 'hoehle-frei-en', lang: 'en', wer: ['cassian'], fl: { nkA: 1, nkC: 2, nkF: 2, nkSag: 2, nkWunde: 1, nkDabei: 1 }, rot: 0, rx: [/I lied to an inquisitor/, /needle and thread/, /Nine are already beyond/, /Mother Oda knows/], ent: ['nkarndt'], treu: 1 },
-  { name: 'hoehle-ohne-kapitel', lang: 'de', wer: ['cassian'], fl: { nkDone: 0, hoehle: 1 }, rot: 0, rx: [/Die Mütter passen/], nicht: /Arndt|Gerlind|Rotger/, ent: [] }
+  { name: 'hoehle-ohne-kapitel', lang: 'de', wer: ['cassian'], fl: { nkDone: 0, hoehle: 1 }, rot: 0, rx: [/Die Mütter passen/], nicht: /Arndt|Roswitha|Rotger/, ent: [] }
 ];
 async function hoehle(f) {
   log('Start', f.name);
