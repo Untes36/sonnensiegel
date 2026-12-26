@@ -202,14 +202,14 @@ function shopBeutel(x,c){
   return`<div class="btl"><span>Im Gepäck</span> ${p||'<span class="sb">–</span>'}</div>`;
 }
 async function shop(who,greet,o={}){
-  await say(who,greet);
+  await say(who,greet);await rfHandelSatz(who);
   const tier=k=>(EQ[k].ch||1)<=S.chap&&(o.wide||(EQ[k].ch||1)>=S.chap-1);
   const cats=o.cats||(o.only!=null?[o.only]:[0,1,2]);
   while(true){
     const CN=['Waffen','Rüstungen, Helme, Schmuck','Gegenstände'];
     let c;
     if(cats.length===1){c=cats[0];if(o._once)break;o._once=1}
-    else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`});if(c<0||c===cats.length)break;c=cats[c]}
+    else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`+rfLadenTitel()});if(c<0||c===cats.length)break;c=cats[c]}
     let st=0;
     while(true){
       let list;
@@ -219,7 +219,7 @@ async function shop(who,greet,o={}){
       const inf=el('shopi'),info=i=>{const x=list[i];if(!x&&c!==2){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=(x?shopInfo(x):'')+shopBeutel(x,c);if(!x)return;
         const it=x.gear&&EQ[x.k],m=it&&it.v&&S.party.find(m=>it.who.includes(m.id)); // so sieht das Stück an der Figur aus
         if(m){const c=document.createElement('canvas');c.width=150;c.height=166;c.className='shopfig';drawPrev(c,{...m,zeigH:it.s==='h',eq:{...m.eq,[it.s]:x.k}});inf.append(c)}};
-      const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+(x.gear?'':`×${S.items[x.k]||0} · `)+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,start:st,move:info});
+      const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+(x.gear?'':`×${S.items[x.k]||0} · `)+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`+rfLadenTitel(),start:st,move:info});
       inf.remove();
       if(r<0||r===list.length)break;
       const x=list[r];st=r;S.gold-=x.p;
@@ -229,10 +229,11 @@ async function shop(who,greet,o={}){
   }
 }
 async function inn(){
-  const r=await ask('Ein Bett für die Nacht kostet 10 Gold. Bleibt Ihr?',['Übernachten (10 G)','Nein danke'],'Wirt');
+  const p=rfBett();// Preis je nach Ruf (ortsruf.js)
+  const r=await ask(p===0?'Ein Bett für die Nacht? Für Euch kostet das nichts. Bleibt Ihr?':p===15?'Ein Bett für die Nacht kostet... fünfzehn Gold. Bleibt Ihr?':'Ein Bett für die Nacht kostet 10 Gold. Bleibt Ihr?',[p===0?'Übernachten (umsonst)':`Übernachten (${p} G)`,'Nein danke'],'Wirt');
   if(r!==0)return;
-  if(S.gold<10)return say('Wirt','Ohne Gold kein Bett. Nicht mal für Helden.');
-  S.gold-=10;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
+  if(S.gold<p)return say('Wirt','Ohne Gold kein Bett. Nicht mal für Helden.');
+  S.gold-=p;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
   await say('Wirt','Gut geschlafen? Alle Kräfte sind zurück. (Spielstand gespeichert.)');
   if(S.flags.hehler&&has('brann')&&!S.flags.brannstory)await brannStory();
   else await campTalk();
@@ -2128,7 +2129,7 @@ async function mainMenu(){
   let st=0;
   while(true){
     if(S.rb||S.tt){toast('In einer Erinnerung gibt es kein Menü');return}
-    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Monsterbuch','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
+    const L=['Ziele','Karte','Ruf','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Monsterbuch','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
     const d=menueRahmen();
     const r=await menu(L.map(l=>({l,ic:miURL(l)})),{host:d,start:st});
     d.remove();if(r>=0)st=r;
@@ -2136,6 +2137,7 @@ async function mainMenu(){
     if(r<0||k==='Schließen')return;
     if(k==='Ziele')await zieleMenu();
     if(k==='Karte')await mapMenu();
+    if(k==='Ruf')await info(rufHTML());
     if(k==='Status')await info(statusHTML());
     if(k==='Aufstellung')await formMenu();
     if(k==='Ausrüstung')await equipMenu();
