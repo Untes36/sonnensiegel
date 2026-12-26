@@ -8,6 +8,8 @@
 /* ---------- Flacheres Haar ----------
    Alles über einer Linie rückt näher an den Kopf. Die Linie liegt über den Augen, darum bleiben Gesicht und Längen, wie sie sind. */
 const FRI_FLACH={port:.8,kampf:.55,karte:.6},FRI_STARK={levin:.94,brann:.66,kael:.74,kaela:.74,tarek:.76};
+// Diese Helden behalten bei der Standardfrisur ihr altes, hohes Haar (Davids Wunsch, 26.12.); nur die neuen Frisuren liegen flach
+const FRI_HOCH={kaela:1};
 // Pinsel, der Punkte über der Linie y0 herunterholt; roh = der Pinsel darunter (für Knoten, die abstehen sollen); bis = helle Spitzen (Kaela)
 function friPinsel(M,y0,k,bis){
   const f=y=>y<y0?y0-(y0-y)*k:y,F=Object.create(M);F.roh=M.roh||M;
@@ -22,11 +24,13 @@ function friPinsel(M,y0,k,bis){
   hinten:(M,c)=>q.hinten(friPinsel(M,3,FRI_FLACH.kampf),c),vorn:(M,c)=>q.vorn(friPinsel(M,3,FRI_FLACH.kampf),{...c,A:(...a)=>A_(c.A,...a)})}};
  const alt=HELD.kampf;HELD.kampf=function(o,...r){
   const id=heId(o),HA=HELD.haar[id],V=friVon(o);let f=flach.get(HA);if(!f)flach.set(HA,f=um(HA));
-  HELD.haar[id]=V?um(HA,friKampf(V,o)):f;
+  HELD.haar[id]=V?um(HA,friKampf(V,o)):FRI_HOCH[id]?HA:f;
   try{return alt.call(this,o,...r)}finally{HELD.haar[id]=HA}};
- for(const k in VP_HELD)VP_HELD[k]=um(VP_HELD[k])}
-{const alt=heKarteHaar;heKarteHaar=function(M,...r){return alt(friPinsel(M,2.6,FRI_FLACH.karte),...r)}}
+ for(const k in VP_HELD)if(!FRI_HOCH[k])VP_HELD[k]=um(VP_HELD[k])}
+let friHoch=false;
+{const alt=heKarteHaar;heKarteHaar=function(M,...r){return alt(friHoch?M:friPinsel(M,2.6,FRI_FLACH.karte),...r)}}
 {const alt=heKarte;heKarte=function(o,...r){
+  if(FRI_HOCH[heId(o)]&&!friVon(o)){friHoch=true;try{return alt.call(this,o,...r)}finally{friHoch=false}}
   const id=heId(o),K=HE_KARTE[id],V=friVon(o),S_=V&&FRI_SCHMUCK[id],Z=S_&&!V.ohneSchmuck&&S_;
   const m=V?(...a)=>{if(id!=='kaela'&&!S_&&K.mehr)K.mehr(...a);const h=a[1].h,frei=!h||!['helm','kapuze','mitra','hut'].includes(h.t);if(frei&&V.karteMehr)V.karteMehr(friPinsel(a[0],2.6,FRI_FLACH.karte),a[1],a[2],K.farbe?K.farbe(o.hair):heHaar(o.hair));if(frei&&Z)Z.karte(friPinsel(a[0],2.6,FRI_FLACH.karte),a[2])}
     :K.mehr&&((M,...a)=>K.mehr(friPinsel(M,2.6,FRI_FLACH.karte),...a));
@@ -35,7 +39,7 @@ function friPinsel(M,y0,k,bis){
 // Porträt: derselbe Haarteil zweimal, unten wie er ist, oben gestaucht
 const friStauche=(fn,k,los)=>(M,q,F)=>{const x=M.x,y0=246,teil=(a,h,oben)=>{x.save();x.beginPath();x.rect(-400,a,1500,h);x.clip();if(oben){x.translate(0,y0);x.scale(1,k);x.translate(0,-y0)}M.keim(F.keim+los*131);fn(M,q,F);x.restore()};teil(y0-.6,900,0);teil(-500,y0+500.6,1)};
 {const alt=aFigur;aFigur=function(o){
-  const F=alt(o);if(!F)return F;const V=friVon(o),k=FRI_STARK[V?'':F.id]||FRI_FLACH.port;
+  const F=alt(o);if(!F)return F;const V=friVon(o);if(!V&&FRI_HOCH[F.id])return F;const k=FRI_STARK[V?'':F.id]||FRI_FLACH.port;
   if(V){F.hinten=(M,q,f)=>V.port.h(M,q,f);F.vorn=(M,q,f)=>{V.port.v(M,q,f);if(!F.hut&&!V.ohneSchmuck&&FRI_SCHMUCK[F.id])FRI_SCHMUCK[F.id].port(M)}}
   // Unter Hut und Helm schaut nur der untere Teil heraus
   if(!F.hut){F.hinten=friStauche(F.hinten,k,2);F.vorn=friStauche(F.vorn,k,7)}
