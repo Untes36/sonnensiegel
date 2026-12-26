@@ -587,7 +587,7 @@ function animeTeil(c,F,n,G,S){
 /* ---------- Einbau: fertige Bilder merken und in die Porträtfelder setzen ---------- */
 const A_BREITE=448,A_HOEHE=420,A_BILD=new Map();
 // Nur was man im Porträt sieht, gehört in den Schlüssel (Waffe, Beine und Bewegung nicht)
-const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,o.vampX?1:0,o.rp,...r]);
+const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.fri,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,o.vampX?1:0,o.rp,...r]);
 function animeBild(o,ex='neutral',talk,blink,schatten){
   const tier=o.pid||o.fid,key=aSchluessel(o,[ex,talk?1:0,blink?1:0,schatten?1:0]);let c=A_BILD.get(key);
   if(c){A_BILD.delete(key);A_BILD.set(key,c);return c}
