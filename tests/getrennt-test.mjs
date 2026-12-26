@@ -140,10 +140,10 @@ async function nacht(f) {
 
 // ---------- Höhle: Siegel fällt, Ausgang ----------
 const HOEHLE = [
-  { name: 'hoehle-verrat', lang: 'de', wer: ['cassian', 'brann'], fl: { nkA: 1, nkC: 1, nkF: 1, nkSag: 1, nkWunde: 0, nkDabei: 1 }, rot: 1, rx: [/Ich habe ihnen den Weg hierher gezeigt/, /Euer Axtmann/, /Rotger lässt den Stab/, /Die Mütter passen/], ent: ['nkarndt', 'nkwiebke'] },
+  { name: 'hoehle-verrat', lang: 'de', wer: ['cassian', 'brann'], fl: { nkA: 1, nkC: 1, nkF: 1, nkSag: 1, nkWunde: 0, nkDabei: 1 }, rot: 1, rx: [/Ich habe ihnen den Weg hierher gezeigt/, /Euer Axtmann/, /Rotger lässt den Stab/, /Die Mütter passen/], ent: ['nkarndt', 'nkgerlind'] },
   { name: 'hoehle-gefangen-en', lang: 'en', fem: 1, wer: ['cassian', 'serana'], fl: { nkA: 2, nkC: 3, nkVerr: 1, nkF: 3, nkDabei: 1 }, rot: 1, rx: [/I said no/, /He has big boots/, /The Order took nine/, /Mother Oda knows/], ent: [], treu: 1 },
   { name: 'hoehle-frei-en', lang: 'en', wer: ['cassian'], fl: { nkA: 1, nkC: 2, nkF: 2, nkSag: 2, nkWunde: 1, nkDabei: 1 }, rot: 0, rx: [/I lied to an inquisitor/, /needle and thread/, /Nine are already beyond/, /Mother Oda knows/], ent: ['nkarndt'], treu: 1 },
-  { name: 'hoehle-ohne-kapitel', lang: 'de', wer: ['cassian'], fl: { nkDone: 0, hoehle: 1 }, rot: 0, rx: [/Die Mütter passen/], nicht: /Arndt|Wiebke|Rotger/, ent: [] }
+  { name: 'hoehle-ohne-kapitel', lang: 'de', wer: ['cassian'], fl: { nkDone: 0, hoehle: 1 }, rot: 0, rx: [/Die Mütter passen/], nicht: /Arndt|Gerlind|Rotger/, ent: [] }
 ];
 async function hoehle(f) {
   log('Start', f.name);
@@ -181,7 +181,7 @@ async function hoehle(f) {
 // ---------- Kathedrale ----------
 const DOM = [
   { name: 'dom-rache-de', lang: 'de', fl: { nkA: 2, nkC: 2, nkF: 1, nkDrache: 1 }, rx: [/Mantel ist bis zu den Schultern/, /unter die Bank gerollt/], soll: { nkRot: 1, nkF: 1 } },
-  { name: 'dom-lutz-zellen-en', lang: 'en', fem: 1, fl: { nkA: 1, nkC: 3, nkF: 3 }, wahl: [['Open the cells', 0]], rx: [/said no once/, /welcome to count/], soll: { nkF: 4 } },
+  { name: 'dom-utz-zellen-en', lang: 'en', fem: 1, fl: { nkA: 1, nkC: 3, nkF: 3 }, wahl: [['Open the cells', 0]], rx: [/said no once/, /welcome to count/], soll: { nkF: 4 } },
   { name: 'dom-zellen-zu-de', lang: 'de', fl: { nkA: 1, nkC: 1, nkF: 3, nkRot: 1 }, wahl: [['Die Zellen öffnen', 1]], rx: [/fängt die Stimme wieder bei eins an/], soll: { nkF: 3 } },
   { name: 'dom-kreis-en', lang: 'en', fl: { nkA: 1, nkC: 1, nkF: 3, nkRot: 1, df1: 1, domHilfe: 0 }, kreis: 1, rx: [/Old Circle has freed/], soll: { nkF: 4 } }
 ];

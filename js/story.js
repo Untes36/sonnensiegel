@@ -202,14 +202,14 @@ function shopBeutel(x,c){
   return`<div class="btl"><span>Im Gepäck</span> ${p||'<span class="sb">–</span>'}</div>`;
 }
 async function shop(who,greet,o={}){
-  await say(who,greet);
+  await say(who,greet);await rfHandelSatz(who);
   const tier=k=>(EQ[k].ch||1)<=S.chap&&(o.wide||(EQ[k].ch||1)>=S.chap-1);
   const cats=o.cats||(o.only!=null?[o.only]:[0,1,2]);
   while(true){
     const CN=['Waffen','Rüstungen, Helme, Schmuck','Gegenstände'];
     let c;
     if(cats.length===1){c=cats[0];if(o._once)break;o._once=1}
-    else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`});if(c<0||c===cats.length)break;c=cats[c]}
+    else{c=await menu(cats.map(i=>({l:CN[i]})).concat([{l:'Fertig'}]),{cls:'side',title:`Gold: ${S.gold}`+rfLadenTitel()});if(c<0||c===cats.length)break;c=cats[c]}
     let st=0;
     while(true){
       let list;
@@ -219,7 +219,7 @@ async function shop(who,greet,o={}){
       const inf=el('shopi'),info=i=>{const x=list[i];if(!x&&c!==2){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=(x?shopInfo(x):'')+shopBeutel(x,c);if(!x)return;
         const it=x.gear&&EQ[x.k],m=it&&it.v&&S.party.find(m=>it.who.includes(m.id)); // so sieht das Stück an der Figur aus
         if(m){const c=document.createElement('canvas');c.width=150;c.height=166;c.className='shopfig';drawPrev(c,{...m,zeigH:it.s==='h',eq:{...m.eq,[it.s]:x.k}});inf.append(c)}};
-      const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+(x.gear?'':`×${S.items[x.k]||0} · `)+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`,start:st,move:info});
+      const r=await menu(list.map(x=>({l:x.l+(x.gear&&S.gear[x.k]?' ✓':''),r:(x.who?x.who+' · ':'')+(x.gear?'':`×${S.items[x.k]||0} · `)+x.p+' G',dis:S.gold<x.p})).concat([{l:'Zurück'}]),{cls:'side shopm shopl',title:`Gold: ${S.gold}`+rfLadenTitel(),start:st,move:info});
       inf.remove();
       if(r<0||r===list.length)break;
       const x=list[r];st=r;S.gold-=x.p;
@@ -229,10 +229,11 @@ async function shop(who,greet,o={}){
   }
 }
 async function inn(){
-  const r=await ask('Ein Bett für die Nacht kostet 10 Gold. Bleibt Ihr?',['Übernachten (10 G)','Nein danke'],'Wirt');
+  const p=rfBett();// Preis je nach Ruf (ortsruf.js)
+  const r=await ask(p===0?'Ein Bett für die Nacht? Für Euch kostet das nichts. Bleibt Ihr?':p===15?'Ein Bett für die Nacht kostet... fünfzehn Gold. Bleibt Ihr?':'Ein Bett für die Nacht kostet 10 Gold. Bleibt Ihr?',[p===0?'Übernachten (umsonst)':`Übernachten (${p} G)`,'Nein danke'],'Wirt');
   if(r!==0)return;
-  if(S.gold<10)return say('Wirt','Ohne Gold kein Bett. Nicht mal für Helden.');
-  S.gold-=10;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
+  if(S.gold<p)return say('Wirt','Ohne Gold kein Bett. Nicht mal für Helden.');
+  S.gold-=p;await fadeTo(1,400);healAll();save();await sleep(400);await fadeTo(0,400);
   await say('Wirt','Gut geschlafen? Alle Kräfte sind zurück. (Spielstand gespeichert.)');
   if(S.flags.hehler&&has('brann')&&!S.flags.brannstory)await brannStory();
   else await campTalk();
@@ -430,7 +431,7 @@ async function smithMenu(wer='Schmiedin'){
       if(r===sl.length){await info(matHTML());continue}
       if(r<0||r>sl.length)break;
       const k=sl[r],id=m.eq[k],u=upOf(id);
-      if(u>=upMax(m,id)){await info(`<h3>${esc(eqN(id,m))}</h3><p>${geRang('esse')>=4&&u===upBasis(k)?`${esc(m.n)} trägt schon ein Meisterstück. Mehr gibt der Ofen nicht her.`:u===upBasis(k)&&u>3?'Weiter kommt nur die Essegilde, ab dem Rang Altgeselle.':'Besser geht es nicht mehr.'}</p>`);continue}
+      if(u>=upMax(m,id)){await info(`<h3>${esc(eqN(id,m))}</h3><p>${VW[id]?'Kein Schmied fasst diese Waffe an. Sie wird von allein stärker, mit jedem Kapitel.':geRang('esse')>=4&&u===upBasis(k)?`${esc(m.n)} trägt schon ein Meisterstück. Mehr gibt der Ofen nicht her.`:u===upBasis(k)&&u>3?'Weiter kommt nur die Essegilde, ab dem Rang Altgeselle.':'Besser geht es nicht mehr.'}</p>`);continue}
       const gold=upGold(k,u),wege=upWege(k,u);let weg;
       if(k==='w'){
         weg=wege[0];const ok=S.gold>=gold&&matDa(weg);
@@ -589,11 +590,12 @@ async function bossStein(){
   if(has('brann'))await Br('Das war mal ein echtes Monster. Fühlt sich gut an, oder?');
 }
 async function campfire(){
-  const out=OUTDOOR.has(S.map)&&!IMMER_NACHT.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Reisen','Weitergehen');
+  const out=OUTDOOR.has(S.map)&&!IMMER_NACHT.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Reisen');if(S.map!=='rastplatz')opts.push('Ins eigene Lager');opts.push('Weitergehen');
   let wahl;
   while(true){
     wahl=opts[await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts)];
     if(!wahl||wahl==='Weitergehen')return;
+    if(wahl==='Ins eigene Lager'){if(await lgHin())return;continue}
     if(wahl!=='Reisen')break;
     if(await travelMenu())return;// abgebrochen oder hier nicht möglich: zurück ans Feuer
   }
@@ -1853,10 +1855,10 @@ function saveMeta(M){try{localStorage.setItem(METAKEY,JSON.stringify(M))}catch(e
 function endsHTML(M){const e=M.ends||[];return `<div class="ends">${ENDS.map(([k,n])=>`<span class="${e.includes(k)?'got':''}">${e.includes(k)?'◆ '+tr(n):'◇ ???'}</span>`).join('')}</div>`}
 function mkCarry(){
   const lv={},eq={};for(const m of [...S.party,S.lyraM,S.brannM].filter(Boolean)){if(!lv[m.id]||m.lv>lv[m.id]){lv[m.id]=m.lv;eq[m.id]={...m.eq}}}
-  return{ng:(S.ng||0)+1,lv,eq,gear:{...S.gear},gold:S.gold,fem:S.fem?1:0,bes:S.bes||{},up:S.up||{},mat:S.mat||{},diff:S.diff==null?1:S.diff,helmAus:{...(S.helmAus||{})}};
+  return{ng:(S.ng||0)+1,lv,eq,gear:{...S.gear},gold:S.gold,fem:S.fem?1:0,bes:S.bes||{},up:S.up||{},mat:S.mat||{},diff:S.diff==null?1:S.diff,helmAus:{...(S.helmAus||{})},fri:{...(S.fri||{})}};
 }
 async function startNG(c,fem){
-  S=newState();S.ng=c.ng;S.ngLv=c.lv;S.ngEq=c.eq;S.gear={...c.gear};S.gold=Math.max(60,c.gold);S.bes=JSON.parse(JSON.stringify(c.bes||{}));S.up={...(c.up||{})};S.mat={...(c.mat||{})};S.diff=c.diff==null?1:c.diff;S.helmAus={...(c.helmAus||{})};
+  S=newState();S.ng=c.ng;S.ngLv=c.lv;S.ngEq=c.eq;S.gear={...c.gear};S.gold=Math.max(60,c.gold);S.bes=JSON.parse(JSON.stringify(c.bes||{}));S.up={...(c.up||{})};S.mat={...(c.mat||{})};S.diff=c.diff==null?1:c.diff;S.helmAus={...(c.helmAus||{})};S.fri={...(c.fri||{})};
   if(fem){S.fem=1}S.party=[mkMember('kael')];if(S.fem)S.party[0].n='Kaela';
   await fadeTo(1,300);await fadeTo(0,10);toast('Neues Spiel+ · Durchgang '+(c.ng+1));setTimeout(()=>toast('Zufallsfunde aktiv: Truhen enthalten bessere Ausrüstung'),2600);await intro();
 }
@@ -2128,7 +2130,7 @@ async function mainMenu(){
   let st=0;
   while(true){
     if(S.rb||S.tt){toast(S.nk?'Ohne Kael gibt es hier kein Menü':'In einer Erinnerung gibt es kein Menü');return}
-    const L=['Ziele','Karte','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Monsterbuch','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
+    const L=['Ziele','Karte','Ruf','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Monsterbuch','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
     const d=menueRahmen();
     const r=await menu(L.map(l=>({l,ic:miURL(l)})),{host:d,start:st});
     d.remove();if(r>=0)st=r;
@@ -2136,6 +2138,7 @@ async function mainMenu(){
     if(r<0||k==='Schließen')return;
     if(k==='Ziele')await zieleMenu();
     if(k==='Karte')await mapMenu();
+    if(k==='Ruf')await info(rufHTML());
     if(k==='Status')await info(statusHTML());
     if(k==='Aufstellung')await formMenu();
     if(k==='Ausrüstung')await equipMenu();
@@ -2242,7 +2245,7 @@ async function equipMember(m){
     let pl=null,pex='neutral',leb=null;
     const shut=()=>d.remove();
     const show=trial=>{const tm={...m,zeigH:!!trial.h,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
-      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';if(leb){leb.wer({o:pl});leb.zeige(pex)}else if(!(leb=lebendig(pc,{o:pl},{ex:pex})))drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)};
+      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';if(leb){leb.wer({o:pl});leb.zeige(pex)}else if(!(leb=lebendig(pc,{o:pl},{ex:pex})))drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)+vwZeile(tm)};
     show({});
     const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k],m)})).concat(m.eq.h?[{l:'Kopfschutz anzeigen',r:S.helmAus&&S.helmAus[m.id]?'Aus':'An'}]:[],[{l:'Fertig'}]),{host:d,start:pos});
     if(r<0||r===slots.length+(m.eq.h?1:0)){shut();return}
@@ -2259,7 +2262,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p></div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p>${vwZeile(m)}</div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){

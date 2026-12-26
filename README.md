@@ -45,6 +45,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/taverne.js` | die Taverne „Zum müden Ritter“ in Aurenhall: Gäste, Essen, Gerüchte, Würfelspiel, Gruppentisch |
 | `js/klosterleben.js` | Mönche, Flüchtlinge, Kinder und Tiere im Kloster Morgenstein |
 | `js/silbergilde.js` | Die Silbergilde: Werwolfjäger mit Silberschwertern, jagen Kael am Tag und in der Nacht, solange er Wolfsblut trägt; Gildenmeisterin Reinhild |
+| `js/altebekannte.js` | Alte Bekannte: Wen Kael verschont oder verraten hat, der kommt später als Helfer oder als Rächer zurück |
 | `js/weissdorngilde.js` | Die Weißdorngilde: Vampirjäger, drei Viertel so stark wie die Silbergilde, jagen Kael am Tag und in der Nacht, solange er Vampirblut trägt; Gildenmeister Korbinian |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |
 | `js/aelis.js` | Aelis: Aussehen ihrer Künste, Ultimate und Angriffe als Gegnerin |
@@ -61,6 +62,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/pc.js` | am PC: großes Breitbild, Schnelltasten, Tastenhinweise, Lichtstufe „Sehr schön“ |
 | `js/kapitel.js` | Kapitelanzeige: Zeile auf der Karte, Zeile im Menü, Titelkarten |
 | `js/update.js` | meldet im Titelbild und auf der Karte, wenn eine neue Version bereitliegt; die eigene Nummer steht im Titelbild unten links |
+| `js/rastplatz.js` | eigenes Lager: Zelte der Gefährten, Trophäen, Hütte für Nox, wächst in vier Stufen |
 | `js/start.js` | Zeichnen, Zielhilfe und Spielstart |
 
 Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden. Dazu oben in `neues.json` einen Eintrag mit dieser Zahl ergänzen (deutsch und englisch, ein bis drei kurze Sätze, nichts aus der Geschichte verraten): Das Spiel zeigt ihn beim Aktualisieren unter „Das ist neu“.

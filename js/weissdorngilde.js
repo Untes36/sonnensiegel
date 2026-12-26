@@ -10,7 +10,7 @@
 const WD_KRAFT=.75,WD_VORBILD={vampirjaeger:'silberjaeger',vampirjaegerin:'silberjaegerin',vampirveteran:'silberveteran',vampirmeister:'silbermeisterin'};
 const WD_ALLE=Object.keys(WD_VORBILD);
 const wdBlut=()=>!!S&&!!S.flags.vampir;
-const wdJagdOk=()=>siFrei()&&wdBlut()&&mode==='walk'&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&!!MAPS[S.map].enc&&S.flags.wdAb!=null&&siHaelfte()>=S.flags.wdAb
+const wdJagdOk=()=>!zbRuhe()&&siFrei()&&wdBlut()&&mode==='walk'&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&!!MAPS[S.map].enc&&S.flags.wdAb!=null&&siHaelfte()>=S.flags.wdAb
   &&(S.flags.wdZul==null||siHaelfte()-S.flags.wdZul>=(S.flags.wdM===1?SI_SELTEN:1))&&!rwJagdOk()&&!(isNight()&&S.flags.rwNacht===nachtNr());
 
 /* ---------- Aussehen ---------- */

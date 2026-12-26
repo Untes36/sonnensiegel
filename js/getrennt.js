@@ -1,5 +1,5 @@
 // Sunseal · Zwischenkapitel „Getrennte Wege“: Eine Nacht in der Dornenklamm, in der die Gefährten ohne Kael entscheiden
-// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach questwechsel.js, vor start.js).
+// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach barbier.js, vor start.js).
 /* David, 26.12.2026: Ab einem Punkt trennt sich die Gruppe und muss ohne Kael Entscheidungen treffen, die Folgen haben.
    Beginn: nach dem Steinwächter, vor der alten Höhle. Kael stürzt ab, danach spielt man nacheinander Brann, Cassian und Lyra.
    Benutzt das Gerüst von Tareks Zwischenkapitel (S.tt: kein Menü, eigene Gruppe). S.nk = laufender Teil (1 Brann, 2 Cassian, 3 Lyra).
@@ -12,20 +12,20 @@ const NK_WUNDE=.9; // so viel LP bleiben Kael mit der Wunde
 /* ---------- Neue Gesichter ---------- */
 Object.assign(LK,{
   arndt:{hair:'#7a4a28',hs:'short',beard:'#7a4a28',skin:'#dca882',a:{t:'tunic',c:'#5a6a4a',trim:'#8a7a4a'},cape:'#4a4232',legs:'#4a3a2c'},
-  wiebke:{hair:'#c4bcb4',hs:'long',fem:1,skin:'#dcb498',a:{t:'robe',c:'#6a4a3c',trim:'#b08a5a',sash:'#8a6a4a'},w:{t:'stock'}},
+  gerlind:{hair:'#c4bcb4',hs:'long',fem:1,skin:'#dcb498',a:{t:'robe',c:'#6a4a3c',trim:'#b08a5a',sash:'#8a6a4a'},w:{t:'stock'}},
   rotger:{hair:'#3a3034',hs:'short',skin:'#dcb8a0',a:{t:'robe',c:'#5a1420',trim:'#e0c070',sash:'#1c1418'},cape:'#2a1016',w:{t:'stab',c:'#3a2618',o:'#ff8a3a'}},
-  lutz:{hair:'#d8a860',hs:'short',skin:'#f4ceb0',a:{t:'kette',c:'#9aa0b0',trim:'#2b49b8',tab:'#2b49b8'},w:{t:'speer',c:'#c0c4d0'},legs:'#4a4e64'},
-  grete:{hair:'#8a4a34',hs:'long',fem:1,skin:'#e8bc9c',a:{t:'robe',c:'#d8d4cc',trim:'#8a3a34',sash:'#8a3a34'}}
+  utz:{hair:'#d8a860',hs:'short',skin:'#f4ceb0',a:{t:'kette',c:'#9aa0b0',trim:'#2b49b8',tab:'#2b49b8'},w:{t:'speer',c:'#c0c4d0'},legs:'#4a4e64'},
+  thea:{hair:'#8a4a34',hs:'long',fem:1,skin:'#e8bc9c',a:{t:'robe',c:'#d8d4cc',trim:'#8a3a34',sash:'#8a3a34'}}
 });
 Object.assign(NF,{
   arndt:{f:'wirr',bart:'voll',auge:'klar',iris:'#5a7a4a',breit:1,schal:'#6a5a3a'},
-  wiebke:{f:'dutt',auge:'klein',iris:'#6a6a8a',alt:2,schal:'#8a5a4a'},
+  gerlind:{f:'dutt',auge:'klein',iris:'#6a6a8a',alt:2,schal:'#8a5a4a'},
   rotger:{f:'kurz',auge:'schmal',iris:'#c07a3a',narbe:1,braue:1.2,kette:'#e0c070'},
-  lutz:{f:'locken',auge:'rund',iris:'#5a90b0',freck:1},
-  grete:{f:'dutt',auge:'klar',iris:'#5a6a4a'}
+  utz:{f:'locken',auge:'rund',iris:'#5a90b0',freck:1},
+  thea:{f:'dutt',auge:'klar',iris:'#5a6a4a'}
 });
-for(const id of['arndt','wiebke','rotger','lutz','grete'])nfAnmelden(id);
-Object.assign(PORT,{Arndt:'arndt',Wiebke:'wiebke','Inquisitor Rotger':'rotger','Knappe Lutz':'lutz','Feldscherin Grete':'grete'});
+for(const id of['arndt','gerlind','rotger','utz','thea'])nfAnmelden(id);
+Object.assign(PORT,{Arndt:'arndt',Gerlind:'gerlind','Inquisitor Rotger':'rotger','Knappe Utz':'utz','Feldscherin Thea':'thea'});
 
 /* ---------- Zustand ---------- */
 const nkGruppe=()=>S.ttP||S.party;                          // Kaels Gruppe, auch während sie getrennt ist
@@ -119,13 +119,13 @@ function nkGoal(){
     return z('','Kael im Osten oder den Mann im Westen retten');
   }
   if(S.nk===2){
-    if(!F.lutz)return z('nklutz','Mit dem Knappen am Feuer sprechen');
-    if(!F.grete)return z('nkgrete','Die Feldscherin um Hilfe bitten');
+    if(!F.utz)return z('nkutz','Mit dem Knappen am Feuer sprechen');
+    if(!F.thea)return z('nkthea','Die Feldscherin um Hilfe bitten');
     return z('nkrotger','Mit Inquisitor Rotger sprechen');
   }
   if(!F.hanne)return z('nkhanne','Nach Hanne sehen');
   if(!F.spalt)return z('nkspalt','Durch den Felsspalt am Ausgang der Kammer sehen');
-  return z('nkwiebke','Mit Wiebke sprechen');
+  return z('nkgerlind','Mit Gerlind sprechen');
 }
 
 /* ---------- Figuren ---------- */
@@ -163,7 +163,7 @@ function nkEnts(){
     p('nkfeuer',11,6,{fire:1,talk:()=>Nar('Das Feuer brennt hoch. Hier muss sich niemand verstecken.')});
     p('nkzelt',7,6,{prop:'zelt',b:2,talk:()=>Nar('Ein Zelt des Ordens. Die Schnüre sind auf den Finger genau gespannt.')});p('nkzelt2',8,6,{spot:1,talk:()=>Nar('Ein Zelt des Ordens. Die Schnüre sind auf den Finger genau gespannt.')});
     for(const x of[17,18])p('nkfass'+x,x,7,{prop:'tvfass',talk:()=>Nar('Ein Fass Pech. Es ist noch warm.')});
-    p('nklutz',11,8,{look:'lutz',talk:nkLutz});p('nkgrete',14,8,{look:'grete',talk:nkGrete});p('nkrotger',15,6,{look:'rotger',talk:nkRotger});
+    p('nkutz',11,8,{look:'utz',talk:nkUtz});p('nkthea',14,8,{look:'thea',talk:nkThea});p('nkrotger',15,6,{look:'rotger',talk:nkRotger});
     p('nkwache',17,5,{look:'ritter',talk:()=>say('Ordensritter','Zwanzig Mann für ein Loch im Boden. Ich habe schon größere Löcher für weniger Leute gesehen.')});
   }
   if(S.nk===3){
@@ -171,7 +171,7 @@ function nkEnts(){
     p('nkmila',9,15,{look:'mila',talk:()=>say('Mila','Ich bin nicht müde. Ich passe auf Hanne auf.')});
     p('nktomek',11,16,{look:'tomek',talk:()=>say('Tomek','Wenn der Ritter kommt, haue ich ihn. Mit dem Löffel.')});
     p('nkhanne',13,15,{look:'hanne',talk:nkHanne});
-    p('nkwiebke',16,14,{look:'wiebke',talk:nkWiebke});
+    p('nkgerlind',16,14,{look:'gerlind',talk:nkGerlind});
     p('nkfl1',17,12,{look:'fluechtlingin',talk:()=>say('Flüchtende','Ich habe die Schuhe schon an. Seit drei Wochen.')});
     p('nkfl2',5,15,{look:'alter',talk:()=>say('Alter Mann','In Weidenau hatte ich zwei Kühe. Ich frage mich, wer sie jetzt melkt.')});
     if(f.nkA===1)p('nkarndt',10,13,{look:'arndt',bild:nkDecke(LK.arndt),talk:()=>say('Arndt','Der Axtmann hat nicht gefragt, wo wir sind. Er hat mich gebeten, es ihm nicht zu sagen.')});
@@ -200,10 +200,10 @@ async function nkArndt(){
 }
 
 /* ---------- 2 · Cassian: Was erfährt der Orden? ---------- */
-async function nkLutz(){const F=S.ttF;if(F.lutz)return sz('nkLutz2');F.lutz=1;await sz('nkLutz')}
-async function nkGrete(){const F=S.ttF;if(F.grete)return sz('nkGrete2');F.grete=1;await sz('nkGrete')}
+async function nkUtz(){const F=S.ttF;if(F.utz)return sz('nkUtz2');F.utz=1;await sz('nkUtz')}
+async function nkThea(){const F=S.ttF;if(F.thea)return sz('nkThea2');F.thea=1;await sz('nkThea')}
 async function nkRotger(){
-  const F=S.ttF,f=S.flags;if(!F.lutz||!F.grete)return sz('nkRotger0');
+  const F=S.ttF,f=S.flags;if(!F.utz||!F.thea)return sz('nkRotger0');
   await sz('nkRotger');
   const w=await ask('Was sagt Cassian?',['Ihm die Höhle zeigen','Ihm einen falschen Weg zeigen','Den Befehl verweigern']);
   f.nkC=w+1;f.nkVerr=0;f.nkDrache=f.wa_vharn?0:1;
@@ -221,9 +221,9 @@ async function nkRotger(){
 /* ---------- 3 · Lyra: bleiben oder gehen ---------- */
 async function nkHanne(){const F=S.ttF;if(F.hanne)return say('Hanne','Mir ist warm. Darf ich trotzdem die Decke behalten?');F.hanne=1;await sz('nkHanne')}
 async function nkSpalt(){S.ttF.spalt=1;await sz('nkSpalt')}
-async function nkWiebke(){
-  const F=S.ttF,f=S.flags;if(!F.hanne||!F.spalt)return sz('nkWiebke0');
-  await sz('nkWiebke');
+async function nkGerlind(){
+  const F=S.ttF,f=S.flags;if(!F.hanne||!F.spalt)return sz('nkGerlind0');
+  await sz('nkGerlind');
   const w=await ask('Was entscheidet Lyra?',['Alle bleiben zusammen','Die neun gehen heute Nacht']);
   if(w===1){f.nkF=nkWissen()?3:2;await sz(f.nkF===2?'nkGehenFrei':'nkGehenFang')}
   else if(!nkWissen()){f.nkF=1;await sz('nkBleiben')}
@@ -254,7 +254,7 @@ async function nkGeschenk(k,ding,n,erst,dann,wer){
   const f=S.flags,sl=S.seal,p=(id,x,y,o)=>a.push({id,x,y,shadow:sl,...o});
   if(f.nkA===1)p('nkarndt',15,14,{look:'arndt',...(sl?{}:{bild:nkDecke(LK.arndt)}),talk:f.endB?()=>nkGeschenk('nkGabeA','feder',2,'Ich kann noch nicht laufen, aber packen kann ich. Nehmt das mit.','Hanne hat meine Schiene bemalt. Es soll ein Pferd sein.','Arndt'):null});
   if(f.nkF===1){
-    p('nkwiebke',16,16,{look:'wiebke',talk:f.endB?()=>nkGeschenk('nkGabeW','aether',2,'Das hier wollte ich nie brauchen. Jetzt brauchst du es dringender.','Wir sind noch neun. Ich habe eben erst gezählt.','Wiebke'):null});
+    p('nkgerlind',16,16,{look:'gerlind',talk:f.endB?()=>nkGeschenk('nkGabeW','aether',2,'Das hier wollte ich nie brauchen. Jetzt brauchst du es dringender.','Wir sind noch neun. Ich habe eben erst gezählt.','Gerlind'):null});
     p('nkfl1',18,15,{look:'fluechtlingin',talk:f.endB?()=>say('Flüchtende','Drei Wochen lang hatte ich die Schuhe an. Heute Nacht ziehe ich sie aus.'):null});
     p('nkfl2',5,15,{look:'alter',talk:f.endB?()=>say('Alter Mann','Du hast mich angesehen. Eben. Das war das erste Mal, oder?'):null})}
   return a}}
@@ -274,7 +274,7 @@ async function nkGeschenk(k,ding,n,erst,dann,wer){
   if(S.flags.domHilfe)return alt();
   await alt();const f=S.flags;if(!nkDa())return;
   if(f.nkC===2&&!f.nkRot){await sz('nkRotDom');await battle(['inquis','ritter','ritter'],{noFlee:1,intro:'Rotger will seine Rache!'});f.nkRot=1;await sz('nkRotDom2')}
-  if(f.nkC===3&&!f.nkVerr){await sz('nkLutzDom');S.items.trank=(S.items.trank||0)+3;await Nar('Erhalten: 3 Heiltränke.')}
+  if(f.nkC===3&&!f.nkVerr){await sz('nkUtzDom');S.items.trank=(S.items.trank||0)+3;await Nar('Erhalten: 3 Heiltränke.')}
   if(f.nkF===3){
     // Kommt der Alte Kreis zu Hilfe, öffnet er die Zellen ohnehin
     if(f.df1){f.nkF=4;await sz('nkZellenKreis')}
@@ -286,13 +286,13 @@ async function nkGeschenk(k,ding,n,erst,dann,wer){
 
 /* ---------- Abspann ---------- */
 const NK_TAFEL={
- 1:{n:'Neun Leute',ton:'tag',bg:['berge'],p:[['haus',190]],f:[['wiebke',120,'idle'],['fluechtlingin',80,'idle']],t:['Wiebke und ihre acht Leute erzählen bis heute von der Nacht, in der alle zusammenblieben. Es ist keine lange Geschichte. Keiner fehlt darin.','Wiebke and her eight still tell the story of the night they all stayed together. It isn’t a long story. Nobody is missing from it.']},
- 2:{n:'Neun Leute',ton:'abend',bg:['berge'],p:[['haus',180]],f:[['wiebke',110,'idle']],t:['Wiebke kam mit acht Leuten über die Berge. Drüben bauten sie ein Haus, und die Stube wurde viel zu groß. Sie sagten, da kommen noch welche.','Wiebke crossed the mountains with eight others. On the far side they built a house with a room much too big for them. More are coming, they said.']},
+ 1:{n:'Neun Leute',ton:'tag',bg:['berge'],p:[['haus',190]],f:[['gerlind',120,'idle'],['fluechtlingin',80,'idle']],t:['Gerlind und ihre acht Leute erzählen bis heute von der Nacht, in der alle zusammenblieben. Es ist keine lange Geschichte. Keiner fehlt darin.','Gerlind and her eight still tell the story of the night they all stayed together. It isn’t a long story. Nobody is missing from it.']},
+ 2:{n:'Neun Leute',ton:'abend',bg:['berge'],p:[['haus',180]],f:[['gerlind',110,'idle']],t:['Gerlind kam mit acht Leuten über die Berge. Drüben bauten sie ein Haus, und die Stube wurde viel zu groß. Sie sagten, da kommen noch welche.','Gerlind crossed the mountains with eight others. On the far side they built a house with a room much too big for them. More are coming, they said.']},
  3:{n:'Neun Leute',ton:'nacht',p:[['burg',170]],t:['Neun Leute aus der Höhle blieben in den Zellen unter der Kathedrale. In den Büchern steht: neun Schatten, verwahrt. Mehr steht da nicht.','Nine people from the cave stayed in the cells beneath the cathedral. The books say: nine shadows, in custody. They say nothing more.']},
- '3auf':{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['wiebke',110,'idle']],t:['Als man die Zellen öffnete, waren neun Striche an der Wand, jeden Tag neu gezogen. Wiebke trat als Letzte ins Licht und zählte nach.','When the cells were opened, there were nine marks on the wall, drawn afresh every day. Wiebke was the last to step into the light. She counted again.']},
- 4:{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['wiebke',110,'idle'],['alter',70,'idle']],t:['Kael hatte die Zellen geöffnet, bevor {er|sie} zu Aurelian ging. Wiebke zählte ihre Leute, einmal, zweimal. Neun. Sie zählt sie bis heute, jeden Abend.','The cells had been opened before Kael went on to Aurelian. Wiebke counted her people once, then twice. Nine. She still counts them, every evening.']},
+ '3auf':{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['gerlind',110,'idle']],t:['Als man die Zellen öffnete, waren neun Striche an der Wand, jeden Tag neu gezogen. Gerlind trat als Letzte ins Licht und zählte nach.','When the cells were opened, there were nine marks on the wall, drawn afresh every day. Gerlind was the last to step into the light. She counted again.']},
+ 4:{n:'Neun Leute',ton:'morgen',p:[['burg',190]],f:[['gerlind',110,'idle'],['alter',70,'idle']],t:['Kael hatte die Zellen geöffnet, bevor {er|sie} zu Aurelian ging. Gerlind zählte ihre Leute, einmal, zweimal. Neun. Sie zählt sie bis heute, jeden Abend.','The cells had been opened before Kael went on to Aurelian. Gerlind counted her people once, then twice. Nine. She still counts them, every evening.']},
  l1:{n:'Neun Leute',ton:'winter',bg:['berge'],p:[['kerze',150]],t:['Neun Leute waren bei Lyra geblieben, weil sie es für sicherer hielt. In Kaels Bericht stand: Nest geräumt.','Nine people had stayed with Lyra because she thought it was safer. Kael’s report read: nest cleared.']},
- l2:{n:'Neun Leute',ton:'nacht',bg:['berge'],p:[['haus',180]],f:[['wiebke',120,'idle']],t:['Neun Leute waren in der Nacht davor gegangen. Sie leben hinter den Bergen. Im Fenster steht eine Laterne, falls noch jemand nachkommt.','Nine people had left the night before. They live beyond the mountains. A lantern stands in the window, in case anyone else is coming.']},
+ l2:{n:'Neun Leute',ton:'nacht',bg:['berge'],p:[['haus',180]],f:[['gerlind',120,'idle']],t:['Neun Leute waren in der Nacht davor gegangen. Sie leben hinter den Bergen. Im Fenster steht eine Laterne, falls noch jemand nachkommt.','Nine people had left the night before. They live beyond the mountains. A lantern stands in the window, in case anyone else is coming.']},
  a1:{n:'Arndt',ton:'tag',bg:['huegel'],p:[['haus',190]],f:[['arndt',110,'idle'],['hanne',150,'victory',1,1.5]],t:['Arndt hinkt. Wenn man ihn fragt, erzählt er von einem Riesen mit einer Axt, der kein Geld wollte. Brann sagt, das müsse ein anderer gewesen sein.','Arndt walks with a limp. If you ask him, he tells you about a giant with an axe who didn’t want any money. Brann says it must have been somebody else.']},
  a1l:{n:'Arndt',ton:'nacht',p:[['haus',180,{w:44}]],f:[['brann',110,'idle']],t:['Brann fragte einmal, ob unter den Schatten einer mit geschientem Bein war. Kael wusste es nicht mehr.','Brann once asked whether one of the shadows had a splint on its leg. Kael couldn’t remember.']},
  a2:{n:'Der Stiefel',ton:'morgen',bg:['wald'],p:[['blumen',130]],t:['Am Bach in der Dornenklamm steht ein einzelner Stiefel auf einem Stein. Im Frühjahr wächst etwas darin. Niemand weiß, wer ihn dort hingestellt hat. Brann weiß es.','By the stream in the Thorn Gorge, a single boot stands on a rock. Something grows in it every spring. Nobody knows who put it there. Brann knows.']}
@@ -382,13 +382,13 @@ szNeu({
   ['','Cassian ist der Vorhut zugeteilt worden. Er hat nicht gefragt, warum.','Cassian has been assigned to the advance party. He did not ask why.',()=>!nkMit('cassian')],
   ['Cassian','Die Späher sagen, der Steinwächter ist gefallen. Und Kael mit ihm. Ich muss dort hinunter.','The scouts say the Stone Guardian has fallen. And Kael with it. I have to get down there.',()=>!nkMit('cassian')],
   ['Cassian','Ein Seil, eine Feldscherin und jemand, der es erlaubt. Mehr brauche ich nicht.','A rope, a field surgeon and someone to give permission. That’s all I need.']],
- nkLutz:[['Knappe Lutz','Hauptmann? Darf ich etwas fragen? Nachts hört man es von unten weinen. Schatten weinen doch nicht, oder?','Captain? May I ask you something? At night you can hear crying from down there. Shadows don’t cry, do they?'],
+ nkUtz:[['Knappe Utz','Hauptmann? Darf ich etwas fragen? Nachts hört man es von unten weinen. Schatten weinen doch nicht, oder?','Captain? May I ask you something? At night you can hear crying from down there. Shadows don’t cry, do they?'],
   ['Cassian','Nein. Sie ahmen es nach.','No. They imitate it.'],
-  ['Knappe Lutz','Das sagt meine Mutter auch. Sie musste aber nicht so lange überlegen wie Ihr.','That’s what my mother says, too. She didn’t have to think about it as long as you did, though.']],
- nkLutz2:[['Knappe Lutz','Ich halte Wache. Also, ich höre zu.','I’m standing watch. Well, I’m listening.']],
- nkGrete:[['Feldscherin Grete','Ein Sturz? Dann zählt jede Stunde. Aber ohne Befehl darf ich hier nicht weg. Fragt Rotger.','A fall? Then every hour counts. But I can’t leave without orders. Ask Rotger.'],
-  ['Feldscherin Grete','Und wenn Ihr schon dabei seid, fragt ihn, wozu er zwölf Fässer Pech braucht. Mir sagt er es nicht.','And while you’re at it, ask him what he needs twelve barrels of pitch for. He won’t tell me.']],
- nkGrete2:[['Feldscherin Grete','Meine Tasche ist gepackt. Mir fehlt nur noch ein Ja.','My bag is packed. All I’m missing is a yes.']],
+  ['Knappe Utz','Das sagt meine Mutter auch. Sie musste aber nicht so lange überlegen wie Ihr.','That’s what my mother says, too. She didn’t have to think about it as long as you did, though.']],
+ nkUtz2:[['Knappe Utz','Ich halte Wache. Also, ich höre zu.','I’m standing watch. Well, I’m listening.']],
+ nkThea:[['Feldscherin Thea','Ein Sturz? Dann zählt jede Stunde. Aber ohne Befehl darf ich hier nicht weg. Fragt Rotger.','A fall? Then every hour counts. But I can’t leave without orders. Ask Rotger.'],
+  ['Feldscherin Thea','Und wenn Ihr schon dabei seid, fragt ihn, wozu er zwölf Fässer Pech braucht. Mir sagt er es nicht.','And while you’re at it, ask him what he needs twelve barrels of pitch for. He won’t tell me.']],
+ nkThea2:[['Feldscherin Thea','Meine Tasche ist gepackt. Mir fehlt nur noch ein Ja.','My bag is packed. All I’m missing is a yes.']],
  nkRotger0:[['Inquisitor Rotger','Gleich, Hauptmann. Seht Euch um, wärmt Euch auf. Ich bin noch nicht fertig mit der Karte.','In a moment, Captain. Look around, warm yourself. I’m not finished with this map.']],
  nkRotger:[['Inquisitor Rotger','Ein Seil, eine Feldscherin, dazu vier Mann. Könnt Ihr alles haben, Hauptmann.','A rope, a field surgeon, and four men besides. You can have all of it, Captain.'],
   ['Inquisitor Rotger','Dafür will ich nur eines wissen. Ihr habt die Seite im Landbuch gesehen. Wo ist die Höhle?','I want just one thing in return. You’ve seen the page in the land register. Where is the cave?'],
@@ -397,8 +397,8 @@ szNeu({
   ['Ivette','Hauptmann... er hat nicht einmal gefragt, wie viele es sind.','Captain... he didn’t even ask how many there are.',nkG('ivette')],
   ['','Cassians Siegel ist warm. Zum ersten Mal wünscht er sich, es würde ihm etwas raten.','Cassian’s seal is warm. For the first time, he wishes it would give him some advice.']],
  nkVerrat:[['Cassian','Am Grund der Klamm, hinter dem Geröll des Steinwächters. Ein Spalt im Fels.','At the bottom of the gorge, behind the Stone Guardian’s rubble. A crack in the rock.'],
-  ['Inquisitor Rotger','Das Licht dankt Euch. Grete, geht mit ihm! Alle anderen zu mir, und bringt die Fässer mit!','The Light thanks you. Grete, go with him! Everyone else to me, and bring the barrels!'],
-  ['','Grete findet Kael noch vor Mitternacht. Cassian hält ihr die Lampe und zählt die Fackeln, die unten vorbeiziehen.','Grete finds Kael before midnight. Cassian holds the lamp for her and counts the torches passing below.']],
+  ['Inquisitor Rotger','Das Licht dankt Euch. Thea, geht mit ihm! Alle anderen zu mir, und bringt die Fässer mit!','The Light thanks you. Thea, go with him! Everyone else to me, and bring the barrels!'],
+  ['','Thea findet Kael noch vor Mitternacht. Cassian hält ihr die Lampe und zählt die Fackeln, die unten vorbeiziehen.','Thea finds Kael before midnight. Cassian holds the lamp for her and counts the torches passing below.']],
  nkLuege:[['Cassian','Im Osten der oberen Wiese. Hinter dem Drachengerippe. Geht leise, der Eingang ist eng.','In the east of the upper meadow. Behind the dragon skeleton. Go quietly, the entrance is narrow.'],
   ['','Es ist die erste Lüge seines Lebens. Er wartet darauf, dass das Siegel brennt. Es brennt nicht.','It is the first lie of his life. He waits for the seal to burn him. It doesn’t.'],
   ['Inquisitor Rotger','Im Osten also. Alle Mann auf! Nehmt Euch das Seil, Hauptmann. Die Feldscherin brauche ich selbst.','The east, then. On your feet, all of you! Take the rope, Captain. The surgeon I need myself.'],
@@ -408,7 +408,7 @@ szNeu({
   ['Cassian','Ich weiß. Ich befolge Befehle, seit ich vierzehn bin. Ich erkenne einen, wenn ich ihn höre. Nein.','I know. I’ve been following orders since I was fourteen. I know one when I hear it. No.'],
   ['Inquisitor Rotger','Er hat die Karte bei sich. Nehmt sie ihm ab.','He has the map on him. Take it.']],
  nkNeinWin:[['','Rotger kniet im Gras und hält sich den Arm. Die anderen sehen Cassian an, und keiner rührt sich.','Rotger kneels in the grass, holding his arm. The others stare at Cassian, and nobody moves.'],
-  ['Knappe Lutz','Ich habe nichts gesehen, Hauptmann. Ich hatte das Siegel gerade in der Tasche.','I didn’t see anything, Captain. I had my seal in my pocket just then.'],
+  ['Knappe Utz','Ich habe nichts gesehen, Hauptmann. Ich hatte das Siegel gerade in der Tasche.','I didn’t see anything, Captain. I had my seal in my pocket just then.'],
   ['','Cassian nimmt das Seil selbst vom Haken. Einen Rang hat er jetzt nicht mehr.','Cassian takes the rope off the hook himself. He no longer has a rank.']],
  nkNeinLos:[['','Sie finden die Karte in Cassians Stiefel. Rotger faltet sie sorgfältig auseinander.','They find the map in Cassian’s boot. Rotger unfolds it with care.'],
   ['Inquisitor Rotger','Ihr hättet ein Seil dafür bekommen, Hauptmann. Jetzt habt Ihr gar nichts.','You could have had a rope for it, Captain. Now you have nothing at all.']],
@@ -427,10 +427,10 @@ szNeu({
   ['','Durch den Spalt sieht man die Klamm. Ein Dutzend Fackeln irrt weit im Osten über die Wiese.','Through the crack you can see the gorge. Far to the east, a dozen torches are wandering around the meadow.',()=>S.flags.nkC===2&&!S.flags.nkDrache],
   ['','Durch den Spalt sieht man die Klamm. Oben am Eingang brennt ein einzelnes Lagerfeuer. Niemand geht davon weg.','Through the crack you can see the gorge. A single campfire burns up at the entrance. No one is leaving it.',()=>S.flags.nkC===3&&!S.flags.nkVerr],
   ['','Der Pfad in die Berge liegt dunkel und leer da.','The trail into the mountains lies dark and empty.',()=>!nkWissen()]],
- nkWiebke0:[['Wiebke','Erst das Kind. Und dann sieh für mich durch den Spalt, meine Augen taugen nichts mehr.','The child first. And then look through the crack for me. My eyes are no good anymore.']],
- nkWiebke:[['Wiebke','Neun von uns können laufen, Lyra. Vielleicht kommt so eine Nacht nicht wieder.','Nine of us can walk, Lyra. We may not get another night like this.'],
+ nkGerlind0:[['Gerlind','Erst das Kind. Und dann sieh für mich durch den Spalt, meine Augen taugen nichts mehr.','The child first. And then look through the crack for me. My eyes are no good anymore.']],
+ nkGerlind:[['Gerlind','Neun von uns können laufen, Lyra. Vielleicht kommt so eine Nacht nicht wieder.','Nine of us can walk, Lyra. We may not get another night like this.'],
   ['Lyra','Hanne hat Fieber. Und ohne sie gehen Mila und Tomek keinen Schritt.','Hanne has a fever. And Mila and Tomek won’t take a step without her.'],
-  ['Wiebke','Dann bleibst du mit den dreien, und wir gehen. Oder wir bleiben alle. Du hast uns hergebracht, also sagst du es.','Then you stay with the three of them, and we go. Or we all stay. You brought us here, so it’s your call.'],
+  ['Gerlind','Dann bleibst du mit den dreien, und wir gehen. Oder wir bleiben alle. Du hast uns hergebracht, also sagst du es.','Then you stay with the three of them, and we go. Or we all stay. You brought us here, so it’s your call.'],
   ['Lyra','Kael hätte das sofort gewusst. Kael hat immer alles sofort gewusst. Das war ja das Schlimme.','Kael would have known right away. Kael always knew everything right away. That was the trouble.'],
   ['Morla','Sieh nicht mich an. Ich entscheide hier nur, wann der Brei fertig ist.','Don’t look at me. All I decide around here is when the porridge is done.',nkG('morla')]],
  nkBleiben:[['','Sie löschen das Feuer und rücken zusammen. Sieben Decken reichen, wenn sich niemand umdreht.','They put out the fire and huddle together. Seven blankets are enough, as long as nobody rolls over.'],
@@ -440,13 +440,13 @@ szNeu({
   ['Lyra','Alle hinter mich.','Everyone behind me.'],
   ['Morla','Na endlich. Und ich dachte, ich langweile mich bis zum Frühstück.','At last. And here I thought I’d be bored until breakfast.',nkG('morla')]],
  nkGehalten:[['','Die Ritter lassen die Fässer fallen und rennen. Vor dem Spalt wird es wieder dunkel.','The knights drop the barrels and run. Outside the crack, it goes dark again.'],
-  ['Wiebke','Und wenn sie wiederkommen?','And if they come back?'],['Lyra','Dann stehe ich wieder hier.','Then I’ll be standing here again.']],
+  ['Gerlind','Und wenn sie wiederkommen?','And if they come back?'],['Lyra','Dann stehe ich wieder hier.','Then I’ll be standing here again.']],
  nkVerloren:[['','Als Lyra zu sich kommt, ist es still. Neun Schlafplätze sind leer.','When Lyra comes to, it is quiet. Nine sleeping places are empty.'],
   ['Mila','Wir waren hinter dem Kessel. Wir haben keinen Mucks gemacht.','We were behind the pot. We didn’t make a sound.']],
- nkGehenFrei:[['Wiebke','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
+ nkGehenFrei:[['Gerlind','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
   ['','Neun Leute steigen in die Dunkelheit. Lyra hört ihnen nach, bis nur noch der Regen zu hören ist.','Nine people climb into the darkness. Lyra listens after them until only the rain is left.'],
   ['','Kurz vor dem Morgen blinkt hoch oben am Grat ein Licht, dreimal. Das heißt: Wir sind drüben.','Just before dawn, a light blinks three times high on the ridge. It means: we’re across.']],
- nkGehenFang:[['Wiebke','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
+ nkGehenFang:[['Gerlind','Dann los. Wer zuerst hustet, trägt den Topf.','Let’s go, then. First one to cough carries the pot.'],
   ['','Neun Leute steigen in die Dunkelheit. Unten werden aus einem Dutzend Fackeln zwei Dutzend. Jemand ruft.','Nine people climb into the darkness. Below, a dozen torches become two dozen. Someone calls out.'],
   ['','Dann ruft niemand mehr.','Then no one calls anymore.'],
   ['Lyra','Ich habe die Fackeln gesehen. Ich habe sie gesehen und trotzdem gesagt: Geht.','I saw the torches. I saw them, and I still told them to go.']],
@@ -488,7 +488,7 @@ szNeu({
   ['K','...Ich habe ihn rufen hören.','...I heard him calling.',nkW('nkA',2)],
   ['Lyra','Neun hat der Orden geholt. Sie sitzen in den Zellen unter der Kathedrale. Ich zähle sie jeden Abend mit.','The Order took nine of us. They’re in the cells beneath the cathedral. I still count them every evening.',nkW('nkF',3)],
   ['Lyra','Neun sind schon hinter den Bergen. Das habe ich entschieden, ohne dich. Ich wollte, dass du das weißt.','Nine are already beyond the mountains. I made that decision without you. I wanted you to know.',nkW('nkF',2)],
-  ['Wiebke','So siehst du also aus ohne das Ding. Jünger, als ich dachte.','So that’s what you look like without that thing. Younger than I thought.',nkW('nkF',1)]],
+  ['Gerlind','So siehst du also aus ohne das Ding. Jünger, als ich dachte.','So that’s what you look like without that thing. Younger than I thought.',nkW('nkF',1)]],
  nkRotAusgang:[['','Am Ausgang brennen Fackeln. Dort hat jemand gewartet.','Torches are burning at the exit. Someone has been waiting there.'],
   ['Inquisitor Rotger','Kael. Und kein Siegel. Dann stimmt es also.','Kael. And no seal. So it’s true, then.'],
   ['K','Geht zur Seite. Da unten sind Kinder.','Step aside. There are children down there.'],
@@ -501,12 +501,12 @@ szNeu({
   ['Cassian','Das tut mir leid. Nein. Tut es nicht.','I’m sorry about that. No. I’m not.',nkG('cassian')],
   ['K','Cassian hat gelogen? Unser Cassian?','Cassian lied? Our Cassian?',()=>!has('cassian')]],
  nkRotDom2:[['','Rotger setzt sich auf eine Kirchenbank und sucht nach seinem Siegel. Es ist unter die Bank gerollt.','Rotger sits down on a pew and searches for his seal. It has rolled under the bench.']],
- nkLutzDom:[['','Hinter einem Pfeiler steht ein Knappe. An seinem Kragen fehlt das Siegel.','A squire is standing behind a pillar. The seal is missing from his collar.'],
-  ['Knappe Lutz','Ich sollte Euch aufhalten. Ich habe gesagt, ich hole Verstärkung.','I was supposed to stop you. I said I’d fetch reinforcements.'],
-  ['Knappe Lutz','Hauptmann Cassian hat einmal Nein gesagt. Ich wollte wissen, ob ich das auch kann.','Captain Cassian said no once. I wanted to see if I could do it, too.']],
- nkZellenKreis:[['','Unter den Befreiten des Alten Kreises sind neun Leute aus der Höhle. Wiebke geht als Letzte und zählt.','Among those the Old Circle has freed are nine people from the cave. Wiebke walks last, counting.']],
+ nkUtzDom:[['','Hinter einem Pfeiler steht ein Knappe. An seinem Kragen fehlt das Siegel.','A squire is standing behind a pillar. The seal is missing from his collar.'],
+  ['Knappe Utz','Ich sollte Euch aufhalten. Ich habe gesagt, ich hole Verstärkung.','I was supposed to stop you. I said I’d fetch reinforcements.'],
+  ['Knappe Utz','Hauptmann Cassian hat einmal Nein gesagt. Ich wollte wissen, ob ich das auch kann.','Captain Cassian said no once. I wanted to see if I could do it, too.']],
+ nkZellenKreis:[['','Unter den Befreiten des Alten Kreises sind neun Leute aus der Höhle. Gerlind geht als Letzte und zählt.','Among those the Old Circle has freed are nine people from the cave. Gerlind walks last, counting.']],
  nkZellen:[['','Die Tür springt auf. Neun Gesichter blinzeln in das Licht.','The door bursts open. Nine faces blink into the light.'],
-  ['Wiebke','Neun. Du darfst gern nachzählen.','Nine. You’re welcome to count.'],['K','Neun.','Nine.']],
+  ['Gerlind','Neun. Du darfst gern nachzählen.','Nine. You’re welcome to count.'],['K','Neun.','Nine.']],
  nkZellenZu:[['','Kael geht weiter. Hinter {ihm|ihr} fängt die Stimme wieder bei eins an.','Kael walks on. Behind {him|her}, the voice starts again at one.']],
  nkBrann:[['Brann','In der Klamm hab ich einen aus dem Wasser gezogen. Ohne Sold. Seitdem schlafe ich besser. Unheimlich ist das.','I pulled a man out of the water in the gorge. No pay. I’ve slept better ever since. It’s creepy.',nkW('nkA',1)],
   ['Brann','In der Klamm hat einer gerufen, und ich hab dich zuerst geholt. Seinen Stiefel hab ich noch. Ich weiß nicht, wohin damit.','A man was calling in the gorge, and I got you out first. I’ve still got his boot. I don’t know where to put it.',nkW('nkA',2)]]
@@ -517,10 +517,10 @@ wrEN({
  'Eine Nacht lang spielst du die Gefährten, ohne Kael. Was sie entscheiden, gilt, auch später noch.':'For one night you play the companions, without Kael. What they decide will stand, and it will matter later.',
  'Folge dem goldenen Pfeil. Ein Menü gibt es hier nicht.':'Follow the golden arrow. There is no menu here.',
  'Ohne Kael gibt es hier kein Menü':'There is no menu here without Kael',
- 'Arndt':'Arndt','Wiebke':'Wiebke','Inquisitor Rotger':'Inquisitor Rotger','Knappe Lutz':'Squire Lutz','Feldscherin Grete':'Surgeon Grete','Neun Leute':'Nine People','Der Stiefel':'The Boot','Die fehlende Nacht':'The Missing Night',
+ 'Arndt':'Arndt','Gerlind':'Gerlind','Inquisitor Rotger':'Inquisitor Rotger','Knappe Utz':'Squire Utz','Feldscherin Thea':'Surgeon Thea','Neun Leute':'Nine People','Der Stiefel':'The Boot','Die fehlende Nacht':'The Missing Night',
  'Nach Spuren von Kael suchen':'Search for traces of Kael','Den Rittern im Westen in den Weg treten':'Stand in the way of the knights to the west','Kael im Osten oder den Mann im Westen retten':'Save Kael in the east or the man in the west',
  'Mit dem Knappen am Feuer sprechen':'Talk to the squire by the fire','Die Feldscherin um Hilfe bitten':'Ask the surgeon for help','Mit Inquisitor Rotger sprechen':'Talk to Inquisitor Rotger',
- 'Nach Hanne sehen':'Check on Hanne','Durch den Felsspalt am Ausgang der Kammer sehen':'Look through the crack in the rock by the chamber exit','Mit Wiebke sprechen':'Talk to Wiebke',
+ 'Nach Hanne sehen':'Check on Hanne','Durch den Felsspalt am Ausgang der Kammer sehen':'Look through the crack in the rock by the chamber exit','Mit Gerlind sprechen':'Talk to Gerlind',
  'Was tut Brann?':'What does Brann do?','Kael herausziehen':'Pull Kael out','Erst zu dem Mann im Westen':'Go to the man in the west first','Den Mann herausziehen':'Pull the man out','Erst zu Kael im Osten':'Go to Kael in the east first',
  'Was sagt Cassian?':'What does Cassian say?','Ihm die Höhle zeigen':'Show him the cave','Ihm einen falschen Weg zeigen':'Send him the wrong way','Den Befehl verweigern':'Refuse the order',
  'Was entscheidet Lyra?':'What does Lyra decide?','Alle bleiben zusammen':'Everyone stays together','Die neun gehen heute Nacht':'The nine leave tonight',
