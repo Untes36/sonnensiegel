@@ -211,5 +211,7 @@ OS_LEBEN.grab=(x,y)=>{OS_TIER.nebel(x,y,8,'170,186,226',.075);OS_TIER.funken(x,y
 OS_BODEN.kloster=[osBeete('kloster'),['mauerbanner',4,0,{dy:2}],['mauerbanner',17,0,{dy:2}],['mauerbanner',5,15],['mauerbanner',16,15]];
 OS_ZIER.kloster=[['seerose',6,8,{v:0}],['seerose',8,9,{v:2}],['seerose',7,8,{v:1}]];
 OS_DINGE.kloster=[['statue',8,5],['kuebel',2,5,{v:3}],['kuebel',19,5,{v:3}],['gasslaterne',9,6],['gasslaterne',12,6],['gasslaterne',9,13],['gasslaterne',12,14],['sonnenuhr',9,11],['kuebel',4,13,{v:2}],['formbaum',7,5],['formbaum',14,2],['formbaum',7,3],['bienen',19,7],['kraeuter',18,7,{v:2}]];
-OS_BODEN.gildenhof=[osBeete('gildenhof'),['mauerbanner',5,0,{dy:2}],['mauerbanner',12,0,{dy:2}],['mauerbanner',18,0,{dy:2}],['mauerbanner',6,15],['mauerbanner',18,15]];
+// Banner in den Farben der Gilden, links neben jedem Haus (v: 0 Esse, 1 Fährte, 2 Handel, 3 Stille Hand). Hier hängt nirgends eine Sonne
+osDing('gildenbanner',[1,0,20,40],(R,v)=>{const g=['esse','faehrte','handel','hand'][v],[f,h,d]=GE_FARBE[g];R(-1,0,18,2,'#d8b060');R(0,2,16,29,f);R(0,2,2,29,h);R(14,2,2,29,d);R(2,4,12,1,'#d8b060');R(2,27,12,1,'#d8b060');for(let i=0;i<7;i++){R(i,31+i*.8,1,1,f);R(15-i,31+i*.8,1,1,d);R(i,31,1,i*.8,f);R(15-i,31,1,i*.8,d)}GE_ZEICHEN[g]((a,b,w,q,c)=>R(a+1.5,b+9,w,q,c))},{flach:1});
+OS_BODEN.gildenhof=[osBeete('gildenhof'),...[1,7,13,18].map((x,v)=>['gildenbanner',x,0,{v,dy:4}])];
 OS_DINGE.gildenhof=[['waffenst',2,5],['waffenst',6,5],['uebungspuppe',21,6],['uebungspuppe',21,8],['uebungspuppe',21,10],['gasslaterne',5,12],['gasslaterne',18,12],['gasslaterne',8,7],['gasslaterne',15,7],['tvfass',22,4],['kuebel',14,4,{v:1}],['kuebel',19,4,{v:2}],['formbaum',10,12],['formbaum',14,12],['bank',8,12],['bank',16,12],['holz',1,10],['tvfass',1,11],['statue',7,8,{v:1}]];

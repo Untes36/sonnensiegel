@@ -149,7 +149,9 @@ function drawWalk(){
   ortsLeben(ox,oy);
   // Schilder über Händlern, Schmiede, Gasthaus usw.
   for(const e of list){const k=!e.player&&!e.geh&&e.alpha==null&&svcOf(e);if(!k)continue;const sx=e.x*T-ox,sy=e.y*T-oy;if(sx<-T||sy<-T||sx>W+T||sy>H+T)continue;
-    svcBubble(g,k,sx+8,e.board?sy:sy-8)}
+    svcBubble(g,k,sx+8,e.board?sy:sy-8-(e.ortsname?T+8:0))}
+  // Name über einem Eingang, sobald Kael in der Nähe ist (e.ortsname)
+  if(mode==='walk'&&!stack.length)for(const e of list)if(e.ortsname&&Math.abs(S.x-e.x)<=2&&S.y>=e.y&&S.y-e.y<=3)zText(tr(e.ortsname),e.x*T-ox+8,e.y*T-oy-22,8.5,'#ffe9b0');
   drawWisps(ox,oy);
   drawWeather(ox,oy);
   if(S.map==='moor'){// Moornebel: dunkler Schleier und treibende Schwaden

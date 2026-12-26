@@ -64,20 +64,36 @@ MAPS.gildenhof={name:'Gildenhof',bg:'stadt',rows:[
   '############,###########'],
   exits:[{x:12,y:15,to:'stadt',tx:3,ty:4}]};
 MAPS.stadt.exits.push({x:3,y:3,to:'gildenhof',tx:12,ty:13});// die Tür selbst ist fest, hinein führt das Ansprechen (gehof)
+// Bildzeichen über der Tür, auf der Ortskarte und unter „Wichtige Orte“ (svcBubble in story.js), sobald der Hof offen ist
+Object.defineProperty(SVC_ID,'gehof',{enumerable:true,get:()=>gOffen()?'z':undefined});SVC.z=['Gilden','#d8a860'];
 OUTDOOR.add('gildenhof');KG_KARTE.gildenhof='stadt';WMN.gildenhof='Gildenhof';
-GB_STIL.gildenhof={dach:['rot','schiefer','braun'],wand:['#d8c8a8','#a8926e','#ece0c4'],balken:'#4a3224'};
-TRAVEL.push(['gildenhof',12,13]);I18N_D.Gildenhof='Guild Yard';
+GB_STIL.gildenhof={dach:['rot'],je:{2:'rot',8:'gruen',14:'blau',19:'schiefer'},wand:['#d8c8a8','#a8926e','#ece0c4'],balken:'#4a3224'};
+TRAVEL.push(['gildenhof',12,13]);Object.assign(I18N_D,{Gildenhof:'Guild Yard',Gilden:'Guilds','Fährtengilde':'Trackers’ Guild',Handelsgilde:'Merchants’ Guild','Stille Hand':'Silent Hand',Schlosserei:'Locksmith'});
+// Hinter den Wappen leuchten keine Fenster, sonst überstrahlen sie die Farben
+{const alt=gbHaus;gbHaus=function(key,x,y,w,h,t){const b=alt(key,x,y,w,h,t);if(key==='gildenhof'||key==='stadt'&&x===2&&y===1)b.licht=b.licht.filter(([a,c])=>c<y*16+16||c>=y*16+32||key==='gildenhof'&&(a>>4)!==x+1);return b}}
 
 /* ---------- Dinge im Hof und unterwegs ---------- */
-const GE_ZEICHEN={// Schild über der Tür, 9x9
-  esse:R=>{R(2,2,5,3,'#d8dce8');R(4,5,1,4,'#c89a5a')},faehrte:R=>{for(const[a,b]of[[1,2],[4,1],[7,2]])R(a,b,1,3,'#e8dcb0');R(3,5,3,3,'#e8dcb0')},
-  handel:R=>{for(const[a,b,w,h]of[[3,1,3,1],[2,2,1,5],[6,2,1,5],[3,7,3,1],[4,2,1,5],[3,4,3,1]])R(a,b,w,h,'#f0c060')},hand:R=>{R(3,1,3,3,'#c8c8d8');R(4,2,1,1,'#2a2030');R(4,4,1,4,'#c8c8d8');R(5,6,2,1,'#c8c8d8')}};
+// Farbe und Zeichen jeder Gilde, überall gleich: am Haus in Aurenhall, an den Türen, auf den Bannern (ortsdeko.js) und auf der Karte
+const GE_FARBE={esse:['#a83a26','#d8604a','#6e2016'],faehrte:['#4a7a34','#74a856','#2c4e20'],handel:['#34589c','#5e86cc','#203a6c'],hand:['#5a5470','#8a84a4','#383450']};// Tuch, Licht, Schatten
+const GE_NAME={esse:'Essegilde',faehrte:'Fährtengilde',handel:'Handelsgilde'};
+const geGilde=g=>g==='hand'?(geFl().gs_ein?'Stille Hand':'Schlosserei'):GE_NAME[g];// die vierte Gilde gibt sich erst zu erkennen, wenn Kael dazugehört
+const GE_ZEICHEN={// 13x13
+  esse:R=>{R(2,1,9,5,'#e4e8f2');R(2,1,9,1,'#ffffff');R(1,2,1,3,'#e4e8f2');R(2,5,9,1,'#9aa2b6');R(6,6,2,7,'#e0b070');R(7,6,1,7,'#a87440')},
+  faehrte:R=>{const c='#f4e8c0';for(const[a,b]of[[0,4],[3,1],[8,1],[11,4]])R(a,b,2,3,c);R(4,6,5,2,c);R(3,8,7,3,c);R(3,11,2,1,c);R(8,11,2,1,c)},
+  handel:R=>{const c='#ffd060';for(let y=0;y<13;y++)for(let x=0;x<13;x++){const d=Math.hypot(x-6,y-6);if(d>4.6&&d<6.5||d<1.6)R(x,y,1,1,c)}for(let i=2;i<11;i++){R(i,6,1,1,c);R(6,i,1,1,c)}for(const i of[3,4,8,9]){R(i,i,1,1,c);R(i,12-i,1,1,c)}},
+  hand:R=>{const c='#e4e4f0';R(4,0,5,1,c);R(3,1,2,4,c);R(8,1,2,4,c);R(4,5,5,1,c);R(6,6,2,7,c);R(8,9,2,1,c);R(8,11,3,2,c)}};
+// Wappen einer Gilde, 17x19: Eisenrand, farbiges Feld, Zeichen, unten spitz. kratz = zerkratztes Zeichen
+function geWappen(R,x,y,g,kratz){
+  const[f,h,d]=GE_FARBE[g],form=(o,c)=>{R(x+o,y+o,17-o*2,14-o,c);for(let i=0;i<5-o;i++)R(x+o+1+i*(o?1.6:1.5),y+14+i,15-o*2-i*(o?3.2:3),1,c)};
+  form(0,'#1a1020');form(1,'#d8b060');form(2,f);R(x+2,y+2,13,1,h);R(x+2,y+3,1,10,h);R(x+14,y+3,1,10,d);
+  GE_ZEICHEN[g]((a,b,w,q,c)=>R(x+2+a,y+3+b,w,q,c));
+  if(kratz)for(const[a,b]of[[0,0],[4,-1],[-3,3]])for(let i=0;i<10;i++){R(x+4+a+i,y+12+b-i,1,1,i%4?'#1a1020':'#f0dcb0')}}
 Object.assign(ORT_BILD,{
- geschild(R,x,y,e){R(x+13,y-15,1,3,'#2a1c14');R(x+3,y-15,11,1,'#2a1c14');R(x+2,y-13,13,13,'#1a1020');R(x+3,y-12,11,11,{esse:'#7a2e1e',faehrte:'#3e5a30',handel:'#2e4a7a',hand:'#3a3448'}[e.g]);R(x+3,y-12,11,1,'rgba(255,255,255,.25)');GE_ZEICHEN[e.g]((a,b,w,h,c)=>R(x+4+a,y-11+b,w,h,c));if(e.zettel){R(x+5,y+3,6,7,'#1a1020');R(x+6,y+4,4,5,'#f0e6c8');R(x+7,y+5,2,1,'#6a5a4a');R(x+7,y+7,2,1,'#6a5a4a')}},
- // Tür in Aurenhall: vier Zeichen in den Balken gebrannt, eins davon zerkratzt
- getuer(R,x,y,e){R(x-13,y-8,42,11,'#1a1020');R(x-12,y-7,40,9,'#7a5230');R(x-12,y-7,40,1,'#b88650');R(x-12,y+1,40,1,'#4a2e1a');const B='#1c0c06',M=(a,b,w,h,c=B)=>R(x-10+a,y-6+b,w,h,c);
-  M(0,1,6,3);M(2,4,2,4);for(const[a,b]of[[10,1],[13,0],[16,1]])M(a,b,2,3);M(12,4,4,3);M(20,1,6,6);M(22,3,2,2,'#7a5230');for(const[a,b]of[[30,0],[31,2],[33,1],[34,4],[32,5],[30,6],[35,6]])M(a,b,2,1,'#e8c890');M(31,4,2,1,B);
-  if(e.an){hsSchein(x+8,y+4,14,'#ffb060',.14+.04*Math.sin(now/500));R(x+13,y+6,1,3,'#ffd070')}},
+ geschild(R,x,y,e){geWappen(R,x-1,y-19,e.g);if(e.zettel){R(x+5,y+3,6,7,'#1a1020');R(x+6,y+4,4,5,'#f0e6c8');R(x+7,y+5,2,1,'#6a5a4a');R(x+7,y+7,2,1,'#6a5a4a')}},
+ // Tür in Aurenhall: über die ganze Hauswand ein Balken, daran die vier Wappen, das vierte zerkratzt. Zwei Lampen, solange der Hof offen ist
+ getuer(R,x,y,e){const X=x-16;R(X,y-19,64,5,'#1a1020');R(X+1,y-18,62,3,'#8a5e36');R(X+1,y-18,62,1,'#c8945a');
+  for(const[i,g]of['esse','faehrte','handel','hand'].entries()){const a=X-2+i*17;R(a+4,y-15,1,3,'#1a1020');R(a+12,y-15,1,3,'#1a1020');geWappen(R,a,y-14,g,g==='hand')}
+  for(const a of[-6,18]){R(x+a,y+6,5,8,'#1a1020');R(x+a+1,y+7,3,5,e.an?(Math.floor(now/260+a)%5?'#ffd070':'#ffe8a0'):'#4a4658');R(x+a+1,y+12,3,1,'#8a6a3a');if(e.an)hsSchein(x+a+2,y+9,13,'#ffb060',.2+.04*Math.sin(now/500+a))}},
  // Die große Esse: Rauchfang aus Bruchstein, Glut, Funken
  esse(R,x,y){const u=Math.floor(now/130)%3,p=.5+.5*Math.sin(now/260);
   R(x-3,y+12,40,5,'rgba(0,0,0,.35)');R(x-2,y-22,36,37,'#1a1020');R(x-1,y-21,34,35,'#6a6470');for(let j=0;j<6;j++)for(let i=0;i<4;i++)R(x-1+i*9+(j%2?4:0),y-21+j*6,8-(j%2&&i===3?4:0),5,(i*3+j*5)%4?'#7a7482':'#8c8694');
@@ -102,7 +118,7 @@ Object.assign(ORT_BILD,{
 /* ---------- Texte ---------- */
 const geKoloss=()=>!!geFl().koloss,geNicht=fn=>()=>!fn();
 szNeu({
- geTuerZu:[['','Eine schwere Tür. In den Balken darüber sind vier Zeichen gebrannt: ein Hammer, eine Pfote, ein Rad. Das vierte hat jemand zerkratzt.','A heavy door. Four signs are burned into the beam above it: a hammer, a paw, a wheel. Someone has scratched out the fourth.'],
+ geTuerZu:[['','Eine schwere Tür. Am Balken darüber hängen vier Wappen: ein Hammer, eine Pfote, ein Rad. Das vierte hat jemand zerkratzt.','A heavy door. Four crests hang from the beam above it: a hammer, a paw, a wheel. Someone has scratched out the fourth.'],
   ['','Dahinter hämmert jemand. Auf Klopfen öffnet niemand.','Someone is hammering behind it. Nobody answers a knock.']],
  geTuerAuf:[['','Die Tür mit den vier Zeichen steht einen Spalt offen. Es riecht nach Kohle und nach Suppe.','The door with the four signs stands ajar. It smells of coal and soup.']],
  geHof:[['','Ein Hof, vier Türen, ein langer Tisch. An keiner Wand hängt eine Sonne.','A yard, four doors, one long table. There is no sun on any wall.'],
@@ -425,7 +441,7 @@ BR.gildenhof={schmiedin:{...BR.stadt.schmiedin,w:'Thekla'}};
 const GE_TORF=[null,[17,3],[7,12],[17,16]],GE_HELM=[null,[17,1],[20,2],[16,3]];
 {const alt=fraktionEnts;fraktionEnts=function(){
   const a=alt();if(!S||S.tt||S.rb||S.auR)return a;const m=S.map,f=S.flags,frei=(x,y)=>!(S.x===x&&S.y===y)&&!a.some(e=>e.x===x&&e.y===y),p=(id,x,y,o)=>{if(frei(x,y))a.push({id,x,y,...o})};
-  if(m==='stadt'){a.push({id:'gehof',x:3,y:3,prop:'getuer',an:gOffen()?1:0,talk:geTuer});if(geM(4)===1&&!f.ge_kraemer)p('gekraemer',8,11,{look:'gekraemer',talk:geKraemer})}
+  if(m==='stadt'){a.push({id:'gehof',x:3,y:3,prop:'getuer',an:gOffen()?1:0,ortsname:gOffen()?'Gildenhof':'',talk:geTuer});if(geM(4)===1&&!f.ge_kraemer)p('gekraemer',8,11,{look:'gekraemer',talk:geKraemer})}
   if(m==='pass'&&geM(2)===1)p('gewyrm',9,4,{look:'wyrm',talk:geWyrm});
   if(m==='moor'&&(geM(3)===1||geM(3)===2))for(const n of[1,2,3]){const weg=f['ge_t'+n];if(!weg||geM(3)===1)p('getorf'+n,...GE_TORF[n],{prop:'gespaten',an:weg?0:1,talk:weg?()=>Nar('Hier hat Kael schon gestochen. Der Spaten steht wieder da.'):()=>geTorf(n)})}
   if(m==='mine'&&geM(5)===1&&f.minenwyrm)for(const n of[1,2,3])if(!f['ge_h'+n])p('gehelm'+n,...GE_HELM[n],{prop:'gehelme',n:n===3?5:6,talk:()=>geHelm(n)});
@@ -433,7 +449,7 @@ const GE_TORF=[null,[17,3],[7,12],[17,16]],GE_HELM=[null,[17,1],[20,2],[16,3]];
   if(m==='kerker'&&geM(8)===1&&f.ge_s8)p('geketten',12,12,{prop:'geketten',talk:geKerker});
   if(m==='gildenhof'){
     const e=(id,x,y,o)=>a.push({id,x,y,...o});
-    e('gekammer',3,3,{prop:'geschild',g:'esse',talk:geKammer});e('getuerf',9,3,{prop:'geschild',g:'faehrte',zettel:!gwDa('faehrte'),talk:()=>gwTuer('faehrte')});e('getuerh',15,3,{prop:'geschild',g:'handel',zettel:!gwDa('handel'),talk:()=>gwTuer('handel')});e('getuers',20,3,{prop:'geschild',g:'hand',zettel:1,talk:()=>gwTuer('hand')});
+    e('gekammer',3,3,{prop:'geschild',g:'esse',ortsname:geGilde('esse'),talk:geKammer});e('getuerf',9,3,{prop:'geschild',g:'faehrte',ortsname:geGilde('faehrte'),zettel:!gwDa('faehrte'),talk:()=>gwTuer('faehrte')});e('getuerh',15,3,{prop:'geschild',g:'handel',ortsname:geGilde('handel'),zettel:!gwDa('handel'),talk:()=>gwTuer('handel')});e('getuers',20,3,{prop:'geschild',g:'hand',ortsname:geGilde('hand'),zettel:1,talk:()=>gwTuer('hand')});
     e('geesse',1,8,{prop:'esse',talk:()=>sz('geEsse')});e('geesse2',2,8,{spot:1,talk:()=>sz('geEsse')});e('geamboss',4,8,{prop:'amboss',an:1,talk:geAmboss});e('gebuch',12,5,{prop:'buchpult',talk:geBuchLesen});
     e('getisch',9,9,{prop:'gildentafel',talk:geTischTalk});for(let i=1;i<6;i++)e('getisch'+i,9+i,9,{spot:1,talk:geTischTalk});
     e('schmiedin',5,7,{look:'schmiedin',talk:talkThekla});e('gerochus',13,8,{look:'gealt',talk:geRochusTalk});
