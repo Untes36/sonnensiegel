@@ -63,14 +63,14 @@ function ksSchild(M,s,p,kl=1){
 }
 
 /* ---------- Haltungen ---------- */
-// h Schwerthand, a Winkel der Klinge, s Schild (siehe ksSchild). Der Schild steht vorn, das Schwert liegt schlagbereit an der Seite.
+// h Schwerthand, a Winkel der Klinge, s Schild (siehe ksSchild). Der Schild steht vorn, das Schwert zeigt darüber hinweg auf den Gegner (Wunsch von David).
 const KS_POSE={
-  idle:{h:[11.6,20.6],a:-26,s:[1.4,19.6,-5,.86]},run:{h:[12,20.4],a:-24,dx:-1,s:[1.6,19,-10,.8]},wind:{h:[14.4,9.6],a:-32,dx:1,s:[1,17.6,-6,.9]},strike:{h:[1.2,19.6],a:-198,dx:-2,s:[7.4,21,14,.6]},
-  cast:{h:[3.4,11.6],a:-100,dx:-1,s:[5,22,8,.8]},victory:{h:[4,5.6],a:-90,s:[5,21,4,.9]},guard:{h:[13,19.6],a:-30,s:[1.6,16.4,0,1]},hurt:{h:[12,21],a:-10,dx:2,s:[3.6,20,16,.8]},kneel:{h:[12.4,21],a:52,dy:4,s:[3.4,20.6,-8,.95]},
+  idle:{h:[9,17],a:-168,s:[1.4,21.4,-5,.86]},run:{h:[9,16.8],a:-164,dx:-1,s:[1.6,21,-10,.8]},wind:{h:[14.4,9.6],a:-32,dx:1,s:[1,17.6,-6,.9]},strike:{h:[1.2,19.6],a:-198,dx:-2,s:[7.4,21,14,.6]},
+  cast:{h:[3.4,11.6],a:-100,dx:-1,s:[5,22,8,.8]},victory:{h:[4,5.6],a:-90,s:[5,21,4,.9]},guard:{h:[10,15.8],a:-150,s:[1.6,18.2,0,1]},hurt:{h:[10,18.4],a:-146,dx:2,s:[3.6,21.4,16,.8]},kneel:{h:[9.4,19.4],a:-196,dy:4,s:[3.4,21,-8,.95]},
   // Schildstoß: der Schild schnellt nach vorn, das Schwert bleibt hinten
-  stoss:{h:[13.4,18.6],a:-24,dx:-3,s:[-4.4,17.4,-12,1]},
+  stoss:{h:[13,16],a:-62,dx:-3,s:[-4.4,17.4,-12,1]},
   // ohne Schild: Er ist gerade in der Luft
-  wurf:{h:[13,20],a:-30,dx:-2,s:[-2,15,-30,.9]}};
+  wurf:{h:[10,18.6],a:-160,dx:-2,s:[-2,15,-30,.9]}};
 {const alt=bwHaltung;bwHaltung=function(pose,t,u,lk,ge){
   if(!lk.sch&&!lk.ohneSch)return alt(pose,t,u,lk,ge);
   const k=KS_POSE[pose]||KS_POSE.idle,v=alt(pose==='stoss'||pose==='wurf'?'strike':pose,t,u,lk,ge),n=Math.sin(u/((ge||[1680])[0])*Math.PI*2-1),l=Math.sin(u/250*Math.PI*2);
