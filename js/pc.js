@@ -68,7 +68,7 @@ let kurzOffen=null; // Taste, die das offene Fenster geöffnet hat: noch einmal 
 const kurzFrei=()=>mode==='walk'&&S&&!busy&&!stack.length&&!P.moving&&!pending;
 function kurz(code){
   if(!kurzFrei())return;
-  if(code!=='KeyH'&&(S.rb||S.tt)){toast('In einer Erinnerung gibt es kein Menü');return}
+  if(code!=='KeyH'&&(S.rb||S.tt)){toast(S.nk?'Ohne Kael gibt es hier kein Menü':'In einer Erinnerung gibt es kein Menü');return}
   kurzOffen=code;run(KURZ[code][2]);
 }
 // Schließt auch Fenster, die nacheinander aufgehen (erst ein Hinweis, dann die Liste)

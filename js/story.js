@@ -1429,7 +1429,7 @@ async function hoehleExit(){
   if(r===2){placePlayer(S.x,S.y+1);return}
   await Ly('Du willst zu ihm? Nach allem?');
   await K('Er hat mir das Siegel gegeben. Er hat Weidenau gewollt. Ich will, dass er mir in die Augen sieht.');
-  await Ly('Dann komme ich mit. Die Mütter passen auf die Kinder auf.');
+  await Ly((S.flags.nkF||0)>1?'Dann komme ich mit. Mutter Oda weiß Bescheid. Sie holt die Kinder heute noch ab.':'Dann komme ich mit. Die Mütter passen auf die Kinder auf.');
   if(has('morla'))await say('Morla','Aurelian? Oh, da komme ich mit. Ich wollte schon immer mal einen Hohepriester verfluchen.');
   S.flags.route=1;
   if(bund()==='daemmerung'){await Ly('Aber nicht neben der Dämmerung. Nicht neben denen, die die Schatten rufen. Ich gehe allein vor.');}
@@ -2129,7 +2129,7 @@ function goalBox(){
 async function mainMenu(){
   let st=0;
   while(true){
-    if(S.rb||S.tt){toast('In einer Erinnerung gibt es kein Menü');return}
+    if(S.rb||S.tt){toast(S.nk?'Ohne Kael gibt es hier kein Menü':'In einer Erinnerung gibt es kein Menü');return}
     const L=['Ziele','Karte','Ruf','Status','Aufstellung','Ausrüstung','Gegenstände','Erinnerungen','Tagebuch','Monsterbuch','Erfolge','Reisen','Speichern','Laden','Einstellungen','Schließen'];
     const d=menueRahmen();
     const r=await menu(L.map(l=>({l,ic:miURL(l)})),{host:d,start:st});
