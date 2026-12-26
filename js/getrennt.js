@@ -263,11 +263,11 @@ async function nkGeschenk(k,ding,n,erst,dann,wer){
 // Kennt der Orden die Höhle, wartet Rotger am Ausgang. Lyra kämpft mit.
 {const alt=hoehleExit;hoehleExit=async function(){
   if(nkDa()&&nkWissen()&&!S.flags.nkRot){
-    save();await sz('nkRotAusgang');
+    healAll();save();await sz('nkRotAusgang');
     const neu=!has('lyra');if(neu)S.party.splice(1,0,nkGast('lyra'));
     try{await battle(S.party.length>2?['inquis','ritter','ritter']:['inquis','ritter'],{noFlee:1,intro:'Rotgers Männer greifen an!'})}
     finally{if(neu)S.party=S.party.filter(m=>m.id!=='lyra')}
-    S.flags.nkRot=1;await sz('nkRotAusgang2');save()}
+    S.flags.nkRot=1;healAll();await sz('nkRotAusgang2');save()}
   return alt()}}
 
 /* ---------- Folgen in der Kathedrale ---------- */
@@ -283,7 +283,7 @@ async function nkGeschenk(k,ding,n,erst,dann,wer){
     else if(await ask('Aus dem Gang zu den Zellen hört man jemanden zählen. Bis neun, dann von vorn.',['Die Zellen öffnen','Weiter zu Aurelian'])===0){
       await battle(['inquis','ritter'],{noFlee:1,intro:'Die Kerkerwachen greifen an!'});f.nkF=4;await sz('nkZellen')}
     else await sz('nkZellenZu')}
-  save();
+  healAll();save();
 }}
 
 /* ---------- Abspann ---------- */
