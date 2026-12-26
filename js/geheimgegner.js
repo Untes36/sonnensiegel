@@ -99,9 +99,9 @@ GB_BILD.gbstern=function(o,L,pose,fr,sw){
 
 /* ---------- Werte ---------- */
 Object.assign(EN,{
-  gbglocke:{boss:1,real:1,lvS:1,n:'Glöckner der Tiefe',tn:'Glöckner der Tiefe',look:'gbglocke',schau:[24,-6],hp:1700,atk:35,def:14,mag:34,spd:11,xp:120,g:0,lines:['*Die Glocke schlägt, tief unten im Bauch*','*Das Licht geht aus. Dann ist es ganz nah*','*Seewasser läuft aus tausend Zähnen*']},
-  gbstern:{boss:1,real:1,lvS:1,n:'Der Sternzähler',tn:'Der Sternzähler',look:'gbstern',hp:1850,atk:36,def:17,mag:35,spd:10,xp:120,g:0,lines:['Vier Millionen und drei. Vier Millionen und vier.','Geh aus dem Licht. Du stehst vor einem.','Nicht reden. Bitte. Nicht reden.']},
-  gbspiegel:{boss:1,real:1,person:1,lvS:1,n:'Das Spiegelbild',tn:'Das Spiegelbild',look:'gbspiegel',hp:1500,atk:38,def:14,mag:36,spd:17,xp:120,g:0,lines:['Habt keine Angst. Ich bin da.','Ich habe noch nie einen Unschuldigen getroffen.','Es war dunkel. Ich war das Licht.']}
+  gbglocke:{boss:1,real:1,lvS:1,n:'Glöckner der Tiefe',tn:'Glöckner der Tiefe',look:'gbglocke',schau:[24,-6],hp:2500,atk:40,def:15,mag:40,spd:11,xp:120,g:0,lines:['*Die Glocke schlägt, tief unten im Bauch*','*Das Licht geht aus. Dann ist es ganz nah*','*Seewasser läuft aus tausend Zähnen*']},
+  gbstern:{boss:1,real:1,lvS:1,n:'Der Sternzähler',tn:'Der Sternzähler',look:'gbstern',hp:2450,atk:40,def:18,mag:39,spd:10,xp:120,g:0,lines:['Vier Millionen und drei. Vier Millionen und vier.','Geh aus dem Licht. Du stehst vor einem.','Nicht reden. Bitte. Nicht reden.']},
+  gbspiegel:{boss:1,real:1,person:1,lvS:1,n:'Das Spiegelbild',tn:'Das Spiegelbild',look:'gbspiegel',hp:2350,atk:42,def:15,mag:40,spd:17,xp:120,g:0,lines:['Habt keine Angst. Ich bin da.','Ich habe noch nie einen Unschuldigen getroffen.','Es war dunkel. Ich war das Licht.']}
 });
 Object.assign(LORE,{
   gbglocke:['Wer am Strand eine Glocke unter Wasser hört, soll beten und nicht hinsehen.','Vor hundert Jahren nahm das Meer ein ganzes Dorf. Er hat die Glocke behalten und jede Nacht geläutet, damit die Toten heimfinden. Jetzt läutet niemand mehr.'],
@@ -130,6 +130,7 @@ Object.assign(FAEH,{
     {n:['Schwarzes Wasser','Black Water'],a:'wurf',mag:1,m:1.2,b:['schwach',2],fx:'flut',c:['#3a4a68','#0a1020']},
     {n:['Zweimal du','Twice You'],a:'hieb',m:.95,mal:2,ph:2,fx:'hieb',c:['#c8f0ff','#ffffff']}]
 });
+for(const id of['gbglocke','gbstern','gbspiegel'])for(const f of FAEH[id]){I18N_D[f.n[0]]??=f.n[1];if(f.v)fRegel('{0} '+f.v[0],'{0} '+f.v[1])}
 Object.assign(PHASE,{gbglocke:['Die Glocke verstummt. Unter seiner Haut gehen tausend kleine Lichter an.'],gbstern:['Er hat aufgehört zu zählen. Am Himmel hat er noch nie aufgehört.'],gbspiegel:['Das Spiegelbild lächelt. Kael lächelt nicht.']});
 Object.assign(BOSSRUF,{gbglocke:['*Drei Schläge. Pause. Drei Schläge.*','*Die Glocke klingt nur noch wie eine Glocke*'],gbstern:['Wo war ich? ...Wo war ich?','Eins... Eins... Eins...'],gbspiegel:['Du darfst jetzt aufhören. Aber du hörst nie auf.','Wer von uns beiden steht jetzt auf?']});
 Object.assign(BA_FARBE,{gbglocke:['#8af0e8','#0a2c3c'],gbstern:['#cfe0ff','#1c2468'],gbspiegel:['#c8f0ff','#101828']});

@@ -139,6 +139,8 @@ ORT_BILD.gbstein=ORT_BILD.gbsteinan=function(R,x,y,e){const an=gbBrennt(e.n);R(x
   for(const[a,b]of GB_STERNE[e.n]){const c=an?'#ffffff':'#34364e',d=an?'#8ac8ff':'#50526a';R(x+a,y+b,1,1,c);R(x+a-1,y+b,1,1,d);R(x+a+1,y+b,1,1,d);R(x+a,y+b-1,1,1,d);R(x+a,y+b+1,1,1,d)}};
 // Schwarzer Tümpel: liegt über zwei Feldern Wasser
 osDing('gbteich',[5,8,44,32],R=>{const oval=(rx,ry,c)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-y*y/ry/ry))+Math.sin(y*1.7)*1.2);R(16-w,8+y,w*2,1,c)}};oval(19,13,'#2a2420');oval(18,12,'#141420');oval(17,11,'#07080f');oval(15,9,'#030409');
+    // ein schmaler Glanz verrät, dass es Wasser ist
+    for(const[a,b,w]of[[6,4,9],[18,1,6],[9,13,12],[22,11,5]]){R(a,b,w,1,'#1c2a3c');R(a+2,b,Math.max(1,w-5),1,'#34485e')}
     // totes Schilf und ein Fischgerippe am Rand
     for(const[a,b,c]of[[-1,6,9],[3,18,8],[29,3,10],[33,13,9],[31,17,7]]){R(a,b-c,1,c+3,'#4a4234');R(a+1,b-c+2,1,3,'#7a6c50')}R(20,19,7,1,'#cfcab4');for(const x of[21,23,25])R(x,18,1,3,'#cfcab4');R(27,18,2,3,'#cfcab4')},
   {flach:1,rand:'#1a1614',leben(R,x,y,e){const k=Math.floor(now/500)%4;if(e.wach){R(x+4+k*3,y+5,9,1,'#c8f0ff');R(x+14,y+12-k,10,1,'#5a7a98');R(x+12,y+4,8,8,'rgba(200,240,255,.22)')}}});
@@ -288,8 +290,10 @@ Object.defineProperty(LK,'gbspiegel',{enumerable:true,configurable:true,get(){co
     // zweite Gestalt: Hinter ihm stehen noch zwei, dunkler und tiefer im Wasser
     const{zgm,...n}=r,F=alt(n),D=[];for(const[dx,dy,c]of[[-11,-4,'#22304a'],[12,-5,'#1a2640']])for(const e of F)D.push([e[0]+dx,e[1]+dy,e[2],e[3],e[4]==='IRI'||e[4]==='HL'?'#c8f0ff':e[4][0]==='#'&&e[4].length===7?gbMix(ton(e[4]),c,.7):c]);
     L.unshift(...D);return L}}
-const GB_PLATZ={gbglocke:{s:1,x:62,y:108,hoch:30,breit:44},gbstern:{s:1,x:70,y:112,hoch:44,breit:30}};
+const GB_PLATZ={gbglocke:{s:1,x:72,y:108,hoch:30,breit:44},gbstern:{s:1,x:70,y:112,hoch:44,breit:30}};
 {const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);if(GB_PLATZ[id])Object.assign(e,GB_PLATZ[id]);
+  // Ab Kapitel 4 ist die Gruppe viel besser ausgerüstet; die drei sollen auch dann noch wehtun
+  if(GB_IDS.includes(id)&&S.chap>=4){e.mhp=Math.round(e.mhp*1.3);e.hp=e.mhp;for(const k of['atk','mag'])e.st[k]=Math.round(e.st[k]*1.14)}
   else if(id==='gbspiegel'){const k=S.party.find(m=>m.id==='kael');if(k)e.lk={...lookOf(k),seal:false,spiegel:1}}return e}}
 {const alt=mittig;mittig=function(e){const p=GB_PLATZ[e.id];if(p){e.x=p.x;e.y=p.y}else alt(e)}}
 
