@@ -74,7 +74,7 @@ const FRI={
   dutt:{...friNf('dutt',friDutt),
     kampf:{kh(M,{h}){M.roh.k(17.4,-.2,2.9,2.8,h,{rand:1,h:.6});M.roh.s([[15.6,-.6,.7],[17.4,1.2,.8],[19.4,-.2,.5]],h,{rand:1,h:.72})},
       kv(M,{h}){M.k(13.2,4,5.1,5.2,h,{h:.44});for(const[a,b,mx,my]of[[13,7,16,6.8],[11.4,4.4,15.6,3.8],[8.6,2.6,13.6,.6]])M.s([[a,b,1.2],[mx,my,1.8],[17,2.4,1]],h,{rand:2,h:.54,glanz:[.4,.22,.18]});M.s([[9.6,.4,1.4],[6.6,2,1.3],[5.2,5.4,.6]],h,{rand:1,h:.6});M.s([[10.6,1,1.2],[8.6,3,1],[7.6,5,.5]],h,{rand:1,h:.56});M.s([[13.6,6,.8],[13.6,9.4,.6],[14.2,12.4,.5]],h,{rand:1,h:.5})}},
-    port:{h:A_FRISUR.dutt.h,v:friFrei((M,q)=>{A_FRISUR.dutt.v(M,q);M.locks([[[330,84],[290,140],[256,200],[250,284],34],[[338,84],[304,150],[288,214],[296,270],30],[[342,84],[384,140],[414,200],[420,276],34],[[340,84],[362,150],[374,206],[366,256],28]],q,{n:8,pr:M.PK})})}},lockig:friNf('lockig'),schief:friNf('schief'),offen:friNf('offen'),
+    port:{h:A_FRISUR.dutt.h,v:friFrei((M,q)=>{A_FRISUR.dutt.v(M,q);M.locks([[[330,84],[290,140],[256,200],[250,284],34],[[338,84],[304,150],[288,214],[296,270],30],[[342,84],[384,140],[414,200],[420,276],34],[[340,84],[362,150],[374,206],[366,256],28]],q,{n:8,pr:M.PK})})}},lockig:{...friNf('lockig'),karte:{l:15,pony:1}},schief:friNf('schief'),offen:friNf('offen'),
   zurueck:{...friNf('glatt'),port:{h:A_FRISUR.glatt.h,v:friZurueck}},
   kranz:{...friNf('kranzzopf',(M,o,art,h)=>{for(let i=0;i<5;i++)M.k(art==='seite'?5.6+i*1.7:3.9+i*1.8,[3,1.6,1,1.6,3][i],1.2,1,h,{rand:1,h:i&1?.62:.5})}),port:{h:A_FRISUR.kranzzopf.h,v:friFrei(A_FRISUR.kranzzopf.v)}},
   zoepfe:friNf('zoepfe',(M,o,art,h)=>{const w=lfWehen(o),b='#c8485a';if(art==='vorn')for(const x of[3.2])friZopf(M,h,[[x,9.6],[x,11.2],[x+w*.4,12.8]],1.3);if(art==='rücken')for(const x of[4,11]){friZopf(M,h,[[x,9],[x,10.8],[x,12.6],[x+w,14.2]],1.4);M.p(x-1+w,15,b,2,1)}}),
@@ -196,6 +196,7 @@ const FRI_WAHL={
   tarek:[['lang','Offen','Worn Loose'],['soldat','Kurz geschnitten','Cut Short'],['kante','Kurze Seiten','Short Sides'],['reihen','Flechtreihen','Braided Rows'],['knoten','Halber Knoten','Half Knot']],
   hasel:[['lockig','Lange Locken','Long Curls'],['zoepfe','Zwei Zöpfe','Two Braids'],['schulterzopf','Schulterzopf','Shoulder Braid'],['fransig','Kurz und fransig','Short and Choppy'],['schleife','Mit Schleife','With a Bow']]
 };
+for(const k in FRI_WAHL)for(const[,de,en]of FRI_WAHL[k])I18N_D[de]=en;
 for(const k in LK)if(FRI_WAHL[LK[k].pid])Object.defineProperty(LK[k],'fri',{enumerable:true,configurable:true,get(){return S&&S.fri&&S.fri[this.pid||k]||undefined}});
 // Die Vorschau eines Spielstands zeigt dessen Frisuren, nicht die des laufenden Spiels
 {const alt=svLook;svLook=function(m,st){const l=alt(m,st);return{...l,fri:st.fri&&st.fri[l.pid]||undefined}}}
