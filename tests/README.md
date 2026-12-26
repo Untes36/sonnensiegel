@@ -46,7 +46,13 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 `node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Markieren mehrerer Nebenziele, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.
 
+## Eigenes Lager
+
+`node rastplatz-test.mjs` (mit `de` oder `en` dahinter je etwa 50 Sekunden, beide gleichzeitig möglich) prüft Hinweg und Rückweg, die vier Stufen, Trophäen mit und ohne Siegel, Nox, 480 zufällige Lager auf Erreichbarkeit und die Übersetzung mit einem alten Spielstand.
+
 ## Sirenen
+
+`node gebietsgegner-test.mjs` (etwa 1 Minute) prüft die 14 Gebietsgegner: Auftauchen je Gebiet, Zeichnung, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
 
 `node sirenen-test.mjs` (etwa 30 Sekunden) prüft die Sirenen der Möwenbucht: Auftauchen bei Tag und Nacht, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
 
@@ -187,3 +193,4 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 - `node laufen-test.mjs`: Laufen auf der Karte (js/laufen.js), alle Figuren in allen Bildern, gleichmäßiges Tempo, etwa eine halbe Minute
 - `node schwertschild-test.mjs`: Kael mit Schwert und Schild (js/schwertschild.js), alle Rüstungen, fünf Techniken, Kaela unverändert, etwa eine Viertelminute
 - `node wasser-test.mjs`: Wasser (js/wasser.js): Brandung, Spiegelbilder, Pfützen, Spritzer und Spuren auf allen Karten, PC, Handy und Licht „Einfach“, etwa anderthalb Minuten
+- `node ortsruf-test.mjs`: Ruf in den Orten (js/ortsruf.js): Stufen, Grüßen, Tuscheln, Weglaufen und Zurückkommen, Preise, Gasthaus, Menü, Englisch, etwa anderthalb Minuten

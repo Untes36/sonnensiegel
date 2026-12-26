@@ -397,7 +397,7 @@ const fWahl=l=>{let r=Math.random()*l.reduce((a,f)=>a+(f.g||1),0);for(const f of
 function fZiel(f){
   const al=alivePa();let l=al;
   if(f.weg)l=al.filter(m=>m.buf&&STAERKUNG.some(k=>m.buf[k]));else if(f.a==='stat'&&f.st)l=al.filter(m=>!(m.sts&&m.sts[f.st[0]]));else if(f.a==='stat'&&f.b)l=al.filter(m=>!(m.buf&&m.buf[f.b[0]]));
-  return pick(l.length?l:al);
+  return vwZiel(l.length?l:al);
 }
 async function fMach(e,f,t){
   e.fN=e.fN||{};e.fN[f.n[0]]=(e.fN[f.n[0]]||0)+1;const b=bes(e.id);b.f=b.f||{};b.f[f.n[0]]=1;
@@ -414,13 +414,13 @@ async function enemyTurn(e){
   const al=alivePa();if(!al.length)return;const boss=e.d.boss?1:0;
   // Nach der dritten Strophe des Wiegenlieds greift die Mondlose nur noch einfach an (js/mutter.js)
   if(e.sanft){planWeg(e);return angriffE(e,pick(al))}
-  if(e.plan&&B.runde>e.plan.r){const{f,t}=e.plan;planWeg(e);return fMach(e,f,t.hp>0&&B.pa.includes(t)?t:pick(al))}
+  if(e.plan&&B.runde>e.plan.r){const{f,t}=e.plan;planWeg(e);return fMach(e,f,t.hp>0&&B.pa.includes(t)?t:vwZiel(al))}
   const L=(FAEH[e.id]||[]).filter(f=>fKann(e,f)),gross=L.filter(f=>f.gross),klein=L.filter(f=>!f.gross);
   // Höchstens ein Gegner holt gleichzeitig aus. Bosse zeigen ihren starken Angriff spätestens in Runde 3.
   if(gross.length&&B.runde>=PLAN_ERST&&B.runde>=(e.planAb||0)&&!B.en.some(q=>q.plan&&q.hp>0)&&(Math.random()<PLAN_CH[boss]*GRAD_CH[S.diff??1]||boss&&!e.planAb&&B.runde>PLAN_ERST)){
-    const f=fWahl(gross),t=pick(al);planStart(e,f,t);sfx('blip');const[x,y]=eC(e);fxCircle(x,eF(e)[1],'#ff5a4a',900);updPanel();
+    const f=fWahl(gross),t=vwZiel(al);planStart(e,f,t);sfx('blip');const[x,y]=eC(e);fxCircle(x,eF(e)[1],'#ff5a4a',900);updPanel();
     await bmsg(eName(e)+' '+(f.v?f.v[0]:f.a==='hieb'?'holt weit aus.':'sammelt Kraft.'),1300);return planTipp();
   }
   if(klein.length&&Math.random()<KOENNEN_CH[boss]*GRAD_CH[S.diff??1]){const f=fWahl(klein);return fMach(e,f,fZiel(f))}
-  return angriffE(e,pick(al));
+  return angriffE(e,vwZiel(al));
 }
