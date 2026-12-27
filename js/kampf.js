@@ -724,8 +724,7 @@ function bossMus(ids){return ids.some(i=>BOSS_TRAUER.has(i))?'trauer':ids.some(i
 async function battle(ids,o={}){
   const prev=mode;
   BGM=o.music||(o.boss?bossMus(ids):'battle');music(BGM);
-  sfx('hit');
-  await swirl(620);
+  await swirl(o.boss?KB_BOSS:KB_MS,!!o.boss);// Übergang: js/kampfblende.js
   mode='battle';
   ALLEIN=false;const en=ids.map((id,i)=>mkEnemy(id,i,ids.length));if(en.length===1){ALLEIN=true;mittig(en[0])}
   const cnt={};en.forEach(e=>cnt[e.id]=(cnt[e.id]||0)+1);const seen={};
@@ -740,7 +739,7 @@ async function battle(ids,o={}){
   const boss=o.boss?boaDraussen():null;
   for(const e of B.en)if(e!==boss)e.ox=-190;B.pa.forEach(m=>{m.ox=130;m.run=1});
   if(o.boss){pan.style.transition='opacity .3s';pan.style.opacity='0';B.lbk=1}
-  await fadeTo(0,200);
+  await blendeAuf();
   await Promise.all([...B.en.filter(e=>e!==boss).map((e,i)=>anim(520+i*90,k=>e.ox=-190*(1-k),EASE.o)),...B.pa.map((m,i)=>anim(480+i*90,k=>m.ox=130*(1-k),EASE.o))]);
   B.pa.forEach(m=>{m.ox=0;m.run=0});
   if(boss){await bossIntro(pan);boaFertig()}

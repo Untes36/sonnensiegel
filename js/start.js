@@ -356,17 +356,9 @@ function draw(){
   if(licht2())glanz();
   if(mode==='walk'&&S&&S.seal&&S.chap>=3){g.fillStyle='rgba(255,200,90,.05)';g.fillRect(0,0,W,H)}
   if(fade>0){g.fillStyle=`rgba(0,0,0,${fade})`;g.fillRect(0,0,W,H)}
-  if(SW){ // Kampfübergang: Wirbel aus schwarzen Klingen, der sich schließt
-    const k=Math.min(1,(performance.now()-SW.t0)/SW.ms),n=10,cx=W/2,cy=H/2,R_=W;
-    if(k<.18){g.fillStyle=`rgba(255,255,255,${(1-k/.18)*.7})`;g.fillRect(0,0,W,H)}
-    g.fillStyle='#000';const rot=k*2.2;
-    for(let i=0;i<n;i++){const a=i*Math.PI*2/n+rot;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R_,a,a+Math.PI*2/n*Math.min(1,k*1.15));g.closePath();g.fill()}
-    if(k>.55){g.fillStyle=`rgba(0,0,0,${(k-.55)/.45})`;g.fillRect(0,0,W,H)}
-  }
+  if(SW){pcFeld(false);kbMalen()}// Übergang in den Kampf (kampfblende.js)
   zEnde();pcFeld(mode==='battle'&&!!B);
 }
-let SW=null;
-function swirl(ms){SW={t0:performance.now(),ms};return sleep(ms+30).then(()=>{fade=1;SW=null})}
 let last=performance.now(),FDT=16;
 function update(dt){
   if(S&&(mode==='walk'||mode==='battle'))S.pt=(S.pt||0)+dt;

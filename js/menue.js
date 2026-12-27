@@ -18,7 +18,7 @@ function zStart(){
   if(zVoll){Z.setTransform(1,0,0,1,0,0);Z.clearRect(0,0,ZC.width,ZC.height);zVoll=false}
   const f=ZC.width/PC.breit;Z.setTransform(f,0,0,ZC.height/H,pcRand()*f,0);Z.globalAlpha=1;
 }
-// Beim Abblenden und beim Kampfwirbel verschwindet die Schrift mit dem Bild
+// Beim Abblenden und beim Übergang in den Kampf verschwindet die Schrift mit dem Bild
 function zEnde(){
   const a=SW?1:fade;if(!zVoll||a<=0)return;
   Z.save();Z.globalCompositeOperation='destination-out';Z.globalAlpha=Math.min(1,a);Z.fillRect(-60,0,PC.breit+120,H);Z.restore();
