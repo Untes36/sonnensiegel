@@ -100,7 +100,7 @@ const EQ={
  ahnenring:{n:'Ahnenring',s:'r',who:['kael','lyra','brann','sigrun','ivette','morla','cassian'],atk:3,def:3,mag:3,fx:'regen'},
 };
 const FXD={gift:'immun gegen Gift',wach:'immun gegen Schlaf und Blindheit',lp:'+15 % LP',xp:'+25 % EP',mp:'+20 % MP',regen:'heilt jede Runde etwas LP',gold:'+30 % Gold',konter:'Gegenangriff möglich'};
-const accFx=(m,f)=>!!(m&&m.eq&&m.eq.r&&EQ[m.eq.r]&&EQ[m.eq.r].fx===f);
+const accFx=(m,f)=>!!(m&&m.eq&&m.eq.r&&EQ[m.eq.r]&&EQ[m.eq.r].fx===f)||gnFx(m,f);// gnFx: passende Ausrüstung (garnitur.js)
 for(const k in EQ){const w=EQ[k].who;if(EQ[k].s!=='w'&&w.includes('kael')&&!w.includes('cassian'))w.push('cassian');if(w.includes('kael')&&!w.includes('sigrun'))w.push('sigrun');if(EQ[k].s==='r'&&w.includes('kael')&&!w.includes('wolf'))w.push('wolf');if(EQ[k].s!=='w'&&w.includes('sigrun')&&!w.includes('serana'))w.push('serana');if(w.includes('lyra')&&!w.includes('ivette'))w.push('ivette');if(w.includes('lyra')&&!w.includes('morla'))w.push('morla');if(w.includes('sigrun')&&!w.includes('tarek'))w.push('tarek');}
 const DEF_EQ={tarek:{w:'bruchklinge',a:'wanderleder',h:null},serana:{w:'diebesdolch',a:'diebesleder',h:null},wolf:{w:'wolfkrallen',a:'wolfsharnisch',h:null},cassian:{w:'hauptmannsspeer',a:'kettenhemd',h:null},morla:{w:'hexenstab',a:'hexenrobe',h:'hexenhut'},ivette:{w:'eschenstab',a:'novizenrobe',h:null},sigrun:{w:'ordensschwert',a:'lederwams',h:null},kael:{w:'ordensschwert',a:'kettenhemd',h:null},lyra:{w:'eschenstab',a:'novizenrobe',h:null},brann:{w:'kriegsaxt',a:'lederwams',h:null}};
 const SLOT={w:'Waffe',a:'Rüstung',h:'Kopf',r:'Schmuck'};

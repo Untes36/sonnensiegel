@@ -124,7 +124,7 @@ const gwLeise=E=>geRang('hand')>=4&&!S.flags.gs_laut&&E.length>0&&E.reduce((a,k)
     if(gtAn(t,'faehrte')&&B.gWer&&B.gWer.d.real)dmg=Math.max(1,Math.round(dmg*.75))}
   return alt(t,dmg,isEnemy,o)}}
 I18N_D.Ausgewichen??='Dodged';
-{const alt=phys;phys=function(u,t,m){GW_KRIT=u&&!u.d&&gwTraegt(u,'bertoldsdietrich')?.15:0;try{return alt(u,t,m)}finally{GW_KRIT=0}}}
+{const alt=phys;phys=function(u,t,m){GW_KRIT=(u&&!u.d&&gwTraegt(u,'bertoldsdietrich')?.15:0)+gnKrit(u);try{return alt(u,t,m)}finally{GW_KRIT=0}}}
 {const alt=doCmd;doCmd=async function(u,c){
   const t=c.type==='it'&&c.k==='trank'&&c.t&&c.t.hp>0&&S.items.trank>0&&gtAn(c.t,'handel')?c.t:null,r=await alt(u,c);
   if(t&&B&&t.hp>0){const v=Math.min(30,stats(t).mhp-t.hp);if(v>0){t.hp+=v;const[x,y]=pC(t);fxHeal(x,y,'#ffd870');healFx(t,v);await sleep(300)}}
