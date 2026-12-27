@@ -233,6 +233,7 @@ const SM_REIF={
   eis(M,hv){const r=smR('#a0dcf8','#2a5a9a','#ffffff');M.s([[5.4,3.6,.8],[10,4.2,.9],[18.4,3,.8]],smR('#dfe8f4'),{rand:1,h:.62});for(const[x,y]of[[6.4,-1.4],[9,-4.4],[12.2,-8],[15.4,-4.4],[18,-1.4]])M.v([[x-2,3.4],[x+2,3.4],[x+.6,(y+3)/2],[x,y],[x-.8,(y+3)/2]],r,{rand:1,h:.74,vx:.45});M.p(9,2,hv.glow,2,2)},
   spinne(M,hv){M.v([[4.8,4],[12.6,4.6],[13,9],[9,8.4],[4.4,9]],smR('#3a2a50'),{h:.5,wo:(x,y)=>(x+y)%2===0||y<5});M.s([[5.4,3.4,.7],[10,4,.8],[18.6,3,.7]],smR('#8a8ca8'),{rand:1,h:.64});M.s([[17.6,3,1.6],[20,9,1.8],[20,16,1.4],[21,20,.4]],smR('#4a3468'),{rand:1,h:.52,tx:(x,y)=>(x+y)%3===0?.16:0});const r=smR('#3a2450','#0a0414','#c8a0ff');for(const s of[-1,1])for(const d of[1.4,3])M.ln(9+s,1.6,9+s*d*1.2,-1.6+d,r[3]);M.k(9,1.8,1.7,1.7,r,{rand:1,h:.6});M.p(9,2,hv.glow)}
 };
+SM_REIF.phoenix=(M,hv)=>{const f=smR('#ff8a2a','#7a1a10','#fff0a0');M.s([[5.4,3.6,.8],[10,4.2,.9],[18.4,3,.8]],smGold,{rand:1,h:.62});for(const[x,y,b]of[[6.6,-1,-1],[9.4,-5,-.6],[12.6,-8.4,.6],[15.6,-5,1.4],[18,-1,2]])M.s([[x,3,1.1],[x+b*.4,(y+3)/2,1.3],[x+b,y,.4]],f,{rand:1,h:.68});for(const[x,y]of[[9,-1],[12,-3],[15,-1]])M.p(x,y,'#ffe9a0',1,3);M.k(9,2.8,1.4,1.4,smR(hv.glow,'#a03010','#ffffff'),{rand:1,h:.62})};
 // malt eine Kopfbedeckung; false heißt: hier gibt es keine neue Zeichnung
 function smKopf(M,hv,o){
   if(hv.t==='helm'){const z=SM_HELM[hv.k||(hv.mond?'mond':hv.geweih?'geweih':hv.wings?'sonne':'schlicht')]||{};if(z.hinten)z.hinten(M,hv);const f=smKuppel(M,hv);if(z.vorn)z.vorn(M,hv,f);return true}
@@ -240,7 +241,9 @@ function smKopf(M,hv,o){
   if(hv.t==='hut'&&hv.k==='rabe'){const f=smR('#383064','#0a0614','#a8a0f0');for(const[x,y]of[[23,-9],[25,-5],[24,-12]])M.s([[16,-1,1.2],[(16+x)/2+.6,(y-1)/2-1,1.5],[x,y,.4]],f,{rand:1,h:.6,tx:(a,b)=>(a+b)%3===0?-.14:0});heHexenhut(M,hv.c,0);M.ln(7,0,17,0,smR(hv.trim)[4]);M.k(10,-.4,1.6,1.6,smR(hv.glow,'#3a1a7a','#ffffff'),{rand:1,h:.62});return true}
   return false}
 // Katzenohren auf der Kapuze
-function smOhren(M,hv){if(hv.k!=='katze')return;const r=smR(hv.c);for(const[x,y,h]of[[9,-1.4,.7],[15.4,-2,.56]]){M.v([[x-1.8,y+1],[x+2.6,y+1],[x+.2,y-5.4]],r,{rand:1,h});M.v([[x-.6,y],[x+1.4,y],[x+.4,y-3]],'#c07a8a')}M.p(7,4,hv.glow);M.p(10,3,hv.glow)}
+function smOhren(M,hv){if(hv.k==='schatten'){// Mondsichel und Saum aus violettem Licht
+  M.s([[7.4,0,.5],[8.6,2.4,.9],[11,2.6,.5]],smR(hv.glow,'#3a1a5a','#ffffff'),{rand:1,h:.66});M.p(18,2,hv.glow);M.p(19,6,hv.glow);M.p(19,10,hv.glow)}
+ if(hv.k!=='katze')return;const r=smR(hv.c);for(const[x,y,h]of[[9,-1.4,.7],[15.4,-2,.56]]){M.v([[x-1.8,y+1],[x+2.6,y+1],[x+.2,y-5.4]],r,{rand:1,h});M.v([[x-.6,y],[x+1.4,y],[x+.4,y-3]],'#c07a8a')}M.p(7,4,hv.glow);M.p(10,3,hv.glow)}
 
 /* ---------- Schmuck der besonderen Rüstungen ----------
    h: hinter dem Körper, b: Brust, s: Schulter (Kampffigur); p: Porträt. Brust etwa x 9..17, y 14..26, Schulter um 13/15 */
@@ -359,6 +362,9 @@ const SM_KP={
  spinne:{v(A,h,r){A(4,3,8,1,'#8a8ca8');if(r)A(4,5,8,8,'#4a3468',1);else A(7,2,2,2,h.glow)},q(A,h){A(5,3,7,1,'#8a8ca8');A(10,4,3,10,'#4a3468',1);A(6,2,1,2,h.glow)},
   p(M,h){smSeiten((X,k)=>M.s([[X(15),15,1.6],[X(20),26,3],[X(22),42,3.4],[X(25),58,2]],smR('#4a3468'),{rand:1,h:k-.06,tx:(x,y)=>(x+y)%5===0||(x-y+90)%6===0?.2:0}));const r=smR('#3a2450','#0a0414','#c8a0ff');smSeiten(X=>{for(const[a,b,c,d]of[[2,12,6,8],[6,8,9,11],[2,14,6,13],[6,13,8,17]])M.ln(X(a),b,X(c),d,r[4])});M.k(32,14,2.8,3,r,{rand:1,h:.6});M.k(32,10.4,1.8,1.6,r,{rand:1,h:.64});M.p(31,14,h.glow,2,1);M.p(31,10,'#ff4060');M.p(33,10,'#ff4060')}}
 };
+SM_KP.phoenix={v(A,h){A(4,3,8,1,'#e0a92c');for(const[x,y]of[[4,1],[6,-1],[7,-3],[9,-1],[11,1]])A(x,y,x===7?2:1,3-y,'#ff8a2a');A(7,2,2,1,h.glow)},q(A,h){A(5,3,7,1,'#e0a92c');for(const[x,y]of[[5,1],[7,-2],[9,-3],[11,0]])A(x,y,1,3-y,'#ff8a2a');A(6,2,1,1,h.glow)},
+ p(M,h){for(const[d,y]of[[-15,5],[-8,-1],[8,-1],[15,5],[0,-8]])M.s([[32+d*.9,16,2],[32+d*1.05,(16+y)/2,2.4],[32+d*1.2,y,.5]],smR('#ff8a2a','#7a1a10','#fff0a0'),{rand:1,h:.66});M.k(32,14.6,2.4,2.6,smR(h.glow,'#a03010','#ffffff'),{rand:1,h:.62})}};
+SM_KP.schatten={v(A,h){A(6,2,1,2,h.glow);A(7,4,2,1,h.glow)},q(A,h){A(5,3,1,1,h.glow);A(6,4,2,1,h.glow)},p(M,h){M.s([[27,8,.6],[30,12,1.4],[36,12,.6]],smR(h.glow,'#3a1a5a','#ffffff'),{rand:1,h:.64})}};
 for(const k in SM_KP){const z=SM_KP[k],e=EHELM[k]||(EHELM[k]={});e.p=(D,h)=>z.p(smAufP(D),h);if(z.v)e.v=z.v;if(z.q)e.q=z.q}
 
 /* ---------- Nox: Schmuck auf dem Harnisch und der Stirnplatte ---------- */
@@ -410,10 +416,12 @@ const NEUWARE={
  drachenharnisch:{n:'Drachenharnisch',s:'a',who:['wolf'],def:16,atk:2,p:700,ch:4,v:{t:'wolf',k:'drache',c:'#8a2a24',trim:'#e0a92c',glow:'#ff9a2a'}},
 
  greifenhelm:{n:'Greifenhelm',s:'h',who:['kael'],def:6,atk:1,p:310,ch:3,v:{t:'helm',k:'greif',c:'#c4b8a0',trim:'#c08a3a'}},
- bluetenkranz:{n:'Blütenkranz',s:'h',who:['lyra'],def:1,mag:4,p:130,ch:2,v:{t:'reif',k:'bluete',c:'#5a9a4a'}},
+ bluetenkranz:{n:'Blütenkranz',s:'h',who:['lyra','hasel'],def:1,mag:4,p:130,ch:2,v:{t:'reif',k:'bluete',c:'#5a9a4a'}},
  eiskrone:{n:'Eiskrone',s:'h',who:['ivette'],def:3,mag:5,p:300,ch:3,v:{t:'reif',k:'eis',c:'#dfe8f4',glow:'#8ae8ff'}},
  spinnenschleier:{n:'Spinnenschleier',s:'h',who:['morla'],def:2,mag:6,p:300,ch:3,v:{t:'reif',k:'spinne',c:'#8a8ca8',glow:'#c89aff'}},
  katzenkapuze:{n:'Katzenkapuze',s:'h',who:['serana'],def:3,spd:2,p:150,ch:2,v:{t:'kapuze',k:'katze',c:'#5a3a4a',glow:'#ffe07a'}},
+ phoenixreif:{n:'Phönixreif',s:'h',who:['lyra'],def:3,mag:6,p:400,ch:4,v:{t:'reif',k:'phoenix',c:'#e8a030',glow:'#ffe9a0'}},
+ schattenkapuze:{n:'Schattenkapuze',s:'h',who:['serana'],def:5,spd:3,p:310,ch:3,v:{t:'kapuze',k:'schatten',c:'#2e2638',glow:'#c89aff'}},
  eberhelm:{n:'Eberhelm',s:'h',who:['brann'],def:7,p:300,ch:3,v:{t:'helm',k:'eber',c:'#8a8c98'}},
  frostwolfhelm:{n:'Frostwolfhelm',s:'h',who:['sigrun'],def:5,spd:2,p:310,ch:3,v:{t:'helm',k:'frostwolf',c:'#6a86a8'}},
  aschenhelm:{n:'Aschenhelm',s:'h',who:['tarek'],def:6,atk:1,p:300,ch:3,v:{t:'helm',k:'asche',c:'#5a5660',trim:'#8a7a6a',glow:'#ff6a2a'}},
@@ -425,5 +433,5 @@ Object.assign(I18N_D,{
  'Korallenstab':'Coral Staff','Hirschstab':'Stag Staff','Sonnenblumenstab':'Sunflower Staff','Eiszapfenstab':'Icicle Staff','Polarstern':'Pole Star','Krötenstab':'Toad Staff','Knochenstab':'Bone Staff','Spinnenstab':'Spider Staff',
  'Eberaxt':'Boar Axe','Ankerhammer':'Anchor Hammer','Donnerhammer':'Thunder Hammer','Löwenpartisane':'Lion Partisan','Frostlanze':'Frost Lance','Eiskrallen':'Ice Claws','Drachenkrallen':'Dragon Claws',
  'Greifenrüstung':'Griffin Armor','Löwenrock':'Lion Surcoat','Blütenkleid':'Blossom Dress','Schneerobe':'Snow Robe','Spinnenseide':'Spider Silk','Eberpanzer':'Boar Armor','Katzenleder':'Cat Leathers','Nebelkleid':'Mist Garb','Frostwolfpanzer':'Frostwolf Armor','Aschenpanzer':'Ashen Armor','Rüstung der 212':'Armor of the 212','Frostharnisch':'Frost Barding','Drachenharnisch':'Dragon Barding',
- 'Greifenhelm':'Griffin Helm','Blütenkranz':'Flower Wreath','Eiskrone':'Ice Crown','Spinnenschleier':'Spider Veil','Katzenkapuze':'Cat Hood','Eberhelm':'Boar Helm','Frostwolfhelm':'Frostwolf Helm','Aschenhelm':'Ashen Helm','Drachenstirnplatte':'Dragon Brow Plate'
+ 'Greifenhelm':'Griffin Helm','Blütenkranz':'Flower Wreath','Eiskrone':'Ice Crown','Spinnenschleier':'Spider Veil','Katzenkapuze':'Cat Hood','Phönixreif':'Phoenix Circlet','Schattenkapuze':'Shadow Hood','Eberhelm':'Boar Helm','Frostwolfhelm':'Frostwolf Helm','Aschenhelm':'Ashen Helm','Drachenstirnplatte':'Dragon Brow Plate'
 });

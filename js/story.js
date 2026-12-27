@@ -194,7 +194,7 @@ function shopInfo(x){
   const rows=S.party.filter(m=>it.who.includes(m.id)).map(m=>{const a=stats(m),b=stats({...m,eq:{...m.eq,[it.s]:x.k}}),cur=m.eq[it.s]===x.k;
     const ch=ks.filter(k=>b[k]!==a[k]).map(k=>`<span class="sb"><span>${N[k]}</span> ${a[k]} → <b class="${b[k]>a[k]?'up':'dn'}">${b[k]}</b></span>`).join('');
     return`<div class="sr"><em>${esc(m.n)}</em>${cur?'<span class="sb">✓ <span>angelegt</span></span>':ch||'<span class="sb">±0</span>'}</div>`}).join('');
-  return`<h4><span>${esc(it.n)}</span> · <span>${esc(SLOT[it.s])}</span></h4><div>${bon||'<span class="sb">–</span>'}</div>${rows}`;
+  return`<h4><span>${esc(it.n)}</span> · <span>${esc(SLOT[it.s])}</span></h4><div>${bon||'<span class="sb">–</span>'}</div>${gnLaden(x.k)}${rows}`;
 }
 // Im Laden: was schon im Gepäck steckt. Bei Gegenständen alle Vorräte, das gewählte Stück hervorgehoben.
 function shopBeutel(x,c){
@@ -2239,7 +2239,7 @@ async function equipMember(m){
     let pl=null,pex='neutral',leb=null;
     const shut=()=>d.remove();
     const show=trial=>{const tm={...m,zeigH:!!trial.h,eq:{...m.eq,...trial}},a=stats(m),b=stats(tm),dd=['atk','def','mag','spd'].reduce((q,k)=>q+b[k]-a[k],0);
-      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';if(leb){leb.wer({o:pl});leb.zeige(pex)}else if(!(leb=lebendig(pc,{o:pl},{ex:pex})))drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)+vwZeile(tm)};
+      pl=lookOf(tm);pex=dd>0?'freundlich':dd<0?'ernst':'neutral';if(leb){leb.wer({o:pl});leb.zeige(pex)}else if(!(leb=lebendig(pc,{o:pl},{ex:pex})))drawPort(pc,pl,pex);drawPrev(cvs,tm);est.innerHTML=statRows(a,b)+gnZeile(tm)+vwZeile(tm)};
     show({});
     const r=await menu(slots.map(k=>({l:SLOT[k],r:eqN(m.eq[k],m)})).concat(m.eq.h?[{l:'Kopfschutz anzeigen',r:S.helmAus&&S.helmAus[m.id]?'Aus':'An'}]:[],[{l:'Fertig'}]),{host:d,start:pos});
     if(r<0||r===slots.length+(m.eq.h?1:0)){shut();return}
@@ -2248,7 +2248,7 @@ async function equipMember(m){
     const k=slots[r];
     const opts=Object.keys(S.gear).filter(id=>S.gear[id]>0&&EQ[id].s===k&&EQ[id].who.includes(m.id)).map(id=>({l:eqN(id,m)+(S.gear[id]>1?' ×'+S.gear[id]:''),r:diffTxt(m,{[k]:id}),id}));
     if((k==='h'||k==='r')&&m.eq[k])opts.push({l:'Ablegen',r:diffTxt(m,{[k]:null}),id:null});
-    opts.forEach(o=>{if(o.id&&(EQ[o.id].fx||EQ[o.id].gfx))o.r=(o.r==='±0'?'':o.r+' ')+'✦'});
+    opts.forEach(o=>{if(o.id&&(EQ[o.id].fx||EQ[o.id].gfx))o.r=(o.r==='±0'?'':o.r+' ')+'✦';if(o.id&&k!=='r'&&gnVon({...m,eq:{...m.eq,[k]:o.id}}))o.r+=' ◆'});
     if(!opts.length){shut();await say('',k==='r'?'Kein Schmuck im Gepäck.':`Keine passende ${SLOT[k]==='Kopf'?'Kopfbedeckung':SLOT[k]} im Gepäck.`);continue}
     const c=await menu(opts,{host:d,title:SLOT[k],move:i=>show({[k]:opts[i].id})});
     if(c>=0)equip(m,k,opts[c].id);
@@ -2256,7 +2256,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p>${vwZeile(m)}</div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p>${gnZeile(m)}${vwZeile(m)}</div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){

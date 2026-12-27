@@ -434,6 +434,7 @@ const A_HUT={
   reif:{frei:0,z:.98,d(M,h){const c=h.c||'#cfd6e4',R=[[208,236],[250,196],[334,182],[418,196],[462,236]];
     if(h.k==='bluete'){for(let i=0;i<9;i++)aBlatt(M,214+i*30,214-Math.sin(i/8*3.142)*46,i%2?-.9:2.2,34);for(let i=0;i<6;i++)aBlume(M,222+i*46,204-Math.sin(i/5*3.142)*38,14,['#ff9ac0','#ffffff','#ffd070'][i%3]);return}
     if(h.k==='spinne'){M.x.globalAlpha=.4;M.form([[200,120],[334,60],[466,120],[480,400],[420,300],[334,280],[244,300],[184,400]],'#c8c4e0');M.x.globalAlpha=1;for(let i=0;i<9;i++){const t=i/8;M.ink([[334,90],[200+t*268,280+Math.abs(t-.5)*200]],1.8,'#f0ecff',.75,()=>1)}for(const r of[60,110,160])M.ink([[334-r,120+r*.7],[334,96+r],[334+r,120+r*.7]],1.8,'#f0ecff',.75,()=>1)}
+    if(h.k==='phoenix')for(let i=0;i<7;i++){const t=i/6-.5,l=[60,84,104,124,104,84,60][i];aFeder(M,[[334+t*200,206-Math.cos(t*3)*30],[334+t*250,170-l*.55],[334+t*310,176-l]],i%2?'#ff9a3a':'#e8481e',36)}
     aRand(M,R,c,14);if(h.k==='eis'||h.k==='stern')for(let i=0;i<7;i++){const t=i/6,a=226+t*216,b=208-Math.sin(t*3.142)*34,l=i%2?34:62;M.eck([[a-11,b],[a+(t-.5)*30,b-l],[a+11,b]],M.lin(a-10,b,a+10,b,[[0,'#ffffff'],[1,c]]));M.ink([[a-11,b],[a+(t-.5)*30,b-l],[a+11,b]],2.6)}aStein(M,334,184,11,h.glow||'#6ad0ff')}},
   // Helm: Kuppel mit Grat, Stirnrand, Wangenklappen
   helm:{z:.93,frei:206,d(M,h,o){const c=aMix(h.c,'#e8ecf8',.12),z=h.trim||h.wings||(h.mond&&'#c8b8ff')||'#e0b040',L=aMix(c,'#ffffff',.62),D=aMix(c,'#14103a',.55),k=h.k,q=aPelzFarbe;
