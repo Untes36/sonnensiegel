@@ -202,3 +202,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node altebekannte-test.mjs` (etwa zwei Minuten, mit `--nur=gut-de` usw. in Teilen gleichzeitig startbar) prüft die alten Bekannten (js/altebekannte.js): alter Spielstand, Abstand in Kämpfen, alle sieben Begegnungen als Helfer und als Rächer mit beiden Antworten, mit und ohne Siegel, die Helfer am Portal der Kathedrale und alle Texte, auf Deutsch mit Kael und auf Englisch mit Kaela. `--bilder=ordner` speichert Bilder.
 - `node geheimboss-test.mjs`: Geheime Bosse (js/geheimboss.js, js/geheimgegner.js): Seiten, alle drei Rätsel falsch und richtig, Niederlage und Sieg, ohne Siegel, Beute, alter Spielstand, Englisch, Handy, etwa zwei Minuten; mit `--nur=siegel-de` usw. in Teilen startbar
+
+## Zurufe im Kampf
+
+`node zurufe-test.mjs` (etwa eine Minute) prüft die Zurufe der Gefährten (js/zurufe.js): jeden Anlass einmal, dass die Zweifel mit den Kapiteln lauter werden, Kaels Antworten, fliehende Gegner, den Schalter in den Einstellungen, die Übersetzung und drei ganze Kämpfe im Auto-Modus.
