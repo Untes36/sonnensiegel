@@ -133,7 +133,7 @@ szNeu({
  abEmm2b:[['K','Esst Ihr denn gar nichts davon?','Aren’t you having any yourself?'],
   ['','Der alte Mann sieht das Brot an. Dann lässt er es fallen und tritt darauf, bis nur noch Krümel im Dreck liegen.','The old man looks at the bread. Then he drops it and stamps on it until there is nothing left but crumbs in the dirt.']],
  abEmm2n:[['Alter Bäcker','Ich kann es nicht. Ich backe seit vierzig Jahren, und von meinem Brot ist nie jemand krank geworden.','I can’t do it. I’ve been baking for forty years, and my bread has never made anyone sick.'],
-  ['Alter Bäcker','Ich hatte zwei Söhne. Joris hat im Nebelwald für die gebacken, die nichts hatten. Emmerich trug Eure Sonne.','I had two sons. Joris baked for the people in the Misty Wood who had nothing. Emmerich wore your sun.'],
+  ['Alter Bäcker','Ich hatte zwei Söhne. Joris hat im Nebelwald für die gebacken, die nichts hatten. Emmerich trug Eure Sonne.','I had two sons. Joris baked for the people in the Mistwood who had nothing. Emmerich wore your sun.'],
   ['Alter Bäcker','Der eine hat den anderen getötet, ohne ihn zu erkennen. Und den, der übrig war, habt Ihr zum Henker gebracht.','One killed the other without recognizing him. And the one who was left, you took to the hangman.'],
   ['K','Er ist desertiert. Das Gesetz...','He deserted. The law...',abGl],
   ['Alter Bäcker','Ja. Das Gesetz. Das hat mir auch einen Brief geschickt.','Yes. The law. It sent me a letter, too.',abGl],

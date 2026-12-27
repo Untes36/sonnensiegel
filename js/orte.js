@@ -234,7 +234,7 @@ const DEKO={
  pass:[['zelt',9,11,2,1,'Ein dickes Zelt aus Fell und Segeltuch.','A thick tent of hide and canvas.'],['holz',7,13,1,1,'Bauholz, sauber gestapelt.','Timber, neatly stacked.'],['fahne',13,8,1,1,'Eine steif gefrorene Sonnenfahne.','A sun banner, frozen stiff.']],
  moor:[['karren',6,5,2,1,'Ein Wagen voller Torf.','A cart full of peat.'],['holz',3,3,1,1,'Torfziegel, zum Trocknen gestapelt.','Bricks of peat, stacked to dry.']],
  wald:[['holz',9,3,1,1,'Frisch gefällte Stämme. Es riecht nach Harz.','Freshly cut logs. It smells of resin.'],['holz',14,1,1,1,'Frisch gefällte Stämme. Es riecht nach Harz.','Freshly cut logs. It smells of resin.'],['zelt',10,1,2,1,'Das Lager der Holzfäller.','The woodcutters’ camp.']],
- mine:[['karren',2,2,2,1,'Eine Lore voller Erz.','A cart full of ore.'],['holz',20,1,1,1,'Stützbalken für die Stollen.','Support beams for the tunnels.']],
+ mine:[['karren',2,2,2,1,'Eine Lore voller Erz.','A cart full of ore.'],['holz',20,3,1,1,'Stützbalken für die Stollen.','Support beams for the tunnels.']],
  klamm:[['holz',10,4,1,1,'Bohlen für die neue Straße.','Planks for the new road.']]
 };
 const SCHLOSS=[['thron2',8,1,4,1,'Der Sonnenthron. Vierhundert Jahre alt, frisch vergoldet.','The Sun Throne. Four hundred years old, freshly gilded.'],

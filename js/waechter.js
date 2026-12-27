@@ -50,7 +50,7 @@ Object.assign(I18N_D,{
   'Vesper. Er trug die Toten heim, wenn jemand ihren Namen sagte. In Kessel hat das keiner mehr gedurft. Da ist er bei ihnen geblieben.':'Vesper. He carried the dead home when someone spoke their names. In Kessel, no one was allowed to anymore. So he stayed with them.',
   'Der heilige Löwe der Kathedrale. Er dient dem Orden seit dreihundert Jahren aus freiem Willen.':'The holy lion of the cathedral. It has served the Order for three hundred years of its own free will.',
   'Ilvar. Die Kette aus Mondsilber ist so alt wie der Orden. Sie wurde nie weiter gemacht.':'Ilvar. The chain of moonsilver is as old as the Order. It was never let out.',
-  'Ein Ungeheuer unter dem Nebelwald. Seinetwegen wächst der Wald jede Lichtung wieder zu.':'A monster beneath the Misty Wood. Because of it, the forest grows back over every clearing.',
+  'Ein Ungeheuer unter dem Nebelwald. Seinetwegen wächst der Wald jede Lichtung wieder zu.':'A monster beneath the Mistwood. Because of it, the forest grows back over every clearing.',
   'Linnar. Auf seinem Rücken steht die erste Linde. Solange er schläft, wächst der Wald nach. Der Hirsch passt auf, dass ihn keiner weckt.':'Linnar. The first linden stands on his back. As long as he sleeps, the forest grows back. The stag makes sure no one wakes him.',
   'Eine Seeschlange. Sie zieht die Kutter des Ordens unter Wasser.':'A sea serpent. It drags the Order’s cutters under the water.',
   'Marun. Sie hat die Boote der Flüchtlinge unter dem Kiel getragen. Hauke hielt es für gute Strömung.':'Marun. She carried the refugees’ boats beneath their keels. Hauke took it for a good current.',
@@ -163,7 +163,7 @@ szNeu({
 
  waHirschFuehrt:[['','Der Weiße Hirsch steht zwischen den Bäumen und wartet. Als Kael näher kommt, geht er voraus.','The White Stag stands among the trees, waiting. When Kael comes closer, it leads the way.'],
   ['K','Du hast mich gesucht.','You were looking for me.',()=>kgVerschont('kghirsch')],
-  ['','Eine Höhle unter dem Nebelwald. Durch die Decke hängen Wurzeln.','A cave beneath the Misty Wood. Roots hang through the ceiling.'],
+  ['','Eine Höhle unter dem Nebelwald. Durch die Decke hängen Wurzeln.','A cave beneath the Mistwood. Roots hang through the ceiling.'],
   ['','Der Hügel in der Mitte atmet. Dann hebt er den Kopf.','The mound in the middle is breathing. Then it raises its head.'],['K','Das ist kein Hügel.','That is no mound.']],
  waBaerKommt:[['','Zwischen den Bäumen steht ein Bär, so groß wie ein Haus. Auf seinem Rücken wächst eine Linde.','Between the trees stands a bear as big as a house. A linden tree grows on its back.'],
   ['','Er riecht an Kaels Händen. Am Geweih war Blut, und das Blut riecht er noch.','He sniffs at Kael’s hands. There was blood on the antlers, and he can still smell it.']],
@@ -171,7 +171,7 @@ szNeu({
  waLinnarJa:[['','Der Bär schnaubt, legt den Kopf auf die Pfoten und lässt Kael nicht mehr aus den Augen.','The bear snorts, lays his head on his paws and doesn’t take his eyes off Kael.'],
   ['','Er wartet auf seinen Namen.','He is waiting for his name.',wmDumpf]],
  waLinnarNein:[['','Das Herz der Linde ist aus Harz und noch warm. Der Bär steht nicht mehr auf.','The heart of the linden is made of resin and still warm. The bear does not get up again.'],
-  ['','Auf dem Rückweg fällt es Kael auf: Im Nebelwald blüht nichts mehr.','On the way back, Kael notices: nothing blooms in the Misty Wood anymore.']],
+  ['','Auf dem Rückweg fällt es Kael auf: Im Nebelwald blüht nichts mehr.','On the way back, Kael notices: nothing blooms in the Mistwood anymore.']],
 
  waMarun1:[['','Der Strand ist leer. Dann hebt sich das Wasser, langsam, wie ein Atemzug.','The beach is empty. Then the water rises, slowly, like a breath.'],
   ['','Ein Kopf, größer als ein Boot. Er sieht die Rüstung und das Schwert. Er sieht einen Jäger.','A head, larger than a boat. It sees the armor and the blade. It sees a hunter.']],
@@ -224,10 +224,10 @@ Object.assign(I18N_D,{
  'Der Erzbischof zeigt auf die Seitentür der Kathedrale. „Die heilige Prüfung, {Ritter|Ritterin}. Der Sonnenlöwe wartet.“':'The archbishop points to the side door of the cathedral. “The holy trial, Knight. The Sun Lion awaits.”',
  'Zur Prüfung':'To the trial','Kael versteht jetzt, was der Wächter gesagt hat. Es war ein Name.':'Now Kael understands what the guardian said. It was a name.',
  'Am Brunnen von Kessel bewegt sich etwas Großes, Dunkles.':'Something large and dark is moving by the well of Kessel.','Der Erzbischof in Aurenhall spricht von einer heiligen Prüfung.':'The archbishop in Aurenhall speaks of a holy trial.',
- 'Der Sonnenlöwe liegt vor dem Altar in der Kathedrale.':'The Sun Lion lies before the altar in the cathedral.','Im Westen des Nebelwalds steht der Weiße Hirsch und wartet.':'The White Stag stands waiting in the west of the Misty Wood.',
- 'Im Westen des Nebelwalds geht etwas sehr Schweres umher.':'Something very heavy is prowling in the west of the Misty Wood.','Am Strand der Möwenbucht steigt das Wasser.':'The water is rising at the beach of Gull Bay.',
+ 'Der Sonnenlöwe liegt vor dem Altar in der Kathedrale.':'The Sun Lion lies before the altar in the cathedral.','Im Westen des Nebelwalds steht der Weiße Hirsch und wartet.':'The White Stag stands waiting in the west of the Mistwood.',
+ 'Im Westen des Nebelwalds geht etwas sehr Schweres umher.':'Something very heavy is prowling in the west of the Mistwood.','Am Strand der Möwenbucht steigt das Wasser.':'The water is rising at the beach of Gull Bay.',
  'Auf der Spitze des Sternenturms sitzt noch jemand.':'Someone is still sitting at the top of the Star Tower.','In der Dornenklamm rollt das Geröll des Steinwächters bergauf.':'In the Thorn Gorge, the rubble of the Stone Warden is rolling uphill.',
- 'Im Hain der ersten Wurzel liegt warme Asche zwischen den Steinen.':'Warm ash lies between the stones in the Grove of the First Root.','Im Norden des Nebelwalds stehen sieben alte Steine. An der Wurzel dazwischen steht ein Lied.':'Seven old stones stand in the north of the Misty Wood. A song is carved into the root between them.',
+ 'Im Hain der ersten Wurzel liegt warme Asche zwischen den Steinen.':'Warm ash lies between the stones in the Grove of the First Root.','Im Norden des Nebelwalds stehen sieben alte Steine. An der Wurzel dazwischen steht ein Lied.':'Seven old stones stand in the north of the Mistwood. A song is carved into the root between them.',
  'Vharn schläft. Der Stein unter ihm ist warm wie ein Ofen.':'Vharn is asleep. The stone beneath him is as warm as an oven.','Der Fels ist kalt. Hier hat sehr lange etwas Warmes gelegen.':'The rock is cold. Something warm lay here for a very long time.',
  'Die Turmspitze. Über euch nur noch der Nachthimmel. Auf einem Horst aus Blitzen thront eine Königin mit Flügeln aus Sturm.':'The top of the tower. Nothing above you but the night sky. On a nest of lightning sits a queen with wings of storm.'
 });

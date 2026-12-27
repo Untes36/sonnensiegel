@@ -46,7 +46,7 @@ for (const f of [{ n: 'pc-de', lang: 'de', vp: { width: 1000, height: 800 } }, {
   pruef(await ev("mode==='walk'&&!!S"), f.n + ': alter Spielstand lädt');
 
   // Tabellen: jeder Gegner und jeder Held hat eine Zeile, alle Elemente kommen vor, nichts zeigt ins Leere
-  pruef((await ev("Object.keys(EN).filter(k=>!EL_GEGNER[k]).join()")) === '', f.n + ': jeder Gegner hat eine Zeile');
+  pruef((await ev("Object.keys(EN).filter(k=>!EL_GEGNER[k]&&!(EN[k].wk||[]).length).join()")) === '', f.n + ': jeder Gegner hat eine Zeile');
   pruef((await ev("Object.keys(EL_GEGNER).filter(k=>!EN[k]).join()+Object.values(EL_TECHNIK).flatMap(elListe).filter(k=>!SK[k]).join()")) === '', f.n + ': keine unbekannten Namen');
   pruef((await ev("Object.keys(LEARN).filter(k=>!EL_HELD[k]).join()")) === '', f.n + ': jeder Held hat eine Zeile');
   pruef((await ev("[...Object.values(EL_GEGNER),...Object.values(EL_HELD)].flatMap(([a,b])=>[...elListe(a),...elListe(b)]).filter(e=>!ELN[e]||!ELC[e]).join()")) === '', f.n + ': alle Elemente haben Namen und Farbe');

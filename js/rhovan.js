@@ -77,7 +77,7 @@ wrEN({
  'Der alte Werwolf war nicht allein. Sein Rudel sucht jetzt Kael. Nachts nimmt immer wieder einer der stärksten Jäger die Spur auf.':'The old werewolf was not alone. Now the pack is looking for Kael. At night, one of its strongest hunters will pick up the trail, again and again.',
  'Hörst du ein Heulen, bleiben dir nur ein paar Schritte. Fliehen kann man vor ihnen nicht. In Städten und Häusern greifen sie nicht an.':'When you hear a howl, you only have a few steps left. There is no running from them in battle. They do not attack in towns and houses.',
  'Zahn des Alten':'Tooth of the Old One',
- 'Nachts heult jemand am Hain im Norden des Nebelwalds. Nox spitzt jedes Mal die Ohren.':'At night, someone howls by the grove in the north of the Misty Wood. Nox pricks up his ears every time.',
+ 'Nachts heult jemand am Hain im Norden des Nebelwalds. Nox spitzt jedes Mal die Ohren.':'At night, someone howls by the grove in the north of the Mistwood. Nox pricks up his ears every time.',
  'Der Stein mit dem Wolfskopf. Unter der Figur steht wieder ein Name, frisch mit einer Kralle eingeritzt: Rhovan.':'The stone with the wolf’s head. There is a name beneath the figure again, freshly scratched with a claw: Rhovan.',
  'Ein Heulen, ganz nah. Sie haben die Spur.':'A howl, very close. They have the trail.',
  'Blutklaue':'Bloodclaw','Bleichfell':'Palefur','Kettenbrecher':'Chainbreaker',
@@ -97,7 +97,7 @@ wrEN({
  'Rhovan hat den Hain bewacht, bis man ihn fortschickte. Er kommt, wenn ich heule. Nicht weil er muss. Wie Nox.':'Rhovan guarded the grove until they sent him away. He comes when I howl. Not because he has to. Like Nox.',
  'Ich habe den alten Werwolf am Hain getötet. Das Licht verlangt das. Nox geht seitdem hinter mir. Und nachts heult das Rudel.':'I killed the old werewolf at the grove. The Light demands it. Nox has walked behind me ever since. And at night, the pack howls.',
  'Er hat gefragt, warum einer bei mir bleibt. Ich habe ihm die falsche Antwort gegeben. Sein Rudel hat recht, wenn es mich sucht.':'He asked why anyone would stay with me. I gave him the wrong answer. His pack is right to come looking for me.',
- 'Am Hain im Nebelwald steht nachts wieder ein Wächter. Im Morgengrauen singt ihm jemand das alte Lied, und er kommt nach Hause.':'At night, a warden once again stands by the grove in the Misty Wood. At dawn, someone sings him the old song, and he comes home.',
+ 'Am Hain im Nebelwald steht nachts wieder ein Wächter. Im Morgengrauen singt ihm jemand das alte Lied, und er kommt nach Hause.':'At night, a warden once again stands by the grove in the Mistwood. At dawn, someone sings him the old song, and he comes home.',
  'Kael heulte noch einmal am Waldrand. Rhovan antwortete nicht mehr.':'Kael howled once more at the edge of the forest. Rhovan no longer answered.',
  'In manchen Nächten heult ein Rudel vor Kaels Tür. Es hat keine Eile.':'Some nights, a pack howls outside Kael’s door. It is in no hurry.'
 });
@@ -181,6 +181,49 @@ Object.assign(LORE,{
   rwkette:['Ein Werwolf, der sogar Eisen zerreißt. Der König hat auf ihn ein Kopfgeld ausgesetzt.','Kettenbrecher saßen im Zwinger von Aurenhall. Der Alte hat ihnen die Tür aufgemacht.']});
 Object.assign(PHASE,{rwblut:['Sie heult. Von irgendwoher antwortet das Rudel.'],rwbleich:['Das Fell wird weiß wie Reif. Der Atem gefriert.'],rwkette:['Er reißt sich das letzte Kettenglied vom Hals.']});
 Object.assign(BA_FARBE,{rwblut:['#ff4a4a','#3a0610'],rwbleich:['#d8f4ff','#24406a'],rwkette:['#ffb060','#2a1c18']});
+Object.assign(BA_BILD,{
+  rwblut:{
+    // Blutmond über schwarzen Tannen: Die Jägerin ist nur noch ein roter Strich, dann schnappt der Kiefer zu
+    async 'Blutjagd'(e,z){
+      const A=Array.from({length:12},(_,i)=>[(i*53)%310+4,84+(i*17)%14,i*1.3]);
+      ulBuehne(3900,['#0c0206','#4a0a16','#a82a2a'],['#2a0c10','#080204'],(k,a)=>{ulMond(66,34,24,a,['#ff6a5a','#b8242c','#ff2a3a']);baWolken('#1c040a',a*.7,6,22);g.globalAlpha=a;
+        for(let i=0;i<16;i++){const x=i*22-8,h=34+(i*31)%30;ulVieleck([[x-11,UL_BODEN+2],[x,UL_BODEN-h],[x+11,UL_BODEN+2]],'#120308')}
+        for(const[x,y,p]of A){if(Math.sin(now/420+p)>.9)continue;g.fillStyle='#ff3a4a';g.fillRect(x,y,2,1);g.fillRect(x+4,y,2,1)}});
+      boaTon('heul',.8);await baLaden(e,'#ff2a3a',900);
+      const lauf=[[z.tx+58,z.ty-30],[z.tx-60,z.ty+4],[z.tx+54,z.ty+8],[z.tx-26,z.ty]];e.run=1;
+      for(let i=0;i<4;i++){const[a,b]=eF(e),x0=a+(e.ox||0),y0=b+(e.oy||0)-26,[x,y]=lauf[i],y1=y-26;
+        ulBild(520,k=>{const q=ulK(k,0,.3);g.save();g.globalCompositeOperation='lighter';g.lineCap='round';for(const[d,c]of[[15,'#7a0818'],[7,'#ff2a3a'],[2,'#ffd8d0']]){g.globalAlpha=(1-k)*.8;g.strokeStyle=c;g.lineWidth=d*(1-k*.6);g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+(x-x0)*q,y0+(y1-y0)*q);g.stroke()}g.restore()});
+        e.back=i%2===0&&i>0?1:0;sfx('hit');await baHin(e,x,y,150,EASE.i);if(i<3)ulSchnitt(z.tx,z.ty-18,-.8+i*.8,'#ff5a5a',4,380)}
+      e.run=0;e.back=0;e.pose='strike';
+      ulBild(900,k=>{const q=EASE.i(ulK(k,0,.3));g.save();g.translate(z.tx-8,0);g.scale(-1,1);ulWolfskopf(0,z.ty-26,1.25,.55*(1-q),k<.5?Math.min(.95,k*9):.95*(1-ulK(k,.5,1)),['#ff7a6a','#5a0c18','#b8202e','#7a1220','#981a2a','#ffe07a']);g.restore()});await sleep(270);
+      baEin(z,z.tx,z.ty,'#ff2a3a',['#ff2a3a','#7a0818','#ffb0a0','#2a0408'],18,'#ff9a90');for(const d of[-12,0,12])ulSchnitt(z.tx+d,z.ty-18,2.15,'#ff4a4a',5,600);ulRisse(z.tx,z.ty,1200,'#ff2a3a',10,90);await sleep(950);await baHeim(e,420)}},
+  rwbleich:{
+    // Ein bleiches Rudel sitzt im Schnee und heult mit. Wo die Klage den Boden trifft, bricht Eis hervor
+    async 'Totenklage'(e,z){
+      const F=Array.from({length:60},(_,i)=>[(i*67)%330,(i*37)%170,.5+(i%5)*.25]);
+      ulBuehne(4200,['#0a1224','#2c4a74','#a8c8e4'],['#c8dcec','#4a6484'],(k,a)=>{ulMond(150,36,26,a,['#ffffff','#c8dcf0','#a8e0ff']);ulBerge('#3a5880',34,.9,a);ulBerge('#24405f',20,2.1,a);
+        for(const[x,y,v]of F){g.globalAlpha=a*.85;g.fillStyle='#f4fbff';g.fillRect(Math.round((x+now*.012*v)%330-4),Math.round((y+now*.03*v)%170),v>1?2:1,v>1?2:1)}g.globalAlpha=a});
+      ulBild(3400,k=>{const a=ulA(k,.2,.25);g.save();for(let i=0;i<5;i++){const v=[1.05,.85,1.2,.8,1][i],h=Math.sin(now/260+i*1.7)*1.2,F_=P=>P.map(([x,y])=>[26+i*36+x*v,92+(i%2)*7+(y<-24?y-h:y)*v]);
+        for(const[c,q,al]of[['#a8e0ff',1,.5],['#1c3250',0,.95]]){g.globalAlpha=a*al;ulVieleck(F_([[-10,0],[-9,-10],[-3,-19],[0,-26],[-2,-32],[3,-29],[6,-33],[13,-41],[14,-37],[10,-30],[7,-22],[9,-13],[9,0],[5,0],[4,-8],[1,0]].map(([x,y])=>[x-q*1.5,y-q])),c);ulVieleck(F_([[-8,0],[-18,-2],[-21,-7],[-13,-6]].map(([x,y])=>[x-q*1.5,y-q])),c)}
+        const[[X,Y]]=F_([[6,-31]]);g.globalAlpha=a;g.fillStyle='#8af0ff';g.fillRect(X,Y,1.5,1.5)}g.restore()},1);
+      e.pose='cast';ulAura(e,'#c8f0ff',1500);boaTon('heul');await sleep(560);boaTon('heul',.7);
+      for(let i=0;i<5;i++)ulBild(1100,k=>{const[x,y]=ulPC(e),r=10+EASE.o(k)*230;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-k)*.7;g.strokeStyle=i%2?'#ffffff':'#8ad0ff';g.lineWidth=5*(1-k)+1;g.beginPath();g.arc(x+16,y-24,r,-.75,.95);g.stroke();g.restore()},0,i*210);
+      shake(5,1200*spdF());await sleep(1080);
+      z.ziele.forEach((m,i)=>{const[x,y]=pF(m);for(const[d,h,s,w]of[[-15,30,-.3,40],[14,34,.3,70],[-6,50,-.1,0],[6,42,.14,20]])ulBild(1500,k=>{const q=EASE.o(ulK(k,0,.12)),H=h*q,b=5+h*.07,X=x+d,Y=y+5;g.save();g.globalAlpha=1-ulK(k,.75,1);ulVieleck([[X-b-1,Y+1],[X+s*H,Y-H-2],[X+b+1,Y+1]],'#24406a');ulVieleck([[X-b,Y],[X+s*H,Y-H],[X+b,Y]],'#8ad0ff');ulVieleck([[X-b,Y],[X+s*H,Y-H],[X-b*.1,Y]],'#e8f8ff');g.restore()},0,i*50+w)});
+      await sleep(110);baEin(z,z.mx,z.my,'#c8f0ff',['#ffffff','#a8e0ff','#5a9ad0','#e8f8ff'],15,'#e8f8ff');await sleep(1150);e.pose=null}},
+  rwkette:{
+    // Hinter ihm der Zwinger mit verbogenen Gittern. Die Kette fesselt das Ziel, reißt, und die Pranke schlägt ein
+    async 'Eisenbruch'(e,z){
+      ulBuehne(3900,['#0c0808','#3a221a','#8a4a24'],['#4a3a34','#120c0a'],(k,a)=>{for(let i=0;i<20;i++){const x=i*17-6,b=i>7&&i<13?(i<10?-1:1)*(5-Math.abs(i-10))*2.6:0;for(const[d,c]of[[6,'#0c080a'],[3,'#6a6470']]){g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=d;g.beginPath();g.moveTo(x,-10);g.quadraticCurveTo(x+b*2.4,44,x,UL_BODEN+2);g.stroke()}}
+        for(const y of[10,82]){g.fillStyle='#0c080a';g.fillRect(-100,y-1,W+200,7);g.fillStyle='#7a7480';g.fillRect(-100,y,W+200,3)}for(const x of[24,W-28])ulFlamme(x,60,9,24,['#a02a10','#ff8a20','#ffe890'],x)});
+      await baLaden(e,'#ffb060',750,'wind');
+      ulBild(820,k=>{const[x,y]=ulPC(e);g.save();for(let j=0;j<2;j++){const w=k*22+j*Math.PI,r=34+k*20;baKette(x,y-26,x+Math.cos(w)*r*1.5,y-30+Math.sin(w)*r*.45,4,'#c08a50')}g.restore()});sfx('hit');await sleep(720);
+      ulBild(1350,k=>{const[x,y]=ulPC(e),q=EASE.o(ulK(k,0,.16)),r=ulK(k,.74,.82);if(k>.95)return;g.save();const X=x+18+(z.tx-x-18)*q,Y=y-12+(z.ty-20-y+12)*q,zit=k>.2&&!r?Math.sin(now/18)*1.5:0;if(!r)baKette(x+18,y-12,X,Y+zit,10*(1-q),'#c08a50');
+        if(q>=1){for(const h of[-6,4])for(let i=0;i<9;i++){const w=i/9*6.28,f=1+r*3.5;g.globalAlpha=1-ulK(k,.8,.95);g.fillStyle='#1c1a22';g.fillRect(Math.round(z.tx+Math.cos(w)*13*f)-3,Math.round(z.ty-16+h+Math.sin(w)*4*f)-3,6,5);g.fillStyle=i%2?'#c08a50':'#e0dce4';g.fillRect(Math.round(z.tx+Math.cos(w)*13*f)-2,Math.round(z.ty-16+h+Math.sin(w)*4*f)-2,4,3)}}g.restore()});
+      await sleep(420);sfx('no');shake(6,500*spdF());e.run=1;await sleep(180);
+      const[a,b]=eF(e),x1=z.tx-26-a,y1=z.ty-b,x0=e.ox||0,y0=e.oy||0;await anim(400,k=>{const q=EASE.i(k);e.ox=x0+(x1-x0)*q;e.oy=y0+(y1-y0)*q-Math.sin(k*Math.PI)*58});e.run=0;e.pose='strike';
+      baEin(z,z.tx,z.ty,'#ffb060',['#8a8c98','#d0d4e0','#ffb060','#3a2a22'],21,'#ffe0b0');ulRisse(z.tx,z.ty,1500,'#ff8a30',13,130);baSteinschlag([[z.tx-34,z.ty+6,6,120],[z.tx+30,z.ty+2,7,220],[z.tx-8,z.ty+14,5,320]],800,['#100c0c','#4a4448','#7a7480','#a8a4b0']);
+      await sleep(1050);await baHeim(e,440)}}});
 Object.assign(FAEH,{
   rwblut:[{gross:1,n:['Blutjagd','Blood Hunt'],a:'hieb',m:2.5,st:['gift',.6,1],sprung:1,fx:'klaue',c:['#ff2a3a'],v:['lässt sich auf alle viere fallen. Rote Augen fixieren ein Ziel.','drops onto all fours. Red eyes lock onto a target.']},
     {n:['Reißende Klauen','Rending Claws'],a:'hieb',m:.72,mal:3,sprung:1,fx:'klaue',c:['#ff6a5a']},

@@ -566,7 +566,7 @@ async function gkGlaeser(){
     p('oskar',2,2,{look:'oskar',talk:gkMine});p('lennart',3,2,{look:'lennart',talk:gkMine});
     p('gkschatten1',4,1,{look:'fluechtling',shadow:S.seal,talk:gkMine});p('gkschatten2',2,1,{look:'mila',shadow:S.seal,talk:gkMine});p('gkschatten3',3,1,{look:'kind',shadow:S.seal,talk:gkMine})}
   if(m==='burg'&&l('cassian')&&n('cassian')===3)p('feldschreiber',18,10,{look:'feldschreiber',talk:gkSchreiber});
-  if(m==='archiv'&&l('ivette')&&n('ivette')===2){p('theda',12,1,{look:'theda',talk:gkGlaeser});p('gkglaeser',11,1,{prop:'gkglaeser',talk:gkGlaeser})}
+  if(m==='archiv'&&l('ivette')&&n('ivette')===2){p('theda',14,2,{look:'theda',talk:gkGlaeser});p('gkglaeser',11,1,{prop:'gkglaeser',talk:gkGlaeser})}
   return a;
 }}
 

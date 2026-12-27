@@ -153,7 +153,7 @@ const BRF={
   g:['Hedda','Hedda'],
   s:[['K','Sie kochen dort auch Tee. Ich probiere ihn. Nur zur Sicherheit.','They make tea there, too. I’ll try some. Just to be safe.']],
   o:[['K','Und trotzdem getrunken. Ich weiß nicht, ob ich das gekonnt hätte.','And drank anyway. I don’t know if I could have.']]},
- garten:{siegel:1,art:'amt',w:f=>f.kreisVerrat,von:['Ordensstreife Nebelwald','Order Patrol, Misty Wood'],
+ garten:{siegel:1,art:'amt',w:f=>f.kreisVerrat,von:['Ordensstreife Nebelwald','Order Patrol, Mistwood'],
   t:[['Betrifft Eure Meldung zum Kräutergarten. Wir haben alles durchsucht. Von der Alten keine Spur.','Regarding your report on the herb garden. We searched everything. No trace of the old woman.'],
    ['Gefunden haben wir zwölf kleine Decken. Sie waren noch warm.','We did find twelve small blankets. They were still warm.'],
    ['Tragen wir das als Erfolg ein?','Shall we record this as a success?']],
