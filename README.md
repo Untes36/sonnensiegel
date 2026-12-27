@@ -63,6 +63,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/kapitel.js` | Kapitelanzeige: Zeile auf der Karte, Zeile im Menü, Titelkarten |
 | `js/update.js` | meldet im Titelbild und auf der Karte, wenn eine neue Version bereitliegt; die eigene Nummer steht im Titelbild unten links |
 | `js/rastplatz.js` | eigenes Lager: Zelte der Gefährten, Trophäen, Hütte für Nox, wächst in vier Stufen |
+| `js/garnitur.js` | passende Ausrüstung: Bonus für Waffe, Rüstung und Kopfschutz derselben Gruppe |
 | `js/start.js` | Zeichnen, Zielhilfe und Spielstart |
 
 Bei jedem Release die Cache-Version in `sw.js` hochzählen und dieselbe Zahl bei `?v=` in `index.html` eintragen, damit alle Teile gemeinsam neu geladen werden. Dazu oben in `neues.json` einen Eintrag mit dieser Zahl ergänzen (deutsch und englisch, ein bis drei kurze Sätze, nichts aus der Geschichte verraten): Das Spiel zeigt ihn beim Aktualisieren unter „Das ist neu“.
