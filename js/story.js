@@ -593,7 +593,7 @@ async function campfire(){
   const out=OUTDOOR.has(S.map)&&!IMMER_NACHT.has(S.map),opts=['Rasten und speichern'];if(out)opts.push(isNight()?'Bis zum Morgen schlafen':'Bis zur Nacht warten');opts.push('Reisen');if(S.map!=='rastplatz')opts.push('Ins eigene Lager');opts.push('Weitergehen');
   let wahl;
   while(true){
-    wahl=opts[await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts)];
+    wahl=opts[await ask(S.map==='hoehle'&&has('brann')?'Brann hat ein kleines Feuer entfacht. Rasten?':'Ein Lagerfeuer knistert. Rasten?',opts.map(o=>o==='Ins eigene Lager'&&brNeu().length?'Ins eigene Lager (Post!)':o))];
     if(!wahl||wahl==='Weitergehen')return;
     if(wahl==='Ins eigene Lager'){if(await lgHin())return;continue}
     if(wahl!=='Reisen')break;
