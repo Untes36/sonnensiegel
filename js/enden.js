@@ -211,6 +211,152 @@ async function bhGast(){
   return endingB3();
 }
 
+/* ---------- Weidenau: das Urteil, die letzte spielbare Szene im Ende „Das Urteil“ ---------- */
+// S.flags.ur: 1 = Kael kommt an, 2 = der erste Morgen. S.flags.urW: was Kael geantwortet hat (1 gestanden, 2 geschwiegen, 3 Namen)
+MAPS.urteilsplatz={name:'Weidenau',bg:'dorf',rows:[
+  'TTTTTTTTTTTTTTTTTTTTTTTT',
+  'T..RRRR.......RRRR.....T',
+  'T..HHHH.......HHHH..F..T',
+  'T..HDHH.......HHDH.....T',
+  'T....,..........,......T',
+  'T....,....,,,,,,,..g.g.T',
+  'T....,,,,,,,,,,,.......T',
+  'T.......,,,~,,,,...g.g.T',
+  'T,,,,,,,,,,,,,,,,,,,,,,T',
+  'T.........,,,,,........T',
+  'T....,,,,,,............T',
+  'T..RRRR.,.....RRRRRR...T',
+  'T..HHHH.,.....HHHHHH...T',
+  'T..HHDH.,.....HHHDHH...T',
+  'T....,,,,.......,......T',
+  'T...F............F.....T',
+  'T......................T',
+  'TTTTTTTTTTTTTTTTTTTTTTTT'],exits:[]};
+LI_ORT.urteilsplatz={...LI_WARM,...LI_ABEND};
+GB_STIL.urteilsplatz=GB_STIL.dorf;
+WMN.urteilsplatz='Weidenau';NO_TRAVEL.urteilsplatz='Kael bleibt hier.';
+OS_DINGE.urteilsplatz=[['heu',10,3],['kuebel',3,4,{v:1}],['kuebel',18,4,{v:2}],['holz',21,13]];
+let UR_T=-1e9,UR_DA=0;// letzter Glockenschlag, Mara steht daneben
+const urAmZiel=()=>S.map==='urteilsplatz';
+// Allein und ohne Waffe
+{const alt=lookOf;lookOf=function(m){const l=alt(m);if(!S||!urAmZiel()||m.id!=='kael')return l;const o={...l,w:null,ohneSch:1};delete o.sch;return o}}
+Object.assign(PORT,{'Müllerin':'muellerin'});
+Object.assign(ORT_BILD,{
+ urglocke(R,x,y){// Zwei Pfosten, ein Balken, noch kein Dach. Die Glocke schwingt nach jedem Schlag aus
+  const d=(now-UR_T)/1000,w=d<4?Math.round(Math.sin(d*7)*4*Math.exp(-d*.9)):0;
+  R(x-8,y+12,33,3,'rgba(0,0,0,.35)');
+  for(const a of[-8,20]){R(x+a,y-30,5,45,'#1a1020');R(x+a+1,y-29,3,43,'#8a5e36');R(x+a+1,y-29,1,43,'#b88650')}
+  R(x-10,y-34,37,6,'#1a1020');R(x-9,y-33,35,4,'#96683e');R(x-9,y-33,35,1,'#c08a50');R(x+7,y-29,3,4,'#8a8c98');
+  const g=x+w;R(g+2,y-26,13,4,'#1a1020');R(g+3,y-25,11,3,'#e0b050');R(g,y-23,17,15,'#1a1020');R(g+1,y-22,15,13,'#c8963a');R(g+2,y-22,4,13,'#f6d880');R(g+12,y-22,3,13,'#8e6222');R(g+1,y-15,15,1,'#8e6222');
+  R(g-2,y-9,21,5,'#1a1020');R(g-1,y-8,19,3,'#e0b050');R(g-1,y-8,19,1,'#fff0b0');R(g+7+Math.sign(w),y-4,3,4,'#5a4020');R(x+8,y,1,9,'#d8c8a0');R(x+7,y+8,3,2,'#b09868')},
+ urbrief(R,x,y){R(x+1,y+13,14,2,'rgba(0,0,0,.35)');R(x+1,y+5,14,9,'#1a1020');R(x+2,y+6,12,7,'#8a8a90');R(x+2,y+6,12,2,'#b4b4bc');R(x+4,y+3,9,5,'#1a1020');R(x+5,y+4,7,3,'#f0e6c8');R(x+6,y+5,5,1,'#9a8a70')}
+});
+// Eigener Glockenton: ein tiefer Schlag, der lange ausklingt
+function urKlang(){
+  UR_T=now;if(muted||!OPT.sfx||!audio()||AC.state!=='running')return;
+  const t=AC.currentTime+.01,out=AC.createGain();out.gain.value=VOL[OPT.sfx];out.connect(AC.destination);
+  for(const[q,v,d]of[[.5,.10,4.5],[1,.12,3.4],[1.19,.07,2.4],[1.5,.05,1.9],[2,.06,1.5],[2.74,.03,.8],[4.1,.02,.35]]){
+    const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=294*q;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+  setTimeout(()=>out.disconnect(),5200);
+}
+// Wer durch Kaels Hand starb, je nach Durchgang. Jorin kommt immer zuletzt
+function urNamen(){
+  const f=S.flags,lebt=f.bertoldV===1||f.tarek_bertold===1,N=['Hauke','Gunnar',...(lebt?[]:['Bertold']),'Ansgar'];
+  for(const k of TT_FLAGS)N.push(...ttNamen(k)[1].map(x=>tr(x).split(',')[0]));
+  return[...new Set(N)].filter(n=>!lebt||n!=='Bertold')}
+const UR_RUFE=['Oswin','Grete','Kunz'];// die Namen, die der Platz dazuruft
+{const alt=ents0;ents0=function(){
+  if(!urAmZiel())return alt();
+  const f=S.flags,r=[{id:'urGlocke',x:15,y:6,prop:'urglocke',talk:f.ur===2?urMorgen:()=>Nar('Die Glocke hängt an zwei Pfosten. Ein Dach hat der Turm noch nicht.')}];
+  [[19,5],[21,5],[19,7],[21,7]].forEach(([x,y],i)=>r.push({id:'urGrab'+i,x,y,spot:1,talk:()=>Nar('Ein Grab. Die Blumen sind frisch.')}));
+  if(f.ur===2){
+    if(UR_DA)r.push(f.urW===3?{id:'urMuellerin',x:14,y:7,look:'muellerin'}:{id:'mara',x:14,y:7,look:'mara'});
+    if(f.urW===2)r.push({id:'urBrief',x:12,y:7,prop:'urbrief',talk:()=>Nar('Der Brief liegt auf dem Stein am Brunnen. Jemand hat ihn glatt gestrichen.')});
+    return r}
+  const weg=()=>Nar('Niemand antwortet. Alle sehen zu Mara.');
+  r.push({id:'mara',x:10,y:7,look:'mara',talk:urGericht},
+   {id:'tomek',x:9,y:9,look:'tomek',talk:()=>say('Tomek','Ich habe gesagt, du kommst. Die anderen haben gewettet.')},
+   {id:'urBauer',x:12,y:9,look:'bauer',talk:weg},{id:'urBaeuerin',x:13,y:7,look:'baeuerin',talk:weg},{id:'urAlter',x:8,y:5,look:'alter',talk:weg},
+   {id:'urFrau',x:10,y:5,look:'fluechtlingin',talk:weg},{id:'urMann',x:12,y:5,look:'fluechtling',talk:weg},{id:'urMuellerin',x:14,y:9,look:'muellerin',talk:weg});
+  return r}}
+{const alt=mutterZiel;mutterZiel=function(){
+  if(!urAmZiel())return alt();
+  return S.flags.ur===2?{map:'urteilsplatz',id:'urGlocke',t:'Ziel: Die Glocke läuten'}:{map:'urteilsplatz',id:'mara',t:'Ziel: Mara wartet am Brunnen'}}}
+{const alt=fqSide;fqSide=function(){return urAmZiel()?[]:alt()}}
+
+// Die beiden letzten Szenen gehören zu keinem Kapitel mehr
+{const alt=kapStand;kapStand=function(){return S&&(urAmZiel()||S.map==='bergheim')&&!S.rb?{kopf:gT('Epilog'),name:gT(MAPS[S.map].name)}:alt()}}
+async function urStart(){
+  await Nar('Als die Glocke fertig war, ging Kael nach Weidenau. Allein und ohne Waffe.');
+  S.flags.ur=1;UR_DA=0;await fadeTo(1,10);S.dir=1;await go('urteilsplatz',2,8);
+  await Nar('Am Brunnen stehen Menschen. Als sie Kael sehen, hören sie auf zu reden.');
+  save();
+}
+async function urGericht(){
+  const f=S.flags,brief=!!f.maraBrief;
+  await say('Mara',brief?'Du wolltest mir von ihm erzählen.':'Du weißt, was mit meinem Jorin ist. Erzähl es mir.');
+  const r=await ask('Der ganze Platz ist still.',['„Ich habe ihn getötet.“','Schweigen','Die Namen vorlesen']);
+  f.urW=r+1;
+  if(r===0){
+    await K('Ich habe ihn getötet.');
+    await K('Er stand vor dem Stall. Er hatte nur seinen Hirtenstab. Er hat etwas gerufen, und ich habe nicht zugehört.');
+    await say('Mara','Hatte er Angst?');
+    await K('Ja. Er ist trotzdem nicht weggegangen.');
+    await say('Mara','Nein. Das wäre er nie.');
+  }else if(r===1){
+    await Nar('Kael macht den Mund auf. Es kommt nichts.');
+    await say('Mara','Dann rede ich.');
+    await Nar(brief?'Sie faltet Jorins Brief auseinander. Die Knicke sind schon ganz weich.':'Aus Kaels Tasche ragt ein Stück Papier. Mara erkennt die Schrift. Sie zieht den Brief heraus und faltet ihn auf.');
+    await say('Mara','„Ich habe jetzt eigene Schafe. Komm uns besuchen.“');
+    await Nar('Sie hält Kael den Brief hin.');
+    await say('Mara','Jetzt du. Laut.');
+    await K('„Ich habe jetzt... eigene Schafe. Komm uns...“');
+    await Nar('Kael liest ihn dreimal, bis {er|sie} ans Ende kommt.');
+  }else{
+    const N=urNamen(),h=N.pop();
+    await Nar('Kael zieht ein Blatt aus der Tasche. Es ist auf beiden Seiten beschrieben.');
+    await K('Jorin.');
+    await K(N.join('. ')+'.');
+    await K(h.slice(0,2)+'...');
+    await Nar('Weiter kommt Kael nicht.');
+    await say('Bäuerin',h+'. '+gT('Sag ihn ganz.'));
+    await K(h+'.');
+    await Nar('Das Blatt ist zu Ende. Da ruft jemand von hinten einen Namen.');
+    await say('Alter Mann','Oswin. Er hat das Tor zugehalten.');
+    await say('Müllerin','Grete. Und Kunz, ihr Mann.');
+    await Nar('Kael schreibt sie auf. Es dauert, bis niemand mehr ruft.');
+  }
+  await say('Bauer','Aufhängen sollte man {ihn|sie}.');
+  await say('Tomek','Dann muss {er|sie} nie wieder daran denken.');
+  await Nar('Danach sagt lange niemand etwas.');
+  await say('Mara','Du bleibst hier. Jeden Morgen läutest du die Glocke, einmal für jeden Namen. Danach fragst du, was zu tun ist.');
+  await K('Wie lange?');
+  await say('Mara','Bis keiner von uns mehr wach liegt.');
+  await fadeTo(1,900);mode='black';await fadeTo(0,10);
+  await Nar('Der erste Morgen.');
+  f.ur=2;UR_DA=0;await fadeTo(1,10);S.dir=2;await go('urteilsplatz',5,14);
+  save();
+}
+// Erzähltext unten, damit man die Glocke schwingen sieht
+function urUnten(t){const p=Nar(t),d=[...UI.querySelectorAll('.dlg.narr')].pop();if(d){d.classList.remove('oben');d.classList.add('unten')}return p}
+async function urMorgen(){
+  const w=S.flags.urW,L=[...urNamen(),...(w===3?UR_RUFE:[]),'Jorin'];
+  await urUnten('Das Seil ist noch neu und kratzt in der Hand.');
+  for(let i=0;i<L.length;i++){
+    const letzter=i===L.length-1;
+    if(letzter&&w===1){UR_DA=1;sfx('step');await urUnten('Mara steht neben Kael. Sie sagt nichts.')}
+    if(w===3&&i===L.length-3)await urUnten('Hinter einem Fenster spricht jemand den Namen leise mit.');
+    if(w===3&&letzter)await urUnten('Dann noch jemand. Dann das ganze Dorf.');
+    urKlang();await sleep(OPT.fast===2?250:700);await urUnten(L[i]+'.')}
+  await sleep(900);
+  if(w===1){await K('Was ist zu tun?');await say('Mara','Das Dach.')}
+  else if(w===2){await Nar('Niemand ist gekommen. Nur der Brief liegt auf dem Stein am Brunnen.');await K('Was ist zu tun?');await Nar('Am Glockenturm lehnt eine Leiter. Kael holt den Hammer.')}
+  else{await K('Was ist zu tun?');UR_DA=1;sfx('step');await say('Müllerin','Der Turm braucht ein Dach. Fang damit an.')}
+  await fadeTo(1,1200);mode='black';UR_DA=0;await fadeTo(0,10);
+  await endingC2();
+}
+
 /* ---------- Abspann ---------- */
 // Was aus Aurelian wird, wenn das große Siegel fällt (aufgerufen in js/abspann.js)
 function aurelTafel(art){
@@ -307,6 +453,34 @@ wrEN({
  'Kein Siedlerwagen verließ mehr die Stadt.':'No settler wagon left the city again.','König Severus fand keinen Ritter mehr, der für ihn Dörfer leerte.':'King Severus found no knight left who would empty villages for him.',
  'Die Letzte Dämmerung löschte in dieser Nacht ihre violetten Kerzen. Zum ersten Mal wartete niemand mehr auf die Finsternis.':'That night the Last Dusk put out its violet candles. For the first time, nobody was waiting for the dark anymore.',
  'Die Letzte Dämmerung wartete in dieser Nacht auf ihre Mutter. Sie kam nicht. Sie beteten bis zum Morgen, und dann gingen sie nach Hause.':'That night the Last Dusk waited for its Mother. She did not come. They prayed until morning, and then they went home.',
+ // Weidenau: das Urteil
+ 'Epilog':'Epilogue','Müllerin':'Miller’s wife','Ein Grab. Die Blumen sind frisch.':'A grave. The flowers are fresh.',
+ 'Kael bleibt hier.':'Kael is staying here.','Ziel: Mara wartet am Brunnen':'Goal: Mara is waiting at the well','Ziel: Die Glocke läuten':'Goal: Ring the bell',
+ 'Die Glocke hängt an zwei Pfosten. Ein Dach hat der Turm noch nicht.':'The bell hangs between two posts. The tower has no roof yet.',
+ 'Der Brief liegt auf dem Stein am Brunnen. Jemand hat ihn glatt gestrichen.':'The letter lies on the stone by the well. Someone has smoothed it flat.',
+ 'Niemand antwortet. Alle sehen zu Mara.':'No one answers. They are all looking at Mara.','Ich habe gesagt, du kommst. Die anderen haben gewettet.':'I said you’d come. The others made bets.',
+ 'Als die Glocke fertig war, ging Kael nach Weidenau. Allein und ohne Waffe.':'When the bell was finished, Kael went to Weidenau. Alone and unarmed.',
+ 'Am Brunnen stehen Menschen. Als sie Kael sehen, hören sie auf zu reden.':'People are standing at the well. When they see Kael, they stop talking.',
+ 'Du wolltest mir von ihm erzählen.':'You were going to tell me about him.','Du weißt, was mit meinem Jorin ist. Erzähl es mir.':'You know what happened to my Jorin. Tell me.',
+ 'Der ganze Platz ist still.':'The whole square is silent.','„Ich habe ihn getötet.“':'“I killed him.”','Die Namen vorlesen':'Read out the names',
+ 'Ich habe ihn getötet.':'I killed him.','Er stand vor dem Stall. Er hatte nur seinen Hirtenstab. Er hat etwas gerufen, und ich habe nicht zugehört.':'He was standing in front of the barn. All he had was his shepherd’s crook. He was shouting something, and I didn’t listen.',
+ 'Hatte er Angst?':'Was he afraid?','Ja. Er ist trotzdem nicht weggegangen.':'Yes. He didn’t leave, though.','Nein. Das wäre er nie.':'No. He never would.',
+ 'Kael macht den Mund auf. Es kommt nichts.':'Kael opens {his|her} mouth. Nothing comes out.','Dann rede ich.':'Then I’ll do the talking.',
+ 'Sie faltet Jorins Brief auseinander. Die Knicke sind schon ganz weich.':'She unfolds Jorin’s letter. The creases have already worn soft.',
+ 'Aus Kaels Tasche ragt ein Stück Papier. Mara erkennt die Schrift. Sie zieht den Brief heraus und faltet ihn auf.':'A piece of paper is sticking out of Kael’s pocket. Mara knows the handwriting. She pulls out the letter and unfolds it.',
+ '„Ich habe jetzt eigene Schafe. Komm uns besuchen.“':'“I have my own sheep now. Come and visit us.”','Sie hält Kael den Brief hin.':'She holds the letter out to Kael.','Jetzt du. Laut.':'Now you. Out loud.',
+ '„Ich habe jetzt... eigene Schafe. Komm uns...“':'“I have my own... sheep now. Come and...”','Kael liest ihn dreimal, bis {er|sie} ans Ende kommt.':'It takes Kael three tries to reach the end.',
+ 'Kael zieht ein Blatt aus der Tasche. Es ist auf beiden Seiten beschrieben.':'Kael takes out a sheet of paper. Both sides are covered in writing.','Weiter kommt Kael nicht.':'Kael can’t go on.','Sag ihn ganz.':'Say the whole name.',
+ 'Das Blatt ist zu Ende. Da ruft jemand von hinten einen Namen.':'The list is finished. Then someone at the back calls out a name.','Oswin. Er hat das Tor zugehalten.':'Oswin. He held the gate shut.','Grete. Und Kunz, ihr Mann.':'Grete. And Kunz, her husband.',
+ 'Kael schreibt sie auf. Es dauert, bis niemand mehr ruft.':'Kael writes them down. It is a long time before the calling stops.',
+ 'Aufhängen sollte man {ihn|sie}.':'{He|She} ought to hang.','Dann muss {er|sie} nie wieder daran denken.':'Then {he|she} never has to think about it again.','Danach sagt lange niemand etwas.':'For a long time, no one says anything.',
+ 'Du bleibst hier. Jeden Morgen läutest du die Glocke, einmal für jeden Namen. Danach fragst du, was zu tun ist.':'You’re staying here. Every morning you will ring the bell, once for each name. Then you will ask what needs doing.',
+ 'Wie lange?':'For how long?','Bis keiner von uns mehr wach liegt.':'Until none of us lies awake anymore.','Der erste Morgen.':'The first morning.',
+ 'Das Seil ist noch neu und kratzt in der Hand.':'The rope is still new, and rough in the hand.','Mara steht neben Kael. Sie sagt nichts.':'Mara is standing beside Kael. She says nothing.',
+ 'Hinter einem Fenster spricht jemand den Namen leise mit.':'Behind a window, someone softly says the name too.','Dann noch jemand. Dann das ganze Dorf.':'Then someone else. Then the whole village.',
+ 'Was ist zu tun?':'What needs doing?','Das Dach.':'The roof.','Niemand ist gekommen. Nur der Brief liegt auf dem Stein am Brunnen.':'No one has come. Only the letter is lying on the stone by the well.',
+ 'Am Glockenturm lehnt eine Leiter. Kael holt den Hammer.':'A ladder is leaning against the bell tower. Kael fetches the hammer.','Der Turm braucht ein Dach. Fang damit an.':'The tower needs a roof. Start with that.',
+ 'Tarek ist noch immer einen Tag voraus. Aber auf dem Rückweg kommt er jetzt jedes Mal in Weidenau vorbei.':'Tarek is still one day ahead. But on his way back he always stops in Weidenau now.',
  // Hinter den Bergen
  'Kael will nirgendwo mehr hin.':'There is nowhere else Kael wants to go.','Hinter den Bergen':'Beyond the Mountains','Fremder':'Stranger','Ziel: Hanne hat etwas in der Hand':'Goal: Hanne is holding something','Ziel: Zu den Steinen am Hang':'Goal: Go to the stones on the slope','Ziel: Mit Lyra sprechen':'Goal: Talk to Lyra','Ziel: Unten am Weg steht jemand':'Goal: Someone is standing down by the path',
  'Kael kehrte nie in die Sonnenburg zurück.':'Kael never returned to Sunhold Castle.','Sie gingen neun Tage. Am zehnten roch die Luft nach Holz und nicht mehr nach Rauch.':'They walked for nine days. On the tenth, the air smelled of wood and no longer of smoke.','Ein Jahr später, in einem Tal hinter den Bergen.':'A year later, in a valley beyond the mountains.',

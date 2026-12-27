@@ -90,7 +90,7 @@ async function ganz() {// Deutsch, Kael: jede Stufe mit Rast, Neuladen und einer
   await p.keyboard.press('Enter'); await sleep(1200); await dialoge(p, []); await ev(p, 'window.__stark=0;0');
   soll(await ev(p, "finaleStufe()===2&&S.map==='dom'") && await voll(p), 'nach der Niederlage geht es bei der zweiten Pause weiter');
   await schritt(p, 10, 2, 0); await p.keyboard.press('Enter');
-  soll(await dialoge(p, [['zittert auf dem Altar', 0], ['kennt, ohne es zu kennen', 0], ['gesprungen auf dem Altar', 0]], "mode==='end'&&stack.length>0") && await ev(p, 'S.flags.livia===1'), 'Mondlose erlöst, Ende erreicht');
+  soll(await dialoge(p, [['zittert auf dem Altar', 0], ['kennt, ohne es zu kennen', 0], ['gesprungen auf dem Altar', 0]], "S.map==='urteilsplatz'&&S.flags.ur===1&&mode==='walk'") && await ev(p, 'S.flags.livia===1'), 'Mondlose erlöst, letzte Szene in Weidenau erreicht (weiter: enden-test)');
   console.log('     Gegner [LP, Angriff]', await ev(p, 'JSON.stringify(window.__g)'));
 }
 async function haenger() {// Englisch, Kaela, Handy: alter Spielstand, der bisher in der leeren Kathedrale festhing; der Bot folgt nur dem Pfeil
@@ -106,7 +106,7 @@ async function englisch() {// Englisch: Stufe 1 bis Magnus, danach Stufe 3 (Ende
   await schritt(p, 8, 3, 3); await p.keyboard.press('Enter'); await dialoge(p, [['Rest for a moment', 0]]);
   await schritt(p, 10, 6, 2); await p.keyboard.press('ArrowDown', { delay: 90 }); soll(await dialoge(p, [['beyond the portal', 0]]) && await ev(p, 'finaleStufe()===2'), 'en: Magnus');
   await ev(p, "S.flags.mondlose=1;S.flags.livia=1;save();0"); await laden(p); await schritt(p, 10, 2, 0); await p.keyboard.press('Enter');
-  soll(await dialoge(p, [['cracked upon the altar', 0]], "mode==='end'&&stack.length>0"), 'en: Spielstand nach der Mondlosen führt zum Ende');
+  soll(await dialoge(p, [['cracked upon the altar', 0]], "S.map==='urteilsplatz'&&S.flags.ur===1&&mode==='walk'"), 'en: Spielstand nach der Mondlosen führt zum Ende');
   const de = await ev(p, `[...__R.texts]`); const rest = de.filter(t => DE.test(t.replace(/Kael|Lyra|Brann|Aurenhall/g, ''))); soll(!rest.length, 'en: kein Deutsch übrig ' + rest.slice(0, 5).join(' | '));
 }
 async function unberuehrt() {// Kapitel 3 und der Weg mit Siegel bleiben, wie sie waren

@@ -34,6 +34,7 @@ const TT_ENDE={
 // Feste Schlusszeile zu Tarek in jedem Ende, je nach seinem Ausgang
 const TAREK_SCHLUSS={
  freund:'Tarek ist noch immer einen Tag voraus. Aber jetzt wartet er an jeder Kreuzung, bis Kael nachkommt.',
+ weidenau:'Tarek ist noch immer einen Tag voraus. Aber auf dem Rückweg kommt er jetzt jedes Mal in Weidenau vorbei.',
  fort:'Tarek ist noch immer einen Tag voraus. Kael hat ihn nie wieder eingeholt.',
  gejagt:'Der Orden jagt Tarek bis heute. Er ist ihm immer einen Tag voraus.',
  tot:'Der Orden meldete Tarek tot. Sein Notizbuch hat nie jemand gefunden.'
@@ -473,7 +474,7 @@ async function endeTag(art){
       const N=['Jorin','Ilsa','Ansgar'];for(const k of TT_FLAGS)N.push(...ttNamen(k)[1].map(x=>tr(x).split(',')[0]));
       await Nar(`${gT('Die Namen auf den Gräbern las Kael aus Tareks Notizbuch vor:')} ${N.join(', ')}.`)}
   }
-  if(tarekGetroffen())await Nar(TAREK_SCHLUSS[tarekAusgang(art)]);
+  if(tarekGetroffen()){const x=tarekAusgang(art);await Nar(TAREK_SCHLUSS[x==='freund'&&art==='urteil'?'weidenau':x])}
 }
 
 /* ---------- Übersetzungen ---------- */

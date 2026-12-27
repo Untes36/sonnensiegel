@@ -1,5 +1,5 @@
 // Test für die Enden (js/enden.js)
-// Aufruf (im Ordner tests):  node enden-test.mjs [de|en]   (Bilder landen in tests/ergebnis/enden)
+// Aufruf (im Ordner tests):  node enden-test.mjs [de|en] [--nur=urteil]   (Bilder landen in tests/ergebnis/enden)
 // Prüft mit echter Bedienung: letzte Szene hinter den Bergen, „Das Vergessen“, Endkarte mit Hinweisen, zurück zur letzten Entscheidung
 // (auch nach dem Neuladen), dazu alle Tafeln je Ende in beiden Sprachen für Kael und Kaela
 import http from 'node:http';
@@ -25,6 +25,7 @@ const fehler = []; let n = 0; const soll = (ok, t) => { n++; if (!ok) fehler.pus
 const HOEHLE = `S.seal=false;Object.assign(S.flags,{ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,tarek1:1,tarek2:1,tarekRede:1,cassian:1,cassianTreue:2,nyra:1});S.chap=4;S.memo=[...new Set([...S.memo,'brief'])];S.riss=Object.keys(RISS_K).slice(0,22);
   for(const id of ['wolf','cassian','ivette','tarek','sigrun','morla','serana','hasel','levin'])if(!has(id))S.party.push(mkMember(id,18));S.party=S.party.filter(m=>m.id!=='brann'&&m.id!=='lyra');S.lyraM=S.lyraM||mkMember('lyra',18);`;
 
+const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6);
 for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { width: 390, height: 844 }]].filter(l => !process.argv[2] || l[0] === process.argv[2])) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: lang === 'en', serviceWorkers: 'block' });
   ctx.setDefaultTimeout(8000);
@@ -52,6 +53,7 @@ for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { w
     await ev(`(()=>{const e=ents().find(e=>e.id==='${id}');for(const[d,x,y]of[[0,0,-1],[1,-1,0],[2,1,0],[3,0,1]].map(([,x,y])=>[Object.values(DV).findIndex(v=>v[0]===-x&&v[1]===-y),x,y])){const X=e.x+x,Y=e.y+y;if(!SOLID.has(MAPS[S.map].rows[Y][X])&&!entAt(X,Y)){placePlayer(X,Y);S.dir=d;return}}})()`);
     await sleep(150); await taste('Enter', 200); return durch(); };
   await laden(); await sleep(600);
+  if (nur !== 'urteil') {
 
   /* ---------- Die Wahrheit: hinter den Bergen ---------- */
   await stell(HOEHLE + "S.map='hoehle';S.x=ents0&&12;S.y=1");
@@ -90,6 +92,40 @@ for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { w
   soll(await ev("meta().ends.includes('vergessen')&&!VG_SZENE"), lang + ': es steht in der Galerie');
   await waehle(1); await sleep(1500);
   soll(await ev("S.map==='dom'&&!S.seal&&has('lyra')&&!S.flags.vergessen&&!S.flags.aurelGehorsam"), lang + ': zurück vor Aurelian, ohne Siegel');
+
+  }
+  /* ---------- Das Urteil: Weidenau ---------- */
+  for (const w of [0, 1, 2]) {
+    texte.length = 0; const wo = `${lang}, Antwort ${w + 1}`;
+    await stell(HOEHLE + `Object.assign(S.flags,{route:1,domIn:1,brannBack:1,aurelBoss:1,maraBrief:${w === 0 ? 1 : 0},tarek_hauke:2,tarek_bertold:${w === 2 ? 1 : 0}});S.fem=${w % 2 ? 1 : 0};S.party.splice(1,0,S.lyraM);S.map='dom';S.x=10;S.y=3`);
+    await ev('(()=>{ezMerken();run(()=>endingC())})()');
+    soll(await durch() === 'frei' && await ev("S.map==='urteilsplatz'&&S.flags.ur===1"), wo + ': Kael steht in Weidenau'); await sleep(1800);
+    soll(await ev("(()=>{const l=lookOf(S.party[0]);return !l.w&&!l.sch})()"), wo + ': ohne Waffe und Schild');
+    if (w === 0) {
+      await bild('urteil-ankunft');
+      soll(await ev(`(()=>{const m=MAPS.urteilsplatz.rows,frei=(x,y)=>m[y]&&m[y][x]&&!SOLID.has(m[y][x])&&!entAt(x,y),seen=new Set([S.x+','+S.y]),q=[[S.x,S.y]];while(q.length){const[x,y]=q.pop();for(const[a,b]of Object.values(DV)){const k=(x+a)+','+(y+b);if(!seen.has(k)&&frei(x+a,y+b)){seen.add(k);q.push([x+a,y+b])}}}
+        return ents().filter(e=>SOLID.has(m[e.y][e.x])&&!e.spot||!Object.values(DV).some(([a,b])=>seen.has((e.x+a)+','+(e.y+b)))).map(e=>e.id).join()})()`) === '', wo + ': jede Figur steht frei und ist erreichbar');
+      soll(await rede('tomek') === 'frei' && await rede('urBauer') === 'frei', wo + ': die Leute reden');
+      soll(await ev("goalPoint()&&goalPoint().x!=null"), wo + ': der Pfeil zeigt auf Mara');
+    }
+    soll(await rede('mara') === 'wahl', wo + ': Mara fragt nach Jorin'); if (w === 0) await bild('urteil-frage'); await waehle(w);
+    soll(await durch() === 'frei' && await ev('S.flags.ur===2&&S.flags.urW') === w + 1, wo + ': der erste Morgen'); await sleep(1800); await bild('urteil-morgen' + (w + 1));
+    if (w === 0) { await laden(); await sleep(500); await ev("(()=>{document.querySelectorAll('.card').forEach(c=>c.remove());stack.length=0;busy=false;run(()=>resume(loadSave()))})()"); await sleep(1500);
+      soll(await ev("S.map==='urteilsplatz'&&S.flags.ur") === 2, wo + ': nach dem Neuladen geht es am Morgen weiter'); }
+    const N = await ev("[...urNamen(),...(S.flags.urW===3?UR_RUFE:[]),'Jorin']"); texte.length = 0;
+    // Die Glocke von Hand läuten und beim letzten Namen ein Bild machen
+    await ev(`(()=>{const e=ents().find(e=>e.id==='urGlocke');S.dir=0;placePlayer(e.x,e.y+1)})()`); await sleep(150);
+    await ev("(()=>{window.__urT=new Set();window.__urM?.disconnect();window.__urM=new MutationObserver(()=>UI.querySelectorAll('.dlg').forEach(d=>__urT.add(d.textContent.replace('▼','').trim())));__urM.observe(UI,{childList:true,subtree:true,characterData:true})})()"); await taste('Enter', 300);
+for (let i = 0; i < 200 && !await ev("__urT.has('Jorin.')"); i++) await taste('Enter', 150);
+    await sleep(900); await bild('urteil-glocke' + (w + 1)); texte.push(...await ev('[...__urT]'));
+    for (let i = 0; i < 40 && !await ev("[...__urT].some(t=>/\\.$/.test(t)&&/(Das Dach|The roof|Hammer|hammer|Fang damit|Start with)/.test(t))"); i++) await taste('Enter', 150); await sleep(900); await bild('urteil-schluss' + (w + 1));
+    const gehoert = N.filter(x => texte.some(t => t.replace('▼', '').trim() === x + '.')); soll(gehoert.length === N.length && N.at(-1) === 'Jorin', `${wo}: ein Schlag je Name (${N.join(', ')})`);
+    soll(w === 2 ? !N.includes('Bertold') : N.includes('Bertold'), wo + ': wer lebt, wird nicht verlesen');
+    soll(await ev("ents0().some(e=>e.id==='mara')") === (w === 0), wo + ': Mara kommt nur nach dem Geständnis');
+    soll(await durch() === 'ende' && await ev("meta().ends.includes('urteil')"), wo + ': Endkarte und Galerie');
+    if (lang === 'en') soll(!texte.some(t => /[äöüßÄÖÜ{}|]/.test(t)), wo + ': alles übersetzt ' + texte.filter(t => /[äöüßÄÖÜ{}|]/.test(t)).join(' / '));
+    if (w === 2) { await waehle(1); await sleep(1500); soll(await ev("S.map==='dom'&&!S.flags.ur"), wo + ': zurück zur letzten Entscheidung'); }
+  }
 
   /* ---------- Tafeln aller Enden ---------- */
   const schlecht = await ev(`(()=>{const o=[];OPT.lang='en';I18N_C.clear();

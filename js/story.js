@@ -1608,6 +1608,9 @@ async function endingC(){
   await endeLivia('urteil');
   if(typeof endeTag==='function')await endeTag('urteil');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
+  await urStart();// Weidenau, die letzte spielbare Szene: js/enden.js
+}
+async function endingC2(){
   await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.','urteil');
 }
 /* ---------- Echte Schatten der Nacht ---------- */
