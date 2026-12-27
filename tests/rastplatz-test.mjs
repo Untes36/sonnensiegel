@@ -39,7 +39,7 @@ for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { w
   const texte = [];// alles, was beim Durchklicken zu lesen war
   const durch = async () => { for (let i = 0; i < 90 && !await ev(frei); i++) { const t = await ev("UI.textContent"); if (t && texte.at(-1) !== t) texte.push(t); if (await ev('stack.length>0')) await taste('Enter', 120); else await sleep(80); } return ev(frei); };
   const wahl = () => ev("[...UI.querySelectorAll('.choice button, .choice .it, .choice li, .choice > *')].map(e=>e.textContent.trim()).filter(Boolean)");
-  const nimm = async t => { await warte("!!UI.querySelector('.choice')"); const i = [...new Set(await wahl())].indexOf(t); if (i < 0) return false; for (let k = 0; k < i; k++) await taste('ArrowDown', 110); await taste('Enter', 200); return true; };
+  const nimm = async t => { await warte("!!UI.querySelector('.choice')"); const i = [...new Set(await wahl())].map(l => l.replace(/ \((Post|mail)!\)$/, '')).indexOf(t);/* „(Post!)“: js/briefe.js */ if (i < 0) return false; for (let k = 0; k < i; k++) await taste('ArrowDown', 110); await taste('Enter', 200); return true; };
   // Text wegklicken, bis wieder eine Auswahl offen ist, ohne sie dabei aus Versehen zu bestätigen
   const bisWahl = async () => { for (let i = 0; i < 90; i++) { if (await ev("!!UI.querySelector('.choice')")) return true; if (await ev('stack.length>0')) await taste('Enter', 250); else await sleep(100); } return false; };
   const T = (d, e) => lang === 'de' ? d : e;

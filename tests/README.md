@@ -50,6 +50,8 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 `node rastplatz-test.mjs` (mit `de` oder `en` dahinter je etwa 50 Sekunden, beide gleichzeitig möglich) prüft Hinweg und Rückweg, die vier Stufen, Trophäen mit und ohne Siegel, Nox, 480 zufällige Lager auf Erreichbarkeit und die Übersetzung mit einem alten Spielstand.
 
+`node briefe-test.mjs` (mit `de` oder `en` dahinter, beide gleichzeitig möglich) prüft die Post im Lager: Zustellen mit Abstand, Hinweis am Lagerfeuer, Lesen mit und ohne Siegel, Beilagen, die Bedingung jedes Briefs, Übersetzung und ob jeder Brief auf den Bildschirm passt.
+
 ## Sirenen
 
 `node gebietsgegner-test.mjs` (etwa 1 Minute) prüft die 14 Gebietsgegner: Auftauchen je Gebiet, Zeichnung, alle Fähigkeiten, Texte und Monsterbuch auf Deutsch und Englisch mit einem alten Spielstand.
