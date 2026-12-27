@@ -1,5 +1,5 @@
 // Sunseal · Zurufe im Kampf: Die Gefährten reagieren auf das, was gerade passiert. Lyra und Brann zweifeln dabei immer lauter.
-// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach kampfblende.js, vor start.js).
+// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (als letzter Teil vor start.js).
 /* Die Sprechblase hält den Kampf nicht an. Neuer Zuruf: eine Zeile in ZU_RUFE unter dem passenden Anlass.
      [Kennung, Stufen, [[Sprecher, Deutsch, Englisch], ...], Bedingung]
      Kennung    steht im Spielstand (S.zu), nicht ändern

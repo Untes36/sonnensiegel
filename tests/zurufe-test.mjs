@@ -23,7 +23,7 @@ let schlecht = 0; const soll = (ok, t) => { console.log(ok ? '✓' : '✗', t); 
 
 
 
-async function lauf(lang, name, geraet) {
+async function lauf(lang, name, geraet, teil) {
   const da = `${name}/${lang}`, fehler = [], ctx = await browser.newContext({ ...geraet, serviceWorkers: 'block' });
   await ctx.addInitScript(([o, s]) => { if (localStorage.getItem('sonnensiegel-opt')) return; localStorage.setItem('sonnensiegel-opt', JSON.stringify(o)); localStorage.setItem('sonnensiegel-mute', '1'); localStorage.setItem('sonnensiegel-v1', s); }, [{ lang, lsel: 1, fast: 2, mus: 0, sfx: 0, vib: 0, kh: 0 }, STAND]);
   const page = await ctx.newPage(); page.on('pageerror', e => fehler.push(String(e.stack).slice(0, 300))); page.on('console', m => m.type() === 'error' && fehler.push(m.text().slice(0, 300)));
@@ -31,6 +31,18 @@ async function lauf(lang, name, geraet) {
   const bild = async n => { if (process.env.BILDER) await page.screenshot({ path: path.join(process.env.BILDER, `${name}-${lang}-${n}.png`) }); };
   await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__ev); await w(500); await taste('ArrowDown'); await taste('Enter'); await page.waitForFunction(() => window.__ev("mode==='walk'&&!!S"));
 
+  await ev("achCheck=()=>0;window.__zug=enemyTurn;window.__still=0;{const alt=enemyTurn;enemyTurn=async e=>window.__still?undefined:alt(e)}0");
+  // Beginnt einen Kampf; der Zufall ist auf den kleinsten Wert gestellt, damit jeder Anlass zählt
+  const kampf = async (ids, { party = 'kael,lyra,brann,cassian', chap = 1, seal = true, map = 'feld', extra = '', o = '{}' } = {}) => {
+    await ev(`stack.length=0;UI.innerHTML='';B=null;zuEnde();S=newState();S.flags.wolf=1;S.chap=${chap};S.seal=${seal};S.party='${party}'.split(',').map(i=>mkMember(i));for(const m of S.party)m.lv=12;S.map='${map}';placePlayer(10,10);mode='walk';${extra};busy=true;battle(${JSON.stringify(ids)},{safe:1,...${o}}).catch(e=>{if(!String(e).includes('null'))console.error(e.stack)});0`);
+    await page.waitForSelector('.cmd'); await ev("zuEnde();B.zu=null;Math.__r=Math.__r||Math.random;0");
+  };
+  const blase = () => ev("(()=>{const e=document.querySelector('.uw.zu.an');return e?{wer:e.querySelector('b').textContent,text:e.querySelector('p').textContent,id:ZU.r&&ZU.r.id}:null})()");
+  const warte = async (ms = 1500) => { const t = Date.now(); while (Date.now() - t < ms) { const b = await blase(); if (b) return b; await w(60); } return null; };
+  // Löst einen Anlass aus, bis alle passenden Zeilen einmal dran waren
+  const alle = async (art, o = '{}') => ev(`(()=>{const a=[];const p=ZU_ART['${art}'].p;ZU_ART['${art}'].p=99;for(let i=0;i<60;i++){B.zu=null;zuEnde();if(zuRuf('${art}',${o}))a.push(ZU.r.id+':'+ZU.z.map(z=>z[0]).join(''))}ZU_ART['${art}'].p=p;zuEnde();return[...new Set(a)].sort()})()`);
+
+  if (teil === 'anlass') {
   // 0. Alter Spielstand ohne Zurufe: Kampf, Speichern, Laden; Schalter in den Einstellungen
   soll(await ev("S.zu===undefined&&OPT.zu===1"), `${da}: alter Spielstand geladen, Zurufe an`);
   await ev("window.__et=enemyTurn;enemyTurn=async()=>{};busy=true;battle(['schnee','schnee'],{safe:1}).catch(()=>0);0"); await page.waitForSelector('.cmd');
@@ -46,17 +58,7 @@ async function lauf(lang, name, geraet) {
   const fl = await ev("Object.keys(EN).filter(i=>!EN[i].boss&&zuMensch({id:i,d:EN[i],lk:LK[EN[i].look]})).map(i=>EN[i].tn)");
   if (lang === 'de' && name === 'handy') console.log('  fliehen können:', fl.join(', '));
 
-  await ev("achCheck=()=>0;window.__zug=enemyTurn;window.__still=1;{const alt=enemyTurn;enemyTurn=async e=>window.__still?undefined:alt(e)}0");
-  // Beginnt einen Kampf; der Zufall ist auf den kleinsten Wert gestellt, damit jeder Anlass zählt
-  const kampf = async (ids, { party = 'kael,lyra,brann,cassian', chap = 1, seal = true, map = 'feld', extra = '', o = '{}' } = {}) => {
-    await ev(`stack.length=0;UI.innerHTML='';B=null;zuEnde();S=newState();S.flags.wolf=1;S.chap=${chap};S.seal=${seal};S.party='${party}'.split(',').map(i=>mkMember(i));for(const m of S.party)m.lv=12;S.map='${map}';placePlayer(10,10);mode='walk';${extra};busy=true;battle(${JSON.stringify(ids)},{safe:1,...${o}}).catch(e=>{if(!String(e).includes('null'))console.error(e.stack)});0`);
-    await page.waitForSelector('.cmd'); await ev("zuEnde();B.zu=null;Math.__r=Math.__r||Math.random;0");
-  };
-  const blase = () => ev("(()=>{const e=document.querySelector('.uw.zu.an');return e?{wer:e.querySelector('b').textContent,text:e.querySelector('p').textContent,id:ZU.r&&ZU.r.id}:null})()");
-  const warte = async (ms = 1500) => { const t = Date.now(); while (Date.now() - t < ms) { const b = await blase(); if (b) return b; await w(60); } return null; };
-  // Löst einen Anlass aus, bis alle passenden Zeilen einmal dran waren
-  const alle = async (art, o = '{}') => ev(`(()=>{const a=[];const p=ZU_ART['${art}'].p;ZU_ART['${art}'].p=99;for(let i=0;i<60;i++){B.zu=null;zuEnde();if(zuRuf('${art}',${o}))a.push(ZU.r.id+':'+ZU.z.map(z=>z[0]).join(''))}ZU_ART['${art}'].p=p;zuEnde();return[...new Set(a)].sort()})()`);
-
+  await ev('window.__still=1;0');
   // 2. Zweifel werden mit den Kapiteln lauter
   const stufen = [[1, '', 'fL1', 'fB1'], [2, '', 'fL3', 'fB3'], [2, 'S.flags.hauke=S.flags.gunnar=S.flags.kessel=1;', 'fL7', 'fB4'], [3, 'S.flags.kessel=1;', null, 'fB6']];
   for (const [chap, extra, l, b] of stufen) {
@@ -101,17 +103,21 @@ async function lauf(lang, name, geraet) {
   // 4. Ruhe: Ausschalter, Arena, alte Spielstände
   await kampf(['laeufer', 'laeufer']); await ev('OPT.zu=0;0'); soll(await ev("!zuRuf('kael')"), `${da}: Ausschalter wirkt`); await ev('OPT.zu=1;0');
   await kampf(['laeufer', 'laeufer']); soll(await ev("(()=>{let n=0;for(let i=1;i<40;i++){B.runde=i*3;zuEnde();if(zuRuf('not',{wen:B.pa[1]}))n++}return n})()") <= 2, `${da}: höchstens zwei gewöhnliche Zurufe je Kampf`);
+  } else {
   // 5. Ganze Kämpfe im Auto-Modus
   await ev('window.__still=0;0');
-  for (const [ids, o] of [[['laeufer', 'grau', 'laeuferin'], {}], [['schnee', 'frosttroll', 'schnee'], { chap: 2, map: 'pass', extra: 'S.flags.hauke=S.flags.gunnar=1' }], [['gefangen', 'fluester', 'gefangen'], { chap: 3, map: 'kerker', party: 'kael,wolf,brann,cassian,ivette' }]]) {
+  for (const [ids, o] of [[['laeufer', 'grau', 'laeuferin'], {}], [['schnee', 'frosttroll', 'schnee'], { chap: 2, map: 'pass', extra: 'S.flags.hauke=S.flags.gunnar=1' }], [['gefangen', 'fluester', 'gefangen'], { chap: 3, map: 'kerker', party: 'kael,wolf,brann,cassian,ivette' }]].filter((_, i) => teil === 'kampf' + i)) {
     await kampf(ids, o); await ev("window.__zz=[];if(!window.__zw){window.__zw=1;const a=zuRuf;zuRuf=function(...q){const r=a(...q);if(r)window.__zz.push(ZU.r.id);return r}}autoOn();0"); await taste('Enter').catch(() => 0);
     await ev("if(!B.auto)autoOn();const q=UI.querySelector('.cmd button');q&&q.click();0"); const t = Date.now();
     while (Date.now() - t < 60000 && await ev('!!B')) { await ev("if(B&&!B.auto)autoOn();if(UI.querySelector('.tgt button'))UI.querySelector('.tgt button').click();else if(UI.querySelector('.cmd button'))UI.querySelector('.cmd button').click();0").catch(() => 0); await w(250); }
     soll(await ev('!B'), `${da}: Kampf ${ids.join('+')} endet, Zurufe: ${await ev('window.__zz.join(" ")')}`); await w(400);
     soll(!(await blase()), `${da}: keine Blase bleibt stehen`);
   }
-  soll(!fehler.length, `${da}: keine Fehler ${fehler.slice(0, 3).join(' | ')}`);
+  }
+  soll(!fehler.length, `${da}: ${teil}: keine Fehler ${fehler.slice(0, 3).join(' | ')}`);
   await ctx.close();
 }
-await Promise.all([lauf('de', 'handy', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }), lauf('en', 'pc', { viewport: { width: 1280, height: 720 } })].map(p => p.catch(e => soll(false, 'Abbruch: ' + String(e.message).slice(0, 400)))));
+const HANDY = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, PCG = { viewport: { width: 1280, height: 720 } };
+const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6);// anlass oder kampf
+await Promise.all([['de', 'handy', HANDY, 'anlass'], ['en', 'pc', PCG, 'anlass'], ['de', 'handy', HANDY, 'kampf0'], ['en', 'pc', PCG, 'kampf1'], ['de', 'handy', HANDY, 'kampf2']].filter(l => !nur || l[3].startsWith(nur)).map(l => lauf(...l).catch(e => soll(false, `Abbruch ${l[1]} ${l[3]}: ` + String(e.message).slice(0, 400)))));
 await browser.close(); server.close(); console.log(schlecht ? `${schlecht} Fehler` : 'Alles in Ordnung'); process.exit(schlecht ? 1 : 0);
