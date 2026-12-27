@@ -234,10 +234,10 @@ canvas.fein,.spor{image-rendering:auto!important}
 .lbcut.boss.out{translate:-20% 0}
 @keyframes cutinb{from{translate:40% 0;opacity:0}}
 @keyframes cutin{from{translate:-40% 0;opacity:0}}
-body.fs{background:#000;overflow:hidden}
-body.fs header,body.fs .help,body.fs .pad{display:none!important}
-body.fs .shell{max-width:none;margin:0;padding:0;background:#000;border-radius:0;box-shadow:none;height:100vh;display:flex;align-items:center;justify-content:center}
-body.fs .screen{width:min(100vw,calc(100vh*4/3));border:0;border-radius:0;box-shadow:none}
+body.fs.pc{background:#000;overflow:hidden}
+body.fs.pc header,body.fs.pc .help,body.fs.pc .pad{display:none!important}
+body.fs.pc .shell{max-width:none;margin:0;padding:0;background:#000;border-radius:0;box-shadow:none;height:100vh;display:flex;align-items:center;justify-content:center}
+body.fs.pc .screen{width:min(100vw,calc(100vh*4/3));border:0;border-radius:0;box-shadow:none}
 #fsb[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.dlg i,.menu,.card,.panel,.toast,.eqp,.choice,.menu button.on::before{animation:none}}
 /* Titelbildschirm: Schriftzug frei über dem Bild, Menü als eigenes Fenster */
@@ -268,7 +268,7 @@ body.fs .screen{width:min(100vw,calc(100vh*4/3));border:0;border-radius:0;box-sh
  background:repeating-linear-gradient(90deg,#07040d 0 3px,#0000 3px 8px);-webkit-mask:linear-gradient(#000,#000);border-radius:3px;transform:skewX(-20deg)}
 @media(max-width:480px){.shell{padding-top:28px}.shell::before{left:20px;top:9px;font-size:10px}.shell::after{right:20px;top:10px}.ab::before,.pad::after{display:none}.mid{background:none;box-shadow:none;padding:0}}
 @media (orientation:landscape) and (max-height:560px){.shell{border:0;padding-top:8px}.shell::before,.shell::after,.pad::after{display:none}.ab::before{display:none}.mid{background:none;box-shadow:none;padding:0 0 4px}}
-body.fs .shell{border:0}body.fs .shell::before,body.fs .shell::after{display:none}
+body.fs.pc .shell{border:0}body.fs.pc .shell::before,body.fs.pc .shell::after{display:none}
 @media(prefers-reduced-motion:reduce){.shell::after,.card.ttl,.card.ttl .menu{animation:none}}
 
 /* Stufe in der Kampfleiste */
@@ -472,3 +472,44 @@ body.pc #screen .neuv{font-size:calc(var(--q)*2);right:calc(var(--q)*2)}
 .brb.krabbel i{display:inline-block;font-style:normal;opacity:.75;transform:rotate(var(--w));animation:brk 3s var(--v) ease-in-out infinite alternate}.brb.krabbel b{color:#5a1c10}
 @keyframes brk{to{transform:rotate(calc(var(--w)*-1)) translate(.06em,.1em)}}
 @media(prefers-reduced-motion:reduce){.brb.krabbel i{animation:none}}
+
+/* Handy (js/handy.js): Bild oben, große Tasten in der Mitte, Steuerung unten am Daumen */
+#leiste{display:none}
+.dpad::after{content:"";position:absolute;inset:-14px;border-radius:50%}
+.ab button::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.ab .a.hell::after{color:#ffe7a6}.ab button::after{font-size:12px}
+body.hand .pad{flex-direction:row-reverse}
+.uw.hyt{top:12%;padding:.45em .9em;width:80%}
+@media(orientation:portrait){
+body.handy{height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+body.handy header,body.handy .help{display:none}
+body.handy .shell{height:100%;margin:0 auto;border:0;border-radius:0;box-shadow:none;padding:26px 8px 12px;display:flex;flex-direction:column}
+body.handy .screen{flex:none;align-self:center;width:min(100%,calc((100dvh - 290px)*4/3))}
+/* Abstand zum Bildschirmrand: Dort hält das Handy Berührungen für seine eigenen Wischgesten zurück */
+body.handy .pad{flex:none;padding:10px 10px 10px 20px}body.handy.hand .pad{padding:10px 20px 10px 10px}
+body.handy .dpad{width:142px;height:142px}
+body.handy .ab{gap:10px;flex:none}body.handy .ab button{flex:none;width:56px;height:56px}
+body.handy #leiste{flex:1;min-height:0;margin:10px 2px 6px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44px,54px);align-content:safe center;gap:6px;overflow-y:auto;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;transition:opacity .15s}
+#leiste::-webkit-scrollbar{display:none}
+body.handy #leiste.ruht{opacity:.3}
+body.handy #leiste.drei{grid-template-columns:repeat(3,1fr)}
+body.handy #leiste.bilder{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(37px,54px);gap:5px}
+body.handy #leiste.lang{grid-template-columns:1fr}
+#leiste button{all:unset;box-sizing:border-box;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:12px;cursor:pointer;font:700 15px/1.2 Nunito,system-ui,sans-serif;color:#f6f1e4;border:1px solid #8aa6f055;background:linear-gradient(170deg,#2744b4,#16246e);box-shadow:0 3px 0 #0a1240,inset 0 1px 0 #ffffff26}
+#leiste button:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1240;filter:brightness(1.25)}
+#leiste button.on{border-color:var(--gold);background:linear-gradient(170deg,#3a58cc,#1e3088)}
+#leiste button.dis{opacity:.4}
+#leiste button>span{flex:1;min-width:0;overflow-wrap:anywhere}
+#leiste button em{font-style:normal;font-size:13px;color:#ffe7a6;white-space:nowrap}
+#leiste img{width:18px;height:18px;flex:none;image-rendering:pixelated}
+#leiste.drei button,#leiste.bilder button{flex-direction:column;justify-content:center;gap:2px;padding:3px 2px;font-size:12px;text-align:center}
+#leiste.drei button>span,#leiste.bilder button>span{flex:none;max-width:100%}
+#leiste.bilder button{font-size:11px;letter-spacing:-.01em}
+#leiste .lr{grid-column:1/-1;display:flex;gap:6px}#leiste .lr button{flex:1;justify-content:center;padding:4px 6px}
+}
+@media(max-width:480px) and (orientation:portrait){.mid button{min-height:42px}#mute span,#fsb span{display:none}#mute,#fsb{padding:9px 13px}}
+@media(max-width:389px) and (orientation:portrait){body.handy .dpad{width:130px;height:130px}}
+@media(max-width:374px) and (orientation:portrait){body.handy .ab{gap:8px}body.handy .ab button{width:54px;height:54px}body.handy .pad{gap:4px}.mid button{padding:6px 9px}
+body.handy .dpad{width:128px;height:128px}body.handy .pad{padding-left:14px}}
+@media(max-height:600px) and (orientation:portrait){body.handy .shell{padding-top:8px;padding-bottom:4px}body.handy .shell::before,body.handy .shell::after{display:none}body.handy .screen{width:min(100%,calc((100dvh - 262px)*4/3))}body.handy .dpad{width:126px;height:126px}body.handy .pad{padding-top:8px;padding-bottom:8px}body.handy #leiste{margin:7px 2px 2px}}
+@media(orientation:landscape) and (max-height:560px){body.hand .shell{grid-template-areas:"ab sc dp" "ab sc md"}body.handy .shell{padding-left:max(10px,env(safe-area-inset-left))}}

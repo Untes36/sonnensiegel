@@ -165,7 +165,7 @@ function drawWalk(){
   ortsDunkel(ox,oy);
   lichtDrueber(ox,oy);tzEinfach();
   wetterLeuchten();
-  drawGoal(ox,oy);
+  drawGoal(ox,oy);hyMarke(ox,oy);
 }
 function goalOff(){if(GCel)GCel.style.opacity='0'}
 function gshadow(x,y){g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x+8,y+15,5,1.6,0,0,7);g.fill()}
@@ -364,19 +364,24 @@ function update(dt){
   if(S&&(mode==='walk'||mode==='battle'))S.pt=(S.pt||0)+dt;
   if(mode!=='walk'||!S)return;
   // Hält man die Richtung, schließt das nächste Feld ohne Pause an: Was am Feldrand vom Weg übrig ist, geht schon ins neue Feld
-  if(!P.moving&&!busy&&!stack.length&&held.length)tryMove(held[held.length-1]);
+  const frei=!busy&&!stack.length;
+  if(frei&&!P.moving&&!hyKnopf()){const d=hyRichtung()||hyWegWeiter();if(d&&!busy){P.w=null;tryMove(d)}}
   if(P.moving){
-    const sp=80*dt/1000,tx=P.tx*T,ty=P.ty*T,rest=sp-Math.abs(tx-P.px)-Math.abs(ty-P.py);
+    // Neue Richtung mitten im Schritt: umkehren geht sofort, zum Abbiegen läuft der Schritt schneller zu Ende
+    const r=frei?hyRichtung():null;
+    if(r&&(DV[r][2]+2)%4===S.dir){[P.tx,P.fx]=[P.fx,P.tx];[P.ty,P.fy]=[P.fy,P.ty];S.dir=DV[r][2];P.zur=!P.zur;P.w=null}
+    const eilt=frei&&(r?DV[r][2]!==S.dir:!!hyFrisch());
+    const sp=(eilt?150:80)*dt/1000,tx=P.tx*T,ty=P.ty*T,rest=sp-Math.abs(tx-P.px)-Math.abs(ty-P.py);
     P.px+=Math.sign(tx-P.px)*Math.min(sp,Math.abs(tx-P.px));
     P.py+=Math.sign(ty-P.py)*Math.min(sp,Math.abs(ty-P.py));
     if(P.px===tx&&P.py===ty){P.moving=false;S.x=P.tx;S.y=P.ty;
-      const d=held.length&&!busy&&!stack.length&&DV[held[held.length-1]];if(d&&d[2]===S.dir&&rest>0&&!solidAt(S.x+d[0],S.y+d[1])){P.px+=d[0]*rest;P.py+=d[1]*rest}
-      stepSfx(tileAt(MAPS[S.map],S.x,S.y));run(onStep)}
+      const w=frei&&hyRichtung(),d=w&&!(P.w&&!DV[P.w.a])&&DV[w],zur=P.zur;P.zur=false;if(d&&d[2]===S.dir&&rest>0&&!solidAt(S.x+d[0],S.y+d[1])){P.px+=d[0]*rest;P.py+=d[1]*rest}
+      stepSfx(tileAt(MAPS[S.map],S.x,S.y));if(!zur)run(onStep)}
   }else if(P.px!==S.x*T||P.py!==S.y*T){P.px=S.x*T;P.py=S.y*T}
 }
 function loop(t){
   const dt=Math.min(50,t-last);last=t;now=t;FDT=dt;
-  runAnims();update(dt);uwTick(dt);kapTick();vpTick();updTick();draw();tastenTick();music(wantMusic());
+  runAnims();update(dt);uwTick(dt);kapTick();vpTick();updTick();draw();tastenTick();handyTick();music(wantMusic());
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

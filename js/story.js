@@ -2150,17 +2150,18 @@ async function mainMenu(){
 // Monsterbuch: gefüllt in js/monsterbuch.js
 let besMenu=async()=>{};
 async function optMenu(){
-  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],kam:['Aus','An'],licht:PC.an?['Einfach','Schön','Sehr schön']:['Einfach','Schön'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],uw:['Aus','An'],guide:['Aus','An'],kh:['Aus','An'],zu:['Aus','An'],fsm:['Ganze Pixel','Fenster füllen'],tast:['Aus','An']};
+  const L={mus:['Aus','25 %','50 %','75 %','100 %'],sfx:['Aus','25 %','50 %','75 %','100 %'],txt:['Langsam','Normal','Schnell','Sofort'],fast:['Normal','Schnell','Turbo'],vib:['Aus','An'],wx:['Aus','An'],kam:['Aus','An'],licht:PC.an?['Einfach','Schön','Sehr schön']:['Einfach','Schön'],amb:['Aus','An'],lang:['Deutsch','English'],voice:['Aus','An'],uw:['Aus','An'],guide:['Aus','An'],kh:['Aus','An'],zu:['Aus','An'],fsm:['Ganze Pixel','Fenster füllen'],tast:['Aus','An'],hand:['Links','Rechts']};
   const keys=['lang','voice','uw','guide','kh','zu','mus','sfx','amb','txt','fast','vib','wx','kam','licht'],names=['Sprache / Language','Stimmen','Gespräche unterwegs','Zielhilfe','Kampfhinweise','Zurufe im Kampf','Musik','Effekte','Schritte und Wetterklang','Textgeschwindigkeit','Kampftempo','Vibration','Wetter','Kamerafahrten','Licht'];
-  if(PC.an){keys.push('fsm','tast');names.push('Bildgröße','Tastenhinweise')}
+  if(PC.an){keys.push('fsm','tast');names.push('Bildgröße','Tastenhinweise')}else{keys.push('hand');names.push('Steuerkreuz')}
   if(S&&mode!=='title'){keys.push('diff');names.push('Schwierigkeit');L.diff=DIFF}
   const gv=k=>k==='diff'?(S.diff==null?1:S.diff):k==='lang'?Math.max(0,LANGS.indexOf(OPT.lang)):Math.min(OPT[k],L[k].length-1);
-  const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Vollbild',dis:!document.fullscreenEnabled},{l:'Fertig'}]);
+  const items=keys.map((k,j)=>({l:names[j],r:'◂ '+L[k][gv(k)]+' ▸'})).concat([{l:'Spielstand exportieren'},{l:'Spielstand importieren'},{l:'Vollbild',dis:!document.fullscreenEnabled},{l:'Steuerung'},{l:'Fertig'}]);
   while(true){
-  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')setDiff(v);else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='kh')khSchalter(v);if(k==='sfx')sfx('ok');if(k==='fsm'||k==='licht'||k==='tast'){PC.grenze=9;LI.stufe=2;LI.avg=16;fitFS()};if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
+  const r=await menu(items,{cls:'center shopm',title:'Einstellungen',start:keys.length,lr(i,d){if(i>=keys.length)return false;const k=keys[i],n=L[k].length,v=(gv(k)+d+n)%n;if(k==='diff')setDiff(v);else if(k==='lang'){OPT.lang=LANGS[v];OPT.lsel=1;I18N_C.clear();trAll()}else OPT[k]=v;items[i].r='◂ '+L[k][v]+' ▸';saveOpt();if(k==='kh')khSchalter(v);if(k==='hand')handAn();if(k==='sfx')sfx('ok');if(k==='fsm'||k==='licht'||k==='tast'){PC.grenze=9;LI.stufe=2;LI.avg=16;fitFS()};if(k==='voice'&&v)mumBurst('Lyra','hallo ihr da');return true}});
   if(r===keys.length){await exportSave();continue}
   if(r===keys.length+1){await importSave();continue}
   if(r===keys.length+2){toggleFS();continue}
+  if(r===keys.length+3){await(PC.an?tastenHilfe():handyHilfe());continue}
   break}
 }
 function svPanel(html,acts){

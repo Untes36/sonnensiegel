@@ -121,6 +121,7 @@ addEventListener('keydown',e=>{
   const dir=['up','down','left','right'].includes(a);
   if(e.repeat&&!dir)return;// Gedrückt halten überspringt nichts: jeder Druck zählt einmal
   if(dir&&!held.includes(a))held.push(a);
+  if(e.repeat&&!stack.length)return;// beim Laufen zählt held, nicht die Wiederholung
   act(a);
 });
 addEventListener('keyup',e=>{const a=KEYS[e.code];const i=held.indexOf(a);if(i>=0)held.splice(i,1)});
@@ -135,7 +136,9 @@ const buzz=()=>{if(!OPT.vib)return;try{navigator.vibrate&&navigator.vibrate(8)}c
    rt=setTimeout(()=>{rt=setInterval(()=>{if(pd&&stack.length)act(pd)},115)},380)}
   else delete dp.dataset.dir};
  const dirAt=e=>{const r=dp.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-  if(Math.hypot(x,y)<r.width*.13)return pd;return Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up')};
+  if(Math.hypot(x,y)<r.width*.09)return pd;
+  // Auf der Schräge bleibt die alte Richtung, bis der Daumen klar in der neuen liegt
+  const q=pd==='left'||pd==='right'?1.2:pd?1/1.2:1;return Math.abs(x)*q>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up')};
  dp.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;try{dp.setPointerCapture(pid)}catch(_){}setDir(dirAt(e))});
  dp.addEventListener('pointermove',e=>{if(e.pointerId===pid)setDir(dirAt(e))});
  const end=e=>{if(e.pointerId===pid){pid=null;setDir(null)}};
@@ -168,7 +171,9 @@ function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();
  try{if(localStorage.getItem('sonnensiegel-mute'))setM(true)}catch(e){}}
 const stack=[];
 function act(a){
+  HW=null;
   if(stack.length){stack[stack.length-1].on(a);return}
+  if(mode==='walk'&&!busy&&P.moving){P.w={a,t:performance.now()};return}// mitten im Schritt: vormerken (js/handy.js)
   if(mode==='walk'&&!busy&&!P.moving){
     if(a==='ok')run(interact);
     else if(a==='menu'||a==='cancel')run(mainMenu);
@@ -506,7 +511,7 @@ function menu(items,o={}){
       if(B0&&B0.length)B0.forEach((b,j)=>b.classList.toggle('on',j===i));// Symbole stehen lassen, sonst flackern sie
       else d.innerHTML=(o.title?`<div class="mt">${esc(o.title)}</div>`:'')+(o.reiter?`<div class="mr" role="tablist">${o.reiter.map((x,j)=>`<button role="tab" data-r="${j}" aria-label="${esc(x.l)}" aria-selected="${j===o.ri}"${j===o.ri?' class="on"':''}><img src="${miURL('art_'+x.a)}" alt="">${j===o.ri?`<b>${esc(x.l)}</b>`:''}</button>`).join('')}</div>`:'')+items.map((x,j)=>`${x.kopf?`<div class="mk">${esc(x.kopf)}</div>`:''}<button data-j="${j}" class="${j===i?'on':''}${x.dis?' dis':''}">${x.ic?`<img class="mi" src="${x.ic}" alt="">`:''}${x.el!=null?elBild(x.el):''}<span>${esc(x.l)}</span>${x.r!=null?`<em>${esc(x.r)}</em>`:''}</button>`).join('');d.scrollTop=st;sicht();requestAnimationFrame(sicht);o.move&&o.move(i)};// zweimal: Die englischen Texte kommen erst danach und können länger sein
     draw();
-    const h={on(a){
+    const h={d,on(a){
       if(a==='up'||a==='down'){const n=items.length;let k=i;for(let s=0;s<n;s++){k=(k+(a==='up'?-1:1)+n)%n;if(!items[k].dis||o.allowDis)break}i=k;draw();sfx('blip')}
       else if((a==='left'||a==='right')&&o.reiter)reiter(o.ri+(a==='right'?1:-1));
       else if((a==='left'||a==='right')&&o.lr){if(o.lr(i,a==='right'?1:-1)!==false){draw();sfx('blip')}}
