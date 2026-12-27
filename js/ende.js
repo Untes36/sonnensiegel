@@ -203,23 +203,6 @@ async function nachMagnus(){
   }
   save();
 }
-// Kurze Zeilen über Tarek und Magnus für die Enden
-async function endeTarek(art){
-  const f=S.flags;
-  if(has('tarek')||f.tarekMit){
-    if(art==='urteil')await Nar('Tarek ging nach Kessel und pflanzte einen Apfelbaum neben den Brunnen. Er sagt, es sei der falsche. Die Äpfel schmecken trotzdem.');
-    if(art==='wandel')await Nar('Tarek weigerte sich, ein neues Siegel zu tragen. Ich sehe auch so genug, sagte er. Er wurde der erste Lehrer der neuen Siegelträger.');
-    if(art==='wahrheit')await Nar('Tarek kam mit in die Berge. Er und Kael streiten bis heute darüber, wer damals vom Apfelbaum gefallen ist.');
-  }else if(f.tarekFort)await Nar('Von Tarek hörte man nur noch Geschichten. An Kreuzungen erzählen Kinder von einem Mann mit silbernem Haar, der sie nachts über die Grenze bringt.');
-}
-async function endeMagnus(){
-  const w=S.flags.magnusW;
-  if(w===1)await Nar('Magnus legte sein Amt nieder. Jeden Herbst besucht er Weidenau. Er spricht mit niemandem, aber er repariert die Zäune.');
-  else if(w===2)await Nar('Magnus stand ein Jahr lang auf dem Dorfplatz von Weidenau und hörte zu. Als niemand mehr etwas zu sagen hatte, ging er.');
-  else if(w===3)await Nar('Was aus Magnus wurde, weiß niemand. Kael hat nie gefragt.');
-  else await Nar('Magnus legte sein Amt nieder. Man sagt, er besuche jeden Herbst Weidenau und spreche mit niemandem.');
-}
-
 /* ---------- Figuren auf den Karten ---------- */
 function endeEnts(){
   const a=[],f=S.flags;

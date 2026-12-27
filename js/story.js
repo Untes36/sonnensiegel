@@ -1582,16 +1582,13 @@ async function endingW(){
   await Nar('Das Licht des Siegels wird kalt und klar. Es brennt sich in Kaels Augen und erlischt nicht mehr.');
   await Nar('Seitdem sieht Kael jeden Menschen, wie er ist. Und jede Nacht die Gesichter von Weidenau.');
   await Nar('Die neuen Siegel zeigten keine Schatten mehr. Nur Menschen. Der Orden zerbrach daran.');
-  await Nar('König Severus fand keinen Ritter mehr, der für ihn Dörfer leerte. In einer Nacht ohne Mond floh er über das Meer.');
-  await Nar('Die Überlebenden kehrten nach Weidenau zurück. Einige Siedler blieben trotzdem und bauten neben ihnen, nicht an ihrer Stelle.');
+  await Nar('König Severus fand keinen Ritter mehr, der für ihn Dörfer leerte.');
   if(S.flags.cassianTreue===2)await Nar('Cassian trug das erste neue Siegel. Er sagt, es tue weh. Er nimmt es trotzdem nicht ab.');
   if(S.flags.magnus)await Nar(S.flags.magnusW===3?'Magnus bat darum, das zweite zu tragen. Kael gab es ihm, ohne ein Wort.':'Magnus bat darum, das zweite zu tragen. Kael gab es ihm.');
-  await endeTarek('wandel');
   await endeLivia('wandel');
   if(typeof endeTag==='function')await endeTag('wandel');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
   if(rufE('ruf_kreis')>=WANDEL_KREIS)await Nar('Mutter Hedda flocht um jedes neue Siegel einen Kreis aus Wurzeln. Tag und Nacht, sagte sie. Nicht das eine ohne das andere.');
-  await Nar('Kael schlief nie wieder eine Nacht durch. {Er|Sie} sagt, das sei gerecht.');
   await endCard('Ende · Der Wandel','Kael zerbrach das Siegel nicht. {Er|Sie} lehrte es, die Wahrheit zu zeigen.\nDer Preis war, sie nie wieder zu vergessen.','Danke fürs Spielen.','wandel');
 }
 async function endingC(){
@@ -1604,19 +1601,12 @@ async function endingC(){
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
   await Nar('Die Glocken von Aurenhall schwiegen an diesem Tag.');
   await Nar('Der Thron war leer. König Severus war geflohen, noch bevor die Nachricht von Magnus die Straßen erreichte.');
-  await Nar('Kein Siedlerwagen verließ mehr die Stadt. Die Überlebenden kehrten nach Weidenau zurück.');
-  if(has('brann'))await Nar('Brann ritt nach Süden. Man sagt, in Kessel stehe wieder ein Haus.');
-  if(has('sigrun'))await Nar('Sigrun nahm ihren Sold nie an.');
+  await Nar('Kein Siedlerwagen verließ mehr die Stadt.');
   if(has('morla'))await Nar('Morla bekam ihre Hütte in der Klamm zurück. An den Toren von Aurenhall hängt kein Steckbrief mehr mit ihrem Gesicht.');
-  await Nar('Lyra kehrte nach Morgenstein zurück, mit Mila, Tomek und Hanne.');
   await Nar('Die Siegel wurden eingeschmolzen. Aus dem Gold goss man eine Glocke für Weidenau.');
-  if(!S.flags.livia&&rufE('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG){await Nar('Doch in der Nacht, als die Siegel fielen, rief die Letzte Dämmerung. Die echten Schatten brachen aus den Wäldern.');await Nar('Es dauerte einen Winter, bis die Grenzlande wieder Feuer in den Fenstern hatten. Kael war in jeder dieser Nächte draußen.')}
-  if(S.flags.magnus)await endeMagnus();
-  await endeTarek('urteil');
+  if(rufE('kontakt_daemmerung')>=ZERBRECHEN_DAEMMERUNG)await Nar(S.flags.livia===1?'Die Letzte Dämmerung löschte in dieser Nacht ihre violetten Kerzen. Zum ersten Mal wartete niemand mehr auf die Finsternis.':'Die Letzte Dämmerung wartete in dieser Nacht auf ihre Mutter. Sie kam nicht. Sie beteten bis zum Morgen, und dann gingen sie nach Hause.');
   await endeLivia('urteil');
   if(typeof endeTag==='function')await endeTag('urteil');
-  if(S.flags.cassianTreue===2)await Nar('Cassian blieb an Kaels Seite. Er trägt keinen Rang mehr, nur noch seinen Namen.');
-  else if(S.flags.cassian)await Nar('Cassian verließ die Garde. Er schrieb Kael einen Brief, den er nie abschickte.');
   if(S.flags.boot===2)await Nar('Im Frühjahr legte im Süden ein Boot voller Kinder an. Sie erzählen von {einem Ritter|einer Ritterin}, {der|die} geschwiegen hat.');
   await endCard('Ende · Das Urteil','Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten.\nDas ist das wahre Ende.','Danke fürs Spielen.','urteil');
 }
@@ -1779,15 +1769,14 @@ async function endingA(){
   await say('Aurelian','Die ersten Siedler bestellen schon die Felder von Weidenau. Morgen ziehen die übrigen nach. Das Land ist fruchtbar, wie versprochen.');
   await say('Mara','{Herr Ritter|Frau Ritterin}... habt Ihr meinen Jorin gefunden?');
   await K('Weidenau ist gefallen, Mutter. Ich habe nur Schatten gesehen.');
-  await Nar('In Kaels Tasche knistert ein Brief, den {er|sie} nie lesen wird.');
+  if(S.memo.includes('brief'))await Nar('In Kaels Tasche knistert ein Brief, den {er|sie} nie lesen wird.');
   if(S.flags.morlaMet||has('morla'))await Nar('Morla war in jener Nacht verschwunden. Seitdem träumt Kael von einem umgestoßenen Kessel vor einer leeren Höhle.');
-  await Br('Angenehm, mit dir zu arbeiten, {Kleiner|Kleine}. Mein Siegel hab ich übrigens am ersten Abend verkauft.');
+  if(has('brann')){await Br('Angenehm, mit dir zu arbeiten, {Kleiner|Kleine}. Mein Siegel hab ich übrigens am ersten Abend verkauft.');
   await K('...Was?');
-  await Br('Nichts. Feier schön.');
+  await Br('Nichts. Feier schön.')}
   await say('Feldherr Magnus','Gut gemacht, Kael. Du trägst es, wie ich es getragen habe. Mein Kind.');
   if(has('cassian'))await Nar('Am selben Abend schlug König Severus Hauptmann Cassian zum Ritter. Er sah dabei nur Kael an.');
-  await Nar('Im Winter zog Kael gegen die Herrin der echten Schatten und erschlug sie. Sie summte ein Lied, bis zuletzt. Kael hörte nicht hin.');
-  if(tarekGetroffen()&&!(typeof tarekAusgang==='function'&&tarekAusgang('licht')==='gejagt'))await Nar('Im Frühjahr fing der Orden einen Siegelbrecher mit silbernem Haar. Kael war dabei. {Er|Sie} sah nur einen Schatten, der etwas von einem Apfelbaum murmelte.');
+  // Tarek und die Herrin der Schatten: das erzählen die Tafeln im Abspann
   if(typeof endeTag==='function')await endeTag('licht');
   if(rufE('ruf_orden')>=BEWAHREN_ORDEN)await Nar('Im Winter zog Kael gegen den Alten Kreis und die Letzte Dämmerung. Danach gab es in den Grenzlanden keine Wurzeln mehr an den Türen.');
   await K('Das Licht hat gesiegt.');
@@ -1836,13 +1825,13 @@ async function talkLyraEnd(){
   await Ly('Ich kann dir nicht verzeihen. Noch nicht. Aber du kannst tragen helfen.');
   if(S.memo.includes('brief'))await K('Der Brief des Hirten... er war an Mara. Seine Mutter. Ich habe ihn die ganze Zeit bei mir getragen und ihr nichts gesagt.');
 }
-async function endingB2(){
+// Erst die letzte spielbare Szene hinter den Bergen (js/enden.js), dann der Schluss
+async function endingB2(){return bhStart()}
+async function endingB3(){
   await fadeTo(1,700);mode='black';await fadeTo(0,10);
-  await Nar('Kael kehrte nie in die Sonnenburg zurück.');
   await Nar('Man sagt, in den Bergen lebe {ein Mann|eine Frau}, {der|die} Gräber pflegt und Kindern Holzvögel schnitzt.');
   await Nar('{Er|Sie} trägt kein Siegel mehr.');
   if(has('morla'))await Nar('Morla zog mit in die Berge. Ihr Kessel ist nie leer, und jeder, der an ihre Tür klopft, bekommt Haferbrei.');
-  await endeTarek('wahrheit');
   if(typeof endeTag==='function')await endeTag('wahrheit');
   if(S.flags.wiegenlied)await Nar('Nachts summen die Schatten in den Bergen ein Lied. Kael summt mit. {Er|Sie} weiß nicht, warum, und {er|sie} hört nie damit auf.');
   await endCard('Ende · Die Wahrheit','Das Siegel zeigte nie Dämonen.\nEs zeigte nur, was Kael sehen wollte.','Danke fürs Spielen.','wahrheit');
@@ -1866,9 +1855,11 @@ async function endCard(title,text,foot,id){title=gT(title);text=gT(text);foot=gT
   mode='end';
   const M=meta();M.ends=M.ends||[];const fresh=id&&!M.ends.includes(id);if(fresh)M.ends.push(id);M.carry=mkCarry();saveMeta(M);
   if(S.diff>=2)S.flags.hardEnd=1;if(S.diff===3)S.flags.alpEnd=1;achCheck();
-  const d=el('card',`<h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,'<br>')}</p><p style="opacity:.7">${esc(foot)}</p><h3>Enden ${M.ends.length}/${ENDS.length}${fresh?' · neu!':''}</h3>${endsHTML(M)}<p style="opacity:.7;font-size:.85em">Neues Spiel+: Stufen, Ausrüstung und Gold bleiben, die Gegner werden stärker.</p>`);
-  const r=await menu([{l:'Neues Spiel+ beginnen'},{l:'Zum Titel'}],{host:d,cancel:false});
+  const d=el('card endk',`<h2>${esc(title)}</h2><p>${esc(text).replace(/\n/g,'<br>')}</p><p style="opacity:.7">${esc(foot)}</p><h3>Enden ${M.ends.length}/${ENDS.length}${fresh?' · neu!':''}</h3>${endsHTML(M)}<p style="opacity:.7;font-size:.85em">Neues Spiel+: Stufen, Ausrüstung und Gold bleiben, die Gegner werden stärker.</p>`);
+  let r;while(true){r=await menu([{l:'Neues Spiel+ beginnen'},{l:'Zurück zur letzten Entscheidung',dis:!ezDa()},{l:'Hinweise auf fehlende Enden',dis:M.ends.length>=ENDS.length},{l:'Zum Titel'}],{host:d,cancel:false});
+    if(r!==2)break;d.style.visibility='hidden';await info(ezHinweise(M));d.style.visibility=''}
   d.remove();
+  if(r===1)return ezZurueck();
   try{localStorage.removeItem(SAVEKEY)}catch(e){}
   const c=M.carry;pending=r===0?()=>startNG(c,c.fem):title_;
 }

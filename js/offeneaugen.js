@@ -9,7 +9,7 @@
      OA_TB     Tagebucheinträge
      GP()      in js/kampf.js: Schatten sind deutlich besser zu verstehen
    Wird ein alter Satz in einer Szene geändert, muss sein Schlüssel hier mit. tests/offeneaugen-test.mjs meldet verwaiste Schlüssel. */
-const OA_ENDEN=['wahrheit','urteil','wandel','hain'];// in diesen Enden fällt das Siegel, und Kael sieht die Gesichter
+const OA_ENDEN=['wahrheit','urteil','wandel','hain','vergessen'];// in diesen Enden fällt das Siegel, und Kael sieht die Gesichter
 const oaFrei=(M=meta())=>!!M.augenFrei||(M.ends||[]).some(e=>OA_ENDEN.includes(e));
 // Hat Kael allen, die gestorben sind, ihren Namen gesagt? (Ilsa hat überlebt.)
 const oaAlle=()=>['hirte','hauke','gunnar','bertold','koloss'].every(k=>S.flags['oaN_'+k]===1);

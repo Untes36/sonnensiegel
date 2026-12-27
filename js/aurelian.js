@@ -71,7 +71,7 @@ bossAurelian=async function(){
   // Weiter geht es in js/atempause.js: erst eine Rast, dann Magnus, noch eine Rast, dann die Mondlose
   await Nar('In einer Feuerschale neben dem Altar brennt noch Licht. Für einen Moment ist es still.');
 };
-// Schweigend gehorchen: Kael setzt das Siegel wieder auf, das Ende „Das Licht“
+// Schweigend gehorchen: Kael setzt das Siegel wieder auf, das Ende „Das Vergessen“ (js/enden.js)
 async function aurelGehorsam(){
   const f=S.flags;f.aurelGehorsam=1;
   await Nar('Kael sagt nichts. {Er|Sie} kniet vor dem Altar nieder.');
@@ -81,9 +81,7 @@ async function aurelGehorsam(){
   S.seal=true;
   await fadeTo(1,500);sfx('lvl');await sleep(400);await fadeTo(0,900);
   await Nar('Das warme Licht kehrt zurück. Und mit ihm die Schatten. Sie stehen dort, wo eben noch Kaels Gefährten standen.');
-  if(has('lyra'))await say('Schatten',garble('Kael... sieh mich an...',GP()));
-  await say('Aurelian','Siehst du? Jetzt ist alles wieder gut.');
-  return endingA();
+  return endingVergessen();
 }
 /* ---------- Weg mit Siegel (David, 21.12.2026) ----------
    Behält Kael in der Höhle das Siegel, ruft Aurelian {ihn|sie} zur Weihe in die Kathedrale.
@@ -294,6 +292,6 @@ Object.assign(I18N_D,{
  'Die Höhle. Sie hatten Kinderstimmen, weil sie Kinder waren.':"The cave. They had children's voices because they were children.",
  'Jetzt siehst du es, {Kleiner|Kleine}. Ein paar Tage zu spät.':'Now you see it, kid. A few days too late.',
  'Kael ging zurück in die Höhle. Dort war niemand mehr, dem {er|sie} etwas hätte sagen können.':'Kael went back to the cave. There was no one left there to say anything to.',
- 'Danach trug Kael nie wieder ein Siegel. {Er|Sie} pflegte die Gräber in Weidenau, bis {er|sie} alt war.':'Kael never wore a seal again. {He|She} tended the graves in Willowmere until {he|she} was old.',
- 'Am Ende sah Kael die Wahrheit doch.\nNur zu spät für Weidenau.':'In the end, Kael did see the truth.\nJust too late for Willowmere.'
+ 'Danach trug Kael nie wieder ein Siegel. {Er|Sie} pflegte die Gräber in Weidenau, bis {er|sie} alt war.':'Kael never wore a seal again. {He|She} tended the graves in Weidenau until {he|she} was old.',
+ 'Am Ende sah Kael die Wahrheit doch.\nNur zu spät für Weidenau.':'In the end, Kael did see the truth.\nJust too late for Weidenau.'
 });

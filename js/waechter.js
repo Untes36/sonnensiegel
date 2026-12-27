@@ -421,7 +421,7 @@ async function waFinale(lied){
 {const alt=endeTag;endeTag=async function(art){
   await alt(art);const da=WA_IDS.filter(id=>id!=='ysmera'&&id!=='rhovan'&&waSt(id)===1);
   if(art==='wandel'&&S.flags.wmLied)await Nar('Im Hain meißelte Kael die sieben Namen wieder in die Steine. Der Alte Kreis singt den Morgengesang jetzt jeden Tag.');
-  else if(art==='licht'&&waSt('ilvar')===4)await Nar('Der Sonnenlöwe liegt zu Kaels Füßen. Manchmal klirrt etwas. Kael fragt nicht mehr, was es ist.');
+  else if(art==='licht'&&waSt('ilvar')===4&&!S.flags.zuSpaet)await Nar('Der Sonnenlöwe liegt zu Kaels Füßen. Manchmal klirrt etwas. Kael fragt nicht mehr, was es ist.');
   else if((art==='wahrheit'||art==='urteil')&&da.length>1)await Nar('Manchmal singt Kael morgens am offenen Fenster. Dann bebt irgendwo ein Berg, oder das Meer wird still.');
   if(waSt('ysmera')===1)await Nar('Im Hain liegt wieder warme Asche. Irgendwo fängt gerade eine Geschichte an.');
 }}

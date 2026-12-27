@@ -201,7 +201,7 @@ const mondE=()=>B&&B.en.find(e=>e.id==='mondlose'&&e.hp>0);
 {const alt=bossPhase;bossPhase=async function(e,n){if(e.id==='mondlose'){BGM='wiegenlied';music(BGM)}return alt(e,n)}}
 async function mondlose(){
   const f=S.flags;if(f.mondlose)return;
-  await Nar('Das große Siegel auf dem Altar zerspringt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.');
+  await Nar('Das große Siegel auf dem Altar reißt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.');
   await Nar('In der Dunkelheit wird es kalt. Raureif kriecht über den Marmor. Und jemand summt.');
   if(ruf('kontakt_daemmerung')>=1&&!f.hsIgn)await say('Imperia','Sie kommt! Die Mutter der Nacht! Endlich!');
   await Nar('Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten, um die keiner weint.');
@@ -242,7 +242,6 @@ async function endeLivia(art){
   const w=S.flags.livia;
   if(w===1)await Nar(art==='wandel'?'Die neuen Siegel zeigten nicht nur die Wahrheit. In jeder Mittwinternacht zeigen sie für einen Atemzug die, um die keiner weint, damit jemand an sie denkt.':'Seit jener Nacht gibt es in den Grenzlanden keine echten Schatten mehr. Wer stirbt, bekommt einen Namen auf einem Stein. Kael besteht darauf.');
   if(w===1)await Nar('Nur die alten Kinder der Nacht blieben. Bei Vollmond heulte es noch immer am Hain, und in Aurenhall gab es Fenster, hinter denen nie eine Kerze brannte.');
-  if(w===2)await Nar('Die echten Schatten kamen nie wieder. Aber in klaren Nächten summt der Wind über den Hügelgräbern ein Lied, und Kael kann nicht schlafen.');
 }
 
 /* ---------- Zielhilfe für die neuen Pflichtschritte ---------- */
@@ -365,7 +364,7 @@ Object.assign(I18N_D,{
  "Die Schatten um sie werden dichter. Das Wiegenlied wird lauter.":"The shadows around her thicken. The lullaby grows louder.",
  "Ich habe dich gesucht. In jedem Grab. In jedem Dorf, das sie geleert haben.":"I searched for you. In every grave. In every village they emptied.",
  "Mein Licht... sing mit mir. Nur einmal.":"My light... sing with me. Just once.",
- "Das große Siegel auf dem Altar zerspringt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.":"The great seal on the altar shatters with a bright note. Every candle in the cathedral goes out at once.",
+ "Das große Siegel auf dem Altar reißt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.":"The great seal on the altar cracks with a bright note. Every candle in the cathedral goes out at once.",
  "In der Dunkelheit wird es kalt. Raureif kriecht über den Marmor. Und jemand summt.":"In the darkness it turns cold. Frost creeps across the marble. And someone is humming.",
  "Sie kommt! Die Mutter der Nacht! Endlich!":"She's coming! The Mother of the Night! At last!",
  "Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten, um die keiner weint.":"Between the pillars stands a woman made of shadow. Behind her, as far as the eye can see, the dead no one weeps for.",

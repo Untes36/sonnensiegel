@@ -148,7 +148,7 @@ const alle = {
     soll(await ev(page, "[...__R.texts].some(x=>x.includes('Three pairs of shoes'))"), 'falsche Fassung'); }),
   // Ritual gebrochen, zu wenig Risse: die Nacht bleibt trotzdem
   nachtB: () => lauf({ name: 'nachtB', lang: 'de' }, async (page, soll) => { await nachtBis(page, soll);
-    const e = await spiele(page, "placePlayer(17,12);await trig(17,12)", [['Das Ritual brechen', 0]]); soll(e === 'ende' && await enden(page) === 'nacht', 'Ende: ' + e);
+    const e = await spiele(page, "placePlayer(17,12);await trig(17,12)", [['Das Ritual brechen', 0]]); soll(e === 'ende' && await enden(page) === 'laterne', 'Ende: ' + e);
     soll(await ev(page, "[...__R.texts].some(x=>x.includes('Holzvogel mit gebrochenem'))"), 'falsche Fassung'); await page.screenshot({ path: path.join(OUT, 'hauptsitz-nacht.png') }); }),
   // Ritual gebrochen, genug Risse: Siegel ab, weiter nach Aurenhall
   nachtW: () => lauf({ name: 'nachtW', lang: 'en' }, async (page, soll) => { await nachtBis(page, soll);

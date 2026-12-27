@@ -525,6 +525,7 @@ async function endingNacht(gebrochen){
   await fadeTo(1,1200);mode='black';await fadeTo(0,10);
   await sz('dEnde');await sz(gebrochen?'dEndeB':'dEndeA');
   S.flags.hsNachtB=gebrochen;
+  if(gebrochen)return endCard('Ende · Die Laterne','Kael hat die Kinder beschützt.\nUnd sie dann allein in die Nacht gehen lassen.','Kaels Siegel war noch zu heil. Mit genug Rissen endet diese Nacht mit einem Morgen.','laterne');
   await endCard('Ende · Die Nacht','Kael wollte Gerechtigkeit für die Toten.\nAm Ende war es nur für alle gleich dunkel.','Es gibt andere Enden. Manche davon haben einen Morgen.','nacht');
 }
 Object.assign(I18N_D,{'Der Hain':'The Grove','Die Nacht':'The Night','Ende · Der Hain':'Ending · The Grove','Ende · Die Nacht':'Ending · The Night',

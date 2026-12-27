@@ -55,7 +55,9 @@ async function finaleAltar(){
     if(await ask('Das große Siegel zittert auf dem Altar. Durch die Sprünge dringt Kälte.',['Das Siegel berühren','Noch einen Moment'])!==0)return;
     await mondlose();
   }
-  if(wandelOk()){const r=await ask('Das große Siegel liegt gesprungen auf dem Altar.',['Das Siegel zerschlagen','Das Siegel neu weihen']);if(r===1)return endingW()}
+  if(wandelOk()){ezMerken();const r=await ask('Das große Siegel liegt gesprungen auf dem Altar.',['Das Siegel zerschlagen','Das Siegel neu weihen']);if(r===1)return endingW()}
+  else await Nar(riss()<WANDEL_RISSE?'Man könnte das Siegel neu weihen, damit es die Wahrheit zeigt. Aber dafür hat Kael zu oft weggesehen.':'Man könnte das Siegel neu weihen, damit es die Wahrheit zeigt. Aber wer würde Kael dabei vertrauen? Es war nie jemand da, für den {er|sie} etwas riskiert hat.');
+  await siegelBruch();
   await endingC();
 }
 {const alt=trig;trig=async function(x,y){

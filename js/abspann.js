@@ -137,7 +137,8 @@ function absTafeln(art){
      urteil:{n:'Tarek',ton:'tag',bg:['huegel'],p:[['baum',150,{aepfel:1}],['ruine',40]],f:[['tarek',110,'idle']],t:'Tarek pflanzte in Kessel einen Apfelbaum neben den Brunnen. Er sagt, es sei der falsche Baum. Die Äpfel schmecken trotzdem.'},
      wandel:{n:'Tarek',ton:'tag',p:[['siegel',200,{kalt:1}]],f:[['tarek',70,'cast'],['ritter',140,'idle',1],['koenigsritter',230,'idle',1]],t:'Tarek trägt kein neues Siegel. Er lehrt die, die eines tragen. Seine erste Lektion: Sieh zuerst hin. Dann urteile.'},
      wahrheit:{n:'Tarek',ton:'abend',bg:['berge'],p:[['baum',170,{aepfel:1}]],f:[['tarek',80,'idle'],['kael',140,'idle',1]],t:'Tarek kam mit in die Berge. Er und Kael streiten bis heute darüber, wer damals vom Apfelbaum gefallen ist.'}}[art]);
-  }else if(art==='licht'&&tarekGetroffen())T.push({n:'Tarek',ton:'winter',bg:['wald'],p:[['baum',150,{kahl:1}]],t:'Im Frühjahr fing der Orden einen Siegelbrecher mit silbernem Haar. Kael war dabei. {Er|Sie} sah nur einen Schatten, der etwas von einem Apfelbaum murmelte.'});
+  }else if(art==='licht'&&tarekGetroffen()&&tarekAusgang('licht')==='gejagt')T.push({n:'Tarek',ton:'winter',bg:['wald'],p:[['wegweiser',160]],t:'An jedem Wegweiser in den Grenzlanden hängt ein Steckbrief. Der Mann darauf hat silbernes Haar. Gefunden haben die Ritter bisher nur Apfelkerne.'});
+  else if(art==='licht'&&tarekGetroffen())T.push({n:'Tarek',ton:'winter',bg:['wald'],p:[['baum',150,{kahl:1}]],t:'Im Frühjahr fing der Orden einen Siegelbrecher mit silbernem Haar. Kael war dabei. {Er|Sie} sah nur einen Schatten, der etwas von einem Apfelbaum murmelte.'});
   else if(f.tarekFort)T.push({n:'Tarek',ton:'nacht',p:[['wegweiser',160]],f:[['tarek',100,'idle'],['kind',140,'idle',1,1.5]],t:'Von Tarek gibt es nur noch Geschichten. An Kreuzungen erzählen Kinder von einem Mann mit silbernem Haar, der sie nachts über die Grenze bringt.'});
   // Nox
   if(in_('wolf'))T.push(art==='licht'?{n:'Nox',ton:'nacht',bg:['wald'],p:[['mond',240]],f:[['wolf',140,'idle']],t:'Nox lief in der Nacht nach Weidenau fort und kam nie zurück. Manchmal heult es im Wald, wenn Kael vorbeireitet.'}
@@ -151,8 +152,10 @@ function absTafeln(art){
   if(f.nyra)T.push({n:'Schwester Nyra',ton:'nacht',bg:['huegel'],p:[['ruine',140],['mond',260,{schwarz:art==='licht'}]],f:[['nyra',100,'cast']],t:art==='licht'?'Die Letzte Dämmerung verschwand aus den Grenzlanden. Nur in Kessel liegt noch schwarzes Glas, und niemand hebt es auf.':f.livia===1?'Nyra hört der Nacht noch immer zu. Sie sagt, sie sei stiller geworden. Fast friedlich.':'Nyra hört der Nacht noch immer zu. Manchmal, sagt sie, singt die Nacht zurück.'});
   // Magnus
   if(f.magnus&&art!=='licht'){const w=f.magnusW;
-    T.push({n:'Magnus',ton:w===3?'nacht':'abend',bg:['huegel'],p:[['haus',190,{rauch:0}]],f:w===3?[]:[['magnus',120,w===1?'kneel':'idle',0,2,{ohneWaffe:1}]],t:w===1?'Magnus legte sein Amt nieder. Jeden Herbst kommt er nach Weidenau und repariert die Zäune. Er spricht mit niemandem.':w===2?'Magnus stand ein Jahr lang auf dem Dorfplatz von Weidenau und hörte zu. Als niemand mehr etwas zu sagen hatte, ging er.':'Was aus Magnus wurde, weiß niemand. Kael hat nie gefragt.'});
+    T.push({n:'Magnus',ton:w===3?'nacht':'abend',bg:['huegel'],p:[['haus',190,{rauch:0}]],f:w===3?[]:[['magnus',120,w===1?'kneel':'idle',0,2,{ohneWaffe:1}]],t:art==='wandel'?(w===1?'Magnus trägt das zweite neue Siegel. Jeden Herbst kommt er nach Weidenau und repariert die Zäune. Er sieht jetzt, wer dahinter wohnt.':w===2?'Mit dem zweiten neuen Siegel stand Magnus ein Jahr lang auf dem Dorfplatz von Weidenau und hörte zu. Als niemand mehr etwas zu sagen hatte, ging er.':'Magnus nahm das zweite neue Siegel und ging. Kael hat nie gefragt, wen er darin sieht.'):w===1?'Magnus legte sein Amt nieder. Jeden Herbst kommt er nach Weidenau und repariert die Zäune. Er spricht mit niemandem.':w===2?'Magnus stand ein Jahr lang auf dem Dorfplatz von Weidenau und hörte zu. Als niemand mehr etwas zu sagen hatte, ging er.':'Was aus Magnus wurde, weiß niemand. Kael hat nie gefragt.'});
   }else if(art==='licht')T.push({n:'Magnus',ton:'tag',p:[['burg',160]],f:[['magnus',100,'victory']],t:'Feldherr Magnus führte den nächsten Feldzug an. Er nennt Kael seinen Stolz. Er hat nie wieder von Livia gesprochen.'});
+  // Aurelian
+  if(art==='urteil'||art==='wandel')T.push(aurelTafel(art));
   // Livia
   if(art==='licht')T.push({n:'Die Mondlose',ton:'winter',bg:['huegel'],p:[['huegelgrab',130]],t:'Im Winter erschlug Kael die Herrin der echten Schatten. Sie summte ein Lied, bis zuletzt. Über Grab sieben fällt seitdem Schnee, den keiner wegfegt.'});
   else if(f.livia===1)T.push({n:'Livia',ton:'nacht',bg:['huegel'],p:[['huegelgrab',130],['blumen',110],['mond',260]],f:[['livia',190,'idle',1,2,{geist:1}]],t:'Auf Grab sieben steht jetzt ein Name: Livia. Jeden Morgen liegen dort frische Mondblumen. Kael sagt, {er|sie} bringe sie nicht. Wer dann?'});
@@ -162,14 +165,20 @@ function absTafeln(art){
   T.push({licht:{n:'Kael',ton:'tag',p:[['burg',200],['siegel',60]],f:[[kz,110,'victory']],t:'Man nennt {ihn|sie} Kael {den Reinen|die Reine}. {Er|Sie} schläft jede Nacht tief und fest. Das Siegel sorgt dafür.'},
    wahrheit:{n:'Kael',ton:'abend',bg:['berge'],p:[['graeber',170,{n:5,blumen:1}]],f:[[kz,110,'kneel',0,2,{ohneWaffe:1}]],t:'Kael pflegt in den Bergen Gräber und schnitzt Kindern Holzvögel. {Er|Sie} trägt kein Siegel mehr. Die Narbe darunter juckt bei Regen.'},
    urteil:{n:'Kael',ton:'morgen',bg:['huegel'],p:[['glocke',190],['siegel',50,{bruch:1}]],f:[[kz,110,'idle',0,2,{ohneWaffe:1}]],t:'Kael legte das Siegel ab und stellte sich denen, die es geschmiedet hatten. Jeden Morgen läutet {er|sie} die Glocke in Weidenau. Einmal für jeden Namen.'},
-   wandel:{n:'Kael',ton:'nacht',p:[['haus',190],['siegel',50,{kalt:1}]],f:[[kz,110,'idle']],t:'Kael sieht jeden Menschen, wie er ist. Und jede Nacht die Gesichter von Weidenau. {Er|Sie} schläft nie eine Nacht durch und sagt, das sei gerecht.'}}[art]);
+   wandel:{n:'Kael',ton:'nacht',p:[['haus',190],['siegel',50,{kalt:1}]],f:[[kz,110,'idle']],t:'Kael trägt das kalte Siegel offen auf der Brust. Nachts liegt {er|sie} wach und sagt leise Namen auf. {Er|Sie} sagt, das sei gerecht.'}}[art]);
   return f.zuSpaet?absZuSpaet(T.filter(Boolean)):T.filter(Boolean);
 }
 // Ende „Das Licht“, aber Kael hat Aurelian besiegt und das Siegel verloren: Dann passen die Tafeln über Kael {den Reinen|die Reine} nicht
 function absZuSpaet(T){
-  return T.filter(t=>!['Tarek','Magnus','Die Mondlose'].includes(t.n)).map(t=>
-    t.n==='Das Königreich'?{...t,t:'König Severus füllte die Grenzlande mit seinen Siedlern. Kaels Name verschwand aus den Liedern des Ordens.'}:
-    t.n==='Kael'?{n:'Kael',ton:'abend',bg:['huegel'],p:[['graeber',170,{n:5,blumen:1}]],f:[['kael',110,'kneel',0,2,{ohneWaffe:1}]],t:'Kael trug nie wieder ein Siegel. {Er|Sie} pflegte die Gräber in Weidenau, bis {er|sie} alt war. Auf jedem steht jetzt ein Name.'}:t);
+  const neu={
+   'Das Königreich':{t:'König Severus füllte die Grenzlande mit seinen Siedlern. Kaels Name verschwand aus den Liedern des Ordens.'},
+   Weidenau:{p:[['haus',20,{dach:'#e0a92c',wand:'#f0e8d8'}],['graeber',140,{n:4}],['haus',240,{dach:'#e0a92c',wand:'#f0e8d8'}]],t:'Dreihundert Siedler zogen nach Weidenau. Am Dorfrand gräbt jemand jeden Morgen in der Erde. Die Kinder sollen nicht fragen, wonach.'},
+   Cassian:{ton:'abend',f:[['cassian',100,'idle']],t:'Cassian sah zu, wie Kaels Siegel zersprang. Sein eigenes trägt er weiter. Einmal im Jahr schickt er Blumen nach Weidenau, ohne Absender.'},
+   Nox:{ton:'abend',bg:['huegel'],p:[['graeber',190,{n:3}]],t:'Nox war in der Nacht nach Weidenau fortgelaufen. Als Kael kein Siegel mehr trug, kam er zurück. Er legte sich neben das erste Grab und schlief ein.'},
+   Serana:{f:[['serana',100,'idle']],t:'Serana ließ an einem der Gräber einen Beutel Gold liegen. Es war das erste Mal, dass sie irgendwo etwas daließ.'},
+   Ivette:{f:[['ivette',100,'kneel']],t:'Ivette sollte Hohepriesterin werden. Sie ging stattdessen nach Morgenstein und fragte, ob sie auch eine Kerze anzünden darf.'},
+   Kael:{ton:'abend',bg:['huegel'],p:[['graeber',170,{n:5,blumen:1}]],f:[['kael',110,'kneel',0,2,{ohneWaffe:1}]],t:'Auf jedem Grab in Weidenau steht jetzt ein Name. Für die aus der Höhle hat Kael keine Namen gefunden. Vor ihren Steinen liegt ein Holzvogel.'}};
+  return T.filter(t=>!['Tarek','Magnus','Die Mondlose'].includes(t.n)).map(t=>neu[t.n]?{...t,...neu[t.n]}:t);
 }
 async function abspann(art){
   if(!art||!S)return;
@@ -218,7 +227,7 @@ Object.assign(I18N_D,{
  "Morlas Kessel ist nie leer. Wer an ihre Tür klopft, bekommt Haferbrei. Wer einen Orden trägt, bekommt ihn kalt.":"Morla's cauldron is never empty. Whoever knocks gets porridge. Whoever wears an Order badge gets it cold.",
  "Ivette wurde Hohepriesterin. Sie segnet die Siegel der Neuen. Manchmal zögert sie dabei und weiß nicht, warum.":"Ivette became High Priestess. She blesses the seals of the new recruits. Sometimes she hesitates and doesn't know why.",
  "Ivette zog durch die Grenzlande und heilte jeden, der darum bat. Sie fragte nie, ob jemand ein Siegel trug.":"Ivette travelled the borderlands and healed anyone who asked. She never asked whether they wore a seal.",
- "Die Letzte Dämmerung verschwand aus den Grenzlanden. Nur in Kessel liegt noch schwarzes Glas, und niemand hebt es auf.":"The Last Dawn vanished from the borderlands. Only in Kessel does black glass still lie about, and nobody picks it up.",
+ "Die Letzte Dämmerung verschwand aus den Grenzlanden. Nur in Kessel liegt noch schwarzes Glas, und niemand hebt es auf.":"The Last Dusk vanished from the borderlands. Only in Kessel does black glass still lie about, and nobody picks it up.",
  "Nyra hört der Nacht noch immer zu. Sie sagt, sie sei stiller geworden. Fast friedlich.":"Nyra still listens to the night. She says it has grown quieter. Almost peaceful.",
  "Nyra hört der Nacht noch immer zu. Manchmal, sagt sie, singt die Nacht zurück.":"Nyra still listens to the night. Sometimes, she says, the night sings back.",
  "Magnus legte sein Amt nieder. Jeden Herbst kommt er nach Weidenau und repariert die Zäune. Er spricht mit niemandem.":"Magnus resigned his post. Every autumn he comes to Weidenau and mends the fences. He speaks to no one.",

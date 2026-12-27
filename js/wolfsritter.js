@@ -191,9 +191,8 @@ async function wulfhartSzene(){
 function wrEN(o){
   const pickV=(s,i)=>s.replace(/\{([^|{}]*)\|([^{}]*)\}/g,(_,a,b)=>i?b:a);
   for(const[de,en]of Object.entries(o)){
-    I18N_D[de]=pickV(en,0);
     const dm=pickV(de,0),df=pickV(de,1).replace(/Kael(?!a)/g,'Kaela'),em=pickV(en,0),ef=pickV(en,1).replace(/Kael(?!a)/g,'Kaela');
-    I18N_D[dm]=em;I18N_D[df]=ef;
+    I18N_D[dm]=em;I18N_D[df]=ef;I18N_D[de]=en;// mit {he|she}: tr() setzt die passende Form ein
   }
 }
 I18N_P.push(['{0}: Wolfsklinge!','{0}: Wolf Blade!'],['{0}: Schildwall!','{0}: Shield Wall!'],['{0}: Reißen!','{0}: Rend!'],['{0}: Rudelbiss!','{0}: Pack Bite!'],['{0} beißt zu.','{0} bites.'],
