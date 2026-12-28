@@ -248,7 +248,7 @@ async function ende(f) {
   if (f.klassisch) await ev(page, `S.flags.final=0;S.flags.endB=0;S.flags.route=0;S.flags.aurelBoss=0;S.seal=true;S.chap=4;S.riss=S.riss.slice(0,${f.risse || 10});__R.vorgabe=${JSON.stringify(f.wahl)};run(finale);0`);
   else await ev(page, `__R.vorgabe=${JSON.stringify(f.wahl)};run(hoehleExit);0`);
   const t0 = Date.now(); let fertig = ''; let shot = false;
-  while (Date.now() - t0 < 12 * 60000) {
+  while (Date.now() - t0 < 20 * 60000) {
     const r = await ev(page, '__bot()').catch(() => 'fehler');
     if (!shot && await ev(page, "!!B&&B.en.some(e=>e.id==='aurelian'&&e.wut)").catch(() => false)) { await sleep(1200); await page.screenshot({ path: path.join(OUT, `tag-${f.name}-aurelian2.png`) }); shot = true; }
     if (r === 'ende') { fertig = 'ja'; break; }

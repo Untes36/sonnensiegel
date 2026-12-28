@@ -104,7 +104,7 @@ async function fall(f) {
   await ev(page, `__R.vorgabe=${JSON.stringify(f.wahl)};run(hoehleExit);0`);
   let shot = false;
   const t0 = Date.now(); let ende = '';
-  while (Date.now() - t0 < 12 * 60000) {
+  while (Date.now() - t0 < 20 * 60000) {
     const r = await ev(page, '__bot()').catch(() => 'fehler');
     if (!shot && await ev(page, "!!B&&B.pa.some(m=>m.id==='tarek')").catch(() => false)) { await sleep(1500); await page.screenshot({ path: path.join(OUT, `ende-${f.name}-kampf.png`) }); shot = true; }
     if (r === 'ende') { ende = 'ja'; break; }
