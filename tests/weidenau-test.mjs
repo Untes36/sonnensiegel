@@ -121,6 +121,9 @@ async function spiel(f) {
     if (await ev(page, 'k6NachtOk()') && !f.alt) abw.push('Nacht vor Aurenhall zu früh');
     await ev(page, `Object.assign(S.flags,{livGrab:1,turmTop:1,huegelkoenig:1});${f.alt ? '' : 'S.flags.vorNacht=0;'}S.map='stadt';placePlayer(13,7);0`);
     await ev(page, "run(async()=>{if(!await MAPS.stadt.exits.find(e=>e.to==='dom').deny())await go('dom',10,18)});0"); await sleep(300);
+    // In der Nacht davor kommen die späten Rückblenden (js/rueckblenden.js). Danach steht Kael wieder vor der Tür und geht noch einmal hinein
+    if (await bis(page, ruhig + "&&!S.rb&&!S.flags.rbSoll&&(S.map==='dom'||rbHat(7))", 200000) !== 'ok') abw.push('Rückblenden enden nicht: ' + await ev(page, LAGE));
+    if (await ev(page, "S.map!=='dom'")) await ev(page, "run(async()=>{if(!await MAPS.stadt.exits.find(e=>e.to==='dom').deny())await go('dom',10,18)});0");
     if (await bis(page, ruhig + "&&S.map==='dom'", 300000) !== 'ok') abw.push('kein Weg in die Kathedrale: ' + await ev(page, LAGE));
     if (!await ev(page, 'S.flags.vorNacht')) abw.push('Nacht vor Aurenhall fehlt');
     if (await ev(page, 'chapName(S)') !== 'Kapitel 10 · Aurenhall') abw.push('Kapitel 10 fehlt: ' + await ev(page, 'chapName(S)'));

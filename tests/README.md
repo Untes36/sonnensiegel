@@ -221,6 +221,10 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node morgensang-test.mjs` (etwa fünf Minuten; `--nur=karte,bilder` eine Minute) spielt Kapitel 7 (js/morgensang.js) vom Hügelkönig bis zurück zu Grab sieben durch: die drei Nächte als Livia, beide Entscheidungen am Ende und ihre Folgen im letzten Kampf, Deutsch und Englisch, Kael allein, Kaela, Speichern mitten in der Nacht, ein alter Spielstand, der Grab sieben schon kennt, und das Überspringen im Neuen Spiel+. `karte` prüft, dass man am Hang und im Haus überall hinkommt, `bilder` prüft den Kampf gegen das Wiegenkind (Klingen halten an, das Lied schläfert ein). Mit `--laut` steht der Fortschritt da.
 
+## Späte Rückblenden
+
+`node rueckblenden-test.mjs` (etwa eine Minute, mit `--parallel=4` 45 Sekunden) spielt die drei Rückblenden ohne Siegel (js/rueckblenden.js) auf Deutsch und Englisch durch: einzeln am Lagerfeuer, alle drei in der Nacht vor Aurenhall, Speichern und Laden mittendrin, Rückkehr an denselben Ort, Tagebuch und das andere Gespräch mit Aurelian in Kapitel 10. `--bild` macht Bilder.
+
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.
