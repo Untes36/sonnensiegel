@@ -89,7 +89,7 @@ function hzSprung(M,l){for(let i=0;i<l.length-1;i++){M.ln(...l[i],...l[i+1],'#0c
 
 /* ---------- Werte ---------- */
 Object.assign(EN,{
-  hznamenlos:{real:1,lvS:1,n:'Die Namenlose',tn:'Die Namenlose',look:'hznamenlos',hp:760,atk:27,def:11,mag:30,spd:13,xp:180,g:0,
+  hznamenlos:{real:1,lvS:1,n:'Die Namenlose',tn:'Die Namenlose',look:'hznamenlos',hp:1700,atk:27,def:11,mag:30,spd:13,xp:180,g:0,
     lines:['Wer bin ich? Sag es. Sag es!','Ich hatte ein Bett. Ich hatte einen Hund. Wie hieß der Hund?','Nicht Hexe rufen. Da dreht sich jede um.']},
   hzglaeubiger:{boss:1,real:1,lvS:1,n:'Der Gläubiger',tn:'Der Gläubiger',look:'hzglaeubiger',hp:2700,atk:41,def:15,mag:42,spd:12,xp:460,g:500,
     lines:['*mit der Stimme eines alten Mannes* Nur bis zum Winter, sagten Sie.','*mit der Stimme eines Kindes* Bekomme ich das wieder?','*mit vielen Stimmen* Der Betrag ist gestiegen.']}

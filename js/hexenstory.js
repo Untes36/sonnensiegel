@@ -418,7 +418,7 @@ SK.hzflamme={n:'Kalte Flamme',mp:15,t:'all',el:'dunkel',d:'Eine Flamme, die nich
 SK_ART.angriff&&SK_ART.angriff.push('hzflamme');
 {const alt=skillsOf;skillsOf=function(m){const ks=alt(m);if(m&&m.id==='kael'&&!m.wolfG&&!m.vampG&&hzHat('A'))ks.push('hzflamme');return ks}}
 HK_PSK.hzflamme=async function(u){const ts=aliveEn();await castP(u,'#8affc8');
-  for(const t of ts){hurt(t,magi(u,t,1.4),1,{heavy:1,el:'dunkel'});if(t.hp>0&&Math.random()<.5)eBuf(t,['schwach',2])}
+  for(const t of ts){hurt(t,magi(u,t,1.4),1,{heavy:1,el:'dunkel'});if(Math.random()<.5)kuSchwach(t)}
   await sleep(700);await uncastP(u);quiet()};
 TK.hzflamme={col:'#8affc8',z:7,vor(){tkGrund('#041412',.6,2200);const ts=aliveEn();
   ts.forEach((t,i)=>{const[x,y]=eF(t),b=16+t.s*5;tkFeuer(x,y+2,b,b*2.4,1500,['#0c2c34','#2a8a7a','#8affc8','#f0fff8'],i*110);tkFeuer(x-b*.6,y+4,b*.6,b*1.5,1300,['#10242c','#2a6a7a','#8ae0ff','#ffffff'],i*110+160);tkRing(x,y,b*2,'#8affc8',900,.32,3,i*110)});
@@ -434,8 +434,6 @@ TK.hzflamme={col:'#8affc8',z:7,vor(){tkGrund('#041412',.6,2200);const ts=aliveEn
   return alt()}}
 
 /* ---------- Figuren und Dinge ---------- */
-// Große Gegner stehen auf der Karte etwas kleiner, damit man sie ganz sieht
-const hzKlein=(l,s)=>(x,y)=>{g.save();g.translate(x+8,y+16);g.scale(s,s);g.translate(-x-8,-y-16);fig({...LK[l],fr:Math.floor(now/500)%2},x,y-8,1,{});g.restore()};
 // Das Siegel wird aus den Hexen nicht schlau: Sie flackern zwischen Schatten und Mensch
 const hzFlacker=(o,n)=>Object.defineProperty(o,'shadow',{enumerable:true,configurable:true,get:()=>!!S.seal&&Math.sin(now/620+n*2.1)+Math.sin(now/173+n)>.95,set(){}});
 {const alt=fraktionEnts;fraktionEnts=function(){
@@ -446,7 +444,7 @@ const hzFlacker=(o,n)=>Object.defineProperty(o,'shadow',{enumerable:true,configu
     p('hzhaus',HZ_TUER[0],HZ_TUER[1],{prop:'hzhaus',talk:hzHaustuer});
     if(t===9)p('hzjorrit',10,2,{prop:'hzenten',v:4,talk:()=>sz('hzJ9')});
     else if(f.hz){p('hzjorrit',10,2,{look:'hzjorrit',talk:hzJorrit});if(t===4||t===5||t===8)p('hztilla',11,3,{look:'hztilla',talk:hzJorrit});else p('hzenten',11,1,{prop:'hzenten',v:t===6?4:2,talk:()=>Nar(t===6?'Holzenten. So viele, dass man sie nicht mehr zählen kann.':'Elf kleine Enten aus Holz. Alle schauen in dieselbe Richtung, zum Pfandhaus.')})}
-    if(f.hzN===1){p('hzpfahl',12,18,{prop:'hzpfahl',talk:hzPfahl});p('hznamenlos',7,17,{look:'hznamenlos',bild:hzKlein('hznamenlos',.62),talk:hzNamenlos})}
+    if(f.hzN===1){p('hzpfahl',12,18,{prop:'hzpfahl',talk:hzPfahl});p('hznamenlos',7,17,{look:'hznamenlos',gr:.62,talk:hzNamenlos})}
     if(f.hzGef===1){const[x,y]=hzDiebOrt();p('hzdieb',x,y,{look:'bandit',shadow:!!S.seal,talk:hzDieb})}}
   else if(m==='pfandhaus'){
     p('hztheke',5,6,{prop:'hztheke',v:b===1||b===3?1:0,talk:hzOrtrud});for(let x=6;x<14;x++)p('hztheke_'+x,x,6,{prop:'tvleer',talk:x<9?hzOrtrud:hzGriet});
@@ -458,7 +456,7 @@ const hzFlacker=(o,n)=>Object.defineProperty(o,'shadow',{enumerable:true,configu
     p('hztreppe',17,4,{prop:'hztreppe',v:f.hzM?1:0,talk:hzTreppe})}
   else if(m==='pfandkeller'){
     p('hzsockel',11,4,{prop:'hzsockel',v:f.hzV&&f.hzV!==3?0:1,talk:hzSockel});
-    if(!(f.hzM>=2))p('hzglaeubiger',8,4,{look:'hzglaeubiger',bild:hzKlein('hzglaeubiger',.66),talk:hzGlaeubiger});
+    if(!(f.hzM>=2))p('hzglaeubiger',8,4,{look:'hzglaeubiger',gr:.66,talk:hzGlaeubiger});
     else if(!b)p('hzpult',8,4,{prop:'hzpult',talk:hzSchuldbuch});
     else p('hzasche',8,4,{prop:'hzsockel',talk:hzSchuldbuch})}
   return a}}

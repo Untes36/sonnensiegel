@@ -113,6 +113,8 @@ async function lauf(f) {
     const t0 = Date.now(); while (Date.now() - t0 < 60000 && !await ev(page, '!!B&&!!UI.querySelector(".menu.cmd")')) { await ev(page, '__bot()'); await sleep(50); }
     if (!await ev(page, `!!B&&B.en[0].id==='${id}'`)) { abw.push('kein Kampf gegen ' + id); return; }
     if (ARG.bilder) await shot(page, `${f.name}-kampf-${id}-${sieg}`);
+    // Die Kalte Flamme muss in jedem Kampf laufen und Schaden machen (Zufall fest, damit sie sicher schwächt)
+    if (sieg) { await ev(page, "(async()=>{const r=Math.random;for(const e of B.en)e.hp=e.mhp=99999;B.pa[0].mp=99;window.__fl=0;Math.random=()=>.3;try{await doCmd(B.pa[0],{type:'sk',k:'hzflamme'});window.__fl=B.en.every(e=>e.hp<e.mhp&&e.buf&&e.buf.schwach)?1:3}catch(x){window.__fl='Fehler '+x}Math.random=r})();0"); await warteAuf(page, 'window.__fl', 20000); await soll('window.__fl===1', 'Kalte Flamme gegen ' + id); }
     await ev(page, sieg ? "for(const m of B.pa){m.st.mhp=m.hp=99999}for(const e of B.en)e.hp=1;0" : 'for(const m of B.pa){m.hp=1;m.st.def=0;m.st.spd=1}for(const e of B.en){e.st.atk=e.st.mag=9999;e.st.spd=999}0');
     await ruhe(120000); await ev(page, heil);
   };
@@ -197,7 +199,7 @@ const FAELLE = [
   { name: 'brennt-de', lang: 'de', buch: 'brennt', tilla: 'zahlen', namen: 'rosa', morla: 1, gefallen: 1, offen: 1 },
   { name: 'behalten-en', lang: 'en', buch: 'behalten', tilla: 'weg', namen: 'kampf', fem: 1, pfand: ['L', 'S'] },
   { name: 'zurueck-de', lang: 'de', buch: 'zurueck', tilla: 'stehlen', namen: 'kampf', ohne: 1, fem: 1, pfand: ['S', 'L'], gefallen: 1 },
-  { name: 'brennt-en', lang: 'en', buch: 'brennt', tilla: 'stehlen', ohne: 1, kurz: 1 },
+  { name: 'brennt-en', lang: 'en', handy: 1, buch: 'brennt', tilla: 'stehlen', ohne: 1, kurz: 1 },
   { name: 'zurueck-en', lang: 'en', buch: 'zurueck', tilla: 'zahlen', namen: 'rosa', morla: 1, pfand: ['K', 'A'], gefallen: 1, kurz: 1 },
   { name: 'behalten-de', lang: 'de', buch: 'behalten', tilla: 'offen', namen: 'rosa', morla: 1, offen: 1, kurz: 1 }, { name: 'altstand', alt: 1 }];
 const L = FAELLE.filter(f => !ARG.nur || ARG.nur.split(',').includes(f.name));

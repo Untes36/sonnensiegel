@@ -142,7 +142,9 @@ function drawWalk(){
     if(!sh&&tiFigur(e,lk,sx,sy,{lf,side,back,rechts,al}))continue;// Hunde und Wölfe, die als Figuren dastehen
     if(lk.mon){const mk={...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'};
       // Ungeheuer laufen mit den fließenden Bildern aus dem Kampf
-      figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
+      // gr: sehr große Wesen stehen auf der Karte kleiner, damit man sie ganz sieht (Füße bleiben am Platz)
+      if(e.gr){g.save();g.translate(sx+8,sy+15);g.scale(e.gr,e.gr);g.translate(-sx-8,-sy-15)}
+      figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});if(e.gr)g.restore();continue}
     figLicht({...lk,fr:0,...(lf?{lf}:{}),eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8,1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   naturEnde();
