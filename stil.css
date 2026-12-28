@@ -513,3 +513,54 @@ body.handy #leiste.lang{grid-template-columns:1fr}
 body.handy .dpad{width:128px;height:128px}body.handy .pad{padding-left:14px}}
 @media(max-height:600px) and (orientation:portrait){body.handy .shell{padding-top:8px;padding-bottom:4px}body.handy .shell::before,body.handy .shell::after{display:none}body.handy .screen{width:min(100%,calc((100dvh - 262px)*4/3))}body.handy .dpad{width:126px;height:126px}body.handy .pad{padding-top:8px;padding-bottom:8px}body.handy #leiste{margin:7px 2px 2px}}
 @media(orientation:landscape) and (max-height:560px){body.hand .shell{grid-template-areas:"ab sc dp" "ab sc md"}body.handy .shell{padding-left:max(10px,env(safe-area-inset-left))}}
+
+/* Kartenspiel „Kerzen löschen“ (js/kartenspiel.js). Maße im Bild: cqh = Hundertstel der Bildhöhe */
+.kt{inset:0;padding:0;border:0;border-radius:0;container-type:size;background:radial-gradient(90% 80% at 50% 45%,#0000 40%,#000a),repeating-linear-gradient(0deg,#7a4a2a 0 21%,#4a2c18 21% 21.7%,#84522f 21.7% 46%,#4a2c18 46% 46.7%);animation:none}
+.kti{position:absolute;inset:0;font-size:5.4cqh;line-height:1.25}
+.ktuch{position:absolute;left:12%;right:12%;top:15%;bottom:13%;background:#6e1c30;border:.7cqh solid #d8a040;border-radius:2cqh;box-shadow:0 1cqh 4cqh #0008,inset 0 0 8cqh #0006}
+.kwer{position:absolute;display:flex;align-items:center;gap:.6em;padding:.15em .7em;border-radius:.6em;background:#101a50f2;border:.08em solid #8aa6f0;white-space:nowrap}
+.kwer.ich{left:2.5%;top:3%}.kwer.er{right:2.5%;top:3%}.kwer.rd{left:50%;top:3%;transform:translateX(-50%);background:none;border:0;padding:.2em 0;color:var(--gold);font-weight:800}
+.kker{display:inline-flex;gap:.4em}.kker i{width:.5em;height:.75em;background:#8a8290;border-radius:.1em;position:relative;top:.2em;transition:height .3s}
+.kker i.an{background:linear-gradient(90deg,#fff6e0,#d8c8a0);height:1em;top:.15em}
+.kker i.an::before{content:"";position:absolute;left:-.02em;bottom:100%;width:.54em;height:.62em;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(at 50% 75%,#fff6c0,#ffb030 60%,#e0601c);box-shadow:0 0 .7em #ffb030;animation:kflack .5s ease-in-out infinite alternate}
+@keyframes kflack{to{transform:scale(.88,1.1)}}
+.kfeld{position:absolute;left:0;right:0;top:19%;height:52%;display:flex;justify-content:center;gap:7cqh}
+.kfeld>div{height:100%;width:40cqh;border:.5cqh dashed #ffe7a655;border-radius:2.5cqh}.kfeld>.da{border-color:#0000}
+.kfeld>.li .krt{animation:kli .28s ease-out}.kfeld>.re .krt{animation:kre .28s ease-out}
+@keyframes kli{from{opacity:0;transform:translateY(40%) rotate(-8deg)}}@keyframes kre{from{opacity:0;transform:translateY(-40%) rotate(8deg)}}
+.kfeld .krt{height:100%;font-size:6cqh}
+.ksag{position:absolute;left:0;right:0;top:74%;text-align:center}.ksag span{display:inline-block;padding:.15em .8em;border-radius:1em;background:#101a50f2;border:.08em solid #8aa6f0}
+.ksag.ro span{background:#7a1c24f2;border-color:#ffb0a0}.ksag.gu span{background:#2a5a24f2;border-color:#c8f0a0}
+.kt svg,.krt svg,.kpr svg{width:.82em;height:.82em;vertical-align:-.06em;margin-right:.22em}
+.krt{box-sizing:border-box;display:flex;flex-direction:column;width:100%;border-radius:.5em;border:.13em solid #a8803a;background:linear-gradient(#f6e8c4,#dcc290);color:#2a1806;text-shadow:none;overflow:hidden;box-shadow:0 .2em .45em #0009;font-weight:800;line-height:1.1;transition:transform .2s,filter .3s,opacity .3s}
+.krt.bo{border-color:#e02a3c}.krt.ex{border-color:#7ae0c8}
+.krt .kb{flex:1;min-height:0;display:block;background:radial-gradient(#5a6a9c,#1c2350)}.krt.w .kb{background:radial-gradient(#f0e2ae,#a87c48)}.krt.ex .kb{background:radial-gradient(#7ab0a0,#24504a)}
+.krt .kb img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.krt .kn{flex:none;font-size:.72em;height:2.5em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 .1em}.krt .kn.eng{font-size:.6em;height:3em;overflow-wrap:break-word}.krt .kn.eng2{font-size:.5em;height:3.6em}
+.krt .kz{flex:none;display:flex}.krt .kz b{flex:1;text-align:center;line-height:1.4;color:#fff;background:#b02a30;white-space:nowrap}.krt .kz b+b{background:#2a4fa8}
+.krt.an .kz b+b,.krt.ab .kz b:first-child{filter:brightness(.5) saturate(.6)}
+.krt.gut{border-color:#ffe07a;box-shadow:0 0 0 .1em #ffe07a,0 0 .6em #ffd34a}.krt.neu .kn{background:#ffe07a}
+.krt.hell{transform:scale(1.05);box-shadow:0 0 1em #ffe07a}.krt.matt{filter:grayscale(.7) brightness(.7)}.krt.weg{filter:grayscale(1) brightness(.5);opacity:.65;transform:rotate(-5deg)}
+.box.menu.kpw{position:absolute;left:2.5%;right:2.5%;bottom:2.5%;height:26%;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:1.2cqh;animation:none}
+.menu.kpw button{padding:0;display:block;transition:transform .12s}.menu.kpw button.on{padding:0;background:none;box-shadow:none;transform:translateY(-6%)}.menu.kpw button.on::before{content:none}
+.menu.kpw .krt{width:19cqh;height:25.5cqh;font-size:4cqh}.menu.kpw button.on .krt{outline:.7cqh solid #fff}
+.menu.kpw button:not(:has(.krt)){align-self:center;max-width:9em;text-align:center;font-size:.8em;padding:.3em .7em;border-radius:.6em;background:#7a1c24;border:.08em solid #ffb0a0}.menu.kpw button.on:not(:has(.krt)){background:#a8303c;outline:.1em solid #fff}
+/* Kaels Karten liegen unten: Der Tisch rückt zusammen, sobald sie im Bild zu sehen sind */
+.kfeld{top:14%;height:40%}.kfeld>div{width:31cqh}.kfeld .krt{font-size:4.8cqh}.ksag{top:57%}.ktuch{top:12%;bottom:33%}
+.kvor{position:absolute;left:2%;width:27%;top:4%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;text-align:center;font-size:.85em}.kvor p{margin:0}.kvor .kpt{text-wrap:balance;color:var(--gold);font-weight:800;font-size:1.15em}
+.krt.gross{width:38cqh;height:52cqh;font-size:6.2cqh}.kpst .menu.kpw{left:31%;right:2%;top:4%;bottom:4%;height:auto;max-height:none;flex-flow:row wrap;align-content:flex-start;justify-content:flex-start;overflow-y:auto;scrollbar-width:none;gap:1.8cqh;padding:1.5cqh}
+.kpst .menu.kpw button:not(:has(.krt)){flex:1 0 40%;max-width:none;background:#2744b4;border-color:#8aa6f0}
+.kpneu{display:flex;justify-content:center;padding:.6em}.kpneu .krt.gross{width:8.5em;height:11.5em;font-size:1.2em}
+.kpr{display:flex;align-items:center;gap:.4em;flex-wrap:wrap}.kpr i{color:#fff;border-radius:.3em;padding:.1em .15em .1em .37em}.kpr .ka{background:#b02a30}.kpr .kv{background:#2a4fa8}
+@media(orientation:portrait){
+body.handy .box.menu.kpw{display:none}
+body.handy .kfeld{top:18%;height:53%}body.handy .kfeld>div{width:40cqh}body.handy .kfeld .krt{font-size:6.2cqh}body.handy .ksag{top:75.5%}body.handy .ktuch{top:15%;bottom:12%}
+body.handy .kti{font-size:6.2cqh}
+body.handy .kvor{left:0;width:100%;font-size:1em;gap:.35em}body.handy .kvor .krt.gross{width:44cqh;height:60cqh;font-size:7cqh}
+body.handy #leiste.karten{grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;gap:6px}
+#leiste.karten button:has(.krt){display:block;padding:0;border:0;background:none;box-shadow:none;border-radius:8px}
+#leiste.karten button:not(:has(.krt)){grid-column:span 2;justify-content:center;text-align:center;min-height:42px}#leiste.karten button:last-child:not(:has(.krt)){grid-column:1/-1;background:linear-gradient(170deg,#a8303c,#6a1420);border-color:#ffb0a0}
+#leiste.karten .krt{height:118px;font-size:15px}#leiste.karten img{width:100%;height:100%}#leiste.karten button.on .krt{outline:2px solid #fff;outline-offset:-1px}
+}
+@media(orientation:portrait) and (max-height:740px){#leiste.karten .krt{height:88px;font-size:13px}#leiste.karten .kn{height:2.2em}body.handy #leiste.karten{gap:4px}}
+@media(prefers-reduced-motion:reduce){.kker i.an::before,.kfeld .krt{animation:none!important}}
