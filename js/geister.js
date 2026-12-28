@@ -36,7 +36,7 @@ MAPS.heldenhalle={name:'Halle der Helden',bg:'dom',lv:10,rows:[
   'ĦĦħħħħħħħŦŦħħħħħħħĦĦ',
   'ĦĦĦĦĦĦĦĦĦŦŦĦĦĦĦĦĦĦĦĦ',
   'ĦĦĦĦĦĦĦĦĦŦŦĦĦĦĦĦĦĦĦĦ'],
-  exits:[{x:9,y:13,to:'burg',tx:10,ty:5},{x:10,y:13,to:'burg',tx:10,ty:5}]};
+  exits:[{x:9,y:13,to:'burg',tx:8,ty:5},{x:10,y:13,to:'burg',tx:8,ty:5}]};
 ORT_IMMER.add('heldenhalle');slKarte('heldenhalle','burg');SOLID.add('Ħ');
 {const R=k=>k.map(lsC),ma=R(['#cfcad6','#c4bfce','#d8d4de','#bdb8c8']),fu=lsC('#9c96ac'),ad=lsC('#aca6ba');
   lsArt('ehmarmor',1,(x,y)=>{if(x%16===15||y%16===15)return fu;const i=x>>4,j=y>>4;if(Math.abs((x+Math.sin(y*.31+i*2)*3)%23-7)<.8&&lsRnd(i,j,861)>.45)return ad;return lsHell(ma[(i+j)%2?lsRnd(i,j,862)>.5?1:3:lsRnd(i,j,863)>.5?0:2],.96+lsRausch(x,y,9,864)*.08)});
@@ -65,9 +65,30 @@ ORT_BILD.ehsockel=function(R,x,y){const X=x+8;ehSockel(R,X-8,y,32,15);
     // das Tuch liegt daneben
     R(X+18,y+9,16,7,'#1a1626');R(X+19,y+10,14,5,'#7a2436');R(X+21,y+9,7,3,'#a83a4a');R(X+20,y+13,12,1,'#d8a84a');return}
   g.drawImage(ehbVerhuellt(Math.round(Math.sin(now/1400)*2)/2),X+8-48,y+10-111)};
-ORT_BILD.ehtor=function(R,x,y){R(x-3,y-13,22,29,'#1a1020');R(x-2,y-12,20,28,'#b8b0c4');R(x-2,y-12,20,1,'#f0ecf4');R(x,y-8,16,24,'#1a1020');R(x+1,y-7,7,23,'#7a4e2c');R(x+8,y-7,7,23,'#6a4224');R(x+1,y-7,14,1,'#a87848');for(const a of[-3,5,12]){R(x+1,y+a,14,1,'#d8a84a')}R(x+6,y+4,1,3,'#f0d080');R(x+9,y+4,1,3,'#f0d080');
-  // goldene Sonne im Giebel
-  R(x+5,y-17,6,6,'#1a1020');R(x+6,y-16,4,4,'#ffd34a');R(x+7,y-19,2,2,'#e0a92c');R(x+3,y-15,2,2,'#e0a92c');R(x+11,y-15,2,2,'#e0a92c')};
+// Das Haus der Halle: ein kleiner Tempel aus hellem Stein zwischen Laden und Kathedrale. x,y ist das Feld der Tür
+ORT_BILD.ehtor=function(R,x,y){const c=x+8,U='#1a1226',L='#f6f1e8',H='#dcd5da',M='#b9b1c0',D='#8d859c',T='#645c78',G='#e0a830',g1='#ffdf7a',g2='#9a6418';
+  const tief=y+16;
+  // Stufen
+  for(const[a,b,w]of[[1,24,H],[4,22,L],[7,20,H]]){R(c-b-1,tief-a-3,b*2+2,4,U);R(c-b,tief-a-2,b*2,2,w);R(c-b,tief-a,b*2,1,D)}
+  // Rückwand im Schatten der Vorhalle
+  R(c-20,y-20,40,27,U);R(c-19,y-19,38,26,T);R(c-19,y-19,38,3,'#4a4360');for(let i=0;i<4;i++)R(c-19,y-13+i*6,38,1,'#564e6c');
+  // Nischen mit Lorbeer, dahinter warmes Licht
+  for(const a of[-14,11]){R(c+a-1,y-12,5,11,U);R(c+a,y-11,3,9,'#3a3050');R(c+a+1,y-9,1,5,g1);R(c+a,y-7,3,2,G)}
+  // Tür mit zwei Flügeln und goldener Sonne
+  R(c-8,y-14,16,21,U);R(c-7,y-13,14,20,L);R(c-6,y-12,12,19,U);R(c-5,y-11,5,18,'#8a5630');R(c,y-11,5,18,'#74462a');R(c-5,y-11,10,1,'#b87c48');R(c-5,y-11,1,18,'#a86c3c');
+  for(const a of[-6,2]){R(c-5,y+a,10,1,g2)}R(c-3,y-4,6,4,g2);R(c-2,y-5,4,6,g2);R(c-2,y-4,4,4,G);R(c-1,y-3,2,2,g1);R(c-1,y+4,1,2,g1);R(c,y+4,1,2,g1);
+  // vier Säulen
+  for(const a of[-20,-12,8,16]){R(c+a-1,y-19,6,27,U);R(c+a,y-17,4,23,H);R(c+a,y-17,1,23,L);R(c+a+2,y-17,1,23,M);R(c+a+3,y-17,1,23,D);R(c+a-1,y-19,6,2,L);R(c+a-1,y-17,6,1,D);R(c+a-1,y+5,6,2,H);R(c+a-1,y+6,6,1,D)}
+  // Gebälk mit goldenem Fries
+  R(c-24,y-27,48,8,U);R(c-23,y-26,46,6,H);R(c-23,y-26,46,1,L);R(c-23,y-21,46,1,D);R(c-20,y-24,40,2,g2);for(let i=0;i<13;i++)R(c-19+i*3,y-24,2,1,G);
+  // Giebel mit Sonne
+  for(let i=0;i<13;i++){const b=24-i*1.85|0;R(c-b-1,y-28-i,b*2+2,2,U)}
+  for(let i=0;i<12;i++){const b=22-i*1.85|0;R(c-b,y-28-i,b*2,1,i<1?D:M);R(c-b,y-28-i,3,1,L);R(c+b-3,y-28-i,3,1,H)}
+  for(const[a,b,w,h]of[[-1,-38,2,2],[-1,-29,2,1],[-7,-34,2,2],[5,-34,2,2],[-5,-37,1,1],[4,-37,1,1],[-5,-31,1,1],[4,-31,1,1]])R(c+a,y+b,w,h,G);
+  R(c-4,y-36,8,6,U);R(c-3,y-37,6,8,U);R(c-3,y-35,6,4,G);R(c-2,y-36,4,6,G);R(c-2,y-35,3,3,g1);R(c-1,y-35,1,1,'#fffbe0');
+  // Figuren auf dem Dach: Sonnenscheibe und zwei Schalen
+  R(c-1,y-44,2,4,U);R(c-3,y-50,6,6,U);R(c-2,y-49,4,4,G);R(c-1,y-49,2,2,g1);
+  for(const a of[-24,20]){R(c+a-1,y-33,6,6,U);R(c+a,y-32,4,1,g1);R(c+a,y-31,4,2,G);R(c+a+1,y-29,2,1,g2)}};
 ORT_BILD.ehstein=function(R,x,y,e){const an=ehWach(e.id_);R(x,y+12,17,3,'rgba(20,20,40,.35)');R(x+2,y-7,12,21,'#141226');R(x+4,y-9,8,3,'#141226');R(x+3,y-6,10,19,'#8a8698');R(x+5,y-8,6,3,'#a4a0b2');R(x+3,y-6,2,19,'#b0acbe');R(x+12,y-4,1,17,'#5e5a6e');R(x+1,y+12,14,3,'#141226');R(x+2,y+12,12,2,'#7a7688');
   R(x+6,y-4,4,4,an?'#cfe6ff':'#d8a84a');R(x+7,y-6,2,8,an?'#cfe6ff':'#d8a84a');R(x+4,y-3,8,2,an?'#cfe6ff':'#d8a84a');for(const b of[4,6,8])R(x+5,y+b,6-(b===8?2:0),1,'#4a465a');
   if(ehSt(e.id_)===3){R(x+1,y+9,3,3,'#1a1626');R(x+1,y+9,3,2,'#f4f0ff');R(x+2,y+12,1,2,'#4a7a3a')}};
@@ -75,7 +96,7 @@ ORT_BILD.ehstein=function(R,x,y,e){const an=ehWach(e.id_);R(x,y+12,17,3,'rgba(20
 for(const id of EH_IDS){const E=EH[id],dx=(E.x-E.stein[0])*16,dy=(E.y-E.stein[1])*16;LI_DING['ehwach_'+id]=[46,'178,212,255',dx+8,dy-10,.5];
   ORT_BILD['ehwach_'+id]=function(R,x,y,e){const k=.5+.5*Math.sin(now/600),X=x+dx+8,Y=y+dy;g.save();for(const[r,a]of[[24,.07],[17,.09],[11,.1]]){g.globalAlpha=a+.03*k;g.fillStyle='#a8ccff';g.beginPath();g.ellipse(X,Y+2,r,r*1.15,0,0,7);g.fill()}
     for(let i=0;i<5;i++){const q=(now/2600+i*.2)%1;g.globalAlpha=(1-q)*.85;g.fillStyle='#e8f4ff';g.fillRect(Math.round(X-8+i*3.6+Math.sin(now/500+i)*2),Math.round(Y+12-q*34),1,1)}g.restore();ORT_BILD.ehstein(R,x,y,e)}}
-LI_FLACH.add('ehtor');LI_FLACH.add('ehgeist');
+LI_FLACH.add('ehgeist');LI_DING.ehtor=[50,'255,206,110',8,4,1];
 // Walram steht Wache, das Schwert vor sich; nach dem Kampf ist es im Moor versunken
 // Geister leuchten von selbst: Was die Nacht über sie legt, wird danach zum Teil wieder aufgehellt
 let ehLeucht=[];
@@ -263,7 +284,7 @@ wrEN({'Halle der Helden':'Hall of Heroes','Steinmetz Hartwin':'Hartwin the Stone
   'Ein Gedenkstein für Isolde. Davor führt eine Spur schnurgerade durch die Asche, hin und zurück.':'A memorial stone for Isolde. In front of it, a trail runs dead straight through the ash, there and back.',
   'Ein Gedenkstein für Rainald. Kinder haben Holzschwerter danebengelegt. Nachts scheint hier jemand zu lehnen.':'A memorial stone for Rainald. Children have left wooden swords beside it. Someone seems to lean here at night.',
   'Der Stein steht noch. Es wartet niemand mehr daneben. Jemand hat eine Blume hingelegt.':'The stone is still there. No one waits beside it anymore. Someone has left a flower.',
-  'Sieh dir in der Halle der Helden die Inschriften der vier Statuen an.':'Read the inscriptions on the four statues in the Hall of Heroes.','In der Sonnenburg steht eine kleine Tür mit einer goldenen Sonne offen.':'In Sunhold Castle, a small door with a golden sun stands open.',
+  'Sieh dir in der Halle der Helden die Inschriften der vier Statuen an.':'Read the inscriptions on the four statues in the Hall of Heroes.','In der Sonnenburg, links neben der Kathedrale, steht das Haus mit der goldenen Sonne offen.':'At Sunhold Castle, the house with the golden sun stands open, just left of the cathedral.',
   'Alrun, die Erste: nachts auf dem Bergpass, beim Sternenturm.':'Alrun the First: at night on the mountain pass, by the Star Tower.','Walram, der Reine: nachts im Irrmoor, am trockenen Ufer im Westen.':'Walram the Pure: at night in the bog, on the dry bank in the west.',
   'Isolde, die Unbeirrte: auf dem Platz der Ruinen von Kessel.':'Isolde the Unwavering: in the square of the ruins of Kessel.','Rainald, der Treue: nachts im Nebelwald, auf der Lichtung im Osten.':'Rainald the Loyal: at night in the Mistwood, in the eastern clearing.',
   'In der Halle der Helden ist ein Tuch zu Boden gefallen. Sieh nach dem fünften Sockel.':'A cloth has fallen in the Hall of Heroes. See to the fifth pedestal.',
@@ -323,10 +344,12 @@ let ehDomZeig=null;// die freien Geister, während sie in der Kathedrale stehen
 {const alt=fraktionEnts;fraktionEnts=function(){
   const a=alt();
   if(ehDomZeig&&S.map==='dom')for(const e of ehDomZeig){a.push({...e,prop:'ehgeist',links:e.x>S.x?1:0,alpha:.86});}
+  // Das Haus steht immer da, betreten kann man es erst ab Kapitel 2. Die Felder dahinter sind Mauer
+  if(S.map==='burg'){const offen=ehDa(),drin=S.x>6&&S.x<10&&S.y>1&&S.y<5;a.push({id:'ehtor',x:8,y:4,prop:'ehtor',ortsname:offen?'Halle der Helden':'',talk:offen?ehTor:()=>Nar('Die Tür mit der goldenen Sonne ist zu. Dahinter klopft jemand auf Stein.')});
+    if(!drin)for(let x=7;x<10;x++)for(let y=2;y<5;y++)if(x!==8||y!==4)a.push({id:'ehmauer'+x+y,x,y,spot:1,talk:()=>Nar('Heller Stein, glatt geschliffen. Die Tür ist vorn in der Mitte.')})}
   if(!ehDa())return a;
   const p=(id,x,y,o)=>{if(!(S.x===x&&S.y===y)&&!a.some(e=>e.x===x&&e.y===y))a.push({id,x,y,...o})};
-  if(S.map==='burg')p('ehtor',10,4,{prop:'ehtor',ortsname:'Halle der Helden',talk:ehTor});
-  else if(S.map==='heldenhalle'){
+  if(S.map==='heldenhalle'){
     for(const[id,x]of[['alrun',3],['walram',6],['isolde',13],['rainald',16]])p('ehs_'+id,x,7,{prop:'ehstatue',id_:id,talk:()=>ehStatue(id)});
     p('ehsockel',9,6,{prop:'ehsockel',talk:ehSockelTalk});p('ehsockel2',10,6,{spot:1,talk:ehSockelTalk});
     if(ehHartwin())p('ehhartwin',12,9,{look:'ehhartwin',talk:ehHartwinTalk});
@@ -337,11 +360,11 @@ let ehDomZeig=null;// die freien Geister, während sie in der Kathedrale stehen
     if(ehWach(id)&&!(S.x===E.x&&S.y===E.y)&&!a.some(e=>e.x===E.x&&e.y===E.y)){const w=ehWahr===id;
       a.push({id:'eh_'+id,x:E.x,y:E.y,prop:'ehgeist',id_:id,mensch:w,links:S.x<E.x?1:0,alpha:w?1:.88+.08*Math.sin(now/700),talk:()=>ehGeist(id)})}}
   return a}}
-wrEN({'Bienenwachs. Jemand schneidet jeden Tag die Dochte.':'Beeswax. Someone trims the wicks every day.'});
+wrEN({'Die Tür mit der goldenen Sonne ist zu. Dahinter klopft jemand auf Stein.':'The door with the golden sun is shut. Behind it, someone is tapping on stone.','Heller Stein, glatt geschliffen. Die Tür ist vorn in der Mitte.':'Pale stone, polished smooth. The door is at the front, in the middle.','Bienenwachs. Jemand schneidet jeden Tag die Dochte.':'Beeswax. Someone trims the wicks every day.'});
 // Nebenziele: erst die Halle, dann die Orte, deren Inschrift Kael gelesen hat, am Ende der fünfte Sockel
 const EH_ZIEL={alrun:'Alrun, die Erste: nachts auf dem Bergpass, beim Sternenturm.',walram:'Walram, der Reine: nachts im Irrmoor, am trockenen Ufer im Westen.',isolde:'Isolde, die Unbeirrte: auf dem Platz der Ruinen von Kessel.',rainald:'Rainald, der Treue: nachts im Nebelwald, auf der Lichtung im Osten.'};
 {const alt=fqSide;fqSide=function(){const s=alt();if(!ehDa()||S.flags.eh_tuch)return s;const f=S.flags;
-  if(!f.eh_halle&&!EH_IDS.some(ehSt)){s.push(nz('ehhalle','In der Sonnenburg steht eine kleine Tür mit einer goldenen Sonne offen.',{map:'burg',id:'ehtor'}));return s}
+  if(!f.eh_halle&&!EH_IDS.some(ehSt)){s.push(nz('ehhalle','In der Sonnenburg, links neben der Kathedrale, steht das Haus mit der goldenen Sonne offen.',{map:'burg',id:'ehtor'}));return s}
   if(ehFertig()){s.push(nz('ehtuch','In der Halle der Helden ist ein Tuch zu Boden gefallen. Sieh nach dem fünften Sockel.',f.eh_halle&&S.map==='heldenhalle'?{map:'heldenhalle',id:'ehsockel'}:{map:'burg',id:'ehtor'}));return s}
   const zu=EH_IDS.find(id=>ehSt(id)<2&&!f['eh_s_'+id]&&!ehSt(id));
   if(zu)s.push(nz('ehlesen','Sieh dir in der Halle der Helden die Inschriften der vier Statuen an.',S.map==='heldenhalle'?{map:'heldenhalle',id:'ehs_'+zu}:{map:'burg',id:'ehtor'}));
