@@ -38,7 +38,7 @@ function vhAtem(u,ziel,ms,{weit=1,weiter=1.3}={}){
 }
 // Feuersturm am Horizont: rollende Glutwolken, darüber fliegende Funken. a Deckkraft, h Höhe von 0 bis 1
 const VH_WOLKE=tkRnd(22,i=>[i*21-70+rnd(-8,8),rnd(0,1),rnd(26,48),i%4,rnd(-1,1)]);
-function vhHorizont(a,h){if(a<=0||h<=0)return;g.save();for(const[x,t,r,n,d]of VH_WOLKE){const y=UL_BODEN+16-h*(18+t*46)+Math.sin(now/260+t*9)*3;g.globalCompositeOperation='source-over';kfMal(n,t>.6?'#5a1208':'#b82e08',x+Math.sin(now/700+t*7)*6,y,r*(.6+h*.5),now/900*d,a*.85);g.globalCompositeOperation='lighter';kfMal(n,t>.6?'#e0420e':'#ff9426',x,y+8,r*.7*h,-now/700*d,a*.6)}g.restore();g.globalAlpha=a}
+function vhHorizont(a,h){if(a<=0||h<=0)return;g.save();for(const[x,t,r,n,d]of VH_WOLKE){if(!kfDa(Math.round(x)))continue;const y=UL_BODEN+16-h*(18+t*46)+Math.sin(now/260+t*9)*3;g.globalCompositeOperation='source-over';kfMal(n,t>.6?'#5a1208':'#b82e08',x+Math.sin(now/700+t*7)*6,y,r*(.6+h*.5),now/900*d,a*.85);g.globalCompositeOperation='lighter';kfMal(n,t>.6?'#e0420e':'#ff9426',x,y+8,r*.7*h,-now/700*d,a*.6)}g.restore();g.globalAlpha=a}
 const VH_FUNKEN=tkRnd(70,()=>[rnd(-90,410),rnd(0,1),rnd(.6,1.5),rnd(0,7)]);
 function vhGlut(ms,st=1){tkBild(ms,k=>{const a=ulA(k,.12,.3)*st;VH_FUNKEN.forEach(([x,d,v,p],i)=>{if(!kfDa(i))return;const q=(k*2.2*v+d)%1;g.globalAlpha=a*Math.sin(q*Math.PI);g.fillStyle=i%3?'#ff8a28':'#ffe08a';const s=i%5?1.4:2.4;g.fillRect(x+Math.sin(q*6+p)*13,186-q*200,s,s)})},{hell:1})}
 const VH_FEUER=['#ffe9a0','#ffb030','#f0600e','#a82808','#3a140c'];
@@ -47,9 +47,9 @@ function vhKnall(x,y,st=1){
   tkBild(300,k=>{ulKreis(x,y-16,(26+k*120)*st,'#fff8dc',(1-k)**1.5);},{hell:1});
   kfWelle(x,y-14,190*st,720,.15);kfStrahlen(x,y-16,190*st,'#ffb040',900,15);kfLicht(x,y,190*st,'#ff7a1a',2100,1);
   // Rauchpilz: Stiel und Hut
-  kfBallen(2300,tkRnd(30,i=>{const hut=i>9;return{x:x+rnd(-14,14)*st,y:y-6,vx:hut?rnd(-150,150)*st:rnd(-22,22),vy:hut?rnd(-250,-170)*st:rnd(-190,-40)*st,b:2,h:10,r0:9*st,r1:rnd(24,40)*st,d:rnd(80,360),l:rnd(1300,1900),F:KF_RAUCH,a:.8}}));
+  kfBallen(2300,tkRnd(22,i=>{const hut=i>9;return{x:x+rnd(-14,14)*st,y:y-6,vx:hut?rnd(-150,150)*st:rnd(-22,22),vy:hut?rnd(-250,-170)*st:rnd(-190,-40)*st,b:2,h:10,r0:9*st,r1:rnd(24,40)*st,d:rnd(80,360),l:rnd(1300,1900),F:KF_RAUCH,a:.8}}));
   kfBallen(1700,tkRnd(26,i=>{const w=i*2.4,v=rnd(20,120)*st;return{x,y:y-18,vx:Math.cos(w)*v,vy:Math.sin(w)*v*.8-26,b:2.6,h:16,r0:16*st,r1:rnd(26,40)*st,d:rnd(0,120),l:rnd(1000,1650),F:VH_FEUER,a:.95}}));
-  kfBallen(1500,tkRnd(56,i=>{const w=rnd(0,7),v=rnd(30,250)*st,hut=i%3===0;return{x,y:y-10,vx:hut?rnd(-120,120)*st:Math.cos(w)*v,vy:hut?rnd(-240,-150)*st:-Math.abs(Math.sin(w)*v*.6)-10,b:2.8,h:30,r0:12*st,r1:rnd(20,38)*st,d:rnd(0,160),l:rnd(650,1300),F:i%2?KF_GLUT:VH_FEUER,a:i%2?.5:.9}}).sort((a,b)=>b.d-a.d));
+  kfBallen(1500,tkRnd(38,i=>{const w=rnd(0,7),v=rnd(30,250)*st,hut=i%3===0;return{x,y:y-10,vx:hut?rnd(-120,120)*st:Math.cos(w)*v,vy:hut?rnd(-240,-150)*st:-Math.abs(Math.sin(w)*v*.6)-10,b:2.8,h:30,r0:12*st,r1:rnd(20,38)*st,d:rnd(0,160),l:rnd(650,1300),F:i%2?KF_GLUT:VH_FEUER,a:i%2?.5:.9}}).sort((a,b)=>b.d-a.d));
   kfStaub(x,y+4,20,330*st,['#ffb040','#c84010','#4a1a10','#2a1410'],24*st,1300);
   kfFunken(x,y-14,60,['#ffb040','#ff7a20','#fff0b0'],{v0:110,v1:430*st,l1:1300,br:1.7});
   tkRing(x,y,250*st,'#ffb040',900,.32,13);tkRing(x,y,210*st,'#ff5a18',1100,.32,8,140);
