@@ -15,8 +15,8 @@ let schlecht = 0; const soll = (ok, t) => { console.log(ok ? '✓' : '✗', t); 
 const FUNDE = {
   1: { haupt: 'vogel puppe seite brot logbuch urkunde', neben: 'haknoten' },
   2: { haupt: 'brief bericht gerd heilerin banner muschel boot karte laterne gebet oda amulett brann',
-    neben: 'sigrun torf wiegenlied schattenlied ignacius lvklinge reiter gklied gkbruecke owrieke|owpferd owjannik|owflasche wagen deserteur wurzel flucht glas' },
-  3: { haupt: 'buch kette landbuch kreisbrief erz bergmann tafel tarek severus', neben: 'saat kasse imma tbuch nacht morla zwinger weihe gkeschgrund gkheimweh owmarken|owofen|owjobst abjost abemm ablind abgesa absack' },
+    neben: 'sigrun torf wiegenlied schattenlied ignacius lvklinge reiter gklied gkbruecke owrieke|owpferd owjannik|owflasche wagen deserteur wurzel flucht glas isolde' },
+  3: { haupt: 'buch kette landbuch kreisbrief erz bergmann tafel tarek severus', neben: 'saat kasse imma tbuch nacht morla zwinger weihe gkeschgrund gkheimweh owmarken|owofen|owjobst abjost abemm ablind abgesa absack sockel' },
   orden: { haupt: 'aubrot aubann auduett auschuerze', neben: 'verhoer' },
   kreis: { haupt: 'aubrot aubann aufalle steine', neben: 'hain' },
   daemmerung: { haupt: 'aubrot aubann auschuerze|auasche', neben: 'ritual kammer' }

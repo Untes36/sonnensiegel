@@ -35,19 +35,19 @@ function ulLage(){
 const ulHat=n=>()=>!!S&&S.flags['auG'+n]===9;
 
 /* ---------- Einrichtung ---------- */
-const ulFlamme=(R,x,y,s)=>{const u=Math.floor(now/120+x)%3;R(x,y-u,s,3+u,'#ff7a28');R(x+1,y+1-u,Math.max(1,s-2),2+u,'#ffc850')};
+const ulGlut=(R,x,y,s)=>{const u=Math.floor(now/120+x)%3;R(x,y-u,s,3+u,'#ff7a28');R(x+1,y+1-u,Math.max(1,s-2),2+u,'#ffc850')};
 const ulTeller=(R,x,y,voll)=>{R(x,y,7,4,'#1a1020');R(x+1,y,5,3,'#d8d4cc');R(x+1,y,5,1,'#f8f4ec');if(voll)R(x+2,y+1,3,1,'#c08a48')};
 const ulOfen=an=>(R,x,y)=>{// gemauerter Ofen, drei Felder breit
   R(x-1,y-22,50,38,'#1a1020');R(x,y-21,48,36,'#a88c74');for(let j=0;j<6;j++)for(let i=0;i<5;i++)R(x+1+i*10-(j&1)*4+(i?0:(j&1)*4),y-20+j*6,8,5,(i+j)%3?'#b89a80':'#9a7c64');
   R(x,y-21,48,2,'#d0b498');R(x+13,y-8,22,17,'#1a1020');R(x+15,y-10,18,3,'#1a1020');R(x+14,y-7,20,15,an?'#4a1c10':'#1c1418');
-  if(an){R(x+16,y+4,16,3,'#ff8a30');for(const a of[17,22,27])ulFlamme(R,x+a,y,4)}else{R(x+17,y+4,14,3,'#4a4246');R(x+20,y+3,8,1,'#5e565a')}
+  if(an){R(x+16,y+4,16,3,'#ff8a30');for(const a of[17,22,27])ulGlut(R,x+a,y,4)}else{R(x+17,y+4,14,3,'#4a4246');R(x+20,y+3,8,1,'#5e565a')}
   R(x+4,y+10,40,2,'#7c6250');R(x+30,y-32,11,12,'#1a1020');R(x+31,y-32,9,11,'#94785f')};
 Object.assign(ORT_BILD,{
   // Haustür, die offen steht: warmes Licht fällt auf die Gasse
   ultuer(R,x,y,e){if(!e.offen)return;hsSchein(x+8,y+10,17,'#ffc860',.16);R(x+3,y+1,10,15,'#1a1020');R(x+4,y+2,8,14,'#e8a850');R(x+5,y+4,6,12,'#ffd890');R(x+12,y+2,4,15,'#1a1020');R(x+13,y+3,2,13,'#7e5a38')},
   ulofen:ulOfen(0),ulofenan:ulOfen(1),
   // kleiner Herd, ein Feld
-  ulherd(R,x,y,e){R(x,y-6,16,22,'#1a1020');R(x+1,y-5,14,20,'#4c4a56');R(x+1,y-5,14,2,'#74727e');R(x+3,y+4,10,7,'#1a1020');if(e.an)ulFlamme(R,x+6,y+7,4);R(x+4,y-11,8,6,'#1a1020');R(x+5,y-10,6,4,'#8a6a4a');R(x+11,y-26,4,20,'#1a1020');R(x+12,y-26,2,20,'#5c5a66')},
+  ulherd(R,x,y,e){R(x,y-6,16,22,'#1a1020');R(x+1,y-5,14,20,'#4c4a56');R(x+1,y-5,14,2,'#74727e');R(x+3,y+4,10,7,'#1a1020');if(e.an)ulGlut(R,x+6,y+7,4);R(x+4,y-11,8,6,'#1a1020');R(x+5,y-10,6,4,'#8a6a4a');R(x+11,y-26,4,20,'#1a1020');R(x+12,y-26,2,20,'#5c5a66')},
   // Ofenbank mit gefalteter Decke, zwei Felder
   ulbank(R,x,y,e){R(x,y+3,32,12,'#1a1020');R(x+1,y+3,30,5,'#a07850');R(x+1,y+3,30,1,'#cca274');R(x+3,y+8,3,7,'#64462c');R(x+26,y+8,3,7,'#64462c');
     if(e.schlaf){R(x+1,y-3,30,8,'#1a1020');R(x+2,y-2,28,6,'#9a4a3a');for(let i=0;i<4;i++)R(x+8+i*6,y-2,2,6,'#c87a50');R(x+2,y-3,6,5,'#f0e8dc')}else{R(x+18,y-2,11,6,'#1a1020');R(x+19,y-1,9,4,'#9a4a3a');R(x+19,y,9,1,'#c87a50')}},
