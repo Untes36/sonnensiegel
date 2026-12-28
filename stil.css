@@ -358,6 +358,10 @@ body.titel .shell::before{content:none}
 .zielm button.on{padding-left:.6em}.zielm button.on::before{display:none}
 .zielm button span{flex:1 1 auto;font-size:.92em}.zielm button em{flex:none;color:#ffe07a;font-weight:700;font-size:.85em;white-space:nowrap}
 .zielm button.dis{opacity:.62}
+/* Reiter „Nach Ort“ und „Nach Kapitel“ (js/zielliste.js), darunter je Ziel eine kleine Zeile */
+.zielm{padding-top:0!important}.menu.zielm .mt{padding-top:.4em}
+.menu.zielm .mr button,.menu.zielm .mr button.on{flex:1}
+.zielm button small{display:block;font-size:.84em;opacity:.85;color:#bcd0f4}.zielm button small.eilig{color:#ffb27a;opacity:1;font-weight:700}
 .zielm .mi{width:1.5em;height:1.5em;flex:none;image-rendering:pixelated}
 .weltk{inset:1.2%;padding:0!important;overflow:hidden;cursor:pointer}
 .weltk canvas{display:block;width:100%;height:100%;object-fit:contain;background:#d8c394}

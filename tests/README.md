@@ -44,6 +44,8 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 ## Ziele, Pfeil und Weltkarte
 
+`node zielliste-test.mjs` (etwa 30 Sekunden) prüft die Zielliste nach Ort und nach Kapitel (`js/zielliste.js`): Fristen in Kapitel 3 bis 6, jedes Ziel genau einmal, Reiter, Markieren, alter Spielstand, beide Sprachen. `--zeig` druckt alle Gruppen.
+
 `node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Markieren mehrerer Nebenziele, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.
 
 ## Eigenes Lager
