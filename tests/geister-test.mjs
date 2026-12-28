@@ -106,8 +106,9 @@ async function lauf(f) {
     await ev(page, sieg ? "for(const m of B.pa){m.st.mhp=m.hp=99999}B.en[0].hp=1;0" : 'for(const m of B.pa){m.hp=1;m.st.def=0;m.st.spd=1}B.en[0].st.atk=B.en[0].st.mag=9999;B.en[0].st.spd=999;0');
     await ruhe(120000);
   };
-  const sicht = m => ev(page, `(S.map='${m}',fraktionEnts().filter(e=>/^eh/.test(e.id)).map(e=>e.id).join())`);
+  const sicht = m => ev(page, `(S.map='${m}',fraktionEnts().filter(e=>/^eh/.test(e.id)&&!/^ehmauer/.test(e.id)&&!(e.id==='ehtor'&&!e.ortsname)).map(e=>e.id).join())`);
   await ev(page, '__R.texts.clear();0');
+  // Das Haus der Halle steht immer in der Sonnenburg, ist aber erst ab Kapitel 2 offen (dann trägt es seinen Namen)
   // Zu früh, in Tareks Tag, in Kapitel 2, bei Tag
   await ev(page, KAP(3)); await ev(page, 'S.flags.hirte=0;0'); for (const m of ['burg', ...Object.values(ORT)]) if (await sicht(m)) abw.push('zu früh sichtbar: ' + m);
   await ev(page, 'S.flags.hirte=1;S.tt=1;0'); if (await sicht('burg')) abw.push('in Tareks Tag sichtbar'); await ev(page, 'delete S.tt;S.chap=2;S.clk=250;0');
@@ -193,7 +194,7 @@ async function altstand() {
   const { ctx, page } = await seite(f), abw = [];
   const laden = async () => { await page.reload(); await page.waitForFunction(() => window.__ev); await ev(page, BOT); await warteAuf(page, "mode==='title'&&stack.length>0"); for (const k of ['ArrowDown', 'Enter']) { await page.keyboard.press(k); await sleep(200); } await bis(page, ruhig, 30000); };
   await ev(page, `localStorage.setItem('sonnensiegel-v1',${JSON.stringify(fs.readFileSync(path.join(HIER, 'stand-kap3.json'), 'utf8'))});0`); await laden();
-  const n = await ev(page, "(()=>{const m0=S.map;S.clk=250;const r=['burg','heldenhalle','pass','moor','kessel','wald'].map(m=>(S.map=m,fraktionEnts().filter(e=>/^eh/.test(e.id)).length)).join();S.map=m0;return r})()"); if (!/^1,1[01],2,2,2,2$/.test(n)) abw.push('Dinge auf den Karten: ' + n);
+  const n = await ev(page, "(()=>{const m0=S.map;S.clk=250;const r=['burg','heldenhalle','pass','moor','kessel','wald'].map(m=>(S.map=m,fraktionEnts().filter(e=>/^eh/.test(e.id)).length)).join();S.map=m0;return r})()"); if (!/^9,1[01],2,2,2,2$/.test(n)) abw.push('Dinge auf den Karten: ' + n);
   await ev(page, "S.flags.eh_alrun=3;S.flags.eh_wkampf=1;S.map='heldenhalle';placePlayer(9,9);save();0"); await laden();
   if (await ev(page, "S.flags.eh_alrun!==3||S.flags.eh_wkampf!==1||S.map!=='heldenhalle'")) abw.push('Stand nicht gespeichert');
   ergebnisse.push({ name: f.name, abw, texte: [] }); log('Ende', f.name, abw.join('; ') || 'ok'); await ctx.close();
