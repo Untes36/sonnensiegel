@@ -144,6 +144,7 @@ async function tor(f) {
   if (await ev(page, '__zu') !== true) abw.push('Tür bleibt nicht zu, solange Kael träumt');
   if (await ev(page, "(()=>{const e=MAPS.stadt.exits.find(e=>e.to==='dom');return S.x===e.x&&S.y===e.y})()")) abw.push('Kael steht auf dem Ausgang');
   if (!await warteAuf(page, `!S.kapNeu&&${ruhig}||(__bot(),false)`, 20000)) abw.push('Titelkarte kommt nicht');
+  if (!await warteAuf(page, "S.map==='dom'||(__bot(),false)", 20000)) abw.push('Kael kommt danach nicht in die Kathedrale');
   // Neu geladen mitten in der Nacht: geht am nächsten Ort weiter
   await ev(page, "S.rbSeen=[5,6];S.flags.rbSoll=1;run(()=>go('burg',13,8));0");
   if (!await warteAuf(page, 'S.rb===7||(__bot(),false)', 20000)) abw.push('geht nach dem Laden nicht weiter');
