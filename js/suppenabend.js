@@ -255,7 +255,7 @@ async function ulDorteAbend(){
   await sz('ulGenug');await ulNachtBeiDorte()}
 async function ulNachtBeiDorte(){
   const f=S.flags;
-  await fadeTo(1,900);S.map='usdorte';placePlayer(5,3);S.dir=0;S.vis=S.vis||[];if(!S.vis.includes('usdorte'))S.vis.push('usdorte');await sleep(400);await fadeTo(0,900);
+  await fadeTo(1,900);S.map='usdorte';placePlayer(5,3+UL_OBEN);S.dir=0;S.vis=S.vis||[];if(!S.vis.includes('usdorte'))S.vis.push('usdorte');await sleep(400);await fadeTo(0,900);
   await sz('ulNacht');await fadeTo(1,1300);await sz('ulStill');await sleep(700);
   f.auAb=2;healAll();save();await fadeTo(0,1500);
   await sz('ulMorgen');
@@ -263,10 +263,10 @@ async function ulNachtBeiDorte(){
   await sz('auHannes');auSet(3)}
 // Was die Leute am Abend sagen: [Name, Bild, x, y, deutsch, englisch]
 const UL_ABEND={
-  kuno:['Hafenarbeiter Kuno','taglohn',10,7,'Ich habe drei Schüsseln für später zugedeckt. Fragt nicht, für wen. Esst.','I’ve covered three bowls for later. Don’t ask who for. Eat.'],
+  kuno:['Hafenarbeiter Kuno','taglohn',11,8,'Ich habe drei Schüsseln für später zugedeckt. Fragt nicht, für wen. Esst.','I’ve covered three bowls for later. Don’t ask who for. Eat.'],
   trine:['Alte Trine','trine',12,8,'Ich hatte eben Hunger und habe es gesagt. Laut. Vor allen Leuten.','I was hungry just now, and I said so. Out loud. In front of everybody.'],
-  wigand:['Wigand','wigand',11,6,'So einen Abend hatten wir zuletzt, als die Kleinen noch da waren. Sie haben unter dem Tisch gesessen und Schuhe vertauscht.','The last time we had an evening like this, the little ones were still here. They sat under the table swapping people’s shoes.'],
-  jorg:['Jorg','jorg',10,8,'Auf die Mauer! Dass sie hält. Und dass sie an der richtigen Stelle nicht hält.','To the wall! May it hold. And may it not hold in the right place.'],
+  wigand:['Wigand','wigand',15,10,'So einen Abend hatten wir zuletzt, als die Kleinen noch da waren. Sie haben unter dem Tisch gesessen und Schuhe vertauscht.','The last time we had an evening like this, the little ones were still here. They sat under the table swapping people’s shoes.'],
+  jorg:['Jorg','jorg',12,6,'Auf die Mauer! Dass sie hält. Und dass sie an der richtigen Stelle nicht hält.','To the wall! May it hold. And may it not hold in the right place.'],
   klaas:['Klaas','klaas',16,10,'Ich habe heute wirklich einen Fisch gefangen. Er ist im Topf. Sucht ihn. Es ist kein großer Fisch.','I really did catch a fish today. It’s in the pot. Go and look for it. It’s not a big fish.'],
   ilse:['Ilse','ilse',19,10,'Seht Ihr den Topf? Meiner.','See that pot? Mine.'],
   pauline:['Pauline','pauline',20,10,'Seht Ihr den Deckel? Meiner.','See that lid? Mine.'],
@@ -306,7 +306,7 @@ async function ulNachtOfen(){if(S.flags.auZ5)return;const r=await ulNachtWahl(5,
 {const alt=ents;ents=function(){const a=alt();if(!auFrei()||S.map!=='unterstadt'&&S.map!=='stadt')return a;
   const f=S.flags,l=ulLage(),P=(id,x,y,o)=>a.push({id,x,y,...o}),um=(id,fn)=>{const e=a.find(e=>e.id===id);if(e){const t=e.talk;e.talk=()=>fn(t)}};
   if(S.map==='stadt'){// Auf dem Domplatz stehen auch die beiden Neuen
-    if(l==='leer'&&auN()===4){const t=a.find(e=>e.id==='auDor');if(t)for(const[id,x,look]of[['auM5',10,'bartel'],['auM6',17,'rosine']])if(!a.some(e=>e.x===x&&e.y===10))P(id,x,10,{look,shadow:!!S.seal&&!!f.auBan,talk:t.talk})}
+    if(l==='leer'&&auN()===4){const t=a.find(e=>e.id==='auDor');if(t)for(const[id,x,look]of[['auM5',9,'bartel'],['auM6',17,'rosine']])if(!a.some(e=>e.x===x&&e.y===10))P(id,x,10,{look,shadow:!!S.seal&&!!f.auBan,talk:t.talk})}
     return a}
   if(l==='abend'){ulAbendLeute(a);return a}
   if(l==='tag'){
@@ -320,7 +320,7 @@ async function ulNachtOfen(){if(S.flags.auZ5)return;const r=await ulNachtWahl(5,
       if(ulHat(1)()){const i=drin('aufl0');if(i>=0)a.splice(i,1)}if(ulHat(3)()){const i=drin('aufl1');if(i>=0)a.splice(i,1)}}
     const sh=!!S.seal;
     if(ulHat(1)()&&!f.auZ1)P('ulzTrine',2,5,{look:'trine',shadow:sh,talk:ulNachtTrine});
-    if(ulHat(2)())P('ulzKuno',5,13,{prop:'ulkisteteller',n:auO()&&!f.auZ2?4:5,talk:ulNachtKuno});
+    if(ulHat(2)())P('ulzKuno',2,14,{prop:'ulkisteteller',n:auO()&&!f.auZ2?4:5,talk:ulNachtKuno});
     if(ulHat(3)()&&!f.auZ3)P('ulzJule',16,5,{look:'waeschfrau',shadow:sh,talk:ulNachtJule});
     if(ulHat(4)()&&!f.auZ4){P('ulzBartel',11,14,{look:'bartel',shadow:sh,talk:ulNachtBartel});P('ulzLeier',10,14,{prop:'ulleier',talk:ulNachtBartel});for(const[i,x,look]of[[1,11,'berte'],[2,12,'pauline']])P('ulzHor'+i,x,15,{look,shadow:sh,talk:ulNachtBartel})}}
   return a}}

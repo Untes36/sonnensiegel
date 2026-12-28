@@ -51,7 +51,7 @@ async function seite(f) {
   return { ctx, page };
 }
 const DE = /[äöüßÄÖÜ]|\b(und|der|das|nicht|ist|mit|ein|eine|ich|du|wir|auf|für|zu|von|aber|noch|schon|wenn|auch|nach|sich|sind|haben|wird|kann|doch|nur|hier|jetzt|mehr|wie|dein|mein|kein)\b/;
-const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Dorte', 'Trine', 'Kuno', 'Jule', 'Wendel', 'Grit', 'Hannes', 'Gernot', 'Till', 'Aurelian', 'Serana', 'Ivette', 'Livia'];
+const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Dorte', 'Bartel', 'Rosine', 'Mattis', 'Klaas', 'Berte', 'Ilse', 'Pauline', 'Gustl', 'Nele', 'Wigand', 'Jorg', 'Trine', 'Kuno', 'Jule', 'Wendel', 'Grit', 'Hannes', 'Gernot', 'Till', 'Aurelian', 'Serana', 'Ivette', 'Livia'];
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 
 
@@ -82,7 +82,7 @@ const KAP = (w, frei, ng) => `(()=>{const f=S.flags;Object.assign(f,{intro:1,wol
 const LAGE = "JSON.stringify({m:S.map,x:S.x,y:S.y,au:S.flags.au,w:S.flags.auW,ziel:goalTgt()&&goalTgt().t,gp:goalPoint(),br:auBruecken(),d:S.flags.auDorte,k:S.flags.auKorn,l:S.flags.auLos,riss:S.riss.filter(r=>r.startsWith('au')),overs:__R.overs})";
 const wahl = a => `__R.vorgabe=${JSON.stringify(a)}.map(([r,i])=>[new RegExp(r),i]);0`;
 // Feste Antworten; k = Nummer der Wahl
-const ANTW = f => [['Dem Ruf|Answer the King', 0], ['Neues Spiel|New Game', f.skip ? 1 : 0], ['Kellerluke|cellar hatch', 0], ['Die Schatten warten|shadows are waiting', f.los || 0], ['Hungerkönigin\\?|Hunger Queen\\?', f.dorte || 0], ['mit dem Korn|of the grain', f.korn || 0], ['Fackel über|torch above', f.korn || 0], ['mitnehmen|take with them', f.korn || 0], ['Fallgitter|portcullis', f.dorte || 0], ['Was tut Kael|What does Kael', 0], ['anlegen|Equip|equip', 0]];
+const ANTW = f => [['Dem Ruf|Answer the King', 0], ['Neues Spiel|New Game', f.skip ? 1 : 0], ['Kellerluke|cellar hatch', 0], ['spät geworden|getting late', 0], ['Die Schatten warten|shadows are waiting', f.los || 0], ['Hungerkönigin\\?|Hunger Queen\\?', f.dorte || 0], ['mit dem Korn|of the grain', f.korn || 0], ['Fackel über|torch above', f.korn || 0], ['mitnehmen|take with them', f.korn || 0], ['Fallgitter|portcullis', f.dorte || 0], ['Was tut Kael|What does Kael', 0], ['anlegen|Equip|equip', 0]];
 
 async function spiel(f) {
   log('Start', f.name);

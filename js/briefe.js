@@ -372,7 +372,7 @@ async function brZeig(id){
 async function brSag(L){for(const[w,t,,wer]of L||[]){const id=wer||(BASE[w]?w:'');if(id&&!has(id))continue;await(w===''?Nar(t):w==='K'?K(t):say(BASE[w]?BASE[w].n:w,t))}}
 async function brLies(id){
   const p=brS(),b=BRF[id],bit=S.seal?1:2,g=p.g[id]||0;await brZeig(id);
-  if(!g&&b.gib){for(const k in b.gib)S.items[k]=(S.items[k]||0)+b.gib[k];sfx('ok');await Nar(gT('Im Umschlag')+': '+Object.entries(b.gib).map(([k,n])=>`${gT(IT[k].n)} ×${n}`).join(', '))}
+  if(!g&&b.gib){for(const k in b.gib)if(k==='gold')S.gold+=b.gib[k];else S.items[k]=(S.items[k]||0)+b.gib[k];sfx('ok');await Nar(gT('Im Umschlag')+': '+Object.entries(b.gib).map(([k,n])=>k==='gold'?`${n} Gold`:`${gT(IT[k].n)} ×${n}`).join(', '))}
   p.g[id]=g|bit;if(!(g&bit))await brSag(S.seal?b.s:b.o);save()}
 
 /* ---------- Der Kasten ---------- */

@@ -8,12 +8,15 @@
      danach  nach dem Kapitel, neue Leute in den Häusern      brand  nach dem Kapitel, abgebrannt */
 
 /* ---------- Karten ---------- */
-// Ŧ Lehmwand, ŧ abgetretene Dielen, đ Steinfliesen
-const UL_RAUM=(c,b)=>['ŦŦŦŦŦŦŦŦŦŦŦŦ',...Array(8).fill('Ŧ'+c.repeat(10)+'Ŧ'),'ŦŦŦŦŦ'+c+'ŦŦŦŦŦŦ'];
+// Ł Lehmwand, ł abgetretene Dielen, Ŋ Steinfliesen
+// Drei Reihen Mauer darüber und zwei darunter, damit die kleine Stube mitten im Bild sitzt (UL_OBEN)
+const UL_OBEN=3,UL_RAUM=c=>[...Array(UL_OBEN+1).fill('Ł'.repeat(12)),...Array(8).fill('Ł'+c.repeat(10)+'Ł'),'ŁŁŁŁŁ'+c+'ŁŁŁŁŁŁ',...Array(2).fill('Ł'.repeat(12))];
 // Haus, Türfeld auf der Gasse, Bodenkachel
-const UL_HAUS={ustrine:['Trines Stube',2,3,'ŧ'],uskuno:['Kunos Haus',9,8,'ŧ'],usjule:['Waschküche',19,8,'đ'],usrosine:['Rosines Backstube',18,3,'đ'],usdorte:['Dortes Stube',25,3,'ŧ']};
-for(const k in UL_HAUS){const[name,x,y,c]=UL_HAUS[k];MAPS[k]={name,bg:'unterstadt',lv:12,rows:UL_RAUM(c),exits:[{x:5,y:9,to:'unterstadt',tx:x,ty:y+1}]};SOLL_LV[k]=12}
-SOLID.add('Ŧ');
+const UL_HAUS={ustrine:['Trines Stube',2,3,'ł'],uskuno:['Kunos Haus',9,8,'ł'],usjule:['Waschküche',19,8,'Ŋ'],usrosine:['Rosines Backstube',18,3,'Ŋ'],usdorte:['Dortes Stube',25,3,'ł']};
+for(const k in UL_HAUS){const[name,x,y,c]=UL_HAUS[k];MAPS[k]={name,bg:'unterstadt',lv:12,rows:UL_RAUM(c),exits:[{x:5,y:9+UL_OBEN,to:'unterstadt',tx:x,ty:y+1}]};SOLL_LV[k]=12}
+SOLID.add('Ł');
+// Beim Suppenabend leuchten auch der Topf, die Kerzen auf den Tischen und die offenen Türen
+Object.assign(US_LICHT,{kochkessel:[76,.95,8,4],tvtisch:[52,.8,16,-2],ultuer:[30,.6,8,14]});
 {
   const R=k=>k.map(lsC),di=R(['#8c6c4a','#967654','#80613f','#a0805c']),df=lsC('#4e3826'),fl=lsC('#6a4e34');
   lsArt('uldielen',1,(x,y)=>{const j=Math.floor(y/6),xx=x+(j%3)*11,i=Math.floor(xx/34);if(y-j*6===5||xx-i*34===33)return df;if(lsRausch(x,y,13,841)>.76)return fl;return lsHell(di[lsRnd(i,j,842)*4|0],.92+lsRausch(x*.25,y*3,4,843)*.15)});
@@ -22,9 +25,9 @@ SOLID.add('Ŧ');
   const pu=R(['#c4b08c','#b8a47e','#ccb996']),lo=lsC('#8c6c4a'),ba=lsC('#543a26'),bh=lsC('#7c5a3a');
   lsArt('ulwand',9,(x,y)=>lsHell(lsC('#3a2a1e'),.9+.2*lsRausch(x,y,8,861)),
     {hoch:13,ruhig:1,wand:(x,y,t,h)=>x%24<2?(x%24===0?bh:ba):t<2?bh:lsRausch(x,t*2,9,862)>.72?lo:lsHell(pu[lsRnd(x>>1,t,863)*3|0],1.02-.26*t/h),lippe:'#94704a'});
-  Object.assign(LS_BODEN,{Ŧ:'ulwand',ŧ:'uldielen',đ:'ulfliesen'});
+  Object.assign(LS_BODEN,{Ł:'ulwand',ł:'uldielen',Ŋ:'ulfliesen'});
 }
-{const alt=paint,F={Ŧ:'#3a2a1e',ŧ:'#8c6c4a',đ:'#8a857e'};paint=function(t,ch,v){if(!F[ch])return alt(t,ch,v);t.fillStyle=F[ch];t.fillRect(0,0,16,16)}}
+{const alt=paint,F={Ł:'#3a2a1e',ł:'#8c6c4a',Ŋ:'#8a857e'};paint=function(t,ch,v){if(!F[ch])return alt(t,ch,v);t.fillStyle=F[ch];t.fillRect(0,0,16,16)}}
 
 /* ---------- Lage ---------- */
 function ulLage(){
@@ -126,7 +129,7 @@ const UL_LEUTE=[
   ['Es ist nicht einmal etwas drin in dem Topf. Darum geht es doch gar nicht.','There isn’t even anything in the pot. That’s hardly the point.'],
   ['Ohne Deckel dauert die Suppe doppelt so lange. Das wird sie schon noch merken.','Without a lid, soup takes twice as long. She’ll find that out soon enough.'],
   ['Ilse schnarcht wie ein Fuhrwerk. Ich weiß es, weil die Wand so dünn ist. Ich würde es vermissen.','Ilse snores like a hay cart. I know because the wall is so thin. I’d miss it.']]},
- {id:'ulgustl',x:17,y:13,look:'gustl',w:2,flott:1,n:['Gustl',''],u:[
+ {id:'ulgustl',x:23,y:19,look:'gustl',w:2,flott:1,n:['Gustl',''],u:[
   ['Ich habe nichts getan. Und wenn, dann war es Kuno.','I didn’t do anything. And if I did, it was Kuno.'],
   ['Seid Ihr stark? Kuno sagt, Ritter sind nur schwer.','Are you strong? Kuno says knights are only heavy.'],
   ['Ich will auch einmal so eine Rüstung. Zum Verkaufen.','I want armor like that someday. To sell.'],
@@ -185,14 +188,14 @@ async function ulTuer(h,x){
     if(x===23&&(l==='tag'||l==='abend'))return Nar('Eine kleine Stube mit elf Strohsäcken. Jeder ist ordentlich gemacht. Keiner sagt, für wen.');
     return Nar(l==='abend'?'Die Tür steht offen. Im Flur hängt eine Jacke, dreimal geflickt.':l==='danach'?'An der Tür klebt ein Zettel mit dem Siegel des Königs: „Zu vergeben.“':l==='brand'?'Der Türrahmen steht noch. Dahinter ist Himmel.':ulZu('x'))}
   const z=ulZu(h);if(z)return Nar(z);
-  await go(h,5,8)}
+  await go(h,5,8+UL_OBEN)}
 {const alt=ents;ents=function(){const a=alt();if(!auFrei())return a;
-  if(S.map!=='unterstadt')return UL_HAUS[S.map]?ulInnen(a):a;
+  if(S.map!=='unterstadt'){if(UL_HAUS[S.map])for(const e of ulInnen([]))a.push({...e,y:e.y+UL_OBEN});return a}
   const l=ulLage(),nar=(id,x,y,prop,t,o={})=>a.push({id,x,y,prop,talk:()=>Nar(t),...o});
   for(const[x,y,h]of UL_TUEREN)a.push({id:'ultuer_'+(h||x+'_'+y),x,y,prop:'ultuer',offen:l==='abend'||l==='nacht'&&h==='usrosine'&&S.flags.auG5===9,talk:()=>ulTuer(h,x)});
   if(l==='vorher'||l==='tag'||l==='abend'){
     nar('ulkreide',24,10,'ulkreide',l==='vorher'?'Himmel und Hölle, mit Kreide auf das Pflaster gemalt. Der Stein liegt noch auf der Sieben.':'Himmel und Hölle, mit Kreide gemalt. Jemand zieht die Striche nach, damit der Regen sie nicht mitnimmt.',{flach:1});
-    nar('ulholz',23,13,'holz','Brennholz, mit einer Schnur gebündelt. An der Schnur hängt ein Zettel: „Für alle. Jeder nur eins.“');
+    nar('ulholz',25,16,'holz','Brennholz, mit einer Schnur gebündelt. An der Schnur hängt ein Zettel: „Für alle. Jeder nur eins.“');
     if(l!=='abend')nar('ulbankg',12,6,'bank','Klaas’ Bank. In die Lehne ist ein Fisch geschnitzt. Er ist sehr groß.')}
   if(l==='danach'){
     nar('ultopf',6,10,'ulkorb','Ein Topf ohne Deckel, zum Wegwerfen an den Kanal gestellt. Der Deckel liegt ganz woanders.',{leer:1});

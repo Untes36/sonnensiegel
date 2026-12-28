@@ -734,7 +734,7 @@ const auDorteWeg=()=>auAktiv()&&auN()>=2||!!S.flags.auEnde;
       const t=(id,x,y,look,talk)=>a.push({id,x,y,look,talk});
       if(!(n===3&&f.auKe))t('audorte',16,9,'haendlerin',auDorteTalk),t('aukuno',10,9,'taglohn',()=>auGib('auB2','auKuno','auKuno2'));
       t('autrine',4,4,'trine',()=>auGib('auB1','auTrine','auTrine2'));t('aujule',20,9,'waeschfrau',()=>auGib('auB3','auJule','auJule2'));
-      t('auwendel',8,17,'wendel',auWendelTalk);t('augrit',6,17,'grit',auWendelTalk);
+      t('auwendel',8,17,'wendel',auWendelTalk);t('augrit',5,17,'grit',auWendelTalk);
       a.push({id:'auschuhe',x:24,y:9,prop:'schuhe',talk:async()=>{const v=f.auSchuh;f.auSchuh=1;await sz(v?'auSchuhe2':'auSchuhe')}},{id:'auwasch',x:17,y:5,prop:'waesche',b:3,talk:()=>Nar('Hemden der Palastwache. Jedes ist sauberer als die Wache selbst.')},{id:'aukar',x:7,y:5,prop:'karren',b:2,talk:()=>Nar('Ein leerer Handkarren. In den Ritzen stecken drei Körner. Jemand hat sie gezählt.')});
     }
     if(auNacht()){
@@ -745,11 +745,11 @@ const auDorteWeg=()=>auAktiv()&&auN()>=2||!!S.flags.auEnde;
         else a.push({id:k,x,y,look:'koenigsritter',talk:t},{id:k+'w',x,y:11,look:'ritter',talk:t})});
       for(const[x,y]of[[7,9],[22,9],[11,4],[18,19],[9,14]])a.push({id:'aufeu'+x,x,y,fire:1,talk:()=>Nar(auO()?'Ein brennendes Fass. Darin liegt ein halber Stuhl.':'Ein Wachfeuer. Die Ritter haben Türen verheizt.')});
       if(auO())a.push({id:'auloch',x:1,y:17,prop:'mauerloch',talk:auMauerloch});
-      if(!auO())for(const[i,x,y,look]of[[0,5,9,'trine'],[1,19,4,'waeschfrau'],[2,6,17,'grit'],[3,8,17,'wendel']])a.push({id:'aufl'+i,x,y,look,shadow:!!S.seal,talk:()=>Nar(auK()?'Der Schatten weicht nicht zurück. Er wartet, was Kael tut.':'Der Schatten drückt sich an die Wand und zittert.')});
+      if(!auO())for(const[i,x,y,look]of[[0,5,9,'trine'],[1,19,4,'waeschfrau'],[2,5,17,'grit'],[3,8,17,'wendel']])a.push({id:'aufl'+i,x,y,look,shadow:!!S.seal,talk:()=>Nar(auK()?'Der Schatten weicht nicht zurück. Er wartet, was Kael tut.':'Der Schatten drückt sich an die Wand und zittert.')});
     }
     if(f.auEnde){
       if(f.auKorn===3){for(const[x,y]of[[18,19],[23,19],[16,19],[5,9],[20,9],[8,17],[16,5]])a.push({id:'auas'+x+y,x,y,prop:'asche',talk:()=>Nar('Asche. Sie riecht noch immer nach Brot.')})}
-      a.push({id:'auneu',x:8,y:9,look:'siedlerin',talk:()=>sz(f.auKorn===3?'auNeueD':'auNeue')},{id:'auwache',x:18,y:19,look:'wache',talk:()=>sz('auPosten'+(f.auKorn||1))});
+      a.push({id:'auneu',x:8,y:9,look:'siedlerin',talk:()=>sz(f.auKorn===3?'auNeueD':'auNeue')},{id:'auwache',x:19,y:19,look:'wache',talk:()=>sz('auPosten'+(f.auKorn||1))});
       if(auO())a.push({id:'auplatte',x:13,y:10,prop:'laternefuss',talk:()=>sz('auPlatte')});
     }
   }

@@ -49,7 +49,7 @@ const HILFE = `window.__os=(m,n)=>{const M=MAPS[m],w=M.rows[0].length,h=M.rows.l
     osMerk.map=null;let E;try{E=ents()}catch(e){aus.add('ents: '+String(e.stack).slice(0,200));continue}
     const O=E.filter(e=>String(e.id).startsWith('os_')),B=E.filter(e=>!String(e.id).startsWith('os_'));for(const e of O)da.add(e.prop+e.x+','+e.y);summe+=O.length;
     const weich=e=>e.foe||e.gate||e.item||e.chest,karte=(L)=>{const s=new Set();for(const e of L)if(!weich(e))s.add(e.x+','+e.y);return s};
-    const flut=L=>{const zu=karte(L),s=new Set(),q=[];const a=M.exits[0];q.push([a.x,a.y]);s.add(a.x+','+a.y);while(q.length){const[x,y]=q.pop();for(const[c,d]of V){const X=x+c,Y=y+d,k=X+','+Y;if(X<0||Y<0||X>=w||Y>=h||s.has(k)||zu.has(k)||SOLID.has(tileAt(M,X,Y)))continue;s.add(k);q.push([X,Y])}}return s};
+    const flut=L=>{const zu=karte(L),s=new Set(),q=[];const a=M.exits[0]||{x:2,y:8};q.push([a.x,a.y]);s.add(a.x+','+a.y);while(q.length){const[x,y]=q.pop();for(const[c,d]of V){const X=x+c,Y=y+d,k=X+','+Y;if(X<0||Y<0||X>=w||Y>=h||s.has(k)||zu.has(k)||SOLID.has(tileAt(M,X,Y)))continue;s.add(k);q.push([X,Y])}}return s};
     const ohne=flut(B),mit=flut([...B,...O]),os=karte(O);for(const k of ohne)if(!mit.has(k)&&!os.has(k))aus.add(m+': Feld '+k+' abgeschnitten');
     for(const e of B){const g=s=>V.some(([a,b])=>s.has((e.x+a)+','+(e.y+b)));if((e.talk||e.chest||e.item||e.foe)&&g(ohne)&&!g(mit))aus.add(m+': '+e.id+' nicht mehr erreichbar')}
     for(const q in MAPS)for(const e of MAPS[q].exits||[])if(e.to===m&&os.has(e.tx+','+e.ty))aus.add(m+': Ding auf dem Ankunftsplatz '+e.tx+','+e.ty)}
@@ -62,7 +62,7 @@ for (const x of await ev("Object.values(OS_DINGE).flat().flatMap(([p,x,y,o={}])=
 // Zeitbedarf je Bild, mit und ohne Schmuck
 await ev(ALLE + STUFEN[3] + ";S.clk=9;0");
 for (const m of karten) {
-  await ev(`stack.length=0;UI.innerHTML='';mode='walk';S.map='${m}';if('${m}'!=='kessel')besiedeln('${m}');{const e=MAPS['${m}'].exits[0];placePlayer(e.x,Math.min(e.y,MAPS['${m}'].rows.length-1))};0`); await sleep(260);
+  await ev(`stack.length=0;UI.innerHTML='';mode='walk';S.map='${m}';if('${m}'!=='kessel')besiedeln('${m}');{const e=MAPS['${m}'].exits[0]||{x:2,y:8};placePlayer(e.x,Math.min(e.y,MAPS['${m}'].rows.length-1))};0`); await sleep(260);
   const t = await ev("(()=>{const a=[];for(const an of[1,0]){const z=ortsZier,l=ortsLeben,d=ortsDunkel,o=osErlaubt;if(!an){ortsZier=()=>[];ortsLeben=ortsDunkel=()=>{};osErlaubt=()=>[]}drawWalk();const t=performance.now();for(let i=0;i<25;i++){now+=16;drawWalk()}a.push((performance.now()-t)/25);ortsZier=z;ortsLeben=l;ortsDunkel=d;osErlaubt=o}return a})()");
   console.log(`${m}: ${t[0].toFixed(1)} ms je Bild, ohne Schmuck ${t[1].toFixed(1)} ms`);
   if (t[0] > t[1] * 2 + 6) abw.push(`${m} ist langsam: ${t[0].toFixed(1)} statt ${t[1].toFixed(1)} ms`);
