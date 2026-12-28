@@ -61,6 +61,7 @@ const F = [
   { k: 'wodrun', map: 'klamm', ch: 4, lv: 17, g: R, r: 1 }, { k: 'wysmera', map: 'wald', ch: 3, lv: 25, g: C3 },
   // Geheime Bosse (js/geheimboss.js): freiwillig, sollen deutlich schwerer sein als alle anderen Kämpfe derselben Stufe
   ...[['gbglocke', 'bucht'], ['gbstern', 'pass'], ['gbspiegel', 'moor']].flatMap(([k, map]) => [{ k, map, ch: 3, lv: 14, g: C3 }, { k: k + '-weg', map, ch: 4, lv: 20, g: R, r: 1, en: [k] }]),
+  { k: 'ehwalram', map: 'moor', ch: 2, lv: 9, g: A }, { k: 'ehwalram-cassian', map: 'moor', ch: 2, lv: 9, g: C3C, en: ['ehwalram'] }, { k: 'ehwalram-spaeter', map: 'moor', ch: 3, lv: 13, g: C3, en: ['ehwalram'] }, { k: 'ehwalram-weg', map: 'moor', ch: 4, lv: 20, g: R, r: 1, en: ['ehwalram'] },
   // Rhovan am Hain; rw…: die Jäger seines Rudels, sie sollen schwerer sein als der stärkste Überfall der Schattenreiter (reiter-drei)
   { k: 'wrhovan', map: 'wald', ch: 3, lv: 13, g: C3 }, { k: 'rwblut', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'rwbleich', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'rwkette', map: 'feld', ch: 3, lv: 13, g: C3 },
   { k: 'reiter-drei', map: 'feld', ch: 3, lv: 13, g: C3, en: ['schattenreiter', 'schattenreiter', 'schattenreiter'] },
