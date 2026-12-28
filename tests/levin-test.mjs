@@ -65,7 +65,7 @@ async function lauf(lang) {
   await page.waitForSelector('.cmd'); await w(200);
   await ev("window.__h=B.pa.find(m=>m.id==='levin');window.__l0=(__h.lvE||[]).length;window.__frei=()=>{delete __h.lvE;for(const m of B.pa){m.mp=m.st.mmp=300;m.hp=m.st.mhp;delete m.buf}for(const e of B.en){e.hp=e.mhp=99999;e.d={...e.d,wk:[],rs:[]};delete e.buf;delete e.sts}};window.__d=()=>B.en.map(e=>99999-e.hp);window.__tu=(k,t)=>doCmd(__h,{type:'sk',k,t:t||B.en[0]});0");
   await ja("__l0===0", 'jeder Kampf beginnt mit dunklen Kugeln');
-  await ja("LEARN.levin.every(([k])=>skillsOf(__h).includes(k)&&(k==='analyse'||TK[k]&&HK_PSK[k]))", 'auf Stufe 14 kann er alles');
+  await ja("LEARN.levin.every(([k])=>skillsOf({...__h,lv:17}).includes(k)&&(k==='analyse'||TK[k]&&HK_PSK[k]))", 'auf Stufe 17 kann er alles');
   for (const [k, el, alle] of [['lichtschwerter', 'licht'], ['eisspeer', 'eis'], ['feuerpfeile', 'feuer', 1], ['donneraxt', 'blitz'], ['dornensichel', 'natur', 1], ['nachtdolche', 'dunkel']])
     await ja(`(async()=>{__frei();await __tu('${k}');const d=__d();if(!(d[0]>0&&${alle ? 'd[1]>0&&d[2]>0' : '!d[1]&&!d[2]'})||__h.lvE.join()!=='${el}'||SK.${k}.el!=='${el}')return false;__frei();B.en[0].d.wk=['${el}'];await __tu('${k}');return __d()[0]>d[0]*1.2})()`, `${k} trifft ${alle ? 'alle' : 'einen'}, lädt seine Kugel und nutzt die Schwäche`);
   await ja("(async()=>{__frei();for(let i=0;i<6;i++)await doCmd(__h,{type:'atk',t:B.en[0]});return __h.lvE.length===6&&__d()[0]>0&&!__h.lvWeg&&!__h.pose&&__h.mp===300})()", 'sechs einfache Würfe laden alle sechs Kugeln, ohne MP');

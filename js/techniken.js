@@ -34,7 +34,7 @@ fxRunes=tkStill(fxRunes);fxSheen=tkStill(fxSheen);fxEmbers=tkStill(fxEmbers);fxA
 {const alt=doCmd;doCmd=async function(u,c){
   const T=c&&c.type==='sk'&&(mitSense(u)&&SE_TK[c.k]||TK[c.k]);if(!T||tkAn()||u.mp<SK[c.k].mp)return alt(u,c);
   if(SK[c.k].t==='en')c={...c,t:retarget(c.t)};
-  const z=TK_AN={b:B,T,u,t:c.t,ts:aliveEn(),n:0};
+  const z=TK_AN={b:B,T,u,k:c.k,t:c.t,ts:aliveEn(),n:0};
   try{tkRuf('start',z);return await alt(u,c)}finally{if(TK_AN===z)TK_AN=null;if(B&&B===z.b)B.dimT=0}}}
 {const alt=castP;castP=async function(u,col){const z=tkAn();if(!z||z.u!==u)return alt(u,col);
   tkZauberkreis(u,z.T.col||col,z.T.z||7);await alt(u,col);const ms=tkRuf('vor',z);if(ms>0)await sleep(ms)}}
