@@ -209,6 +209,10 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node zurufe-test.mjs` (etwa eine Minute) prüft die Zurufe der Gefährten (js/zurufe.js): jeden Anlass einmal, dass die Zweifel mit den Kapiteln lauter werden, Kaels Antworten, fliehende Gegner, den Schalter in den Einstellungen, die Übersetzung und drei ganze Kämpfe im Auto-Modus.
 
+## Kapitel 6: Die Namen von Weidenau
+
+`node weidenau-test.mjs` (etwa zehn Minuten; `--nur=karte,bilder` eine Minute) spielt Kapitel 6 (js/weidenau.js) vom Höhlenausgang bis zum Zug der Schatten durch: alle drei Ausgänge mit Tobi und ihre Folgen in der Kathedrale, Deutsch und Englisch, Kael allein, ein alter Spielstand auf dem Weg nach Aurenhall und das Überspringen im Neuen Spiel+. `karte` prüft, dass man auf dem Lindenanger überall hinkommt, `bilder` nimmt die Angriffe beider Bosse auf. Mit `--laut` steht der Fortschritt da.
+
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.

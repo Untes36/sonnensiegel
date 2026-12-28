@@ -3,7 +3,7 @@
 /* Nummer und Name kommen immer aus chapName() (aufstand.js), nie aus S.chap: S.chap 4 ist in der Geschichte Kapitel 5.
    S.kapNeu=1 setzt die Szene, in der ein Kapitel beginnt (js/story.js). Die Titelkarte kommt dann, sobald Kael wieder frei laufen kann.
    Alten Spielständen fehlt das Feld, sie bekommen erst beim nächsten Kapitel eine Karte. */
-const KAP_N=5;
+const KAP_N=10;
 // Wo steht die Geschichte gerade? In Rückblenden (S.rb) gibt es keine Antwort.
 function kapStand(){
   if(!S||S.rb)return null;
@@ -12,7 +12,7 @@ function kapStand(){
   return{nr,kopf:gT(`Kapitel ${nr} von ${KAP_N}`),kurz:gT(`Kapitel ${nr}`),name:gT(t).split(' · ').slice(1).join(' · ')};
 }
 const kapZeile=()=>{const k=kapStand();return k?`${k.kurz||k.kopf} · ${k.name}`:''};
-// Fünf kleine Sonnen: golden = geschafft, leuchtend = hier bist du, leer = kommt noch
+// Zehn kleine Sonnen: golden = geschafft, leuchtend = hier bist du, leer = kommt noch
 const kapSonnen=nr=>`<span class="kps" aria-hidden="true">${Array.from({length:KAP_N},(_,i)=>`<i class="${i+1<nr?'alt':i+1===nr?'jetzt':''}"></i>`).join('')}</span>`;
 function kapBox(){
   const k=kapStand();if(!k)return null;

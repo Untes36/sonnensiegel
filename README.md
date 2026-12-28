@@ -1,6 +1,6 @@
 # Sunseal
 
-Ein rundenbasiertes Pixel-Rollenspiel in fünf Kapiteln mit sechs Enden.
+Ein rundenbasiertes Pixel-Rollenspiel in sechs Kapiteln mit sechs Enden.
 
 Du bist Kael oder Kaela, Ritter des Sonnenordens. Mit Lyra, Brann und weiteren Gefährten ziehst du gegen die Schattenwesen, von Weidenau über den Nebelwald und die Dornenklamm bis zum Sternenturm. Doch was das Sonnensiegel dir zeigt, ist nicht die ganze Wahrheit. Wie die Geschichte endet, hängt davon ab, was du über dich selbst herausfindest.
 
@@ -45,6 +45,8 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/taverne.js` | die Taverne „Zum müden Ritter“ in Aurenhall: Gäste, Essen, Gerüchte, Würfelspiel, Gruppentisch |
 | `js/klosterleben.js` | Mönche, Flüchtlinge, Kinder und Tiere im Kloster Morgenstein |
 | `js/silbergilde.js` | Die Silbergilde: Werwolfjäger mit Silberschwertern, jagen Kael am Tag und in der Nacht, solange er Wolfsblut trägt; Gildenmeisterin Reinhild |
+| `js/weidenaubild.js` | Lindenanger bei Weidenau: Karte, Requisiten, Kampfhintergrund, Musik, Tobi mit Speer, Bild der Ungenannten |
+| `js/weidenau.js` | Kapitel 6 „Die Namen von Weidenau“: Namenssuche, Gräber, Bann, Ritter Tobi, Folgen in der Kathedrale |
 | `js/altebekannte.js` | Alte Bekannte: Wen Kael verschont oder verraten hat, der kommt später als Helfer oder als Rächer zurück |
 | `js/weissdorngilde.js` | Die Weißdorngilde: Vampirjäger, drei Viertel so stark wie die Silbergilde, jagen Kael am Tag und in der Nacht, solange er Vampirblut trägt; Gildenmeister Korbinian |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |

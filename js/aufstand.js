@@ -37,7 +37,10 @@ Object.assign(RISS_K,{aubrot:'Ein Laib für ein ganzes Haus. Und sie haben sich 
  auduett:'Zwei Köpfe. Und der eine hat sich vor den anderen gestellt.',auschuerze:'Sie wusste meinen Namen. Und wo die Äpfel liegen.',
  aufalle:'Er hat mir sein Wort gegeben. Und ich habe es weitergegeben, an jeden Einzelnen.',auasche:'Es roch nach Brot. Die ganze Nacht hat es nach Brot gerochen.'});
 // Kapitelname, auch für die Vorschau der Spielstände
-const chapName=st=>{const f=st.flags||{};return st.chap===3&&(f.au||f.auEnde)?'Kapitel 4 · Das Brot von Aurenhall':CHAP[st.chap]||''};
+const chapName=st=>{const f=st.flags||{};
+  // Auf dem Weg nach Aurenhall: Kapitel 6 (weidenau.js), vor den Toren Kapitel 10. Kapitel 7 bis 9 folgen noch.
+  if(f.route&&st.chap===4){if(f.k6&&!f.k6End)return'Kapitel 6 · Die Namen von Weidenau';if(f.aurelBoss||f.vorNacht&&f.livGrab&&f.turmTop)return'Kapitel 10 · Aurenhall';if(f.k6)return'Kapitel 6 · Die Namen von Weidenau'}
+  return st.chap===3&&(f.au||f.auEnde)?'Kapitel 4 · Das Brot von Aurenhall':CHAP[st.chap]||''};
 {const alt=sollLv;sollLv=function(){const n=alt();return n&&S&&S.flags.auEnde&&(S.flags.route||S.map==='klamm'||S.map==='hoehle'||S.map==='dom')?n+1:n}}
 Object.assign(BOSS_LV,{rattenkoenig:12,schattenpaar:13,hungerkoenigin:14,torhauptmann:14});
 
@@ -472,7 +475,7 @@ Object.assign(PORT,{'Bote des Königs':'koenigsritter'});
 
 /* ---------- Beginn ---------- */
 async function auTitel(){
-  await kapKarte(gT('Kapitel 4 von 5'),gT('Das Brot von Aurenhall'),4);
+  await kapKarte(gT(`Kapitel 4 von ${KAP_N}`),gT('Das Brot von Aurenhall'),4);
 }
 async function auBeginn(w,n){
   const f=S.flags,vor=riss();delete f.auWarte;

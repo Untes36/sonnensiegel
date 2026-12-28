@@ -46,7 +46,7 @@ function lgSync(){
   for(const t of LG_SCHATTEN)if(f[t.f]&&(S.memo||[]).includes(t.m))L.tro[t.id]=1;
   for(const t of LG_BEUTE)if(S.kills&&S.kills[t.id]||t.f&&f[t.f])L.tro[t.id]=1;
 }
-const lgTro=l=>l.filter(t=>lgS().tro[t.id]);
+const lgTro=l=>l.filter(t=>lgS().tro[t.id]&&!(t.id==='hirte'&&S.flags.k6J));// Jorins Stab steht ab Kapitel 6 auf seinem Grab
 
 /* ---------- Trophäen der „Schatten“: a = was Kael mit Siegel sieht, b = was es wirklich ist ---------- */
 const LG_K='#1a1020';
