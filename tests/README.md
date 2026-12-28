@@ -232,3 +232,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 `node schueler-test.mjs` (etwa eineinhalb Minuten, mit `--nur=mild,hart` in Teilen startbar) prüft Kaels Schüler (js/schueler.js): alle vier Treffen auf der Karte in den Richtungen mild, hart und gemischt, den Kampf ohne Gegenwehr, alle vier Ausgänge, Mettes Heft, die Tafel in jedem Ende, Vorbeigehen ohne Reden, Speichern und Laden und alle Texte, auf Deutsch und Englisch, mit Kael und Kaela. `--bilder=ordner` speichert Bilder.
 
 `node hexenzirkel-test.mjs` (etwa 40 Sekunden je Fall; `--nur=brennt-de,altstand`, `--bilder`) prüft das Pfandhaus im Irrmoor (js/pfandhaus.js, hexengegner.js, hexenboss.js, hexenstory.js): alle Pfänder, die drei Aufgaben, den Gläubiger, das Schuldbuch, den Abspann und einen alten Spielstand.
+
+## Das Lied über Kael
+
+`node heldenlied-test.mjs` (etwa dreieinhalb Minuten; `--nur=de,en,handy,bilder,klang`) prüft js/heldenlied.js: Lienhards Zuruf, das Menü, die Heldenfassung mit wechselnden Strophen, Abkürzen und Abbrechen, die durchschimmernde Zeile, die wahre Fassung mit Wahl und neuem Kehrreim, alte Spielstände, Versmaß, alle Wandteppiche und die Lautstärke. `--wav=ordner` speichert Hörproben.

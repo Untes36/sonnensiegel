@@ -568,3 +568,13 @@ body.handy #leiste.karten{grid-template-columns:repeat(4,1fr);grid-auto-rows:aut
 }
 @media(orientation:portrait) and (max-height:740px){#leiste.karten .krt{height:88px;font-size:13px}#leiste.karten .kn{height:2.2em}body.handy #leiste.karten{gap:4px}}
 @media(prefers-reduced-motion:reduce){.kker i.an::before,.kfeld .krt{animation:none!important}}
+/* Das Lied über Kael (js/heldenlied.js) */
+.box.hlv{inset:0;padding:0;border:0;border-radius:0;background:#1a1020;box-shadow:none;cursor:pointer;overflow:hidden}
+.hlv canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hlv .hlk{position:absolute;left:1.6%;top:2%;max-width:26%;color:#ffe7a6;font-size:.95em;line-height:1.15}
+.hlv .hlt{position:absolute;left:0;right:0;bottom:0;height:34%;display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(#0000,#140a06e8 14%,#140a06f5);font-size:1.12em;line-height:1.36}
+.hlv .hlt.ohne{background:linear-gradient(#0000,#090a1ce8 14%,#090a1cf5)}
+.hlv .hlt p{margin:0;opacity:.5;transition:opacity .2s,color .2s}.hlv .hlt p.war{opacity:.8}.hlv .hlt p.an{opacity:1;color:#ffe07a}.hlv .ohne p.an{color:#cfdcff}
+.hlv .hlt.kehr{font-style:italic}.hlv .hlt p.irr{color:#ff9a9a;letter-spacing:.06em;transition:none}
+.hlv i{position:absolute;right:1.4%;bottom:1.2%;font-size:.68em;opacity:.7;font-style:normal}
+.hlv .hlr{position:absolute;left:50%;bottom:36%;transform:translateX(-50%);max-width:86%;padding:.2em .8em;border-radius:1em;background:#fffaf0;color:#1a1020;text-shadow:none;opacity:0;transition:opacity .15s}.hlv .hlr.an{opacity:1}.hlv .hlr b{color:#8a2436;margin-right:.3em}

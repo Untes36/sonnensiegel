@@ -253,7 +253,10 @@ async function tvJonte(){
 /* ---------- Spielmann ---------- */
 async function tvLied(){
   const r=await ask('Ein Lied gefällig? Ich kann drei. Eins davon gut.',['Das Lied vom Sonnenkönig','Der müde Ritter','Das alte Lied aus den Grenzlanden','Heute nicht'],'Spielmann Lienhard');
-  if(r<0||r>2)return;const alt=BGM;BGM=['koenig','taverne','wiegenlied'][r];
+  if(r>=0&&r<3)await tvLiedSpielen(r);
+}
+async function tvLiedSpielen(r){
+  const alt=BGM;BGM=['koenig','taverne','wiegenlied'][r];
   try{await tvSpiel(r===0?TV.liedKoenig:r===1?TV.liedTanz:S.seal?TV.liedWiege:TV.liedWiege4)}finally{BGM=alt}
 }
 
