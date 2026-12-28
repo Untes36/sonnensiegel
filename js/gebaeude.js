@@ -12,7 +12,7 @@ const GB_STIL={
  kloster:{dach:['schiefer'],wand:['#cfd0d4','#9c9eaa','#e8eaf0'],balken:'#5a5668',stein:1},moor:{dach:['moos'],wand:['#8a765a','#5e4e3a','#a08c6c'],balken:'#3a2c20',bretter:1},
  garten:{dach:['moos'],wand:['#d0c09a','#a08e68','#e4d8b8'],balken:'#5a4028'},klamm:{dach:['braun'],wand:['#a89474','#786850','#c0ae8c'],balken:'#4a3626',bretter:1},rueck:{dach:['rot'],wand:['#e2d3b0','#b8a57e','#f2e8cc'],balken:'#6e4a2c'}};
 // Brennt dort Licht? Ausgestorbene Orte bleiben dunkel und kalt.
-const gbBewohnt=k=>k==='dorf'?!S.flags.hirte||besiedelt('dorf'):k!=='klamm'||besiedelt('klamm');
+const gbBewohnt=k=>k!=='morgenhang'&&(k==='dorf'?!S.flags.hirte||besiedelt('dorf'):k!=='klamm'||besiedelt('klamm'));
 
 /* ---------- Gebäude auf der Karte finden ---------- */
 const gbSpeicher=new Map();

@@ -158,7 +158,7 @@ function absTafeln(art){
   if(art==='urteil'||art==='wandel')T.push(aurelTafel(art));
   // Livia
   if(art==='licht')T.push({n:'Die Mondlose',ton:'winter',bg:['huegel'],p:[['huegelgrab',130]],t:'Im Winter erschlug Kael die Herrin der echten Schatten. Sie summte ein Lied, bis zuletzt. Über Grab sieben fällt seitdem Schnee, den keiner wegfegt.'});
-  else if(f.livia===1)T.push({n:'Livia',ton:'nacht',bg:['huegel'],p:[['huegelgrab',130],['blumen',110],['mond',260]],f:[['livia',190,'idle',1,2,{geist:1}]],t:'Auf Grab sieben steht jetzt ein Name: Livia. Jeden Morgen liegen dort frische Mondblumen. Kael sagt, {er|sie} bringe sie nicht. Wer dann?'});
+  else if(f.livia===1)T.push({n:'Livia',ton:'nacht',bg:['huegel'],p:[['huegelgrab',130],['blumen',110],['mond',260]],f:[['livia',190,'idle',1,2,{geist:1}]],t:'Auf Grab sieben steht jetzt nur noch ein Name: Livia. Jeden Morgen liegen dort frische Mondblumen. Kael sagt, {er|sie} bringe sie nicht. Wer dann?'});
   else if(f.livia===2)T.push({n:'Die Mondlose',ton:'nacht',bg:['huegel'],p:[['huegelgrab',130],['mond',260,{schwarz:1}]],t:'Die echten Schatten kamen nie wieder. Aber in klaren Nächten summt der Wind über den Hügelgräbern ein Lied, und Kael kann nicht schlafen.'});
   else if(art==='wahrheit'&&(f.wiegenlied||f.livGrab))T.push({n:'Die Mondlose',ton:'nacht',bg:['berge','wald'],p:[['schatten',40],['mond',260,{schwarz:1}]],t:'Sie kam nie in die Berge. Aber manchmal steht nachts eine Frau aus Schatten am Waldrand und hört zu, wenn Kael summt.'});
   // Kael zum Schluss
@@ -235,7 +235,7 @@ Object.assign(I18N_D,{
  "Was aus Magnus wurde, weiß niemand. Kael hat nie gefragt.":"Nobody knows what became of Magnus. Kael never asked.",
  "Feldherr Magnus führte den nächsten Feldzug an. Er nennt Kael seinen Stolz. Er hat nie wieder von Livia gesprochen.":"Marshal Magnus led the next campaign. He calls Kael his pride. He never spoke of Livia again.",
  "Im Winter erschlug Kael die Herrin der echten Schatten. Sie summte ein Lied, bis zuletzt. Über Grab sieben fällt seitdem Schnee, den keiner wegfegt.":"In winter Kael slew the mistress of the real shadows. She hummed a song to the very end. Since then, snow falls on grave seven and nobody sweeps it away.",
- "Auf Grab sieben steht jetzt ein Name: Livia. Jeden Morgen liegen dort frische Mondblumen. Kael sagt, {er|sie} bringe sie nicht. Wer dann?":"Grave seven now bears a name: Livia. Every morning fresh moonflowers lie there. Kael says it isn't {him|her} who brings them. Then who?",
+ "Auf Grab sieben steht jetzt nur noch ein Name: Livia. Jeden Morgen liegen dort frische Mondblumen. Kael sagt, {er|sie} bringe sie nicht. Wer dann?":"Grave seven now bears nothing but a name: Livia. Every morning fresh moonflowers lie there. Kael says it isn't {him|her} who brings them. Then who?",
  "Die echten Schatten kamen nie wieder. Aber in klaren Nächten summt der Wind über den Hügelgräbern ein Lied, und Kael kann nicht schlafen.":"The real shadows never returned. But on clear nights the wind hums a song over the barrows, and Kael cannot sleep.",
  "Sie kam nie in die Berge. Aber manchmal steht nachts eine Frau aus Schatten am Waldrand und hört zu, wenn Kael summt.":"She never came to the mountains. But some nights a woman made of shadow stands at the edge of the forest and listens when Kael hums.",
  "Man nennt {ihn|sie} Kael {den Reinen|die Reine}. {Er|Sie} schläft jede Nacht tief und fest. Das Siegel sorgt dafür.":"They call {him|her} Kael the Pure. {He|She} sleeps soundly every night. The seal sees to that.",

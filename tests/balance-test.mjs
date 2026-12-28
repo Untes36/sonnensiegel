@@ -53,7 +53,7 @@ const F = [
   { k: 'barrikade', map: 'unterstadt', ch: 3, lv: 13, g: C3, en: ['hungerschatten', 'fackelgeist', 'hungerschatten'] },
   { k: 'lyra', map: 'hoehle', ch: 4, lv: 15, g: C3 }, { k: 'benedikt', map: 'hoehle', ch: 4, lv: 15, g: C3, en: ['benedikt', 'inquis'] }, { k: 'benedikt-ohne-heilerin', map: 'hoehle', ch: 4, lv: 15, g: C3C, en: ['benedikt', 'inquis'] },
   { k: 'ignacius', map: 'hoehle', ch: 4, lv: 15, g: C3 }, { k: 'ignacius-ohne-heilerin', map: 'hoehle', ch: 4, lv: 15, g: C3C, en: ['ignacius'] },
-  { k: 'ungenannt', map: 'lindenanger', ch: 4, lv: 17, g: R, r: 1 }, { k: 'rittertobi', map: 'lindenanger', ch: 4, lv: 17, g: R, r: 1 },
+  { k: 'ungenannt', map: 'lindenanger', ch: 4, lv: 17, g: R, r: 1 }, { k: 'rittertobi', map: 'lindenanger', ch: 4, lv: 17, g: R, r: 1 }, { k: 'wiegenkind', map: 'morgenhang', ch: 4, lv: 18, g: R, r: 1 },
   { k: 'wulfhart', map: 'feld', ch: 4, lv: 17, g: R, r: 1 }, { k: 'aurelian', map: 'dom', ch: 4, lv: 19, g: R, r: 1 },
   { k: 'magnus', map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['magnus', 'wolfsritter', 'kriegswolf'] }, { k: 'mondlose', map: 'dom', ch: 4, lv: 20, g: R, r: 1 },
   { k: 'sternkoloss', map: 'turm', tf: 5, ch: 4, lv: 16, g: R, r: 1 }, { k: 'sturmkoenigin', map: 'turm', tf: 10, ch: 4, lv: 22, g: R, r: 1 }, { k: 'urdrache', map: 'klamm', ch: 4, lv: 25, g: R, r: 1 },

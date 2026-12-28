@@ -141,7 +141,9 @@ async function livGrab(){
   f.livGrab=1;
   await Nar('Grab sieben. Die Inschrift ist neu, kaum zwanzig Jahre alt: „Livia. Möge das Licht sie nie wiederfinden.“');
   await Nar('Die Erde ist aufgerissen. Von innen. Der Sarg ist leer, und auf dem Holz liegt Raureif.');
-  await K('Leer. Sie liegt nicht hier. Sie hat nie hier gelegen.');
+  await Nar('In einer Ecke liegt ein Wiegentuch, steif gefroren. Ein Name ist hineingestickt: Kael.');
+  await K('Mein Tuch. Magnus hat es mit begraben. Und sie hat es hier gefunden.');
+  await K('Sie kam in ihr eigenes Grab und dachte, es ist meins. Seitdem sucht sie mich unter jedem Stein.');
   if(has('tarek'))await Ta('Er hat ein Grab für jemanden gebaut, der nicht tot ist. Damit er nicht suchen muss.');
   if(has('lyra'))await Ly('Kael. Hörst du das?');
   await Nar('Aus dem Boden steigt ein Summen. Das Wiegenlied. Dann eine Stimme, kalt und sehr nah.');
@@ -158,7 +160,9 @@ async function magnusLivia(){
   await say('Feldherr Magnus','Deine Mutter hieß Livia. Drei Tage nach deiner Geburt hat die Nacht sie geholt. Aus unserem Bett, durch ein verschlossenes Fenster.');
   await say('Feldherr Magnus','Ein Jahr später kam sie zurück. Als Schatten. Hundert Tote liefen hinter ihr her, und sie rief mit deiner Stimme nach mir.');
   await say('Feldherr Magnus','Von da an sah ich überall Schatten. Aurelian besaß schon ein paar Siegel, die jeden Feind so zeigten. Ich ließ dreihundert weitere weihen. Eines für jeden Ritter.');
+  if(f.k7End)await sz('k7MagA');
   if(f.livGrab)await K('Du hast ihr ein Grab gebaut. Ein leeres.');
+  if(f.k7End)await sz('k7MagB');
   await say('Feldherr Magnus','Ich habe dich fortgegeben, damit du sie nie siehst. Damit du nie weißt, was ich weiß.');
 }
 
@@ -211,6 +215,7 @@ async function mondlose(){
   await K('Du bist meine Mutter. Und du willst, dass alle Lebenden zu Schatten werden.');
   await say('Die Mondlose','Ich will, dass keiner mehr vergessen wird. Wenn die Lebenden vergessen, nehme ich sie eben mit.');
   if(has('tarek'))await Ta('Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Sie wollen nicht kämpfen. Sie wollen heim.');
+  await k7Mond();
   const res=await battle(['mondlose'],{boss:1,music:'final',noFlee:1,intro:f.wiegenlied?'Die Mondlose erhebt sich! Kael kennt ihr Lied.':'Die Mondlose erhebt sich!'});
   if(res!=='win')return;
   f.mondlose=1;
@@ -226,12 +231,14 @@ async function mondlose(){
     await say('Livia','Die Toten haben mich nicht aus Hass geholt. Ich war die Letzte, die für sie gesungen hat. Sie wollten nur, dass das Lied nicht aufhört.');
     if(S.flags.magnus)await say('Feldherr Magnus','Livia. Verzeih mir. Ich habe nicht hingesehen. Zwanzig Jahre lang nicht.');
     await ipNachMondlose();
+    await k7MondEnde(true);
     await say('Livia','Bring sie nach Hause, mein Kind. Alle, um die keiner weint. Dann kann ich auch gehen.');
     if(typeof waFinale==='function')await waFinale(true);
     await Nar('Livia legt Kael die Hand an die Wange. Sie ist kalt, und dann warm. Dann ist sie fort, und mit ihr die Toten. Sie gehen nicht. Sie gehen heim.');
   }else{f.livia=2;
     await Nar('Kaels Klinge fährt herab. Die Mondlose schreit nicht. Sie summt, bis zuletzt.');
     await Nar('Die Schatten hinter ihr zerfallen. Sie gehen nicht heim. Sie sind einfach fort.');
+    await k7MondEnde(false);
     if(typeof waFinale==='function')await waFinale(false);
     if(S.flags.magnus)await say('Feldherr Magnus','...Jetzt habe ich sie zweimal verloren.');
     await ipNachMondlose();
@@ -344,7 +351,9 @@ Object.assign(I18N_D,{
  "Erst er. Dann das Grab.":"Him first. Then the grave.",
  "Grab sieben. Die Inschrift ist neu, kaum zwanzig Jahre alt: „Livia. Möge das Licht sie nie wiederfinden.“":"Grave seven. The inscription is new, barely twenty years old: “Livia. May the Light never find her again.”",
  "Die Erde ist aufgerissen. Von innen. Der Sarg ist leer, und auf dem Holz liegt Raureif.":"The earth is torn open. From the inside. The coffin is empty, and frost lies on the wood.",
- "Leer. Sie liegt nicht hier. Sie hat nie hier gelegen.":"Empty. She isn't here. She never was.",
+ "In einer Ecke liegt ein Wiegentuch, steif gefroren. Ein Name ist hineingestickt: Kael.":"In one corner lies a cradle cloth, frozen stiff. A name is stitched into it: Kael.",
+ "Mein Tuch. Magnus hat es mit begraben. Und sie hat es hier gefunden.":"My cloth. Magnus buried it with the coffin. And this is where she found it.",
+ "Sie kam in ihr eigenes Grab und dachte, es ist meins. Seitdem sucht sie mich unter jedem Stein.":"She came into her own grave and thought it was mine. She has been looking for me under every stone since.",
  "Er hat ein Grab für jemanden gebaut, der nicht tot ist. Damit er nicht suchen muss.":"He built a grave for someone who isn't dead. So he wouldn't have to search.",
  "Kael. Hörst du das?":"Kael. Do you hear that?",
  "Aus dem Boden steigt ein Summen. Das Wiegenlied. Dann eine Stimme, kalt und sehr nah.":"A hum rises from the ground. The lullaby. Then a voice, cold and very close.",

@@ -215,6 +215,10 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node weidenau-test.mjs` (etwa zehn Minuten; `--nur=karte,bilder` eine Minute) spielt Kapitel 6 (js/weidenau.js) vom Höhlenausgang bis zum Zug der Schatten durch: alle drei Ausgänge mit Tobi und ihre Folgen in der Kathedrale, Deutsch und Englisch, Kael allein, ein alter Spielstand auf dem Weg nach Aurenhall und das Überspringen im Neuen Spiel+. `karte` prüft, dass man auf dem Lindenanger überall hinkommt, `bilder` nimmt die Angriffe beider Bosse auf. Mit `--laut` steht der Fortschritt da.
 
+## Kapitel 7
+
+`node morgensang-test.mjs` (etwa fünf Minuten; `--nur=karte,bilder` eine Minute) spielt Kapitel 7 (js/morgensang.js) vom Hügelkönig bis zurück zu Grab sieben durch: die drei Nächte als Livia, beide Entscheidungen am Ende und ihre Folgen im letzten Kampf, Deutsch und Englisch, Kael allein, Kaela, Speichern mitten in der Nacht, ein alter Spielstand, der Grab sieben schon kennt, und das Überspringen im Neuen Spiel+. `karte` prüft, dass man am Hang und im Haus überall hinkommt, `bilder` prüft den Kampf gegen das Wiegenkind (Klingen halten an, das Lied schläfert ein). Mit `--laut` steht der Fortschritt da.
+
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.
