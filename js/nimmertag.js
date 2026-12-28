@@ -260,6 +260,6 @@ SIEDLER.nimmertag=[
  {id:'nmfremd',x:24,y:13,look:'bauer',sch:1,n:['Mann aus Weidenau','Man from Weidenau'],nm:{
   g:[['Ihr. ...Setzt Euch nicht zu mir. Aber Ihr könnt da stehen bleiben. Der Abend ist lang.','You. ...Don’t sit with me. But you can stand there. It’s a long evening.'],['Die Vampirin hat gefragt, wie meine Frau hieß. Ihr habt das nie gefragt.','The vampire asked what my wife’s name was. You never did.']]}}
 ];
-siedlerAnmelden(SIEDLER.nimmertag.map(s=>({...s,t:s.nm})));
+for(const s of SIEDLER.nimmertag)s.t=s.nm;siedlerAnmelden(SIEDLER.nimmertag);
 Object.assign(I18N_D,{'Wenn du mich suchst: Am Grenzweg steht eine schwarze Kutsche. Sie fährt auch am Tag. Und sie fährt jeden, ob er mein Blut trägt oder nicht.':'If you’re looking for me: a black coach waits on the Border Road. It runs by day, too. And it takes anyone, whether they carry my blood or not.','Isauras Schloss':'Isaura’s Castle','Der alte Keller':'The Old Cellar','Nimmertag':'Nevermorn','Aus dem Keller führt nur die Treppe hinaus.':'The stairs are the only way out of the cellar.',
  'Schal aus Nachtseide':'Nightsilk Scarf','Blutrubin':'Blood Ruby','Glücklicher Sargnagel':'Lucky Coffin Nail','Fledermausbrosche':'Bat Brooch'});
