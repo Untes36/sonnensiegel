@@ -58,7 +58,7 @@ for (const f of [{ n: 'pc-de', lang: 'de', vp: { width: 1000, height: 800 } }, {
   pruef(await ev('!stack.length&&!busy'), f.n + ': alles wieder geschlossen');
 
   // Stufen: leer, erste Zeile, zweite Zeile, alle Risse, Siegel abgelegt
-  const setz = (n, siegel, chap) => ev(`S.chap=${chap};S.seal=${siegel};S.riss=Array.from({length:${n}},(_,i)=>'t'+i);S.bes={};for(const id in EN)S.bes[id]={s:1,k:3,wk:1,rs:1,an:1};0`);
+  const setz = (n, siegel, chap) => ev(`S.chap=${chap};S.seal=${siegel};S.rissB=S.rissMin=0;S.riss=Array.from({length:rissFunde(${n})},(_,i)=>'t'+i);S.bes={};for(const id in EN)S.bes[id]={s:1,k:3,wk:1,rs:1,an:1};0`);
   for (const [name, n, siegel, chap, st] of [['leer', 0, true, 1, 0], ['zeile1', 3, true, 1, 1], ['zeile2', 10, true, 2, 2], ['kap4-21', 21, true, 4, 2], ['voll', 22, true, 4, 3], ['frei', 5, false, 4, 3]]) {
     await setz(n, siegel, chap);
     const ist = await ev("mbStufe('laeufer')"); pruef(ist === st, `${f.n}: ${name} Stufe ${ist}`);
@@ -70,7 +70,7 @@ for (const f of [{ n: 'pc-de', lang: 'de', vp: { width: 1000, height: 800 } }, {
   // Ein passender Fund füllt früher, ein weggeschobener Riss noch nicht
   await setz(0, true, 1); await ev("S.riss=['vogel'];0"); pruef(await ev("mbStufe('laeufer')") === 1, f.n + ': Holzvogel füllt die erste Zeile');
   await auf('laeufer'); await bild('fund'); await taste('Escape');
-  await ev("S.riss=['a','b','c','d','e','vogel'];0"); pruef(await ev("mbStufe('laeufer')") === 1, f.n + ': weggeschobener Fund zählt noch nicht');
+  await ev("S.riss=['a','b','c','d','e','f','g','vogel'];0"); pruef(await ev("mbStufe('laeufer')") === 1, f.n + ': weggeschobener Fund zählt noch nicht');
   // Neuer Riss meldet sich einmal ausführlich, danach kurz; Neues Spiel+ behält die Rückseiten
   await setz(1, true, 1); await ev('delete S.flags.h_buch;run(()=>addRiss("vogel"));0');
   let hinweis = false; for (let i = 0; i < 80; i++) { await sleep(100); if (/Monsterbuch|Monster Book/.test(await page.locator('.panel').allInnerTexts().then(a => a.join()))) { if (!hinweis) await bild('hinweis'); hinweis = true; } if (await ev('!stack.length&&!busy')) break; await taste('Enter'); }

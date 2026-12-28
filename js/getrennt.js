@@ -76,10 +76,10 @@ SOLL_LV.tt_klamm=SOLL_LV.klamm;SOLL_LV.tt_hoehle=SOLL_LV.klamm;
 async function nkBeginn(){
   const f=S.flags;
   if(S.ng>0&&await ask('Neues Spiel+: Das Zwischenkapitel „Getrennte Wege“ spielen?',['Spielen','Überspringen'])===1){f.nkDone=2;save();return}
-  await sz('nkSturz');sfx('hit');
+  await sturzSzene();// sturz.js: das Loch und der Fall
   await nkTeil(1);
 }
-const NK_START={1:['tt_klamm',20,19,0,'Brann'],2:['tt_klamm',6,12,0,'Cassian'],3:['tt_hoehle',11,14,0,'Lyra']};
+const NK_START={1:['tt_klamm',20,19,2,'Brann'],2:['tt_klamm',6,12,0,'Cassian'],3:['tt_hoehle',11,14,0,'Lyra']};
 async function nkTeil(t){
   const f=S.flags;
   await fadeTo(1,700);
@@ -333,10 +333,6 @@ for(const k in NK_TAFEL)I18N_D[NK_TAFEL[k].t[0]]=NK_TAFEL[k].t[1];
 /* ---------- Texte: [wer, Deutsch, Englisch, nur wenn] ---------- */
 const nkG=id=>()=>has(id),nkM=id=>()=>nkMit(id),nkW=(k,v)=>()=>S.flags[k]===v;
 szNeu({
- nkSturz:[['','Kael steigt auf das Geröll. Unter dem Steinwächter war nie Fels. Da war nur ein Loch, und auf dem hat er tausend Jahre gesessen.','Kael climbs onto the rubble. There was never any rock beneath the Stone Guardian. There was only a hole, and it had been sitting on it for a thousand years.'],
-  ['','Der Boden gibt nach. Kael greift nach der Kante und greift ins Leere.','The ground gives way. Kael grabs for the edge and finds only air.'],
-  ['Brann','{Kleiner|Kleine}!','Kid!',nkG('brann')],
-  ['','Dann ist es still. Weit unten rauscht Wasser.','Then it is quiet. Far below, water is rushing.']],
  nkStart1:[['','Brann hat Kael den Rücken gekehrt. Gefolgt ist er {ihm|ihr} trotzdem, mit einem halben Tag Abstand. Er nennt das Zufall.','Brann had turned his back on Kael. He followed {him|her} anyway, half a day behind. He calls it a coincidence.',()=>!nkMit('brann')],
   ['Brann','Kein Rufen, kein Fluchen. Das gefällt mir nicht.','No shouting, no cursing. I don’t like it.'],
   ['Cassian','Wir brauchen Seile und eine Feldscherin. Am Eingang der Klamm lagert eine Vorhut des Ordens. Ich hole Hilfe.','We need ropes and a field surgeon. The Order has an advance party camped at the mouth of the gorge. I’ll get help.',nkM('cassian')],

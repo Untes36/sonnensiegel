@@ -87,7 +87,7 @@ async function aurelGehorsam(){
    Behält Kael in der Höhle das Siegel, ruft Aurelian {ihn|sie} zur Weihe in die Kathedrale.
    Dort: kämpfen oder schweigend gehorchen. Gehorchen führt zum Ende „Das Licht“,
    kämpfen lässt das Siegel zerspringen, und Kael sieht die Wahrheit zu spät. */
-const AUREL_ZWEIFEL=RISS_CAP[3]||RISS_N;   // ab so vielen Rissen hält Kael Aurelian Beweise vor
+const AUREL_ZWEIFEL=17;   // ab so vielen Rissen hält Kael Aurelian Beweise vor
 {const ex=MAPS.stadt.exits.find(e=>e.to==='dom');if(ex){const alt=ex.deny;ex.deny=async()=>S.flags.lichtWeg?false:alt()}}
 {const enc=MAPS.dom.enc;Object.defineProperty(MAPS.dom,'enc',{configurable:true,get(){return S&&S.flags&&S.flags.lichtWeg?null:enc}})}
 async function lichtWeg(){

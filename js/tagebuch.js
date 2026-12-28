@@ -339,7 +339,7 @@ function extraEnts(){
 function svLook(m,st){const e=m.eq||DEF_EQ[m.id]||{};return{...LK[m.id==='kael'&&st.fem?'kaela':m.id],...stoff(e.a),seal:m.id==='kael'&&!!st.seal,w:EQ[e.w]&&EQ[e.w].v,a:EQ[e.a]?EQ[e.a].v:{t:'tunic',c:'#777777'},h:kopfBild(m,st)}}
 function svVorschau(st){
   if(!st)return`<p class="hint">${esc(gT('Leerer Platz'))}</p>`;
-  const f=st.flags||{},rc=Math.min((st.riss||[]).length,rissCapVon(st));
+  const f=st.flags||{},rc=rissVon(st);
   const siegel=st.seal?gT(`Risse im Siegel: ${rc}/${RISS_N}`):gT('Siegel abgelegt');
   const bd=bundZeile(st);
   const por=st.party.map(m=>{let h='';try{h=portImg(svLook(m,st))}catch(e){}return`<span class="svm">${h}<b>${esc(m.n)}</b><small>${esc(gT('Stufe'))} ${m.lv}</small></span>`}).join('');

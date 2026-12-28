@@ -36,9 +36,6 @@ const usDeny=async()=>{if(S.flags.hexe||S.flags.auEnde)return false;await say('W
 Object.assign(RISS_K,{aubrot:'Ein Laib für ein ganzes Haus. Und sie haben sich bei mir bedankt.',aubann:'Erst kam das Wort. Dann kamen die Schatten. Müsste es nicht andersherum sein?',
  auduett:'Zwei Köpfe. Und der eine hat sich vor den anderen gestellt.',auschuerze:'Sie wusste meinen Namen. Und wo die Äpfel liegen.',
  aufalle:'Er hat mir sein Wort gegeben. Und ich habe es weitergegeben, an jeden Einzelnen.',auasche:'Es roch nach Brot. Die ganze Nacht hat es nach Brot gerochen.'});
-const AU_CAP=20;
-{const alt=rissCap;rissCap=function(){return S&&S.chap===3&&S.flags&&(auN()>0||S.flags.auEnde)?AU_CAP:alt()}}
-const rissCapVon=st=>{const f=st.flags||{};return st.chap===3&&(f.au||f.auEnde)?AU_CAP:RISS_CAP[st.chap]??RISS_N};
 // Kapitelname, auch für die Vorschau der Spielstände
 const chapName=st=>{const f=st.flags||{};return st.chap===3&&(f.au||f.auEnde)?'Kapitel 4 · Das Brot von Aurenhall':CHAP[st.chap]||''};
 {const alt=sollLv;sollLv=function(){const n=alt();return n&&S&&S.flags.auEnde&&(S.flags.route||S.map==='klamm'||S.map==='hoehle'||S.map==='dom')?n+1:n}}

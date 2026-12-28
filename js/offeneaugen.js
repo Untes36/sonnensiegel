@@ -134,8 +134,6 @@ const OA_SATZ={
   ['K','Er kennt meinen Namen. Und ich kenne seinen.','He knows my name. And I know his.']]},
  'Schattenzauber. Er will, dass ich zweifle.':{st:[
   ['K','Ansgar. An seinem Feuer durfte ich mich aufwärmen, wenn mir kalt war.','Ansgar. He used to let me warm up by his fire when I was cold.']]},
- 'Dämonenfraß. Bleib wachsam.':{st:[
-  ['K','Haferbrei. ...Jetzt kommt die Stelle, an der ich immer aufwache.','Porridge. ...This is the part where I always wake up.']]},
  'Tritt beiseite, Lyra. Hinter dir lauert die Brut.':{st:[
   ['K','Genau hier hast du gestanden. In jedem Traum.','This is where you were standing. In every dream.'],
   ['K','Geh beiseite, Lyra. Bitte. Ich weiß, wie es sonst ausgeht.','Step aside, Lyra. Please. I know how this ends if you don’t.']]},
