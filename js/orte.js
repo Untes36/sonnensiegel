@@ -126,11 +126,11 @@ const SIEDLER={
    3:[['Wenn wir die Laterne ausmachen, geht draußen im Moor eine an. Jede Nacht.','When we put the lantern out, another one goes on out in the bog. Every night.']],
    4:[['Wir zünden jetzt alle Laternen an. Jede einzelne. Falls noch jemand den Weg sucht.','We light all the lanterns now. Every single one. In case somebody is still looking for the way.']]}}],
  wald:[
-  {id:'holz1',x:15,y:3,look:'holzfaeller',n:['Holzfäller Kuno','Woodcutter Kuno'],t:{
+  {id:'holz1',x:15,y:3,look:'holzfaeller',n:['Holzfäller Reinold','Woodcutter Reinold'],t:{
    3:[['Der Nebel ist weg, die Bäume sind dick, der Orden braucht Balken. Schade um den Wald, gut für mich.','The fog is gone, the trees are thick, the Order needs beams. Bad for the forest, good for me.'],['Hier stand eine Hütte. Wir haben sie abgerissen. Unter den Dielen lagen Kinderdecken.','There was a cottage here. We tore it down. There were children’s blankets under the floorboards.']],
    4:[['Ich habe die Axt weggelegt. In der Rinde da drüben sind Herzen und Namen. So etwas fällt man nicht.','I’ve put the axe away. There are hearts and names in the bark over there. You don’t cut that down.']]}},
   {id:'holz2',x:11,y:3,look:'szimmer',w:1,n:['Säger Oswin','Sawyer Oswin'],t:{
-   3:[['Zwanzig Stämme am Tag. Abends hört man es singen, ganz weit weg. Kuno sagt, das ist der Wind.','Twenty logs a day. In the evening you can hear singing, far away. Kuno says it’s the wind.']],
+   3:[['Zwanzig Stämme am Tag. Abends hört man es singen, ganz weit weg. Reinold sagt, das ist der Wind.','Twenty logs a day. In the evening you can hear singing, far away. Reinold says it’s the wind.']],
    4:[['Wir bauen jetzt Hütten. Kleine. Für Leute, die lieber nicht gefunden werden wollen.','We’re building huts now. Small ones. For people who’d rather not be found.']]}},
   {id:'holz3',x:20,y:17,look:'smagd',n:['Köchin Linde','Cook Linde'],t:{
    3:[['Eintopf für zwölf Holzfäller! Ich koche immer zu viel. Morgens ist der Topf trotzdem leer.','Stew for twelve woodcutters! I always make too much. And yet the pot is empty by morning.']],

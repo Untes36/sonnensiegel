@@ -6,7 +6,7 @@ function voxOf(n){
   if(n==='Kael'&&S&&S.fem)n='Kaela';
   if(VOX[n])return VOX[n];
   let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;const j=((h>>>3)%9)/40;
-  const f=/(in|frau|mutter|hexe|tochter|magd|schwester|königin|witwe|äbtissin|herrin)$/i.test(n)||/^(Mara|Hanne|Mila|Ingrid|Greta|Elsa|Berta|Marta|Liese|Frieda|Agathe|Rike|Wilma)/.test(n);
+  const f=/(in|frau|mutter|hexe|tochter|magd|schwester|königin|witwe|äbtissin|herrin)$/i.test(n)||/^(Mara|Hanne|Mila|Ingrid|Greta|Elsa|Berta|Marta|Liese|Frieda|Agathe|Luise|Sieglinde|Wilma)/.test(n);
   const big=/drache|koloss|wächter|golem|ungeheuer|könig|wyrm|vharn|bestie|schatten|stimme/i.test(n);
   return f?['f',big?.75:1.02+j,1]:['m',big?.55:.8+j,big?.88:1];
 }

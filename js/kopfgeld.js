@@ -27,7 +27,7 @@ const KG={
   z:['Kopfgeld: Der Lindwurm kriecht durch den Schnee am Bergpass.','Bounty: The wyrm is crawling through the snow at the Mountain Pass.'],
   wahr:['kgadele','Eine Frau mit einem Seil um die Hüfte. Daran gehen neun Kinder. Das letzte winkt.','A woman with a rope around her waist. Nine children are tied along it. The last one waves.']},
  kgsack:{map:'wald',x:4,y:14,gold:360,it:{aether:2},ab:()=>S.chap>=3&&kgErledigt()>=2,
-  a:['Er kommt nachts in die Schlafsäle der Novizen und stopft Kinder in seinen Sack. In diesem Herbst fehlt eines. Der Sack ist sofort zurückzubringen.','He comes to the novices’ dormitories at night and stuffs children into his sack. One has gone missing this autumn. The sack is to be returned at once.'],
+  a:['Er kommt nachts in die Schlafsäle der Novizen und stopft Kinder in seinen Sack. In diesem Sommer fehlt eines. Der Sack ist sofort zurückzubringen.','He comes to the novices’ dormitories at night and stuffs children into his sack. One has gone missing this summer. The sack is to be returned at once.'],
   z:['Kopfgeld: Der Sackmann versteckt sich auf der Lichtung im Südwesten des Nebelwalds.','Bounty: The Sack Man is hiding in the clearing in the southwest of the Mistwood.'],
   wahr:['kgeckhart','Ein Vater mit Weidenzweigen im Haar. Aus dem Sack schaut ein Mädchen und hält ihm den Kragen zu, damit er nicht friert.','A father with willow twigs in his hair. A girl peers out of the sack, holding his collar closed so he won’t be cold.']},
  kghirsch:{map:'garten',x:8,y:10,gold:400,it:{feder:2},ab:()=>S.chap>=3&&kgErledigt()>=3,

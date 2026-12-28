@@ -176,7 +176,7 @@ wrEN({
  'Weißdorn brennt: In Vampirgestalt nimmt Kael von ihnen mehr Schaden. Am Tag sind sie gefährlicher, weil Kael nur die halben LP hat. Wer das Vampirblut aufgibt, den verlieren sie.':'Hawthorn burns: in Vampire Form, Kael takes more damage from them. They are more dangerous by day, when Kael has only half HP. If you give up the vampire blood, they lose your trail.',
  'Leute mit Pflöcken und Blüten am Mantel fragen mich, ob die Sonne brennt. Natürlich brennt sie. Sie ist heilig.':'People with stakes, and blossoms on their coats, ask me if the sun burns. Of course it burns. It is holy.',
  'Die Vampirjäger hatten einen Spiegel dabei. Ich war kaum darin zu sehen. Ich habe Nox gefragt, ob ich noch da bin. Er hat mir die Hand geleckt.':'The vampire hunters had a mirror with them. I could barely be seen in it. I asked Nox if I was still here. He licked my hand.',
- 'Die Weißdorngilde ist älter als der Orden. Ihre ersten Gegner trugen Kronen. Ich weiß jetzt, wessen Bilder bei uns im Dom hängen.':'The Hawthorn Guild is older than the Order. Its first quarry wore crowns. Now I know whose portraits hang in our cathedral.',
+ 'Die Weißdorngilde ist älter als unsere Kathedrale. Ihre ersten Gegner trugen Kronen. Ich weiß jetzt, wessen Bilder bei uns im Dom hängen.':'The Hawthorn Guild is older than our cathedral. Its first quarry wore crowns. Now I know whose portraits hang there.',
  'Ich habe Korbinian gehen lassen. Jeden Morgen zähle ich, wer noch da ist. Ich sage den anderen nicht, warum.':'I let Korbinian go. Every morning I count who is still here. I don’t tell the others why.',
  'Korbinian ist tot. Ich weiß noch, dass ich danach nicht mehr durstig war. Mehr schreibe ich nicht auf.':'Korbinian is dead. I remember that I was no longer thirsty afterward. That is all I will write down.',
  'Korbinian pflanzte noch viele Bäume. Für Kael hielt er einen Platz frei und hoffte jedes Jahr, ihn nicht zu brauchen.':'Korbinian planted many more trees. He kept a place free for Kael, and every year he hoped he would not need it.',
@@ -220,7 +220,7 @@ async function wdMeister(){
 TB.push({k:'weissdorn',w:f=>f.wdErst&&!f.wdM,n:'Die Weißdorngilde',t:[
   'Leute mit Pflöcken und Blüten am Mantel fragen mich, ob die Sonne brennt. Natürlich brennt sie. Sie ist heilig.',
   'Die Vampirjäger hatten einen Spiegel dabei. Ich war kaum darin zu sehen. Ich habe Nox gefragt, ob ich noch da bin. Er hat mir die Hand geleckt.',
-  'Die Weißdorngilde ist älter als der Orden. Ihre ersten Gegner trugen Kronen. Ich weiß jetzt, wessen Bilder bei uns im Dom hängen.']},
+  'Die Weißdorngilde ist älter als unsere Kathedrale. Ihre ersten Gegner trugen Kronen. Ich weiß jetzt, wessen Bilder bei uns im Dom hängen.']},
  {k:'weissdornfrei',w:f=>f.wdM===1,n:'Die Weißdorngilde',t:['Ich habe Korbinian gehen lassen. Jeden Morgen zähle ich, wer noch da ist. Ich sage den anderen nicht, warum.']},
  {k:'weissdorntot',w:f=>f.wdM===2,n:'Die Weißdorngilde',t:['Korbinian ist tot. Ich weiß noch, dass ich danach nicht mehr durstig war. Mehr schreibe ich nicht auf.']});
 {const alt=endeTag;endeTag=async function(art){await alt(art);const m=S.flags.wdM;

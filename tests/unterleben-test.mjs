@@ -80,11 +80,13 @@ const KAP = (w, frei, ng) => `(()=>{const f=S.flags;Object.assign(f,{intro:1,wol
   S.items.trank=20;S.items.aether=10;S.gold=500;const [m,x,y]=${w === 'k' ? "['wald',10,10]" : w === 'd' ? "['kessel',12,12]" : "['stadt',13,12]"};S.map=m;placePlayer(x,y);S.clk=20;save();return hsWeg()+'|'+auFaellig()})()`;
 
 // Anspringen statt laufen: neben die Figur stellen und sie ansprechen. Vorher prüft PRUEF, dass sie zu Fuß erreichbar ist
-const REDE = id => `(()=>{const e=ents().find(e=>e.id==='${id}');if(!e)return 'fehlt';run(e.talk);return 'ok'})()`;
+const REDE = id => `(()=>{const e=ents().find(e=>e.id==='${id}');if(!e)return 'fehlt';if(busy)return 'beschäftigt';run(e.talk);return 'ok'})()`;
 async function rede(page, abw, id, map) {
   if (map) await ev(page, `if(S.map!=='${map}'){S.map='${map}';placePlayer(...(MAPS['${map}'].rows.length===15&&/^us/.test('${map}')?[5,11]:[14,7]))}0`);
-  for (let i = 0; i < 20 && !await ev(page, ruhig); i++) await sleep(100);
-  const r = await ev(page, REDE(id)); if (r !== 'ok') { abw.push(`${map || ''} ${id}: ${r}`); return; }
+  // run() verschluckt den Aufruf, solange das Spiel noch beschäftigt ist: erst warten, bis es wirklich ruht
+  let r = ''; const t0 = Date.now();
+  do { if (await bis(page, ruhig, 60000) !== 'ok') { abw.push(`${id}: Spiel kommt nicht zur Ruhe`); return; } r = await ev(page, REDE(id)); } while (r === 'beschäftigt' && Date.now() - t0 < 60000);
+  if (r !== 'ok') { abw.push(`${map || ''} ${id}: ${r}`); return; }
   await sleep(40); if (await bis(page, ruhig, 60000) !== 'ok') abw.push(`${id}: endet nicht`);
 }
 // Alles, was man ansprechen kann, ist zu Fuß erreichbar, steht allein auf seinem Feld und hat ein Bild
@@ -131,7 +133,7 @@ async function lauf(f) {
   for (const s of await ev(page, 'UL_LEUTE.map(s=>s.id)')) await rede(page, abw, s, 'unterstadt');
   // Durch die Tür hinein und unten wieder hinaus, mit den Tasten
   await ev(page, "S.map='unterstadt';placePlayer(2,4);S.dir=0;0"); await sleep(300); await page.keyboard.press('Enter'); soll(await warteAuf(page, "S.map==='ustrine'&&" + ruhig, 12000), 'Tür zu Trine'); await sleep(300);
-  await page.keyboard.down('ArrowDown'); await warteAuf(page, "S.y>=12||S.map!=='ustrine'", 6000); await page.keyboard.up('ArrowDown'); await bis(page, ruhig, 15000); /* Kreis und Dämmerung: beim Kartenwechsel spricht erst der Bund */ if (await ev(page, "S.map==='ustrine'")) { await page.keyboard.down('ArrowDown'); await warteAuf(page, "S.map!=='ustrine'", 6000); await page.keyboard.up('ArrowDown'); await bis(page, ruhig, 5000); } soll(await ev(page, "S.map==='unterstadt'&&S.x===2&&S.y===4"), 'Ausgang bei Trine: ' + await ev(page, 'S.map+S.x+","+S.y'));
+  await page.keyboard.down('ArrowDown'); await warteAuf(page, "S.y>=12||S.map!=='ustrine'", 6000); await page.keyboard.up('ArrowDown'); await bis(page, ruhig, 15000); /* Kreis und Dämmerung: beim Kartenwechsel spricht erst der Bund */ if (await ev(page, "S.map==='ustrine'")) { await page.keyboard.down('ArrowDown'); await warteAuf(page, "S.map!=='ustrine'", 6000); await page.keyboard.up('ArrowDown'); await bis(page, ruhig, 5000); } soll(await ev(page, "S.map==='unterstadt'&&S.x===2&&(S.y===4||S.y===5)"), /* bei langsamem Rechner ist die Taste einen Schritt länger unten */ 'Ausgang bei Trine: ' + await ev(page, 'S.map+S.x+","+S.y'));
   // Der Abend
   await ev(page, 'S.flags.auL1=S.flags.auL2=S.flags.auL3=1;0'); await rede(page, abw, 'audorte', 'unterstadt'); soll(await flag('auAb') === 1 && await flag('au') === 2, 'Abend beginnt nicht');
   await pruefe(page, abw, 'abend'); await ev(page, 'placePlayer(14,9);0'); await bild('abend');

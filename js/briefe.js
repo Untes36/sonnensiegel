@@ -159,7 +159,7 @@ const BRF={
    ['Tragen wir das als Erfolg ein?','Shall we record this as a success?']],
   g:['Der Streifenführer','The patrol leader'],
   s:[['K','Zwölf Decken weniger für den Feind. Ja. Ein Erfolg.','Twelve fewer blankets for the enemy. Yes. A success.'],['','Kael liest das Wort „kleine“ noch einmal.','Kael reads the word “small” again.']],
-  o:[['K','Es war Herbst. Und sie hatten danach keine Decken mehr.','It was autumn. And after that they had no blankets.']]},
+  o:[['K','Im Nebelwald ist es auch im Sommer kalt. Und sie hatten danach keine Decken mehr.','The Mistwood is cold even in summer. And after that they had no blankets.']]},
 
  /* Kopfgelder */
  faehr:{w:()=>kgSt('kgfaehr')===3&&!abSt('faehr'),von:['Euer dankbarer Fährmann','Your Grateful Ferryman'],

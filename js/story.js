@@ -1109,6 +1109,7 @@ async function talkBenedikt(){
   if(f.benedikt){await say('Bruder Benedikt',S.chap>=3?'Man sagt, der Alte Kreis versteckt Kinder im Nebel. Wie Ratten.':'Das Licht ist Ordnung, Kael. Vergesst das nie.');if(S.chap>=2&&!f.route)await bundWahl('orden','Bruder Benedikt');return}
   f.benedikt=1;
   await say('Bruder Benedikt','Das Licht ist Ordnung, {Herr|Herrin} Kael. Was ordentlich ist, steht im Licht. Was sich versteckt, ist Schatten.');
+  await say('Bruder Benedikt','Vor 812 Jahren wurde das erste Licht geweiht. Seitdem zählen wir die Jahre. Unser Orden hütet es nun seit dreihundert.');
   await say('Bruder Benedikt','Darum segnen wir die Siegel. Sie zeigen uns, wer sich versteckt. Und darum reinigen wir, was verdorben ist.');
   await say('Bruder Benedikt','Hütet Euch vor dem Schattenglauben. In den Grenzlanden beten sie noch zu Wurzeln und Ahnen. Sie nennen sich den Alten Kreis.');
   await K('Wurzeln?');
@@ -1536,10 +1537,10 @@ async function bossMagnus(){
   if(S.flags.vaterWahr||S.flags.livHinweis){
     await K('Magnus. Mein Vater. Aurelian hat gesagt, du seist gefallen.');
     await say('Feldherr Magnus','Ich habe ihn darum gebeten. Ein toter Held ist ein besserer Vater, als ich es war.');
-    await say('Feldherr Magnus','Zwanzig Jahre habe ich das Siegel getragen. Danach warst du an der Reihe.');
+    await say('Feldherr Magnus','Ich trage mein Siegel seit zwanzig Jahren. Deins hast du bekommen, da warst du noch ein Kind.');
   }else{
     await K('Wer bist du?');
-    await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
+    await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich trage mein Siegel seit zwanzig Jahren. Deins hat dir Aurelian umgelegt, weil ich es wollte.');
     await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
   }
   if((S.rbSeen||[]).includes(4))await K('...Der rote Mantel. Am Tor hinter der Kaserne. Das warst du.');

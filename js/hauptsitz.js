@@ -186,7 +186,8 @@ szNeu({
  runaFrei:[['Wächterin Runa','Deine Augen sind anders. Du siehst mich an und nicht durch mich hindurch.','Your eyes are different. You’re looking at me now, not through me.'],
   ['Wächterin Runa','Ich mag dich immer noch nicht. Aber ich habe aufgehört, die Hand am Speer zu lassen.','I still don’t like you. But I’ve stopped keeping my hand on the spear.']],
  odo:[['Wächter Odo','Wir haben zwölf Speere und elf Leute, die wissen, welches Ende vorne ist.','We’ve got twelve spears and eleven people who know which end goes in front.'],
-  ['Wächter Odo','Der Orden hat dreitausend. Darum wohnen wir unter einem Baum.','The Order has three thousand. That’s why we live under a tree.']],
+  ['Wächter Odo','Der Orden hat dreitausend. Darum wohnen wir unter einem Baum.','The Order has three thousand. That’s why we live under a tree.'],
+  ['Wächter Odo','Ein Siegel tragen davon nur die Ritter. Dreihundert vielleicht. Den anderen sagt man, was sie zu sehen haben.','Only the knights among them wear a seal. Three hundred, maybe. The rest are told what they’re supposed to see.']],
  odo2:[['Wächter Odo','Früher haben die Steine in jeder Kirche gelegen. Dann kam Aurelian und hat Gold darüber gegossen.','The stones used to lie in every church. Then Aurelian came along and poured gold over them.']],
  odo3:[['Wächter Odo','Seit die Steine wieder hier sind, schlafen die Leute durch. Sogar ich. Und ich habe Nachtwache.','Since the stones came home, people sleep through the night. Even me. And I’m on night watch.']],
  iris:[['Heilerin Iris','Verbrennungen, Hunger, schlechte Träume. In dieser Reihenfolge. Wen soll ich dir zuerst zeigen?','Burns, hunger, bad dreams. In that order. Whom should I show you first?'],
@@ -270,7 +271,7 @@ const HS_DEKO={wurzelgrund:[
   ['beet',2,7,3,1,'Ein Beet unter Pilzlicht. Steckrüben, Kresse und Mondblumen.','A vegetable patch under mushroom light. Swedes, cress and moonflowers.'],
   ['haengematte',18,12,2,1,'Eine Hängematte aus alten Kornsäcken. „Weidenau“ steht noch darauf.','A hammock made of old grain sacks. You can still read “Weidenau” on them.'],
   ['haengematte',18,14,2,1,'Eine Hängematte. Jemand hat ein Holzpferd hineingelegt.','A hammock. Somebody has tucked a wooden horse into it.'],
-  ['kochkessel',16,10,1,1,'Suppe für vierzig Leute. Sie riecht nach Lauch und ein wenig nach Rauch.','Soup for forty people. It smells of leek, and faintly of smoke.'],
+  ['kochkessel',16,10,1,1,'Suppe für alle, die hier wohnen. Sie riecht nach Lauch und ein wenig nach Rauch.','Soup for everyone who lives here. It smells of leek, and faintly of smoke.'],
   ...[[6,2],[17,2],[1,10],[7,13],[22,8],[17,6],[21,11],[9,13],[7,5]].map(([x,y])=>['leuchtpilz',x,y,1,1,'Pilze, die im Dunkeln leuchten. Die Kinder haben ihnen Namen gegeben.','Mushrooms that glow in the dark. The children have given them names.'])],
  glashalle:[
   ['namenswand',1,2,3,1,'Zweihundertzwölf Namen, in schwarzes Glas geritzt. Ganz oben ist das Glas vom vielen Berühren matt.','Two hundred and twelve names, scratched into black glass. Near the top, the glass has gone dull from being touched.'],
