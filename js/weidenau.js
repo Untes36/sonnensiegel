@@ -14,7 +14,7 @@ const k6Frei=()=>!!S&&!S.tt&&!S.rb;
 const k6Aktiv=()=>k6Frei()&&k6N()>0&&!S.flags.k6End;
 const k6Set=n=>{S.flags.k6=n;save()};
 // Nach dem alten Ablauf lief die Nacht vor Aurenhall schon in der Höhle. Mit Kapitel 6 kommt sie erst vor den Toren.
-const k6NachtOk=()=>{const f=S.flags;return!(f.k6||f.k6Skip)||!!((f.k6End||f.k6Skip)&&f.livGrab&&f.turmTop)};
+const k6NachtOk=()=>{const f=S.flags;return!(f.k7&&!f.k7End)&&(!(f.k6||f.k6Skip)||!!((f.k6End||f.k6Skip)&&f.livGrab&&f.turmTop))};
 const k6AltDa=()=>{const f=S.flags;return k6Frei()&&f.route&&!f.k6&&!f.k6Skip&&!f.aurelBoss&&!f.final};
 // Wo die Namen stehen. Reihenfolge der Steine auf dem Anger: Hildes elf zuerst, Linhart zuletzt
 const K6_NAMEN={hilde:['Enna','Tilo','Hedwig','Marlis','Burkhard','Ilse','Dietlind','Hiltrud','Notburga','Frauke','Alwin'],muehle:['Merle','Eike','Klara'],rieke:['Gottlieb'],jorin:['Jorin'],zaun:['Linhart']};

@@ -219,7 +219,7 @@ for(const r of UW_REDEN){for(const z of r.z)I18N_D[z[1]]=z[2];r.ids=[...new Set(
 Object.assign(I18N_D,{'Gespräche unterwegs':'Talk on the road'});
 
 /* ---------- Auswahl ---------- */
-const uwOrtOk=()=>S&&mode==='walk'&&!S.tt&&!S.rb&&S.map!=='dom'&&S.map!=='lindenanger';
+const uwOrtOk=()=>S&&mode==='walk'&&!S.tt&&!S.rb&&S.map!=='dom'&&S.map!=='lindenanger'&&!/^morgen/.test(S.map);
 const uwPasst=r=>S.chap>=r.k[0]&&S.chap<=r.k[1]&&(!r.map||r.map===S.map)&&r.ids.every(has)&&(r.frei||!brSeite()||!(r.ids.includes('kael')||r.ids.includes('cassian')))&&!!r.w(S.flags);
 // Merkt sich, wann ein Anlass eingetreten ist. Alte Spielstände haben alles zugleich, dann gilt die Reihenfolge der Liste.
 function uwMerken(){
@@ -261,7 +261,7 @@ function uwZeile(){
 // Läuft in jedem Bild (Aufruf in js/start.js)
 function uwTick(dt){if(slUhr(dt))return;
   if(!UW.r)return;
-  if(UW.st!==S||OPT.uw===0||!S||mode==='title'||S.tt||S.rb||S.map==='dom'||S.map==='lindenanger'||S.chap>UW.r.k[1]||!UW.r.ids.every(has))return uwEnde();
+  if(UW.st!==S||OPT.uw===0||!S||mode==='title'||S.tt||S.rb||S.map==='dom'||S.map==='lindenanger'||/^morgen/.test(S.map)||S.chap>UW.r.k[1]||!UW.r.ids.every(has))return uwEnde();
   const frei=mode==='walk'&&!busy&&!stack.length&&fade<.05&&!B;
   // Kurz warten, bevor es nach einer Unterbrechung weitergeht
   if(!frei){UW.weg=350;UW.el.classList.remove('an');return}

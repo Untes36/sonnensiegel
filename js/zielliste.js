@@ -4,7 +4,7 @@
    Wie lange ein Ziel offen bleibt, steht nirgends von Hand: zlFristen() stellt sich die späteren Kapitel vor und fragt goalTeile(),
    ob das Ziel dort noch in der Liste stünde. Neue Nebenziele brauchen deshalb hier keinen Eintrag.
    Ausnahme: Was die Hauptgeschichte verlangt, kann man nicht verpassen und gehört in ZL_PFLICHT. */
-const ZL_PFLICHT=/^(grenze|kessel|hauke|bertold|koloss|stadt|turm|ttfehlt|k6_.*)$/;
+const ZL_PFLICHT=/^(grenze|kessel|hauke|bertold|koloss|stadt|turm|ttfehlt|k[67]_.*)$/;
 // Bloße Tipps, die später zwar verschwinden, aber weiter gelten: Die Schmiedin arbeitet auch nach Kapitel 5
 const ZL_TIPP=new Set(['schmied']);
 // Kleine Karten zählen in der Liste zum Ort davor
@@ -14,13 +14,13 @@ const zlOrt=m=>{const o=weltOrt(m);return ZL_ZU[o]||o};
 const zlOrtName=o=>tr(MAPS[o]?MAPS[o].name:o);
 
 /* ---------- Bis wann ist ein Ziel offen? ---------- */
-// Spätere Stände der Geschichte: [Kapitel, was dann gilt]. Kapitel 6 zweimal, am Anfang des Wegs nach Aurenhall und kurz vor dem Ende.
+// Spätere Stände der Geschichte: [Kapitel, was dann gilt]. Kapitel 6 zweimal, am Anfang des Wegs nach Aurenhall und kurz vor dem Ende (nach Kapitel 7).
 const ZL_WEG={hexe:1,ch3:1,klamm:1,stein:1,hoehle:1,auEnde:1,final:1,endB:1,route:1,vorNacht:1};
 const ZL_SPAETER=[
   [3,s=>{s.chap=3;Object.assign(s.flags,{hexe:1,ch3:1})}],
   [4,s=>{s.chap=3;Object.assign(s.flags,{hexe:1,ch3:1,au:2,auW:s.flags.auW||'o'})}],
   [5,s=>{s.chap=4;Object.assign(s.flags,{hexe:1,ch3:1,klamm:1,stein:1,hoehle:1,au:7,auW:s.flags.auW||'o',auEnde:1})}],
-  [6,s=>zlWeg(s,{})],[6,s=>zlWeg(s,{k6:7,k6End:1,livGrab:1,turmTop:1})]];
+  [6,s=>zlWeg(s,{})],[6,s=>zlWeg(s,{k6:7,k6End:1,k7:6,k7End:1,livGrab:1,turmTop:1})]];
 // Mit dem Siegel verlässt auch Brann die Gruppe
 function zlWeg(s,f){s.chap=4;s.seal=false;s.party=s.party.filter(m=>m.id!=='brann');Object.assign(s.flags,ZL_WEG,{au:7,auW:s.flags.auW||'o'},f)}
 // Map: Name des Ziels → letztes Kapitel, in dem es offen ist. Ziele ohne Frist fehlen.

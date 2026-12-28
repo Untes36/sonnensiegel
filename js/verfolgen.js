@@ -256,7 +256,7 @@ function kartenZeichen(g,mk,B_,H_,Z_,seen,ziele){
   g.lineWidth=4;g.strokeStyle='#6a4524';g.strokeRect(2,2,B_*Z_-4,H_*Z_-4);g.lineWidth=1.5;g.strokeStyle='#e0a83c';g.strokeRect(5,5,B_*Z_-10,H_*Z_-10);
 }
 // Zu welchem Ort der Weltkarte gehört eine Karte?
-const WELT_ZU={turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt',gildenhof:'stadt',taverne:'stadt',lindenanger:'dorf',ustrine:'stadt',uskuno:'stadt',usjule:'stadt',usrosine:'stadt',usdorte:'stadt',nimmerschloss:'nimmertag',nimmerkeller:'nimmertag',heldenhalle:'burg'};
+const WELT_ZU={turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt',gildenhof:'stadt',taverne:'stadt',lindenanger:'dorf',morgenhang:'grab',morgensang:'grab',ustrine:'stadt',uskuno:'stadt',usjule:'stadt',usrosine:'stadt',usdorte:'stadt',nimmerschloss:'nimmertag',nimmerkeller:'nimmertag',heldenhalle:'burg'};
 const weltOrt=m=>m==='rastplatz'?weltOrt(lgVon().map):WELT_ZU[m]||m;
 async function worldMap(){
   if(S.rb||S.tt)return toast('In einer Erinnerung gibt es keine Karte');
