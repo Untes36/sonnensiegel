@@ -24,7 +24,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let schlecht = 0; const soll = (ok, t) => { console.log(ok ? '✓' : '✗', t); if (!ok) schlecht++; };
 
 await Promise.all([['de', { viewport: { width: 1600, height: 900 } }], ['en', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }]].map(async ([lang, sicht]) => {
-  const de = lang === 'de', K = (n, name) => `${de ? 'Kapitel' : 'Chapter'} ${n} · ${name}`, von = n => de ? `Kapitel ${n} von 5` : `Chapter ${n} of 5`;
+  const de = lang === 'de', K = (n, name) => `${de ? 'Kapitel' : 'Chapter'} ${n} · ${name}`, von = n => de ? `Kapitel ${n} von 10` : `Chapter ${n} of 10`;
   const ctx = await browser.newContext({ ...sicht, serviceWorkers: 'block' }), page = await ctx.newPage(), fehler = [];
   page.on('pageerror', e => fehler.push(String(e.stack).slice(0, 300)));
   await ctx.addInitScript(([l, s]) => {

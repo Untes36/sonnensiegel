@@ -606,7 +606,7 @@ async function campfire(){
   await Nar(ok?'Die Gruppe ist erholt. Spielstand gespeichert.':'Die Gruppe ist erholt. Speichern ist in diesem Browser nicht möglich.');
   if(ok&&await ask('Zusätzlich in einen festen Speicherplatz schreiben?',['Nein, weiter','Platz wählen'])===1)await saveMenu();
   if(await seranaFeuer())return;
-  if(S.flags.route&&!S.flags.vorNacht&&!S.flags.aurelBoss){await vorNacht();return}
+  if(S.flags.route&&!S.flags.vorNacht&&!S.flags.aurelBoss&&k6NachtOk()){await vorNacht();if(S.flags.k6||S.flags.k6Skip)S.kapNeu=1;save();return}
   await campTalk();
   const rb=rbNext();if(rb&&mode==='walk')await rbFrage(rb);
 }
@@ -1432,7 +1432,7 @@ async function hoehleExit(){
   S.flags.route=1;
   if(bund()==='daemmerung'){await Ly('Aber nicht neben der Dämmerung. Nicht neben denen, die die Schatten rufen. Ich gehe allein vor.');}
   else if(!has('lyra')){const m=S.lyraM||mkMember('lyra',joinLv());S.lyraM=null;for(const k of ['jit','flash','hurtT'])delete m[k];const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;S.party.splice(1,0,m);toast('Lyra schließt sich an!')}
-  await vorNacht();
+  if(await k6Beginn())return;// Kapitel 6: js/weidenau.js
   await routeHinweis();
   await Nar('Ziel: die Kathedrale des Lichts in Aurenhall. Westlich der Sonnenburg.');
   save();await go('feld',22,18);

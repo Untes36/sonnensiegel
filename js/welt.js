@@ -491,7 +491,7 @@ function drawPort(c,o,ex,talk,blink){
 
 // exprOf (Gefühl aus dem Text) und lebendig (Gesicht in Bewegung) stehen in lebendig.js
 const SHADOW_NAMES=new Set(['Schatten','Schattenkind','Schattenklinge']);
-const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Imperia:'imperia','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'gesa','Knappe Tobi':'ritter','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
+const PORT={Palastwache:'wache',Marktfrau:'haendlerin',Bauer:'bauer',Siedler:'siedler',Siedlerin:'siedlerin',Schattenklinge:'tarek',Tarek:'tarek',Schatten:'fluechtling',Schattenkind:'kind',Imperia:'imperia','Novizin Clara':'nonne','Wäscherin Ute':'baeuerin','Witwe Gesa':'gesa','Knappe Tobi':'tobi','Alter Fischer':'fischer','Kapuzengestalt':'kultist','Bruder Benedikt':'benedikt','Mutter Hedda':'hedda','Wurzelhändler':'wurzelh','Dämmerkultist':'kultist','Dämmerkultistin':'kultistin','Feldherr Magnus':'magnus',Magnus:'magnus','Königlicher Ritter':'koenigsritter','König Severus':'severus',Severus:'severus',Ausrufer:'ausrufer',Wanderhändler:'haendler',Gunnar:'bergfuehrer',Bertold:'einsiedler',Hauke:'kapitaen',Ansgar:'schmied',Jorin:'hirte',Ilsa:'hexe',Hohepriester:'aurel','Aurelian, der Hohepriester':'aurel','Mutter Oda':'oda','Schwester Agnes':'nonne',Hehler:'hehler',Flüchtling:'fluechtling',Flüchtende:'fluechtlingin',Ordensritter:'ritter',Inquisitor:'inquis',Aurelian:'aurel',Mara:'mara',Wirt:'wirt',Wache:'wache',Tomek:'tomek',Mila:'mila',Hanne:'hanne','Bürger':'buerger',Junge:'kind',Schattenhirte:'hirte',Nebelhexe:'hexe','Händlerin':'haendlerin'};
 function portraitLook(name){
   if(!name||!S)return null;
   const m=S.party.find(x=>x.n===name);if(m)return{o:lookOf(m)};
@@ -604,7 +604,7 @@ function ents0(){
         {id:'kind',x:21,y:14,look:'kind',talk:talkKind},
         {id:'buerger',x:8,y:10,look:'buerger',talk:talkBuerger},
         {id:'benedikt',x:9,y:6,look:'benedikt',talk:talkBenedikt},
-        {id:'tobi',x:17,y:8,look:'ritter',talk:talkKnappe},
+        {id:'tobi',x:17,y:8,look:'tobi',talk:talkKnappe},
         {id:'ausrufer',x:15,y:10,look:'ausrufer',talk:talkAusrufer},
         {id:'wache',x:24,y:7,look:'wache',talk:()=>say('Wache',S.chap<3?'Gute Jagd, {Herr|Herrin} Kael. Möge das Licht Eure Klinge führen.':'Man hört, Ihr habt den Nebelwald gesäubert. Die Siedler packen schon ihre Wagen.')}].filter(Boolean);
     case 'feld':return[

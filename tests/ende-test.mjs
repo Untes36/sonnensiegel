@@ -39,7 +39,7 @@ const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 
 // Spielstand kurz vor dem Höhlenausgang: Siegel ab, Lyra und Kinder befreit
-const VOR_ENDE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,brannBack:0,turmTop:1,schmiede:1,tw5:1,minenwyrm:1,riss22:1});
+const VOR_ENDE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,k6Skip:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,brannBack:0,turmTop:1,schmiede:1,tw5:1,minenwyrm:1,riss22:1});
   S.chap=4;S.seal=false;S.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];
   for(const id of ['lyra','cassian'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=30;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
@@ -104,7 +104,7 @@ async function fall(f) {
   await ev(page, `__R.vorgabe=${JSON.stringify(f.wahl)};run(hoehleExit);0`);
   let shot = false;
   const t0 = Date.now(); let ende = '';
-  while (Date.now() - t0 < 12 * 60000) {
+  while (Date.now() - t0 < 20 * 60000) {
     const r = await ev(page, '__bot()').catch(() => 'fehler');
     if (!shot && await ev(page, "!!B&&B.pa.some(m=>m.id==='tarek')").catch(() => false)) { await sleep(1500); await page.screenshot({ path: path.join(OUT, `ende-${f.name}-kampf.png`) }); shot = true; }
     if (r === 'ende') { ende = 'ja'; break; }

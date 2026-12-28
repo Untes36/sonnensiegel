@@ -156,7 +156,7 @@ const alle = {
     await spiele(page, "placePlayer(17,12);await trig(17,12)", [['Break the ritual', 0]]); soll(await F(page, "f.endB===1&&f.hsIgn===1&&!S.seal"), 'Siegel nicht abgenommen');
     soll(!await ev(page, "S.map='feld',S.clk=20,isNight()"), 'Nacht bleibt trotz gebrochenem Ritual');
     await spiele(page, "S.map='hoehle';placePlayer(11,0);await hoehleExit()", [['Aurenhall', 1]]); soll(await F(page, "f.route===1&&S.map==='feld'"), 'Weg nach Aurenhall fehlt');
-    soll(await rede(page, 'glashalle', 'nyra'), 'Nyra fehlt'); soll(!await ev(page, "ents().some(e=>e.id==='ignacius')"), 'Imperia lebt noch'); const g = await ZIEL(page); soll(/Grave|Barrow/i.test(g.t + g.h), 'Ziel danach: ' + g.t); }),
+    soll(await rede(page, 'glashalle', 'nyra'), 'Nyra fehlt'); soll(!await ev(page, "ents().some(e=>e.id==='ignacius')"), 'Imperia lebt noch'); const g = await ZIEL(page); soll(/Tomek/i.test(g.t + g.h), 'Ziel danach: ' + g.t); }),
   // Orden: alles wie vorher
   orden: () => lauf({ name: 'orden', lang: 'de' }, async (page, soll) => {
     await ev(page, start(FQ3 + LAGE, 3)); soll(await ev(page, "hsWeg()===''&&!ch3Open()"), 'Orden: Klamm offen'); let g = await ZIEL(page); soll(/Aurelian/.test(g.h) && /Bericht/.test(g.t), 'Orden: Ziel ' + g.t);
