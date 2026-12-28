@@ -228,3 +228,5 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Unterstadt: Häuser, Gefallen, Suppenabend
 
 `node unterleben-test.mjs` (etwa anderthalb Minuten) prüft js/unterleben.js und js/suppenabend.js: die fünf Gefallen, den Suppenabend, die Nacht bei Dorte, das Wiedersehen in der Nacht der Fackeln, die Häuser danach, alte Spielstände und das Englische. `--nur=orden-de,kreis-en,daemmerung-en,alt` wählt Durchläufe aus, `--bilder` legt Bilder nach ergebnis/unterleben/. Das ganze Kapitel spielt weiter `aufstand-test.mjs` durch.
+
+`node schueler-test.mjs` (etwa eineinhalb Minuten, mit `--nur=mild,hart` in Teilen startbar) prüft Kaels Schüler (js/schueler.js): alle vier Treffen auf der Karte in den Richtungen mild, hart und gemischt, den Kampf ohne Gegenwehr, alle vier Ausgänge, Mettes Heft, die Tafel in jedem Ende, Vorbeigehen ohne Reden, Speichern und Laden und alle Texte, auf Deutsch und Englisch, mit Kael und Kaela. `--bilder=ordner` speichert Bilder.
