@@ -51,25 +51,20 @@ LI_ORT.heldenhalle={art:'innen',t:['#fff4de','#b8b0cc'],kante:['255,226,170',.6]
 {const alt=wantMusic;wantMusic=function(){const r=alt();return r&&S&&S.map==='heldenhalle'&&mode==='walk'&&!BGM?'kloster':r}}
 
 /* ---------- Statuen, Sockel, Gedenksteine ---------- */
-// Statue: dieselbe Figur, nur in Stein; das Siegel auf der Brust ist vergoldet
-{const ton=zgTon('#2c2a3c','#8b8899','#f6f1e6',.95),AUG={EYE:'#3a3848',IRI:'#5a5868',HL:'#e8e4de'},alt=hdMake;
-  hdMake=function(o){if(!o.stein)return alt(o);const{stein,...r}=o,P=alt(r),L=P.map(e=>e.slice?e.slice():{...e});if(P.ho)L.ho=P.ho;zgFaerben(L,0,'ehst',ton);for(const e of L)if(AUG[e[4]])e[4]=AUG[e[4]];return L}}
-const ehStein=(lk,pose)=>({...lk,stein:1,seal:true,pose,eye:'open',fr:0,sw:0});
+// Statuen aus geisterbild.js: Alrun und Walram schauen nach rechts, Isolde und Rainald nach links, alle zur Mitte
+const EH_STATUE={k:1.15,kk:1.1,b:96,x:48,h:112,art:'stein'};
+function ehStatueMalen(id,x,y,sp){const J=ehbHalt(id,'statue');g.drawImage(ehbBild(id,{...EH_STATUE,J,sp}),Math.round(x)-48,Math.round(y)-111)}
 function ehSockel(R,x,y,b,h){R(x-2,y+13,b+4,4,'rgba(30,24,50,.35)');R(x-1,y+15-h,b+2,h+1,'#1a1626');R(x,y+16-h,b,h-1,'#b4aebf');R(x,y+16-h,b,2,'#efecf2');R(x,y+18-h,2,h-4,'#d0ccd8');R(x+b-2,y+18-h,2,h-4,'#8c869c');R(x-1,y+13,b+2,3,'#1a1626');R(x,y+13,b,2,'#c8c4d0');
   R(x+5,y+19-h,b-10,5,'#5a3c18');R(x+6,y+20-h,b-12,3,'#d8a84a');for(let i=0;i<b-14;i+=3)R(x+7+i,y+21-h,2,1,'#8a6024')}
 ORT_BILD.ehstatue=function(R,x,y,e){ehSockel(R,x-6,y,28,13);const wahr=ehSt(e.id_)===3;
-  fig(ehStein(LK['eh'+e.id_],e.id_==='walram'?'guard':'idle'),x-16,y-61,2,{hd:1});
+  ehStatueMalen(e.id_,x+8,y+4,e.id_==='isolde'||e.id_==='rainald'?1:0);
   // Wer die Wahrheit gehört hat, geht: Zu Füßen der leeren Statue liegen Blumen
   if(wahr)for(const[a,b,c]of[[-4,10,'#e8587a'],[0,12,'#f4f0ff'],[4,10,'#ffd060'],[9,12,'#8ab8ff'],[14,10,'#e8587a'],[18,12,'#f4f0ff']]){R(x+a,y+b+1,1,4,'#4a7a3a');R(x+a-1,y+b-1,3,3,'#1a1626');R(x+a-1,y+b-1,3,2,c)}};
 ORT_BILD.ehsockel=function(R,x,y){const X=x+8;ehSockel(R,X-8,y,32,15);
-  if(S.flags.eh_tuch){const k=S.party.find(m=>m.id==='kael')||mkMember('kael');fig(ehStein(lookOf(k),'guard'),X-16,y-63,2,{hd:1});
+  if(S.flags.eh_tuch){const k=S.party.find(m=>m.id==='kael')||mkMember('kael');ehStatueMalen(lookOf(k).pid==='kaela'?'kaela':'kael',X+8,y+2,0);
     // das Tuch liegt daneben
     R(X+18,y+9,16,7,'#1a1626');R(X+19,y+10,14,5,'#7a2436');R(X+21,y+9,7,3,'#a83a4a');R(X+20,y+13,12,1,'#d8a84a');return}
-  const w=Math.round(Math.sin(now/1400)),V=[[-9,-60,18],[-12,-56,24],[-13,-48,26],[-15,-40,30],[-17,-28,34],[-18,-14,36],[-19,0,38]];
-  for(let i=0;i<V.length;i++){const[a,b,c]=V[i],h=(V[i+1]?V[i+1][1]:8)-b;R(X+8+a-1,y+b-1,c+2,h+2,'#1a1626')}
-  for(let i=0;i<V.length;i++){const[a,b,c]=V[i],h=(V[i+1]?V[i+1][1]:8)-b;R(X+8+a,y+b,c,h,'#7a2436');R(X+8+a,y+b,3,h,'#a83a4a');R(X+8+a+c-4,y+b,4,h,'#561626')}
-  for(const[a,o]of[[-6,-50],[1,-54],[8,-46],[-11,-26],[12,-24]]){R(X+8+a+(o>-30?w:0),y+o,1,-o+6,'#561626');R(X+9+a+(o>-30?w:0),y+o,1,-o+6,'#9a3244')}
-  R(X-11,y+6,38,2,'#d8a84a');for(let i=0;i<13;i++)R(X-11+i*3,y+8,1,2,'#d8a84a')};
+  g.drawImage(ehbVerhuellt(Math.round(Math.sin(now/1400)*2)/2),X+8-48,y+10-111)};
 ORT_BILD.ehtor=function(R,x,y){R(x-3,y-13,22,29,'#1a1020');R(x-2,y-12,20,28,'#b8b0c4');R(x-2,y-12,20,1,'#f0ecf4');R(x,y-8,16,24,'#1a1020');R(x+1,y-7,7,23,'#7a4e2c');R(x+8,y-7,7,23,'#6a4224');R(x+1,y-7,14,1,'#a87848');for(const a of[-3,5,12]){R(x+1,y+a,14,1,'#d8a84a')}R(x+6,y+4,1,3,'#f0d080');R(x+9,y+4,1,3,'#f0d080');
   // goldene Sonne im Giebel
   R(x+5,y-17,6,6,'#1a1020');R(x+6,y-16,4,4,'#ffd34a');R(x+7,y-19,2,2,'#e0a92c');R(x+3,y-15,2,2,'#e0a92c');R(x+11,y-15,2,2,'#e0a92c')};
@@ -77,10 +72,15 @@ ORT_BILD.ehstein=function(R,x,y,e){const an=ehWach(e.id_);R(x,y+12,17,3,'rgba(20
   R(x+6,y-4,4,4,an?'#cfe6ff':'#d8a84a');R(x+7,y-6,2,8,an?'#cfe6ff':'#d8a84a');R(x+4,y-3,8,2,an?'#cfe6ff':'#d8a84a');for(const b of[4,6,8])R(x+5,y+b,6-(b===8?2:0),1,'#4a465a');
   if(ehSt(e.id_)===3){R(x+1,y+9,3,3,'#1a1626');R(x+1,y+9,3,2,'#f4f0ff');R(x+2,y+12,1,2,'#4a7a3a')}};
 // Wacht der Geist, trägt der Stein das Licht für ihn: ehwach_<name> leuchtet dort, wo der Geist steht
-for(const id of EH_IDS){const E=EH[id],dx=(E.x-E.stein[0])*16,dy=(E.y-E.stein[1])*16;LI_DING['ehwach_'+id]=[46,'178,212,255',dx+8,dy,.8];
+for(const id of EH_IDS){const E=EH[id],dx=(E.x-E.stein[0])*16,dy=(E.y-E.stein[1])*16;LI_DING['ehwach_'+id]=[46,'178,212,255',dx+8,dy-10,.5];
   ORT_BILD['ehwach_'+id]=function(R,x,y,e){const k=.5+.5*Math.sin(now/600),X=x+dx+8,Y=y+dy;g.save();for(const[r,a]of[[24,.07],[17,.09],[11,.1]]){g.globalAlpha=a+.03*k;g.fillStyle='#a8ccff';g.beginPath();g.ellipse(X,Y+2,r,r*1.15,0,0,7);g.fill()}
     for(let i=0;i<5;i++){const q=(now/2600+i*.2)%1;g.globalAlpha=(1-q)*.85;g.fillStyle='#e8f4ff';g.fillRect(Math.round(X-8+i*3.6+Math.sin(now/500+i)*2),Math.round(Y+12-q*34),1,1)}g.restore();ORT_BILD.ehstein(R,x,y,e)}}
-LI_FLACH.add('ehtor');
+LI_FLACH.add('ehtor');LI_FLACH.add('ehgeist');
+// Walram steht Wache, das Schwert vor sich; nach dem Kampf ist es im Moor versunken
+// Geister leuchten von selbst: Was die Nacht über sie legt, wird danach zum Teil wieder aufgehellt
+let ehLeucht=[];
+ORT_BILD.ehgeist=function(R,x,y,e){const o={art:e.mensch?'mensch':'geist',links:e.links,alpha:e.alpha,pose:e.id_==='walram'?(S.flags.eh_wkampf>=2?'leer':'statue'):'idle'};ehbKarte(e.id_,x,y,o);ehLeucht.push([e.id_,x,y,o])};
+{const alt=ortsDunkel;ortsDunkel=function(ox,oy){alt(ox,oy);const l=ehLeucht;ehLeucht=[];for(const[id,x,y,o]of l)ehbKarte(id,x,y,{...o,alpha:(o.alpha==null?1:o.alpha)*(o.art==='mensch'?.5:.68),nach:1})}}
 
 /* ---------- Texte ---------- */
 RISS_K.isolde='Einundzwanzig Risse. Und dann hat sie nicht mehr hingesehen.';RISS_K.sockel='Achthundertzwölf. Das ist dieses Jahr.';
@@ -322,20 +322,20 @@ async function ehHartwinTalk(){const f=S.flags;if(!f.eh_hart){f.eh_hart=1;save()
 let ehDomZeig=null;// die freien Geister, während sie in der Kathedrale stehen
 {const alt=fraktionEnts;fraktionEnts=function(){
   const a=alt();
-  if(ehDomZeig&&S.map==='dom')for(const e of ehDomZeig){a.push({...e,look:'eh'+e.id_,alpha:.8});}
+  if(ehDomZeig&&S.map==='dom')for(const e of ehDomZeig){a.push({...e,prop:'ehgeist',links:e.x>S.x?1:0,alpha:.86});}
   if(!ehDa())return a;
   const p=(id,x,y,o)=>{if(!(S.x===x&&S.y===y)&&!a.some(e=>e.x===x&&e.y===y))a.push({id,x,y,...o})};
   if(S.map==='burg')p('ehtor',10,4,{prop:'ehtor',ortsname:'Halle der Helden',talk:ehTor});
   else if(S.map==='heldenhalle'){
     for(const[id,x]of[['alrun',3],['walram',6],['isolde',13],['rainald',16]])p('ehs_'+id,x,7,{prop:'ehstatue',id_:id,talk:()=>ehStatue(id)});
-    p('ehsockel',9,5,{prop:'ehsockel',talk:ehSockelTalk});p('ehsockel2',10,5,{spot:1,talk:ehSockelTalk});
+    p('ehsockel',9,6,{prop:'ehsockel',talk:ehSockelTalk});p('ehsockel2',10,6,{spot:1,talk:ehSockelTalk});
     if(ehHartwin())p('ehhartwin',12,9,{look:'ehhartwin',talk:ehHartwinTalk});
     for(const[x,y]of[[2,10],[17,10],[7,3],[12,3]])p('ehl'+x+y,x,y,{prop:'leuchter',spot:0,talk:()=>Nar('Bienenwachs. Jemand schneidet jeden Tag die Dochte.')});
   }
   else for(const id of EH_IDS){const E=EH[id];if(E.map!==S.map||S.chap<E.ab)continue;
     p('ehg_'+id,...E.stein,{prop:ehWach(id)?'ehwach_'+id:'ehstein',id_:id,talk:()=>Nar(ehSt(id)===3?'Der Stein steht noch. Es wartet niemand mehr daneben. Jemand hat eine Blume hingelegt.':EH_STEIN[id])});
     if(ehWach(id)&&!(S.x===E.x&&S.y===E.y)&&!a.some(e=>e.x===E.x&&e.y===E.y)){const w=ehWahr===id;
-      a.push({id:'eh_'+id,x:E.x,y:E.y,look:'eh'+id+(w?'w':''),alpha:w?1:.78+.08*Math.sin(now/700),talk:()=>ehGeist(id)})}}
+      a.push({id:'eh_'+id,x:E.x,y:E.y,prop:'ehgeist',id_:id,mensch:w,links:S.x<E.x?1:0,alpha:w?1:.88+.08*Math.sin(now/700),talk:()=>ehGeist(id)})}}
   return a}}
 wrEN({'Bienenwachs. Jemand schneidet jeden Tag die Dochte.':'Beeswax. Someone trims the wicks every day.'});
 // Nebenziele: erst die Halle, dann die Orte, deren Inschrift Kael gelesen hat, am Ende der fünfte Sockel
@@ -359,7 +359,9 @@ ACH.push({id:'ehelden',n:'Vier Lieder',d:'Hör dir an, was die vier früheren Tr
 async function ehDom(){
   const da=ehFrei();if(!da.length){if(ehFertig())await sz('ehDomLeer');return}
   const M=MAPS.dom,zu=new Set(ents().map(e=>e.x+','+e.y)),pl=[];
-  for(let r=1;r<5&&pl.length<da.length;r++)for(const[a,b]of[[-r,0],[r,0],[-r,1],[r,1],[0,r],[-r,-1],[r,-1]]){const x=S.x+a,y=S.y+b;if(pl.length<da.length&&M.rows[y]&&M.rows[y][x]&&!SOLID.has(tileAt(M,x,y))&&!zu.has(x+','+y)&&!pl.some(q=>q[0]===x&&q[1]===y))pl.push([x,y])}
+  // links und rechts von Kael, mit Abstand: Die Geister sind groß und dürfen einander nicht verdecken
+  const felder=[];for(let b=-2;b<=2;b++)for(let a=-6;a<=6;a++)if(a)felder.push([a,b,Math.abs(a)+Math.abs(b)*1.6]);felder.sort((p,q)=>p[2]-q[2]);
+  for(const eng of[0,1])for(const[a,b]of felder){const x=S.x+a,y=S.y+b;if(pl.length<da.length&&M.rows[y]&&M.rows[y][x]&&!SOLID.has(tileAt(M,x,y))&&!zu.has(x+','+y)&&!pl.some(q=>Math.abs(q[0]-x)<(eng?1:2)&&Math.abs(q[1]-y)<(eng?1:3)))pl.push([x,y])}
   ehDomZeig=da.slice(0,pl.length).map((id,i)=>({id:'ehd_'+id,id_:id,x:pl[i][0],y:pl[i][1]}));
   try{await sz('ehDom');for(const id of da)await sz('ehDom_'+id);await sz('ehDomEnde')}finally{ehDomZeig=null}
   healAll();save();
@@ -378,10 +380,10 @@ HK_PSK.dievormir=async function(u){const ts=aliveEn();B.ehRief=1;await castP(u,'
   for(const m of alivePa()){const v=Math.min(m.st.mhp-m.hp,Math.round(m.st.mhp*.3));if(v>0){m.hp+=v;healFx(m,v)}setBuf(m,'def',3);const[x,y]=pC(m);fx(x,y-24,'Abwehr ↑','#cfe6ff');await sleep(80)}
   await sleep(420);for(const t of ts)if(t.hp>0){hurt(t,Math.max(phys(u,t,1.3).d,magi(u,t,1.3)),1,{heavy:1});await sleep(70)}
   await sleep(500);await uncastP(u);quiet();for(const t of ts)await afterHit(t)};
-const EH_PLATZ=[['rainald',180,88,'guard'],['walram',156,126,'strike'],['isolde',188,146,'guard'],['alrun',216,176,'cast']];
+const EH_PLATZ=[['rainald',172,98,'guard'],['walram',156,126,'strike'],['isolde',188,146,'guard'],['alrun',216,176,'cast']];
 TK.dievormir={col:'#cfe6ff',z:9,vor(){tkGrund('#0a1430',.62,2600);
     EH_PLATZ.forEach(([id,x,y,pose],i)=>{tkSpaeter(i*130,()=>{tkRing(x,y,26,'#cfe6ff',760,.32,3);sfx('heal')});
-      tkBild(2300-i*130,k=>{const a=ulA(k,.18,.28),frei=S.flags['eh_'+id]===3;tkSchein(x,y-22,40,'#a8ccff',a*.4);g.globalCompositeOperation='source-over';fig({...LK['eh'+id],pose:k>.42&&k<.7?pose:'idle',eye:'open',fr:0,sw:0},Math.round(x-18),Math.round(y-48-EASE.o(ulK(k,0,.25))*2),1.5,{hd:1,alpha:a*(frei?.88:.62)});
+      tkBild(2300-i*130,k=>{const a=ulA(k,.18,.28),frei=S.flags['eh_'+id]===3;tkSchein(x,y-22,40,'#a8ccff',a*.4);g.globalCompositeOperation='source-over';g.globalAlpha=a*(frei?.95:.72);g.drawImage(ehbBild(id,{art:'geist',k:.9,kk:1.12,b:110,x:55,h:88,sp:1,w:Math.round(Math.sin(k*9)*4)/4,J:ehbHalt(id,k>.42&&k<.7?pose:'idle')}),Math.round(x-55),Math.round(y-86-EASE.o(ulK(k,0,.25))*4));
         for(let j=0;j<4;j++){const q=(k*2+j*.25)%1;g.globalAlpha=a*(1-q);g.fillStyle='#ffffff';g.fillRect(Math.round(x-10+j*7),Math.round(y-q*50),1,2)}},{warten:i*130})});return 900},
   trifft(t,x,y){const f=eF(t)[1];tkHieb(x,y,-.7,36,'#cfe6ff',5,420);tkHieb(x,y,.6,30,'#ffffff',3,380,90);ulSaeule(x,f-2,10+t.s*3,'#a8ccff','#ffffff',560,.5);tkFunken(x,y,20,['#ffffff','#a8ccff','#6684b2'],{vmax:130,vy:-40,g:0})},
   heilt:(m,x,y)=>tkHeilung(x,y,'#a8ccff','#ffffff')};
@@ -409,16 +411,28 @@ const EH_SCHERBE=.45,EH_MANTEL=1/3;
 {const alt=battle;battle=async function(ids,o){try{return await alt(ids,o)}finally{if(S&&S.party)for(const m of S.party)delete m.ehErst}}}
 wrEN({'Magie ↑':'Magic ↑','Doppelt!':'Double!'});
 
-/* ---------- Drei Bolzen in Rainalds Brust ---------- */
-ZG_MENSCH.ehbolzen={vorn(M,z){M.ruck(z.X,z.Y);for(const[a,b]of[[38,39],[42,43],[37,46]]){M.ln(a,b,a-7,b-2,'#2a2030',2);M.ln(a,b,a-7,b-2,'#c8b48a');M.p(a-4,b-1,'#ffffff',1,1);M.p(a-8,b-3,'#e8f0ff',2,1)}}};
-
 /* ---------- Walrams Auftritt, zweite Gestalt, angekündigter Angriff ---------- */
 ZF_BLEIBT.add('ehwalram');
 ZG.ehwalram={mensch:1,lk:{cape:null},c:['#26365a','#a8ccff','#ffffff']};
-// Hinter ihm stehen die Häuser. In jedem brennt noch Licht
-ZG_MENSCH.ehwalram={hinten(M,z){M.ruck(z.X*.4,0);const h=gbRamp('#24304e','#0a0e1e','#6a84b8');
-    for(const[x,y,b,n]of[[8,60,13,12],[70,60,13,13],[20,52,11,11],[60,51,11,12],[40,46,12,12]]){M.v([[x-b*.5,y],[x-b*.5,y-n],[x+b*.5,y-n],[x+b*.5,y]],h);M.v([[x-b*.72,y-n+.6],[x,y-n-b*.62],[x+b*.72,y-n+.6]],h);M.g(x,y-n*.62,x,y-n*.3,1.7,1.7,(Math.round(x)+(z.q?1:0))%2?'#ffd880':'#ffb850',null,0)}},
-  vorn(M,z){zgSchramme(M,z);zgRiss(M,[[43,40],[40,44],[43,48],[39,53]],['#26365a','#a8ccff','#ffffff'],1);M.ruck();zgFunken(M,[[16,34,.8],[66,30,.8],[58,56,.8]],['#26365a','#a8ccff','#ffffff'],z.q)}};
+// Häuser und Riss der zweiten Gestalt malt hdMake gleich darunter
+ZG_MENSCH.ehwalram={};
+// Er ist fein gemalt und steht darum im Maßstab 1; Füße und Mitte wie bei anderen Bossen in Menschengröße
+{const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);if(id==='ehwalram'){e.x+=8;e.y+=14}return e}}
+/* ---------- Walram fein gemalt im Kampf ----------
+   hdMake liefert Streifen auf dem Raster 24 mal 32 (Füße bei y=32), Menschen schauen darin nach links. LK mit ehb:<name> kommt von hier,
+   nach bewegung.js und zweitgestalt.js, damit Haltung, Atem und zweite Gestalt aus denselben Gelenken entstehen */
+const EHB_HAUS=[[-41,1,17,17],[41,0,17,18],[-24,-9,14,14],[27,-10,14,15]];
+{const alt=hdMake;hdMake=function(o){if(!o.ehb)return alt(o);
+  const id=o.ehb,z=o.zw||{s:o.sw?1:0,f:0,n:0,h:0},m=p=>({run:'strike',victory:'cast',kneel:'hurt',ko:'hurt'}[p]||p||'idle'),J0=ehbHalt(id,m(o.pose)),J={...(z.v?ehbMisch(ehbHalt(id,m(z.v)),J0,z.k):J0)};
+  J.dx=(J.dx||0)+(z.n||0)*14;J.dy=(J.dy||0)-(z.h||0)*10;const B=124,H=100,U=62,wa=o.zgm==='ehwalram';
+  const{C}=ehbMal(id,{art:'geist',k:.95,kk:1.12,J,b:B,h:H,x:U,sp:1,w:Math.round(((z.s||0)*2.2-1+(z.f||0))*5)/5,a:(z.s||0)*.8,zu:o.eye==='blink'||o.eye==='closed'||o.eye==='hurt',auf:o.eye==='hurt'||o.pose==='strike',li:[.42,-.66,.62]});
+  const P=[],oy=32-(H-2),streif=C=>{for(let y=0;y<H;y++)for(let x=0;x<B;){const c=C[y*B+x];if(!c){x++;continue}let n=1;while(x+n<B&&C[y*B+x+n]===c)n++;P.push([x-U+12,y+oy,n,1,c]);x+=n}};
+  // zweite Gestalt: hinter ihm stehen die Häuser, in jedem brennt noch Licht; durch seine Rüstung läuft ein Riss
+  if(wa){for(const[x,y,b,h]of EHB_HAUS){const X=12+x,Y=32+y;for(let i=0;i<=b*.6;i++){const q=Math.round(b*.72*(i/(b*.6)));P.push([X-q,Y-h-Math.round(b*.6)+i,q*2+1,1,i<2?'#5a78ac':'#1c2848'])}P.push([X-(b>>1),Y-h,b,h,'#26345a'],[X-(b>>1),Y-h,2,h,'#3a4e80'],[X+(b>>1)-2,Y-h,2,h,'#141c36']);const l=(X+Math.round(z.s||0))%2?'#ffd880':'#ffb850';P.push([X-2,Y-h+4,5,6,l],[X,Y-h+4,1,6,'#6a4a20'])}}
+  streif(C);
+  if(wa){const d=J.dx||0;let x=10-d,y=-12;for(const[a,b]of[[1,3],[-3,4],[2,3],[-2,4],[3,3],[-1,3]]){const n=Math.max(Math.abs(a),Math.abs(b));for(let i=0;i<n;i++)P.push([Math.round(x+a*i/n),Math.round(y+b*i/n),1,1,i%2?'#ffffff':'#a8ccff',0]);x+=a;y+=b}
+    for(const[a,b]of[[-16,-26],[38,-30],[-22,-4],[44,-8]])P.push([a,Math.round(b-(z.s||0)*3),1,2,'#dcefff'])}
+  return P}}
 BOA_ZEILE.ehwalram=['Dreiundvierzig Häuser in einer Nacht','Forty-Three Houses in One Night'];wrEN({[BOA_ZEILE.ehwalram[0]]:BOA_ZEILE.ehwalram[1]});
 // Drei Fenster leuchten im Nebel auf. Eines nach dem anderen geht aus, jedes Mal ist er näher
 BOA_SZENE.ehwalram=async function(e,z){const F=[[z.mx-70,z.y-40],[z.mx+58,z.y-46],[z.mx-28,z.y-58]],aus=[0,0,0];

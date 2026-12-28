@@ -7,12 +7,12 @@
 Object.assign(LK,{
   ehalrun:{hair:'#dfeaf8',hs:'long',hmid:1,fem:1,skin:'#c6d8ee',a:{t:'robe',c:'#6684b2',trim:'#dceeff',sash:'#9ab8dc'},cape:'#4a6694',w:{t:'stab',c:'#8aa4c8',o:'#fff2c0'}},
   ehalrunw:{hair:'#8a5430',hs:'long',hmid:1,fem:1,skin:'#eebc9a',a:{t:'robe',c:'#8a4a34',trim:'#e8d0a0',sash:'#d8a040'},cape:'#5a4a3a',w:{t:'stab',c:'#7a5636',o:'#ffd060'}},
-  ehwalram:{hair:'#e6eefa',hs:'short',skin:'#c4d4ea',a:{t:'platte',c:'#aabedc',tab:'#eaf4ff',trim:'#ffffff'},cape:'#7e98c4',legs:'#8298bc',w:{t:'schwert',c:'#eaf6ff',big:1}},
+  ehwalram:{ehb:'walram',hair:'#e6eefa',hs:'short',skin:'#c4d4ea',a:{t:'platte',c:'#aabedc',tab:'#eaf4ff',trim:'#ffffff'},cape:'#7e98c4',legs:'#8298bc',w:{t:'schwert',c:'#eaf6ff',big:1}},
   ehwalramw:{hair:'#9a8a78',hs:'short',skin:'#d8a88a',a:{t:'platte',c:'#a8a498',tab:'#ece4d0',trim:'#d8a838'},cape:'#d8d0c0',legs:'#6a665e',w:{t:'schwert',c:'#c8ccd4',big:1}},
   ehisolde:{hair:'#d4e2f6',hs:'braid',fem:1,skin:'#c8d8ee',a:{t:'platte',c:'#90a8cc',tab:'#5e78a8',trim:'#dcecff'},cape:'#54709e',legs:'#6c86ae'},
   ehisoldew:{hair:'#b8482c',hs:'braid',fem:1,skin:'#f2c6a6',a:{t:'platte',c:'#b0b0b8',tab:'#8a2a34',trim:'#e0a838'},cape:'#6a2430',legs:'#5a5a66'},
-  ehrainald:{hair:'#dce8f8',hs:'long',skin:'#c8d8ee',a:{t:'tunic',c:'#7890b8',trim:'#dcecff'},cape:'#5e78a4',legs:'#5a7098',belt:'#a8bcdc',zgm:'ehbolzen'},
-  ehrainaldw:{hair:'#c8923c',hs:'long',skin:'#eebe98',a:{t:'tunic',c:'#5a6a48',trim:'#d8c890'},cape:'#8a8a8e',legs:'#5a4838',belt:'#6a4426',zgm:'ehbolzen'},
+  ehrainald:{hair:'#dce8f8',hs:'long',skin:'#c8d8ee',a:{t:'tunic',c:'#7890b8',trim:'#dcecff'},cape:'#5e78a4',legs:'#5a7098',belt:'#a8bcdc'},
+  ehrainaldw:{hair:'#c8923c',hs:'long',skin:'#eebe98',a:{t:'tunic',c:'#5a6a48',trim:'#d8c890'},cape:'#8a8a8e',legs:'#5a4838',belt:'#6a4426'},
   ehhartwin:{hair:'#c8c4bc',hs:'bald',beard:'#c8c4bc',skin:'#dca888',a:{t:'leder',c:'#8a7a66'},legs:'#4a443e',w:{t:'hammer',c:'#8a8a92'}}
 });
 {const g_={ehalrun:{f:'langm',auge:'weich',iris:'#eaf8ff'},ehwalram:{f:'glatt',auge:'schmal',iris:'#ffffff',breit:1,braue:1.2,bart:'spitz'},ehisolde:{f:'zoepfe',auge:'schmal',iris:'#eaf8ff'},ehrainald:{f:'wirr',auge:'rund',iris:'#eaf8ff'}},
@@ -24,7 +24,7 @@ nfAnmelden('ehhartwin');
 Object.assign(PORT,{Alrun:'ehalrun',Walram:'ehwalram',Isolde:'ehisolde',Rainald:'ehrainald','Steinmetz Hartwin':'ehhartwin'});
 
 /* ---------- Walram ---------- */
-Object.assign(EN,{ehwalram:{boss:1,real:1,human:1,lvS:1,n:'Walram, der Reine',tn:'Walram, der Reine',look:'ehwalram',hp:980,atk:30,def:14,mag:24,spd:13,xp:420,g:0,
+Object.assign(EN,{ehwalram:{boss:1,real:1,human:1,lvS:1,n:'Walram, der Reine',tn:'Walram, der Reine',look:'ehwalram',hp:980,atk:30,def:14,mag:24,spd:13,xp:420,g:0,sz:1,
   lines:['Haus für Haus. Tür für Tür.','Ein Befehl hat keine Gesichter.','Ihr zögert. Ich habe nie gezögert.']}});
 Object.assign(LORE,{ehwalram:['Walram, der Reine. Er schlug im Jahr 712 die erste Schattenbrut im Irrmoor. Kein Novize, der nicht vor seiner Statue gebetet hätte.',
   'Sein Siegel war ehrlich. Es zeigte ihm Menschen. Er hielt es für kaputt und schlug zu.']});
