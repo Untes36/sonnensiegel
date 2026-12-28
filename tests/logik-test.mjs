@@ -66,7 +66,7 @@ const VOR_HEXE = (fl, risse) => `(()=>{const f=S.flags;Object.assign(f,{intro:1,
   for(const m of S.party){m.lv=16;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
   S.items.trank=20;S.map='wald';placePlayer(12,4);save();return 1})()`;
 const VOR_ENDE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,brannBack:0,turmTop:1,schmiede:1,tw5:1,minenwyrm:1,riss22:1,livGrab:1,wiegenlied:1});
-  S.chap=4;S.seal=false;S.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];let i=0;while(S.riss.length<22)S.riss.push('t'+i++);
+  S.chap=4;S.seal=false;S.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];let i=0;while(S.riss.length<34)S.riss.push('t'+i++);
   for(const id of ['lyra','cassian'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=32;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
   S.items.trank=20;S.items.aether=10;S.map='hoehle';placePlayer(S.x,S.y);save();return 1})()`;
@@ -148,7 +148,7 @@ async function szenen(lang, fem) {
   x = await szene(page, f, "S.flags.vaterWahr=1", 'routeHinweis()'); merk('Hinweis, Vater schon bekannt', x);
   // Brann verlässt die Gruppe in der Höhle
   for (const mit of [1, 0]) {
-    x = await szene(page, f, `S.map='hoehle';S.seal=true;S.chap=4;S.flags.endB=0;S.flags.brannBack=0;S.party=S.party.filter(m=>m.id!=='brann');if(S.bank)S.bank=S.bank.filter(m=>m.id!=='brann');if(${mit})S.party.push(mkMember('brann',16));while(S.riss.length<22)S.riss.push('t'+S.riss.length)`, 'endingB()', [], 180000);
+    x = await szene(page, f, `S.map='hoehle';S.seal=true;S.chap=4;S.flags.endB=0;S.flags.brannBack=0;S.party=S.party.filter(m=>m.id!=='brann');if(S.bank)S.bank=S.bank.filter(m=>m.id!=='brann');if(${mit})S.party.push(mkMember('brann',16));while(S.riss.length<34)S.riss.push('t'+S.riss.length)`, 'endingB()', [], 180000);
     merk('Höhle, ' + (mit ? 'mit' : 'ohne') + ' Brann', x);
     const da = await ev(page, "S.party.some(m=>m.id==='brann')||(S.bank||[]).some(m=>m.id==='brann')");
     ja(abw, !da, 'Brann nach der Höhle noch in der Gruppe');

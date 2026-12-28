@@ -39,11 +39,31 @@ function stats(m){const b=BASE[m.id],l=m.lv-1,q=b.gr;const s={mhp:Math.round(b.h
   const e=m.eq||DEF_EQ[m.id];for(const k in e){const it=EQ[e[k]];if(it){s.atk+=it.atk||0;s.def+=it.def||0;s.mag+=it.mag||0;s.spd+=it.spd||0;const u=upOf(e[k]);if(u){if(it.s==='w'){if((it.mag||0)>(it.atk||0))s.mag+=3*u;else s.atk+=3*u}else if(it.s==='a'){s.def+=2*u;s.mag+=u}else{s.def+=u;s.spd+=u>1?1:0}}}}if(S&&S.pq&&S.pq[m.id]===2){s.mhp=Math.round(s.mhp*1.1);s.atk+=3;s.mag+=3}const ac=EQ[e.r];if(ac&&ac.fx==='lp')s.mhp=Math.round(s.mhp*1.15);if(ac&&ac.fx==='mp')s.mmp=Math.round(s.mmp*1.2);return s}
 // So viele Risse braucht das Siegel, bevor Kael es abnehmen kann (vorher 6, war zu schnell erreicht)
 const RISS_N=22;// David: mindestens 22 Risse, bis Kael die Wahrheit sehen kann
-// Pro Kapitel kann das Siegel nur so weit springen. Mehr Zweifel schiebt Kael weg, sie zählen im nächsten Kapitel.
-const RISS_CAP=[0,5,11,17,22];
-function rissRaw(){return(S.riss||[]).length}
-function rissCap(){return RISS_CAP[S&&S.chap]??RISS_N}
-function riss(){return Math.min(rissRaw(),rissCap())}
+// Es gibt inzwischen rund 65 Funde pro Durchgang. Darum macht nicht mehr jeder Fund einen ganzen Riss:
+// Riss 1 bis 6 je ein Fund, 7 bis 18 je zwei Funde, 19 bis 22 wieder je einer. Alle 22 Risse brauchen 34 Funde.
+const RISS_LEICHT=6,RISS_SCHWER=18;
+const rissFunde=n=>n<=RISS_LEICHT?n:n<=RISS_SCHWER?RISS_LEICHT+(n-RISS_LEICHT)*2:RISS_LEICHT+(RISS_SCHWER-RISS_LEICHT)*2+n-RISS_SCHWER;
+const rissStufe=f=>{let n=0;while(n<RISS_N&&rissFunde(n+1)<=f)n++;return n};
+// Wie weit das Siegel gerade springen kann, wächst mit der Geschichte. Mehr Zweifel schiebt Kael weg, sie kommen Stück für Stück zurück.
+const rissZahl=(f,L)=>L.filter(k=>f[k]).length;
+function rissCapVon(st){
+  const f=st.flags||{};
+  if(st.chap<=1)return 6;
+  if(st.chap===2)return 7+rissZahl(f,['bericht','kessel','hauke','gunnar','bertold']);
+  if(st.chap===3)return f.au||f.auEnde?20:Math.min(18,14+rissZahl(f,['archiv','koloss','minenwyrm','tw5',...HK_STEINE,...HD_FEUER]));
+  return RISS_N}
+// Spielstände bis Version 201: jeder Fund ein Riss, feste Grenze pro Kapitel
+function rissAlt(st){const f=st.flags||{};return Math.min((st.riss||[]).length,st.chap===3&&(f.au||f.auEnde)?20:[0,5,11,17,22][st.chap]??RISS_N)}
+// st.rissB: gutgeschriebene Funde, st.rissMin: so viele Risse waren vor der Umstellung schon zu sehen
+const rissRohVon=st=>rissStufe((st.riss||[]).length+(st.rissB||0));
+const rissVon=st=>st.rissV?Math.max(Math.min(rissRohVon(st),rissCapVon(st)),st.rissMin||0):rissAlt(st);
+function rissNeu(st){
+  if(st.rissV)return st;const n=(st.riss||[]).length;
+  st.rissMin=st.rissG=rissAlt(st);st.rissB=Math.max(0,rissFunde(Math.min(n,RISS_N))-n);st.rissV=2;return st}
+let rissHalt=null;// js/monsterbuch.js rechnet damit einen früheren Stand nach
+function rissRaw(){return rissRohVon(S)}
+function rissCap(){return rissCapVon(S)}
+function riss(){return rissHalt??rissVon(S)}
 // Was Kael bei jedem einzelnen Riss denkt
 const RISS_K={vogel:'Ein Kinderspielzeug. Auf einem Schlachtfeld. Warum?',puppe:'Schatten nähen keine Puppen.',seite:'Das ist eine Kinderschrift. Schatten schreiben nicht.',brot:'Mara hat mir Brot gegeben. Für wen eigentlich?',
  logbuch:'Der Turm hat Flüchtlinge gezählt. Nicht Schatten.',brief:'Jorin. Er hatte einen Namen.',urkunde:'Neue Siedler. Für Häuser, die eben noch bewohnt waren.',buch:'Ilsa hat Kräuter gesammelt. Für Fieber.',
@@ -66,21 +86,28 @@ const FAC_OF={Aurelian:'orden','Aurelian, der Hohepriester':'orden',Erzbischof:'
 function symTag(name){const k=FAC_OF[name];return k?`<img class="sym" src="${symURL(k)}" alt="">`:''}
 async function addRiss(k){
   S.riss=S.riss||[];if(!S.seal||S.riss.includes(k))return;
-  const vor=riss();S.riss.push(k);
-  await rissBild(vor,vor+1,riss()===vor);
+  const vor=riss(),roh=rissRaw();S.riss.push(k);const neu=riss();S.rissG=neu;
+  if(neu===vor){
+    if(rissRaw()>roh){// Kael schiebt einen ganzen Riss weg
+      await rissBild(vor,vor+1,true);await sealGlimpse();GL=now+700;
+      await Nar('Etwas will brechen. Kael schiebt den Gedanken weg. Noch nicht.');toast(`Verdrängt: ${rissRaw()-neu}`)}
+    else{await sealGlimpse();GL=now+400;
+      if(RISS_K[k])await K(RISS_K[k]);
+      if(neu<RISS_N)await Nar(roh>neu?'Ein Haarriss im Siegel, kaum zu sehen.':'Ein Haarriss im Siegel, kaum zu sehen. Noch einer, und es springt weiter.')}
+    save();return}
+  await rissBild(vor,neu);
   await sealGlimpse();GL=now+700;
-  if(riss()===vor){await Nar('Etwas will brechen. Kael schiebt den Gedanken weg. Noch nicht.');toast(`Verdrängt: ${rissRaw()-riss()}`);save();return}
   if(RISS_K[k])await K(RISS_K[k]);
-  await Nar(riss()>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
-  toast(`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}`);
-  if(!S.flags.h_riss){S.flags.h_riss=1;await info(`<h3>Risse im Siegel</h3><p>Jedes Mal, wenn Kael genauer hinsieht oder gegen das Siegel entscheidet, bekommt es einen Riss. Im Menü siehst du, wie viele es sind.</p><p>Mit vielen Rissen kann Kael das Siegel abnehmen und die Wahrheit sehen. Pro Kapitel springt es nur ein Stück weiter. Was darüber hinausgeht, schiebt Kael weg, bis das nächste Kapitel beginnt.</p>`)}
+  await Nar(neu>=RISS_N?'Ein Knacken, leise wie brechendes Eis. Das Sonnensiegel ist von Rissen durchzogen. Kael könnte es jetzt abnehmen.':'Ein feiner Riss zieht sich durch das Sonnensiegel.');
+  toast(`Risse im Siegel: ${neu}/${RISS_N}`);
+  if(!S.flags.h_riss){S.flags.h_riss=1;await info(`<h3>Risse im Siegel</h3><p>Jedes Mal, wenn Kael genauer hinsieht oder gegen das Siegel entscheidet, bekommt es einen Riss. Im Menü siehst du, wie viele es sind.</p><p>Mit vielen Rissen kann Kael das Siegel abnehmen und die Wahrheit sehen. Später braucht ein Riss manchmal zwei Funde. Was Kael noch nicht wahrhaben will, schiebt {er|sie} weg, bis die Geschichte weitergeht.</p>`)}
   save();
 }
-// Neues Kapitel: verdrängte Zweifel kehren zurück
+// Die Geschichte ist weiter: verdrängte Zweifel kehren zurück
 async function rissZurueck(alt){
-  if(!S.seal)return;const n=riss();if(n<=alt)return;
+  if(!S.seal)return;const n=riss();S.rissG=n;if(n<=alt)return;
   await rissBild(alt,n);GL=now+700;
-  await Nar(`Alles, was Kael weggeschoben hat, kommt zurück. Das Siegel bekommt ${n-alt} ${n-alt>1?'neue Risse':'neuen Riss'}.`);
+  await Nar(n-alt===1?'Ein Gedanke, den Kael weggeschoben hat, kommt zurück. Das Siegel bekommt einen neuen Riss.':`Alles, was Kael weggeschoben hat, kommt zurück. Das Siegel bekommt ${n-alt} neue Risse.`);
   toast(`Risse im Siegel: ${n}/${RISS_N}`);save();
 }
 // Siegel-Moment: Für einen Herzschlag sieht Kael, was wirklich da ist
@@ -106,7 +133,7 @@ async function sealGlimpse(lk,text){
 function fixState(st){st.riss=st.riss||[];if(st.map==='rueck'||st.rb){const r=st.rbRet||{map:'burg',x:13,y:7,dir:0};st.map=r.map;st.x=r.x;st.y=r.y;st.dir=r.dir||0;st.rb=0;st.rbF=null;st.rbRet=null}if(typeof document!=='undefined')document.body.classList.remove('rb','rbn');for(const m of [...st.party,st.lyraM].filter(Boolean))for(const k of ['jit','flash','hurtT','ox','oy','rot','kx','ax','run','pose','cast','tr'])delete m[k];st.gear=st.gear||{};st.pt=st.pt||0;st.bes=st.bes||{};if(!st.fog){st.fog={};if(st.pt>0||st.chap>1)st.fogOld=1}if(!st.vis){const f=st.flags;st.vis=['burg',st.map];if(f.stadt)st.vis.push('stadt');if(f.hirte)st.vis.push('dorf');if(f.hauke)st.vis.push('bucht');if(f.oda)st.vis.push('kloster')}for(const m of st.party)if(!m.eq)m.eq={...DEF_EQ[m.id]};if((st.memo||[]).includes('gebet')&&!st.flags.odaStab){st.flags.odaStab=1;const w=[...st.party,st.lyraM].filter(Boolean).some(m=>m.eq&&m.eq.w==='morgensternstab');if(!w&&!st.gear.morgensternstab)st.gear.morgensternstab=1}if(!st.flags.wolf&&st.flags.intro&&!st.flags.wolfNein){st.flags.wolf=1;st.flags.wolfNeu=1;const lv=Math.max(1,(st.party[0]&&st.party[0].lv||2)-1),m={id:'wolf',n:BASE.wolf.n,lv,xp:0,eq:{...DEF_EQ.wolf}},s=stats(m);m.hp=s.mhp;m.mp=s.mmp;st.party.push(m)}return st}
 const nextXp=l=>10*l*l+10;
 function mkMember(id,lv=1){const ng=S&&S.ngLv;if(ng&&ng[id])lv=Math.max(lv,ng[id]);const m={id,n:BASE[id].n,lv,xp:0,eq:{...((S&&S.ngEq&&S.ngEq[id])||DEF_EQ[id])}};const s=stats(m);m.hp=s.mhp;m.mp=s.mmp;return m}
-function newState(){return{map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{riss22:1},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
+function newState(){return{rissV:2,map:'burg',x:13,y:7,dir:0,gold:60,items:{trank:4,aether:1,feder:1},memo:[],gear:{},flags:{riss22:1},party:[mkMember('kael')],seal:true,chap:1,steps:0}}
 const has=id=>S.party.some(m=>m.id===id);
 const addMemo=k=>{if(!S.memo.includes(k))S.memo.push(k)};
 function healAll(){for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}}

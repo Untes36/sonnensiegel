@@ -275,7 +275,7 @@ async function lauf(L) {
     await menuesOeffnen(page, label, sprache);
     await speichernLaden(page, ctx, label, sprache);
     if (L.vorgabe) await ev(page, `__R.vorgabe=${JSON.stringify(L.vorgabe)};0`);
-    if (L.risse) { await ev(page, "S.riss=Array.from({length:22},(_,i)=>'t'+(i+1));0"); }
+    if (L.risse) { await ev(page, "S.riss=Array.from({length:34},(_,i)=>'t'+(i+1));0"); }
     // Teil 2: nach dem Laden weiter bis zum Ende
     const r2 = await botSpielt(page, label + '-teil2', rest(), sprache);
     B.laeufe.push({ label: label + ' (nach Laden bis zum Schluss)' + (L.risse ? ' · Abkürzung: Risse im Siegel auf 22 gesetzt' : ''), ...r2 });

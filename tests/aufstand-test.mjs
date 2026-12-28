@@ -117,7 +117,7 @@ async function spiel(f) {
     for (const r of soll) if (!f.frei && !L.riss.includes(r)) abw.push('Riss fehlt: ' + r);
     if (L.k !== f.sollK) abw.push(`Korn ${L.k} statt ${f.sollK}`); if (L.d !== f.sollD) abw.push(`Dorte ${L.d} statt ${f.sollD}`);
     if (await ev(page, 'chapName(S)') !== 'Kapitel 4 · Das Brot von Aurenhall') abw.push('Kapitelname');
-    if (await ev(page, 'S.riss.length') > 20) abw.push('mehr als 20 Risse');
+    if (await ev(page, 'riss()') > 20) abw.push('mehr als 20 Risse');
     // Danach: Unterstadt und Speicher ansehen und jede Figur ansprechen
     for (const [m, x, y] of [['unterstadt', 14, 2], ['stadt', 13, 13], ['korn', 10, 15]]) {
       await ev(page, `S.map='${m}';placePlayer(${x},${y});0`); await sleep(700); if (f.bild) await shot(page, `${f.name}-danach-${m}`);

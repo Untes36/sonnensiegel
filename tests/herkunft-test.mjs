@@ -78,7 +78,7 @@ const KAP3 = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht
   for(const m of S.party){m.lv=18;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
   S.items.trank=20;S.map='stadt';placePlayer(4,6);S.clk=20;save();return 1})()`;
 const ROUTE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,stadt:1,stadtR:1,turmTop:1,riss22:1,livGrab:1,route:1,vorNacht:1,ttDone:1,ttInit:1,zwinger:1});
-  S.chap=4;S.seal=false;S.riss=[];let i=0;while(S.riss.length<22)S.riss.push('t'+i++);
+  S.chap=4;S.seal=false;S.riss=[];let i=0;while(S.riss.length<34)S.riss.push('t'+i++);
   for(const id of ['lyra','cassian'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=30;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
   S.items.trank=20;S.items.aether=10;S.map='stadt';placePlayer(13,7);S.clk=20;save();return 1})()`;

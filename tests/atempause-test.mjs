@@ -34,7 +34,7 @@ const fehler = []; let n = 0;
 const soll = (ok, t) => { n++; if (!ok) fehler.push(t); console.log(ok ? 'ok  ' : 'FEHLER', t); };
 // Gruppe vor dem Altar, alle Vorbedingungen erfüllt
 const DOM = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,route:1,livGrab:1,turmTop:1,wulfhart:1,domIn:1,domHilfe:1,brannBack:1,vorNacht:1,wiegenlied:1,ttInit:1,ttDone:1,planTipp:1});
-  S.chap=4;S.seal=false;S.riss=Object.keys(RISS_K).slice(0,22);
+  S.chap=4;S.seal=false;S.riss=Object.keys(RISS_K).slice(0,34);
   for(const id of ['lyra','brann','wolf'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=24;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
   S.map='dom';placePlayer(10,3);S.dir=0;save();return 1})()`;

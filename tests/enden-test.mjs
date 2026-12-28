@@ -22,7 +22,7 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
 const STAND = fs.readFileSync(path.join(HIER, 'stand-kap3.json'), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const fehler = []; let n = 0; const soll = (ok, t) => { n++; if (!ok) fehler.push(t); console.log(ok ? 'ok  ' : 'FEHLER', t); };
 // So weit ist Kael am Ausgang der Höhle: Siegel ab, alle dabei
-const HOEHLE = `S.seal=false;Object.assign(S.flags,{ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,tarek1:1,tarek2:1,tarekRede:1,cassian:1,cassianTreue:2,nyra:1});S.chap=4;S.memo=[...new Set([...S.memo,'brief'])];S.riss=Object.keys(RISS_K).slice(0,22);
+const HOEHLE = `S.seal=false;Object.assign(S.flags,{ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,tarek1:1,tarek2:1,tarekRede:1,cassian:1,cassianTreue:2,nyra:1});S.chap=4;S.memo=[...new Set([...S.memo,'brief'])];S.riss=Object.keys(RISS_K).slice(0,34);
   for(const id of ['wolf','cassian','ivette','tarek','sigrun','morla','serana','hasel','levin'])if(!has(id))S.party.push(mkMember(id,18));S.party=S.party.filter(m=>m.id!=='brann'&&m.id!=='lyra');S.lyraM=S.lyraM||mkMember('lyra',18);`;
 
 const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6);

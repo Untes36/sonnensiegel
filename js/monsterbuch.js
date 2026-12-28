@@ -126,8 +126,8 @@ for(const[d,e]of[['Monsterbuch · {0} Einträge','Monster Book · {0} entries'],
 /* ---------- Wie viel steht auf der Rückseite? ---------- */
 const mbOpfer=id=>!trueF(EN[id]);
 const mbMax=id=>mbOpfer(id)?3:1;
-// Nur Risse, die das Siegel in diesem Kapitel schon zulässt (weggeschobene zählen noch nicht)
-const mbFund=L=>(L||[]).filter(k=>(S.riss||[]).slice(0,rissCap()).includes(k));
+// Nur Funde, die das Siegel schon zulässt (weggeschobene zählen noch nicht)
+const mbFund=L=>{const n=riss(),da=(S.riss||[]).slice(0,rissRaw()>n?rissFunde(n):undefined);return(L||[]).filter(k=>da.includes(k))};
 function mbStufe(id){
   const max=mbMax(id),alt=Math.min(max,bes(id).w||0);
   if(!S.seal||riss()>=RISS_N)return max;
@@ -149,8 +149,8 @@ async function mbNachRiss(vor){
 const mbStand=()=>Object.fromEntries(mbListe().map(id=>[id,mbStufe(id)]));
 {const alt=addRiss;addRiss=async function(k){const vor=mbStand();await alt(k);await mbNachRiss(vor)}}
 {const alt=rissZurueck;rissZurueck=async function(n){
-  // Das Kapitel ist schon umgestellt: Stand davor mit dem alten Deckel nachrechnen
-  const c=S.chap;S.chap=Math.max(0,c-1);const vor=mbStand();S.chap=c;await alt(n);await mbNachRiss(vor)}}
+  // Die Geschichte ist schon weiter: Stand davor mit der alten Zahl nachrechnen
+  rissHalt=n;let vor;try{vor=mbStand()}finally{rissHalt=null}await alt(n);await mbNachRiss(vor)}}
 {const alt=mkCarry;mkCarry=function(){mbMerken();return alt()}}
 
 /* ---------- Bilder ---------- */

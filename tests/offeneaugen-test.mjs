@@ -163,7 +163,7 @@ for (const [lang, fem, ja] of [['de', 0, 1], ['en', 1, 0]]) if (dran('szenen-' +
   await ev(page, 'tbCheck();0'); soll(await ev(page, `tbList()[0].k==='traum'&&tbText(TB.find(e=>e.k==='weidenau'))===OA_TB.weidenau[0]`), f.name + ': Tagebuch');
   // Höhle: beide Ausgänge
   for (const rc of ja ? [22] : [3]) {
-    await leer(page); log(f.name, 'finale', rc); await starte(page, `S.chap=4;S.riss=Array.from({length:${rc}},(_,i)=>'t'+i);S.flags.hoehle=1;S.map='hoehle';placePlayer(10,12);run(finale)`);
+    await leer(page); log(f.name, 'finale', rc); await starte(page, `S.chap=4;S.riss=Array.from({length:rissFunde(${rc})},(_,i)=>'t'+i);S.flags.hoehle=1;S.map='hoehle';placePlayer(10,12);run(finale)`);
     soll(await bis(page, (rc === 22 ? 'S.flags.endB&&' : 'S.flags.lichtWeg&&') + ruhig, 60000) === 'ok', f.name + ': Finale endet nicht');
     soll(await hat(page, lang === 'de' ? 'Du hast mich darum gebeten' : 'You asked me to'), f.name + ': Lyras Versprechen fehlt');
     if (rc === 22) { soll(await hat(page, 'Mila. Tomek. Hanne.'), f.name + ': Namen der Kinder fehlen');
