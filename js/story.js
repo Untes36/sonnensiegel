@@ -1109,6 +1109,7 @@ async function talkBenedikt(){
   if(f.benedikt){await say('Bruder Benedikt',S.chap>=3?'Man sagt, der Alte Kreis versteckt Kinder im Nebel. Wie Ratten.':'Das Licht ist Ordnung, Kael. Vergesst das nie.');if(S.chap>=2&&!f.route)await bundWahl('orden','Bruder Benedikt');return}
   f.benedikt=1;
   await say('Bruder Benedikt','Das Licht ist Ordnung, {Herr|Herrin} Kael. Was ordentlich ist, steht im Licht. Was sich versteckt, ist Schatten.');
+  await say('Bruder Benedikt','Vor 812 Jahren wurde das erste Licht geweiht. Seitdem zählen wir die Jahre. Unser Orden hütet es nun seit dreihundert.');
   await say('Bruder Benedikt','Darum segnen wir die Siegel. Sie zeigen uns, wer sich versteckt. Und darum reinigen wir, was verdorben ist.');
   await say('Bruder Benedikt','Hütet Euch vor dem Schattenglauben. In den Grenzlanden beten sie noch zu Wurzeln und Ahnen. Sie nennen sich den Alten Kreis.');
   await K('Wurzeln?');

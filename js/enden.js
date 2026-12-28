@@ -271,7 +271,7 @@ const UR_GRUPPEN=['hilde','muehle','rieke','zaun'];
 const urK6Hat=k=>!!S.flags.k6End&&(k==='zaun'||!!S.flags['k6n_'+k]);
 const urBlatt=()=>UR_GRUPPEN.filter(urK6Hat),urFehlt=()=>UR_GRUPPEN.filter(k=>!urK6Hat(k));
 const UR_RUF={
-  hilde:[['Alter Mann','Enna. Tilo. Hedwig. Marlis. Burkhard.'],['Bäuerin','Ilse. Dietlind. Hiltrud. Notburga. Frauke. Alwin.']],
+  hilde:[['Alter Mann','Enna. Tilo. Hedwig. Marlis. Burkhard.'],['Bäuerin','Gisela. Dietlind. Hiltrud. Notburga. Frauke. Alwin.']],
   muehle:[['Müllerin','Merle. Eike. Klara. Sie sind stehen geblieben, damit die Kleinen laufen konnten.']],
   rieke:[['Alter Mann','Gottlieb. Der mit dem Bart.']],
   zaun:[['Tomek','Linhart. So heißt mein Papa.']]};

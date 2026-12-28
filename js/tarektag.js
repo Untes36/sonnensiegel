@@ -15,8 +15,8 @@ const TT_FLAGS=['tarek_hauke','tarek_gunnar','tarek_bertold'];
 // Namen in Tareks Notizbuch: gut = [gerettet], schlecht = [gerettet, verloren]; am Pass je nach Patrouille (1) oder Lawine (2)
 const TT_NAMEN={
  tarek_hauke:{gut:['Fenja','Ole','die kleine Tilda','Jannik'],schlecht:[['Fenja','Ole','die kleine Tilda'],['Jannik, sieben Jahre']]},
- tarek_gunnar:{gut:['Hilde Brandt','Matthis Brandt','Ebba Brandt'],schlecht:[[],['Familie Brandt, vom Orden verschleppt']],lawine:[['Hilde Brandt','Ebba Brandt'],['Matthis Brandt']]},
- tarek_bertold:{gut:['Wenzel','Rike'],schlecht:[['Wenzel'],['Rike','Bertold, der Einsiedler']]}
+ tarek_gunnar:{gut:['Sieglinde Brandt','Matthis Brandt','Ebba Brandt'],schlecht:[[],['Familie Brandt, vom Orden verschleppt']],lawine:[['Sieglinde Brandt','Ebba Brandt'],['Matthis Brandt']]},
+ tarek_bertold:{gut:['Arnulf','Luise'],schlecht:[['Arnulf'],['Luise','Bertold, der Einsiedler']]}
 };
 const ttNamen=k=>{const f=S.flags,n=TT_NAMEN[k];if(f[k]===1)return[n.gut,[]];if(f[k]===2)return k==='tarek_gunnar'&&f.ttGunArt===2?n.lawine:n.schlecht;return[[],[]]};
 // Zeilen in den Enden (nur wenn das Zwischenkapitel gespielt wurde)
@@ -24,7 +24,7 @@ const TT_ENDE={
  wahrheit:['Auf der Flucht über die Berge trafen Kael und Lyra Fremde, die sie nicht kannten.',
   'Auf der Flucht über die Berge trafen Kael und Lyra eine Familie. Ein Mädchen erzählte von einem Mann mit silbernem Haar.',
   'Auf der Flucht über die Berge trafen Kael und Lyra Familien, deren Namen Kael schon einmal gelesen hatte. In Tareks Schrift.',
-  'Auf der Flucht über die Berge kannte Kael fast jedes Gesicht. Fenja. Die Brandts. Wenzel. Sie alle hatte Tarek über die Grenze gebracht.'],
+  'Auf der Flucht über die Berge kannte Kael fast jedes Gesicht. Fenja. Die Brandts. Arnulf. Sie alle hatte Tarek über die Grenze gebracht.'],
  urteil:['Nach Weidenau kehrten nur wenige zurück. An den meisten Türen klopfte niemand.',
   'Nach Weidenau kehrten einige zurück. Genug für eine Ernte.',
   'Nach Weidenau kehrten viele zurück. Im Herbst gab es wieder ein Erntefest.',
@@ -162,7 +162,7 @@ function ttEnts(){
   }
   if(m==='tt_pass'){
     if(!F.gun){a.push({id:'ttgunnar',x:21,y:15,look:'bergfuehrer',talk:ttGunnar})}
-    a.push({id:'ttfam1',x:22,y:16,look:'fluechtlingin',talk:()=>say('Hilde Brandt','Ebba hat seit gestern nichts gegessen. Wie weit ist es noch?')});
+    a.push({id:'ttfam1',x:22,y:16,look:'fluechtlingin',talk:()=>say('Sieglinde Brandt','Ebba hat seit gestern nichts gegessen. Wie weit ist es noch?')});
     a.push({id:'ttfam2',x:23,y:16,look:'kind',talk:()=>say('Ebba','Bist du ein Ritter? Du hast ja gar kein Siegel.')});
     a.push({id:'ttfam3',x:22,y:15,look:'fluechtling',talk:()=>say('Matthis Brandt','Gunnar sagt, Ihr kennt den Weg. Ich hoffe, er hat recht.')});
     if(!F.m1)a.push({id:'ttm1',x:17,y:13,sign:1,stone:1,talk:()=>ttMann('m1')});
@@ -172,7 +172,7 @@ function ttEnts(){
   if(m==='tt_moor'){
     const brennt=ttLaterne();
     if(!F.dunkel)a.push({id:'ttbertold',x:5,y:3,look:'einsiedler',talk:ttBertold});
-    if(F.bert&&!F.abend)a.push({id:'ttfl1',x:8,y:4,look:'fluechtling',talk:()=>say('Wenzel','Ein Licht im Fenster. Das erste seit Tagen.')},{id:'ttfl2',x:9,y:4,look:'fluechtlingin',talk:()=>say('Rike','Wir gehen morgen weiter. Er sagt, die Laterne zeigt uns den Weg.')});
+    if(F.bert&&!F.abend)a.push({id:'ttfl1',x:8,y:4,look:'fluechtling',talk:()=>say('Arnulf','Ein Licht im Fenster. Das erste seit Tagen.')},{id:'ttfl2',x:9,y:4,look:'fluechtlingin',talk:()=>say('Luise','Wir gehen morgen weiter. Er sagt, die Laterne zeigt uns den Weg.')});
     if(F.abend)a.push({id:'ttlat',x:6,y:3,lantern:1,lit:brennt,talk:ttLat});
     if(F.dunkel){if(!F.v1)a.push({id:'ttv1',x:7,y:12,look:'fluechtling',talk:()=>ttVerirrt('v1')});if(!F.v2)a.push({id:'ttv2',x:19,y:16,look:'fluechtlingin',talk:()=>ttVerirrt('v2')})}
     if(F.lat&&(!F.dunkel||(F.v1&&F.v2)))a.push({id:'ttbuch',x:8,y:2,item:1,talk:ttBuch});
@@ -272,7 +272,7 @@ async function ttGabel(){
   if(!F.vor){
     await Nar('Hinter der Familie klirren Hufe. Die Patrouille hat sie eingeholt.');
     await say('Ordensritter','Halt! Im Namen des Lichts!');
-    await say('Hilde Brandt','Tarek! Die Kinder!');
+    await say('Sieglinde Brandt','Tarek! Die Kinder!');
     await Ta('Lauft weiter. Ich halte sie hier.');
     const res=await battle(['ritter','ritter','ritter'].slice(0,(S.diff??1)>=1?3:2),{safe:1,noFlee:1,intro:'Die Ordenspatrouille greift an!'});
     if(res==='win'){f.tarek_gunnar=1;await Nar('Die Ritter fliehen den Hang hinunter. Oben am Grat winkt Matthis Brandt.')}
@@ -284,8 +284,8 @@ async function ttGabel(){
     const wahl=opt[r];
     if(wahl==='Über den Grat (kürzer)'){
       await Nar('Auf halber Höhe knackt etwas unter dem Schnee. Dann donnert der ganze Hang.');
-      await Nar('Tarek gräbt mit bloßen Händen. Er findet Ebba und Hilde. Matthis findet er nicht.');
-      await say('Hilde Brandt','Matthis... Matthis!');
+      await Nar('Tarek gräbt mit bloßen Händen. Er findet Ebba und Sieglinde. Matthis findet er nicht.');
+      await say('Sieglinde Brandt','Matthis... Matthis!');
       f.tarek_gunnar=2;f.ttGunArt=2;
     }else{
       await Nar('Der Weg durch die Schlucht ist steil und eng. Hoch über ihnen rutscht ein Schneebrett vom Grat, genau dort, wo der kürzere Weg verlief.');
@@ -312,7 +312,7 @@ async function ttBertold(){
   const F=S.ttF,f=S.flags;
   if(!F.bert){F.bert=1;
     await say('Bertold','Tarek. Wen bringst du mir diesmal?');
-    await Ta('Wenzel und Rike aus Weidenau. Sie brauchen eine Nacht und dein Licht.');
+    await Ta('Arnulf und Luise aus Weidenau. Sie brauchen eine Nacht und dein Licht.');
     await say('Bertold','Die Laterne steht jede Nacht im Fenster. Wer ihr folgt, versinkt nicht.');
     await say('Bertold','Morgen kommen die Ritter, sagst du? Dann stelle ich sie trotzdem hin. Wer sie auslöscht, muss mich erst ansehen.');
     await fadeTo(1,600);F.abend=1;await sleep(400);await fadeTo(0,800);
@@ -334,7 +334,7 @@ async function ttLat(){
     f.tarek_bertold=1;
   }else{
     await Nar('Die Laterne ist gelöscht. Das Glas ist gesprungen.');
-    await Ta('Wenzel und Rike sind heute Morgen losgegangen. Ohne Licht. Ins Moor.');
+    await Ta('Arnulf und Luise sind heute Morgen losgegangen. Ohne Licht. Ins Moor.');
     await Nar('Aus dem Nebel steigen Schatten. Echte. Tote, um die keiner geweint hat.');
     const res=await battle(['schatten','schatten'],{safe:1,noFlee:1,intro:'Die Schatten des Moors kommen näher!'});
     if(res!=='win'){healAll();await Nar('Tarek schlägt sich mit letzter Kraft frei.')}
@@ -343,8 +343,8 @@ async function ttLat(){
 }
 async function ttVerirrt(k){
   const F=S.ttF;F[k]=1;
-  if(k==='v1'){await Nar('Wenzel steht bis zu den Knien im Schlamm und ruft nach seiner Frau.');await say('Wenzel','Rike! Sie war direkt hinter mir! Es war so dunkel...');await Ta('Ich bring dich raus. Halt dich an mir fest.')}
-  else{await Nar('Zwischen den Binsen liegt ein Tuch. Darunter ist es still.');await Ta('Rike. ...Es tut mir leid.')}
+  if(k==='v1'){await Nar('Arnulf steht bis zu den Knien im Schlamm und ruft nach seiner Frau.');await say('Arnulf','Luise! Sie war direkt hinter mir! Es war so dunkel...');await Ta('Ich bring dich raus. Halt dich an mir fest.')}
+  else{await Nar('Zwischen den Binsen liegt ein Tuch. Darunter ist es still.');await Ta('Luise. ...Es tut mir leid.')}
 }
 async function ttBuch(){
   const f=S.flags;
@@ -384,7 +384,7 @@ async function tbuchLesen(){
   await Nar('Seite um Seite Namen. Links die Geretteten, rechts die Toten. Ganz vorne steht: „Kessel. Zweihundertzwölf.“');
   if(f.tarek_hauke===2)await Nar('„Möwenbucht. Jannik, sieben Jahre. Der Kutter kam, weil ein Ritter die Richtung gezeigt hat.“');
   if(f.tarek_gunnar===2)await Nar(f.ttGunArt===2?'„Bergpass. Matthis Brandt, unter dem Schnee.“':'„Bergpass. Familie Brandt, vom Orden verschleppt.“');
-  if(f.tarek_bertold===2)await Nar('„Irrmoor. Rike. Bertold. Die Laterne war aus.“');
+  if(f.tarek_bertold===2)await Nar('„Irrmoor. Luise. Bertold. Die Laterne war aus.“');
   await Nar('Auf der letzten Seite: „Für Kael. Falls du irgendwann hinsehen willst.“');
   if(S.seal){await K('Das sind... Namen. Nur Namen. Schatten haben keine Namen.');await addRiss('tbuch')}
   else await K('Er hat jeden aufgeschrieben. Ich habe keinen einzigen gefragt, wie er heißt.');
@@ -550,7 +550,7 @@ Object.assign(I18N_D,{
  'Über den Grat (kürzer)':'Over the ridge (shorter)','Durch die Schlucht':'Through the gorge','Gunnars Steinmännchen folgen':'Follow Gunnar\'s cairns',
  'Der Weg teilt sich. Der Grat ist kürzer, die Schlucht ist steil.':'The path splits. The ridge is shorter, the gorge is steep.',
  'Auf halber Höhe knackt etwas unter dem Schnee. Dann donnert der ganze Hang.':'Halfway up, something cracks beneath the snow. Then the whole slope thunders down.',
- 'Tarek gräbt mit bloßen Händen. Er findet Ebba und Hilde. Matthis findet er nicht.':'Tarek digs with his bare hands. He finds Ebba and Hilde. He doesn\'t find Matthis.',
+ 'Tarek gräbt mit bloßen Händen. Er findet Ebba und Sieglinde. Matthis findet er nicht.':'Tarek digs with his bare hands. He finds Ebba and Sieglinde. He doesn\'t find Matthis.',
  'Matthis... Matthis!':'Matthis... Matthis!',
  'Der Weg durch die Schlucht ist steil und eng. Hoch über ihnen rutscht ein Schneebrett vom Grat, genau dort, wo der kürzere Weg verlief.':'The way through the gorge is steep and narrow. High above them, a slab of snow slides off the ridge, right where the shorter path ran.',
  'Da oben... wären wir jetzt da oben gewesen...':'Up there... if we\'d been up there...',
@@ -559,7 +559,7 @@ Object.assign(I18N_D,{
  'Tarek geht allein hinauf zum Kloster, um Mutter Oda zu sagen, wen sie nicht erwarten muss.':'Tarek climbs to the monastery alone, to tell Mother Oda who she need not wait for.',
  'Gunnar ist am nächsten Tag zurück auf den Pass. Kael war schon dort. Von Gunnar habe ich nur noch seinen Stock gefunden.':'Gunnar went back up the pass the next day. Kael was already there. All I found of Gunnar was his walking stick.',
  'Irrmoor. Ein Tag, bevor Kael kommt. Nebel liegt über dem Wasser.':'Misty Bog. One day before Kael arrives. Fog lies over the water.',
- 'Tarek. Wen bringst du mir diesmal?':'Tarek. Who have you brought me this time?','Wenzel und Rike aus Weidenau. Sie brauchen eine Nacht und dein Licht.':'Wenzel and Rike from Weidenau. They need a night\'s rest and your light.',
+ 'Tarek. Wen bringst du mir diesmal?':'Tarek. Who have you brought me this time?','Arnulf und Luise aus Weidenau. Sie brauchen eine Nacht und dein Licht.':'Arnulf and Luise from Weidenau. They need a night\'s rest and your light.',
  'Die Laterne steht jede Nacht im Fenster. Wer ihr folgt, versinkt nicht.':'The lantern stands in the window every night. Whoever follows it doesn\'t sink.',
  'Morgen kommen die Ritter, sagst du? Dann stelle ich sie trotzdem hin. Wer sie auslöscht, muss mich erst ansehen.':'The knights come tomorrow, you say? Then I\'ll set it out anyway. Whoever puts it out will have to look me in the eye first.',
  'Am nächsten Abend kehrt Tarek zurück. Kael war hier.':'The next evening, Tarek returns. Kael has been here.',
@@ -569,17 +569,17 @@ Object.assign(I18N_D,{
  'Bertold rührt sich nicht mehr. Seine Hand liegt noch am Griff der Laterne.':'Bertold no longer moves. His hand still rests on the lantern\'s handle.',
  '{Dein|Deine} Kael hat mich verschont, Tarek. {Er|Sie} hat lange auf die Laterne gesehen. Dann ist {er|sie} gegangen.':'Your Kael spared me, Tarek. {He|She} looked at the lantern for a long time. Then {he|she} left.',
  'Kein Ritter ist gekommen. Vielleicht haben sie das Moor vergessen. Ich nicht.':'No knight came. Maybe they forgot the bog. I didn\'t.',
- 'Wenzel':'Wenzel','Rike':'Rike','Ein Licht im Fenster. Das erste seit Tagen.':'A light in the window. The first in days.','Wir gehen morgen weiter. Er sagt, die Laterne zeigt uns den Weg.':'We move on tomorrow. He says the lantern will show us the way.',
+ 'Arnulf':'Arnulf','Luise':'Luise','Ein Licht im Fenster. Das erste seit Tagen.':'A light in the window. The first in days.','Wir gehen morgen weiter. Er sagt, die Laterne zeigt uns den Weg.':'We move on tomorrow. He says the lantern will show us the way.',
  'Die Laterne brennt.':'The lantern is burning.','Die Laterne ist kalt.':'The lantern is cold.',
  'Die Laterne brennt. In der Nacht sind die nächsten Flüchtlinge durchs Moor gekommen. Alle.':'The lantern is burning. In the night, the next refugees made it through the bog. All of them.',
  '{Er|Sie} hat sie stehen lassen. Kael hat das Licht stehen lassen.':'{He|She} left it. Kael left the light burning.',
  'Die Laterne ist gelöscht. Das Glas ist gesprungen.':'The lantern has been put out. The glass is cracked.',
- 'Wenzel und Rike sind heute Morgen losgegangen. Ohne Licht. Ins Moor.':'Wenzel and Rike set out this morning. Without a light. Into the bog.',
+ 'Arnulf und Luise sind heute Morgen losgegangen. Ohne Licht. Ins Moor.':'Arnulf and Luise set out this morning. Without a light. Into the bog.',
  'Aus dem Nebel steigen Schatten. Echte. Tote, um die keiner geweint hat.':'Shadows rise from the fog. Real ones. The dead nobody wept for.',
  'Die Schatten des Moors kommen näher!':'The shadows of the bog close in!','Tarek schlägt sich mit letzter Kraft frei.':'With the last of his strength, Tarek fights his way free.',
- 'Wenzel steht bis zu den Knien im Schlamm und ruft nach seiner Frau.':'Wenzel stands knee-deep in the mud, calling for his wife.',
- 'Rike! Sie war direkt hinter mir! Es war so dunkel...':'Rike! She was right behind me! It was so dark...','Ich bring dich raus. Halt dich an mir fest.':'I\'ll get you out. Hold on to me.',
- 'Zwischen den Binsen liegt ein Tuch. Darunter ist es still.':'A cloth lies among the rushes. Beneath it, everything is still.','Rike. ...Es tut mir leid.':'Rike. ...I\'m sorry.',
+ 'Arnulf steht bis zu den Knien im Schlamm und ruft nach seiner Frau.':'Arnulf stands knee-deep in the mud, calling for his wife.',
+ 'Luise! Sie war direkt hinter mir! Es war so dunkel...':'Luise! She was right behind me! It was so dark...','Ich bring dich raus. Halt dich an mir fest.':'I\'ll get you out. Hold on to me.',
+ 'Zwischen den Binsen liegt ein Tuch. Darunter ist es still.':'A cloth lies among the rushes. Beneath it, everything is still.','Luise. ...Es tut mir leid.':'Luise. ...I\'m sorry.',
  'Auf Bertolds Fensterbrett liegt Tareks Notizbuch. Er hatte es gestern dort vergessen.':'Tarek\'s notebook lies on Bertold\'s windowsill. He left it there yesterday.',
  'Darin stehen Namen. Seit Kessel jeden einzelnen. Links die Geretteten, rechts die Toten.':'It is full of names. Every single one since Kessel. The saved on the left, the dead on the right.',
  'Heute dazugekommen:':'Added today:','rechts:':'right side:',
@@ -599,7 +599,7 @@ Object.assign(I18N_D,{
  'In Jorins Stall, unter dem Futtertrog, liegt ein abgegriffenes Notizbuch.':'In Jorin\'s barn, under the feeding trough, lies a well-worn notebook.',
  'Seite um Seite Namen. Links die Geretteten, rechts die Toten. Ganz vorne steht: „Kessel. Zweihundertzwölf.“':'Page after page of names. The saved on the left, the dead on the right. On the very first page: "Kessel. Two hundred and twelve."',
  '„Möwenbucht. Jannik, sieben Jahre. Der Kutter kam, weil ein Ritter die Richtung gezeigt hat.“':'"Gull Bay. Jannik, seven years old. The cutter came because a knight pointed the way."',
- '„Bergpass. Matthis Brandt, unter dem Schnee.“':'"Mountain Pass. Matthis Brandt, under the snow."','„Bergpass. Familie Brandt, vom Orden verschleppt.“':'"Mountain Pass. The Brandt family, taken by the Order."','„Irrmoor. Rike. Bertold. Die Laterne war aus.“':'"Misty Bog. Rike. Bertold. The lantern was out."',
+ '„Bergpass. Matthis Brandt, unter dem Schnee.“':'"Mountain Pass. Matthis Brandt, under the snow."','„Bergpass. Familie Brandt, vom Orden verschleppt.“':'"Mountain Pass. The Brandt family, taken by the Order."','„Irrmoor. Luise. Bertold. Die Laterne war aus.“':'"Misty Bog. Luise. Bertold. The lantern was out."',
  'Auf der letzten Seite: „Für Kael. Falls du irgendwann hinsehen willst.“':'On the last page: "For Kael. In case you ever want to look."',
  'Das sind... Namen. Nur Namen. Schatten haben keine Namen.':'These are... names. Just names. Shadows don\'t have names.',
  'Er hat jeden aufgeschrieben. Ich habe keinen einzigen gefragt, wie er heißt.':'He wrote down every one. I never asked a single one of them their name.',
@@ -632,14 +632,14 @@ Object.assign(I18N_D,{
  'Zweihundertzwölf. Ich habe nie gezählt. Ich habe mir verboten zu zählen.':'Two hundred and twelve. I never counted. I forbade myself to count.',
  'Der Junge hat sie gezählt. Mein Knappe. Natürlich hat er das.':'The boy counted them. My squire. Of course he did.',
  'Die Namen auf den Gräbern las Kael aus Tareks Notizbuch vor:':'Kael read the names for the graves out of Tarek\'s notebook:',
- 'Fenja':'Fenja','Ole':'Ole','Tilda':'Tilda','Ebba':'Ebba','Hilde Brandt':'Hilde Brandt','Matthis Brandt':'Matthis Brandt'
+ 'Fenja':'Fenja','Ole':'Ole','Tilda':'Tilda','Ebba':'Ebba','Sieglinde Brandt':'Sieglinde Brandt','Matthis Brandt':'Matthis Brandt'
 });
 // Endtexte und Namen
 for(const [k,v] of [
  ['Auf der Flucht über die Berge trafen Kael und Lyra Fremde, die sie nicht kannten.','On their flight over the mountains, Kael and Lyra met strangers they did not know.'],
  ['Auf der Flucht über die Berge trafen Kael und Lyra eine Familie. Ein Mädchen erzählte von einem Mann mit silbernem Haar.','On their flight over the mountains, Kael and Lyra met a family. A little girl told them about a man with silver hair.'],
  ['Auf der Flucht über die Berge trafen Kael und Lyra Familien, deren Namen Kael schon einmal gelesen hatte. In Tareks Schrift.','On their flight over the mountains, Kael and Lyra met families whose names Kael had read before. In Tarek\'s handwriting.'],
- ['Auf der Flucht über die Berge kannte Kael fast jedes Gesicht. Fenja. Die Brandts. Wenzel. Sie alle hatte Tarek über die Grenze gebracht.','On the flight over the mountains, Kael knew almost every face. Fenja. The Brandts. Wenzel. Tarek had brought every one of them across the border.'],
+ ['Auf der Flucht über die Berge kannte Kael fast jedes Gesicht. Fenja. Die Brandts. Arnulf. Sie alle hatte Tarek über die Grenze gebracht.','On the flight over the mountains, Kael knew almost every face. Fenja. The Brandts. Arnulf. Tarek had brought every one of them across the border.'],
  ['Nach Weidenau kehrten nur wenige zurück. An den meisten Türen klopfte niemand.','Only a few returned to Weidenau. At most of the doors, nobody knocked.'],
  ['Nach Weidenau kehrten einige zurück. Genug für eine Ernte.','Some returned to Weidenau. Enough for a harvest.'],
  ['Nach Weidenau kehrten viele zurück. Im Herbst gab es wieder ein Erntefest.','Many returned to Weidenau. In autumn there was a harvest festival again.'],

@@ -246,7 +246,7 @@ const BR={
       ['Nein. Die da draußen brauchen sie.','No. The ones out there need them.',1]],
    n:[['Verlaufen? Das passiert hier vielen. Geht den Laternen nach.','Lost your way? It happens to a lot of people here. Follow the lanterns.']]}},
  wald:{
-  holz1:{w:'Holzfäller Kuno',
+  holz1:{w:'Holzfäller Reinold',
    k:[['Ich weiß, ich weiß. Der Kreis mag keine Äxte. Welchen Baum darf ich denn?','I know, I know. The Circle doesn’t care for axes. So which tree am I allowed?'],
       ['Den da. Er ist schon tot. Frag vorher trotzdem.','That one. It’s already dead. Ask it first anyway.',1]],
    d:[['Seit Ihr hier nachts herumlauft, singt es im Wald lauter.','Since you started walking around here at night, the forest sings louder.']],

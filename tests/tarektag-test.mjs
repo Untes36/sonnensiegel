@@ -137,7 +137,7 @@ async function tag(f) {
   for (const [k, v] of Object.entries(f.soll)) if (erg[k] !== v) abw.push(`${k}: erwartet ${v}, ist ${erg[k]}`);
   if (erg.karte !== 'wald' || !erg.wer.startsWith('kael') || !erg.siegel || erg.tt || erg.vis) abw.push('Rückkehr zu Kael falsch: ' + JSON.stringify(erg));
   if (buch && (!buch.da || !buch.frei || buch.riss !== 1)) abw.push('Notizbuch in Weidenau: ' + JSON.stringify(buch));
-  const tx = await texte(page, f, /Tarek|Hauke|Gunnar|Bertold|Brandt|Laterne|lantern|Boot|boat|Notizbuch|notebook|Steinmännchen|cairn|Kind|child|Jannik|Rike|Wenzel/i);
+  const tx = await texte(page, f, /Tarek|Hauke|Gunnar|Bertold|Brandt|Laterne|lantern|Boot|boat|Notizbuch|notebook|Steinmännchen|cairn|Kind|child|Jannik|Luise|Arnulf/i);
   bericht(f.name, abw, [JSON.stringify(erg), JSON.stringify(buch), ...tx]);
   await ctx.close();
 }

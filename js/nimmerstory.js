@@ -63,6 +63,8 @@ nmIsaFrage:[['Isaura','Setz dich nicht, der Stuhl ist nur für Leute, die lange 
 nmStifter:[['Isaura','Wir waren zwölf. Eine Hebamme, zwei Schmiede, ein Priester, der nicht mehr glaubte. Und ich. Ich habe die Listen geschrieben.','There were twelve of us. A midwife, two smiths, a priest who had lost his faith. And me. I wrote the lists.'],
   ['K','Welche Listen?','What lists?'],
   ['Isaura','Die der Toten. Es war ein schlechtes Jahr. Der Alte Kreis schnitt uns Steine, damit wir sie noch einmal sehen konnten. Dafür waren die Siegel da. Zum Verabschieden.','Of the dead. It was a bad year. The Old Circle cut us stones so that we could see them once more. That is what the seals were for. For saying goodbye.'],
+  ['K','Und die Lichtweihe? Danach zählen wir doch die Jahre.','And the Consecration of the Light? That is what we count our years from.'],
+  ['Isaura','Die war da schon fünfhundert Jahre her. Ein Fest des Alten Kreises, mit einer Kerze in jedem Fenster. Wir haben nur weitergezählt. Heute glaubt jeder, es sei unser Licht gewesen.','That was already five hundred years past. A festival of the Old Circle, with a candle in every window. We merely kept counting. Today everyone believes the Light was ours.'],
   ['K','Siegel zeigen Schatten. Damit man sie bekämpft.','Seals show shadows. So that we can fight them.',nmS],
   ['Isaura','Ja. So steht es heute in den Büchern. In meiner Handschrift, übrigens. Sehr gut gefälscht.','Yes. That is what the books say today. In my handwriting, as it happens. A very good forgery.',nmS],
   ['K','Zum Verabschieden. Und dann hat sie jemand umgedreht.','For saying goodbye. And then somebody turned them around.',nmO],
