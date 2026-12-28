@@ -87,7 +87,7 @@ const HIN = (map, id, von) => `(()=>{S.map='${map}';placePlayer(${von});const M=
 
 
 const VON = { taverne: '9,12', kloster: '10,14', stadt: '26,8' };
-const setze = (map, ch, siegel) => `(()=>{for(const k of Object.keys(S.flags))if(/^tv/.test(k))delete S.flags[k];S.chap=${ch};S.seal=${siegel};S.flags.route=${siegel ? 0 : 1};S.map='${map}';placePlayer(${VON[map]});return 1})()`;
+const setze = (map, ch, siegel) => `(()=>{kpSpielen=async()=>{};for(const k of Object.keys(S.flags))if(/^tv/.test(k))delete S.flags[k];S.chap=${ch};S.seal=${siegel};S.flags.route=${siegel ? 0 : 1};S.map='${map}';placePlayer(${VON[map]});return 1})()`;
 // Jede Figur steht frei, hat ein Bild und ist erreichbar; Ausgänge und Haustüren bleiben frei
 const PRUEF = map => `(()=>{const M=MAPS.${map},es=ents(),aus=[],zu=new Set(es.map(e=>e.x+','+e.y)),q=[[${VON[map]}]],s=new Set(['${VON[map]}']),da=new Set(s);
   while(q.length){const[x,y]=q.shift();for(const[a,b]of[[0,-1],[1,0],[0,1],[-1,0]]){const X=x+a,Y=y+b,k=X+','+Y;da.add(k);if(s.has(k)||X<0||Y<0||Y>=M.rows.length||X>=M.rows[0].length||zu.has(k)||SOLID.has(tileAt(M,X,Y)))continue;s.add(k);q.push([X,Y])}}
