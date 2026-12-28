@@ -477,7 +477,9 @@ TRAVEL.push(['lindenanger',11,1,()=>!!S.flags.k6End]);
   const f=S.flags;
   if(k6Aktiv()){await Nar('Kael bleibt vor der Kathedrale stehen.');await K('Noch nicht. In Weidenau wartet Tomek.');await stepBack();return true}
   if(await alt())return true;
-  if((f.k6||f.k6Skip)&&!f.vorNacht){await Nar('Es ist spät geworden. Vor den Mauern von Aurenhall schlägt die Gruppe ein letztes Lager auf.');await vorNacht();await kapJetzt();save()}
+  if((f.k6||f.k6Skip)&&!f.vorNacht){await Nar('Es ist spät geworden. Vor den Mauern von Aurenhall schlägt die Gruppe ein letztes Lager auf.');await vorNacht();
+    if(S.rb){S.rbRet.y=S.rbRet.map==='stadt'?6:S.rbRet.y;S.kapNeu=1;save();return true}// erst die Rückblenden, dann die Titelkarte (kapTick); Kael erwacht vor der Tür, nicht auf der Schwelle
+    await kapJetzt();save()}
   return false}}
 {const alt=domHelfer;domHelfer=async function(){
   const f=S.flags,vor=f.domHilfe;await alt();

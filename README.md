@@ -49,6 +49,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/weidenau.js` | Kapitel 6 „Die Namen von Weidenau“: Namenssuche, Gräber, Bann, Ritter Tobi, Folgen in der Kathedrale |
 | `js/morgensangbild.js` | Hang und Haus Morgensang: Karten, Möbel, Kampfhintergrund, Musik, junge Livia, Bild des Wiegenkinds |
 | `js/morgensang.js` | Kapitel 7 „Drei Nächte“: Grab sieben, Livias drei Nächte, Kampf mit dem Wiegenlied, Folgen in Kapitel 10 |
+| `js/rueckblenden.js` | Die drei späten Rückblenden (Schlafsaal, Blasebalg, ein Tag ohne Siegel): Karten, Bilder, Texte, Ablauf in der Nacht vor Aurenhall |
 | `js/altebekannte.js` | Alte Bekannte: Wen Kael verschont oder verraten hat, der kommt später als Helfer oder als Rächer zurück |
 | `js/weissdorngilde.js` | Die Weißdorngilde: Vampirjäger, drei Viertel so stark wie die Silbergilde, jagen Kael am Tag und in der Nacht, solange er Vampirblut trägt; Gildenmeister Korbinian |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |

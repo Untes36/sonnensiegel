@@ -115,7 +115,8 @@ async function tagebuchMenu(){
 const rbHat=n=>(S.rbSeen||[]).includes(n);
 const RB_N={1:'{Das Holzschwert|Die Holzsense}',2:'Saure Äpfel',3:'Durch das Siegel',4:'Das Tor'};
 const RB_W={1:f=>f.wacht,2:f=>f.hirte,3:f=>f.kessel||f.hexe,4:f=>f.archiv||f.koloss};
-const rbNext=()=>{if(!S.seal||S.flags.endB||S.flags.final||S.rb)return 0;for(let n=1;n<=4;n++){if(rbHat(n))continue;return RB_W[n](S.flags)?n:0}return 0};
+// Ohne Siegel: die drei späten Rückblenden (js/rueckblenden.js)
+const rbNext=()=>{if(S.flags.route&&!S.rb)return rbSpaet();if(!S.seal||S.flags.endB||S.flags.final||S.rb)return 0;for(let n=1;n<=4;n++){if(rbHat(n))continue;return RB_W[n](S.flags)?n:0}return 0};
 const MANN='Mann im roten Mantel',RB_MANN={...LK.magnus,beard:null,hair:'#d8c48a'};
 const rbKnappe=()=>S.flags.tarek2||S.flags.tarek1&&!S.seal?'Tarek':'Knappe';
 const RB_KNAPPE={child:1,hair:'#5a3a22',hs:'short',skin:'#e0b08a',a:{c:'#6a5a48'},legs:'#3a3028'};
