@@ -211,7 +211,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 ## Zurufe im Kampf
 
-`node zurufe-test.mjs` (etwa eine Minute) prüft die Zurufe der Gefährten (js/zurufe.js): jeden Anlass einmal, dass die Zweifel mit den Kapiteln lauter werden, Kaels Antworten, fliehende Gegner, den Schalter in den Einstellungen, die Übersetzung und drei ganze Kämpfe im Auto-Modus.
+`node zurufe-test.mjs` (etwa eine Minute) prüft die Zurufe der Gefährten (js/zurufe.js): jeden Anlass einmal, dass die Zweifel mit den Kapiteln lauter werden, Kaels Antworten, fliehende Gegner, den Menüpunkt „Ziehen lassen“, den Schalter in den Einstellungen, die Übersetzung und drei ganze Kämpfe im Auto-Modus.
 
 ## Kapitel 6: Die Namen von Weidenau
 
