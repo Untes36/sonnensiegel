@@ -94,7 +94,7 @@ function waMalen(m){
   if(m.guard||m.panzer||m.stolz||m.doppelt||m.zorn||m.asche){const p=.5+.5*Math.sin(now/170);g.save();g.globalAlpha=(.1+.1*p)*al;g.fillStyle=WA[m.wm].c[0];g.beginPath();g.ellipse(x+10,y-6,54+p*3,46+p*3,0,0,7);g.fill();g.restore()}
   if(m.lautlos)g.globalAlpha=.5;
   g.save();if(m.steigt){g.beginPath();g.rect(-60,-60,W+120,205);g.clip()}
-  drawActor(bwGegner(m,{...waLook(m.wm),pose,fr:Math.floor(now/85)%2,eye:pose==='hurt'?'hurt':now%3400<120?'blink':'open',sw:Math.floor(now/520)%2}),x,y,1,{hd:1,flip:!m.back,alpha:al*(m.lautlos?.5:1),tint:m.flash>now?'#ffffff':null},BW.an?bwKipp(1,m.rot)||0:m.rot||0);
+  drawActor(bwGegner(m,{...waLook(m.wm),...m.lkX,pose,fr:Math.floor(now/85)%2,eye:pose==='hurt'?'hurt':now%3400<120?'blink':'open',sw:Math.floor(now/520)%2}),x,y,1,{hd:1,flip:!m.back,alpha:al*(m.lautlos?.5:1),tint:m.flash>now?'#ffffff':null},BW.an?bwKipp(1,m.rot)||0:m.rot||0);
   g.restore();g.globalAlpha=1;
   if(m.hp>0&&Math.random()<.2)B.parts.push({x:x+rnd(-34,50),y:y+rnd(-50,28),vx:0,vy:-16,g:0,t0:T0(),life:700,col:pick([WA[m.wm].c[0],'#ffffff']),sz:1});
   planMarke(m,x,y-46);
@@ -228,8 +228,7 @@ const WA_KUNST={
     tkBild(800,k=>{for(let i=0;i<22;i++){const q=ulK(k,i*.02,i*.02+.55);if(q<=0||q>=1)continue;const[x,y]=tkFlug(a,b,q,18);ulKreis(x+Math.sin(i+k*12)*5,y+Math.cos(i*2)*5,2.6,i%3?'#5ab8e8':'#ffffff',.9)}});await sleep(620);waHeilt(u,Math.min(d*.7,u.st.mhp*.3));await sleep(420)},
 
   async glutbiss(u,t){await waSprung(u,t,async()=>{const[x,y]=eC(t),f=eF(t)[1];tkMaul(x,y,1.9,'#ffd090',460);await sleep(150);tkKnall(x,y,34);tkFeuer(x,f,24,52,1000);shake(10,420);zoom(x,y,.16,420);waSchaden(u,t,1.62,{el:'feuer'});if(t.hp>0){t.brand={n:3,d:Math.round(u.st.mag*.28)};fx(x,y-t.s*10-8,'Brennt','#ff9a40')}})},
-  async feueratem(u,t,ts){u.cast=1;ulAura(u,'#ff8a40',600);await sleep(480);u.cast=0;u.pose='strike';const[mx,my]=ulMitte(ts);baGrollen();shake(8,1100);baAtem(u,-34,-26,[mx-34,my],1300,BA_FEUER,1.1);await sleep(620);
-    for(const e of ts){const[x,y]=eF(e);tkFeuer(x,y,20,46,900);waSchaden(u,e,1.18,{mag:1,el:'feuer'});await sleep(70)}await sleep(620)},
+  // feueratem steht mit der Ultimate von Vharn in js/vharn.js
   async zorn(u){const[x,y]=pC(u);ulAura(u,'#ff5a20',1100);tkKraft(x,y+26,'#ff6a20','#ffe090',1100);shake(6,800);sfx('hit');u.zorn=3;u.zornN=u.zornN||0;u.zornN+=1;fx(x,y-40,'Alter Zorn','#ff9a40');await sleep(860)},
 
   async tagschwinge(u,t){await waSprung(u,t,async()=>{const[x,y]=eC(t),f=eF(t)[1];tkHieb(x,y,-.7,40,'#ff8a40',8);tkFeuer(x,f,20,46,800);waSchaden(u,t,.86,{el:'feuer',mag:1});await sleep(240);if(t.hp<=0)return;tkHieb(x,y,.7,40,'#ffe890',8);ulSaeule(x,f,16,'#fff4c0','#ffd860',700,.8);shake(8,340);waSchaden(u,t,.86,{el:'licht',mag:1})},34)},
@@ -285,12 +284,7 @@ const WA_ULT={
     ulBild(2300,k=>{const x=q.r<0?380-EASE.io(k)*620:-60+EASE.io(k)*620,h=126*ulA(k,.25,.2),r=q.r;g.save();for(const[d,c,a,f]of[[46,'#0a3a5a',.95,1],[22,'#1e78a8',.95,.93],[4,'#5ab8e0',.9,.8]]){g.globalAlpha=a;const X=x-r*d,P=[[X-r*420,185],[X-r*420,170-h*f*.6]];for(let i=0;i<=14;i++){const u=i/14;P.push([X-r*240*(1-u)+Math.sin(u*9+now/120)*3,170-h*f*(.7+.3*Math.pow(u,3))+Math.sin(u*7+now/160)*3])}P.push([X+r*22,170-h*f*.94],[X+r*34,170-h*f*.72],[X+r*16,170-h*f*.6],[X+r*4,120],[X+r*14,185]);ulVieleck(P,c)}
       for(let i=0;i<34;i++){const u=(i*.37+k*3)%1;ulKreis(x+r*(10+Math.sin(i*3)*22),170-h*(.55+.45*u)+Math.cos(i*5+now/90)*6,2+i%4,'#f0fcff',.85)}g.restore()});
     await sleep(980);for(const[x,y]of q.P)tkEis(x,y+3,2.1,1500,9);ulBlitz(420,'#d8f8ff',.7);q.hit();ulWelle(q.mx,q.my,'#c8f0ff',230,900);ulWucht(q.mx,q.my-16,15,900);await sleep(1600)},
-  // So brannte die Welt, bevor es Namen gab
-  async vharn(q){ulBuehne(5000,['#0a0000','#5a0c04','#ff6a1a'],['#5a1a0a','#140302'],(k,a)=>{ulKreis(160,UL_BODEN+30,60+k*50,'#ffb040',a*.5);ulBerge('#2a0604',60,.9,a);ulBerge('#120202',30,2.1,a);for(let i=0;i<30;i++){const u=(k*2+i*.137)%1;g.globalAlpha=a*(1-u);g.fillStyle=i%2?'#ffb040':'#ff6a20';g.fillRect(i*37%340-10,UL_BODEN-u*90,2,2)}});
-    q.u.cast=1;ulAura(q.u,'#ff8a40',1500);await sleep(1200);baGrollen();shake(10,2600);
-    for(let i=0;i<16;i++){const p=pick(q.P);baMeteor(p[0]+rnd(-44,44),p[1]+rnd(-10,8),['#c02a10','#ff8a30','#fff0b0'],rnd(5,11),i*75,560)}q.u.cast=0;q.u.pose='strike';baAtem(q.u,q.r*34,-26,[q.mx+(q.r<0?-34:0),q.my],1900,BA_FEUER,1.3);await sleep(1250);
-    for(const[x,y]of q.P){ulSaeule(x,y,36,'#ffb040','#ff3a08',1400,1);ulBild(1700,k=>{g.save();g.globalAlpha=.9;ulFlamme(x,y+6,24,96*ulA(k,.12,.4),BA_FLAMME,x);g.restore()})}
-    ulBlitz(700,'#fff0c0');q.hit();ulRisse(q.mx,q.my,2200,'#ff5a10',16,190);ulWelle(q.mx,q.my,'#ff9a40',250,1100);ulWucht(q.mx,q.my-16,20,1200,.24);ulTruemmer(q.mx,q.my-4,46,['#3a1a10','#ff8a30','#ffd060'],1.2);await sleep(2000)},
+  // vharn: js/vharn.js
   // Die Nacht reißt am Horizont auf, und es ist ein anderer Tag
   async ysmera(q){const F_=tkRnd(46,()=>[rnd(-20,340),rnd(0,1),rnd(0,7),pick(['#ffb060','#fff0c0','#c0a0ff'])]);
     ulBuehne(4800,['#0a0620','#3a1a5a','#a04a70'],['#4a2a50','#120820'],(k,a)=>{ulSternhimmel(a*(1-ulK(k,.25,.5)));const m=ulK(k,.25,.55);if(m>0){g.globalAlpha=a*m;const v=g.createLinearGradient(0,-20,0,UL_BODEN);v.addColorStop(0,'#7ab0e0');v.addColorStop(.6,'#ffc890');v.addColorStop(1,'#fff4c0');g.fillStyle=v;g.fillRect(-60,-60,W+120,UL_BODEN+60);ulSonne(160,UL_BODEN+14-m*34,24,a*m)}ulBerge('#2a1440',20,1.7,a)});

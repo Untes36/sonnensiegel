@@ -22,11 +22,13 @@ function baGrollen(){
   try{const o=AC.createOscillator(),v=AC.createGain(),c=AC.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(95,c);o.frequency.exponentialRampToValueAtTime(28,c+.7);
     v.gain.setValueAtTime(.16*VOL[OPT.sfx],c);v.gain.exponentialRampToValueAtTime(.0001,c+.75);o.connect(v).connect(AC.destination);o.start(c);o.stop(c+.8)}catch(x){}
 }
+// Breite Gestalten zeigten im Einschub nur Bauch, Panzer oder Flügel: der Punkt, der bei ihnen in die Mitte gehört (Kopf in der Haltung cast)
+const BA_SCHAU={urdrache:[37,-48],sturmkoenigin:[20,-42],wvesper:[12,-42],wlinnar:[38,-48],wodrun:[66,-20],wysmera:[20,-52],wrhovan:[42,-78],kgwurm:[34,-25],kgkeiler:[36,0]};
 // Einschub wie bei den Helden, nur mit der Gestalt des Bosses und von der anderen Seite
 async function baCut(e,f){
   const[c,d2]=BA_FARBE[e.id]||['#ff8a7a','#4a1020'],d=el('lbcut boss',`<canvas class="por" width="96" height="90"></canvas><div><small>${esc(gT(eName(e)))}</small><b>${esc(tr(fName(e,f)))}</b></div>`);
   d.style.setProperty('--uf',c);d.style.setProperty('--ud',d2);
-  const lk={...e.lk,pose:'cast',fr:0,sw:0,eye:'open'},k=gbKasten(lk),s=2,flip=!lk.dog,x0=flip?24-k.x-k.w:k.x,ho=k.h*s,sc=e.d.schau;// EN[id].schau: Punkt der Figur in der Mitte des Einschubs, wenn das Gesicht sonst nicht zu sehen wäre
+  const lk={...e.lk,pose:'cast',fr:0,sw:0,eye:'open'},k=gbKasten(lk),s=2,flip=!lk.dog,x0=flip?24-k.x-k.w:k.x,ho=k.h*s,sc=e.d.schau||BA_SCHAU[e.id];// BA_SCHAU oder EN[id].schau: Punkt der Figur in der Mitte des Einschubs, wenn das Gesicht sonst nicht zu sehen wäre
   fig(lk,sc?48-sc[0]*s:48-(x0+k.w/2)*s,sc?45-sc[1]*s:(ho>88?3:88-ho)-k.y*s,s,{hd:1,flip,shadow:S.seal&&!trueF(e.d)&&!unveil(),ctx:d.querySelector('canvas').getContext('2d')});
   sfx('no');buzzL();ulBlitz(260,c,.5);await sleep(900);d.classList.add('out');setTimeout(()=>d.remove(),260);
 }
@@ -96,11 +98,6 @@ function baDom(a,wand,fenster,licht){for(let i=0;i<6;i++){const x=i*62-14;g.glob
 function baWolken(c,a,n=7,v=30,y0=8){for(let i=0;i<n;i++){const x=((i*71+now/v)%440+440)%440-60;g.globalAlpha=a*.6;g.fillStyle=c;g.beginPath();g.ellipse(x,y0+i%4*13,50,8,0,0,7);g.ellipse(x+18,y0-5+i%4*13,26,8,0,0,7);g.fill()}g.globalAlpha=a}
 // Tropfsteine an der Decke
 function baHoehle(c,a){g.globalAlpha=a;for(let i=0;i<17;i++){const h=14+(i*37%29);ulVieleck([[i*21-14,-60],[i*21+12,-60],[i*21+9,0],[i*21-2,h],[i*21-11,0]],c)}ulBerge(c,16,2.2,a)}
-// Etwas streift in breiter Bahn durchs Bild: n Teilchen aus einem Punkt in Richtung der Gruppe
-function baAtem(e,ox,oy,ziel,ms,F,weit=1){
-  const P=Array.from({length:150},()=>[Math.random(),rnd(-1,1),rnd(5,13),pick(F)]);
-  ulBild(ms,k=>{const[cx,cy]=ulPC(e),x0=cx+ox,y0=cy+oy,dx=ziel[0]+34-x0,dy=ziel[1]-14-y0;g.save();for(const[d,s,r,c]of P){const q=(k*3.2-d)%1;if(k*3.2<d||k*3.2-d>2.5)continue;const u=Math.abs(q);g.globalAlpha=(1-u*u)*.85;const X=x0+dx*u,Y=y0+dy*u+s*u*58*weit+Math.sin(u*9+d*20)*3,R=r*(.3+u*1.5);g.fillStyle=u<.25?'#fff6d0':c;g.beginPath();g.arc(X,Y,R,0,7);g.fill();if(u<.7){g.fillStyle='#ffe07a';g.globalAlpha*=.6;g.beginPath();g.arc(X,Y,R*.45,0,7);g.fill()}}g.restore()});
-}
 const BA_FEUER=['#c02a10','#ff6a1a','#ffa030'],BA_FLAMME=['#b02010','#ff7a20','#ffe890'];
 
 /* ---------- Die Szenen ---------- */
@@ -238,13 +235,7 @@ const BA_BILD={
         g.fillStyle='#e8fff0';g.globalAlpha=a*.7;for(let i=0;i<8;i++)g.fillRect(-36-i*13,-1,7,2);g.globalAlpha=a;g.fillStyle='#8a6a20';g.fillRect(-L*.8,-26,9,52);g.fillStyle='#e8d08a';g.fillRect(-L*.8,-26,3,52);g.fillStyle='#3a2a18';g.fillRect(-L,-4,L*.2,8);g.restore()});
       e.pose='wind';await sleep(860);e.pose='strike';await sleep(135);baEin(z,z.tx,z.ty,'#9ad8c0',['#c07a4a','#e8d08a','#e8fff0','#3a4030'],20,'#e8fff0');ulRisse(z.tx,z.ty,1500,'#9ad8c0',13,130);await sleep(1250)}},
   urdrache:{
-    // Ein Meer aus Flammen bricht aus seinem Rachen
-    async 'Feueratem'(e,z){
-      ulBuehne(4200,['#100404','#5a100a','#ff6a1a'],['#5a2010','#1a0604'],(k,a)=>{ulBerge('#2a0a08',58,.9,a);ulBerge('#140504',26,2.1,a);for(let i=0;i<16;i++){const q=(k*1.6+i*.19)%1;g.globalAlpha=a*(1-q);g.fillStyle=i%2?'#ffb040':'#ff6a20';g.fillRect(i*43%320,UL_BODEN-q*80,2,2)}});
-      await baLaden(e,'#ff8a40',1200);e.cast=0;e.pose='strike';shake(9,1700*spdF());baGrollen();
-      baAtem(e,26,-28,[z.mx,z.my],1750,BA_FEUER,1.15);
-      await sleep(620);for(let i=0;i<9;i++){const X=192+i*15;ulBild(1500,k=>{g.save();g.globalAlpha=.92;ulFlamme(X,104+i*31%66,15,(62+i%3*20)*ulA(k,.12,.4),BA_FLAMME,i*2);g.restore()},i%2,i*28)}
-      await sleep(260);baEin(z,z.mx,z.my,'#ff8a40',['#ff8a40','#ffd060','#ff4020','#ffffff'],19,'#ffe8b0');await sleep(1350)},
+    // Feueratem und Urfeuer: js/vharn.js
     // Der Schweif fegt quer durchs Bild
     async 'Schwanzhieb'(e,z){
       ulBuehne(3100,['#140605','#5a1c10','#d86a2a'],['#5a3020','#180a08'],(k,a)=>{ulBerge('#30100a',50,1.9,a);baWolken('#1c0806',a,8,22)});
@@ -253,15 +244,7 @@ const BA_BILD={
       ulBild(1150,k=>{const q=EASE.io(ulK(k,.1,.5)),w=-2.7+q*3.1,a=1-ulK(k,.75,1),L=Math.hypot(z.tx-x,40)+46,P=[];for(let i=0;i<=40;i++){const u=i/40,v=w-u*u*1.1*(1-q)+Math.sin(u*4)*.12,R=u*L;P.push([x+Math.cos(v)*R,y-20+Math.sin(v)*R*.62+(z.ty-y+10)*u*q,15-u*12.5])}g.save();
         for(const[X,Y,r]of P)ulKreis(X,Y,r+2,'#2a0a0a',a);P.forEach(([X,Y,r],i)=>{ulKreis(X,Y,r,i%3?'#a83430':'#7a2220',a);ulKreis(X,Y-r*.35,r*.45,'#d0503c',a);if(i%3===0){g.fillStyle='#e8b868';g.fillRect(X-r*.5,Y+r*.55,r,r*.35)}});for(let i=3;i<39;i+=3){const[X,Y,r]=P[i];ulVieleck([[X-3,Y-r+2],[X-2,Y-r-8+i*.12],[X+4,Y-r+2]],'#3a1a1a')}
         const[X,Y]=P[40];ulVieleck([[X-6,Y],[X+4,Y-9],[X+15,Y],[X+4,Y+9]],'#3a1a1a');g.restore()},1);
-      e.pose='strike';await sleep(480);baEin(z,z.tx,z.ty,'#ffb060',['#8a6a4a','#c0a080','#ff8a40'],20);ulSchnitt(z.tx,z.ty-14,-.12,'#ff8a40',7,520);await sleep(900)},
-    // Weiße Glut sammelt sich, dann ein einziger Strahl
-    async 'Urfeuer'(e,z){
-      ulBuehne(4200,['#000000','#2a0404','#a01c08'],['#3a0c06','#0a0202'],(k,a)=>{const q=ulK(k,.05,.4);g.save();g.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const w=i/14*7+now/2400;g.globalAlpha=a*q*.2;ulVieleck([[124,64],[124+Math.cos(w)*280,64+Math.sin(w)*280],[124+Math.cos(w+.14)*280,64+Math.sin(w+.14)*280]],'#ff6a20')}g.restore();ulBerge('#0c0202',40,.9,a)});
-      const kugel=[132,56];e.cast=1;ulAura(e,'#ffb040',1500);
-      ulBild(1650,k=>{const q=EASE.i(ulK(k,.05,.9));g.save();g.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const p=(k*2.6+i*.137)%1,w=i*2.4,R=(1-p)*120;g.globalAlpha=p;g.fillStyle=i%2?'#ffe090':'#ff8a30';g.fillRect(kugel[0]+Math.cos(w)*R,kugel[1]+Math.sin(w)*R,2,2)}for(const[f,c,a]of[[2.4,'#ff4a10',.3],[1.6,'#ff9a30',.5],[1,'#ffffff',1]])ulKreis(kugel[0],kugel[1],(3+q*17)*f+Math.sin(now/35),c,a*Math.min(1,k*6));g.restore()});
-      shake(6,1500*spdF());await sleep(1480);e.cast=0;e.pose='strike';
-      ulBild(1050,k=>{const b=24*(k<.08?k/.08:1-ulK(k,.55,1))*(1+.12*Math.sin(now/22)),dx=z.tx-kugel[0],dy=z.ty-14-kugel[1],l=Math.hypot(dx,dy),n=[-dy/l,dx/l],E=[kugel[0]+dx*2,kugel[1]+dy*2];g.save();g.globalCompositeOperation='lighter';for(const[f,c,a]of[[2.1,'#ff3a08',.35],[1.4,'#ff8a20',.7],[.75,'#ffe090',1],[.4,'#ffffff',1]]){g.globalAlpha=a;const h=b*f*.5;ulVieleck([[kugel[0]+n[0]*h*.7,kugel[1]+n[1]*h*.7],[E[0]+n[0]*h*1.3,E[1]+n[1]*h*1.3],[E[0]-n[0]*h*1.3,E[1]-n[1]*h*1.3],[kugel[0]-n[0]*h*.7,kugel[1]-n[1]*h*.7]],c)}g.restore()});
-      await sleep(130);baEin(z,z.tx,z.ty,'#ffb040',['#ffffff','#ffe090','#ff8a30','#ff4a10'],22);ulSaeule(z.tx,z.ty,34,'#ffb040','#ff4a10',1100,.8);ulRisse(z.tx,z.ty,1500,'#ff6a10',13,150);await sleep(1300)}},
+      e.pose='strike';await sleep(480);baEin(z,z.tx,z.ty,'#ffb060',['#8a6a4a','#c0a080','#ff8a40'],20);ulSchnitt(z.tx,z.ty-14,-.12,'#ff8a40',7,520);await sleep(900)}},
   arenawyrm:{
     // Eine Wand aus Feuer rollt durch die Arena
     async 'Flammenwalze'(e,z){
