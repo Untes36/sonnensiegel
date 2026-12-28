@@ -81,7 +81,7 @@ function drawWalk(){
   for(const e of list){
     naturBis(e.py);
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
-    if(e.player){
+    if(e.player){if(stKael(ox,oy))continue;// stürzt gerade ab (sturz.js)
       const kw=auKael(),kx=P.px+(kw?kw.x:0),ky=P.py+(kw?kw.y:0),lf=lfTakt('_p',kx,ky),px_=Math.floor(kx+.001)-ox,py_=Math.floor(ky+.001)-oy;
       gshadow(px_,py_);
       figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:0,...(lf?{lf}:{}),eye:now%3600<110?'blink':'open'},px_,py_-8,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
@@ -348,7 +348,7 @@ function draw(){
   pcBild();g.imageSmoothingEnabled=false;
   liVorab();g.fillStyle='#000';g.fillRect(0,0,W,H);zStart();rahmenTick();
   if(mode!=='walk')goalOff();
-  if(mode==='walk'&&S)drawWalk();
+  if(mode==='walk'&&S){if(!stSchacht())drawWalk()}// stSchacht: Fall in der Klamm (sturz.js)
   else if(mode==='battle'&&B){drawBattle();if(B.rev){const gr=g.createRadialGradient(W/2,H/2,40,W/2,H/2,220);gr.addColorStop(0,'rgba(255,236,190,0)');gr.addColorStop(1,'rgba(255,220,150,.22)');g.fillStyle=gr;g.fillRect(0,0,W,H)}}
   else if(mode==='title'||mode==='end'||mode==='over')drawTitle();
   pcFeld(false);

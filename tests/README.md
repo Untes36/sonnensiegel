@@ -208,3 +208,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Zurufe im Kampf
 
 `node zurufe-test.mjs` (etwa eine Minute) prüft die Zurufe der Gefährten (js/zurufe.js): jeden Anlass einmal, dass die Zweifel mit den Kapiteln lauter werden, Kaels Antworten, fliehende Gegner, den Schalter in den Einstellungen, die Übersetzung und drei ganze Kämpfe im Auto-Modus.
+
+## Der Sturz in der Klamm
+
+`node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.

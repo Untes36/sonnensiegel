@@ -717,9 +717,7 @@ async function onEnter(){
     if(S.seal){await K('Seltsam. Das Siegel zeigt nichts. Keine Schatten, kein Flimmern.');if(has('brann'))await Br('Weil hier keiner mehr lebt, den es dir verdrehen könnte.')}
     if(has('lyra'))await Ly('Was ist hier passiert, Brann?');
     if(has('brann'))await Br('Komm mit. Ich zeig es euch.')}
-  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;S.kapNeu=1;await rissZurueck(a)}if(S.seal)await koenigsBrief(4);if(has('serana'))await seranaKap4();
-    await Br('Riecht nach Rauch. Und nach Haferbrei.');
-    await K('Dämonenfraß. Bleib wachsam.');}
+  if(S.map==='hoehle'&&!f.hoehle){f.hoehle=1;{const a=riss();S.chap=4;S.kapNeu=1;await rissZurueck(a)}if(S.seal)await koenigsBrief(4);if(has('serana'))await seranaKap4()}
 }
 // Weg nach Süden zur Dornenklamm: Sperre auf beiden Feldern vor dem Ausgang und auf dem Ausgang selbst,
 // damit man nicht seitlich am Nebel vorbeilaufen kann.
