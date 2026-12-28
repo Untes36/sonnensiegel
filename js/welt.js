@@ -856,7 +856,7 @@ const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','p
 const DAYN=400;
 // In Kessel ist immer Nacht, egal wie spät es anderswo ist
 const IMMER_NACHT=new Set(['kessel']);
-function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;if(IMMER_NACHT.has(S.map))return .62;return .62*tzNacht()}// weicher Verlauf: js/tageszeit.js
+function nightA(){if(!S||!OUTDOOR.has(S.map))return 0;if(IMMER_NACHT.has(S.map))return S.map==='nimmertag'?.5:.62;return .62*tzNacht()}// weicher Verlauf: js/tageszeit.js
 const isNight=()=>{if(!S)return false;if(IMMER_NACHT.has(S.map))return true;const c=(S.clk||0)%DAYN;return c>=200&&c<395};
 const NIGHT_ENC=[['schatten','schatten'],['schattenhund','schattenhund','schattenhund'],['schatten','schattenhund'],['nachtmahr'],['schatten','schatten','schattenhund'],['nachtmahr','schatten'],['skelett','flatter']];
 // Schattenreiter: selten, nur nachts draußen, erst ab Kapitel 2

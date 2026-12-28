@@ -19,11 +19,12 @@ const NT_LAUB={
   oliv:['#1a2c14','#2f4e1e','#44682a','#5e8536','#80a448','#a8c464'],
   blau:['#0a2220','#143c34','#1e5244','#2c6a54','#418668','#68a582'],
   birke:['#22381a','#3f6a28','#588636','#76a446','#9abf5a','#c4dc7e'],
+  nimmer:['#0c0e1c','#1a2438','#26344a','#34485a','#4a6470','#7a98a0'],
   moor:['#141e16','#26362a','#364a36','#4a6044','#667a54','#8a9a68']};
 const NT_TANNE={gruen:['#0a2016','#133a24','#1d5030','#2c683c','#438450'],nacht:['#081a1a','#102e2e','#184240','#265850','#3c7266'],schnee:['#142c28','#1e443a','#2c5a4a','#dfe8f2','#ffffff']};
 // Womit ist der Wald bewachsen? [Sorte, Farbe, Anteil]
 const ntWald=k=>{k=k.replace(/^(tt|gs)_/,'');
-  return k==='kessel'?[['brand','',1]]:k==='wald'?[['tanne','gruen',.34],['laub','tief',.36],['laub','frisch',.18],['birke','birke',.12]]:
+  return k==='kessel'?[['brand','',1]]:k==='nimmertag'?[['tanne','nacht',.5],['laub','nimmer',.35],['kahl','',.15]]:k==='wald'?[['tanne','gruen',.34],['laub','tief',.36],['laub','frisch',.18],['birke','birke',.12]]:
   k==='garten'?[['tanne','gruen',.2],['laub','tief',.26],['laub','oliv',.32],['birke','birke',.22]]:k==='moor'?[['laub','moor',.6],['tanne','nacht',.4]]:
   k==='grab'?[['tanne','nacht',.55],['laub','blau',.45]]:[['laub','frisch',.42],['laub','oliv',.2],['tanne','gruen',.16],['birke','birke',.1],['apfel','frisch',.12]]};
 const NT_B=9,NT_RAND=6;// Haltungen (Nummer 2 = still) und Platz zum Schwanken
