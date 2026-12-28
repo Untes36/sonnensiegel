@@ -52,6 +52,7 @@ bossAurelian=async function(){
   await saatAurelian();
   if(has('morla')){await say('Aurelian','Und du bringst eine Hexe in mein Haus.');await say('Morla','Viel Licht für einen alten Mann. Mal sehen, wie gut es brennt.')}
   await say('Aurelian','Ich bitte dich nicht, mir zu verzeihen. Ich bitte dich, weiterzumachen.');
+  const weiss=rbHat(7);if(weiss)await sz('rb10'); // „Ein Tag ohne Siegel“ (js/rueckblenden.js)
   const viel=riss()>=AURELIAN_RISSE;
   const opt=['Kämpfen','Schweigend gehorchen'];if(viel)opt.push('„Ich lege das Siegel ab und gehe.“');
   const r=await ask('Aurelian streckt die Hand aus. Darin liegt ein neues Sonnensiegel.',opt);
@@ -62,6 +63,7 @@ bossAurelian=async function(){
     await say('Aurelian','Nein. ...Nein. Wenn du gehst, gehen alle. Dann war jede Nacht umsonst.');
     await say('Aurelian','Ich kann dich nicht verlieren, Kael. Nicht an die Wahrheit.');
   }else{
+    if(weiss)await sz('rb10Kampf');
     await K('Nein. Ich mache nicht weiter. Nicht so.');
     await say('Aurelian','Dann halte ich dich fest. So lange, bis du wieder sehen kannst wie ich.');
   }
@@ -77,6 +79,7 @@ async function aurelGehorsam(){
   await Nar('Kael sagt nichts. {Er|Sie} kniet vor dem Altar nieder.');
   if(has('lyra'))await Ly('Kael? ...Kael, nein!');
   await Nar('Aurelian legt Kael das neue Siegel um den Hals. Seine Hände zittern.');
+  if(rbHat(7))await sz('rb10Klick');
   await say('Aurelian','Es tut nur am Anfang weh. Dann wird es warm.');
   S.seal=true;
   await fadeTo(1,500);sfx('lvl');await sleep(400);await fadeTo(0,900);
