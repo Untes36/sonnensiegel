@@ -279,6 +279,8 @@ body.fs.pc .shell{border:0}body.fs.pc .shell::before,body.fs.pc .shell::after{di
 /* Rückblenden: alte, warme Farben; die letzte Nacht dunkler */
 body.rb #cv{filter:sepia(.75) saturate(.8) contrast(1.05) brightness(.96)}
 body.rb.rbn #cv{filter:sepia(.6) saturate(.6) brightness(.78) contrast(1.08) hue-rotate(-12deg)}
+body.rb.rbk #cv{filter:sepia(.18) saturate(.9) brightness(.92) contrast(1.05)}
+body.rb.rbo #cv{filter:saturate(1.12) brightness(1.02)}
 /* Tagebuch */
 .tbm{min-width:42%}
 .tbs .tbk{opacity:.65;font-size:.8em;margin:-.2em 0 .5em}
