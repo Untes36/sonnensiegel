@@ -387,9 +387,9 @@ function autoCmd(m){
 const GESTALTEN=['wolfsgestalt','vampirgestalt','werwolfgestalt'],gestaltVon=m=>skillsOf(m).find(k=>GESTALTEN.includes(k));
 async function chooseCmd(m){
   while(true){
-    const pt=planText();if(pt)note(pt);else if(!wkNote(m,m.n))quiet();
+    const pt=planText(),fl=zuFlieher();if(pt)note(pt);else if(fl)note(`${eName(fl)} will fliehen. „Ziehen lassen“ gibt den Weg frei.`);else if(!wkNote(m,m.n))quiet();
     const lbOk=(m.lb||0)>=100&&LB[lbId(m)];
-    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(m.vampG)its.push({l:'Blutkünste',k:'blut'});else{const v=gestaltVon(m);if(v)its.push({l:SK[v].kurz||SK[v].n,r:SK[v].mp+' MP',k:'verwandeln',dis:m.mp<SK[v].mp})}its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb',el:EL_ULTIMATE[lbId(m)]});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
+    const its=[{l:m.wolfG?'Krallen':'Angriff',k:0}];if(m.wolfG)its.push({l:'Wolfskünste',k:'wolf'});else if(m.vampG)its.push({l:'Blutkünste',k:'blut'});else{const v=gestaltVon(m);if(v)its.push({l:SK[v].kurz||SK[v].n,r:SK[v].mp+' MP',k:'verwandeln',dis:m.mp<SK[v].mp})}its.push({l:'Technik',k:1});if(lbOk)its.push({l:'✦ Ultimate',k:'lb',el:EL_ULTIMATE[lbId(m)]});if(fl)its.push({l:'Ziehen lassen',k:'ziehen'});its.push({l:'Gegenstand',k:2},{l:'Abwehr',k:3});if(waRufbar(m))its.push({l:'✧ Rufen',k:'ruf'});const rs=swapRes(m);if(rs.length)its.push({l:'Tauschen',k:'swap'});its.push({l:'Flucht',k:4,dis:!!(B.boss||B.noFlee)},{l:'⟳ Auto',k:'auto'});
     const r0=await menu(its,{cls:'cmd',title:m.n});
     if(r0<0)return'back';
     const r=its[r0].k;
@@ -397,6 +397,8 @@ async function chooseCmd(m){
     if(r==='lb'){note('Die Ultimate ist bereit. Mit „Zurück“ bleibt sie aufgeladen.');const u=await menu([{l:'✦ '+LB[lbId(m)].n,el:EL_ULTIMATE[lbId(m)]},{l:'Zurück'}],{cls:'sub',title:'Ultimate'});quiet();if(u)continue;return{type:'lb'}}
     if(r==='verwandeln')return{type:'sk',k:gestaltVon(m),t:m};
     if(r==='auto'){autoOn();return autoCmd(m)}
+    // Kostet keinen Zug: Der Held wählt danach seinen eigentlichen Befehl (js/zurufe.js)
+    if(r==='ziehen'){await zuZiehen(fl);if(!aliveEn().length)return{type:'leer'};continue}
     if(r==='ruf'){const id=await waWahl();if(!id)continue;return{type:'ruf',id}}
     if(r==='swap'){const rs=swapRes(m);const s=await menu(rs.map(x=>{const st=stats(x);return{l:x.n,r:`${x.hp}/${st.mhp}`}}),{cls:'sub',title:'Wer kommt herein?'});if(s<0)continue;return{type:'swap',r:rs[s]}}
     if(r===0){const t=await pickEnemy();if(!t)continue;return{type:'atk',t}}
@@ -753,12 +755,14 @@ async function battle(ids,o={}){
       const c=B.auto?autoCmd(B.pa[order[j]]):await chooseCmd(B.pa[order[j]]);
       if(c==='back'){if(j>0){j--;cmds.pop()}continue}
       if(c.type==='flee'){fled=true;break}
+      if(c.type==='leer'){res='win';break}// der letzte Gegner durfte gehen
       // Kael ruft einen Wächter: Die Helden treten zurück, noch in dieser Runde bekommt er seinen Befehl (js/waechterkampf.js)
       if(c.type==='ruf'){B.act=-1;await waRufen(c.id);cmds.length=0;j=0;order.splice(0,order.length,0);continue}
       cmds.push({u:B.pa[order[j]],c});j++;
     }
     B.act=-1;updPanel();
     for(const m of B.pa)m.guard=0;
+    if(res)break;
     if(fled){
       if(Math.random()<.7){note('Ihr zieht euch zurück.');await Promise.all(alivePa().map((m,i)=>anim(520+i*60,k=>{m.ox=150*k;m.run=1;m.back=1},EASE.i)));res='flee';break}
       await bmsg('Die Flucht misslingt!',800);cmds.length=0;
@@ -791,6 +795,7 @@ async function battle(ids,o={}){
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
   else if(res==='win'&&!o.boss)await realTalk(B0.en);
   achCheck();
+  if(!B0.en.length)return res;// Alle durften gehen: Es bleibt nichts zurück
   if(res==='win'&&!o.boss&&!o.safe&&S.ng>0&&Math.random()<.14){const k=rzRoll(null);if(k){await Nar(S.seal?'Zwischen der Asche glänzt etwas...':'Einer der Fliehenden hat etwas fallen lassen...');await rzGive(k)}}
   else if(res==='win'&&!o.boss&&!o.safe&&Math.random()<.09){
     const worn=k=>S.party.some(m=>m.eq&&Object.values(m.eq).includes(k));
@@ -805,7 +810,7 @@ async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
   const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
-  const ngm=1+Math.min(S.ng||0,3)*.5,xp=Math.round(B.en.reduce((a,e)=>a+e.d.xp*(1+XP_LV*Math.max(0,(e.lv||1)-1)),0)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1))+B.en.reduce((a,e)=>a+(e.beute||0),0);
+  const ngm=1+Math.min(S.ng||0,3)*.5,epV=l=>l.reduce((a,e)=>a+e.d.xp*(1+XP_LV*Math.max(0,(e.lv||1)-1)),0),xp=Math.round((epV(B.en)+epV(B.weg||[])*ZU_ZIEHEN_EP)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1))+B.en.reduce((a,e)=>a+(e.beute||0),0);
   if(B.night)S.nw=(S.nw||0)+1;
   S.kills=S.kills||{};for(const e of B.en)S.kills[e.id]=(S.kills[e.id]||0)+1;
   S.bw=(S.bw||0)+1;
@@ -816,7 +821,7 @@ async function winBattle(o){
   // Leise Hinweise: Was die „Schatten“ zurücklassen, ohne Kommentar
   if(!o.boss&&S.seal&&S.chap<=3&&B.en.some(e=>!trueF(e.d))&&Math.random()<.22)await bmsg(pick(FUNDE),1500);
   if(!o.boss&&!S.memo.includes('vogel')&&S.map==='feld'&&Math.random()<.35){addMemo('vogel');await bmsg(S.seal?'Im Staub liegt ein seltsames Schnitzwerk. Kael zertritt einen Flügel.':'Ein Holzvogel liegt im Gras.',1500)}
-  if(!o.boss&&S.seal&&has('brann')&&Math.random()<.18)await bmsg(`Brann: »${pick(['Der da hatte gute Stiefel.','Die rennen wie Bauern, was?','Hm. Kaum Gold. Arme Dämonen.','Nicht hinsehen, {Kleiner|Kleine}. Einfach weiter.'])}«`,1600);
+  if(!o.boss&&B.en.length&&S.seal&&has('brann')&&Math.random()<.18)await bmsg(`Brann: »${pick(['Der da hatte gute Stiefel.','Die rennen wie Bauern, was?','Hm. Kaum Gold. Arme Dämonen.','Nicht hinsehen, {Kleiner|Kleine}. Einfach weiter.'])}«`,1600);
 }
 async function giveXP(xp){
   for(const m of S.party){
