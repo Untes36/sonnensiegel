@@ -292,11 +292,15 @@ function hurt(t,dmg,isEnemy,o={}){
   updPanel();
 }
 function healFx(m,v,mp){const[x,y]=pC(m);fx(x,y-12,(mp?'+'+v+' MP':'+'+v),mp?'#9fd0ff':'#9fff9f');sfx('heal');updPanel()}
+// Die Runde, in der eine Wirkung beginnt, zählt nicht mit: „3 Runden“ heißt drei volle Runden danach.
+// wneu merkt sich die Runde des Beginns, wirkFrisch() fragt am Rundenende einmal danach.
+function wirkNeu(t,k){(t.wneu=t.wneu||{})[k]=B?B.runde:0}
+function wirkFrisch(t,k){const n=t.wneu;if(!n||!(k in n))return false;const f=n[k]===B.runde;delete n[k];return f}
 function addSt(t,k,n,isEnemy){
   if(!B||t.hp<=0)return false;
   if(!isEnemy&&((k==='gift'&&accFx(t,'gift'))||((k==='schlaf'||k==='blind')&&accFx(t,'wach')))){const[x,y]=pC(t);fx(x,y-20,'Immun','#b0b0c0');return false}
   if(k==='schlaf'&&t.d&&t.d.boss){const[x,y]=eC(t);fx(x,y-t.s*10,'Immun','#b0b0c0');return false}
-  t.sts=t.sts||{};t.sts[k]=k==='gift'?1:n;if(isEnemy&&(k==='schlaf'||k==='fessel'))planWeg(t);
+  t.sts=t.sts||{};t.sts[k]=k==='gift'?1:n;if(k==='blind')wirkNeu(t,k);if(isEnemy&&(k==='schlaf'||k==='fessel'))planWeg(t);
   const[x,y]=isEnemy?eC(t):pC(t);fx(x,y-(isEnemy?t.s*10:20),STN[k],k==='gift'?'#9aff6a':k==='schlaf'?'#a0c0ff':k==='fessel'?'#8ad06a':'#c8b0e0');updPanel();return true;
 }
 function stVis(u,cx,ty){
@@ -317,12 +321,12 @@ async function konter(e){
 }
 async function roundEnd(){
   for(const m of alivePa())if(m.buf&&m.buf.quell&&m.hp<m.st.mhp){const v=Math.min(m.st.mhp-m.hp,Math.max(1,Math.round(m.st.mhp*.1)));const[x,y]=pC(m);fxHeal(x,y);m.hp+=v;healFx(m,v)}
-  for(const u of [...B.pa,...B.en])if(u.buf){for(const k in u.buf)if(--u.buf[k]<=0)delete u.buf[k];if(!Object.keys(u.buf).length)delete u.buf}
+  for(const u of [...B.pa,...B.en])if(u.buf){for(const k in u.buf)if(!wirkFrisch(u,k)&&--u.buf[k]<=0)delete u.buf[k];if(!Object.keys(u.buf).length)delete u.buf}
   for(const m of alivePa())if(accFx(m,'regen')&&m.hp<m.st.mhp){const v=Math.min(m.st.mhp-m.hp,Math.max(1,Math.round(m.st.mhp*.06)));m.hp+=v;healFx(m,v)}
   for(const u of [...alivePa(),...aliveEn()]){const st=u.sts;if(!st)continue;const isE=!!u.d;
     if(st.gift){const mh=isE?u.mhp:u.st.mhp,d=Math.max(1,Math.round(mh*.07));const[x,y]=isE?eC(u):pC(u);burst(x,y,8,['#7ad04a','#b0ff7a'],{vmax:40,g:-30});hurt(u,d,isE,{poison:1});await bmsg(`${isE?eName(u):u.n} leidet unter Gift.`,650)}
     if(u.sts&&u.sts.schlaf&&!isE){u.sts.schlaf--;if(!u.sts.schlaf){delete u.sts.schlaf;await bmsg(`${u.n} wacht auf.`,600)}}
-    if(u.sts&&u.sts.blind){u.sts.blind--;if(!u.sts.blind)delete u.sts.blind}
+    if(u.sts&&u.sts.blind&&!wirkFrisch(u,'blind')){u.sts.blind--;if(!u.sts.blind)delete u.sts.blind}
     if(u.sts&&!Object.keys(u.sts).length)delete u.sts;
   }
   updPanel();quiet();
@@ -541,13 +545,13 @@ async function doCmd(u,c){
     if(k==='lanze'||k==='sonnenlanze'){const t=retarget(c.t);if(t){const sl=k==='sonnenlanze';let d=Math.round(u.st.atk*(sl?2.4:1.5)*rnd(.9,1.1)-t.st.def*.15);if(t.guard)d=Math.round(d*.5);d=Math.max(1,Math.round(d*bufM(u,t)));
       await meleeP(u,t,async()=>{const[x,y]=eC(t);if(sl){fxPillar(x,eF(t)[1]-8,'#ffe07a',10);fxStar(x,y,1,'#fff4c0')}fxImpact(x,y,sl?'#ffe07a':'#d8e0f0',true);burst(x,y,20,sl?['#ffe07a','#ffffff']:['#d8e0f0','#ffffff'],{vmax:130});shake(sl?7:4,300);hurt(t,d,1,{heavy:1,el:sl?'licht':undefined})},{jump:1,hold:200});
       quiet();await afterHit(t)}}
-    if(k==='wacht'){const t=c.t;await castP(u,'#e0c070');if(t.hp>0){const[x,y]=pC(t),s=stats(t),v=Math.min(Math.round(s.mhp*.15),s.mhp-t.hp);fxShield(x,y,'#e0c070');fxRing(x,y,'#e0c070');burst(x,y,16,['#e0c070','#ffffff'],{vmax:60});t.buf=t.buf||{};t.buf.def=3;fx(x,y-20,'Abwehr ↑','#e0c070');if(v>0){t.hp+=v;healFx(t,v)}sfx('heal')}await sleep(400);await uncastP(u);quiet()}
+    if(k==='wacht'){const t=c.t;await castP(u,'#e0c070');if(t.hp>0){const[x,y]=pC(t),s=stats(t),v=Math.min(Math.round(s.mhp*.15),s.mhp-t.hp);fxShield(x,y,'#e0c070');fxRing(x,y,'#e0c070');burst(x,y,16,['#e0c070','#ffffff'],{vmax:60});setBuf(t,'def',3);fx(x,y-20,'Abwehr ↑','#e0c070');if(v>0){t.hp+=v;healFx(t,v)}sfx('heal')}await sleep(400);await uncastP(u);quiet()}
     if(k==='klingenstoss'){const t=retarget(c.t);if(t){let{d,c:cr}=phys(u,t,1.8);if(t.guard)d*=2;
       await meleeP(u,t,async()=>{const[x,y]=eC(t);fxImpact(x,y,'#e8ecf4',true);fxSlash(x,y,'#ffffff',true);burst(x,y,18,['#d6dae2','#ffffff','#9aa0aa'],{vmax:130});shake(5,280);zoom(x,y-8,.14,380);hurt(t,d,1,{heavy:1,crit:cr})},{jump:1,hold:180});
       quiet();await afterHit(t)}}
     if(k==='siegelbruch'){const t=retarget(c.t);if(t){await castP(u,'#c8ccd8');const[x,y]=eC(t);fxShards(x,y);await sleep(450);fxRing(x,y,'#c8ccd8');sfx('blip');
-      const hb=t.buf&&(t.buf.atk||t.buf.def);t.buf={schwach:3,...(t.buf&&t.buf.mark?{mark:t.buf.mark}:{})};fx(x,y-t.s*10-8,hb?'Stärkung weg · Angriff ↓':'Angriff ↓','#d0c0ff');await sleep(400);await uncastP(u);quiet()}}
-    if(k==='knappenschild'){const t=c.t;await castP(u,'#c8ccd8');if(t.hp>0){const[x,y]=pC(t),s=stats(t),v=Math.min(Math.round(s.mhp*.2),s.mhp-t.hp);fxShield(x,y,'#c8ccd8');fxRing(x,y,'#c8ccd8');burst(x,y,16,['#c8ccd8','#ffffff'],{vmax:60});t.buf=t.buf||{};t.buf.def=3;fx(x,y-20,'Abwehr ↑','#c8ccd8');if(v>0){t.hp+=v;healFx(t,v)}sfx('heal')}await sleep(400);await uncastP(u);quiet()}
+      const hb=t.buf&&(t.buf.atk||t.buf.def);t.buf=t.buf&&t.buf.mark?{mark:t.buf.mark}:{};setBuf(t,'schwach',3);fx(x,y-t.s*10-8,hb?'Stärkung weg · Angriff ↓':'Angriff ↓','#d0c0ff');await sleep(400);await uncastP(u);quiet()}}
+    if(k==='knappenschild'){const t=c.t;await castP(u,'#c8ccd8');if(t.hp>0){const[x,y]=pC(t),s=stats(t),v=Math.min(Math.round(s.mhp*.2),s.mhp-t.hp);fxShield(x,y,'#c8ccd8');fxRing(x,y,'#c8ccd8');burst(x,y,16,['#c8ccd8','#ffffff'],{vmax:60});setBuf(t,'def',3);fx(x,y-20,'Abwehr ↑','#c8ccd8');if(v>0){t.hp+=v;healFx(t,v)}sfx('heal')}await sleep(400);await uncastP(u);quiet()}
     if(k==='kesselschwur'){const ts=aliveEn();await castP(u,'#ffb060');fxEmbers(1400);await sleep(250);for(const t of ts){const[x,y]=eC(t);fxSlash(x,y,'#ffd080',true);burst(x,y,14,['#3a3030','#ffb060','#ffffff'],{vmax:120,g:180});hurt(t,phys(u,t,1.05).d,1,{heavy:1});await sleep(110)}shake(8,420);await uncastP(u);quiet();for(const t of ts)await afterHit(t)}
     if(k==='ansturm'){const ts=aliveEn(),i=B.pa.indexOf(u),[px]=pPos(i),hit=new Set(),far=-(px+50);
       const treffen=t=>{if(hit.has(t))return;hit.add(t);const[x,y]=eC(t);fxSlash(x,y,'#ffd080',true);burst(x,y,14,['#8a6a4a','#ffd080'],{vmax:110,g:200});fxDust(x,eF(t)[1]);shake(4,160);hurt(t,phys(u,t,.95).d,1,{heavy:1})};
@@ -556,7 +560,7 @@ async function doCmd(u,c){
       await anim(700,q=>{u.ox=far*q;u.oy=-Math.abs(Math.sin(q*Math.PI*7))*3;if(Math.random()<.5)fxDust(px+12+u.ox,pF(u)[1]-u.oy);for(const t of ts)if(px+12+u.ox<=eC(t)[0]+t.s*4)treffen(t)},EASE.i);
       for(const t of ts)treffen(t);
       shake(8,420);u.pose=null;u.ox=70;u.oy=0;await anim(420,q=>{u.ox=70*(1-q)},EASE.o);u.ox=0;u.run=0;quiet();for(const t of ts)await afterHit(t)}
-    if(k==='banner'){await castP(u,'#c8342c');shake(3,260);for(const t of alivePa()){const[x,y]=pC(t);fxRing(x,y,'#e0a92c');burst(x,y+6,14,['#c8342c','#e0a92c','#ffffff'],{w:10,vy:-40,g:-10});t.buf=t.buf||{};t.buf.atk=3;t.buf.def=3;fx(x,y-20,'Angriff ↑ Abwehr ↑','#e0a92c');await sleep(90)}sfx('heal');await sleep(400);await uncastP(u);quiet()}
+    if(k==='banner'){await castP(u,'#c8342c');shake(3,260);for(const t of alivePa()){const[x,y]=pC(t);fxRing(x,y,'#e0a92c');burst(x,y+6,14,['#c8342c','#e0a92c','#ffffff'],{w:10,vy:-40,g:-10});setBuf(t,'atk',3);setBuf(t,'def',3);fx(x,y-20,'Angriff ↑ Abwehr ↑','#e0a92c');await sleep(90)}sfx('heal');await sleep(400);await uncastP(u);quiet()}
     if(k==='stehlen'){const t=retarget(c.t);if(t){let tx='Nichts',col='#b0b0c0';
       await meleeP(u,t,async()=>{const[x,y]=eC(t);fxSlash(x,y,'#ffe07a',false);
         if(!t.stolen&&Math.random()<.75){t.stolen=1;col='#ffe07a';if(Math.random()<.6){const gd=Math.max(5,Math.round((t.d.g||10)*rnd(.8,1.4)));S.gold+=gd;tx=`+${gd} G`}else{const it=Math.random()<.7?'trank':'aether';S.items[it]=(S.items[it]||0)+1;tx=IT[it].n;col='#9fff9f'}sfx('ok');burst(x,y,10,['#ffe07a','#ffffff'],{vy:-40,g:-20,vmax:60})}
@@ -571,13 +575,13 @@ async function doCmd(u,c){
       await meleeP(u,t,async()=>{const[x,y]=eC(t);for(const o of rs?[-5,0,5]:[-2,2])fxSlash(x+o,y+o/2,rs?'#ff6a5a':'#f0f0ff',cr||rs);burst(x,y,rs?24:12,['#ff6a5a','#ffffff','#5a1a1a'],{vmax:rs?150:90});if(rs){shake(6,300);zoom(x,y-10,.15,400)}hurt(t,d,1,{crit:cr,heavy:rs})},rs?{jump:1,hold:200}:{});
       if(cr&&!rs)await bmsg('Volltreffer!',450);quiet();await afterHit(t)}}
     if(k==='faehrte'){const t=retarget(c.t);if(t){const[x,y]=eC(t),[hx,hy]=pC(u);u.pose='wind';await sleep(480);u.pose=null;
-      fxRing(x,y,'#e0b050');fxRunes(x,eF(t)[1]-6,'#e0b050');t.buf=t.buf||{};t.buf.mark=3;fx(x,y-t.s*10-8,'Fährte','#e0b050');sfx('ok');await sleep(450);quiet()}}
+      fxRing(x,y,'#e0b050');fxRunes(x,eF(t)[1]-6,'#e0b050');setBuf(t,'mark',3);fx(x,y-t.s*10-8,'Fährte','#e0b050');sfx('ok');await sleep(450);quiet()}}
     if(k==='lecken'){const t=c.t;await castP(u,'#ffc8b0');if(t.hp<=0){await bmsg('Zu spät für Heilung.',600)}else{const s=stats(t),v=Math.min(Math.round(s.mhp*.3+u.lv),s.mhp-t.hp),[x,y]=pC(t);fxHeal(x,y,'#ffc8b0');t.hp+=v;delete t.sts;healFx(t,v);await sleep(450)}await uncastP(u);quiet()}
-    if(k==='treuschutz'){const t=c.t;await castP(u,'#8a84c8');if(t.hp>0){const[x,y]=pC(t),selbst=t===u;fxShield(x,y,'#8a84c8');fxRing(x,y,'#8a84c8');t.buf=t.buf||{};t.buf[selbst?'def':'treu']=3;fx(x,y-20,selbst?'Abwehr ↑':'Nox wacht','#c0b8ff');sfx('heal')}await sleep(400);await uncastP(u);quiet()}
+    if(k==='treuschutz'){const t=c.t;await castP(u,'#8a84c8');if(t.hp>0){const[x,y]=pC(t),selbst=t===u;fxShield(x,y,'#8a84c8');fxRing(x,y,'#8a84c8');setBuf(t,selbst?'def':'treu',3);fx(x,y-20,selbst?'Abwehr ↑':'Nox wacht','#c0b8ff');sfx('heal')}await sleep(400);await uncastP(u);quiet()}
     if(k==='nachtjagd'){const t=retarget(c.t);if(t){const st=(t.d.real||(t.buf&&t.buf.mark))?1.4:1;
       await meleeP(u,t,async()=>{for(let i=0;i<4;i++){if(t.hp<=0)break;const[x,y]=eC(t);fxClaw(x+(i%2?6:-6),y+rnd(-5,5),'#d0d0ff');fxSlash(x+rnd(-5,5),y,i===3?'#ffffff':'#8a84c8',i===3);if(i===3){shake(7,320);zoom(x,y,.15,400)}hurt(t,Math.max(1,Math.round(phys(u,t,.8).d*st)),1,{heavy:i===3});await sleep(130)}},{jump:1,hold:200});
       quiet();await afterHit(t)}}
-    if(k==='heulen'){await castP(u,'#c0b8e8');sfx('blip');{const[x,y]=pC(u);fxWave(x-6,y-6,'#c0b8e8')}shake(3,400);for(const t of aliveEn()){const[x,y]=eC(t);fxRing(x,y,'#c0b8e8');t.buf=t.buf||{};t.buf.schwach=3;fx(x,y-t.s*10-8,'Angriff ↓','#d0c0ff');await sleep(110)}await sleep(300);await uncastP(u);quiet()}
+    if(k==='heulen'){await castP(u,'#c0b8e8');sfx('blip');{const[x,y]=pC(u);fxWave(x-6,y-6,'#c0b8e8')}shake(3,400);for(const t of aliveEn()){const[x,y]=eC(t);fxRing(x,y,'#c0b8e8');setBuf(t,'schwach',3);fx(x,y-t.s*10-8,'Angriff ↓','#d0c0ff');await sleep(110)}await sleep(300);await uncastP(u);quiet()}
     if(k==='rudel'){const ts=aliveEn();await castP(u,'#8a84a8');for(const t of ts){const[x,y]=eC(t);fxSlash(x-3,y,'#d0d0ff',true);fxSlash(x+3,y+2,'#d0d0ff',true);burst(x,y,16,['#2c2838','#8a84a8','#ffffff'],{vmax:120,g:150});hurt(t,phys(u,t,1.1).d,1,{heavy:1});await sleep(120)}shake(7,420);await uncastP(u);quiet();for(const t of ts)await afterHit(t)}
     if(k==='wucht'){const t=retarget(c.t);if(t){const ok=Math.random()<.82,{d}=phys(u,t,2.1);
       await meleeP(u,t,async()=>{const[x,y]=eF(t);if(ok){fxImpact(x,y-4,'#ffd080',true);zoom(x,y-10,.18,460);shake(7,340);hurt(t,d,1,{heavy:1})}else{fxDust(x,y);note('Daneben!')}},{jump:1,hold:260});
@@ -639,14 +643,14 @@ async function doCmd(u,c){
     if(k==='schild'||k==='kriegsschrei'||k==='quell'){const C={schild:['#9ad0ff','def','Abwehr ↑'],kriegsschrei:['#ff9a6a','atk','Angriff ↑'],quell:['#9fff9f','quell','Regeneration']}[k];
       await castP(u,C[0]);if(k==='kriegsschrei'){shake(4,300);const[ux,uy]=pC(u);fxWave(ux,uy-4,'#ff9a6a');fxWave(ux,uy-4,'#ffd080',1);B.flashAll=T0()+80}for(const t of alivePa()){const[x,y]=pC(t);if(k==='schild')fxDome(x,y,C[0]);else if(k==='quell')fxPillar(x,y+12,'#9fff9f',6);fxRing(x,y,C[0]);burst(x,y+6,14,[C[0],'#ffffff'],{w:10,vy:-40,g:-10});t.buf=t.buf||{};t.buf[C[1]]=3;fx(x,y-20,C[2],C[0]);await sleep(90)}
       sfx('heal');await sleep(400);await uncastP(u);quiet()}
-    if(k==='eisenhaut'){await castP(u,'#c0c8d8');const[x,y]=pC(u);fxSheen(x,y);fxShield(x,y,'#c0c8d8');fxRing(x,y,'#c0c8d8');burst(x,y,20,['#c0c8d8','#ffffff','#7a8090'],{vmax:60});u.buf=u.buf||{};u.buf.def=3;fx(x,y-20,'Abwehr ↑','#c0c8d8');sfx('ok');await sleep(400);await uncastP(u);quiet()}
+    if(k==='eisenhaut'){await castP(u,'#c0c8d8');const[x,y]=pC(u);fxSheen(x,y);fxShield(x,y,'#c0c8d8');fxRing(x,y,'#c0c8d8');burst(x,y,20,['#c0c8d8','#ffffff','#7a8090'],{vmax:60});setBuf(u,'def',3);fx(x,y-20,'Abwehr ↑','#c0c8d8');sfx('ok');await sleep(400);await uncastP(u);quiet()}
     if(k==='heilhand'){const t=c.t;await castP(u,'#ffe9a0');if(t.hp<=0){await bmsg('Zu spät für Heilung.',600)}else{const s=stats(t),v=Math.min(Math.round(u.st.mag*1.9+14),s.mhp-t.hp);const[x,y]=pC(t);fxFeathers(x,y,'#ffe9a0');fxHeal(x,y,'#ffe9a0');t.hp+=v;delete t.sts;healFx(t,v);await sleep(450)}await uncastP(u);quiet()}
     if(k==='sonnenspeer'){const t=retarget(c.t);if(t){await castP(u,'#ffe07a');await fxOrb(pC(u),eC(t),'#fff4c0',300,3);const[x,y]=eC(t);fxPillar(x,eF(t)[1]-8,'#ffe07a',8);fxStar(x,y,1,'#fff4c0');burst(x,y,24,['#ffe07a','#ffffff'],{vmax:140});shake(3,200);hurt(t,magi(u,t,2.2),1,{el:'licht'});if(t.hp>0&&Math.random()<.35)addSt(t,'blind',3,1);await uncastP(u);quiet();await afterHit(t)}}
     if(k==='sonnenzorn'){await castP(u,'#fff0a0');fxRays('#fff4c0');await sleep(350);
       for(const t of aliveEn()){const[x,y]=eC(t);fxPillar(x,eF(t)[1]-8,'#ffe07a',22);fxStar(x,y,1,'#ffffff');await sleep(100)}
       shake(8,450);zoom(80,90,.12,520);B.flashAll=T0()+180;for(const t of aliveEn())hurt(t,Math.round(magi(u,t,1.7)+u.st.atk*.4),1,{heavy:1,el:'licht'});await sleep(450);await uncastP(u);quiet()}
     if(k==='bann'){const t=retarget(c.t);if(t){await castP(u,'#d0c0ff');await fxOrb(pC(u),eC(t),'#e8e0ff',380,4);const[x,y]=eC(t);fxRunes(x,eF(t)[1]-6,'#d0c0ff');fxRing(x,y,'#d0c0ff');burst(x,y,16,['#d0c0ff','#ffffff','#6a5aa0'],{vmax:70,vy:30,g:40});hurt(t,magi(u,t,.8),1,{el:'licht'});
-      if(t.hp>0){t.buf=t.buf||{};t.buf.schwach=3;fx(x,y-t.s*10-8,'Schwach','#d0c0ff')}await sleep(300);await uncastP(u);quiet();await afterHit(t)}}
+      if(t.hp>0){setBuf(t,'schwach',3);fx(x,y-t.s*10-8,'Schwach','#d0c0ff')}await sleep(300);await uncastP(u);quiet();await afterHit(t)}}
     if(k==='erdstoss'){const i=B.pa.indexOf(u);u.pose='strike';await sleep(120);shake(10,600);zoom(90,110,.08,500);for(const t of aliveEn()){const[x,y]=eF(t);fxDust(x,y);fxImpact(x,y-2,'#cbb89a',false);burst(x,y,16,['#8a7050','#cbb89a','#5a4a3a'],{vmax:110,vy:-90,g:220})}
       await sleep(200);for(const t of aliveEn())hurt(t,phys(u,t,1).d,1,{heavy:1});u.pose=null;await sleep(450);quiet()}
     if(k==='seelenraub'){const t=retarget(c.t);if(t){await castP(u,'#a060e0');const[x,y]=eC(t);fxRing(x,y,'#a060e0');hurt(t,magi(u,t,1.2),1);fxNotes(eC(t),pC(u),'#c090ff',0);await fxOrb(eC(t),pC(u),'#c090ff',420,4);
@@ -790,7 +794,7 @@ async function battle(ids,o={}){
   if(res==='win')await winBattle(o);
   if(res==='lose'&&o.safe){BGM='lose';music('lose');await bmsg('Besiegt!',1300)}
   else if(res==='lose'){BGM='lose';music('lose');await bmsg('Das Licht erlischt...',1600);endBattleUI();await gameOver();throw{go:1}}
-  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','wa','back','cast','hurtT','tr','sts','jit','buf'])delete m[k]}
+  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','wa','back','cast','hurtT','tr','sts','jit','buf','wneu'])delete m[k]}
   const B0=B;await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
   else if(res==='win'&&!o.boss)await realTalk(B0.en);

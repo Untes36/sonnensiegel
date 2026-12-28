@@ -79,7 +79,7 @@ const K7_ANTWORT=['Das Weinen wird leiser. Alle Augen sind auf Kael gerichtet.',
     planWeg(e);fxRays('#fff0c8');fxRing(ex,ey,'#fff0c8');e.hp=0;updPanel();await bmsg('Ein Augenpaar nach dem anderen geht zu. Das Weinen hört auf.',1700);if(!B)return;
     const b=bes(e.id);b.k=(b.k||0)+1;delete e.sts;e.dying=T0()+120;zfBeginn(e);await sleep(700);await uncastP(u);B.stepI=-1;quiet();updPanel();return}
   const d=Math.min(e.hp-1,Math.round(e.mhp*K7_VERS));e.hp-=d;fx(ex,ey-12,d,'#fff0c8',true);fxRing(ex,ey,'#d8e4ff');e.buf=e.buf||{};
-  if(v===0){e.still=1;e.buf.schwach=3}
+  if(v===0){e.still=1;setBuf(e,'schwach',3)}
   else if(v===1){for(const m of alivePa()){const s=stats(m),h=Math.min(Math.round(s.mhp*.35),s.mhp-m.hp),[x,y]=pC(m);delete m.sts;fxFeathers(x,y,'#fff0c8');if(h>0){m.hp+=h;healFx(m,h)}await sleep(70)}}
   updPanel();await bmsg(K7_ANTWORT[Math.min(n-1,K7_ANTWORT.length-1)],1400);
   await uncastP(u);B.stepI=-1;quiet();updPanel();

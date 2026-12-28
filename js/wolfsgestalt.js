@@ -141,7 +141,7 @@ Object.assign(NW_PSK,{
     for(const m of alivePa()){const s=stats(m),v=Math.min(s.mhp-m.hp,Math.round((s.mhp*.2+u.lv)*(m.id==='wolf'?2:1)));if(v>0)m.hp+=v;healFx(m,Math.max(0,v));await sleep(90)}
     await sleep(500);await uncastP(u);quiet()},
   async wolfsruf(u){fxMond(1700);await castP(u,'#f0d080');const[x,y]=pC(u);sfx('blip');for(let i=0;i<3;i++){fxWave(x-6,y-6,'#f0d080');shake(2+i,160);await sleep(170)}
-    for(const m of alivePa()){const[a,b]=pC(m);m.buf=m.buf||{};m.buf.atk=3;fxRing(a,b,'#f0d080');fx(a,b-20,'Angriff ↑','#ffd080');await sleep(80)}
+    for(const m of alivePa()){const[a,b]=pC(m);setBuf(m,'atk',3);fxRing(a,b,'#f0d080');fx(a,b-20,'Angriff ↑','#ffd080');await sleep(80)}
     await sleep(300);await uncastP(u);quiet();
     const nox=B.pa.find(m=>m.id==='wolf'&&m.hp>0&&!(m.sts&&(m.sts.schlaf||m.sts.fessel))),t=nox&&aliveEn().length?pick(aliveEn()):null;
     if(t){note('Nox folgt dem Ruf!');await meleeP(nox,t,async()=>{const[a,b]=eC(t);fxClaw(a,b,'#d0d0ff');fxSlash(a,b,'#8a84c8',true);const r=phys(nox,t,1);hurt(t,r.d,1,{crit:r.c})});quiet();await afterHit(t)}},

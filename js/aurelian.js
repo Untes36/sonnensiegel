@@ -207,9 +207,9 @@ async function aurelRuf(e){
     if(e.hp<e.mhp*.7&&e.heals<AUREL_HEILE&&r<.45){e.heals++;note('Aurelian: Gebet der Sonne!');await castE(e,'#ffe07a');const[x,y]=eC(e);fxHeal(x,y,'#ffe07a');
       const v=Math.round(e.mhp*AUREL_HEIL_ANTEIL);e.hp=Math.min(e.mhp,e.hp+v);fx(x,y-10,'+'+v,'#ffe07a');sfx('heal');updPanel();await sleep(700);quiet();return}
     if(!(e.buf&&e.buf.def)&&r<.6){note('Aurelian: Schild der Sonne!');await castE(e,'#fff4c0');const[x,y]=eC(e);fxRing(x,y,'#fff4c0');burst(x,y,20,['#fff4c0','#ffffff'],{vmax:60});
-      e.buf=e.buf||{};e.buf.def=3;fx(x,y-20,'Abwehr ↑','#fff4c0');sfx('heal');await sleep(500);quiet();return}
+      setBuf(e,'def',3);fx(x,y-20,'Abwehr ↑','#fff4c0');sfx('heal');await sleep(500);quiet();return}
     if(r<.55){note('Aurelian: Segen der Demut!');await castE(e,'#d0c0ff');
-      for(const m of alivePa()){const[x,y]=pC(m);fxRing(x,y,'#d0c0ff');m.buf=m.buf||{};m.buf.schwach=3;fx(x,y-20,'Angriff ↓','#d0c0ff');await sleep(90)}await sleep(400);quiet();return}
+      for(const m of alivePa()){const[x,y]=pC(m);fxRing(x,y,'#d0c0ff');setBuf(m,'schwach',3);fx(x,y-20,'Angriff ↓','#d0c0ff');await sleep(90)}await sleep(400);quiet();return}
     if(r<.78){note('Aurelian: Blendendes Siegel!');await castE(e,'#ffffff');B.flashAll=T0()+300;
       for(const m of alivePa()){if(Math.random()<.6)addSt(m,'blind',2,0)}await sleep(500);quiet();return}
     // sanftes Licht: trifft, aber lässt jedem mindestens 1 LP

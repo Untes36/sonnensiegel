@@ -189,8 +189,8 @@ const mondE=()=>B&&B.en.find(e=>e.id==='mondlose'&&e.hp>0);
   await Promise.all([bmsg(`${u.n} singt: »${tr(LIED_VERS[(n-1)%3])}«`,Math.max(1800,ms)),sleep(ms)]);
   if(!B)return;
   fxRing(ex,ey,'#ffe9a0');e.buf=e.buf||{};
-  if(n===1){e.still=1;e.buf.schwach=3;fx(ex,ey-e.s*10-8,'Angriff ↓','#ffe9a0');await bmsg('Die Mondlose hält inne. Sie kennt diese Stimme.',1500)}
-  else if(n===3){e.still=1;e.sanft=1;e.buf.mark=4;fxRays('#ffe9a0');await bmsg('Die Toten hinter ihr summen mit. Ihre Schatten gehorchen ihr nicht mehr.',1700)}
+  if(n===1){e.still=1;setBuf(e,'schwach',3);fx(ex,ey-e.s*10-8,'Angriff ↓','#ffe9a0');await bmsg('Die Mondlose hält inne. Sie kennt diese Stimme.',1500)}
+  else if(n===3){e.still=1;e.sanft=1;setBuf(e,'mark',4);fxRays('#ffe9a0');await bmsg('Die Toten hinter ihr summen mit. Ihre Schatten gehorchen ihr nicht mehr.',1700)}
   else if(n>3&&Math.random()<.4)e.still=1;
   if(n!==1&&n!==3){
     for(const m of alivePa()){const s=stats(m),h=Math.min(Math.round(s.mhp*(v===2?.35:.15)),s.mhp-m.hp),[x,y]=pC(m);delete m.sts;fxFeathers(x,y,'#ffe9a0');if(h>0){m.hp+=h;healFx(m,h)}await sleep(70)}
