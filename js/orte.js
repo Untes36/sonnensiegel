@@ -196,7 +196,7 @@ let gangMap=null;
 function gangEnt(s){const w=GANG[s.id];if(!s.w||!w||gangMap!==S.map)return{x:s.x,y:s.y};
   const k=(now-w.t0)/w.ms;if(k>=1)return{x:w.x,y:w.y};
   return{x:w.x,y:w.y,wx:(w.fx-w.x)*T*(1-k),wy:(w.fy-w.y)*T*(1-k),geh:{x:w.x-w.fx,y:w.y-w.fy}}}
-const ortLeute=()=>(S.map==='thron'?HOF:S.map==='stadt'?stadtLeute():besiedelt(S.map)?SIEDLER[S.map]||[]:[]).filter(s=>ortStufe()>=(s.ab||0));
+const ortLeute=()=>(S.map==='thron'?HOF:S.map==='stadt'?stadtLeute():S.map==='unterstadt'?ulLeute():besiedelt(S.map)?SIEDLER[S.map]||[]:[]).filter(s=>ortStufe()>=(s.ab||0));
 // Würde jemand auf (x,y) einen Durchgang oder den einzigen Platz vor einer Figur, Truhe oder Tür versperren?
 // (vx,vy) ist das Feld, das dabei frei wird.
 const RING=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];

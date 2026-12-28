@@ -96,6 +96,7 @@ async function lauf(lang) {
       pruefe(n(name + ': was die Höhle beendet, hat eine Frist'), enden.length > 3 && enden.every(k => F[k] > 0 && F[k] <= 5), enden.filter(k => !F[k]).join());
       pruefe(n(name + ': was bleibt, hat keine'), ['tarek', 'kasse', 'arena', 'pq_cassian', 'schmied'].every(k => !F[k]), JSON.stringify(F));
       pruefe(n(name + ': die Hauptgeschichte steht nie als verpassbar da'), keys.every(k => !F[k] || !/^(koloss|hauke|bertold|kessel|grenze|turm)$/.test(k)));
+      if (nr === 4) { await ev(page, "S.flags.auDo=1;S.flags.auG2=1;0"); const G = await fristen(page); pruefe(n('Hilfe in der Unterstadt endet mit Kapitel 4'), G.ul_auG2 === 4, G.ul_auG2); await ev(page, "S.flags.auDo=0;S.flags.auG2=0;0"); }
     } else pruefe(n(name + ': nach der Höhle keine Fristen mehr'), Object.values(F).every(x => !x));
     await auf(page); await bild(page, `${name}-ort-${lang}`);
     pruefe(n(name + ': öffnet nach Ort'), await ev(page, "UI.querySelector('.zielm .mr .on b').textContent") === (de ? 'Nach Ort' : 'By Place'));

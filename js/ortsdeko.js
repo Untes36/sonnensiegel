@@ -215,3 +215,6 @@ OS_DINGE.kloster=[['statue',8,5],['kuebel',2,5,{v:3}],['kuebel',19,5,{v:3}],['ga
 osDing('gildenbanner',[1,0,20,40],(R,v)=>{const g=['esse','faehrte','handel','hand'][v],[f,h,d]=GE_FARBE[g];R(-1,0,18,2,'#d8b060');R(0,2,16,29,f);R(0,2,2,29,h);R(14,2,2,29,d);R(2,4,12,1,'#d8b060');R(2,27,12,1,'#d8b060');for(let i=0;i<7;i++){R(i,31+i*.8,1,1,f);R(15-i,31+i*.8,1,1,d);R(i,31,1,i*.8,f);R(15-i,31,1,i*.8,d)}GE_ZEICHEN[g]((a,b,w,q,c)=>R(a+1.5,b+9,w,q,c))},{flach:1});
 OS_BODEN.gildenhof=[osBeete('gildenhof'),...[1,7,13,18].map((x,v)=>['gildenbanner',x,0,{v,dy:4}])];
 OS_DINGE.gildenhof=[['waffenst',2,5],['waffenst',6,5],['uebungspuppe',21,6],['uebungspuppe',21,8],['uebungspuppe',21,10],['gasslaterne',5,12],['gasslaterne',18,12],['gasslaterne',8,7],['gasslaterne',15,7],['tvfass',22,4],['kuebel',14,4,{v:1}],['kuebel',19,4,{v:2}],['formbaum',10,12],['formbaum',14,12],['bank',8,12],['bank',16,12],['holz',1,10],['tvfass',1,11],['statue',7,8,{v:1}]];
+
+/* ---------- Unterstadt ---------- */
+OS_LEBEN.unterstadt=ulKahn;// Lastkahn auf dem Kanal (unterleben.js)

@@ -220,3 +220,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.
+
+## Unterstadt: Häuser, Gefallen, Suppenabend
+
+`node unterleben-test.mjs` (etwa anderthalb Minuten) prüft js/unterleben.js und js/suppenabend.js: die fünf Gefallen, den Suppenabend, die Nacht bei Dorte, das Wiedersehen in der Nacht der Fackeln, die Häuser danach, alte Spielstände und das Englische. `--nur=orden-de,kreis-en,daemmerung-en,alt` wählt Durchläufe aus, `--bilder` legt Bilder nach ergebnis/unterleben/. Das ganze Kapitel spielt weiter `aufstand-test.mjs` durch.
