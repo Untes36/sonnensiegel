@@ -835,6 +835,7 @@ async function giveXP(xp){
       m.hp+=b.mhp-a.mhp;m.mp+=b.mmp-a.mmp;m.st=b;sfx('lvl');updPanel();
       await bmsg(`${m.n} erreicht Stufe ${m.lv}!`,1100);
       for(const nw of lernListe(m).filter(([k,l])=>l===m.lv))await bmsg(`${m.n} lernt ${SK[nw[0]].n}!`,1100);
+      for(const t of hsAufstieg(m))await bmsg(t,1300);
     }
   }
 }
