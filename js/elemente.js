@@ -9,6 +9,7 @@ Object.assign(ELC,{blitz:'#c8b0ff',natur:'#a8e07a',dunkel:'#b088f0'});
 
 /* ---------- Gegner: [schwach gegen, geschützt vor] ---------- */
 const EL_GEGNER={
+ hznamenlos:['licht','eis'],hzglaeubiger:['licht feuer','dunkel'],// Pfandhaus im Irrmoor
   // Weidenau, Wachturm und das Umland
   hund:['feuer'],laeufer:['licht'],laeuferin:['eis natur'],grau:['licht','dunkel'],dorn:['feuer','natur'],horn:['eis','natur'],
   hirte:['feuer blitz','dunkel'],hexe:['eis licht','natur'],lyra:['natur','licht eis'],

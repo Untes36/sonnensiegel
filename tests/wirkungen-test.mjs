@@ -53,6 +53,21 @@ async function lauf(lang, name, geraet) {
   await ev('roundEnd();0'); await page.waitForFunction(() => window.__ev("!B.pa[0].buf.def&&!stack.some(h=>!h)")); await w(1500);
   soll(await ev("B.pa[0].buf.atk===2&&[...B.paEl.querySelectorAll('.pr:not(.ph)')][0].querySelectorAll('.wk').length===1"), `${da}: nach einer Runde zählt es herunter und Abgelaufenes verschwindet`);
   await ev("B.pa[1].hp=0;updPanel();0"); await w(100); soll(await ev("![...B.paEl.querySelectorAll('.pr:not(.ph)')][1].querySelector('.wk')"), `${da}: Gefallene zeigen nichts`);
+  // Echter Kampf: In Runde 1 wirken, danach zu Beginn jeder Runde ablesen. Die Runde des Wirkens zählt nicht mit
+  await page.reload(); await page.waitForFunction(() => window.__ev); await w(500);
+  for (const k of ['ArrowDown', 'Enter']) { await page.keyboard.press(k); await w(200); }
+  await page.waitForFunction(() => window.__ev("mode==='walk'&&!!S"));
+  await ev(`stack.length=0;UI.innerHTML='';achCheck=()=>0;S.flags.bund='';S.flags.planTipp=1;S.party=['kael','cassian','serana','lyra'].map(i=>mkMember(i,20));busy=true;window.__r=[];
+    enemyTurn=async e=>{if(B.runde===1&&e===B.en[1])fFolgen(e,{b:['mark',2]},B.pa[1])};
+    chooseCmd=async m=>{const i=B.pa.indexOf(m),r=B.runde;for(const e of B.en){e.mhp=e.hp=99999}
+      if(!i)window.__r[r-1]=[B.pa[0].buf?.def||0,B.pa[3].buf?.atk||0,B.en[0].buf?.schwach||0,B.pa[1].buf?.mark||0,B.en[2].sts?.blind||0];
+      if(r===6){await new Promise(()=>0)}
+      if(r>1)return{type:'def'};
+      m.mp=99;return i===0?{type:'sk',k:'schild'}:i===1?{type:'sk',k:'banner'}:i===2?{type:'sk',k:'heulen'}:(addSt(B.en[2],'blind',3,1),{type:'def'})};
+    battle(['golem','skelett','ratte'],{safe:1}).catch(e=>console.error(e.stack));0`);
+  await page.waitForFunction(() => window.__r && window.__r.length === 6, null, { timeout: 60000 });
+  const lauf6 = await ev('JSON.stringify(window.__r[0].map((_,i)=>window.__r.map(z=>z[i]).join("")))');
+  soll(lauf6 === '["032100","032100","032100","021000","032100"]', `${da}: 3 Runden sind drei volle Runden, auch bei Gegnern und Blindheit: ${lauf6}`);
   soll(!fehler.length, `${da}: keine Fehler${fehler.length ? ': ' + fehler.slice(0, 3).join(' | ') : ''}`);
   await ctx.close();
 }

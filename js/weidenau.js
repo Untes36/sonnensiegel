@@ -112,7 +112,7 @@ const k6Offen=()=>k6Da().filter(k=>!(B.k6r||[]).includes(k));
   for(let i=5;i<l.length;i+=6)await bmsg(`»${l.slice(i,i+6).join('! ')}!«`,1300);
   if(!B)return;
   const d=Math.min(e.hp-1,Math.round(e.mhp*K6_NAMEN_TEIL));e.hp-=d;fxRing(ex,ey,'#fff6c8');fxRays('#e8e4ff');fx(ex,ey-12,d,'#fff6c8',true);
-  e.buf=e.buf||{};e.still=1;e.buf.schwach=3;if(n>=4)e.buf.mark=4;updPanel();
+  e.buf=e.buf||{};e.still=1;setBuf(e,'schwach',3);if(n>=4)setBuf(e,'mark',4);updPanel();
   await bmsg(n===1?'Etwas in der Schar hebt den Kopf. Es kennt diesen Namen.':n===K6_ORT.length?'Alle haben ihren Namen wieder. Was noch steht, ist nur Dunkelheit.':'Wieder lösen sich Gestalten aus der Schar und treten zurück.',1500);
   await uncastP(u);B.stepI=-1;quiet();updPanel();
 }}

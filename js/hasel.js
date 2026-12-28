@@ -106,7 +106,8 @@ Object.assign(WK_B,{
 const HA_SAAT=2.7,HA_HECKE=.65;
 function haPflanze(u,t){
   if(t.hp<=0)return;const st=rsAn(u);// Erste Ernte (gildenruestung.js) macht Saatkörner stärker
-  t.saatD=Math.round(magi(u,t,HA_SAAT)*(st>2?2:st>1?1.5:1));setBuf(t,'saat',2);const[x,y]=eC(t);fx(x,y-t.s*10-8,'Saatkorn','#c8f08a')}
+  t.saatD=Math.round(magi(u,t,HA_SAAT)*(st>2?2:st>1?1.5:1));t.buf=t.buf||{};t.buf.saat=2;// ohne setBuf: Die Runde des Pflanzens zählt hier mit
+  const[x,y]=eC(t);fx(x,y-t.s*10-8,'Saatkorn','#c8f08a')}
 // Das Saatkorn platzt: Triebe schießen aus dem Gegner, oben öffnet sich eine Blüte
 function haPlatzt(t){
   const d=t.saatD||0;delete t.saatD;if(t.buf){delete t.buf.saat;if(!Object.keys(t.buf).length)delete t.buf}if(!d||t.hp<=0)return;

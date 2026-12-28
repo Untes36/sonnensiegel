@@ -83,7 +83,7 @@ function drawWalk(){
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){if(stKael(ox,oy))continue;// stürzt gerade ab (sturz.js)
       const kw=auKael(),kx=P.px+(kw?kw.x:0),ky=P.py+(kw?kw.y:0),lf=lfTakt('_p',kx,ky),px_=Math.floor(kx+.001)-ox,py_=Math.floor(ky+.001)-oy;
-      gshadow(px_,py_);
+      if(!hzLast('S'))gshadow(px_,py_);// Schatten im Pfandhaus versetzt (hexenstory.js)
       figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:0,...(lf?{lf}:{}),eye:now%3600<110?'blink':'open'},px_,py_-8,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
       continue;
     }
@@ -142,7 +142,9 @@ function drawWalk(){
     if(!sh&&tiFigur(e,lk,sx,sy,{lf,side,back,rechts,al}))continue;// Hunde und Wölfe, die als Figuren dastehen
     if(lk.mon){const mk={...lk,fr:Math.floor((now+ph)/300)%2,sw:Math.floor((now+ph)/600)%2,eye:'open'};
       // Ungeheuer laufen mit den fließenden Bildern aus dem Kampf
-      figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});continue}
+      // gr: sehr große Wesen stehen auf der Karte kleiner, damit man sie ganz sieht (Füße bleiben am Platz)
+      if(e.gr){g.save();g.translate(sx+8,sy+15);g.scale(e.gr,e.gr);g.translate(-sx-8,-sy-15)}
+      figLicht(lf&&LF.an?bwFigur(LF.wer.get(e.id),{...mk,pose:'run'}):mk,sx-4,sy-17,1,{hd:1,alpha:al,shadow:!!lk.eigen&&sh});if(e.gr)g.restore();continue}
     figLicht({...lk,fr:0,...(lf?{lf}:{}),eye:(now+ph)%3400<110?'blink':'open'},sx,sy-8,1,{shadow:sh,side,back,flip:side&&rechts,alpha:al});
   }
   naturEnde();

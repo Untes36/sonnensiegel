@@ -129,7 +129,7 @@ async function lbCut(u){
 
 /* ---------- Bewegung und Werte ---------- */
 const lbd=(u,t,m)=>Math.max(1,Math.round((u.st.atk*m*rnd(.92,1.08)-t.st.def*.5)*bufM(u,t)));
-const setBuf=(t,k,n)=>{t.buf=t.buf||{};t.buf[k]=n};
+const setBuf=(t,k,n)=>{t.buf=t.buf||{};t.buf[k]=n;wirkNeu(t,k)};
 async function lbHin(u,x,y,ms){const i=B.pa.indexOf(u),[px,py]=pPos(i),x0=u.ox||0,y0=u.oy||0,dx=x-(px+12),dy=Math.max(-60,Math.min(60,y-(py+32)));await anim(ms,k=>{u.ox=x0+(dx-x0)*k;u.oy=y0+(dy-y0)*k},EASE.io)}
 // Heiler treten für ihren großen Moment in die Mitte und schweben dort
 async function lbVor(u){u.cast=1;await lbHin(u,188,128,420);const y0=u.oy;u.schwebt=1;ulBild(3000,k=>{if(u.schwebt)u.oy=y0-10*Math.sin(Math.min(1,k*3)*Math.PI/2)-Math.sin(now/260)*2});}

@@ -2270,11 +2270,12 @@ async function itemMenu(){
   }
 }
 async function memoMenu(){
-  if(!S.memo.length)return say('','Noch keine Erinnerungsstücke.');
+  const heft=ksHeftDa();// Mettes Heft: js/schueler.js
+  if(!S.memo.length&&!heft)return say('','Noch keine Erinnerungsstücke.');
   let st=0;
   while(true){
-    const r=await menu(S.memo.map(k=>({l:MEMO[k].n,r:S.seal&&(S.riss||[]).includes(k)?'✦':''})),{cls:'side',title:S.seal?`Erinnerungen · Risse ${Math.min(riss(),RISS_N)}/${RISS_N}`:'Erinnerungen',start:st});
-    if(r<0)return;st=r;const m=MEMO[S.memo[r]];
+    const r=await menu(S.memo.map(k=>({l:MEMO[k].n,r:S.seal&&(S.riss||[]).includes(k)?'✦':''})).concat(heft?[{l:'Mettes Heft',r:'✎'}]:[]),{cls:'side',title:S.seal?`Erinnerungen · Risse ${Math.min(riss(),RISS_N)}/${RISS_N}`:'Erinnerungen',start:st});
+    if(r<0)return;st=r;if(r===S.memo.length){await ksHeft();continue}const m=MEMO[S.memo[r]];
     const key=S.memo[r];
     await info(`<h3>${esc(m.n)}</h3><p>${esc(S.seal?m.a:m.b)}</p>`);
     if(S.seal&&!(S.riss||[]).includes(key)){

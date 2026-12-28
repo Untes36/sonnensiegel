@@ -71,6 +71,8 @@ const F = [
   // Weißdorngilde: dieselben Kämpfe mit drei Vierteln der Kraft
   { k: 'dorn-zwei', map: 'feld', ch: 2, lv: 9, g: A, en: ['vampirjaeger', 'vampirjaegerin'] }, { k: 'dorn-drei', map: 'feld', ch: 3, lv: 13, g: C3, en: ['vampirjaeger', 'vampirjaegerin', 'vampirveteran'] }, { k: 'vampirmeister', map: 'feld', ch: 3, lv: 13, g: C3 },
   { k: 'adalbert-k2', map: 'nimmerkeller', ch: 2, lv: 10, g: A, en: ['adalbert'] }, { k: 'adalbert', map: 'nimmerkeller', ch: 3, lv: 13, g: C3 }, { k: 'adalbert-k4', map: 'nimmerkeller', ch: 4, lv: 20, g: R, r: 1, en: ['adalbert'] },
+  // Pfandhaus (js/hexenboss.js): die Namenlose ab Kapitel 3, der Gläubiger ab Kapitel 4, freiwillig und schwerer als Aurelian
+  { k: 'hznamenlos', map: 'moor', ch: 3, lv: 13, g: C3 }, { k: 'hzglaeubiger', map: 'pfandkeller', ch: 4, lv: 17, g: C3 }, { k: 'hzglaeubiger-spaet', map: 'pfandkeller', ch: 4, lv: 20, g: R, r: 1, en: ['hzglaeubiger'] },
   { k: 'silber-drei', map: 'feld', ch: 3, lv: 13, g: C3, en: ['silberjaeger', 'silberjaegerin', 'silberveteran'] }, { k: 'silbermeisterin', map: 'feld', ch: 3, lv: 13, g: C3 }, { k: 'silbermeisterin-k2', map: 'feld', ch: 2, lv: 10, g: A, en: ['silbermeisterin'] },
   ...['vesper', 'ilvar', 'linnar', 'marun', 'vharn', 'aelis', 'odrun', 'ysmera', 'rhovan'].map(id => ({ k: 'ruf-' + id, map: 'dom', ch: 4, lv: 19, g: R, r: 1, en: ['aurelian'], ruf: id })),
   // Alte Bekannte (js/altebekannte.js), ohne die Hilfe von Jost und Gesa gerechnet
