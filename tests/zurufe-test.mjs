@@ -83,6 +83,30 @@ async function lauf(lang, name, geraet, teil) {
   await ev("zuEnde();window.__f=0;enemyTurn(B.en[0]).then(()=>window.__f=1);0"); await page.waitForFunction(() => window.__f, null, { timeout: 15000 });
   soll(await ev("!B.en[0].flieht&&!B.en[0].back&&B.en[0].x>=0"), `${da}: in Ruhe gelassen kämpft er weiter`);
   await ev("window.__still=1;Math.random=Math.__r;0");
+  // 3b. Ziehen lassen: eigener Punkt im Kampfmenü, kostet keinen Zug, halbe EP, kein Gold, zählt nicht als besiegt
+  const punkt = () => ev("[...UI.querySelectorAll('.cmd button')].findIndex(b=>b.textContent.includes(tr('Ziehen lassen')))");
+  const flucht = i => ev(`B.en[${i}].hp=Math.ceil(B.en[${i}].mhp*.3);B.en[${i}].back=1;B.en[${i}].flieht={weg:0};0`);
+  // Menü neu aufbauen: einmal in die Technik und zurück
+  const neu = async () => { await ev("[...UI.querySelectorAll('.cmd button')].find(b=>b.textContent.includes(tr('Technik'))).click();0"); await w(200); await taste('Escape'); await page.waitForSelector('.cmd'); };
+  await kampf(['laeufer', 'laeufer']); soll(await punkt() < 0, `${da}: ohne Fliehenden kein „Ziehen lassen“`);
+  await flucht(0); await neu();
+  { const i = await punkt(), r = i < 0 ? null : await ev(`(()=>{const m=UI.querySelector('.cmd').getBoundingClientRect(),b=UI.querySelectorAll('.cmd button')[${i}].getBoundingClientRect();return b.top>=m.top-1&&b.bottom<=m.bottom+1})()`);
+    soll(i > 0 && r, `${da}: „Ziehen lassen“ steht ohne Scrollen im Menü (Platz ${i + 1}); Hinweis: ${await ev('B.msgEl.textContent')}`); await bild('7-menue');
+    const held = await ev('B.act'); await page.locator('.cmd button').nth(i).click(); await w(150); await bild('8-geht');
+    await page.waitForSelector('.cmd', { timeout: 9000 }); soll(await ev(`B.en.length===1&&B.weg.length===1&&S.zog===1&&B.act===${held}`) && await punkt() < 0, `${da}: er ist fort, derselbe Held ist noch dran`);
+    const b = await warte(); soll(b && /^z/.test(b.id), `${da}: Zuruf dazu: ${b && b.wer + ': ' + b.text}`); await bild('9-zuruf'); }
+  await flucht(0); await neu();
+  { const vor = await ev("({g:S.gold,x:S.party[0].xp,l:S.party[0].lv,voll:Math.round(B.weg[0].d.xp*(1+XP_LV*Math.max(0,(B.weg[0].lv||1)-1))+B.en[0].d.xp*(1+XP_LV*Math.max(0,(B.en[0].lv||1)-1)))})");
+    await page.locator('.cmd button').nth(await punkt()).click(); await page.waitForFunction(() => window.__ev('!B'), null, { timeout: 25000 });
+    const n = await ev("({g:S.gold,x:S.party[0].xp,l:S.party[0].lv,k:(S.kills||{}).laeufer||0,z:S.zog})");
+    soll(n.g === vor.g && n.l === vor.l && Math.abs(n.x - vor.x - vor.voll / 2) <= 1 && n.k === 0 && n.z === 2, `${da}: alle fort, Kampf endet: ${n.x - vor.x} statt ${vor.voll} EP, kein Gold, keiner besiegt`); }
+  // Ein Befehl gegen jemanden, der danach gehen darf, trifft einen anderen
+  await kampf(['laeufer', 'laeufer']); await flucht(0); await neu();
+  await page.locator('.cmd button').nth(0).click(); await page.waitForSelector('.tgt'); await page.locator('.tgt button').nth(0).click(); await w(250); await page.waitForSelector('.cmd');
+  await ev('window.__zt=B.en[1];window.__zh=B.en[1].hp;0'); await page.locator('.cmd button').nth(await punkt()).click(); await page.waitForSelector('.cmd', { timeout: 9000 });
+  for (let i = 0; i < 3; i++) { await ev("[...UI.querySelectorAll('.cmd button')].find(b=>b.textContent.includes(tr('Abwehr'))).click();0"); await w(250); }
+  await page.waitForFunction(() => window.__ev('__zt.hp<__zh'), null, { timeout: 15000 }).catch(() => 0);
+  soll(await ev('__zt.hp<__zh'), `${da}: vorher gewählter Angriff trifft den, der bleibt`);
   const anlass = async (was, code, o) => { await kampf(o && o.ids || ['skelett', 'skelett'], o); await ev(`for(const k in ZU_ART)ZU_ART[k].p0=ZU_ART[k].p0??ZU_ART[k].p,ZU_ART[k].p=99;${code};0`); const b = await warte(2200); await ev('for(const k in ZU_ART)ZU_ART[k].p=ZU_ART[k].p0;0'); soll(b && b.id.startsWith(was) && !/[{}]/.test(b.text), `${da}: ${b && b.wer + ': ' + b.text}`); return b; };
   await anlass('g', "B.en[0].flieht={weg:0};ZU.u=B.pa[0];hurt(B.en[0],9999,1);ZU.u=null", { ids: ['laeufer', 'laeufer', 'laeufer'] });
   await anlass('o', 'hurt(B.pa[1],9999,0)'); await bild('4-gefallen');

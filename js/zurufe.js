@@ -61,6 +61,25 @@ const ZU_RUFE={
   ['gN1','',[['N','*setzt sich hin und schaut dorthin, wo eben noch jemand war*','*sits down and stares at the spot where someone just was*']]],
   ['gLx','x',[['L','Diesmal hast du es gewusst, Kael.','This time you knew, Kael.']]],
   ['gBx','x',[['B','Das war kein Siegel. Das warst du.','That wasn’t the seal. That was you.']]]],
+ // Kael lässt einen Fliehenden ziehen
+ ziehen:[
+  ['zL1','0',[['L','Danke, Kael.','Thank you, Kael.'],['K','Es trägt die Angst vor dem Licht zu den anderen. Das genügt.','It’ll carry the fear of the Light back to the others. That’s enough.']]],
+  ['zL2','1',[['L','Du hast einen gehen lassen.','You let one go.'],['K','Das Licht kann warten.','The Light can wait.']]],
+  ['zL3','23',[['L','Siehst du? Es ging auch so.','See? It didn’t have to end in blood.'],['K','Dieses eine Mal.','Just this once.']]],
+  ['zB1','01',[['B','Na bitte. Spart uns allen Arbeit.','There you go. Less work for everyone.'],['K','Gewöhn dich nicht daran.','Don’t get used to it.']]],
+  ['zB2','234',[['B','Gut gemacht, {Kleiner|Kleine}. Das meine ich ernst.','Well done, kid. I mean it.']]],
+  ['zC1','012',[['C','Ihr lasst ihn laufen? ...Ihr werdet Eure Gründe haben.','You’re letting it run? ...You must have your reasons.']],{o:1}],
+  ['zC2','34',[['C','Das muss nicht in den Bericht, Kael.','That doesn’t have to go in the report, Kael.'],['K','Nein. Muss es nicht.','No. It doesn’t.']],{o:1}],
+  ['zI1','34',[['I','Danke. Heute Abend ein Gebet weniger.','Thank you. One less prayer to say tonight.']]],
+  ['zH1','0123',[['H','Lauf! Also, ich meine: Pfui, weg mit dir!','Run! I mean, um: Shoo, go away!']]],
+  ['zV1','1234',[['V','Gute Wahl.','Good choice.'],['K','Er war die Mühe nicht wert.','It wasn’t worth the trouble.'],['V','Wenn du das sagst.','If you say so.']]],
+  ['zS1','1234',[['S','Wer Fliehende schont, muss sich nachts nichts vorwerfen.','Spare those who flee, and you’ll sleep better at night.']]],
+  ['zM1','1234',[['M','Sieh an. Das Ritterlein kann auch anders.','Well, well. So the little knight has another side.']]],
+  ['zR1','1234',[['R','Weglaufen ist eine Kunst, Kael. Schön, dass du sie achtest.','Running away is an art, Kael. Nice to see you respect it.']]],
+  ['zN1','',[['N','*sieht dem Fliehenden nach und wedelt einmal*','*watches them go and wags his tail once*']]],
+  ['zLx','x',[['L','Danke, Kael. Diesmal hast du hingesehen.','Thank you, Kael. This time you really looked.']]],
+  ['zBx','x',[['B','So fängt es an, {Kleiner|Kleine}. Mit einem.','That’s how it starts, kid. With one.']]],
+  ['zTx','x',[['T','Das ist der Kael, den ich kenne.','That’s the Kael I know.']]]],
  // Nur noch einer steht
  letzter:[
   ['lL1','0',[['L','Nur noch einer. Vielleicht gibt er auf?','Only one left. Maybe it’ll give up?'],['K','Schatten geben nicht auf.','Shadows don’t give up.']]],
@@ -220,13 +239,16 @@ const ZU_RUFE={
   ['tT1','',[['T','Nicht schlecht, {N}.','Not bad, {N}.']]]]
 };
 // Je Anlass: p Wahrscheinlichkeit, v Vorrang (höher unterbricht niedriger), frei:1 zählt nicht zur Obergrenze, w ms Verzögerung
-const ZU_ART={flieht:{p:1,v:3,frei:1,w:250},flieht2:{p:1,v:3,frei:1,w:450},kael:{p:1,v:4,frei:1,w:350},boss:{p:1,v:3,frei:1,w:100},faellt:{p:.8,v:2,w:350},letzter:{p:.6,v:1,w:300},spricht:{p:.35,v:1,w:900},not:{p:.45,v:1,w:300},plan:{p:.4,v:1,w:300},danke:{p:.35,v:0,w:300},auf:{p:.6,v:1,w:500},biest:{p:.3,v:0,w:200},treffer:{p:.25,v:0,w:300}};
+const ZU_ART={flieht:{p:1,v:3,frei:1,w:250},flieht2:{p:1,v:3,frei:1,w:450},ziehen:{p:1,v:3,frei:1,w:200},kael:{p:1,v:4,frei:1,w:350},boss:{p:1,v:3,frei:1,w:100},faellt:{p:.8,v:2,w:350},letzter:{p:.6,v:1,w:300},spricht:{p:.35,v:1,w:900},not:{p:.45,v:1,w:300},plan:{p:.4,v:1,w:300},danke:{p:.35,v:0,w:300},auf:{p:.6,v:1,w:500},biest:{p:.3,v:0,w:200},treffer:{p:.25,v:0,w:300}};
 const ZU_MAX=[2,4],ZU_PAUSE=1;// höchstens so viele gewöhnliche Zurufe je Kampf [gewöhnlich, Boss], dazwischen so viele Runden Ruhe
 const ZU_STUMM=['mondlose'];// Hier spricht nur eine Stimme (js/mutter.js)
 
 for(const a in ZU_RUFE)ZU_RUFE[a]=ZU_RUFE[a].map(([id,st,z,o={}])=>{for(const q of z)I18N_D[q[1]]=q[2];return{id,st,z,...o,ids:[...new Set(z.map(q=>UW_WER[q[0]]))]}});
 Object.assign(I18N_D,{'Zurufe im Kampf':'Battle chatter'});
+Object.assign(I18N_D,{'Ziehen lassen':'Let them go'});
 fRegel('{0} wendet sich zur Flucht!','{0} turns to flee!');
+fRegel('{0} will fliehen. „Ziehen lassen“ gibt den Weg frei.','{0} wants to flee. "Let them go" clears the way.');
+fRegel('{0} entkommt. Niemand läuft hinterher.','{0} gets away. No one gives chase.');
 
 /* ---------- Auswahl ---------- */
 // Wie laut die Zweifel sind
@@ -312,7 +334,8 @@ function zuTick(dt){
 {const alt=gKampfStart;gKampfStart=async function(){await alt();if(B&&!B.boss&&!zuProbe()&&B.en.every(e=>e.d.real))zuRuf('biest')}}
 
 /* ---------- Flucht ---------- */
-// Wer fast besiegt ist, dreht sich manchmal um und will weg. Das kostet ihn seinen Zug; lässt man ihn in Ruhe, kämpft er danach weiter.
+// Wer fast besiegt ist, dreht sich manchmal um und will weg. Das kostet ihn seinen Zug.
+// Dann steht „Ziehen lassen“ im Kampfmenü. Wählt es niemand und bleibt er am Leben, kämpft er danach weiter.
 // Höchstens einer je Kampf. Gilt nur für Menschen, die das Siegel als Schatten zeigt, nicht für Bosse, Arena und Turm.
 const ZU_FLUCHT_LP=.45,ZU_FLUCHT_P=.6,ZU_FLUCHT_WEG=16;
 const zuFluchtOk=e=>!B.zuF&&!e.d.boss&&!e.plan&&e.hp<=e.mhp*ZU_FLUCHT_LP&&zuMensch(e)&&!zuProbe()&&!S.tt&&!S.rb&&!B.wa;
@@ -324,3 +347,12 @@ async function zuSchritt(e,dx){const x0=e.x;e.run=1;await anim(260,k=>e.x=x0+dx*
     if(B){await bmsg(`${eName(e)} wendet sich zur Flucht!`,1000);quiet()}
     return}
   return alt(e)}}
+// Ziehen lassen: Er verschwindet aus dem Kampf und zählt nicht als besiegt. Dafür gibt es die halben EP, aber weder Gold noch Beute.
+// S.zog zählt mit, wie viele Kael schon hat gehen lassen.
+const ZU_ZIEHEN_EP=.5;
+const zuFlieher=()=>B&&B.en.find(e=>e.flieht&&e.hp>0&&!(e.sts&&(e.sts.schlaf||e.sts.fessel)))||null;
+async function zuZiehen(e){
+  delete e.flieht;e.back=1;e.run=1;quiet();sfx('blip');
+  const x0=e.ox||0,weg=e.x+x0+e.s*30;await anim(620,k=>e.ox=x0-weg*k,EASE.i);
+  e.hp=0;e.run=0;B.en.splice(B.en.indexOf(e),1);(B.weg=B.weg||[]).push(e);S.zog=(S.zog||0)+1;
+  updPanel();zuRuf('ziehen');await bmsg(`${eName(e)} entkommt. Niemand läuft hinterher.`,900);quiet()}
