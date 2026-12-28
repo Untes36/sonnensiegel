@@ -254,6 +254,7 @@ szNeu({
   ['Altmeister Rochus','Er hat den Hammer hingelegt und gesagt: Fragt sie, warum die Haken innen sind. Dann ist er gegangen.','He put down his hammer and said: Ask them why the hooks are on the inside. Then he left.'],
   ['K','Wer?','Who?'],
   ['Altmeister Rochus','Ansgar. Der Beste, den wir hatten. Er ging nach Weidenau und machte Hufeisen.','Ansgar. The best we ever had. He went to Weidenau and made horseshoes.'],
+  ['Altmeister Rochus','Ketten machte er nur noch für Brunnen und Brücken. Auch die hat sich der Orden geholt.','The only chains he still made were for wells and bridges. The Order took those, too.'],
   ['','Kael dreht das Kettenglied in der Hand und sagt lange nichts.','Kael turns the chain link over and over and says nothing for a long time.',()=>geKoloss()&&!!S.seal],
   ['K','Der Koloss im Kerker trug dieses Zeichen. Er muss die Ketten gestohlen haben.','The colossus in the dungeon bore this mark. It must have stolen the chains.',()=>geKoloss()&&!!S.seal],
   ['Thekla','Ja. Das muss er wohl.','Yes. I suppose it must have.',()=>geKoloss()&&!!S.seal],

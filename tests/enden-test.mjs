@@ -97,7 +97,7 @@ for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { w
   /* ---------- Das Urteil: Weidenau ---------- */
   for (const w of [0, 1, 2]) {
     texte.length = 0; const wo = `${lang}, Antwort ${w + 1}`;
-    await stell(HOEHLE + `Object.assign(S.flags,{route:1,domIn:1,brannBack:1,aurelBoss:1,maraBrief:${w === 0 ? 1 : 0},tarek_hauke:2,tarek_bertold:${w === 2 ? 1 : 0}});S.fem=${w % 2 ? 1 : 0};S.party.splice(1,0,S.lyraM);S.map='dom';S.x=10;S.y=3`);
+    await stell(HOEHLE + `Object.assign(S.flags,{route:1,domIn:1,brannBack:1,aurelBoss:1,maraBrief:${w === 0 ? 1 : 0},tarek_hauke:2,tarek_bertold:${w === 2 ? 1 : 0}}${w ? `,{k6End:1,k6n_hilde:1,k6n_muehle:1,k6n_jorin:1${lang === 'en' ? ',k6n_rieke:1' : ''}}` : ''});S.fem=${w % 2 ? 1 : 0};S.party.splice(1,0,S.lyraM);S.map='dom';S.x=10;S.y=3`);
     await ev('(()=>{ezMerken();run(()=>endingC())})()');
     soll(await durch() === 'frei' && await ev("S.map==='urteilsplatz'&&S.flags.ur===1"), wo + ': Kael steht in Weidenau'); await sleep(1800);
     soll(await ev("(()=>{const l=lookOf(S.party[0]);return !l.w&&!l.sch})()"), wo + ': ohne Waffe und Schild');
@@ -112,7 +112,7 @@ for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { w
     soll(await durch() === 'frei' && await ev('S.flags.ur===2&&S.flags.urW') === w + 1, wo + ': der erste Morgen'); await sleep(1800); await bild('urteil-morgen' + (w + 1));
     if (w === 0) { await laden(); await sleep(500); await ev("(()=>{document.querySelectorAll('.card').forEach(c=>c.remove());stack.length=0;busy=false;run(()=>resume(loadSave()))})()"); await sleep(1500);
       soll(await ev("S.map==='urteilsplatz'&&S.flags.ur") === 2, wo + ': nach dem Neuladen geht es am Morgen weiter'); }
-    const N = await ev("[...urNamen(),...(S.flags.urW===3?UR_RUFE:[]),'Jorin']"); texte.length = 0;
+    const N = await ev("urLaeuten().map(l=>l.join('. '))"); texte.length = 0;
     // Die Glocke von Hand läuten und beim letzten Namen ein Bild machen
     await ev(`(()=>{const e=ents().find(e=>e.id==='urGlocke');S.dir=0;placePlayer(e.x,e.y+1)})()`); await sleep(150);
     await ev("(()=>{window.__urT=new Set();window.__urM?.disconnect();window.__urM=new MutationObserver(()=>UI.querySelectorAll('.dlg').forEach(d=>__urT.add(d.textContent.replace('▼','').trim())));__urM.observe(UI,{childList:true,subtree:true,characterData:true})})()"); await taste('Enter', 300);
@@ -120,6 +120,7 @@ for (let i = 0; i < 200 && !await ev("__urT.has('Jorin.')"); i++) await taste('E
     await sleep(900); await bild('urteil-glocke' + (w + 1)); texte.push(...await ev('[...__urT]'));
     for (let i = 0; i < 40 && !await ev("[...__urT].some(t=>/\\.$/.test(t)&&/(Das Dach|The roof|Hammer|hammer|Fang damit|Start with)/.test(t))"); i++) await taste('Enter', 150); await sleep(900); await bild('urteil-schluss' + (w + 1));
     const gehoert = N.filter(x => texte.some(t => t.replace('▼', '').trim() === x + '.')); soll(gehoert.length === N.length && N.at(-1) === 'Jorin', `${wo}: ein Schlag je Name (${N.join(', ')})`);
+    if (w === 2) soll(['Enna', 'Merle', 'Gottlieb', 'Linhart'].every(x => N.join('. ').includes(x)) && !/Oswin|Grete|Kunz/.test(N.join()), wo + ': alle Toten aus Kapitel 6, keine lebenden Leute');
     soll(w === 2 ? !N.includes('Bertold') : N.includes('Bertold'), wo + ': wer lebt, wird nicht verlesen');
     soll(await ev("ents0().some(e=>e.id==='mara')") === (w === 0), wo + ': Mara kommt nur nach dem Geständnis');
     soll(await durch() === 'ende' && await ev("meta().ends.includes('urteil')"), wo + ': Endkarte und Galerie');

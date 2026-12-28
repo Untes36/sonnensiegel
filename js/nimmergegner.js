@@ -37,7 +37,7 @@ Object.assign(NF,{
 const NM_LEUTE=['adalbert','nmvinzenz','nmegmont','nmbalthas','nmkutscher','nmrufina','nmfriede','nmkaspar','nmjuli','nmewald','nmjolanda','nmbaecker','nmnaeherin'];
 for(const id of['adalbert','nmvinzenz','nmegmont','nmbalthas'])NF_EXTRA[id]=NF_EXTRA.vampir;
 for(const id of NM_LEUTE)nfAnmelden(id);
-Object.assign(PORT,{'Isaura':'vampirfuerstin','Adalbert':'adalbert','Vinzenz':'nmvinzenz','Egmont':'nmegmont','Nachtwächter Balthas':'nmbalthas','Kutscher':'nmkutscher','Krämerin Rufina':'nmrufina','Alte Friede':'nmfriede','Holzfäller Kaspar':'nmkaspar','Juli':'nmjuli','Ewald':'nmewald','Jolanda':'nmjolanda','Bäcker Quirin':'nmbaecker','Näherin Walpurga':'nmnaeherin'});
+Object.assign(PORT,{'Isaura':'vampirfuerstin','Adalbert':'adalbert','Vinzenz':'nmvinzenz','Egmont':'nmegmont','Nachtwächter Balthas':'nmbalthas','Kutscher':'nmkutscher','Krämerin Rufina':'nmrufina','Alte Friede':'nmfriede','Holzfäller Kaspar':'nmkaspar','Juli':'nmjuli','Ewald':'nmewald','Jolanda':'nmjolanda','Bäcker Quirin':'nmbaecker','Näherin Kunhild':'nmnaeherin'});
 
 /* ---------- Adalbert ---------- */
 Object.assign(EN,{
@@ -70,7 +70,7 @@ Object.assign(EQ,{
 for(const k of['nmstifterring','nmstifterklinge','nmspieluhr','nmphiole','nmzahn','nmlaterne'])RZ_NO.add(k);
 
 wrEN({
- 'Nachtwächter Balthas':'Night Watchman Balthas','Kutscher':'Coachman','Krämerin Rufina':'Shopkeeper Rufina','Alte Friede':'Old Friede','Holzfäller Kaspar':'Woodcutter Kaspar','Bäcker Quirin':'Baker Quirin','Näherin Walpurga':'Seamstress Walpurga',
+ 'Nachtwächter Balthas':'Night Watchman Balthas','Kutscher':'Coachman','Krämerin Rufina':'Shopkeeper Rufina','Alte Friede':'Old Friede','Holzfäller Kaspar':'Woodcutter Kaspar','Bäcker Quirin':'Baker Quirin','Näherin Kunhild':'Seamstress Kunhild',
  'Ich habe den Orden gebaut. Du trägst ihn nur spazieren.':'I built the Order. You merely take it for a walk.','Dreihundert Jahre Geduld. Sie endet heute.':'Three hundred years of patience. It ends today.','Dein Herz schlägt so laut. Wie unhöflich.':'Your heart beats so loudly. How rude.',
  'Adalbert der Standhafte, einer der zwölf Stifter. Der Orden feiert ihn jeden Herbst. Dass er noch lebt, steht in keinem Kalender.':'Adalbert the Steadfast, one of the twelve founders. The Order honors him every autumn. No calendar mentions that he is still alive.',
  'Adalbert. Er hat sein Siegel umgedreht, weil ihn die Gesichter seiner Gefallenen bei der Arbeit störten. Er vermisst nichts. Das ist das Schlimmste an ihm.':'Adalbert. He turned his seal around because the faces of his fallen kept him from his work. He misses nothing. That is the worst thing about him.',
