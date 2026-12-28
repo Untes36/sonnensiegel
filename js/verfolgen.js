@@ -42,35 +42,7 @@ Object.assign(MI,{
 Object.assign(MI_F,{1:'#86e07a',2:'#3f9a48',3:'#d0a0ff',4:'#8a50d0',5:'#ff9ab0',6:'#d0486c'});
 ['gruen','lila','rosa'].forEach((a,i)=>{MI['z_'+a]=MI.zNeben.map(z=>z.replace(/b/g,2*i+1).replace(/B/g,2*i+2))});
 const zielFahne=art=>miURL(art==='haupt'?'zHaupt':art==='neben'?'zNeben':'z_'+art);
-async function zieleMenu(){
-  let st=null,oben=0;
-  while(true){
-    const{main,side}=goalTeile(),N=nebenziele(),haupt=!N.length||!S.zielOhne,L=[...side.filter(x=>x.z),...side.filter(x=>!x.z)];
-    const it=[{l:gT(main),r:haupt?gT('Markiert'):'',ic:miURL(haupt?'zHaupt':'zLeer'),kopf:gT('Hauptziel')}];
-    let info1=true;
-    L.forEach((x,i)=>{const a=N.find(n=>n.k===x.k),o={l:gT(x.t),r:a?gT('Markiert'):'',ic:!x.z?miURL('zInfo'):a?zielFahne(a.art):miURL('zLeer'),dis:!x.z};
-      if(x.z&&!i)o.kopf=gT('Nebenziele')+` (${N.length}/${Z_ART.length})`;if(!x.z&&info1){info1=false;o.kopf=gT('Hinweise')}it.push(o)});
-    it.push({l:gT('Fertig'),ic:''});
-    if(st==null)st=0;
-    const wahl=menu(it,{cls:'center zielm',title:gT('Welche Ziele willst du markieren?'),start:Math.min(st,it.length-1)});
-    // Die Liste bleibt beim An- und Abwählen an derselben Stelle stehen
-    const d=UI.querySelector('.zielm');if(d){d.scrollTop=oben;d.addEventListener('scroll',()=>{if(d.isConnected)oben=d.scrollTop})}
-    const r=await wahl;
-    if(r<0||r===it.length-1)return;st=r;
-    const P_=zielPlaetze().map(k=>side.some(n=>n.k===k)?k:null);
-    if(!r){
-      if(!N.length){toast('Ohne Nebenziel bleibt das Hauptziel markiert.');continue}
-      S.zielOhne=haupt?1:0;
-    }else{
-      const k=L[r-1].k,i=P_.indexOf(k);
-      if(i>=0)P_[i]=null;
-      else{let f=Z_ART.findIndex((_,i)=>!P_[i]);if(f<0)f=P_.findIndex(k=>!N.some(n=>n.k===k));/* ein ruhendes Ziel macht Platz */if(f<0){toast('Mehr als vier Nebenziele gehen nicht. Wähle erst eins ab.');continue}
-        P_[f]=k;if(!OPT.guide)toast('Der Pfeil ist in den Einstellungen unter „Zielhilfe“ ausgeschaltet.')}
-      if(!P_.some(k=>k))S.zielOhne=0;
-    }
-    S.ziele=Array.from(P_,k=>k||null);GPc=null;
-  }
-}
+// Das Menü „Ziele“ steht in zielliste.js
 
 /* ---------- Zielpfeil ---------- */
 // Der Pfeil wird für 32 Richtungen Punkt für Punkt gerechnet statt gedreht. So bleibt er in jeder Richtung scharf.
@@ -283,9 +255,12 @@ function kartenZeichen(g,mk,B_,H_,Z_,seen,ziele){
     wkFahne(g,Math.min(B_*Z_-14,z.x*Z_+(z.exit?0:8))+(rechts?-11:11)*n,Math.max(20,(z.y+.5)*Z_),z.art)}
   g.lineWidth=4;g.strokeStyle='#6a4524';g.strokeRect(2,2,B_*Z_-4,H_*Z_-4);g.lineWidth=1.5;g.strokeStyle='#e0a83c';g.strokeRect(5,5,B_*Z_-10,H_*Z_-10);
 }
+// Zu welchem Ort der Weltkarte gehört eine Karte?
+const WELT_ZU={turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt',gildenhof:'stadt',taverne:'stadt',lindenanger:'dorf',morgenhang:'grab',morgensang:'grab',ustrine:'stadt',uskuno:'stadt',usjule:'stadt',usrosine:'stadt',usdorte:'stadt',nimmerschloss:'nimmertag',nimmerkeller:'nimmertag',heldenhalle:'burg'};
+const weltOrt=m=>m==='rastplatz'?weltOrt(lgVon().map):WELT_ZU[m]||m;
 async function worldMap(){
   if(S.rb||S.tt)return toast('In einer Erinnerung gibt es keine Karte');
-  const vis=new Set([S.map,...(S.vis||[])]),wo=m=>m==='rastplatz'?wo(lgVon().map):({turm:'pass',thron:'stadt',unterstadt:'stadt',kornkeller:'stadt',korn:'stadt',gildenhof:'stadt',taverne:'stadt',lindenanger:'dorf',morgenhang:'grab',morgensang:'grab',nimmerschloss:'nimmertag',nimmerkeller:'nimmertag',heldenhalle:'burg'}[m]||m),L=wmLinks();
+  const vis=new Set([S.map,...(S.vis||[])]),wo=weltOrt,L=wmLinks();
   const known=k=>vis.has(k)||k===wo(S.map),near=k=>!known(k)&&L.some(([a,b])=>(a===k&&known(b))||(b===k&&known(a)));
   // Das Hauptziel steht immer auf der Karte; hüpfen dürfen nur die Fahnen der markierten Ziele
   const h=goalTgt(),N=nebenziele(),FA=[...(h?[{o:wo(h.map),art:'haupt',akt:!N.length||!S.zielOhne}]:[]),...N.map(x=>({o:wo(x.z.map),art:x.art,akt:1}))].filter(z=>WM[z.o]),ziele=new Set(FA.map(z=>z.o));

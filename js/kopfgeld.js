@@ -277,7 +277,7 @@ async function kgJagd(id){
   if(S.flags.stadt&&S.flags.brett&&kgNeu().length)s.push(nz('kgneu','Am Anschlagbrett in Aurenhall hängt ein neues Kopfgeld.',{map:'stadt',id:'brett'}));
   for(const id in KG){const st=kgSt(id),k=KG[id];
     if(st===1)s.push(nz(id,k.z[0],{map:k.map,id:id==='kgjaegerin'?'kgkorb':id}));
-    else if(st===2)s.push(nz(id,`Auftrag „${gT(kgTitel(id))}“ erledigt: Hol dir am Anschlagbrett in Aurenhall die Belohnung.`,{map:'stadt',id:'brett'}))}
+    else if(st===2)s.push(nz(id,isEN()?`Job "${gT(kgTitel(id))}" done: collect your reward at the Aurenhall notice board.`:`Auftrag „${gT(kgTitel(id))}“ erledigt: Hol dir am Anschlagbrett in Aurenhall die Belohnung.`,{map:'stadt',id:'brett'}))}
   return s;
 }}
 TB.push({k:'kopfgeld',w:f=>Object.keys(KG).some(id=>f['kg_'+id]>=2),n:'Die Kopfgelder',t:[

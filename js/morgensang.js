@@ -81,7 +81,6 @@ const K7_ANTWORT=['Das Weinen wird leiser. Alle Augen sind auf Kael gerichtet.',
   const d=Math.min(e.hp-1,Math.round(e.mhp*K7_VERS));e.hp-=d;fx(ex,ey-12,d,'#fff0c8',true);fxRing(ex,ey,'#d8e4ff');e.buf=e.buf||{};
   if(v===0){e.still=1;e.buf.schwach=3}
   else if(v===1){for(const m of alivePa()){const s=stats(m),h=Math.min(Math.round(s.mhp*.35),s.mhp-m.hp),[x,y]=pC(m);delete m.sts;fxFeathers(x,y,'#fff0c8');if(h>0){m.hp+=h;healFx(m,h)}await sleep(70)}}
-  else e.still=1;
   updPanel();await bmsg(K7_ANTWORT[Math.min(n-1,K7_ANTWORT.length-1)],1400);
   await uncastP(u);B.stepI=-1;quiet();updPanel();
 }}

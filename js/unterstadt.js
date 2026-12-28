@@ -150,7 +150,7 @@ const US_LICHT={barrikade:[52,.95,2,-14],speichertor:[36,.6,8,0],suedtor:[54,.85
   nc.globalCompositeOperation='source-over';nc.clearRect(0,0,W,H);nc.fillStyle=keller?`rgba(10,6,12,${a})`:S.map==='korn'?`rgba(26,12,6,${a})`:`rgba(12,10,40,${a})`;nc.fillRect(0,0,W,H);nc.globalCompositeOperation='destination-out';
   const loch=(x,y,r,k)=>{if(x<-r||x>W+r||y<-r||y>H+r)return;const G=nc.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,`rgba(0,0,0,${k})`);G.addColorStop(.6,`rgba(0,0,0,${k*.6})`);G.addColorStop(1,'rgba(0,0,0,0)');nc.fillStyle=G;nc.beginPath();nc.arc(x,y,r,0,7);nc.fill()};
   loch(P.px-ox+8,P.py-oy+6,keller?62:54,.85);const warm=[];
-  for(const e of ents()){const l=e.fire?[62,.95]:e.prop==='gasslaterne'?e.an&&[50,.9,8,-10]:US_LICHT[e.prop];if(l){const x=e.x*T-ox+(l[2]||8),y=e.y*T-oy+(l[3]??8);loch(x,y,l[0]+Math.sin(now/150+e.x)*2,l[1]);if(e.fire||/barrikade$|gasslaterne|suedtor/.test(e.prop))warm.push([x,y,l[0]*.8])}}
+  for(const e of ents()){const l=e.fire?[62,.95]:e.prop==='gasslaterne'?e.an&&[50,.9,8,-10]:(e.prop!=='ultuer'||e.offen)&&US_LICHT[e.prop];if(l){const x=e.x*T-ox+(l[2]||8),y=e.y*T-oy+(l[3]??8);loch(x,y,l[0]+Math.sin(now/150+e.x)*2,l[1]);if(e.fire||/barrikade$|gasslaterne|suedtor|kochkessel|tvtisch/.test(e.prop))warm.push([x,y,l[0]*.8])}}
   g.drawImage(NC,0,0);
   for(const[x,y,r]of warm){const G=g.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,`rgba(255,150,60,${.24*Math.min(1,a/.6)})`);G.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=G;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   // Funken über der Unterstadt, Kornstaub im Speicher

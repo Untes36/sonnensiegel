@@ -63,7 +63,7 @@ await Promise.all([['de', { width: 1000, height: 800 }, 2], ['en', { width: 390,
   }
 
   // Über das Menü auswählen
-  await taste('Escape'); await bild('menue'); await taste('Enter', 300);
+  const start = await ev('S.map'); await taste('Escape'); await bild('menue'); await taste('Enter', 300);
   soll(await ev("!!UI.querySelector('.zielm')"), lang + ': Zielauswahl öffnet sich'); await bild('auswahl');
   await taste('ArrowDown'); await taste('Enter', 300);
   const k = await ev('S.ziele[0]'); soll(!!k, lang + ': Nebenziel gewählt: ' + k);
@@ -78,7 +78,8 @@ await Promise.all([['de', { width: 1000, height: 800 }, 2], ['en', { width: 390,
   await taste('Escape', 400); await bild('menue-vier'); await taste('Escape', 300);
   await taste('KeyK', 700); await bild('weltkarte-vier'); await taste('KeyK', 300);
   await ev("(()=>{run(()=>mapView(S.map));return 1})()"); await sleep(500); await bild('gebiet-vier'); await taste('Escape', 300);
-  await ev("(()=>{run(()=>zieleMenu());return 1})()"); await sleep(300);
+  // Der Ort, an dem man steht, kommt in der Liste zuerst: zurück an den Anfang, damit die Reihenfolge dieselbe ist
+  await ev(`(()=>{S.map='${start}';GPc=null;run(()=>zieleMenu());return 1})()`); await sleep(300);
   await taste('ArrowDown'); await taste('ArrowDown'); await taste('Enter', 300);
   soll(await ev("zielTgts().map(z=>z.art).join()==='haupt,neben,lila,rosa'"), lang + ': Abwählen lässt die anderen Farben stehen');
   await taste('ArrowDown'); await taste('Enter', 300); await taste('ArrowDown'); await taste('Enter', 300);

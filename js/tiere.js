@@ -9,6 +9,7 @@ const TI_ORT={
   burg:[{art:'wachhund',x:16,y:9,r:5},{art:'katzegrau',x:8,y:12,r:3}],
   stadt:[{art:'katzerot',x:5,y:9,r:3},{art:'katzeschwarz',x:8,y:14,r:3,scheu:1},{art:'katzeweiss',x:19,y:13,r:3},{art:'hundgold',x:16,y:12,r:6}].map(e=>({...e,wenn:()=>!auAktiv()})).concat({art:'kriegswolfjung',x:2,y:7,r:2,zahm:1,wenn:()=>S.chap>=3,text:'Ein junger Kriegswolf. Er kaut auf einem Lederriemen und tut so, als würde er dich nicht bemerken.'}),
   dorf:[{art:'huhnweiss',x:7,y:10,r:2},{art:'huhnbraun',x:9,y:9,r:2},{art:'hahn',x:8,y:10,r:2},{art:'huhnbunt',x:19,y:14,r:2},{art:'huhnweiss',x:20,y:15,r:2},{art:'hundbunt',x:16,y:9,r:6},{art:'katzegrau',x:21,y:9,r:3}].map(e=>({...e,wenn:tiBewohnt})),
+  unterstadt:[{art:'katzegrau',x:26,y:14,r:3},{art:'katzerot',x:10,y:16,r:3},{art:'katzeschwarz',x:17,y:8,r:3,scheu:1}].map(e=>({...e,wenn:()=>!/nacht|brand/.test(ulLage())})),
   bucht:[{art:'katzerot',x:14,y:10,r:3},{art:'katzeschwarz',x:3,y:15,r:3,scheu:1},{art:'hundbraun',x:7,y:9,r:6,wenn:tiBewohnt}],
   feld:[{art:'reh',x:8,y:11,r:2},{art:'kitz',x:9,y:12,r:2},{art:'rehbock',x:6,y:13,r:2},{art:'reh',x:10,y:2,r:2},{art:'kitz',x:11,y:3,r:2}],
   wald:[{art:'reh',x:4,y:14,r:1},{art:'kitz',x:6,y:13,r:1},{art:'rehbock',x:22,y:14,r:1}],

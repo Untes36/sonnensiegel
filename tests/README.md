@@ -44,6 +44,8 @@ Jeder JavaScript-Fehler und jede fehlende Datei wird mitgeschrieben. Gibt es Feh
 
 ## Ziele, Pfeil und Weltkarte
 
+`node zielliste-test.mjs` (etwa 30 Sekunden) prüft die Zielliste nach Ort und nach Kapitel (`js/zielliste.js`): Fristen in Kapitel 3 bis 6, jedes Ziel genau einmal, Reiter, Markieren, alter Spielstand, beide Sprachen. `--zeig` druckt alle Gruppen.
+
 `node verfolgen-test.mjs` (etwa 25 Sekunden) prüft das Markieren mehrerer Nebenziele, den Zielpfeil und die Karten auf Deutsch und Englisch mit einem alten Spielstand.
 
 ## Eigenes Lager
@@ -222,3 +224,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.
+
+## Unterstadt: Häuser, Gefallen, Suppenabend
+
+`node unterleben-test.mjs` (etwa anderthalb Minuten) prüft js/unterleben.js und js/suppenabend.js: die fünf Gefallen, den Suppenabend, die Nacht bei Dorte, das Wiedersehen in der Nacht der Fackeln, die Häuser danach, alte Spielstände und das Englische. `--nur=orden-de,kreis-en,daemmerung-en,alt` wählt Durchläufe aus, `--bilder` legt Bilder nach ergebnis/unterleben/. Das ganze Kapitel spielt weiter `aufstand-test.mjs` durch.
