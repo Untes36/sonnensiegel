@@ -168,7 +168,7 @@ async function hoehle(f) {
   await ev(page, "S.map='hoehle';placePlayer(10,8);S.dir=2;for(const m of S.party){m.lv=60;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}run(async()=>{await onEnter()});0");
   await bis(page, '!!S.flags.hoehle&&' + ruhig, 60000); await sleep(300);
   await bild(page, f.name + '-1');
-  await ev(page, "for(let i=0;S.riss.length<24;i++)S.riss.push('u'+i);0");
+  await ev(page, "for(let i=0;S.riss.length<36;i++)S.riss.push('u'+i);0");
   for (let i = 0; i < 20 && !await ev(page, '!!window.__los'); i++) { await ev(page, "if(S.map!=='hoehle')S.map='hoehle';placePlayer(18,12);S.dir=2;run(async()=>{window.__los=1;await trig(18,12)});0"); await sleep(200); } // der Testspieler liefe sonst am Eingang hin und her
   const r1 = await bis(page, '!!S.flags.endB&&' + ruhig, 70000); await sleep(500);
   log(f.name, 'Siegel:', r1, r1 === 'ok' ? '' : JSON.stringify(await js(page, "({m:mode,b:B&&B.en.map(e=>[e.id,e.hp]),p:S.party.map(m=>[m.id,m.lv,m.hp]),d:document.getElementById('ui').innerText.slice(0,300),n:S.riss.length})")));

@@ -1810,7 +1810,7 @@ async function endingB(){
   if(has('sigrun'))await say('Sigrun','Na endlich. Ich dachte schon, du merkst es nie.');
   if(has('morla')){await say('Morla','Na also. Der Haferbrei war nicht umsonst.');await say('Morla','Willkommen auf der anderen Seite, Ritterlein. Hier gibt es kein Siegel. Nur Augen.')}
   {const rc=riss();
-   if(rissRaw()>=RISS_N+3)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
+   if((S.riss||[]).length+(S.rissB||0)>=rissFunde(RISS_N)+6)await Ly('Du hast alles aufgehoben. Jede Puppe, jeden Brief. Ein Teil von dir hat es die ganze Zeit gewusst.');
    else await Ly('Du hast hingesehen, Kael. Spät. Aber du hast hingesehen.');}
   await Ly('Kael... sieh dir deine Erinnerungen an. Alles, was du eingesteckt hast.');
   await Nar('Ohne das Siegel kommt noch etwas zurück. Ein Hof. Ein Apfelbaum. Ein roter Mantel, der sich nicht umdreht.');
@@ -2054,7 +2054,7 @@ async function arenaMenu(){
 const ACH=[
  {id:'sieg',n:'Erster Sieg',d:'Gewinne deinen ersten Kampf.',t:()=>Object.keys(S.kills||{}).length>0},
  {id:'jost',n:'Wegezoll',d:'Besiege den Schwarzen Jost am Grenzweg.',t:()=>S.flags.jost},
- {id:'risse',n:'Gesprungenes Siegel',d:'Finde alle Risse im Sonnensiegel.',t:()=>(S.riss||[]).length>=RISS_N},
+ {id:'risse',n:'Gesprungenes Siegel',d:'Finde alle Risse im Sonnensiegel.',t:()=>rissRaw()>=RISS_N},
  {id:'licht',n:'Das Licht',d:'Erreiche das Ende „Das Licht“.',t:M=>(M.ends||[]).includes('licht')},
  {id:'wahrheit',n:'Die Wahrheit',d:'Erreiche das Ende „Die Wahrheit“.',t:M=>(M.ends||[]).includes('wahrheit')},
  {id:'urteil',n:'Das Urteil',d:'Erreiche das Ende „Das Urteil“.',t:M=>(M.ends||[]).includes('urteil')},
