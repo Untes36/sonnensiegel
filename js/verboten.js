@@ -62,7 +62,7 @@ const VW={
   ort:['Hügelgräber, in der engen Spalte im Nordwesten','Barrow Hills, in the narrow gap in the north-west'],
   zettel:['„Nr. 9. Letzter Befehl. Auf der Klinge steht ein Wort: Vorwärts. Von Deckung steht da nichts.“','“No. 9. Last Order. There is one word on the blade: Forward. It says nothing about cover.”'],
   szene:[['Sigrun','Vorwärts. So hieß auch unser letzter Befehl.','Forward. That was our last order, too.'],['K','Und ihr habt gehorcht?','And you obeyed?'],['Sigrun','Zwölf sind losgegangen. Zähl nach.','Twelve of us set out. Count again.']],
-  szeneT:[['Tarek','So eine Klinge hatte mein Hauptmann in Kessel. Er hat sich nie umgesehen.','My captain in Kessel had a blade like this. He never looked back.'],['K','Ein mutiger Mann.','A brave man.'],['Tarek','Nein. Er wollte nur nicht sehen, was hinter ihm lag.','No. He just didn’t want to see what he’d left behind him.']]}
+  szeneT:[['Tarek','So eine Klinge hatte mein erster Hauptmann. Er hat sich nie umgesehen.','My first captain had a blade like this. He never looked back.'],['K','Ein mutiger Mann.','A brave man.'],['Tarek','Nein. Er wollte nur nicht sehen, was hinter ihm lag.','No. He just didn’t want to see what he’d left behind him.']]}
 };
 const VW_N=Object.keys(VW).length;
 const VW_EQ={

@@ -1536,10 +1536,10 @@ async function bossMagnus(){
   if(S.flags.vaterWahr||S.flags.livHinweis){
     await K('Magnus. Mein Vater. Aurelian hat gesagt, du seist gefallen.');
     await say('Feldherr Magnus','Ich habe ihn darum gebeten. Ein toter Held ist ein besserer Vater, als ich es war.');
-    await say('Feldherr Magnus','Zwanzig Jahre habe ich das Siegel getragen. Danach warst du an der Reihe.');
+    await say('Feldherr Magnus','Ich trage mein Siegel seit zwanzig Jahren. Deins hast du bekommen, da warst du noch ein Kind.');
   }else{
     await K('Wer bist du?');
-    await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich habe das Siegel zwanzig Jahre getragen, bevor Aurelian es dir gab.');
+    await say('Feldherr Magnus','Magnus, Feldherr des Sonnenkönigs. Und dein Vater, Kael. Ich trage mein Siegel seit zwanzig Jahren. Deins hat dir Aurelian umgelegt, weil ich es wollte.');
     await K('...Mein Vater ist tot. Das hat man mir immer gesagt.');
   }
   if((S.rbSeen||[]).includes(4))await K('...Der rote Mantel. Am Tor hinter der Kaserne. Das warst du.');

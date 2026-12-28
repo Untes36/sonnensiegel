@@ -84,7 +84,7 @@ const LG_BEUTE=[
   z(R,x,y){for(let i=0;i<11;i++){const b=i<7?5:5-(i-6)*1.2|0;R(x+7-b-1,y+1+i,b*2+2,1,LG_K);R(x+7-b,y+1+i,b*2,1,i<3?'#5ab088':i%3?'#2e7a5c':'#3e9470')}R(x+4,y+3,2,4,'#a0e8c4')}},
  {id:'huegelkoenig',f:'huegelkoenig',n:['Schwertknauf des Hügelkönigs','Pommel of the Barrow King'],a:['Größer als Kaels Faust. Der Rest vom Schwert ging nicht durch die Tür.','Bigger than Kael’s fist. The rest of the sword wouldn’t fit through the door.'],
   z(R,x,y){R(x+3,y+1,8,8,LG_K);R(x+4,y+2,6,6,'#b8862a');R(x+4,y+2,6,1,'#ffe48a');R(x+6,y+4,2,2,'#c8343a');R(x+5,y+9,4,5,LG_K);R(x+6,y+9,2,4,'#6a4426')}},
- {id:'rattenkoenig',n:['Krone des Rattenkönigs','Crown of the Rat King'],a:['Aus Gabeln gebogen. Sie riecht noch nach Käse.','Bent out of forks. It still smells of cheese.'],
+ {id:'rattenkoenig',n:['Krone des Rattenkönigs','Crown of the Rat King'],a:['Aus Löffeln gebogen. Sie riecht noch nach Käse.','Bent out of spoons. It still smells of cheese.'],
   z(R,x,y){R(x+1,y+7,12,6,LG_K);R(x+2,y+8,10,4,'#a8a8b4');R(x+2,y+8,10,1,'#e0e4ec');for(const a of[1,5,10]){R(x+a,y+2,4,6,LG_K);R(x+a+1,y+3,1,6,'#c8ccd8');R(x+a+2,y+3,1,2,'#c8ccd8')}R(x+6,y+9,2,2,'#e0b040')}},
  {id:'arenawyrm',n:['Kette von Gorm','Gorm’s Chain'],a:['Die Arena wollte sie wiederhaben. Nox hat Nein gesagt.','The arena wanted it back. Nox said no.'],
   z(R,x,y){for(const[a,b]of[[2,0],[5,4],[8,8]]){R(x+a,y+b,6,6,LG_K);R(x+a+1,y+b+1,4,4,'#9a9aa8');R(x+a+2,y+b+2,2,2,LG_K);R(x+a+1,y+b+1,4,1,'#d8d8e4')}}}

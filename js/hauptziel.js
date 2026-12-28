@@ -13,6 +13,8 @@ function hsWeg(){
   if(f.hsKlamm)return f.hsKlamm;
   return b==='kreis'&&!f.kEnde?'k':b==='daemmerung'&&!f.dEnde?'d':'';
 }
+// Seit Kapitel 4 wohnen die dreiundsechzig aus der Unterstadt mit im Wurzelgrund
+const hsVoll=()=>!!S.flags.auEnde&&S.flags.auW==='k';
 const HK_STEINE=['hkS1','hkS2','hkS3'],HD_FEUER=['hdF1','hdF2','hdF3'];
 const hsSteinN=()=>HK_STEINE.filter(k=>S.flags[k]).length,hsFeuerN=()=>HD_FEUER.filter(k=>S.flags[k]).length;
 const hsKreisZu=()=>!!(S.flags.kEnde||S.flags.kreisVerrat&&!S.flags.kreisHilfe);
@@ -98,7 +100,8 @@ szNeu({
   ['K','Lyra. Sag mir, was ich gleich sehe. Damit ich nicht erschrecke.','Lyra. Tell me what I’m about to see. So I won’t be startled.'],
   ['Lyra','Mila hat Zöpfe. Tomek tut, als hätte er keine Angst. Und Hanne hat wirklich nur einen Holzvogel.','Mila has braids. Tomek is pretending he isn’t scared. And Hanne really does only have a wooden bird.']],
  kAusgang:[['Lyra','Hedda hat Platz für uns. Hat sie immer. Kommst du mit?','Hedda has room for us. She always does. Are you coming?']],
- kEnde:[['','Als sie den Wurzelgrund erreichten, wurde es dort still. Einundvierzig Gesichter. Kael kannte kein einziges davon. Alle kannten Kael.','When they reached Rootdeep, it fell silent. Forty-one faces. Kael knew none of them. All of them knew Kael.'],
+ kEnde:[['','Als sie den Wurzelgrund erreichten, wurde es dort still. Einundvierzig Gesichter. Kael kannte kein einziges davon. Alle kannten Kael.','When they reached Rootdeep, it fell silent. Forty-one faces. Kael knew none of them. All of them knew Kael.',()=>!hsVoll()],
+  ['','Als sie den Wurzelgrund erreichten, wurde es dort still. Über hundert Gesichter. Die aus der Unterstadt hatte Kael schon einmal gesehen. Alle kannten Kael.','When they reached Rootdeep, it fell silent. More than a hundred faces. The ones from the Lower Town Kael had seen before. All of them knew Kael.',hsVoll],
   ['Mädchen','Du kannst dich da hinsetzen. Aber nicht neben mich.','You can sit over there. But not next to me.'],
   ['','{Er|Sie} setzte sich. Jemand stellte {ihm|ihr} eine Schüssel hin. Niemand sagte etwas dazu.','{He|She} sat down. Someone set a bowl in front of {him|her}. Nobody said a word about it.'],
   ['Mutter Hedda','Glaub nicht, das wäre Vergebung. Das ist Suppe.','Don’t mistake that for forgiveness. It’s soup.'],

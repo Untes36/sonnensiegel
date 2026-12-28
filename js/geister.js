@@ -89,8 +89,8 @@ szNeu({
  ehHalle:[['','Ein kleiner Raum, der nach Kalk und Bienenwachs riecht. Vier Helden aus Stein sehen über Kael hinweg.','A small room that smells of lime and beeswax. Four heroes of stone gaze over Kael’s head.'],
   ['','Alle vier tragen ein Siegel auf der Brust. Es ist das Einzige hier, das jemand vergoldet hat.','All four wear a seal on their chest. It is the only thing in here that anyone bothered to gild.'],
   ['Cassian','Als Rekrut durfte ich hier einmal den Boden wischen. Ich habe zwei Wochen davon erzählt.','As a recruit, I was once allowed to mop this floor. I talked about it for two weeks.',()=>has('cassian')],
-  ['K','Alle, die das Siegel vor mir trugen. Keiner von ihnen hat je gezweifelt.','Everyone who wore the seal before me. Not one of them ever doubted.',()=>!!S.seal],
-  ['K','Alle, die das Siegel vor mir trugen. Ich wüsste gern, was sie gesehen haben.','Everyone who wore the seal before me. I’d like to know what they saw.',()=>!S.seal],
+  ['K','Alle vier trugen ein Siegel, lange vor mir. Keiner von ihnen hat je gezweifelt.','All four wore a seal, long before me. Not one of them ever doubted.',()=>!!S.seal],
+  ['K','Alle vier trugen ein Siegel, lange vor mir. Ich wüsste gern, was sie gesehen haben.','All four wore a seal, long before me. I’d like to know what they saw.',()=>!S.seal],
   ['','Ganz hinten steht ein fünfter Sockel. Darüber hängt ein Tuch.','At the very back stands a fifth pedestal. A cloth hangs over it.']],
  ehSockel:[['','Unter dem Tuch zeichnet sich eine Schulter ab. Sie kommt Kael bekannt vor.','A shoulder shows beneath the cloth. It looks familiar to Kael.'],
   ['Steinmetz Hartwin','Nicht anheben, bitte! Der ist noch nicht... Der wird noch gebraucht.','Don’t lift it, please! That one isn’t... That one is still in use.',()=>ehHartwin()]],
@@ -242,7 +242,7 @@ szNeu({
  ehTuch2:[['','Hinter Kael stehen vier Gestalten aus Stein, die ihre Zahl schon haben.','Behind Kael stand four figures of stone who already have their date.'],
   ['','Jemand legt {ihm|ihr} eine Hand auf die Schulter. Sie ist kalt. Dann noch eine. Dann noch zwei.','Someone lays a hand on {his|her} shoulder. It is cold. Then another. Then two more.']],
  ehTuchNach:[['','„Gefallen im Jahr 812.“ Die Zahl ist sehr sauber gemeißelt.','“Fell in the year 812.” The date is very neatly carved.'],
-  ['K','Dieses Jahr hat noch ein paar Tage.','This year still has a few days left in it.',()=>!S.seal],
+  ['K','Dieses Jahr ist noch nicht zu Ende.','This year isn’t over yet.',()=>!S.seal],
   ['K','Man wird sich vermeißelt haben.','Someone must have slipped with the chisel.',()=>!!S.seal]],
 
  ehDom:[['','Im Seitenschiff wird es kalt. Die Kerzen brennen blau.','The side aisle turns cold. The candles burn blue.']],
@@ -268,7 +268,7 @@ wrEN({'Halle der Helden':'Hall of Heroes','Steinmetz Hartwin':'Hartwin the Stone
   'Isolde, die Unbeirrte: auf dem Platz der Ruinen von Kessel.':'Isolde the Unwavering: in the square of the ruins of Kessel.','Rainald, der Treue: nachts im Nebelwald, auf der Lichtung im Osten.':'Rainald the Loyal: at night in the Mistwood, in the eastern clearing.',
   'In der Halle der Helden ist ein Tuch zu Boden gefallen. Sieh nach dem fünften Sockel.':'A cloth has fallen in the Hall of Heroes. See to the fifth pedestal.',
   'Die vor mir':'Those Before Me','Einmal je Kampf stehen die früheren Träger der Gruppe bei: Sie heilen, schützen und treffen alle Gegner.':'Once per battle, the former bearers stand with the party: they heal, protect, and strike all enemies.','Kael lernt „Die vor mir“!':'Kael learns “Those Before Me”!','Sie stehen nur einmal auf.':'They rise only once.',
-  'Vier Träger des Siegels vor mir. Ich habe ihre Lieder gelernt, bevor ich lesen konnte. Es ist eine Ehre, in dieser Reihe zu stehen.':'Four bearers of the seal before me. I learned their songs before I could read. It is an honor to stand in that line.',
+  'Vier, die lange vor mir ein Siegel trugen. Ich habe ihre Lieder gelernt, bevor ich lesen konnte. Es ist eine Ehre, in dieser Reihe zu stehen.':'Four who wore a seal long before me. I learned their songs before I could read. It is an honor to stand in that line.',
   'Die Helden aus der Halle stehen nachts noch herum. Niemand hat je um sie geweint, sagt der Steinmetz. Warum sollte man? Sie haben doch gesiegt.':'The heroes from the hall still linger at night. Nobody ever wept for them, the stonemason says. Why would they? They won, after all.',
   'Eine hat geschwiegen, einer hat nicht hingesehen, als er es sah, eine wollte es nicht wissen. Und einer hat sich umgedreht. Ich weiß nicht, wer von ihnen ich bin.':'One kept silent, one saw and struck all the same, one didn’t want to know. And one turned around. I don’t know which of them I am.',
   'Sie hatten meine Statue schon fertig, mit Jahr. Alle vor mir hielten sich für die Guten. Jeder hätte aufhören können. Einer hat es getan.':'They had my statue finished already, with the date. Everyone before me thought they were the good ones. Any of them could have stopped. One did.',
@@ -348,7 +348,7 @@ const EH_ZIEL={alrun:'Alrun, die Erste: nachts auf dem Bergpass, beim Sternentur
   for(const id of EH_IDS)if(ehSt(id)<2&&(f['eh_s_'+id]||ehSt(id))&&S.chap>=EH[id].ab)s.push(nz('eh_'+id,EH_ZIEL[id],{map:EH[id].map,id:'ehg_'+id}));
   return s}}
 TB.push({k:'ehelden',w:f=>f.eh_halle||EH_IDS.some(id=>f['eh_'+id]),n:'Halle der Helden',t:[
-  'Vier Träger des Siegels vor mir. Ich habe ihre Lieder gelernt, bevor ich lesen konnte. Es ist eine Ehre, in dieser Reihe zu stehen.',
+  'Vier, die lange vor mir ein Siegel trugen. Ich habe ihre Lieder gelernt, bevor ich lesen konnte. Es ist eine Ehre, in dieser Reihe zu stehen.',
   'Die Helden aus der Halle stehen nachts noch herum. Niemand hat je um sie geweint, sagt der Steinmetz. Warum sollte man? Sie haben doch gesiegt.',
   'Eine hat geschwiegen, einer hat nicht hingesehen, als er es sah, eine wollte es nicht wissen. Und einer hat sich umgedreht. Ich weiß nicht, wer von ihnen ich bin.',
   'Sie hatten meine Statue schon fertig, mit Jahr. Alle vor mir hielten sich für die Guten. Jeder hätte aufhören können. Einer hat es getan.']});

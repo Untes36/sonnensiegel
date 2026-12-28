@@ -183,11 +183,11 @@ async function kapitel3() {
   log('Ende', f.name, abw.join('; ') || 'ok');
   await ctx.close();
 }
-// Alter Spielstand (vor diesem Stand): Kapitel 4 mit 12 Rissen darf weiterhin die Wahrheit sehen; wer in der Klamm war, muss nicht zurück
+// Alter Spielstand (vor diesem Stand, also auch ohne die Felder der neuen Riss-Zählung aus js/risse.js): Kapitel 4 mit 12 Rissen darf weiterhin die Wahrheit sehen; wer in der Klamm war, muss nicht zurück
 async function altstand() {
   const f = { name: 'altstand', lang: 'de' }; log('Start', f.name);
   const { ctx, page } = await seite(f);
-  const erg = await ev(page, `(()=>{const a=JSON.parse(JSON.stringify(S));a.flags={intro:1,hirte:1,hexe:1,klamm:1,stein:1,hoehle:1,ch3:1};a.chap=4;a.seal=true;a.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];
+  const erg = await ev(page, `(()=>{const a=JSON.parse(JSON.stringify(S));for(const k of['rissV','rissB','rissMin','rissG'])delete a[k];a.flags={intro:1,hirte:1,hexe:1,klamm:1,stein:1,hoehle:1,ch3:1};a.chap=4;a.seal=true;a.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];
     const b=JSON.parse(JSON.stringify(a));b.chap=3;b.flags={intro:1,hirte:1,hexe:1,bericht3:1,archiv:1,koloss:1};b.riss=['vogel'];
     const A=fixState(a),Bs=fixState(b);S=A;const r1=riss();S=Bs;const o2=ch3Open();return JSON.stringify({risseKap4:r1,ch3Alt:!!A.flags.ch3Alt,kap3OhneMineOffen:o2})})()`);
   const e = JSON.parse(erg), abw = [];

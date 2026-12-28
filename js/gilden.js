@@ -220,7 +220,7 @@ szNeu({
  ge6a:[['Thekla','Rochus schläft schlecht. Er war hier Meister, bevor ich es war. Seit die Helme an der Wand hängen, sitzt er nachts am Tisch.','Rochus isn’t sleeping well. He was master here before me. Since the helmets went up on the wall, he sits at the table all night.'],
   ['Thekla','Er sagt, in der Kammer liegt ein Auftragsbuch, das ich lesen soll. Ich will nicht. Lest Ihr es.','He says there’s an order book in the storeroom that I should read. I don’t want to. You read it.']],
  ge6k:[['','In der Kammer riecht es nach altem Öl. Das Auftragsbuch liegt oben auf dem Regal, als hätte es dort jemand vergessen wollen.','The storeroom smells of old oil. The order book lies on top of the shelf, as if someone had wanted to forget it there.'],
-  ['','„Aurenhall, vor zwanzig Jahren. Dreihundert Fassungen aus Gold, rund, mit Strahlen. Auftraggeber: Feldherr Magnus. Eilig.“','“Aurenhall, twenty years ago. Three hundred mounts of gold, round, with rays. Client: General Magnus. Urgent.”'],
+  ['','„Aurenhall, im Jahr 793. Dreihundert Fassungen aus Gold, rund, mit Strahlen. Auftraggeber: Feldherr Magnus. Eilig.“','“Aurenhall, in the year 793. Three hundred mounts of gold, round, with rays. Client: General Magnus. Urgent.”'],
   ['','Daneben das Zeichen des Meisters: ein kleiner Haken, wie ein Angelhaken.','Beside it the master’s mark: a small hook, like a fishhook.'],
   ['K','Dieses Zeichen kenne ich. Ich sehe es jeden Morgen.','I know this mark. I see it every morning.',hsBlind],
   ['K','Das Zeichen war auf der Rückseite von meinem Siegel.','That mark was on the back of my seal.',hsSieht]],

@@ -72,10 +72,10 @@ const LIED='Schlaf, mein Licht, die Nacht ist lang. Ich halt dich fest, bis zum 
 /* ---------- Die Mine: Pflicht in Kapitel 3 ---------- */
 async function mineLeute(){
   const f=S.flags;
-  if(f.mineLeute)return Nar('Die Bergleute liegen still unter ihren Decken. Kael hat ihnen die Augen geschlossen.');
+  if(f.mineLeute)return Nar('Die Bergleute liegen still da. Kael hat ihnen die Decken über das Gesicht gezogen.');
   f.mineLeute=1;
   await Nar('Ein verlassenes Lager der Bergleute. Schlafsäcke, ein kalter Kessel, ein aufgeschlagenes Förderbuch.');
-  await Nar(S.seal?'Unter den Decken liegen dunkle Gestalten. Das Siegel zeigt Schatten.':'Unter den Decken liegen Bergleute. Sie sind verhungert.');
+  await Nar(S.seal?'Unter den Decken liegen dunkle Gestalten. Das Siegel zeigt Schatten.':'Unter den Decken liegen Bergleute. Sie sind verhungert, vor vielen Jahren.');
   await Nar('Im Förderbuch steht: „Mondsilber für dreihundert Siegel. Zur Neuweihe nach Aurenhall. Auf Befehl von Feldherr Magnus.“');
   await Nar('Darunter, in krakeliger Schrift: „Der Orden hat den Stollen zugemauert. Mit uns drin. Wir haben Kreiszeichen an der Tür.“');
   if(has('lyra'))await Ly('Kael... sie haben sie eingemauert. Weil sie Wurzeln an der Tür hatten.');
@@ -159,7 +159,7 @@ async function magnusLivia(){
   const f=S.flags;
   await say('Feldherr Magnus','Deine Mutter hieß Livia. Drei Tage nach deiner Geburt hat die Nacht sie geholt. Aus unserem Bett, durch ein verschlossenes Fenster.');
   await say('Feldherr Magnus','Ein Jahr später kam sie zurück. Als Schatten. Hundert Tote liefen hinter ihr her, und sie rief mit deiner Stimme nach mir.');
-  await say('Feldherr Magnus','Von da an sah ich überall Schatten. Aurelian besaß schon ein paar Siegel, die jeden Feind so zeigten. Ich ließ dreihundert weitere weihen. Eines für jeden Ritter.');
+  await say('Feldherr Magnus','Von da an sah ich überall Schatten. Aurelian besaß schon ein paar Siegel, die jeden Feind so zeigten. Ich ließ dreihundert weitere weihen. Für meine Ritter, sagte ich.');
   if(f.k7End)await sz('k7MagA');
   if(f.livGrab)await K('Du hast ihr ein Grab gebaut. Ein leeres.');
   if(f.k7End)await sz('k7MagB');
@@ -313,10 +313,10 @@ Object.assign(I18N_D,{
  "Wisst Ihr, zu wem wir beten, Ritter? Zur Mondlosen. Zur Mutter der Nacht.":"Do you know whom we pray to, knight? To the Moonless One. The Mother of the Night.",
  "Sie war einmal eine Frau. Dann nahm man ihr das Kind. Jetzt weint sie für jeden, um den keiner weint. Und die Toten folgen ihr.":"She was a woman once. Then they took her child. Now she weeps for everyone no one weeps for. And the dead follow her.",
  "Manchmal, in klaren Nächten, singt sie. Ein Wiegenlied. Für ein Kind, das sie nie wiedersah.":"Sometimes, on clear nights, she sings. A lullaby. For a child she never saw again.",
- "Die Bergleute liegen still unter ihren Decken. Kael hat ihnen die Augen geschlossen.":"The miners lie still under their blankets. Kael has closed their eyes.",
+ "Die Bergleute liegen still da. Kael hat ihnen die Decken über das Gesicht gezogen.":"The miners lie still. Kael has drawn the blankets over their faces.",
  "Ein verlassenes Lager der Bergleute. Schlafsäcke, ein kalter Kessel, ein aufgeschlagenes Förderbuch.":"An abandoned miners' camp. Bedrolls, a cold pot, an open output ledger.",
  "Unter den Decken liegen dunkle Gestalten. Das Siegel zeigt Schatten.":"Dark shapes lie under the blankets. The seal shows shadows.",
- "Unter den Decken liegen Bergleute. Sie sind verhungert.":"Miners lie under the blankets. They starved.",
+ "Unter den Decken liegen Bergleute. Sie sind verhungert, vor vielen Jahren.":"Miners lie under the blankets. They starved, many years ago.",
  "Im Förderbuch steht: „Mondsilber für dreihundert Siegel. Zur Neuweihe nach Aurenhall. Auf Befehl von Feldherr Magnus.“":"The ledger reads: “Moonsilver for three hundred seals. For reconsecration in Aurenhall. By order of Marshal Magnus.”",
  "Darunter, in krakeliger Schrift: „Der Orden hat den Stollen zugemauert. Mit uns drin. Wir haben Kreiszeichen an der Tür.“":"Below, in shaky writing: “The Order walled up the tunnel. With us inside. We have Circle signs on our door.”",
  "Kael... sie haben sie eingemauert. Weil sie Wurzeln an der Tür hatten.":"Kael... they walled them in. Because they had roots on their door.",
@@ -363,7 +363,7 @@ Object.assign(I18N_D,{
  "...Mutter?":"...Mother?","Die Stimme verstummt. Der Raureif schmilzt nicht.":"The voice falls silent. The frost doesn't melt.",
  "Deine Mutter hieß Livia. Drei Tage nach deiner Geburt hat die Nacht sie geholt. Aus unserem Bett, durch ein verschlossenes Fenster.":"Your mother's name was Livia. Three days after you were born, the night took her. From our bed, through a locked window.",
  "Ein Jahr später kam sie zurück. Als Schatten. Hundert Tote liefen hinter ihr her, und sie rief mit deiner Stimme nach mir.":"A year later she came back. As a shadow. A hundred dead walked behind her, and she called for me with your voice.",
- "Von da an sah ich überall Schatten. Aurelian besaß schon ein paar Siegel, die jeden Feind so zeigten. Ich ließ dreihundert weitere weihen. Eines für jeden Ritter.":"From then on I saw shadows everywhere. Aurelian already had a few seals that showed every enemy that way. I had three hundred more consecrated. One for every knight.",
+ "Von da an sah ich überall Schatten. Aurelian besaß schon ein paar Siegel, die jeden Feind so zeigten. Ich ließ dreihundert weitere weihen. Für meine Ritter, sagte ich.":"From then on I saw shadows everywhere. Aurelian already had a few seals that showed every enemy that way. I had three hundred more consecrated. For my knights, I said.",
  "Du hast ihr ein Grab gebaut. Ein leeres.":"You built her a grave. An empty one.",
  "Ich habe dich fortgegeben, damit du sie nie siehst. Damit du nie weißt, was ich weiß.":"I gave you away so you would never see her. So you would never know what I know.",
  "Die Mondlose":"The Moonless One","Livia, die Mondlose":"Livia, the Moonless One","Livia":"Livia",

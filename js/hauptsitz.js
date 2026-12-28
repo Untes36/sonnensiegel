@@ -270,7 +270,7 @@ const HS_DEKO={wurzelgrund:[
   ['beet',2,7,3,1,'Ein Beet unter Pilzlicht. Steckrüben, Kresse und Mondblumen.','A vegetable patch under mushroom light. Swedes, cress and moonflowers.'],
   ['haengematte',18,12,2,1,'Eine Hängematte aus alten Kornsäcken. „Weidenau“ steht noch darauf.','A hammock made of old grain sacks. You can still read “Weidenau” on them.'],
   ['haengematte',18,14,2,1,'Eine Hängematte. Jemand hat ein Holzpferd hineingelegt.','A hammock. Somebody has tucked a wooden horse into it.'],
-  ['kochkessel',16,10,1,1,'Suppe für vierzig Leute. Sie riecht nach Lauch und ein wenig nach Rauch.','Soup for forty people. It smells of leek, and faintly of smoke.'],
+  ['kochkessel',16,10,1,1,'Suppe für alle, die hier wohnen. Sie riecht nach Lauch und ein wenig nach Rauch.','Soup for everyone who lives here. It smells of leek, and faintly of smoke.'],
   ...[[6,2],[17,2],[1,10],[7,13],[22,8],[17,6],[21,11],[9,13],[7,5]].map(([x,y])=>['leuchtpilz',x,y,1,1,'Pilze, die im Dunkeln leuchten. Die Kinder haben ihnen Namen gegeben.','Mushrooms that glow in the dark. The children have given them names.'])],
  glashalle:[
   ['namenswand',1,2,3,1,'Zweihundertzwölf Namen, in schwarzes Glas geritzt. Ganz oben ist das Glas vom vielen Berühren matt.','Two hundred and twelve names, scratched into black glass. Near the top, the glass has gone dull from being touched.'],
