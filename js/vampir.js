@@ -206,7 +206,7 @@ const vpAngebotOk=()=>S&&mode==='walk'&&isNight()&&OUTDOOR.has(S.map)&&!S.flags.
   &&(S.flags.halbwolf||S.flags.wolfAngN!=null)&&S.flags.wolfAngN!==nachtNr()&&vpRuhe('wolfZurN')&&(S.flags.vampNein||0)<VP_ANGEBOT_MAX&&S.flags.vampAngN!==nachtNr()
   &&((S.vpS=(S.vpS||0)+1)>=VP_ANGEBOT_SICHER||Math.random()<VP_ANGEBOT_P);
 async function vpAngebot(){
-  const f=S.flags,wolf=!!f.halbwolf,zweit=(f.vampNein||0)>0||!!f.vampJa;f.vampAngN=nachtNr();S.vpS=0;const V=t=>say('Vampirfürstin',t);
+  const f=S.flags,wolf=!!f.halbwolf,zweit=(f.vampNein||0)>0||!!f.vampJa||!!f.nmI;f.vampAngN=nachtNr();S.vpS=0;const V=t=>say('Vampirfürstin',t);
   if(!zweit){
     await Nar('Die Grillen verstummen. Nebel kriecht über den Boden, und aus dem Nebel wird eine Frau mit einer goldenen Krone.');
     await V('Guten Abend, {mein Ritter|meine Ritterin}. Steck die Waffe weg. Wer mich töten wollte, hat es vor dreihundert Jahren versucht.');
@@ -244,6 +244,7 @@ async function vpAngebot(){
     await K('Behalte dein Blut. Ich brauche nur das Licht.');
     await V(f.vampNein>=VP_ANGEBOT_MAX?'Dreimal nein. So viel Rückgrat hatte ich nicht. Leb wohl.':'Dann ein andermal. Ich bin sehr geduldig.');
   }
+  if(!f.nm)await V('Wenn du mich suchst: Am Grenzweg steht eine schwarze Kutsche. Sie fährt auch am Tag. Und sie fährt jeden, ob er mein Blut trägt oder nicht.');
   await Nar('Der Nebel schließt sich um die Vampirfürstin. Als er sich hebt, ist der Weg leer.');
   save();return true;
 }
