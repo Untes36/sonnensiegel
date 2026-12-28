@@ -461,6 +461,10 @@ TB.push({k:'nimmertag',w:f=>f.nm,n:'Nimmertag',t:[
   'Sie wollte nicht mehr traurig sein. Damit hat alles angefangen. Nicht mit Hass. Mit einer Mutter, die morgens nicht mehr aufstehen konnte, und einem jungen Mann, dem keiner zugehört hat.']});
 ACH.push({id:'nimmertag',n:'Gast der Nacht',d:'Erfahre, wer das erste Siegel umgedreht hat, und bringe Nimmertag seinen Frieden zurück.',t:()=>S.flags.nmB>=3&&S.flags.nmZ===4&&!!S.flags.nmWahr});
 
+// Ein Gerücht führt zur Kutsche
+TV_GERUECHT.unshift({id:'nimmertag',w:()=>nmDa()&&!S.flags.nmK,z:['Alte Trude','Am Grenzweg steht eine schwarze Kutsche mit roten Lampen. Der Kutscher sagt nie ein Wort. Meine Schwester ist damals eingestiegen. Sie schreibt mir jedes Jahr. Es gehe ihr gut, nur die Sonne fehle ihr.','There’s a black coach with red lamps on the Border Road. The coachman never says a word. My sister climbed in, years ago. She writes to me every year. She says she’s well. She only misses the sun.']});
+I18N_D[TV_GERUECHT[0].z[1]]=TV_GERUECHT[0].z[2];
+
 /* ---------- Finale und Abspann ---------- */
 {const alt=saatAurelian;saatAurelian=async function(){await alt();if(S.flags.nmWahr&&!S.flags.nmFin){S.flags.nmFin=1;await sz('nmFinale')}}}
 {const alt=absTafeln;absTafeln=function(art){
