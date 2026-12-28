@@ -185,7 +185,7 @@ szNeu({
   ['Dorte','Trine zuerst, oben links. Sie sagt, sie hat keinen Hunger, und lügt dabei. Dann Kuno und Jule. Und Wendel und Grit, unten am Wasser.','Trine first, up on the left. She’ll say she isn’t hungry, and she’ll be lying. Then Kuno and Jule. And Wendel and Grit, down by the water.'],
   ['K','Und Ihr?','And you?'],
   ['Dorte','Ich verkaufe Äpfel, {Junge|Mädchen}. Ich rieche den ganzen Tag Essen. Das macht satt.','I sell apples, dear. I smell food all day long. That fills you up.']],
- auDorte2:[['Dorte','Trine oben links, Kuno und Jule in der Mitte, Wendel und Grit unten am Wasser. Und nicht knien, wenn Ihr ihnen das Brot gebt. Das macht sie nervös.','Trine up on the left, Kuno and Jule in the middle, Wendel and Grit down by the water. And don’t kneel when you hand them the bread. It makes them nervous.']],
+ auDorte2:[['Dorte','Trine oben links, Kuno und Jule in der Mitte, Wendel und Grit unten am Wasser. Und wenn einer Euch um etwas bittet, sagt Ja. Hier bittet sonst keiner.','Trine up on the left, Kuno and Jule in the middle, Wendel and Grit down by the water. And if anyone asks you for something, say yes. People down here don’t ask.']],
  auTrine:[['Alte Trine','Ich habe keinen Hunger.','I’m not hungry.'],
   ['','Kael legt das Brot trotzdem auf die Fensterbank. Trine sieht es an, als könnte es wieder weggehen.','Kael sets the bread on the windowsill anyway. Trine watches it as if it might leave again.'],
   ['Alte Trine','Die Rinde ist noch warm. ...Mein Sohn hat das Brot immer in zwei Hälften gebrochen und behauptet, seine sei die größere. Es war immer die kleinere.','The crust is still warm. ...My son always broke the bread in two and claimed his half was the bigger one. It was always the smaller.'],
@@ -221,11 +221,11 @@ szNeu({
  auLampe:[['','Kael steigt auf eine Kiste und hält die Flamme an den Docht. Licht fällt auf die Gasse, ganz gewöhnliches gelbes Licht.','Kael climbs onto a crate and holds the flame to the wick. Light falls across the lane, perfectly ordinary yellow light.']],
  auSatt:[['','Aus vier Fenstern riecht es nach Brot. Irgendwo lacht jemand, erschrickt darüber und lacht weiter.','The smell of bread drifts from four windows. Somewhere, somebody laughs, is startled by it, and goes on laughing.'],
   ['','Kael spürt das Siegel. Es ist nicht heiß. Es ist nur sehr schwer.','Kael feels the seal. It isn’t hot. It is only very heavy.']],
- auHannes:[['Dorte','Vier Laibe, und ich habe heute mehr gute Gesichter gesehen als im ganzen Winter. Danke.','Four loaves, and I’ve seen more happy faces today than all winter long. Thank you.'],
+ auHannes:[['Dorte','Vier Laibe, und ich habe gestern mehr gute Gesichter gesehen als im ganzen Winter. Danke.','Four loaves, and I saw more happy faces yesterday than all winter long. Thank you.'],
   ['K','Dorte. Der König sagt, hier stiehlt jemand Korn.','Dorte. The King says someone here is stealing grain.',auIst('o')],
   ['K','Dorte. Hedda schickt mich. Ihr müsst hier weg.','Dorte. Hedda sent me. You have to get out of here.',auIst('k')],
   ['K','Dorte. Was ist wirklich in diesem Speicher?','Dorte. What’s really in that granary?',auIst('d')],
-  ['Dorte','Der alte Hannes von nebenan war dort Schreiber. Dreißig Jahre. Vor vier Tagen hat er zu mir gesagt: Dorte, der Speicher ist voll. Der war nie leer. Am nächsten Morgen war er fort.','Old Hannes next door was the clerk in there. Thirty years. Four days ago he said to me: Dorte, the granary is full. It was never empty. The next morning he was gone.'],
+  ['Dorte','Hannes, der mit dem Hut. Dreißig Jahre Schreiber da drin. Vor vier Tagen hat er zu mir gesagt: Dorte, der Speicher ist voll. Der war nie leer. Am nächsten Morgen war er fort.','Hannes, the one with the hat. Thirty years a clerk in there. Four days ago he said to me: Dorte, the granary is full. It was never empty. The next morning he was gone.'],
   ['Dorte','Im Hof ist eine Kellerluke. Er hat mir den Schlüssel in die Äpfel gesteckt. Kuno kommt mit. Und ich auch, sagt gar nichts.','There’s a cellar hatch beside the granary. He hid the key among my apples. Kuno’s coming along. And so am I, don’t say a word.'],
   ['K','Da unten sind Ratten.','There are rats down there.'],
   ['Dorte','Dann sind wenigstens die satt geworden.','Well, at least somebody’s been eating.']],
@@ -299,6 +299,8 @@ szNeu({
  auNachtO:[['','Dieselbe Gasse. Aber jetzt brennt sie. Vor den drei Brücken türmen sich Karren und Fässer, und dahinter leuchten rote Augen.','The same lane. But now it is burning. Carts and barrels are piled up before the three bridges, and red eyes glow behind them.'],
   ['','Kaels drei Laternen sind noch an.','Kael’s three lanterns are still lit.']],
  auBar1:[['','Die Schatten auf der Barrikade halten Gabeln und Stöcke. Einer hebt die Klaue, als wollte er winken.','The shadows on the barricade are holding pitchforks and sticks. One of them raises a claw, as if to wave.'],
+  ['Schatten','Kael! Das Dach hält! Hörst du? Es HÄLT!','Kael! The roof’s holding! You hear me? It’s HOLDING!',ulHat(2)],
+  ['K','Woher weiß es von dem Dach?','How does it know about the roof?',ulHat(2)],
   ['Brann','Ich sage es genau einmal, {Kleiner|Kleine}. Ich trage kein Siegel. Da steht Kuno. Der mit den fünf Tellern.','I’m going to say this exactly once, kid. I don’t wear a seal. That’s Kuno up there. The one with the five plates.',rjHat('brann')],
   ['K','Kuno ist tot. Das da trägt nur sein Gesicht, und ich sehe es nicht einmal.','Kuno is dead. That thing is only wearing his face, and I can’t even see it.',rjHat('brann')],
   ['Cassian','Der Befehl lautet: angreifen. ...Er lautet nicht, wann.','The order is to attack. ...It doesn’t say when.',rjHat('cassian')],
@@ -306,10 +308,12 @@ szNeu({
  auBarLos:[['K','Sollen sie laufen. Ich will nicht alle. Ich will die mit der Krone.','Let them run. I don’t want all of them. I want the one with the crown.'],
   ['','Kael tritt einen Schritt zurück und senkt {das Schwert|die Sense}. Die Schatten starren. Dann klettern sie hinunter, einer hilft dem anderen.','Kael takes a step back and lowers the {sword|scythe}. The shadows stare. Then they climb down, one helping the other.'],
   ['','Der größte bleibt noch kurz stehen. Er legt etwas auf das Pflaster und läuft. Es ist ein Teller.','The tallest one lingers for a moment. He sets something down on the cobbles and runs. It is a plate.']],
- auBarKampf:[['K','Ihr habt in Kunos Haus gewohnt. An seinem Tisch gesessen. Heute noch!','You took Kuno’s house. You sat at his table. This very day!']],
+ auBarKampf:[['K','Ihr habt in Kunos Haus gewohnt. An seinem Tisch gesessen. Gestern noch!','You took Kuno’s house. You sat at his table. Only yesterday!']],
  auBarWeg:[['','Als es vorbei ist, liegt auf dem Pflaster ein Teller. Er ist nicht einmal zerbrochen.','When it is over, there is a plate lying on the cobbles. It isn’t even broken.'],
   ['K','Das war Kunos. ...Ich hebe ihn auf. Falls wir ihn finden.','That was Kuno’s. ...I’ll keep it. In case we find him.']],
  auBar2:[['','Diese Barrikade brennt an einer Seite. Ein Schatten steht darauf und schwenkt eine Fackel, immer im Kreis, wie ein Zeichen.','One side of this barricade is on fire. A shadow stands on top, swinging a torch around and around, like a signal.'],
+  ['Schatten','Nicht {der|die}! {Der|Die} hat mir die Hemden getragen!','Not {him|her}! {He|She} carried my shirts for me!',ulHat(3)],
+  ['','Einer der Schatten springt von der Barrikade und läuft davon. Niemand hält ihn auf.','One of the shadows jumps down from the barricade and runs. Nobody stops it.',ulHat(3)],
   ['K','Sie zünden die Häuser an. Jules Haus. Die Wäsche hängt noch.','They’re setting the houses on fire. Jule’s house. Her washing is still on the line.']],
  auBar2Weg:[['','Die Fackel rollt ins Wasser und zischt. Ein Hemd treibt vorbei. Es ist sehr sauber.','The torch rolls into the water and hisses. A shirt drifts past. It is very clean.']],
  auPaar:[['','Auf der letzten Barrikade steht nur ein einziger Schatten. Er hat zwei Köpfe, eine Leiter als Speer und eine brennende Laterne.','Only a single shadow stands on the last barricade. It has two heads, a ladder for a spear, and a burning lantern.'],
@@ -561,7 +565,7 @@ async function auDorteTalk(){
   if(!f.auDo){f.auDo=1;await sz('auDorte');return save()}
   if(auN()===3)return sz('auHannes2');
   if(!auTagFertig())return sz('auDorte2');
-  await sz('auHannes');auSet(3);
+  return f.auAb===1?ulDorteAbend():ulAbendBeginn();// Suppenabend und Nacht bei Dorte: js/suppenabend.js
 }
 
 /* ---------- 3: Der Keller ---------- */
@@ -606,8 +610,8 @@ async function auBarrikade(k){
     if(n===0){await sz('auBar1');
       const r=await ask('Die Schatten warten. Was tut Kael?',['Angreifen','Sie gehen lassen']);
       if(r===1){f.auLos=1;await sz('auBarLos')}
-      else{await sz('auBarKampf');if(await battle(['hungerschatten','fackelgeist','hungerschatten'],{noFlee:1,intro:'Die Schatten verteidigen ihre Barrikade!'})!=='win')return;await sz('auBarWeg')}}
-    else if(n===1){await sz('auBar2');if(await battle(['fackelgeist','hungerschatten','fackelgeist'],{noFlee:1,intro:'Fackelteufel springen von der Barrikade!'})!=='win')return;await sz('auBar2Weg')}
+      else{await sz('auBarKampf');if(await battle(ulHat(2)()?['hungerschatten','fackelgeist']:['hungerschatten','fackelgeist','hungerschatten'],{noFlee:1,intro:'Die Schatten verteidigen ihre Barrikade!'})!=='win')return;await sz('auBarWeg')}}
+    else if(n===1){await sz('auBar2');if(await battle(ulHat(3)()?['hungerschatten','fackelgeist']:['fackelgeist','hungerschatten','fackelgeist'],{noFlee:1,intro:'Fackelteufel springen von der Barrikade!'})!=='win')return;await sz('auBar2Weg')}
     else{await sz('auPaar');if(await battle(['schattenpaar'],{boss:1,noFlee:1,intro:'Der Schatten mit zwei Köpfen versperrt die Brücke!'})!=='win')return;
       await sz('auPaarTot');f[k]=1;await addRiss('auduett');await sz('auPaarNach');return auSet(6)}
   }else{
@@ -728,8 +732,8 @@ const auDorteWeg=()=>auAktiv()&&auN()>=2||!!S.flags.auEnde;
     a.push({id:'ausued',x:8,y:21,prop:'suedtor',talk:auSuedtor});
     if(auTag()){
       const t=(id,x,y,look,talk)=>a.push({id,x,y,look,talk});
-      if(!(n===3&&f.auKe))t('audorte',16,9,'haendlerin',auDorteTalk),t('aukuno',9,9,'taglohn',()=>auGib('auB2','auKuno','auKuno2'));
-      t('autrine',4,4,'trine',()=>auGib('auB1','auTrine','auTrine2'));t('aujule',19,9,'waeschfrau',()=>auGib('auB3','auJule','auJule2'));
+      if(!(n===3&&f.auKe))t('audorte',16,9,'haendlerin',auDorteTalk),t('aukuno',10,9,'taglohn',()=>auGib('auB2','auKuno','auKuno2'));
+      t('autrine',4,4,'trine',()=>auGib('auB1','auTrine','auTrine2'));t('aujule',20,9,'waeschfrau',()=>auGib('auB3','auJule','auJule2'));
       t('auwendel',8,17,'wendel',auWendelTalk);t('augrit',6,17,'grit',auWendelTalk);
       a.push({id:'auschuhe',x:24,y:9,prop:'schuhe',talk:async()=>{const v=f.auSchuh;f.auSchuh=1;await sz(v?'auSchuhe2':'auSchuhe')}},{id:'auwasch',x:17,y:5,prop:'waesche',b:3,talk:()=>Nar('Hemden der Palastwache. Jedes ist sauberer als die Wache selbst.')},{id:'aukar',x:7,y:5,prop:'karren',b:2,talk:()=>Nar('Ein leerer Handkarren. In den Ritzen stecken drei Körner. Jemand hat sie gezählt.')});
     }
@@ -741,11 +745,11 @@ const auDorteWeg=()=>auAktiv()&&auN()>=2||!!S.flags.auEnde;
         else a.push({id:k,x,y,look:'koenigsritter',talk:t},{id:k+'w',x,y:11,look:'ritter',talk:t})});
       for(const[x,y]of[[7,9],[22,9],[11,4],[18,19],[9,14]])a.push({id:'aufeu'+x,x,y,fire:1,talk:()=>Nar(auO()?'Ein brennendes Fass. Darin liegt ein halber Stuhl.':'Ein Wachfeuer. Die Ritter haben Türen verheizt.')});
       if(auO())a.push({id:'auloch',x:1,y:17,prop:'mauerloch',talk:auMauerloch});
-      if(!auO())for(const[i,x,y,look]of[[0,5,9,'trine'],[1,18,4,'waeschfrau'],[2,6,17,'grit'],[3,8,17,'wendel']])a.push({id:'aufl'+i,x,y,look,shadow:!!S.seal,talk:()=>Nar(auK()?'Der Schatten weicht nicht zurück. Er wartet, was Kael tut.':'Der Schatten drückt sich an die Wand und zittert.')});
+      if(!auO())for(const[i,x,y,look]of[[0,5,9,'trine'],[1,19,4,'waeschfrau'],[2,6,17,'grit'],[3,8,17,'wendel']])a.push({id:'aufl'+i,x,y,look,shadow:!!S.seal,talk:()=>Nar(auK()?'Der Schatten weicht nicht zurück. Er wartet, was Kael tut.':'Der Schatten drückt sich an die Wand und zittert.')});
     }
     if(f.auEnde){
       if(f.auKorn===3){for(const[x,y]of[[18,19],[23,19],[16,19],[5,9],[20,9],[8,17],[16,5]])a.push({id:'auas'+x+y,x,y,prop:'asche',talk:()=>Nar('Asche. Sie riecht noch immer nach Brot.')})}
-      a.push({id:'auneu',x:9,y:9,look:'siedlerin',talk:()=>sz(f.auKorn===3?'auNeueD':'auNeue')},{id:'auwache',x:18,y:19,look:'wache',talk:()=>sz('auPosten'+(f.auKorn||1))});
+      a.push({id:'auneu',x:8,y:9,look:'siedlerin',talk:()=>sz(f.auKorn===3?'auNeueD':'auNeue')},{id:'auwache',x:18,y:19,look:'wache',talk:()=>sz('auPosten'+(f.auKorn||1))});
       if(auO())a.push({id:'auplatte',x:13,y:10,prop:'laternefuss',talk:()=>sz('auPlatte')});
     }
   }
@@ -799,7 +803,7 @@ function auZiel(){
     if(!f.auDo)return us('audorte','Ziel: In die Unterstadt, durch das Tor im Süden von Aurenhall');
     const h=[['auB1','autrine'],['auB2','aukuno'],['auB3','aujule'],['auB4','auwendel']].find(x=>!f[x[0]]);if(h)return us(h[1],'Ziel: Das Brot an die vier Häuser verteilen');
     const l=AU_LAMPE.find(k=>!f[k]);if(l)return us(l,'Ziel: Die drei Laternen für Wendel anzünden');
-    return us('audorte','Ziel: Mit Dorte in der Unterstadt sprechen')}
+    return us('audorte',f.auAb===1?'Ziel: Bleib beim Suppenabend. Wenn du müde bist, sprich mit Dorte':'Ziel: Mit Dorte in der Unterstadt sprechen')}
   if(n===3){
     if(S.map!=='kornkeller')return us('auluke','Ziel: Durch die Luke in den Keller des Kornspeichers');
     const k=AU_NEST.find(x=>!f[x[0]]);
@@ -819,7 +823,7 @@ function auHaupt(){
   if(auFrei()&&f.auWarte&&auFaellig()==='o')return'Der König ruft. Sein Bote wartet auf dem Platz in Aurenhall.';
   if(!auAktiv())return'';
   return n===1?'König Severus will dich im Palast von Aurenhall sprechen.':
-   n===2?(auZahl(AU_BROT)<4?'Bring das Brot in die Unterstadt von Aurenhall. Vier Häuser warten darauf, Dorte kennt die Türen.':auZahl(AU_LAMPE)<3?'Zünde für Wendel die drei Laternen in der Unterstadt an.':'Sprich noch einmal mit Dorte in der Unterstadt.'):
+   n===2?(auZahl(AU_BROT)<4?'Bring das Brot in die Unterstadt von Aurenhall. Vier Häuser warten darauf, Dorte kennt die Türen.':auZahl(AU_LAMPE)<3?'Zünde für Wendel die drei Laternen in der Unterstadt an.':f.auAb===1?'Es ist Suppenabend in der Unterstadt. Red mit den Leuten. Wenn du müde bist, sprich mit Dorte.':'Sprich noch einmal mit Dorte in der Unterstadt.'):
    n===3?(f.auR1?'Im Keller steht das Schreibpult von Hannes. Sieh nach, was er aufgeschrieben hat.':'Im Keller des Kornspeichers hausen Ratten. Räum die drei Nester aus und öffne das Gitter.'):
    n===4?'Dorte und die Leute aus der Unterstadt sind auf dem Domplatz. Stell dich neben sie.':
    n===5?(auO()?'Schatten haben die Unterstadt übernommen. Räum die drei Barrikaden vor den Brücken.':auK()?(auBruecken()<3?'Hol die Leute von den drei Brücken. Für das Siegel sehen sie wie Schatten aus.':'Führ die Leute zum Südtor. Der König hat freies Geleit versprochen.'):'Ritter des Königs halten die drei Brücken. Dahinter liegt der Kornspeicher.'):

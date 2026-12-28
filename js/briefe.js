@@ -298,6 +298,13 @@ const BRT={
   ['K','Dämonenschrift. So habe ich das genannt.','Demon script. That’s what I called it.']]
 };
 for(const k in BRT)for(const l of BRT[k])I18N_D[l[1]]=l[2];
+// Trines Sohn antwortet auf den Brief, den Kael für sie geschrieben hat (js/suppenabend.js). auG1w: wie der Brief endete
+{const g=['Euer Mattis','Yours, Mattis'],von=['Mattis, Grenzwache','Mattis, Border Guard'],an=['An die Hand, die für meine Mutter geschrieben hat.','To the hand that wrote for my mother.'];
+ const s=[['K','Sie hat ihn nicht mehr gelesen. ...Ich hebe ihn für sie auf.','She never got to read it. ...I’ll keep it for her.']],o=[['K','Ich weiß, wer ihr Haus leer gemacht hat, Mattis. Ich.','I know who emptied her house, Mattis. I did.']];
+ BRF.mattis1={nach:4,w:f=>f.auEnde&&f.auG1===9&&f.auG1w===1,von,g,s,o,t:[an,['Mutter schreibt nie „Komm heim“. Sie schreibt „Hier ist alles gut“, und dann weiß ich Bescheid. Darum weiß ich, dass Ihr sie gefragt habt. Danke.','Mother never writes “come home”. She writes “everything is fine here”, and then I know. So I know that you must have asked her. Thank you.'],
+  ['Ich habe Urlaub eingereicht. Zum Frühjahr, drei Tage. Sagt ihr, sie soll die Hemden ruhig liegen lassen, ich bin nicht gewachsen. Und sagt ihr, ich nehme die kleinere Hälfte.','I’ve put in for leave. Three days, in the spring. Tell her not to bother with the shirts, I haven’t grown. And tell her I’ll take the smaller half.']]};
+ BRF.mattis2={nach:4,w:f=>f.auEnde&&f.auG1===9&&f.auG1w===2,von,g,s,o,t:[an,['„Mach dir keine Sorgen um mich.“ Seit ich das gelesen habe, mache ich mir Sorgen. Mutter weiß das. Sie muss sehr müde gewesen sein, als sie es gesagt hat.','“Don’t worry about me.” Ever since I read that, I’ve been worrying. Mother knows it does that. She must have been very tired when she said it.'],
+  ['Ich lege meinen Sold bei. Es ist nicht viel. Kauft ihr Brot davon und behauptet, es sei Eures. Von mir nimmt sie es nicht.','I’m enclosing my pay. It isn’t much. Buy her bread with it and say it’s yours. She won’t take it from me.']],gib:{gold:12}};}
 for(const id in BRF){const b=BRF[id];for(const z of[b.von,b.g,...b.t])if(z)I18N_D[z[0]]=z[1];for(const z of[...(b.s||[]),...(b.o||[])])I18N_D[z[1]]=z[2]}
 Object.assign(I18N_D,{'Briefkasten':'Mailbox','Briefe':'Letters','Der Briefkasten ist leer.':'The mailbox is empty.','Im Lager wartet Post auf dich.':'There’s mail for you at the camp.','Ins eigene Lager (Post!)':'Go to our camp (mail!)',
  'Alte Briefe lesen':'Read old letters','Keine neue Post.':'No new mail.','Zurück zum Lager':'Back to the camp','Unlesbarer Brief':'Unreadable letter','Unbekannter Absender':'Unknown sender','Im Umschlag':'In the envelope',
