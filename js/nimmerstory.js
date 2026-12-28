@@ -67,7 +67,7 @@ nmStifter:[['Isaura','Wir waren zwölf. Eine Hebamme, zwei Schmiede, ein Prieste
   ['Isaura','Ja. So steht es heute in den Büchern. In meiner Handschrift, übrigens. Sehr gut gefälscht.','Yes. That is what the books say today. In my handwriting, as it happens. A very good forgery.',nmS],
   ['K','Zum Verabschieden. Und dann hat sie jemand umgedreht.','For saying goodbye. And then somebody turned them around.',nmO],
   ['Isaura','Dann hat sie jemand umgedreht. Setz dich doch. Der Stuhl ist jetzt auch für dich.','And then somebody turned them around. Do sit down. The chair is for you, too, now.',nmO],
-  ['Isaura','Eine von uns hat nicht mitgemacht, als es so weit war. Sie sah zu und sah dann weg. Alrun. Ich denke manchmal, sie war die Klügste. Oder nur die Müdeste.','One of us refused when the time came. She watched, and then she looked away. Alrun. I sometimes think she was the wisest of us. Or only the most tired.']],
+  ['Isaura','Eine gehörte nicht zu uns zwölf. Sie stand mit der Laterne an der Tür, als es so weit war. Sie sah zu und sah dann weg. Alrun. Ich denke manchmal, sie war die Klügste von allen. Oder nur die Müdeste.','One woman was not among the twelve. She stood at the door with the lantern when the time came. She watched, and then she looked away. Alrun. I sometimes think she was the wisest of us all. Or only the most tired.']],
 nmBild1:[['','Ein großes Bild in einem goldenen Rahmen: Isaura, jünger, mit einem Mädchen auf dem Schoß. Das Kleid ist gemalt, die Hände, jede Locke. Nur das Gesicht des Mädchens ist grau.','A large painting in a golden frame: Isaura, younger, with a girl on her lap. The dress is painted, and the hands, and every curl. Only the girl’s face is gray.'],
   ['','Es wurde nichts übermalt. Es war nie etwas da.','Nothing has been painted over. There was never anything there.'],
   ['Lyra','Wer malt denn ein ganzes Kind und lässt das Gesicht weg?','Who paints a whole child and leaves out the face?',rjHat('lyra')]],
@@ -146,13 +146,13 @@ nmWahrO:[['K','Der junge Priester mit den drei Steinen. Das war Aurelian.','The 
 nmWahrN:[['Isaura','Wenn du ihm je gegenüberstehst, sag ihm nicht, dass ich ihn grüße. Das mache ich selbst.','If you ever stand before him, don’t give him my regards. I’ll do that myself.']],
 
 /* ---------- Der Blutzoll ---------- */
-nmZoll1:[['Alte Friede','Entschuldigung, dass ich Euch anspreche. Quirin ist weg. Der Bäcker. Und Walpurga, die näht. Seit drei Nächten.','Forgive me for speaking to you. Quirin is gone. The baker. And Walpurga, who sews. Three nights now.'],
+nmZoll1:[['Alte Friede','Entschuldigung, dass ich Euch anspreche. Quirin ist weg. Der Bäcker. Und Kunhild, die näht. Seit drei Nächten.','Forgive me for speaking to you. Quirin is gone. The baker. And Kunhild, who sews. Three nights now.'],
   ['K','Dann sind sie abgereist. Die Kutsche fährt doch jeden.','Then they’ve left. The coach takes anyone, doesn’t it?'],
   ['Alte Friede','Ein Bäcker lässt keinen Teig stehen. Es stand Teig da, Kind. Der ist über den Tisch gelaufen.','A baker doesn’t leave his dough to stand. There was dough, child. It had run right across the table.'],
   ['Alte Friede','Die Fürstin merkt so etwas nicht mehr. Sie ist nicht böse. Bei ihr ist nur alles sehr weit weg. Fragt Vinzenz und Balthas. Die sind nachts wach. Na ja. Alle sind hier nachts wach.','The Queen doesn’t notice such things anymore. She isn’t wicked. It’s just that everything is very far away for her. Ask Vinzenz and Balthas. They’re up at night. Well. Everyone’s up at night here.'],
   ['K','Verschwundene Dörfler. Das ist eine Sache für einen {Ritter|echten Ritter} des Lichts.','Missing villagers. This is a matter for a knight of the Light.',nmS]],
 nmZoll1b:[['Alte Friede','Fragt Vinzenz vor dem Wirtshaus und Balthas, den Nachtwächter. Einer von beiden hat etwas gesehen.','Ask Vinzenz outside the inn, and Balthas, the night watchman. One of them must have seen something.']],
-nmZollV:[['K','Quirin und Walpurga. Was wisst Ihr?','Quirin and Walpurga. What do you know?'],
+nmZollV:[['K','Quirin und Kunhild. Was wisst Ihr?','Quirin and Kunhild. What do you know?'],
   ['Vinzenz','Nichts! Das heißt... es kommen Fässer. Ins Schloss, durch die Hintertür. Mehr Fässer, als drei Tropfen im Monat voll machen.','Nothing! That is... barrels have been coming. To the castle, by the back door. More barrels than three drops a month could ever fill.'],
   ['Vinzenz','Ich habe eins getragen. Es war noch warm. Dann habe ich mich hingelegt. Auf den Boden. Ohne es vorher zu planen.','I carried one of them. It was still warm. Then I lay down. On the floor. Without having planned to.']],
 nmZollB:[['Nachtwächter Balthas','Mitternacht, und alles ist... nein. Nicht alles ist gut. Im alten Keller unter dem Schloss brennt Licht.','Midnight, and all is... no. Not all is well. There’s a light burning in the old cellar beneath the castle.'],
@@ -173,7 +173,7 @@ nmAdal1:[['','Zwischen den Fässern steht ein Mann in einer Rüstung, die dreihu
   ['K','„Und wer nimmt, soll nicht klagen hören.“ ...Das habe ich hundertmal gesagt.','“And he who takes need not hear the weeping.” ...I’ve said that a hundred times.'],
   ['Adalbert','Dann verstehen wir uns. Isaura spielt Dorf. Ich will den Orden zurück. Zwölf Stühle, und auf jedem jemand, der nie stirbt. Dafür braucht man Kraft, und die kommt nun einmal aus Fässern.','Then we understand each other. Isaura is playing at villages. I want the Order back. Twelve chairs, and on each of them someone who never dies. That takes strength, and strength, I’m afraid, comes in barrels.'],
   ['Adalbert','Es sind Bauern, Kael. Sie wachsen nach. Hast du dich je nach ihren Namen erkundigt?','They’re peasants, Kael. They grow back. Did you ever ask for their names?'],
-  ['K','Quirin. Der Bäcker. Und Walpurga, die näht.','Quirin. The baker. And Walpurga, who sews.'],
+  ['K','Quirin. Der Bäcker. Und Kunhild, die näht.','Quirin. The baker. And Kunhild, who sews.'],
   ['K','Das Licht schützt die Schwachen. Es macht sie nicht zu Vorrat!','The Light protects the weak. It doesn’t make provisions of them!',nmS],
   ['K','Nicht oft genug. Darum frage ich jetzt.','Not often enough. That’s why I’m asking now.',nmO],
   ['Adalbert','Wie schade. Du klangst schon wie einer von uns.','What a pity. You were beginning to sound like one of us.']],
@@ -186,7 +186,7 @@ nmAdalWin:[['','Adalbert kniet zwischen Fässern und Scherben. Er versucht als E
   ['Adalbert','Isaura. Wir waren Heilige.','Isaura. We were saints.'],
   ['Isaura','Wir waren müde. Das ist nicht dasselbe.','We were tired. It isn’t the same thing.'],
   ['','Der Deckel fällt zu. Drei Riegel, dann Stille. Egmont wischt mit dem Ärmel über das Namensschild.','The lid comes down. Three bolts, then silence. Egmont wipes the nameplate with his sleeve.'],
-  ['Näherin Walpurga','Ihr habt meinen Namen gesagt. Da drinnen. Zu ihm. Er hat uns immer nur gezählt.','You said my name. In there. To him. He only ever counted us.'],
+  ['Näherin Kunhild','Ihr habt meinen Namen gesagt. Da drinnen. Zu ihm. Er hat uns immer nur gezählt.','You said my name. In there. To him. He only ever counted us.'],
   ['Bäcker Quirin','Mein Teig! Drei Nächte! Ach, was rede ich. Danke. Danke! ...Aber der Teig.','My dough! Three nights! Oh, listen to me. Thank you. Thank you! ...But the dough.'],
   ['','Einer der Stifter war ein Verräter. Einer von zwölf. Das Siegel wird warm und findet das beruhigend.','One of the founders was a traitor. One in twelve. The seal grows warm, and finds that reassuring.',nmS]],
 nmZollEnd:[['Isaura','Zweihundert Jahre lag das unter meinen Füßen, und ich habe gelesen. Danke.','It lay beneath my feet for two hundred years, and I was reading. Thank you.'],
@@ -421,7 +421,7 @@ async function nmAdalbert(){
     p('nmvinzenz',6,18,{look:'nmvinzenz',talk:nmVinzenz});p('nmrufina',17,14,{look:'nmrufina',talk:nmLaden});p('nmbalthas',11,9,{look:'nmbalthas',talk:nmBalthas});
     if(f.nmJ===3)p('nmewaldgrab',23,4,{prop:'nmgrab',v:1,talk:()=>sz('nmEwaldGrab')});else p('nmewald',18,16,{look:'nmewald',talk:()=>sz(nmV()?'nmEwald':'nmEwaldG')});
     if(f.nmG!==2)p('nmjolanda',25,16,{look:'nmjolanda',talk:nmJolanda});
-    if(f.nmZ===4){p('nmquirin',8,17,{look:'nmbaecker',talk:()=>say('Bäcker Quirin',nmStand()===0?'Das Brot ist aus. Für Euch.':'Das erste Brot am Abend ist für Euch. Mit Kruste. Ihr seht aus wie jemand, der Kruste mag.')});p('nmwalpurga',7,7,{look:'nmnaeherin',talk:()=>say('Näherin Walpurga',nmStand()===0?'Ewald brauchte neue Ärmel. Sie sind fertig.':'Ich nähe jetzt Namen in alle Kleider. Damit uns nie wieder einer nur zählt.')})}
+    if(f.nmZ===4){p('nmquirin',8,17,{look:'nmbaecker',talk:()=>say('Bäcker Quirin',nmStand()===0?'Das Brot ist aus. Für Euch.':'Das erste Brot am Abend ist für Euch. Mit Kruste. Ihr seht aus wie jemand, der Kruste mag.')});p('nmwalpurga',7,7,{look:'nmnaeherin',talk:()=>say('Näherin Kunhild',nmStand()===0?'Ewald brauchte neue Ärmel. Sie sind fertig.':'Ich nähe jetzt Namen in alle Kleider. Damit uns nie wieder einer nur zählt.')})}
     for(const e of a)if(e.id==='nmfriede'&&!e.nmT){e.nmT=1;const alt=e.talk;e.talk=()=>nmFriede(alt)}}
   else if(m==='nimmerschloss'){
     p('nmisaura',11,3,{look:'vampirfuerstin',talk:nmIsaura});p('nmthron',11,2,{prop:'nmthron',talk:nmIsaura});p('nmthron_1',12,2,{prop:'tvleer',talk:nmIsaura});
@@ -433,7 +433,7 @@ async function nmAdalbert(){
   else if(m==='nimmerkeller'){
     if(f.nmZ===4)p('nmsarg',9,3,{prop:'nmsarg',talk:()=>Nar('Drei Riegel und ein Namensschild. Von innen klopft jemand, sehr höflich, in gleichmäßigen Abständen.')}),p('nmsarg_1',10,3,{prop:'tvleer'});
     else if(f.nmZ===3){p('nmadalbert',9,4,{look:'adalbert',talk:nmAdalbert});p('nmsarg',9,2,{prop:'nmsarg',v:1});p('nmsarg_1',10,2,{prop:'tvleer'});
-      p('nmgef1',3,3,{look:'nmbaecker',talk:()=>say('Bäcker Quirin','Hinter Euch! Er deckt schon den Tisch!')});p('nmgef2',16,3,{look:'nmnaeherin',talk:()=>say('Näherin Walpurga','Der Schlüssel hängt an seinem Gürtel. Und er zählt uns. Jede Stunde zählt er uns.')});
+      p('nmgef1',3,3,{look:'nmbaecker',talk:()=>say('Bäcker Quirin','Hinter Euch! Er deckt schon den Tisch!')});p('nmgef2',16,3,{look:'nmnaeherin',talk:()=>say('Näherin Kunhild','Der Schlüssel hängt an seinem Gürtel. Und er zählt uns. Jede Stunde zählt er uns.')});
       a.push({id:'nmgitter1',x:3,y:3,prop:'nmkaefig',geist:1},{id:'nmgitter2',x:16,y:3,prop:'nmkaefig',geist:1})}}
   if(nmFolgt()){const e=nmEgmont();if(e&&frei(e.x,e.y))a.push({...e,talk:nmEgmontReden})}
   return a}}

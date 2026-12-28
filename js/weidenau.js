@@ -121,6 +121,8 @@ const k6Offen=()=>k6Da().filter(k=>!(B.k6r||[]).includes(k));
   return alt(e)}}
 
 /* ---------- Texte ---------- */
+// Begraben ist Ansgar erst mit dem Meisterstück der Essegilde (gilden.js, ge8d)
+const k6AnsgarFehlt=()=>!!S.flags.koloss&&S.flags.ge_m8!==3&&!S.flags.ge_m8w;
 const k6Ly=()=>has('lyra'),k6Alle=()=>k6Zahl()===K6_ORT.length;
 szNeu({
  k6Morgen:[['','Der nächste Morgen ist grau. Kael ist noch keine Stunde unterwegs, da ruft jemand.','The next morning is gray. Kael has been walking for less than an hour when someone calls out.'],
@@ -185,7 +187,10 @@ szNeu({
  k6Los:[['Tomek','Dann komm. Bevor es dunkel wird.','Come on, then. Before it gets dark.'],['','Tomek zieht die Schaufel hinter sich her. Bertram sieht ihm nach.','Tomek drags the shovel along behind him. Bertram watches him go.']],
  k6Anger:[['','Hinter der alten Schmiede steht die Linde. Sie ist älter als das Dorf. In ihrem Schatten wächst nichts als Gras.','Behind the old smithy stands the linden. It is older than the village. Nothing grows in its shade but grass.'],
   ['','Aus der alten Feldmauer hat jemand helle Steine gebrochen und an den Stamm gelehnt.','Someone has pulled pale stones from the old field wall and leaned them against the trunk.'],
-  ['K','Wer war das?','Who did this?'],['Tomek','Ich. Einen habe ich allein geschafft. Die anderen waren schon da.','Me. I managed one all by myself. The others were already here.']],
+  ['K','Wer war das?','Who did this?'],['Tomek','Ich. Einen habe ich allein geschafft. Die anderen waren schon da.','Me. I managed one all by myself. The others were already here.'],
+  ['Tomek','Und Ansgar? Der Schmied? Das war sein Lieblingsplatz.','And Ansgar? The blacksmith? This was his favorite spot.',k6AnsgarFehlt],
+  ['K','Er liegt noch im Kerker der Sonnenburg.','He’s still lying in the dungeon at Sunhold Castle.',k6AnsgarFehlt],
+  ['Tomek','Dann bleibt hier ein Platz frei. Bis du ihn holst.','Then we’ll keep a place for him here. Until you bring him home.',k6AnsgarFehlt]],
  k6g1:[['','Kael gräbt allein. Am Mittag sind {seine|ihre} Hände offen. Niemand aus dem Dorf kommt näher als bis zum Zaun.','Kael digs alone. By noon {his|her} hands are raw. No one from the village comes closer than the fence.'],
   ['','Dann legt jemand seine Jacke ins Gras.','Then somebody lays his jacket on the grass.'],
   ['Siedler Bertram','Es ist mein Acker. Dann ist es wohl auch meine Arbeit.','It’s my field. So I suppose it’s my work, too.'],
@@ -425,7 +430,7 @@ const K6_VOLK=[['bertram','sbauer',9,12,'Siedler Bertram'],['hilde','sbaeuerin',
     const grub=n===3&&an;
     for(const s of K6_STEINE)if(n>3||f.k6End||f[s.g]&&s.k!=='zaun')a.push({id:'k6s'+s.nr,x:s.x,y:s.y,prop:'k6stein',nr:s.nr,leer:!f['k6n_'+s.k]&&!f.k6End&&s.k!=='zaun',talk:()=>k6SteinText(s)});
     if(grub)for(const[k,x,y]of K6_GRUBEN)if(!f[k])a.push({id:k,x,y,prop:'k6grube',talk:()=>k6Graben(k)});
-    if(f.ge_m8)a.push({id:'k6ansgar',x:7,y:6,prop:'k6stein',nr:4,talk:()=>Nar('„Ansgar“, steht auf dem Stein. Dieses Grab ist älter als die anderen. Der Schmied war der Erste unter der Linde.')});
+    if(f.ge_m8===3||f.ge_m8w)a.push({id:'k6ansgar',x:7,y:6,prop:'k6stein',nr:4,talk:()=>Nar('„Ansgar“, steht auf dem Stein. Dieses Grab ist älter als die anderen. Der Schmied war der Erste unter der Linde.')});
     a.push({id:'k6schaufeln',x:16,y:3,prop:'k6schaufeln',talk:()=>Nar('Schaufeln und Hacken aus dem ganzen Dorf. An jedem Stiel hängt ein Zettel, wem sie gehören.')});
     if(n>=4||f.k6End)a.push({id:'k6feuer',x:9,y:6,fire:1,talk:campfire});
     const volk=(l,sh)=>{for(const[id,look,x,y,wer]of l)a.push({id:'k6v_'+id,x,y,look,...(sh?{shadow:true}:{}),talk:()=>say(wer,'...')})};

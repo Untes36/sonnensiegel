@@ -265,7 +265,18 @@ function urNamen(){
   const f=S.flags,lebt=f.bertoldV===1||f.tarek_bertold===1,N=['Hauke','Gunnar',...(lebt?[]:['Bertold']),'Ansgar'];
   for(const k of TT_FLAGS)N.push(...ttNamen(k)[1].map(x=>tr(x).split(',')[0]));
   return[...new Set(N)].filter(n=>!lebt||n!=='Bertold')}
-const UR_RUFE=['Oswin','Grete','Kunz'];// die Namen, die der Platz dazuruft
+// Die Toten aus Kapitel 6 (K6_NAMEN in weidenau.js; Jorin steht schon für sich). Was Kael dort gefunden hat, steht auf dem Blatt.
+// Den Rest ruft der Platz dazu, auch alles, wenn das Kapitel übersprungen wurde oder der Spielstand älter ist
+const UR_GRUPPEN=['hilde','muehle','rieke','zaun'];
+const urK6Hat=k=>!!S.flags.k6End&&(k==='zaun'||!!S.flags['k6n_'+k]);
+const urBlatt=()=>UR_GRUPPEN.filter(urK6Hat),urFehlt=()=>UR_GRUPPEN.filter(k=>!urK6Hat(k));
+const UR_RUF={
+  hilde:[['Alter Mann','Enna. Tilo. Hedwig. Marlis. Burkhard.'],['Bäuerin','Ilse. Dietlind. Hiltrud. Notburga. Frauke. Alwin.']],
+  muehle:[['Müllerin','Merle. Eike. Klara. Sie sind stehen geblieben, damit die Kleinen laufen konnten.']],
+  rieke:[['Alter Mann','Gottlieb. Der mit dem Bart.']],
+  zaun:[['Tomek','Linhart. So heißt mein Papa.']]};
+// Wofür Kael am Morgen läutet: je Eintrag die Namen, die zusammen gesprochen werden
+const urLaeuten=()=>[...urNamen().map(n=>[n]),...[...urBlatt(),...(S.flags.urW===3?urFehlt():[])].map(k=>K6_NAMEN[k]),['Jorin']];
 {const alt=ents0;ents0=function(){
   if(!urAmZiel())return alt();
   const f=S.flags,r=[{id:'urGlocke',x:15,y:6,prop:'urglocke',talk:f.ur===2?urMorgen:()=>Nar('Die Glocke hängt an zwei Pfosten. Ein Dach hat der Turm noch nicht.')}];
@@ -318,14 +329,16 @@ async function urGericht(){
     await Nar('Kael zieht ein Blatt aus der Tasche. Es ist auf beiden Seiten beschrieben.');
     await K('Jorin.');
     await K(N.join('. ')+'.');
+    if(urBlatt().length)await K(urBlatt().flatMap(k=>K6_NAMEN[k]).join('. ')+'.');
     await K(h.slice(0,2)+'...');
     await Nar('Weiter kommt Kael nicht.');
     await say('Bäuerin',h+'. '+gT('Sag ihn ganz.'));
     await K(h+'.');
-    await Nar('Das Blatt ist zu Ende. Da ruft jemand von hinten einen Namen.');
-    await say('Alter Mann','Oswin. Er hat das Tor zugehalten.');
-    await say('Müllerin','Grete. Und Kunz, ihr Mann.');
-    await Nar('Kael schreibt sie auf. Es dauert, bis niemand mehr ruft.');
+    if(urFehlt().length){
+      await Nar('Das Blatt ist zu Ende. Da ruft jemand von hinten einen Namen.');
+      for(const k of urFehlt())for(const z of UR_RUF[k])await say(...z);
+      await Nar('Kael schreibt alles auf. Es dauert, bis niemand mehr ruft.');
+    }else await Nar('Das Blatt ist zu Ende. Alle warten, ob noch jemand einen Namen ruft. Es fehlt keiner.');
   }
   await say('Bauer','Aufhängen sollte man {ihn|sie}.');
   await say('Tomek','Dann muss {er|sie} nie wieder daran denken.');
@@ -341,14 +354,15 @@ async function urGericht(){
 // Erzähltext unten, damit man die Glocke schwingen sieht
 function urUnten(t){const p=Nar(t),d=[...UI.querySelectorAll('.dlg.narr')].pop();if(d){d.classList.remove('oben');d.classList.add('unten')}return p}
 async function urMorgen(){
-  const w=S.flags.urW,L=[...urNamen(),...(w===3?UR_RUFE:[]),'Jorin'];
+  const w=S.flags.urW,L=urLaeuten();
   await urUnten('Das Seil ist noch neu und kratzt in der Hand.');
   for(let i=0;i<L.length;i++){
     const letzter=i===L.length-1;
     if(letzter&&w===1){UR_DA=1;sfx('step');await urUnten('Mara steht neben Kael. Sie sagt nichts.')}
     if(w===3&&i===L.length-3)await urUnten('Hinter einem Fenster spricht jemand den Namen leise mit.');
     if(w===3&&letzter)await urUnten('Dann noch jemand. Dann das ganze Dorf.');
-    urKlang();await sleep(OPT.fast===2?250:700);await urUnten(L[i]+'.')}
+    for(let j=0;j<L[i].length;j++){urKlang();await sleep(j<L[i].length-1?OPT.fast===2?120:320:OPT.fast===2?250:700)}
+    await urUnten(L[i].join('. ')+'.')}
   await sleep(900);
   if(w===1){await K('Was ist zu tun?');await say('Mara','Das Dach.')}
   else if(w===2){await Nar('Niemand ist gekommen. Nur der Brief liegt auf dem Stein am Brunnen.');await K('Was ist zu tun?');await Nar('Am Glockenturm lehnt eine Leiter. Kael holt den Hammer.')}
@@ -471,7 +485,7 @@ wrEN({
  '„Ich habe jetzt eigene Schafe. Komm uns besuchen.“':'“I have my own sheep now. Come and visit us.”','Sie hält Kael den Brief hin.':'She holds the letter out to Kael.','Jetzt du. Laut.':'Now you. Out loud.',
  '„Ich habe jetzt... eigene Schafe. Komm uns...“':'“I have my own... sheep now. Come and...”','Kael liest ihn dreimal, bis {er|sie} ans Ende kommt.':'It takes Kael three tries to reach the end.',
  'Kael zieht ein Blatt aus der Tasche. Es ist auf beiden Seiten beschrieben.':'Kael takes out a sheet of paper. Both sides are covered in writing.','Weiter kommt Kael nicht.':'Kael can’t go on.','Sag ihn ganz.':'Say the whole name.',
- 'Das Blatt ist zu Ende. Da ruft jemand von hinten einen Namen.':'The list is finished. Then someone at the back calls out a name.','Oswin. Er hat das Tor zugehalten.':'Oswin. He held the gate shut.','Grete. Und Kunz, ihr Mann.':'Grete. And Kunz, her husband.',
+ 'Das Blatt ist zu Ende. Da ruft jemand von hinten einen Namen.':'The list is finished. Then someone at the back calls out a name.','Merle. Eike. Klara. Sie sind stehen geblieben, damit die Kleinen laufen konnten.':'Merle. Eike. Klara. They stood their ground so the little ones could run.','Gottlieb. Der mit dem Bart.':'Gottlieb. The one with the beard.','Linhart. So heißt mein Papa.':'Linhart. That’s my papa’s name.','Kael schreibt alles auf. Es dauert, bis niemand mehr ruft.':'Kael writes it all down. It takes a while before no one calls out anymore.','Das Blatt ist zu Ende. Alle warten, ob noch jemand einen Namen ruft. Es fehlt keiner.':'The list is finished. Everyone waits for someone to call out another name. None are missing.',
  'Kael schreibt sie auf. Es dauert, bis niemand mehr ruft.':'Kael writes them down. It is a long time before the calling stops.',
  'Aufhängen sollte man {ihn|sie}.':'{He|She} ought to hang.','Dann muss {er|sie} nie wieder daran denken.':'Then {he|she} never has to think about it again.','Danach sagt lange niemand etwas.':'For a long time, no one says anything.',
  'Du bleibst hier. Jeden Morgen läutest du die Glocke, einmal für jeden Namen. Danach fragst du, was zu tun ist.':'You’re staying here. Every morning you will ring the bell, once for each name. Then you will ask what needs doing.',
