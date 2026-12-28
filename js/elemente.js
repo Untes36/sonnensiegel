@@ -46,7 +46,7 @@ const EL_GEGNER={
   // Wächter
   wvesper:['licht','dunkel'],wilvar:['dunkel','licht'],wlinnar:['feuer','natur'],wmarun:['blitz','eis'],wodrun:['eis','natur feuer'],wysmera:['eis','feuer'],wrhovan:['feuer','natur'],
   // Geheime Bosse
-  gbglocke:['blitz licht','eis'],gbstern:['natur dunkel','licht blitz'],gbspiegel:['licht','dunkel eis'],
+  adalbert:['licht','dunkel'],gbglocke:['blitz licht','eis'],gbstern:['natur dunkel','licht blitz'],gbspiegel:['licht','dunkel eis'],
   // Jägergilden
   silberjaeger:['natur','licht'],silberjaegerin:['dunkel','licht'],silberveteran:['natur'],silbermeisterin:['dunkel','licht'],
   vampirjaeger:['dunkel'],vampirjaegerin:['eis','natur'],vampirveteran:['blitz'],vampirmeister:['dunkel','licht']

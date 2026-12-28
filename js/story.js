@@ -214,7 +214,7 @@ async function shop(who,greet,o={}){
     while(true){
       let list;
       if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:auPreis(IT[k].p)}));
-      else list=Object.keys(EQ).filter(k=>EQ[k].p&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
+      else list=Object.keys(EQ).filter(k=>EQ[k].p&&!EQ[k].nm===!o.nm&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
         .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:auPreis(EQ[k].p),who:S.party.filter(m=>EQ[k].who.includes(m.id)).map(m=>m.n).join('/')}));
       const inf=el('shopi'),info=i=>{const x=list[i];if(!x&&c!==2){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=(x?shopInfo(x):'')+shopBeutel(x,c);if(!x)return;
         const it=x.gear&&EQ[x.k],m=it&&it.v&&S.party.find(m=>it.who.includes(m.id)); // so sieht das Stück an der Figur aus

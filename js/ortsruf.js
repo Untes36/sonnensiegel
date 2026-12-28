@@ -77,7 +77,7 @@ const rfStufe=(m=S.map,ohneKorn)=>rfAn(m)?rfZuStufe(rfTaten(rfOrt(m),ohneKorn).r
 /* ---------- Preise ---------- */
 // Im Kloster wird niemand mit höheren Preisen bestraft
 const rfPreisStufe=(m=S.map)=>{const s=rfStufe(m,1);return rfOrt(m)==='kloster'?Math.max(0,s):s};
-const rfFaktor=(m=S&&S.map)=>S?RF_PREIS[rfPreisStufe(m)]:1;// aufgerufen von auPreis (aufstand.js)
+const rfFaktor=(m=S&&S.map)=>S?nmHier(m)?nmFaktor():RF_PREIS[rfPreisStufe(m)]:1;// aufgerufen von auPreis (aufstand.js)
 const rfProzent=()=>Math.round((auPreis(1000)/1000-1)*100);
 const rfProzText=p=>`${gT('Preise')} ${p>0?'+':'−'}${Math.abs(p)} %`;
 const rfLadenTitel=()=>{const p=rfProzent();return p?' · '+rfProzText(p):''};
