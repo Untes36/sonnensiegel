@@ -76,7 +76,8 @@ function lebendig(c,pl,o={}){
     // Spricht einen Text: Mund und Miene laufen in ruhigem Sprechtempo mit, auch wenn der Text schneller erscheint
     // de ist der deutsche Text für das Gefühl, t der sichtbare (kann englisch sein) für die Lippen
     sage(t,ex,de){const n=(t||'').length;l.text=t||'';l.saetze=ex?[[1,typeof ex==='string'?{ex,stark:miene(de??t).ex===ex?miene(de??t).stark:.3}:ex]]:leSaetze(de??t);l.satz=undefined;l.redeT=performance.now();l.dauer=Math.max(700,n*46);l.rede=Math.max(500,Math.min(3200,n*36));const m=l.saetze[0][1];h.zeige(m.ex,m.stark);return h},
-    zeige(ex,stark=0){const M=A_MIENE[ex]||LE_ART[l.F.id]||{},v=l.Z.ex;Object.assign(l.Z,{w:0,t:0,f:0,e:0},M,{stark,ex});if(v&&v!==ex)l.lid=Math.min(l.lid,performance.now()+60);if(!(M.t&&stark>.15))l.weint=0;else if(!l.weint)l.weint=performance.now()+500;return h},
+    // Hat Kael das Lachen versetzt (hexenstory.js), zeigt das Gesicht keine Freude mehr
+    zeige(ex,stark=0){if(ex==='freundlich'&&/^kael/.test(l.F.id)&&hzLast('L')){ex='neutral';stark=0}const M=A_MIENE[ex]||LE_ART[l.F.id]||{},v=l.Z.ex;Object.assign(l.Z,{w:0,t:0,f:0,e:0},M,{stark,ex});if(v&&v!==ex)l.lid=Math.min(l.lid,performance.now()+60);if(!(M.t&&stark>.15))l.weint=0;else if(!l.weint)l.weint=performance.now()+500;return h},
     wer(q){return wer(q)},still(){l.rede=0;return h},ende(){LE.L.delete(l)},
     // sofort: die Zielmiene ohne Übergang
     sofort(){for(const k of'wtfe')l.G[k]=l.Z[k];leMalen(l,performance.now(),16);return h},l};

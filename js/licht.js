@@ -119,7 +119,7 @@ function liRichtung(x,y){
 function figLicht(lk,x,y,s,opt){
   if(!lichtAn()||!LI.p)return fig(lk,x,y,s,opt);
   const al=opt.alpha==null?1:opt.alpha,fy=y+(opt.hd?32:24)*s,r=liRichtung(x+8,fy),b=liUmriss(lk,s,opt,r.seite,r.rgb);wsMerken(b,x,y,opt.shadow?.5:al);
-  liSchatten(b,x,y,r.kx,r.ky,r.a*al);fig(lk,x,y,s,opt);
+  if(!opt.ich||!hzLast('S'))liSchatten(b,x,y,r.kx,r.ky,r.a*al);fig(lk,x,y,s,opt);
   if(!b.leer&&!opt.shadow){g.globalAlpha=r.k*al*.8;g.drawImage(b.r,x+b.x,y+b.y);g.globalAlpha=1}}
 // Dinge auf der Karte. Ihr Umriss wird zu Beginn eines Bildes einmal abgenommen (liVorab), bevor etwas zu sehen ist.
 const LI_KLOTZ={sign:[2,12,14],board:[0,16,16],chest:[2,12,10],lantern:[4,8,16],brazier:[2,12,9],dummy:[4,9,22]};

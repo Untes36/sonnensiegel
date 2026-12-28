@@ -13,7 +13,7 @@ const siHaelfte=()=>Math.floor((S.clk||0)/(DAYN/2));// gerade Zahl: Tag, ungerad
 const siBlut=()=>!!S&&!!S.flags.halbwolf;
 const siFrei=()=>waNormal()&&!S.flags.endA&&!(S.flags.endB&&!S.flags.route)&&S.chap>=SI_AB_KAPITEL;
 const siJagdOk=()=>!zbRuhe()&&siFrei()&&siBlut()&&mode==='walk'&&OUTDOOR.has(S.map)&&S.map!=='stadt'&&!!MAPS[S.map].enc&&S.flags.siAb!=null&&siHaelfte()>=S.flags.siAb
-  &&(S.flags.siZul==null||siHaelfte()-S.flags.siZul>=(S.flags.siM===1?SI_SELTEN:1))&&!rwJagdOk()&&!(isNight()&&S.flags.rwNacht===nachtNr());
+  &&(S.flags.siZul==null||siHaelfte()-S.flags.siZul>=(S.flags.siM===1||hzHat('S')?SI_SELTEN:1))&&!rwJagdOk()&&!(isNight()&&S.flags.rwNacht===nachtNr());
 
 /* ---------- Aussehen ---------- */
 // Silberschwert: helle Klinge mit blauem Schimmer, im Heft ein Wolfskopf

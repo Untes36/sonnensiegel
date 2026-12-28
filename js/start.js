@@ -83,7 +83,7 @@ function drawWalk(){
     if(e.bau){bauZeichnen(e.bau,ox,oy);continue}
     if(e.player){if(stKael(ox,oy))continue;// stürzt gerade ab (sturz.js)
       const kw=auKael(),kx=P.px+(kw?kw.x:0),ky=P.py+(kw?kw.y:0),lf=lfTakt('_p',kx,ky),px_=Math.floor(kx+.001)-ox,py_=Math.floor(ky+.001)-oy;
-      gshadow(px_,py_);
+      if(!hzLast('S'))gshadow(px_,py_);// Schatten im Pfandhaus versetzt (hexenstory.js)
       figLicht({...(S.rb?rbLook():lookOf(S.party[0])),fr:0,...(lf?{lf}:{}),eye:now%3600<110?'blink':'open'},px_,py_-8,1,{back:S.dir===0,side:S.dir===1||S.dir===3,flip:S.dir===1,ich:1});
       continue;
     }

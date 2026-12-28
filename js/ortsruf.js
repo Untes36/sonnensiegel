@@ -9,7 +9,7 @@
      S.flags.rfG/rfT/rfF erstes Mal gegrüßt/getuschelt/geflohen (Gespräche unterwegs), rfg_<ort> Geschenk erhalten. */
 
 /* ---------- Taten ---------- */
-const RF_WOLF=[[f=>f.halbwolf,-1,'Nachts hat man dich mit Wolfsaugen gesehen.','People have seen you at night with the eyes of a wolf.'],[f=>f.vampir,-1,'Man erzählt sich, du wirfst nachts keinen Schatten.','They say you cast no shadow at night.']];
+const RF_WOLF=[[f=>f.hzS===1,-2,'Du wirfst keinen Schatten mehr. Die Leute sehen es, bevor sie wissen, was fehlt.','You no longer cast a shadow. People notice before they know what’s missing.'],[f=>f.halbwolf,-1,'Nachts hat man dich mit Wolfsaugen gesehen.','People have seen you at night with the eyes of a wolf.'],[f=>f.vampir,-1,'Man erzählt sich, du wirfst nachts keinen Schatten.','They say you cast no shadow at night.']];
 const rfOrden=(plus,minus)=>[[f=>(f.ruf_orden||0)>=2,plus,'Der Orden spricht gut von dir.','The Order speaks well of you.'],[f=>(f.ruf_orden||0)<=-2,minus,'Der Orden spricht schlecht von dir.','The Order speaks ill of you.']];
 const RF_TAT={
  burg:[[f=>f.hirte&&!f.route,2,'Auf der Burg feiern sie dich als Befreier von Weidenau.','At the castle they celebrate you as the liberator of Weidenau.'],
