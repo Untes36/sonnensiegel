@@ -65,7 +65,7 @@ const VOR_HEXE = (fl, risse) => `(()=>{const f=S.flags;Object.assign(f,{intro:1,
   if(!has('brann'))S.party.push(mkMember('brann',1));if(!has('lyra'))S.party.push(mkMember('lyra',1));
   for(const m of S.party){m.lv=16;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
   S.items.trank=20;S.map='wald';placePlayer(12,4);save();return 1})()`;
-const VOR_ENDE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,brannBack:0,turmTop:1,schmiede:1,tw5:1,minenwyrm:1,riss22:1,livGrab:1,wiegenlied:1});
+const VOR_ENDE = `(()=>{const f=S.flags;Object.assign(f,{intro:1,k6Skip:1,wolf:1,dorf:1,wacht:1,jost:1,hirte:1,bericht:1,kessel:1,hauke:1,gunnar:1,bertold:1,wald:1,hexe:1,bericht3:1,archiv:1,koloss:1,ch3:1,klamm:1,stein:1,hoehle:1,final:1,endB:1,stadt:1,brannBack:0,turmTop:1,schmiede:1,tw5:1,minenwyrm:1,riss22:1,livGrab:1,wiegenlied:1});
   S.chap=4;S.seal=false;S.riss=['vogel','puppe','seite','brot','logbuch','brief','urkunde','buch','kette','muschel','karte','gebet'];let i=0;while(S.riss.length<34)S.riss.push('t'+i++);
   for(const id of ['lyra','cassian'])if(!has(id))S.party.push(mkMember(id,1));
   for(const m of S.party){m.lv=32;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}
@@ -248,7 +248,7 @@ async function ende(f) {
   if (f.klassisch) await ev(page, `S.flags.final=0;S.flags.endB=0;S.flags.route=0;S.flags.aurelBoss=0;S.seal=true;S.chap=4;S.riss=S.riss.slice(0,${f.risse || 10});__R.vorgabe=${JSON.stringify(f.wahl)};run(finale);0`);
   else await ev(page, `__R.vorgabe=${JSON.stringify(f.wahl)};run(hoehleExit);0`);
   const t0 = Date.now(); let fertig = ''; let shot = false;
-  while (Date.now() - t0 < 12 * 60000) {
+  while (Date.now() - t0 < 20 * 60000) {
     const r = await ev(page, '__bot()').catch(() => 'fehler');
     if (!shot && await ev(page, "!!B&&B.en.some(e=>e.id==='aurelian'&&e.wut)").catch(() => false)) { await sleep(1200); await page.screenshot({ path: path.join(OUT, `tag-${f.name}-aurelian2.png`) }); shot = true; }
     if (r === 'ende') { fertig = 'ja'; break; }

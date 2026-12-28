@@ -70,6 +70,7 @@ const MB_ECHT={
  urdrache:{ab:12,b:['Vharn, der Urdrache. Er hat Könige und Orden kommen und gehen sehen. Keiner war ihm einen Namen wert.','Vharn, the Elder Dragon. He has seen kings and orders come and go. Not one was worth a name to him.']},
  kraehe:{ab:3},kraehenkoenigin:{ab:4,r:['puppe']},aschhund:{ab:5,r:['banner']},aschwurm:{ab:6,r:['banner']},wurzler:{ab:9,r:['buch']},
  tinte:{ab:9},archivar:{ab:12},steinwaechter:{ab:10,r:['morla']},minenwyrm:{ab:7},huegelkoenig:{ab:8},
+ ungenannt:{ab:9},rittertobi:{ab:9},
  gkecho:{ab:7,r:['gklied']},runhild:{ab:6,r:['gkbruecke']},grimbald:{ab:9},balduin:{ab:9,r:['gkeschgrund']},heimweh:{ab:9,r:['gkheimweh']},
  wvesper:{ab:7,r:['banner']},wilvar:{ab:12},wlinnar:{ab:8,r:['hain']},wmarun:{ab:8,r:['boot']},wodrun:{ab:12},wysmera:{ab:12},wrhovan:{ab:9,r:['hain']},
  rwblut:{ab:9,r:['hain']},rwbleich:{ab:9,r:['hain']},rwkette:{ab:9,r:['zwinger']},
