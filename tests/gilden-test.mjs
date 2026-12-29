@@ -84,7 +84,7 @@ const HIN = (map, id, von) => `(()=>{S.map='${map}';placePlayer(${von});const M=
   while(q.length){const[x,y]=q.shift();const d=[[0,-1],[1,0],[0,1],[-1,0]];for(let i=0;i<4;i++){const X=x+d[i][0],Y=y+d[i][1];if(X===z.x&&Y===z.y){placePlayer(x,y);S.dir=i;return 'ok'}
     if(X<0||Y<0||X>=w||Y>=h||s.has(X+','+Y)||zu.has(X+','+Y)||SOLID.has(tileAt(M,X,Y)))continue;s.add(X+','+Y);q.push([X,Y])}}
   return 'kein Weg'})()`;
-const VON = { stadt: '26,8', gildenhof: '12,13', pass: '24,17', moor: '24,10', mine: '11,14', kessel: '12,1', kerker: '12,2', versteck: '9,8', feld: '15,1', bucht: '1,8', wald: '13,18', grab: '12,16', dorf: '1,8', wacht: '9,12', burg: '1,8' };
+const VON = { stadt: '26,8', gildenhof: '12,13', handwerk: '13,14', pass: '24,17', moor: '24,10', mine: '11,14', kessel: '12,1', kerker: '12,2', versteck: '9,8', feld: '15,1', bucht: '1,8', wald: '13,18', grab: '12,16', dorf: '1,8', wacht: '9,12', burg: '1,8' };
 const heil = "for(const m of S.party){const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}0";
 const alleDa = "for(const id of RS_IDS)if(!has(id))S.party.push(mkMember(id,1));for(const m of S.party){m.lv=24;const s=stats(m);m.hp=s.mhp;m.mp=s.mmp}S.bond=S.bond||{};for(const id of RS_IDS)S.bond[id]=3;0";
 
@@ -110,9 +110,9 @@ async function bilder(f) {
   fs.writeFileSync(path.join(OUT, 'ruestungen.png'), Buffer.from(uri.split(',')[1], 'base64'));
   await ev(page, "S.map='gildenhof';placePlayer(8,7);0"); await sleep(700); await shot(page, 'hof'); await ev(page, "S.clk=0;placePlayer(13,12);0"); await sleep(500); await shot(page, 'hof2');
   await ev(page, "S.map='gildenhof';placePlayer(17,6);0"); await sleep(600); await shot(page, 'hof3');
-await ev(page, "S.map='stadt';placePlayer(3,5);0"); await sleep(600); await shot(page, 'tuer');
+await ev(page, "S.map='handwerk';placePlayer(13,5);0"); await sleep(600); await shot(page, 'tor');
   // Kennzeichnung: Bildzeichen in Aurenhall nur bei offenem Hof, Namen an allen vier Türen, die vierte Gilde bleibt zunächst eine Schlosserei
-  const zeichen = () => ev(page, "S.map='stadt';svcList('stadt').some(e=>e.k==='z')"), namen = () => ev(page, "entsOf('gildenhof').filter(e=>e.ortsname).map(e=>tr(e.ortsname)).join()");
+  const zeichen = () => ev(page, "S.map='stadt';['stadt','handwerk'].every(m=>svcList(m).some(e=>e.k==='z'))"), namen = () => ev(page, "entsOf('gildenhof').filter(e=>e.ortsname).map(e=>tr(e.ortsname)).join()");
   if (!await zeichen()) abw.push('Bildzeichen fehlt'); await ev(page, 'S.flags.hirte=0;0'); if (await zeichen()) abw.push('Bildzeichen vor Weidenau'); await ev(page, 'S.flags.hirte=1;0');
   const vor = await namen(); await ev(page, 'S.flags.gs_ein=1;0'); const nach = await namen(); await ev(page, 'delete S.flags.gs_ein;0');
   if (vor !== 'Essegilde,Fährtengilde,Handelsgilde,Schlosserei' || nach !== 'Essegilde,Fährtengilde,Handelsgilde,Stille Hand') abw.push('Namen: ' + vor + ' / ' + nach);
@@ -134,7 +134,7 @@ async function weg(f) {
   const ziel = async soll => { const z = await zielId(page); if (z !== soll) abw.push(`Ziel ${z} statt ${soll}`); };
   const thekla = (bed, ms) => zu(page, f, abw, 'gildenhof', 'schmiedin', bed, ms);
   await ev(page, 'S.flags.hirte=0;0'); if (await ev(page, 'gOffen()')) abw.push('Hof vor Weidenau offen'); await ev(page, 'S.flags.hirte=1;0');
-  await ziel('gehof'); await zu(page, f, abw, 'stadt', 'gehof', "S.map==='gildenhof'&&S.flags.ge_hof===1");
+  await ziel('gehof'); await zu(page, f, abw, 'handwerk', 'gehof', "S.map==='gildenhof'&&S.flags.ge_hof===1");
   await thekla('S.flags.ge_m1===1'); await rang(1); await ziel('geamboss');
   await zu(page, f, abw, 'gildenhof', 'geamboss', 'S.flags.ge_m1===2'); await thekla('S.flags.ge_m2===1'); await rang(2); await ziel('gewyrm');
   await zu(page, f, abw, 'pass', 'gewyrm', 'S.flags.ge_m2===2', 90000); await thekla('S.flags.ge_m3===1'); await ziel('getorf1');
