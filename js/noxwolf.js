@@ -66,8 +66,6 @@ function nxWerwolf(o,P,pose,fr,sw){
   if(ac){M.k(sx+.4,sy-.6,4.4,3.6,ac,{rand:1,h:.62});M.s([[sx-3.6,sy+1.6,.7],[sx+.4,sy+3,.7],[sx+4.4,sy+1.4,.7]],tr,{h:.6});M.p(sx-1.6,sy-3,ac[6],2,1);M.p(sx,sy,ar.glow||tr[5],2,2);
     if(ar.blatt){const l=heRamp('#4a8a3a');for(const e of[-2,1,4])M.s([[sx+e,sy-3.4,1],[sx+e+1.4,sy-6,.5]],l,{rand:1,h:.62})}if(ar.mond)M.p(sx+1,sy-1,ac[1],1,2);if(ar.k)for(const e of[-1,2])M.s([[sx+e,sy-3.4,1.1],[sx+e+1.4,sy-7,.5]],tr,{rand:1})}
   M.leeren();return P}
-// Der Werwolf ist groß: Im Kampf steht er einen Schritt vor der Reihe, damit er niemanden verdeckt
-{const alt=pPos;pPos=function(i){const p=alt(i),m=B.pa[i];if(m&&m.id==='wolf'&&m.wolfVor)p[0]-=42;return p}}
 {const alt=HELD.wolf;HELD.wolf=function(o,A,P,pose,fr,sw){return o.werwolf?nxWerwolf(o,P,pose,fr,sw):alt(o,A,P,pose,fr,sw)}}
 {const alt=lookOf;lookOf=function(m){const l=alt(m);return m&&m.id==='wolf'&&m.wolfG?{...l,werwolf:1}:l}}
 

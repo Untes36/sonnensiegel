@@ -69,6 +69,7 @@ async function lauf(lang, fem) {
   await page.waitForFunction(() => window.__ev('B.act===2')); await abwehr(); await page.waitForFunction(() => window.__ev('B.act===3')); await abwehr();
   await page.waitForFunction(() => window.__ev('B.en[0].panik'), null, { timeout: 25000 }); await w(250); await bild('panik');
   const nach = await werte(); soll(nach.every((e, i) => e.every((x, j) => x > vor[i][j] || !vor[i][j])), `${lang}: Panik hebt Angriff, Abwehr, Magie und Tempo (${vor[0]} → ${nach[0]})`);
+  soll(await ev('(()=>{const m=B.pa[1],a=pPos(1),v=m.wolfVor;delete m.wolfVor;const b=pPos(1);m.wolfVor=v;return !!v&&a+""===b+""})()'), `${lang}: Nox bleibt als Werwolf auf seinem Platz in der Reihe`);
   soll(await ev(`B.pa[1].wolfG===1&&B.pa[1].st.atk>${nAtk}*1.3&&lookOf(B.pa[1]).werwolf===1&&!lookOf(B.pa[0]).werwolf`), `${lang}: Nox ist Werwolf und stärker`);
   soll(await ev(`__m.some(t=>t.startsWith('${en ? 'Two beasts' : 'Zwei Bestien'}'))`), `${lang}: Meldung zur Panik`);
   await page.waitForSelector('.cmd', { timeout: 25000 }); await w(300); await bild('kampf');
