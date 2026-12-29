@@ -416,7 +416,7 @@ const zbStrophe=()=>{const m=zbM().lied||0,i=ZB_LIED.findIndex((l,i)=>!(m&1<<i)&
 const zbKarte=()=>{const m=zbM().karte||0,i=ZB_KARTEN_TEXT.findIndex((k,i)=>!(m&1<<i)&&(!k[2]||k[2]()));return i<0?null:i};
 // Fips hat jedes Mal drei andere Dinge dabei, jedes nur einmal, billiger oder teurer als in der Stadt
 async function zbLaden(a){
-  if(!a.ware){const l=Object.keys(IT).filter(k=>!IT[k].city||S.chap>=2).sort(()=>Math.random()-.5).slice(0,3);a.ware=l.map(k=>[k,Math.max(5,Math.round(IT[k].p*(a.n%4===0&&a.n?.5:.6+Math.random()*.55)))])}
+  if(!a.ware){const l=Object.keys(IT).filter(k=>(!IT[k].city||S.chap>=2)&&!IT[k].fest).sort(()=>Math.random()-.5).slice(0,3);a.ware=l.map(k=>[k,Math.max(5,Math.round(IT[k].p*(a.n%4===0&&a.n?.5:.6+Math.random()*.55)))])}
   while(a.ware.length){
     const da=a.ware.filter(([,p])=>S.gold>=p);if(!da.length)break;
     const r=await ask('Was darf es sein?',[...da.map(([k,p])=>`${gT(IT[k].n)} (${p} Gold)`),'Nichts kaufen'],'Hausierer Fips');

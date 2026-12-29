@@ -516,13 +516,13 @@ async function doCmd(u,c){
     S.items[k]--;const s=stats(t);
     note(`${u.n} benutzt ${IT[k].n}.`);
     u.pose='wind';await anim(140,k2=>u.rot=.1*k2);u.pose='strike';
-    const col={trank:'#ff6a8a',aether:'#6ab0ff',feder:'#ffb040'}[k];
+    const col={trank:'#ff6a8a',aether:'#6ab0ff',feder:'#ffb040',lebkuchen:'#ffb870'}[k];
     await fxOrb(pC(u),pC(t),col,380,3);
     await anim(140,k2=>u.rot=.1*(1-k2));u.pose=null;
     const[x,y]=pC(t);
     if(k==='feder'&&t.hp>0){await bmsg('Die Feder verpufft.',600);return}
     if(k==='tee'){if(t.sts){delete t.sts;fxHeal(x,y,'#c0ffb0');updPanel();await bmsg(`${t.n} fühlt sich wieder klar.`,700)}else await bmsg('Keine Wirkung.',600)}
-    if(k==='trank'){const v=Math.min(60,s.mhp-t.hp);t.hp+=v;fxHeal(x,y);healFx(t,v)}
+    if(k==='trank'||k==='lebkuchen'){const v=Math.min(k==='trank'?60:120,s.mhp-t.hp);t.hp+=v;fxHeal(x,y);healFx(t,v)}
     if(k==='aether'){const v=Math.min(25,s.mmp-t.mp);t.mp+=v;fxHeal(x,y,'#9fd0ff');healFx(t,v,1)}
     if(k==='feder'){t.hp=Math.ceil(s.mhp/2);burst(x,y+10,24,['#ffb040','#ffe07a','#ff6a2a'],{w:10,vy:-60,g:-20,stag:15});anim(400,q=>t.koR=1-q);healFx(t,t.hp)}
     await sleep(500);quiet();

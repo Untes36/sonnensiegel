@@ -213,7 +213,7 @@ async function shop(who,greet,o={}){
     let st=0;
     while(true){
       let list;
-      if(c===2)list=Object.keys(IT).filter(k=>o.city||!IT[k].city).map(k=>({k,l:IT[k].n,p:auPreis(IT[k].p)}));
+      if(c===2)list=Object.keys(IT).filter(k=>(o.city||!IT[k].city)&&!IT[k].fest).map(k=>({k,l:IT[k].n,p:auPreis(IT[k].p)}));
       else list=Object.keys(EQ).filter(k=>EQ[k].p&&!EQ[k].nm===!o.nm&&(EQ[k].s==='r'?o.wide:tier(k))&&(c===0?EQ[k].s==='w':EQ[k].s!=='w')&&EQ[k].who.some(id=>has(id)))
         .sort((a,b)=>EQ[a].p-EQ[b].p).map(k=>({k,gear:1,l:EQ[k].n,p:auPreis(EQ[k].p),who:S.party.filter(m=>EQ[k].who.includes(m.id)).map(m=>m.n).join('/')}));
       const inf=el('shopi'),info=i=>{const x=list[i];if(!x&&c!==2){inf.style.visibility='hidden';return}inf.style.visibility='';inf.innerHTML=(x?shopInfo(x):'')+shopBeutel(x,c);if(!x)return;
@@ -2265,7 +2265,7 @@ async function itemMenu(){
     if(r<0)return;if(r===ks.length){await info(matHTML());continue}const k=ks[r];
     const t=await menu(S.party.map(m=>{const s=stats(m);return{l:m.n,r:`LP ${m.hp}/${s.mhp} MP ${m.mp}`}}),{cls:'center',title:IT[k].d});
     if(t<0)continue;const m=S.party[t],s=stats(m);
-    if(k==='trank'&&m.hp<s.mhp){m.hp=Math.min(s.mhp,m.hp+60);S.items[k]--;sfx('heal')}
+    if((k==='trank'||k==='lebkuchen')&&m.hp<s.mhp){m.hp=Math.min(s.mhp,m.hp+(k==='trank'?60:120));S.items[k]--;sfx('heal')}
     else if(k==='aether'&&m.mp<s.mmp){m.mp=Math.min(s.mmp,m.mp+25);S.items[k]--;sfx('heal')}
     else{sfx('no');toast('Keine Wirkung')}
   }
