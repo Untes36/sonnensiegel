@@ -1691,6 +1691,7 @@ function goalTeile(){
     if(S.seal)s('risse',`Risse im Siegel: ${Math.min(riss(),RISS_N)}/${RISS_N}. Sieh dir deine Erinnerungen genau an und hör zu, was man dir sagt.`);
   }else if(f.route){
     if(S.memo.includes('brief')&&!f.maraBrief)s('mara','Bring Mara in der Sonnenburg den Brief ihres Sohnes.',{map:'burg',id:'mara'});
+    if(rgOffen())s('rgoda','Mutter Oda im Kloster Morgenstein kennt Aurelian von früher. Sprich mit ihr, bevor du in die Kathedrale gehst.',{map:'kloster',id:'oda'});// js/riegel.js
     if(!has('sigrun')&&!f.sigrunGone)s('sigrun','Sigrun wartet vielleicht noch in Aurenhall.',{map:'stadt',id:'sigrun'});
   }
   if(f.tq===1&&!f.endB)s('tarek','Tareks Bitte: Drei Heiltränke zur Familie am Bootshaus in der Möwenbucht bringen.',{map:'bucht',id:'tfam'});

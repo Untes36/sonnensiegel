@@ -225,6 +225,8 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node rueckblenden-test.mjs` (etwa eine Minute, mit `--parallel=4` 45 Sekunden) spielt die drei Rückblenden ohne Siegel (js/rueckblenden.js) auf Deutsch und Englisch durch: einzeln am Lagerfeuer, alle drei in der Nacht vor Aurenhall, Speichern und Laden mittendrin, Rückkehr an denselben Ort, Tagebuch und das andere Gespräch mit Aurelian in Kapitel 10. `--bild` macht Bilder.
 
+`node riegel-test.mjs` (etwa 45 Sekunden) prüft „Der Riegel“ (js/riegel.js) auf Deutsch und Englisch: Klopfen in der Sonnenburg, Nebenziel und Schlüssel bei Mutter Oda, die Nacht am Tor mit beiden Antworten, Speichern mittendrin, Gespräch mit Aurelian mit und ohne Schlüssel und Isaura, Tafeln im Abspann. `--bild` macht Bilder.
+
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.
