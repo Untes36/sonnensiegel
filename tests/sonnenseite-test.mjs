@@ -1,4 +1,4 @@
-// Test für die Sonnenseite (js/sonnenseite.js): Tor in Aurenhall, „Das Licht in der Bucht“, „Efeu“, Folgen nach dem Siegelfall, Abspann
+// Test für die Sonnenseite (js/sonnenseite.js, js/adelshaus.js): Tor in Aurenhall, „Das Licht in der Bucht“, „Efeu“, „Das letzte Fenster“, „Der fehlende Becher“, Folgen nach dem Siegelfall, Abspann
 // Aufruf (im Ordner tests):  node sonnenseite-test.mjs   (--bild macht Bilder, --nur=gut-de, --sichtbar)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -51,7 +51,7 @@ async function seite(f) {
   return { ctx, page };
 }
 const DE = /[äöüßÄÖÜ]|\b(und|der|das|nicht|ist|mit|ein|eine|ich|du|wir|auf|für|zu|von|aber|noch|schon|wenn|auch|nach|sich|sind|haben|wird|kann|doch|nur|hier|jetzt|mehr|wie|dein|mein|kein)\b/;
-const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Dorte', 'Trine', 'Kuno', 'Jule', 'Wendel', 'Grit', 'Hannes', 'Gernot', 'Till', 'Aurelian', 'Serana', 'Ivette', 'Livia', 'Tomek', 'Mila', 'Hanne', 'Tobi', 'Linhart', 'Jorin', 'Rieke', 'Gottlieb', 'Lotte', 'Bertram', 'Grete', 'Hilde', 'Harm', 'Wenzel', 'Korbin', 'Mara', 'Morgensang', 'Ansgar', 'Theda', 'Oda', 'Isaura', 'Morgenstein', 'Philippa', 'Lindenfels', 'Rabenau', 'Rosenau', 'Goldacker', 'Hohenlicht', 'Leopold', 'Konstanze', 'Ottmar', 'Leberecht', 'Florin', 'Burga', 'Rautgard', 'Bertha', 'Alois', 'Eusebius', 'Adelheid', 'Ferdinand', 'Momme', 'Marga', 'Ambros', 'Swantje'];
+const NAMEN = ['Kael', 'Kaela', 'Lyra', 'Brann', 'Tarek', 'Magnus', 'Weidenau', 'Aurenhall', 'Kessel', 'Mira', 'Nox', 'Benedikt', 'Hedda', 'Imperia', 'Ragna', 'Asche', 'Wulfhart', 'Grau', 'Severus', 'Cassian', 'Roderich', 'Walburga', 'Rudger', 'Albrecht', 'Hagen', 'Ingo', 'Ulf', 'Dorte', 'Trine', 'Kuno', 'Jule', 'Wendel', 'Grit', 'Hannes', 'Gernot', 'Till', 'Aurelian', 'Serana', 'Ivette', 'Livia', 'Tomek', 'Mila', 'Hanne', 'Tobi', 'Linhart', 'Jorin', 'Rieke', 'Gottlieb', 'Lotte', 'Bertram', 'Grete', 'Hilde', 'Harm', 'Wenzel', 'Korbin', 'Mara', 'Morgensang', 'Ansgar', 'Theda', 'Oda', 'Isaura', 'Morgenstein', 'Philippa', 'Lindenfels', 'Rabenau', 'Rosenau', 'Goldacker', 'Hohenlicht', 'Leopold', 'Konstanze', 'Ottmar', 'Leberecht', 'Florin', 'Burga', 'Rautgard', 'Bertha', 'Alois', 'Eusebius', 'Adelheid', 'Ferdinand', 'Momme', 'Marga', 'Ambros', 'Swantje', 'Adelgund', 'Hieronymus', 'Minna', 'Hedwig', 'Tilo', 'Marlis', 'Enna', 'Irmi'];
 const deutsch = s => { let t = s; for (const n of NAMEN) t = t.split(n).join(''); return DE.test(t); };
 
 
@@ -111,7 +111,7 @@ async function beide(f) {
   if (!f.weg) soll(abw, 'Ziel Tor', await ziel(page, 'ssneu'), 'sonnenseite:');
   await page.keyboard.down('ArrowUp'); if (!await warteAuf(page, "S.map==='sonnenseite'", 6000)) abw.push('Tor führt nicht hinauf'); await page.keyboard.up('ArrowUp');
   await sleep(200); await frei(page); await bild(s, f, '02-allee');
-  for (let i = 0; i < 3; i++) for (const id of ['ssflorin', 'ssburga', 'ssalois', 'sseusebius', 'ssritter13', 'ssaus5', 'sshecke', 'sstuer4', 'sstuer3', 'sstuer2', 'sswaesche'].slice(0, i ? 6 : 99)) await rede(s, id);
+  for (let i = 0; i < 3; i++) for (const id of ['ssflorin', 'ssburga', 'ssalois', 'sseusebius', 'ssritter13', 'ssaus5', 'sshecke', 'sstuer4', 'sswaesche'].slice(0, i ? 6 : 99)) await rede(s, id);
   // Lindenfels
   await geh(page, 'sslinden', 7, 9); await bild(s, f, '03-lindenfels');
   await rede(s, 'ssphilippa', [['zum Leuchtturm bringen|to the lighthouse', 1]]); soll(abw, 'Absage', await flag(page, 'ssL'), undefined);
@@ -155,7 +155,62 @@ async function beide(f) {
   soll(abw, 'Ziele übrig', await ev(page, "goalTeile().side.filter(x=>/^ss/.test(x.k)).length"), 0);
   // Tafeln, Tagebuch und alle Szenen auf Deutschreste
   soll(abw, 'Tafeln', await ev(page, `absTafeln('urteil').filter(t=>/Lindenfels|Rabenau/.test(t.n)).length+','+absTafeln('licht').filter(t=>/Lindenfels|Rabenau/.test(t.n)).length`), '2,0');
-  await ev(page, "for(const e of TB)if(/^ss/.test(e.k)){__R.texts.add(gT(e.n));__R.texts.add(gT(e.t[0]));if(e.r)__R.texts.add(gT(e.r))}for(const k in SS_ABS)__R.texts.add(gT(SS_ABS[k].t[0]));for(const k in SZ)if(/^ss[A-Z]/.test(k))for(const z of SZ[k]){__R.texts.add(gT(z[1]));z[0]&&z[0]!=='K'&&__R.texts.add(gT(z[0]))}for(const t of[...LORE.laternenkrake,...EN.laternenkrake.lines,...PHASE.laternenkrake,...BOSSRUF.laternenkrake,...FAEH.laternenkrake.map(f=>f.n[0]),BOA_ZEILE.laternenkrake[0],EQ.ssbrosche.n,EQ.ssefeuring.n])__R.texts.add(gT(t));0");
+  await ev(page, "for(const e of TB)if(/^ss/.test(e.k)){__R.texts.add(gT(e.n));__R.texts.add(gT(e.t[0]));if(e.r)__R.texts.add(gT(e.r))}for(const k in SS_ABS)__R.texts.add(gT(SS_ABS[k].t[0]));for(const k in SZ)if(/^ss[A-Z]/.test(k))for(const z of SZ[k]){__R.texts.add(gT(z[1]));z[0]&&z[0]!=='K'&&__R.texts.add(gT(z[0]))}for(const t of[EQ.sshutnadel.n,EQ.sshimmel.n,EQ.ssgans.n,...LORE.laternenkrake,...EN.laternenkrake.lines,...PHASE.laternenkrake,...BOSSRUF.laternenkrake,...FAEH.laternenkrake.map(f=>f.n[0]),BOA_ZEILE.laternenkrake[0],EQ.ssbrosche.n,EQ.ssefeuring.n])__R.texts.add(gT(t));0");
+  await ende(f, s);
+}
+// Haus Rosenau und Haus Goldacker. f.boese: Fenster einschlagen, Becher zurückbringen. f.weg: erst nach dem Siegelfall. f.mitten: das Siegel fällt mitten in den Aufgaben
+async function haeuser(f) {
+  const s = await start(f), { page, abw } = s;
+  await ev(page, 'S.flags.ss=1;0');
+  const ziele = async () => (await ev(page, "goalTeile().side.filter(x=>/^ss[rg]/.test(x.k)).map(x=>(__R.texts.add(gT(x.t)),x.k+(x.z?'':'!'))).sort().join()"));
+  const siegelfall = () => ev(page, "S.seal=false;S.chap=4;Object.assign(S.flags,{route:1,endB:1,stadtR:1,auEnde:1,au:7,auW:'o',k6End:1,k6:7,k7End:1,k7:6,livGrab:1,turmTop:1});0");
+  await geh(page, 'sonnenseite', 13, 14); await bild(s, f, '01-allee');
+  // Zu Fuß durch beide Türen
+  for (const [x, m] of [[4, 'ssrose'], [23, 'ssgold']]) { await geh(page, 'sonnenseite', x, 7); await page.keyboard.down('ArrowUp'); if (!await warteAuf(page, `S.map==='${m}'`, 6000)) abw.push(m + ': Tür führt nicht hinein'); await page.keyboard.up('ArrowUp'); await sleep(200); await frei(page);
+    await page.keyboard.down('ArrowDown'); if (!await warteAuf(page, "S.map==='sonnenseite'", 6000)) abw.push(m + ': kein Weg hinaus'); await page.keyboard.up('ArrowDown'); await sleep(200); await frei(page); }
+  const moebel = { ssrose: ['ssglas', 'ssglastisch', 'ssf1', 'sshut0', 'sshut1', 'ssputz', 'sssofa', 'sshiero'], ssgold: ['ssbecher', 'sskamin', 'sskarte', 'sstee', 'sssofa', 'ssherd', 'sspfannen', 'ssmehl', 'ssferdinand'] };
+  await geh(page, 'ssrose', 8, 10); await bild(s, f, '02-rosenau');
+  if (!f.weg) {
+    await rede(s, 'ssadelheid', [['Glas für das Fenster|glass for the window', 1]]); soll(abw, 'Absage', await flag(page, 'ssR'), undefined);
+    await rede(s, 'sshiero', [['Glas für das Fenster|glass for the window', 0]]); soll(abw, 'ssR', await flag(page, 'ssR'), 1); soll(abw, 'Ziele', await ziele(), 'ssr1,ssr2,ssr3');
+    for (const id of ['ssadelheid', ...moebel.ssrose]) await rede(s, id);
+    await geh(page, 'bucht', 16, 12); await bild(s, f, '03-blau'); await rede(s, 'ssblau'); await geh(page, 'kessel', 14, 12); await bild(s, f, '04-schwarz'); await rede(s, 'ssschwarz');
+    soll(abw, 'Ziele', await ziele(), 'ssr1');
+    if (!f.mitten) {
+      await geh(page, 'sonnenseite', 13, 14); await rede(s, 'ssflorin'); await rede(s, 'ssflorin'); soll(abw, 'Ziele', await ziele(), 'ssr'); await geh(page, 'ssrose', 8, 10);
+      await rede(s, 'sshiero', [['Was erzählt|What does', f.boese ? 0 : 1], ['anlegen|equip', 0]]); soll(abw, 'ssR', await flag(page, 'ssR'), 2); soll(abw, 'ssRw', await flag(page, 'ssRw'), f.boese ? 0 : 3); soll(abw, 'Nadel', await ev(page, 'S.gear.sshutnadel!==undefined'), true); soll(abw, 'Ziele', await ziele(), '');
+      await bild(s, f, '05-sieg'); for (const id of ['ssadelheid', 'ssadelheid', 'sshiero', 'ssglas']) await rede(s, id);
+    }
+  }
+  await geh(page, 'ssgold', 7, 10); await bild(s, f, '06-goldacker');
+  if (!f.weg) {
+    await rede(s, 'ssminna'); await rede(s, 'ssadelgund', [['fehlenden Becher|missing cup', 1]]); soll(abw, 'Absage', await flag(page, 'ssG'), undefined);
+    await rede(s, 'ssadelgund', [['fehlenden Becher|missing cup', 0]]); soll(abw, 'Ziele', (await ziele()).replace(/,?ssr1/, ''), 'ssg1,ssg2,ssg3'); await rede(s, 'ssadelgund');
+    for (const id of moebel.ssgold) await rede(s, id); soll(abw, 'Ziele', (await ziele()).replace(/,?ssr1/, ''), 'ssg3');
+    await rede(s, 'ssminna'); soll(abw, 'Minna zu früh', await flag(page, 'ssGm'), undefined);
+    if (!f.mitten) {
+      await geh(page, 'sonnenseite', 13, 14); await rede(s, 'ssburga'); soll(abw, 'Ziele', await ziele(), 'ssg'); await geh(page, 'ssgold', 15, 8); await ev(page, 'window.__g=S.gold;0');
+      await rede(s, 'ssminna', [['mit dem Becher|with the cup', f.boese ? 1 : 0], ['anlegen|equip', 0]]); soll(abw, 'ssBecher', await flag(page, 'ssBecher'), f.boese ? 2 : 1); soll(abw, 'Gold', await ev(page, 'S.gold-__g'), f.boese ? 800 : 0); soll(abw, 'Feder', await ev(page, 'S.gear.ssgans!==undefined'), !f.boese);
+      soll(abw, 'Ziele', await ziele(), ''); await bild(s, f, '07-danach');
+      for (const id of ['ssadelgund', 'ssadelgund', 'ssferdinand', 'ssbecher', 'ssmehl', ...(f.boese ? ['ssbertha', 'ssbertha'] : ['ssminna', 'ssminna'])]) await rede(s, id);
+    }
+    await siegelfall();
+  }
+  // Nach dem Siegelfall
+  soll(abw, 'Ziele danach', await ziele(), [!f.weg && !f.boese && 'ssg', !f.weg && 'ssr'].filter(Boolean).join());
+  await geh(page, 'sonnenseite', 13, 14); await rede(s, 'sseusebius'); await rede(s, 'ssburga'); await rede(s, 'ssflorin');
+  await geh(page, 'thron', 9, 24); soll(abw, 'Adelheid im Schloss', await ev(page, "ents().some(e=>e.id==='hof2')"), false);
+  await geh(page, 'ssrose', 8, 10); await bild(s, f, '08-war-es-so'); for (const id of moebel.ssrose) await rede(s, id);
+  await rede(s, 'ssadelheid', [['War es so|Was it like', f.boese ? 1 : 0], ['anlegen|equip', 0]]); soll(abw, 'ssFenster', await flag(page, 'ssFenster'), f.boese ? 2 : 1); soll(abw, 'Himmel', await ev(page, 'S.gear.sshimmel!==undefined'), true);
+  if (f.boese) { soll(abw, 'hinaus', await ev(page, 'S.map'), 'sonnenseite'); await rede(s, 'sseusebius'); await geh(page, 'ssrose', 8, 10); soll(abw, 'Adelheid fort', await ev(page, "ents().some(e=>e.id==='ssadelheid')"), false); }
+  else { await bild(s, f, '09-kreide'); await rede(s, 'ssadelheid'); await rede(s, 'ssglas'); await geh(page, 'sonnenseite', 13, 14); await rede(s, 'sseusebius'); await geh(page, 'ssrose', 8, 10); soll(abw, 'neues Bild', await ev(page, 'ssBildV()'), 4); await rede(s, 'ssadelheid'); await rede(s, 'ssadelheid'); }
+  await bild(s, f, '10-fenster'); await rede(s, 'ssglas'); await rede(s, 'sshiero'); await rede(s, 'sshut1');
+  await geh(page, 'ssgold', 15, 8); await bild(s, f, '11-kueche'); for (const id of [...moebel.ssgold, 'ssadelgund', 'sstruhe1', 'sstruhe2']) await rede(s, id);
+  if (f.boese) { await rede(s, 'ssbertha'); await rede(s, 'ssbecher'); soll(abw, 'ssNamen', await flag(page, 'ssNamen'), 2); }
+  else { await rede(s, 'ssminna', [['anlegen|equip', 0]]); soll(abw, 'ssNamen', await flag(page, 'ssNamen'), 1); soll(abw, 'Feder', await ev(page, 'S.gear.ssgans'), await ev(page, "S.party.some(m=>Object.values(m.eq).includes('ssgans'))") ? 0 : 1); await rede(s, 'ssminna'); }
+  soll(abw, 'Ziele übrig', await ziele(), '');
+  soll(abw, 'Tafeln', await ev(page, `absTafeln('urteil').filter(t=>/Rosenau|Goldacker/.test(t.n)).length+','+absTafeln('licht').filter(t=>/Rosenau|Goldacker/.test(t.n)).length`), '2,0');
+  await geh(page, 'thron', 9, 24); soll(abw, 'Adelheid im Schloss', await ev(page, "ents().some(e=>e.id==='hof2')"), !f.boese);
   await ende(f, s);
 }
 // Wann das Tor offen ist, ob man überall hinkommt und wieder hinaus
@@ -169,8 +224,8 @@ async function tor(f) {
   const erreicht = `(m,x,y)=>{S.map=m;placePlayer(x,y);const E=ents(),zu=new Set(E.map(e=>e.x+','+e.y)),M=MAPS[m],Q=[[x,y]],D=new Set([x+','+y]),R=[];while(Q.length){const[a,b]=Q.shift();for(const[i,j]of[[0,1],[1,0],[0,-1],[-1,0]]){const u=a+i,v=b+j,k=u+','+v;if(D.has(k)||!M.rows[v]||!M.rows[v][u]||SOLID.has(M.rows[v][u])||zu.has(k))continue;D.add(k);if(!M.exits.some(e=>e.x===u&&e.y===v))Q.push([u,v])}}
     if(zu.has(x+','+y))R.push(m+': Eingang belegt');const nah=e=>[[0,1],[1,0],[0,-1],[-1,0]].some(([i,j])=>D.has((e.x+i)+','+(e.y+j)));for(const e of E)if(/^ss/.test(e.id)&&!/_\\d+$|^ssaus|2$/.test(e.id)&&!nah(e)&&!E.some(o=>o.id.startsWith(e.id+'_')&&nah(o)))R.push(m+': '+e.id+' nicht erreichbar');
     for(const e of M.exits)if(!D.has(e.x+','+e.y))R.push(m+': Ausgang '+e.x+','+e.y);for(const e of M.exits)if(SOLID.has(MAPS[e.to].rows[e.ty][e.tx]))R.push(m+': Ziel fest '+e.to);return R}`;
-  for (const z of ['S.flags.ssL=0', 'S.flags.ssL=1;S.flags.ssE=1', 'S.flags.ssL=9;S.flags.ssBuch=1;S.flags.ssE=9;S.flags.ssEfeu=1', 'S.flags.route=1;S.seal=false', 'S.flags.ssEfeu=2;S.flags.ssBuch=2'])
-    for (const [m, x, y] of [['sonnenseite', 13, 16], ['sonnenseite', 5, 14], ['sonnenseite', 22, 14], ['sslinden', 7, 11], ['ssraben', 8, 11], ['leuchtturm', 5, 10], ['leuchtturm', 8, 5], ['leuchtlampe', 8, 9], ['stadt', 19, 1]])
+  for (const z of ['S.flags.ssL=0', 'S.flags.ssL=1;S.flags.ssE=1', 'S.flags.ssL=9;S.flags.ssBuch=1;S.flags.ssE=9;S.flags.ssEfeu=1', 'S.flags.route=1;S.seal=false', 'S.flags.ssEfeu=2;S.flags.ssBuch=2', 'S.flags.ssFenster=1;S.flags.ssBecher=2', 'S.flags.ssFenster=2;S.flags.ssBecher=1', 'S.flags.route=0;S.seal=true;S.flags.ssR=1;S.flags.ssG=1'])
+    for (const [m, x, y] of [['sonnenseite', 13, 16], ['sonnenseite', 5, 14], ['sonnenseite', 22, 14], ['sslinden', 7, 11], ['ssraben', 8, 11], ['ssrose', 8, 11], ['ssgold', 7, 11], ['leuchtturm', 5, 10], ['leuchtturm', 8, 5], ['leuchtlampe', 8, 9], ['stadt', 19, 1]])
       for (const r of JSON.parse(await ev(page, `${z};JSON.stringify((${erreicht})('${m}',${x},${y}))`))) if (m !== 'stadt' || /19,0|belegt|sstor/.test(r)) abw.push(z + ' ' + r);
   await ende(f, s);
 }
@@ -178,6 +233,7 @@ const nur = ARG.nur ? String(ARG.nur).split(',') : null;
 const q = [
   [beide, { name: 'gut-de', lang: 'de', kampf: 1 }], [beide, { name: 'boese-en-kaela', lang: 'en', fem: 1, boese: 1 }], [beide, { name: 'gut-en', lang: 'en' }],
   [beide, { name: 'weg-de', lang: 'de', weg: 1 }], [beide, { name: 'weg-en', lang: 'en', weg: 1 }], [tor, { name: 'tor-de', lang: 'de' }],
+  [haeuser, { name: 'haus-gut-de', lang: 'de' }], [haeuser, { name: 'haus-boese-en-kaela', lang: 'en', fem: 1, boese: 1 }], [haeuser, { name: 'haus-weg-en', lang: 'en', weg: 1 }], [haeuser, { name: 'haus-mitten-de', lang: 'de', mitten: 1 }],
 ].filter(([, f]) => !nur || nur.includes(f.name));
 await Promise.all(Array.from({ length: Number(ARG.parallel || 3) }, async () => { while (q.length) { const [fn, f] = q.shift(); try { await fn(f); } catch (e) { ergebnisse.push({ name: f.name, abw: ['Absturz: ' + String(e.stack || e).slice(0, 400)], texte: [] }); log('Absturz', f.name, e.message); } } }));
 let md = '# Test „Die Sonnenseite“\n\n';

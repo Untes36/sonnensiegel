@@ -24,26 +24,30 @@ MAPS.sonnenseite={name:'Sonnenseite',bg:'stadt',lv:10,rows:[
   '#ƁƁƁƁƁƁƁƁƁƁƁ#,,#ƁƁƁƁƁƁƁƁƁƁƁ#',
   '#ƁƁƁƁƁƁƁƁƁƁƁ#,,#ƁƁƁƁƁƁƁƁƁƁƁ#',
   '#############,,#############'],
-  exits:[{x:13,y:17,to:'stadt',tx:19,ty:1},{x:14,y:17,to:'stadt',tx:19,ty:1},{x:5,y:13,to:'sslinden',tx:7,ty:11},{x:22,y:13,to:'ssraben',tx:8,ty:11}]};
+  exits:[{x:13,y:17,to:'stadt',tx:19,ty:1},{x:14,y:17,to:'stadt',tx:19,ty:1},{x:5,y:13,to:'sslinden',tx:7,ty:11},{x:22,y:13,to:'ssraben',tx:8,ty:11},{x:4,y:6,to:'ssrose',tx:8,ty:11},{x:23,y:6,to:'ssgold',tx:7,ty:11}]};
 // Ł Wand, ł Boden. Drei Reihen Mauer darüber und zwei darunter, damit der Raum mitten im Bild sitzt
 const ssRaum=(b,t)=>[...Array(4).fill('Ł'.repeat(b)),...Array(8).fill('Ł'+'ł'.repeat(b-2)+'Ł'),'Ł'.repeat(t)+'ł'+'Ł'.repeat(b-t-1),...Array(2).fill('Ł'.repeat(b))];
 MAPS.sslinden={name:'Haus Lindenfels',bg:'stadt',lv:10,rows:ssRaum(14,7),exits:[{x:7,y:12,to:'sonnenseite',tx:5,ty:14}]};
 MAPS.ssraben={name:'Haus Rabenau',bg:'stadt',lv:10,rows:ssRaum(16,8),exits:[{x:8,y:12,to:'sonnenseite',tx:22,ty:14}]};
+MAPS.ssrose={name:'Haus Rosenau',bg:'stadt',lv:10,rows:ssRaum(16,8),exits:[{x:8,y:12,to:'sonnenseite',tx:4,ty:7}]};
+// Haus Goldacker: links der Salon, rechts hinter der Wand die Küche
+MAPS.ssgold={name:'Haus Goldacker',bg:'stadt',lv:10,rows:ssRaum(19,7).map((z,y)=>y>3&&y<9?z.slice(0,12)+'Ł'+z.slice(13):z),exits:[{x:7,y:12,to:'sonnenseite',tx:23,ty:7}]};
 // Der Leuchtturm in der Möwenbucht: unten die Stube, oben die Lampe. Rund, soweit das mit Feldern geht
 MAPS.leuchtturm={name:'Leuchtturm, die Stube',bg:'bucht',lv:12,rows:[
   'ŁŁŁŁŁŁŁŁŁŁŁŁ','ŁŁŁŁŁŁŁŁŁŁŁŁ','ŁŁŁŁŁŁŁŁŁŁŁŁ','ŁŁŁŁŁŁŁŁŁŁŁŁ','ŁŁłłłłłłłłŁŁ','ŁłłłłłłłłłłŁ','ŁłłłłłłłłłłŁ','ŁłłłłłłłłłłŁ','ŁłłłłłłłłłłŁ','ŁłłłłłłłłłłŁ','ŁŁłłłłłłłłŁŁ','ŁŁŁłłłłłłŁŁŁ','ŁŁŁŁŁłŁŁŁŁŁŁ','ŁŁŁŁŁŁŁŁŁŁŁŁ','ŁŁŁŁŁŁŁŁŁŁŁŁ'],
   exits:[{x:5,y:12,to:'bucht',tx:19,ty:15}]};
 MAPS.leuchtlampe={name:'Leuchtturm, die Lampe',bg:'leuchtturm',lv:12,rows:MAPS.leuchtturm.rows.map((z,y)=>y===12?'Ł'.repeat(12):z),exits:[]};
-OUTDOOR.add('sonnenseite');for(const k of['sslinden','ssraben','leuchtturm','leuchtlampe'])ORT_IMMER.add(k);
-Object.assign(SOLL_LV,{sonnenseite:10,sslinden:10,ssraben:10,leuchtturm:12,leuchtlampe:12});
-Object.assign(KG_KARTE,{sonnenseite:'stadt',sslinden:'stadt',ssraben:'stadt',leuchtturm:'leuchtturm',leuchtlampe:'leuchtturm'});
-Object.assign(WMN,{sonnenseite:'Sonnenseite',sslinden:'Haus Lindenfels',ssraben:'Haus Rabenau',leuchtturm:'Leuchtturm',leuchtlampe:'Leuchtturm'});
-Object.assign(WELT_ZU,{sonnenseite:'stadt',sslinden:'stadt',ssraben:'stadt',leuchtturm:'bucht',leuchtlampe:'bucht'});
+OUTDOOR.add('sonnenseite');for(const k of['sslinden','ssraben','ssrose','ssgold','leuchtturm','leuchtlampe'])ORT_IMMER.add(k);
+Object.assign(SOLL_LV,{sonnenseite:10,sslinden:10,ssraben:10,ssrose:10,ssgold:10,leuchtturm:12,leuchtlampe:12});
+Object.assign(KG_KARTE,{sonnenseite:'stadt',sslinden:'stadt',ssraben:'stadt',ssrose:'stadt',ssgold:'stadt',leuchtturm:'leuchtturm',leuchtlampe:'leuchtturm'});
+Object.assign(WMN,{sonnenseite:'Sonnenseite',sslinden:'Haus Lindenfels',ssraben:'Haus Rabenau',ssrose:'Haus Rosenau',ssgold:'Haus Goldacker',leuchtturm:'Leuchtturm',leuchtlampe:'Leuchtturm'});
+Object.assign(WELT_ZU,{sonnenseite:'stadt',sslinden:'stadt',ssraben:'stadt',ssrose:'stadt',ssgold:'stadt',leuchtturm:'bucht',leuchtlampe:'bucht'});
 NO_TRAVEL.leuchtturm=NO_TRAVEL.leuchtlampe='Ringsum ist nur Wasser. Erst zurück mit dem Boot.';
 GB_STIL.sonnenseite={dach:['blau'],wand:['#efe8d8','#cfc4ac','#ffffff'],balken:'#a88a4c',je:{2:'rot',10:'schiefer',21:'gruen',3:'blau',20:'braun'}};
 LI_ORT.sonnenseite=LI_ORT.stadt;
 LI_ORT.sslinden={art:'innen',t:['#ffeed4','#b4a8cc'],kante:['255,226,170',.6],strahl:['255,232,180',.16,4],radius:[88,'255,214,150',.4]};
 LI_ORT.ssraben={...LI_ORT.sslinden,t:['#fff0d0','#b8b0c0'],radius:[96,'255,210,140',.45]};
+LI_ORT.ssrose={...LI_ORT.sslinden,t:['#fff2e6','#c0b0cc'],radius:[96,'255,220,190',.4]};LI_ORT.ssgold={...LI_ORT.sslinden,t:['#fff0c8','#b8b098'],radius:[96,'255,214,120',.45]};
 LI_ORT.leuchtturm={art:'innen',t:['#ffe6c0','#8c96c0'],kante:['200,216,255',.6],radius:[84,'255,206,130',.5]};
 LI_ORT.leuchtlampe={art:'innen',t:['#e8ecff','#8a94c8'],kante:['180,204,255',.8],radius:[90,'200,214,255',.35]};
 WE_ORT.sonnenseite={w:WE_TAL};
@@ -67,11 +71,13 @@ SOLID.add('Ɓ');SOLID.add('Ł');
     lsArt(name,9,(x,y)=>lsHell(lsC('#2e2432'),.9+.2*lsRausch(x,y,8,s)),{hoch:14,ruhig:1,wand:(x,y,t,h)=>t<1?go:t===9?go:t>9?x%16===0?so[1]:lsHell(so[0],1.05-.2*t/h):(x%8===4&&t%4===2)||(x%8===0&&t%4===0)?mu:lsHell(f[x%8<4?0:1],1.03-.12*t/h),lippe:'#e8c878'})};
   tapete('sswandl',['#5a7a9a','#628298'],'#a8c4d8',['#e4dccc','#b8ac98'],976);
   tapete('sswandr',['#8a4a50','#925258'],'#d89a88',['#6e4a34','#4a2e20'],977);
+  tapete('sswandg',['#d8a0b0','#e0acba'],'#f8dce4',['#f4ece4','#ccb8b8'],986);
+  tapete('sswandk',['#4e6a3c','#567444'],'#d8b848',['#5a3a22','#3a2416'],987);
   // Turm: weiß gekalkter Stein
   const st=R(['#d0ccd0','#c4c0c8','#dcd8da']),sf=lsC('#8e8a98');
   lsArt('sswandt',9,(x,y)=>lsHell(lsC('#2a2838'),.9+.2*lsRausch(x,y,8,978)),{hoch:14,ruhig:1,wand:(x,y,t,h)=>{const j=Math.floor(t/5),xx=x+(j&1)*6,i=Math.floor(xx/12);return t%5===4||xx-i*12===11?sf:lsHell(st[lsRnd(i,j+(y>>4)*3,979)*3|0],1.04-.26*t/h)},lippe:'#f0eef2'});
   LS_KARTE.sonnenseite={',':'pracht',F:'stein',ł:'gasse'};
-  LS_KARTE.sslinden={Ł:'sswandl',ł:'ssparkett'};LS_KARTE.ssraben={Ł:'sswandr',ł:'ssparkett'};
+  LS_KARTE.sslinden={Ł:'sswandl',ł:'ssparkett'};LS_KARTE.ssraben={Ł:'sswandr',ł:'ssparkett'};LS_KARTE.ssrose={Ł:'sswandg',ł:'ssparkett'};LS_KARTE.ssgold={Ł:'sswandk',ł:'ssparkett'};
   LS_KARTE.leuchtturm=LS_KARTE.leuchtlampe={Ł:'sswandt',ł:'ssturmboden'};
   // Teppiche
   const teppich=(x0,y0,b,h,F)=>t=>{t.fillStyle='#2a1420';t.fillRect(x0,y0,b,h);t.fillStyle=F[0];t.fillRect(x0+1,y0+1,b-2,h-2);t.fillStyle=F[1];t.fillRect(x0+3,y0+3,b-6,1);t.fillRect(x0+3,y0+h-4,b-6,1);t.fillRect(x0+3,y0+3,1,h-6);t.fillRect(x0+b-4,y0+3,1,h-6);
@@ -79,6 +85,9 @@ SOLID.add('Ɓ');SOLID.add('Ł');
     for(let x=x0;x<x0+b;x+=3){t.fillStyle='#e8d8b0';t.fillRect(x,y0-1,1,1);t.fillRect(x,y0+h,1,1)}};
   LS_NACH.sslinden=teppich(80,100,82,54,['#38587c','#c8b070','#88a8c8']);
   LS_NACH.ssraben=teppich(80,108,98,50,['#7c2c38','#d8a848','#c86858']);
+  LS_NACH.ssrose=teppich(80,100,98,58,['#a84a6a','#f4d8c0','#e89ab0']);
+  // Goldacker: Teppich im Salon, blanke Steinfliesen in der Küche
+  {const te=teppich(48,104,112,48,['#6a4a18','#e8c050','#a8842c']);LS_NACH.ssgold=t=>{te(t);for(let y=64;y<144;y+=8)for(let x=208;x<288;x+=8){t.fillStyle='#4a4448';t.fillRect(x,y,8,8);t.fillStyle=(x+y)/8%2?'#a89c90':'#978b82';t.fillRect(x,y,7,7);t.fillStyle='#bcb0a2';t.fillRect(x,y,7,1)}}}
   LS_NACH.sonnenseite=t=>{
     // Aurenhall von oben: Dach an Dach, nach unten hin im Dunst
     const D=[['#50689a','#7a94c4'],['#a45a50','#cc8474'],['#6a7896','#94a4c0'],['#8a6448','#b48c68']];
@@ -120,7 +129,7 @@ osDing('sstor',[18,6,52,40],(R,v,Z)=>{for(const x of[-14,20]){Z.block(x,0,10,26,
 const SS_HO=['#4a2a1c','#7a4a2c','#a8703e','#d8a464'];
 Object.assign(ORT_BILD,{
   // Hohes Fenster mit Vorhang, zwei Felder. e.v: Farbe, e.meer: draußen ist die See
-  ssfenster(R,x,y,e){y+=9;const n=nightA(),F=[['#4a6a94','#6a8cb8'],['#8a3440','#b85058'],['#4a4458','#6a6480']][e.v||0];R(x+1,y-34,30,32,'#1a1020');R(x+2,y-33,28,30,'#e8dcc0');R(x+5,y-31,22,26,e.meer?'#1c2c54':n>.3?'#1e2a50':'#9cc4e8');
+  ssfenster(R,x,y,e){y+=9;const n=nightA(),F=[['#4a6a94','#6a8cb8'],['#8a3440','#b85058'],['#4a4458','#6a6480'],['#b05a78','#d888a0'],['#7a5a14','#c89a30']][e.v||0];R(x+1,y-34,30,32,'#1a1020');R(x+2,y-33,28,30,'#e8dcc0');R(x+5,y-31,22,26,e.meer?'#1c2c54':n>.3?'#1e2a50':'#9cc4e8');
     if(e.meer){for(let i=0;i<5;i++)R(x+5+(i*9+now/300|0)%20,y-15+i*2,3,1,'#5a78b0');R(x+5,y-17,22,1,'#34508a')}else if(n<=.3){R(x+7,y-27,9,2,'#e4f0fa');R(x+14,y-22,10,2,'#d4e6f6')}else for(const[a,b]of[[8,4],[15,8],[22,3]])R(x+a,y-32+b,1,1,'#ffffff');
     R(x+15,y-31,2,26,'#e8dcc0');R(x+5,y-19,22,1,'#e8dcc0');if(e.kahl)return;for(const s of[0,1])for(let j=0;j<32;j++){const b=j<20?7-(j>>3):5+(j-20>>2);R(s?x+31-b:x+1,y-35+j,b,1,F[(j>>1)%5===0?0:1])}R(x-1,y-37,34,3,'#8a5c10');R(x-1,y-37,34,1,'#ffe48a')},
   // Schrank für das Silber, zwei Felder. e.leer: Haus Lindenfels hat keines genommen. e.v: Gravuren zu lesen
@@ -139,7 +148,7 @@ Object.assign(ORT_BILD,{
     for(const a of[5,33]){R(x+a,y+1,9,4,'#c8c0d0');R(x+a+2,y-2,5,5,'#1a1020');R(x+a+3,y-1,3,3,e.tee?'#a86a30':'#ffffff')}
     R(x+19,y-7,11,9,'#1a1020');R(x+20,y-6,9,7,'#c8d0e0');R(x+20,y-6,3,7,'#ffffff');R(x+23,y-9,3,3,'#c8d0e0');R(x+30,y-5,3,2,'#c8d0e0');
     if(e.tee)for(let i=0;i<3;i++){const k=(now/1500+i/3)%1;g.globalAlpha=.5*(1-k);R(x+24+Math.sin(k*6+i)*2,y-10-k*12,1,2,'#ffffff')}g.globalAlpha=1},
-  sssofa(R,x,y,e){const F=[['#38587c','#5478a0','#88a8cc'],['#7a2c38','#a04450','#cc7078']][e.v||0];R(x,y+13,32,3,'rgba(8,8,20,.35)');R(x-1,y-9,34,24,'#1a1020');R(x,y-8,32,12,F[1]);R(x,y-8,32,2,'#d8aa48');for(const a of[6,16,26])R(x+a,y-3,1,1,F[0]);R(x,y+2,4,10,F[0]);R(x+28,y+2,4,10,F[0]);R(x+4,y+3,24,7,F[2]);R(x+4,y+9,24,3,F[1])},
+  sssofa(R,x,y,e){const F=[['#38587c','#5478a0','#88a8cc'],['#7a2c38','#a04450','#cc7078'],['#a85870','#d08898','#f0b8c4'],['#6a5a1c','#94802c','#c4ac4c']][e.v||0];R(x,y+13,32,3,'rgba(8,8,20,.35)');R(x-1,y-9,34,24,'#1a1020');R(x,y-8,32,12,F[1]);R(x,y-8,32,2,'#d8aa48');for(const a of[6,16,26])R(x+a,y-3,1,1,F[0]);R(x,y+2,4,10,F[0]);R(x+28,y+2,4,10,F[0]);R(x+4,y+3,24,7,F[2]);R(x+4,y+9,24,3,F[1])},
   // Bild eines Mannes; e.v 1: umgedreht aufgehängt
   ssbild(R,x,y,e){y+=5;R(x,y-22,16,20,'#8a5c10');R(x+1,y-21,14,18,'#ffe48a');R(x+2,y-20,12,16,e.v?'#8a6a48':'#3a4a5c');if(e.v){R(x+3,y-14,10,1,'#6a4a30');R(x+7,y-19,1,14,'#6a4a30');return}R(x+5,y-17,6,6,'#eac8a8');R(x+5,y-18,6,3,'#c8c4cc');R(x+5,y-12,6,2,'#c8c4cc');R(x+4,y-10,8,6,'#28384c');R(x+7,y-10,2,4,'#e8e4ea')},
   // Schreibpult mit einem Stapel Briefe, zwei Felder
@@ -156,6 +165,51 @@ Object.assign(ORT_BILD,{
   ssschirm(R,x,y){const w=Math.floor(now/260)%5===0?1:0;R(x-3,y+13,56,3,'rgba(8,8,20,.35)');for(let i=0;i<4;i++){const a=x-3+i*14+w,h=i&1?2:0;R(a,y-24+h,14,38,'#1a1020');R(a+1,y-23+h,12,36,i&1?'#d8c49c':'#e8d8b4');R(a+1,y-23+h,12,1,'#ffe48a');for(const[b,c,q]of[[3,8,'#c86a88'],[7,15,'#38587c'],[4,24,'#c86a88']]){R(a+b,y-23+h+c,3,3,q);R(a+b+1,y-20+h+c,1,4,'#4a7a3a')}}
     const p=(now/2300)%1;if(p>.8)R(x+20+(p-.8)*60,y-27-(p-.8)*40,3,2,'#3c7a3c')},
   ssgruenabfall(R,x,y){for(let i=0;i<30;i++)R(x+lsRnd(i,1,985)*22-3,y+5+lsRnd(i,2,985)*9,3,1,['#2a5c30','#3c7a3c','#1c4024'][i%3])},
+  // Das Fenster für Kaels Sieg, drei Felder breit, im Holzrahmen. e.v: 0 leer mit Kreidestrichen, 1 der Sieg, 2 der Sieg ohne Siegel gesehen,
+  // 3 neu vorgezeichnet, 4 mit den Menschen von Weidenau, 5 eingeschlagen. e.klein: ein handgroßer Schatten in der Ecke
+  ssglas(R,x,y,e){const v=e.v||0,X=x-1,Y=y-42,P=(a,b,w,h,c)=>R(X+a,Y+b,w,h,c),B='#141020';
+    R(x-3,y+13,56,3,'rgba(8,8,20,.35)');for(const a of[2,42]){R(x+a-1,y+4,6,11,'#1a1020');R(x+a,y+4,4,10,SS_HO[1]);R(x+a,y+4,1,10,SS_HO[2])}
+    P(-3,-3,56,54,'#1a1020');P(-2,-2,54,52,SS_HO[2]);P(-2,-2,54,1,SS_HO[3]);P(-1,-1,52,50,B);
+    if(v===0||v===3){P(0,0,50,48,'#cdd8e4');for(let i=0;i<48;i+=3)P(4+i/3,i,1,2,'#e4ecf4');for(const a of[16,33])P(a,0,1,48,'#8a94a8');P(0,24,50,1,'#8a94a8');const c='#5a6684';
+      if(v===0){for(let i=0;i<14;i++)P(25+Math.cos(i*.45)*7|0,9+Math.sin(i*.45)*6|0,1,1,c);P(24,20,2,18,c);P(18,26,14,1,c);P(33,10,1,18,c)}
+      else for(const[a,h]of[[7,14],[15,18],[23,17],[30,11],[36,19],[43,15]]){P(a-2,43-h,4,1,c);P(a-2,47-h,4,1,c);P(a-3,43-h,1,4,c);P(a+2,43-h,1,4,c);P(a-3,48-h,1,h-2,c);P(a+2,48-h,1,h-2,c)}
+      return}
+    if(v===5){P(0,0,50,48,'#d8a0b0');for(let j=0;j<48;j+=6)P(0,j,50,1,'#c890a2');for(const[a,b,w,h,c]of[[0,0,11,5,'#3a7ac8'],[0,5,6,8,'#4a8ad8'],[38,0,12,4,'#ffd860'],[45,4,5,9,'#3a7ac8'],[0,40,9,8,'#2a2028'],[9,44,8,4,'#2a2028'],[41,42,9,6,'#2a2028'],[30,45,8,3,'#5a8a4a']]){P(a-1,b,w+2,h+1,B);P(a,b,w,h,c);P(a,b,w,1,'#ffffff')}
+      for(let i=0;i<16;i++)R(x+lsRnd(i,1,996)*50-2,y+9+lsRnd(i,2,996)*6,2,1,['#3a7ac8','#ffd860','#2a2028','#ffffff'][i%4]);return}
+    // Himmel und Sonne
+    const b=['#3a7ac8','#4a8ad8','#5c9ae0','#3470b8'];for(let j=0;j<4;j++)for(let i=0;i<5;i++){P(i*10,j*9,10,9,B);P(i*10,j*9,9,8,b[(i*3+j*2)%4]);P(i*10+1,j*9+1,3,1,'#9cc8f8')}
+    const so=(a,q,r)=>{for(let j=-r;j<=r;j++){const w=Math.sqrt(r*r-j*j)|0;P(a-w,q+j,w*2,1,j<-1?'#fff0a0':'#ffc838')}for(let i=0;i<8;i++){const k=i*.785;for(let d=r+1;d<r+5;d++)P(a+Math.cos(k)*d,q+Math.sin(k)*d,1,1,'#ffe070')}};
+    if(v===4){so(42,7,4);P(0,34,50,14,B);P(0,35,50,13,'#5a8a4a');for(let i=0;i<50;i+=10)P(i,35,1,13,B);
+      // ein Haus, in dessen Fenster das Glas mit dem Stern sitzt
+      P(1,15,17,21,B);P(2,24,15,12,'#c89a68');for(let j=0;j<8;j++)P(9-j,16+j,1+j*2,1,'#a84a3c');P(6,26,7,7,B);P(7,27,5,5,'#8a7a5c');P(9,27,1,5,'#fff4c0');P(7,29,5,1,'#fff4c0');
+      for(const[a,h,c,k,l]of[[21,15,'#c84a50','#7a4a2a',1],[27,18,'#3a5a9a','#3a2a24',0],[33,17,'#d8a040','#d8d4dc',1],[38,10,'#7a5aa0','#a86a30',0],[43,16,'#4a7a5a','#5a3a24',0],[24,8,'#e8e0d0','#d8a860',1]]){const q=46-h;P(a-3,q-1,7,h+2,B);P(a-2,q+5,5,h-5,c);P(a-2,q+5,1,h-5,'#ffffff');P(a-1,q+1,3,4,'#f0c8a0');P(a-1,q,3,1,k);if(l){P(a-2,q+1,1,4,k);P(a+2,q+1,1,4,k)}}
+      P(46,27,1,20,'#8a5c30');P(45,26,3,1,'#ffe070')}
+    else{so(25,9,6);P(0,38,50,10,B);P(0,39,50,9,'#c84a3a');for(let i=0;i<50;i+=8){P(i,39,1,9,B);if(i<46)P(i+2,40,3,1,'#ff9a50')}
+      const S_=v===2?['#3a2a26','#6a4c3a']:['#181420','#2c2438'];
+      for(const[a,h,s]of[[5,23,1],[13,17,1],[37,18,-1],[44,24,-1]]){for(let j=0;j<h;j++){const w=2+j*.22|0;P(a-w,47-h+j,w*2,1,S_[0]);P(a-w+1,47-h+j,1,1,S_[1])}P(a+s*4,47-h+7,3,2,S_[0]);if(v===1){P(a-1,49-h,1,1,'#ff3a3a');P(a+1,49-h,1,1,'#ff3a3a')}}
+      if(e.klein){P(30,38,4,9,'#ff9a50');P(31,40,3,7,S_[0]);P(32,39,1,1,S_[0]);P(33,43,2,1,S_[0]);if(v===1)P(32,41,1,1,'#ff3a3a')}
+      // Kael in Gold, das Schwert erhoben
+      P(20,16,11,31,B);{const h=S&&S.fem?['#c86a2c','#e89a50']:['#e0b040','#f8dc80'];P(20,15,11,S&&S.fem?14:8,B);P(21,16,9,S&&S.fem?12:6,h[0]);P(21,16,9,2,h[1]);P(23,18,5,5,'#f0c8a0');P(24,19,1,1,B);P(26,19,1,1,B);P(24,21,3,1,'#a84a3c')}P(17,25,4,3,B);P(18,25,3,2,'#ffd860');P(21,24,9,13,'#ffd860');P(21,24,3,13,'#fff4c0');P(24,27,3,3,'#ffffff');P(22,37,3,10,'#c8963c');P(26,37,3,10,'#c8963c');P(30,22,4,5,B);P(30,23,3,3,'#ffd860');if(S&&S.fem){P(33,2,1,36,'#8a5c30');P(34,2,1,36,B);for(let i=0;i<12;i++)P(33+i,2+(i*i/22|0),2,2,'#ffffff')}else{P(32,3,3,18,B);P(33,4,1,16,'#ffffff');P(31,20,5,1,'#c8963c')}
+      if(v===2){const p=.5+.5*Math.sin(now/420);for(const[a,q]of[[0,0],[-1,0],[1,0],[0,-1],[0,1]])P(44+a,32+q,1,1,p>.4?'#ffe8c0':'#b89878')}}
+    P(0,0,1,48,'rgba(255,255,255,.25)');g.save();g.globalAlpha=.1+.02*Math.sin(now/700);for(let i=0;i<3;i++){g.fillStyle=[ '#4a8ad8','#ffd860',v===4?'#5a8a4a':'#c84a3a'][i];g.fillRect(x+i*16-4,y+15,18,14)}g.restore()},
+  // Eine Glasscherbe auf dem Boden. e.v: 0 blau, 1 schwarz
+  ssscherbe(R,x,y,e){const F=e.v?['#120e16','#4a4048','#a89890']:['#1c3a70','#4a90e0','#d0ecff'],p=(now/60|0)%40;R(x+3,y+12,11,2,'rgba(8,8,20,.35)');R(x+4,y+5,8,7,F[0]);R(x+6,y+3,4,10,F[0]);R(x+5,y+6,6,5,F[1]);R(x+7,y+4,2,2,F[1]);R(x+6,y+6,2,2,F[2]);if(p<8){const a=x+8,b=y+4;R(a,b-3,1,7,'#ffffff');R(a-3,b,7,1,'#ffffff')}},
+  // Hutständer. e.v: Farben, e.leer: verkauft
+  sshut(R,x,y,e){R(x+2,y+13,12,2,'rgba(8,8,20,.35)');R(x+3,y+11,10,3,'#1a1020');R(x+4,y+11,8,2,SS_HO[1]);R(x+7,y-19,3,31,'#1a1020');R(x+8,y-19,1,30,SS_HO[2]);for(const b of[-17,-7,3])R(x+3,y+b+3,10,1,SS_HO[2]);if(e.leer)return;
+    const F=[['#c84a6a','#ffe070'],['#4a7ab8','#ffffff'],['#e8c04a','#c84a50'],['#7a5aa8','#a8e0a0'],['#4a8a5a','#ffb0c8'],['#f0e8e0','#c84a6a']];for(let i=0;i<3;i++){const[c,f]=F[((e.v||0)*3+i)%6],b=y-17+i*10,s=i%2?-1:1;R(x-1,b,18,4,'#1a1020');R(x,b+1,16,2,c);R(x+3,b-5,10,6,'#1a1020');R(x+4,b-4,8,5,c);R(x+4,b-1,8,1,f);R(x+(s>0?11:2),b-7,3,5,f);R(x+(s>0?13:1),b-8,2,3,f)}},
+  // Frisiertisch mit Spiegel, zwei Felder
+  ssputz(R,x,y){R(x-1,y-1,34,16,'#1a1020');R(x,y,32,14,'#f0e4dc');R(x,y,32,2,'#ffffff');R(x+2,y+4,12,8,'#dcc8c0');R(x+18,y+4,12,8,'#dcc8c0');R(x+7,y+7,2,1,'#c8963c');R(x+23,y+7,2,1,'#c8963c');R(x+7,y-24,18,24,'#8a5c10');R(x+8,y-25,16,24,'#ffe48a');R(x+10,y-22,12,19,'#a8c8e0');R(x+11,y-21,3,10,'#e4f4ff');for(const[a,c]of[[2,'#c84a6a'],[27,'#7a5aa8']]){R(x+a,y-5,4,5,'#1a1020');R(x+a+1,y-4,2,4,c)}},
+  // Werktisch des Glasmalers, zwei Felder. e.b, e.g, e.s: das blaue, goldene und schwarze Glas liegt da
+  ssglastisch(R,x,y,e){R(x,y+13,32,3,'rgba(8,8,20,.35)');for(const a of[2,26]){R(x+a,y+5,4,10,'#1a1020');R(x+a+1,y+5,2,9,SS_HO[1])}R(x-1,y-3,34,10,'#1a1020');R(x,y-2,32,7,'#a88a68');R(x,y-2,32,1,'#d0b48c');for(const[a,c]of[[2,'#c84a3a'],[6,'#5a8a4a']]){R(x+a,y-1,4,4,'#1a1020');R(x+a+1,y,2,2,c)}
+    for(const[k,a,c,h]of[[e.b,11,'#4a8ad8','#bce0ff'],[e.g,17,'#ffc838','#fff4c0'],[e.s,23,'#2a2028','#7a6a60']])if(k){R(x+a,y-3,6,6,'#1a1020');R(x+a+1,y-2,4,4,c);R(x+a+1,y-2,2,1,h)}R(x+29,y-7,2,7,'#1a1020');R(x+29,y-8,2,2,'#e8e0d0')},
+  // Schrank mit den Taufbechern, zwei Felder. e.n: wie viele, e.v: Gravuren zu lesen
+  ssbecher(R,x,y,e){R(x-1,y-25,34,41,'#1a1020');R(x,y-24,32,38,SS_HO[1]);R(x,y-24,32,2,SS_HO[3]);R(x+2,y-21,28,32,'#20182c');const p=.5+.5*Math.sin(now/500),gl=(now/45|0)%110;for(let i=0;i<12;i++){const a=x+4+(i%4)*7,b=y-18+(i/4|0)*10;if(i%4===0)R(x+2,b+6,28,2,SS_HO[2]);if(i===5&&(e.n||12)<12){R(a,b+5,5,1,'#4a3a5a');continue}R(a,b,5,4,'#8a90a4');R(a,b,2,4,'#f0f4ff');R(a+1,b+4,3,1,'#6a7086');R(a,b+5,5,1,'#c8d0e0');if(e.v)R(a+1,b+2,3,1,p>.5?'#4a3a6a':'#7a6a9a');else if(gl===i*3)R(a+1,b-1,2,3,'#ffffff')}R(x+14,y+11,4,3,'#ffe48a')},
+  // Landkarte mit goldenen Nadeln, zwei Felder
+  sskarte(R,x,y){y+=15;R(x,y-31,32,26,'#1a1020');R(x+1,y-30,30,24,'#8a5c10');R(x+2,y-29,28,22,'#e8d8b0');for(const[a,b,w,h,c]of[[4,-27,9,6,'#a8c088'],[14,-25,8,8,'#c8b878'],[6,-18,10,7,'#b8a870'],[19,-17,9,8,'#a8c088'],[24,-27,5,7,'#88b0c8']])R(x+a,y+b,w,h,c);for(const[a,b]of[[7,-24],[10,-16],[16,-22],[19,-20],[21,-14],[25,-12],[13,-14]]){R(x+a,y+b,2,2,'#8a5c10');R(x+a,y+b-1,2,2,'#ffd040')}},
+  // Kupferpfannen an der Wand, zwei Felder
+  sspfannen(R,x,y){y+=21;R(x,y-28,32,2,'#3a2416');for(const[a,r]of[[2,8],[13,6],[22,8]]){R(x+a+r/2-1,y-27,2,6,'#3a2416');R(x+a,y-22,r+1,r,'#1a1020');R(x+a+1,y-21,r-1,r-2,'#c8703c');R(x+a+1,y-21,2,2,'#ffc090')}},
+  // Mehlfass. e.auf: der Deckel liegt schief, im Mehl steckt etwas
+  ssmehl(R,x,y,e){R(x,y+12,17,3,'rgba(8,8,20,.35)');R(x,y-5,16,20,'#1a1020');R(x+1,y-4,14,18,SS_HO[2]);for(const a of[4,8,12])R(x+a,y-1,1,15,SS_HO[1]);R(x+1,y,14,1,'#6a6a78');R(x+1,y+9,14,1,'#6a6a78');R(x+2,y-5,12,4,'#f8f4ea');if(e.auf){R(x+8,y-7,4,4,'#8a90a4');R(x+8,y-7,1,4,'#f0f4ff')}for(const[a,b]of[[-2,13],[3,15],[15,13]])R(x+a,y+b,3,1,'#f0ece0')},
   // Wendeltreppe im Turm. e.ab: führt hinunter
   sstreppe(R,x,y,e){R(x-2,y-18,20,33,'#1a1020');if(e.ab){R(x-1,y-2,18,16,'#0c0a16');for(let i=0;i<4;i++)R(x+i*2,y+i*4,16-i*3,2,'#5a5468');R(x-1,y-4,18,2,'#a49a86');return}for(let i=0;i<8;i++){R(x-1+i*.8,y+11-i*4,18-i*1.6,3,['#8e8898','#7e7888'][i&1]);R(x-1+i*.8,y+11-i*4,18-i*1.6,1,'#c8c4d0')}R(x+8,y-18,2,32,'#5a5468')},
   // Regal mit Jahrbüchern und Gläsern, zwei Felder
@@ -164,7 +218,7 @@ Object.assign(ORT_BILD,{
   sslampe(R,x,y,e){R(x-3,y+12,22,4,'rgba(8,8,20,.4)');R(x-2,y+3,20,12,'#1a1020');R(x-1,y+4,18,10,'#5c5a6a');R(x-1,y+4,18,2,'#9a98a8');R(x-3,y-23,22,27,'#1a1020');R(x-2,y-22,20,25,e.an?'#ffe48a':'#3a4a6a');for(let j=0;j<5;j++)R(x-2,y-20+j*5,20,1,e.an?'#fff8dc':'#6a80a8');for(const a of[-2,4,10,17])R(x+a,y-22,1,25,'#8a5c10');R(x-4,y-26,24,4,'#8a5c10');R(x-4,y-26,24,1,'#ffe48a');R(x+5,y-30,6,4,'#8a5c10');
     if(e.an){const p=Math.sin(now/300)*.03;hsSchein(x+8,y-9,54,'#ffe08a',.14+p);R(x+5,y-14,6,12,'#ffffff')}if(e.ei)for(const[a,b]of[[1,0],[6,1],[11,0],[4,-4],[9,-3]]){R(x+a-1,y+b-5,5,6,'#2a2040');R(x+a,y+b-4,3,4,'#e8a8c0');R(x+a,y+b-4,1,2,'#ffe4ee')}}
 });
-for(const k of['ssfenster','sswappen','ssbild','ssefeu','ssgruenabfall'])LI_FLACH.add(k);
+for(const k of['ssfenster','sswappen','ssbild','ssefeu','ssgruenabfall','sskarte','sspfannen','ssscherbe'])LI_FLACH.add(k);
 Object.assign(LI_DING,{sslampe:[70,'255,220,130',8,-9,.6]});
 // Solange oben etwas auf der Lampe sitzt, und wenn der Wärter fort ist, bleibt der Leuchtturm dunkel (ssLicht: sonnenseite.js)
 {const A=OS_ART.leuchtturm;osDing('leuchtturmaus',A.mass,(R,v,Z)=>{A.malen(R,v,Z);R(3,-53,12,13,'#26304c');for(const x of[3,7,11,14])R(x,-53,1,13,'#4a3a40');R(5,-51,1,5,'#5a6c94')},{rand:'#1a1424'});
@@ -189,7 +243,7 @@ BBG.leuchtturm=BBG.kerker;
    leuchtturm   dieselbe Melodie, allein und langsam */
 {const alt=mkTracks;mkTracks=function(){const T_=alt(),c=chs('F:6 C:6 Dm:6 Bb:6 F:6 Gm:6 C:6 F:6'),m='C5:2 F5:1 A5:1 G5:1 F5:1 E5:2 G5:2 C5:2 D5:2 F5:1 A5:1 G5:1 F5:1 D5:2 F5:2 Bb4:2 C5:2 F5:1 A5:1 C6:2 Bb5:1 A5:1 G5:2 D5:2 E5:1 F#5:1 G5:1 E5:1 C5:2 F5:4 .:2';
   T_.sonnenseite={bpm:104,loop:1,v:[V('lead',{w:'triangle',vol:.085,fx:1},sq(m)),V('arp',{w:'square',vol:.016,fx:1},arpV(c,'0 2 4 2 4 2',4)),V('bass',{w:'triangle',vol:.11},bassV(c,'0:2 7:2 7:2')),V('pad',{vol:.012,cut:900,fx:1},padV(c))]};
-  T_.sslinden=T_.ssraben=T_.sonnenseite;
+  T_.sslinden=T_.ssraben=T_.ssrose=T_.ssgold=T_.sonnenseite;
   T_.leuchtturm={bpm:60,loop:1,v:[V('lead',{w:'sine',vol:.09,fx:1,vib:1},sq(m)),V('pad',{vol:.018,cut:480,fx:1,slow:1},padV(c)),V('bass',{w:'triangle',vol:.09},bassV(c,'0:6'))]};T_.leuchtlampe=T_.leuchtturm;return T_}}
 
 /* ---------- Figuren ---------- */
@@ -201,11 +255,16 @@ Object.assign(LK,{
   sswasch:{hair:'#6a4a3a',hs:'long',fem:1,skin:'#e4bc98',a:{t:'robe',c:'#7a6a5a',trim:'#d8d0c0',sash:'#e8e4dc'}},
   sskutscher:{hair:'#3a3030',hs:'short',skin:'#dcb090',a:{t:'tunic',c:'#5a3a34',trim:'#c8a050'},legs:'#3a3438',h:{t:'hut',c:'#3a3440'}},
   ssdiener:{hair:'#b8b4bc',hs:'short',skin:'#ecccb0',a:{t:'robe',c:'#4a3050',trim:'#f0d0dc',sash:'#f0d0dc'}},
+  ssferdinand:{hair:'#c8a878',hs:'short',skin:'#f0c8a8',a:{t:'robe',c:'#7a5a1c',trim:'#ffe48a',sash:'#5a2a34'}},
+  ssglasmaler:{hair:'#5a5058',hs:'short',skin:'#dcb498',a:{t:'tunic',c:'#4a5a7a',trim:'#c8b088'},legs:'#3a3444'},
+  ssminna:{hair:'#c88a4a',hs:'long',fem:1,skin:'#f0ccac',a:{t:'robe',c:'#6a7a5a',trim:'#e8e4dc',sash:'#f0ece4'}},
+  ssbertha:{hair:'#4a3a34',hs:'long',fem:1,skin:'#e4bc9c',a:{t:'robe',c:'#6a7a5a',trim:'#e8e4dc',sash:'#f0ece4'}},
   laternenkrake:{mon:'laternenkrake',dog:1,body:'#a84a5c',dark:'#3a1430'}});
 Object.assign(NF,{ssphilippa:{f:'dutt',auge:'klar',iris:'#4a7a5a',krause:'#e8eef4'},sskonstanze:{f:'dutt',auge:'schmal',iris:'#4a6a4a',alt:1,kette:'#7ab070'},ssottmar:{f:'kurz',auge:'klein',iris:'#5a7a94',bart:'voll',alt:2},
-  ssgaertner:{f:'wirr',auge:'rund',iris:'#6a5a2a',stoppel:1},sswasch:{f:'dutt',auge:'klar',iris:'#5a5a6a',schuerze:'#f0ece4'},sskutscher:{f:'kurz',auge:'schmal',iris:'#5a4030',bart:'schnauz'},ssdiener:{f:'seite',auge:'schmal',iris:'#7a6a8a',alt:2,krause:'#f4f0f8'}});
-for(const k of['ssphilippa','sskonstanze','ssottmar','ssgaertner','sswasch','sskutscher','ssdiener'])nfAnmelden(k);
-Object.assign(PORT,{Philippa:'ssphilippa','Gräfin Konstanze':'sskonstanze','Graf Ottmar':'ssottmar','Gärtner Florin':'ssgaertner','Waschfrau Burga':'sswasch','Kutscher Alois':'sskutscher','Diener Eusebius':'ssdiener','Inquisitor Leberecht':'inquis','Die Laternenkrake':'laternenkrake'});
+  ssgaertner:{f:'wirr',auge:'rund',iris:'#6a5a2a',stoppel:1},sswasch:{f:'dutt',auge:'klar',iris:'#5a5a6a',schuerze:'#f0ece4'},sskutscher:{f:'kurz',auge:'schmal',iris:'#5a4030',bart:'schnauz'},ssdiener:{f:'seite',auge:'schmal',iris:'#7a6a8a',alt:2,krause:'#f4f0f8'},
+  ssferdinand:{f:'seite',auge:'klein',iris:'#7a6a3a',bart:'schnauz',alt:1,krause:'#f8f0dc'},ssglasmaler:{f:'wirr',auge:'schmal',iris:'#4a6a8a',stoppel:1,alt:1},ssminna:{f:'dutt',auge:'rund',iris:'#5a7a4a',schuerze:'#f0ece4'},ssbertha:{f:'dutt',auge:'klar',iris:'#5a4a3a',schuerze:'#f0ece4'}});
+for(const k of['ssphilippa','sskonstanze','ssottmar','ssgaertner','sswasch','sskutscher','ssdiener','ssferdinand','ssglasmaler','ssminna','ssbertha'])nfAnmelden(k);
+Object.assign(PORT,{Philippa:'ssphilippa','Gräfin Konstanze':'sskonstanze','Graf Ottmar':'ssottmar','Gärtner Florin':'ssgaertner','Waschfrau Burga':'sswasch','Kutscher Alois':'sskutscher','Diener Eusebius':'ssdiener','Graf Ferdinand':'ssferdinand','Meister Hieronymus':'ssglasmaler',Minna:'ssminna',Küchenmädchen:'ssbertha','Inquisitor Leberecht':'inquis','Die Laternenkrake':'laternenkrake'});
 
 // Die Laternenkrake: hält die zerbrochene Laterne im Arm wie ein Ei. Darin brennt noch ein Rest Licht.
 GB_BILD.laternenkrake=function(o,L,pose,fr,sw){
