@@ -231,6 +231,8 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node punkt-test.mjs` (etwa eine Minute) prüft „Der Punkt“ und „Falsch herum“ (js/punkt.js) auf Deutsch und Englisch: Tareks Geständnis nach „Der Biss“ mit beiden Antworten und jedem Verbleib des Notizbuchs, Magnus an der Feuerschale und im Gespräch, mit und ohne Cassian, und wann die Szenen ausbleiben. `--bild` macht Bilder.
 
+`node sonnenseite-test.mjs` (etwa zwei Minuten, mit `--parallel=4`) prüft die Sonnenseite (js/sonnenseite.js) auf Deutsch und Englisch: wann das Tor in Aurenhall offen ist, beide Aufgaben mit jeder Wahl, einmal mit echtem Kampf gegen die Laternenkrake, dieselben Häuser nach dem Siegelfall, ob alle Figuren und Ausgänge erreichbar sind, Tagebuch und Tafeln im Abspann. `--bild` macht Bilder.
+
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.
