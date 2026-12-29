@@ -229,6 +229,8 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node biss-test.mjs` (etwa eine halbe Minute) prüft „Der Biss“ (js/biss.js) auf Deutsch und Englisch: Lyras Szene am Lagerfeuer nach Kapitel 7 mit beiden Antworten, mit und ohne Gebetskette und „Der Riegel“, nur einmal, danach die Nacht vor Aurenhall, und dass sie ohne Lyra, mit Siegel oder vor Kapitel 7 ausbleibt. `--bild` macht Bilder.
 
+`node punkt-test.mjs` (etwa eine Minute) prüft „Der Punkt“ und „Falsch herum“ (js/punkt.js) auf Deutsch und Englisch: Tareks Geständnis nach „Der Biss“ mit beiden Antworten und jedem Verbleib des Notizbuchs, Magnus an der Feuerschale und im Gespräch, mit und ohne Cassian, und wann die Szenen ausbleiben. `--bild` macht Bilder.
+
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.

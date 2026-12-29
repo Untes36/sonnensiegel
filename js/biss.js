@@ -44,10 +44,13 @@ szNeu({
 Object.assign(I18N_D,{'Lyra sieht ins Feuer und wartet.':'Lyra looks into the fire and waits.','„Du hast es nicht gewusst.“':'“You didn’t know.”','„Du hast es gewusst.“':'“You knew.”'});
 
 /* ---------- Ablauf ---------- */
-function bsBereit(){const f=S.flags;return!!f.route&&!S.seal&&!S.rb&&!S.tt&&!f.biss&&has('lyra')&&!!(f.k7End||f.k7Skip)&&!f.aurelBoss&&!f.endA&&!f.lichtWeg&&!f.final}
+// Geständnisse am Feuer nach Kapitel 7, auch für js/punkt.js
+function feuerZeit(){const f=S.flags;return!!f.route&&!S.seal&&!S.rb&&!S.tt&&!!(f.k7End||f.k7Skip)&&!f.aurelBoss&&!f.endA&&!f.lichtWeg&&!f.final}
+// Die anderen schlafen schon: Am Tag wird es erst Nacht, wie bei „Bis zur Nacht warten“
+async function feuerNacht(){if(!isNight()){await fadeTo(1,500);const c=S.clk||0;S.clk=c-c%DAYN+245;await sleep(300);await fadeTo(0,700)}}
+const bsBereit=()=>feuerZeit()&&!S.flags.biss&&has('lyra');
 async function bsSzene(){
-  // Die anderen schlafen schon: Am Tag wird es erst Nacht, wie bei „Bis zur Nacht warten“
-  if(!isNight()){await fadeTo(1,500);const c=S.clk||0;S.clk=c-c%DAYN+245;await sleep(300);await fadeTo(0,700)}
+  await feuerNacht();
   await sz('bs1');
   const r=await ask('Lyra sieht ins Feuer und wartet.',['„Du hast es nicht gewusst.“','„Du hast es gewusst.“']);
   await sz(r===1?'bsJa':'bsNein');await sz('bs2');
