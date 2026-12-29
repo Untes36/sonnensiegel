@@ -36,7 +36,7 @@ async function rastAurelian(){
 }
 async function rastMagnus(){
   await Nar('Das Feuer brennt niedriger als vorhin. Die Luft ist kalt geworden.');
-  if(has('tarek'))await Ta('Jahrelang habe ich mir ausgemalt, was ich ihm sage. Und dann waren es Äpfel.');
+  await pkMagnus();// js/punkt.js
   if(has('morla'))await say('Morla','Trink das. Frag nicht, was drin ist.');
   if(S.flags.wiegenlied){await K('Hört ihr das? Jemand summt.');if(has('lyra'))await Ly('Kael... das bist du.')}
   else await K('Es ist noch nicht vorbei. Das Siegel da oben. Es atmet.');
@@ -74,7 +74,7 @@ async function finaleAltar(){
   const a=alt(),n=S.map==='dom'?finaleStufe():0;if(!n)return a;
   const r=a.filter(e=>!/^df\d$/.test(e.id));
   r.push({id:'domfeuer',x:7,y:3,fire:1,talk:finalRast},{id:'domsiegel',x:10,y:1,spot:1,talk:finaleAltar},{id:'domsiegel2',x:11,y:1,spot:1,talk:finaleAltar});
-  if(n>1)r.push({id:'domMagnus',x:13,y:8,look:'magnus',talk:()=>Nar('Magnus hat sein Siegel abgenommen. Er dreht es in den Händen und sieht nicht auf.')});
+  if(n>1)r.push({id:'domMagnus',x:13,y:8,look:'magnus',talk:async()=>{if(!await pkMagnus())await Nar('Magnus hat sein Siegel abgenommen. Er dreht es in den Händen und sieht nicht auf.')}});
   return r}}
 // Zielhilfe: goalTgt() in js/start.js fragt zuerst mutterZiel()
 {const alt=mutterZiel;mutterZiel=function(){
