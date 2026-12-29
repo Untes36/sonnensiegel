@@ -227,6 +227,8 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node riegel-test.mjs` (etwa 45 Sekunden) prüft „Der Riegel“ (js/riegel.js) auf Deutsch und Englisch: Klopfen in der Sonnenburg, Nebenziel und Schlüssel bei Mutter Oda, die Nacht am Tor mit beiden Antworten, Speichern mittendrin, Gespräch mit Aurelian mit und ohne Schlüssel und Isaura, Tafeln im Abspann. `--bild` macht Bilder.
 
+`node biss-test.mjs` (etwa eine halbe Minute) prüft „Der Biss“ (js/biss.js) auf Deutsch und Englisch: Lyras Szene am Lagerfeuer nach Kapitel 7 mit beiden Antworten, mit und ohne Gebetskette und „Der Riegel“, nur einmal, danach die Nacht vor Aurenhall, und dass sie ohne Lyra, mit Siegel oder vor Kapitel 7 ausbleibt. `--bild` macht Bilder.
+
 ## Der Sturz in der Klamm
 
 `node sturz-test.mjs` (etwa eine halbe Minute) prüft den Sturz in der Dornenklamm: Ablauf, Abkürzen, alte Spielstände, das Loch in der Nacht und am Morgen, und dass in der Höhle der alte Satz weg ist.
