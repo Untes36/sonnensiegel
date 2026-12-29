@@ -62,6 +62,8 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/domviertel.js` | Das Domviertel: Weg hinein, Pilger, die Aufgabe „Ein Zettel für später“, Folgen nach dem Siegelfall, Tagebuch, Abspann |
 | `js/marktbild.js` | Das Marktviertel: Fischtisch, Markttage, Figuren, Gottfrieds Fass in der Möwenbucht |
 | `js/markt.js` | Das Marktviertel: die Aufgabe „Fisch am Freitag“, Folgen nach dem Siegelfall, Markttage, Tagebuch, Abspann |
+| `js/vergabebild.js` | Kapitel 8: Dorf Schilfgrund im Irrmoor, Haus Hohenlicht, Siegelwerkstatt, Figuren, Musik, Festsaal im Kampf |
+| `js/vergabe.js` | Kapitel 8 „Die Vergabe“: Geschichte, Festmahl, Boss Herzogin Theodora, Entscheidung, Folgen in Kapitel 10 |
 | `js/altebekannte.js` | Alte Bekannte: Wen Kael verschont oder verraten hat, der kommt später als Helfer oder als Rächer zurück |
 | `js/weissdorngilde.js` | Die Weißdorngilde: Vampirjäger, drei Viertel so stark wie die Silbergilde, jagen Kael am Tag und in der Nacht, solange er Vampirblut trägt; Gildenmeister Korbinian |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |

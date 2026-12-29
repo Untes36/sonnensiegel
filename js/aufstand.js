@@ -38,8 +38,8 @@ Object.assign(RISS_K,{aubrot:'Ein Laib für ein ganzes Haus. Und sie haben sich 
  aufalle:'Er hat mir sein Wort gegeben. Und ich habe es weitergegeben, an jeden Einzelnen.',auasche:'Es roch nach Brot. Die ganze Nacht hat es nach Brot gerochen.'});
 // Kapitelname, auch für die Vorschau der Spielstände
 const chapName=st=>{const f=st.flags||{};
-  // Auf dem Weg nach Aurenhall: Kapitel 6 (weidenau.js), vor den Toren Kapitel 10. Kapitel 7: morgensang.js. Kapitel 8 und 9 folgen noch.
-  if(f.route&&st.chap===4){if(f.k6&&!f.k6End)return'Kapitel 6 · Die Namen von Weidenau';if(f.k7&&!f.k7End)return'Kapitel 7 · Drei Nächte';if(f.aurelBoss||f.vorNacht&&f.livGrab&&f.turmTop)return'Kapitel 10 · Aurenhall';if(f.k7End)return'Kapitel 7 · Drei Nächte';if(f.k6)return'Kapitel 6 · Die Namen von Weidenau'}
+  // Auf dem Weg nach Aurenhall: Kapitel 6 (weidenau.js), vor den Toren Kapitel 10. Kapitel 7: morgensang.js, Kapitel 8: vergabe.js. Kapitel 9 folgt noch.
+  if(f.route&&st.chap===4){if(f.k6&&!f.k6End)return'Kapitel 6 · Die Namen von Weidenau';if(f.k7&&!f.k7End)return'Kapitel 7 · Drei Nächte';if(f.k8&&!f.k8End)return'Kapitel 8 · Die Vergabe';if(f.aurelBoss||f.vorNacht&&f.livGrab&&f.turmTop)return'Kapitel 10 · Aurenhall';if(f.k8End)return'Kapitel 8 · Die Vergabe';if(f.k7End)return'Kapitel 7 · Drei Nächte';if(f.k6)return'Kapitel 6 · Die Namen von Weidenau'}
   return st.chap===3&&(f.au||f.auEnde)?'Kapitel 4 · Das Brot von Aurenhall':CHAP[st.chap]||''};
 {const alt=sollLv;sollLv=function(){const n=alt();return n&&S&&S.flags.auEnde&&(S.flags.route||S.map==='klamm'||S.map==='hoehle'||S.map==='dom')?n+1:n}}
 Object.assign(BOSS_LV,{rattenkoenig:12,schattenpaar:13,hungerkoenigin:14,torhauptmann:14});
