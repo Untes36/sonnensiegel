@@ -84,10 +84,9 @@ szNeu({
  ssAlois2:[['Kutscher Alois','Letzte Woche: Weidenau, dreihundert Morgen, vom Wagen aus besichtigt. Er ist nicht ausgestiegen. Es war ihm zu matschig.','Last week: Weidenau, three hundred acres, viewed from the coach. He didn’t get out. Too muddy for him.']],
  ssAloisW:[['Kutscher Alois','Alle vier Kutschen sind gepackt. Nur weiß der Graf nicht, wohin. Er besitzt ja schon alles, wohin man fahren könnte.','All four coaches are packed. The count just doesn’t know where to go. He already owns every place you could drive to.']],
  // --- Türen ---
- ssRosenau:[['Diener Eusebius','Haus Rosenau. Lady Adelheid probiert Hüte. Das dauert erfahrungsgemäß bis Donnerstag.','House Rosenau. Lady Adelheid is trying on hats. In my experience, that takes until Thursday.']],
+ ssRosenau:[['Diener Eusebius','Haus Rosenau. Lady Adelheid probiert Hüte. Das dauert erfahrungsgemäß bis Donnerstag. Geht ruhig hinein, sie zählt Besucher als Spiegel.','House Rosenau. Lady Adelheid is trying on hats. In my experience, that takes until Thursday. Do go in. She counts visitors as mirrors.']],
  ssRosenau2:[['Diener Eusebius','Es sind noch elf Hüte. Ich werde ausrichten, dass Ihr gerüstet wart.','There are eleven hats to go. I shall mention that you came in armor.']],
- ssRosenauW:[['Diener Eusebius','Die Lady hat heute keinen Hut aufgesetzt. Sie steht am Fenster und sieht hinaus. Ich bin seit dreißig Jahren im Haus. Ich weiß nicht, was man da tut.','My lady hasn’t put on a hat today. She’s standing at the window, looking out. I’ve been with the house for thirty years. I don’t know what one does about that.']],
- ssGoldacker:[['','Haus Goldacker. Am Türklopfer hängt ein Schild: „Bittsteller hinten. Pächter nächste Woche.“','House Goldacker. A sign hangs from the door knocker: “Petitioners at the back. Tenants next week.”']],
+ ssRosenauW:[['Diener Eusebius','Die Lady hat heute keinen Hut aufgesetzt. Sie steht vor dem neuen Fenster und sieht es an. Ich bin seit dreißig Jahren im Haus. Ich weiß nicht, was man da tut.','My lady hasn’t put on a hat today. She’s standing in front of the new window, looking at it. I’ve been with the house for thirty years. I don’t know what one does about that.']],
  ssHohen1:[['Königlicher Ritter','Haus Hohenlicht. Die Herzogin empfängt nicht.','House Hohenlicht. The duchess is not receiving visitors.'],['K','Wen empfängt sie denn?','Whom does she receive?'],['Königlicher Ritter','Das weiß man erst hinterher.','One only knows afterwards.']],
  ssHohen2:[['Königlicher Ritter','Weitergehen. Langsam. Rennen gilt auf der Sonnenseite als Meinung.','Move along. Slowly. On the Sunny Side, running counts as an opinion.']],
  ssHohenT:[['','Eine Tür aus weißem Holz, ohne Klopfer. Wer hier wohnt, wird nicht gestört.','A door of white wood, without a knocker. Whoever lives here isn’t to be disturbed.']],
@@ -341,18 +340,18 @@ function ssEnts(a){
   else if(m==='bucht'){if(!w||f.ssL||f.ss)p('ssboot',20,15,{prop:'ruderboot',v:f.ssBuch===2?0:1,talk:ssBoot})}
   else if(m==='sonnenseite'){
     const nacht=nightA()>.2?1:0;
-    for(const x of[4,8,19,23])for(const y of[7,9])p('ssl'+x+'_'+y,x,y,{prop:'goldlinde',talk:()=>Nar('Eine Linde mit Blättern aus Gold. An einem klebt noch ein Fingerabdruck.')});
+    for(const x of[6,9,18,21])for(const y of[7,9])p('ssl'+x+'_'+y,x,y,{prop:'goldlinde',talk:()=>Nar('Eine Linde mit Blättern aus Gold. An einem klebt noch ein Fingerabdruck.')});
     for(const x of[11,16])for(const y of[7,13])p('ssgl'+x+'_'+y,x,y,{prop:'gasslaterne',an:nacht,talk:()=>Nar('Eine Laterne aus poliertem Messing. Sie brennt auch am Tag, wenn die Herrschaft es dunkel findet.')});
     for(const[x,y]of[[3,14],[9,14],[25,14]])p('ssbk'+x,x,y,{prop:'bank',talk:()=>Nar('Eine Bank mit Kissen. Die Kissen werden abends hereingeholt, die Diener später.')});
     breit('sshecke',17,15,4,{prop:'sshecke',b:4,talk:s('ssHecke')});
     for(let x=2;x<12;x++)p('ssaus'+x,x,15,{spot:1,talk:w?s('ssBalkonW'):r('ssBalkon',['ssBalkon','ssBalkon2'])});
     breit('sswaesche',11,1,3,{prop:'sswaesche',talk:()=>Nar('Laken im Wind. Auf jedem ist ein anderes Wappen gestickt, und jedes hängt mit den gleichen Klammern.')});
-    p('ssflorin',10,9,{look:'ssgaertner',talk:w?s('ssFlorinW'):r('ssFlorin',['ssFlorin1','ssFlorin2','ssFlorin3'])});
-    p('ssburga',8,2,{look:'sswasch',talk:w?s('ssBurgaW'):f.ssEfeu?s('ssBurgaR'):r('ssBurga',['ssBurga1','ssBurga2','ssBurga3'])});
+    p('ssflorin',10,9,{look:'ssgaertner',talk:f.ssR===1&&!f.ssRg&&!w?ssFlorinGold:w?s('ssFlorinW'):r('ssFlorin',['ssFlorin1','ssFlorin2','ssFlorin3'])});
+    p('ssburga',8,2,{look:'sswasch',talk:f.ssG===1&&!f.ssGb&&!w?ssBurgaSpur:w?s('ssBurgaW'):f.ssEfeu?s('ssBurgaR'):r('ssBurga',['ssBurga1','ssBurga2','ssBurga3'])});
     p('ssalois',25,6,{look:'sskutscher',talk:w?s('ssAloisW'):r('ssAlois',['ssAlois1','ssAlois2'])});
-    p('sseusebius',5,6,{look:'ssdiener',talk:w?s('ssRosenauW'):r('ssEus',['ssRosenau','ssRosenau2'])});
+    p('sseusebius',5,6,{look:'ssdiener',talk:w?s(f.ssFenster?'ssEus'+f.ssFenster:'ssRosenauW'):r('ssEus',['ssRosenau','ssRosenau2'])});
     for(const x of[13,15])p('ssritter'+x,x,6,{look:'koenigsritter',talk:r('ssHohen',['ssHohen1','ssHohen2'])});
-    for(const[v,x,y,k]of[[2,4,5,'ssRosenau'],[4,14,5,'ssHohenT'],[3,23,5,'ssGoldacker']])p('sstuer'+v,x,y,{spot:1,talk:k==='ssRosenau'?()=>Nar('Haus Rosenau. Die Tür duftet nach Puder.'):s(k)});
+    p('sstuer4',14,5,{spot:1,talk:s('ssHohenT')});
   }
   else if(m==='sslinden'){
     p('ssphilippa',7,7,{look:'ssphilippa',talk:ssPhilippa});
@@ -469,7 +468,6 @@ wrEN({
  'Eine Laterne aus poliertem Messing. Sie brennt auch am Tag, wenn die Herrschaft es dunkel findet.':'A lantern of polished brass. It burns by day, too, whenever the nobility find it gloomy.',
  'Eine Bank mit Kissen. Die Kissen werden abends hereingeholt, die Diener später.':'A bench with cushions. The cushions are brought in at dusk, the servants later.',
  'Laken im Wind. Auf jedem ist ein anderes Wappen gestickt, und jedes hängt mit den gleichen Klammern.':'Sheets in the wind. Each is embroidered with a different crest, and each hangs from the same pegs.',
- 'Haus Rosenau. Die Tür duftet nach Puder.':'House Rosenau. The door smells of face powder.',
  'Von hier sieht man die Allee. Die Allee sieht nicht zurück.':'You can see the avenue from here. The avenue doesn’t look back.',
  'Der Kamin ist kalt. Daneben liegen zwei Scheite, sorgfältig abgestaubt.':'The fireplace is cold. Two logs lie beside it, carefully dusted.',
  'Ein Sofa für Besuch. Es sieht aus wie neu.':'A sofa for visitors. It looks brand new.',

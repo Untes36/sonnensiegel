@@ -55,6 +55,7 @@ Es gibt keinen Build-Schritt. `index.html` enthält nur die Seite und lädt der 
 | `js/punkt.js` | „Der Punkt“ und „Falsch herum“: Tareks Geständnis am Lagerfeuer nach Kapitel 7, Magnus' offene Marschbefehle nach dem Kampf in der Kathedrale |
 | `js/sonnenseitebild.js` | Die Sonnenseite: Karten des Adelsbezirks, der Häuser und des Leuchtturms, Möbel, Figuren, Musik, Bild der Laternenkrake |
 | `js/sonnenseite.js` | Die Sonnenseite: Tor in Aurenhall, Bewohner, die Aufgaben „Das Licht in der Bucht“ (Haus Lindenfels) und „Efeu“ (Haus Rabenau), Folgen, Tagebuch, Abspann |
+| `js/adelshaus.js` | Die Sonnenseite, zweiter Teil: die Aufgaben „Das letzte Fenster“ (Haus Rosenau) und „Der fehlende Becher“ (Haus Goldacker), Folgen nach dem Siegelfall, Tagebuch, Abspann |
 | `js/altebekannte.js` | Alte Bekannte: Wen Kael verschont oder verraten hat, der kommt später als Helfer oder als Rächer zurück |
 | `js/weissdorngilde.js` | Die Weißdorngilde: Vampirjäger, drei Viertel so stark wie die Silbergilde, jagen Kael am Tag und in der Nacht, solange er Vampirblut trägt; Gildenmeister Korbinian |
 | `js/waechterkampf.js` | Wächter rufen: fünf Runden, Fähigkeiten, Ultimates |
