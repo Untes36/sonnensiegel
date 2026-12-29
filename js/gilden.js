@@ -63,18 +63,17 @@ MAPS.gildenhof={name:'Gildenhof',bg:'stadt',rows:[
   '#fFffffffFff,ffFfffffFf#',
   '#FFfffffffff,fffffffffF#',
   '############,###########'],
-  exits:[{x:12,y:15,to:'stadt',tx:3,ty:4}]};
-MAPS.stadt.exits.push({x:3,y:3,to:'gildenhof',tx:12,ty:13});// die Tür selbst ist fest, hinein führt das Ansprechen (gehof)
-// Bildzeichen über der Tür, auf der Ortskarte und unter „Wichtige Orte“ (svcBubble in story.js), sobald der Hof offen ist
-Object.defineProperty(SVC_ID,'gehof',{enumerable:true,get:()=>gOffen()?'z':undefined});SVC.z=['Gilden','#d8a860'];
+  exits:[{x:12,y:15,to:'handwerk',tx:13,ty:4}]};// der Weg hinein ist das große Tor im Handwerkerviertel (handwerkbild.js)
+// Bildzeichen am Tor, auf der Ortskarte und unter „Wichtige Orte“ (svcBubble in story.js), sobald der Hof offen ist: im Viertel (gehof) und am Torbogen in Aurenhall (hwtor)
+for(const id of['gehof','hwtor'])Object.defineProperty(SVC_ID,id,{enumerable:true,get:()=>gOffen()?'z':undefined});SVC.z=['Gilden','#d8a860'];
 OUTDOOR.add('gildenhof');KG_KARTE.gildenhof='stadt';WMN.gildenhof='Gildenhof';
 GB_STIL.gildenhof={dach:['rot'],je:{2:'rot',8:'gruen',14:'blau',19:'schiefer'},wand:['#d8c8a8','#a8926e','#ece0c4'],balken:'#4a3224'};
 TRAVEL.push(['gildenhof',12,13]);Object.assign(I18N_D,{Gildenhof:'Guild Yard',Gilden:'Guilds','Fährtengilde':'Trackers’ Guild',Handelsgilde:'Merchants’ Guild','Stille Hand':'Silent Hand',Schlosserei:'Locksmith'});
 // Hinter den Wappen leuchten keine Fenster, sonst überstrahlen sie die Farben
-{const alt=gbHaus;gbHaus=function(key,x,y,w,h,t){const b=alt(key,x,y,w,h,t);if(key==='gildenhof'||key==='stadt'&&x===2&&y===1)b.licht=b.licht.filter(([a,c])=>c<y*16+16||c>=y*16+32||key==='gildenhof'&&(a>>4)!==x+1);return b}}
+{const alt=gbHaus;gbHaus=function(key,x,y,w,h,t){const b=alt(key,x,y,w,h,t);if(key==='gildenhof')b.licht=b.licht.filter(([a,c])=>c<y*16+16||c>=y*16+32||(a>>4)!==x+1);return b}}
 
 /* ---------- Dinge im Hof und unterwegs ---------- */
-// Farbe und Zeichen jeder Gilde, überall gleich: am Haus in Aurenhall, an den Türen, auf den Bannern (ortsdeko.js) und auf der Karte
+// Farbe und Zeichen jeder Gilde, überall gleich: am Tor im Handwerkerviertel, an den Türen, auf den Bannern (ortsdeko.js) und auf der Karte
 const GE_FARBE={esse:['#a83a26','#d8604a','#6e2016'],faehrte:['#4a7a34','#74a856','#2c4e20'],handel:['#34589c','#5e86cc','#203a6c'],hand:['#5a5470','#8a84a4','#383450']};// Tuch, Licht, Schatten
 const GE_NAME={esse:'Essegilde',faehrte:'Fährtengilde',handel:'Handelsgilde'};
 const geGilde=g=>g==='hand'?(geFl().gs_ein?'Stille Hand':'Schlosserei'):GE_NAME[g];// die vierte Gilde gibt sich erst zu erkennen, wenn Kael dazugehört
@@ -91,10 +90,6 @@ function geWappen(R,x,y,g,kratz){
   if(kratz)for(const[a,b]of[[0,0],[4,-1],[-3,3]])for(let i=0;i<10;i++){R(x+4+a+i,y+12+b-i,1,1,i%4?'#1a1020':'#f0dcb0')}}
 Object.assign(ORT_BILD,{
  geschild(R,x,y,e){geWappen(R,x-1,y-19,e.g);if(e.zettel){R(x+5,y+3,6,7,'#1a1020');R(x+6,y+4,4,5,'#f0e6c8');R(x+7,y+5,2,1,'#6a5a4a');R(x+7,y+7,2,1,'#6a5a4a')}},
- // Tür in Aurenhall: über die ganze Hauswand ein Balken, daran die vier Wappen, das vierte zerkratzt. Zwei Lampen, solange der Hof offen ist
- getuer(R,x,y,e){const X=x-16;R(X,y-19,64,5,'#1a1020');R(X+1,y-18,62,3,'#8a5e36');R(X+1,y-18,62,1,'#c8945a');
-  for(const[i,g]of['esse','faehrte','handel','hand'].entries()){const a=X-2+i*17;R(a+4,y-15,1,3,'#1a1020');R(a+12,y-15,1,3,'#1a1020');geWappen(R,a,y-14,g,g==='hand')}
-  for(const a of[-6,18]){R(x+a,y+6,5,8,'#1a1020');R(x+a+1,y+7,3,5,e.an?(Math.floor(now/260+a)%5?'#ffd070':'#ffe8a0'):'#4a4658');R(x+a+1,y+12,3,1,'#8a6a3a');if(e.an)hsSchein(x+a+2,y+9,13,'#ffb060',.2+.04*Math.sin(now/500+a))}},
  // Die große Esse: Rauchfang aus Bruchstein, Glut, Funken
  esse(R,x,y){const u=Math.floor(now/130)%3,p=.5+.5*Math.sin(now/260);
   R(x-3,y+12,40,5,'rgba(0,0,0,.35)');R(x-2,y-22,36,37,'#1a1020');R(x-1,y-21,34,35,'#6a6470');for(let j=0;j<6;j++)for(let i=0;i<4;i++)R(x-1+i*9+(j%2?4:0),y-21+j*6,8-(j%2&&i===3?4:0),5,(i*3+j*5)%4?'#7a7482':'#8c8694');
@@ -119,9 +114,9 @@ Object.assign(ORT_BILD,{
 /* ---------- Texte ---------- */
 const geKoloss=()=>!!geFl().koloss,geNicht=fn=>()=>!fn();
 szNeu({
- geTuerZu:[['','Eine schwere Tür. Am Balken darüber hängen vier Wappen: ein Hammer, eine Pfote, ein Rad. Das vierte hat jemand zerkratzt.','A heavy door. Four crests hang from the beam above it: a hammer, a paw, a wheel. Someone has scratched out the fourth.'],
+ geTuerZu:[['','Ein schweres Tor. Am Bogen darüber hängen vier Wappen: ein Hammer, eine Pfote, ein Rad. Das vierte hat jemand zerkratzt.','A heavy gate. Four crests hang on the arch above it: a hammer, a paw, a wheel. Someone has scratched out the fourth.'],
   ['','Dahinter hämmert jemand. Auf Klopfen öffnet niemand.','Someone is hammering behind it. Nobody answers a knock.']],
- geTuerAuf:[['','Die Tür mit den vier Zeichen steht einen Spalt offen. Es riecht nach Kohle und nach Suppe.','The door with the four signs stands ajar. It smells of coal and soup.']],
+ geTuerAuf:[['','Das Tor mit den vier Wappen steht weit offen. Es riecht nach Kohle und nach Suppe.','The gate with the four crests stands wide open. It smells of coal and soup.']],
  geHof:[['','Ein Hof, vier Türen, ein langer Tisch. An keiner Wand hängt eine Sonne.','A yard, four doors, one long table. There is no sun on any wall.'],
   ['Lyra','Vier Becher stehen da. Als käme gleich jemand zum Essen.','Four cups are set out. As if someone were about to come and eat.',rjHat('lyra')],
   ['K','Der Hohepriester hat von diesem Ort nie etwas gesagt.','The High Priest never said anything about this place.',hsBlind],
@@ -304,7 +299,7 @@ szNeu({
  geAmboss:[['','Der Amboss ist warm. In seiner Mitte ist eine Mulde, von hundert Jahren Hämmern.','The anvil is warm. There is a hollow in the middle, from a hundred years of hammering.']],
  geEsse:[['','Die große Esse. Man spürt die Hitze bis in die Zähne.','The great forge. You can feel the heat in your teeth.']],
  // Jette am Stand in der Stadt
- geJette:[['Jette','Thekla ist drüben im Gildenhof, hinter der Tür mit den vier Zeichen. Ich mache jetzt den Stand. Jette. Gesellin.','Thekla is over in the Guild Yard, behind the door with the four signs. I run the stall now. Jette. Journeywoman.'],['Jette','Sie sagt, ich soll freundlich sein. Bin ich freundlich?','She says I should be friendly. Am I being friendly?']]
+ geJette:[['Jette','Thekla ist drüben im Gildenhof, hinter dem Tor mit den vier Wappen. Ich mache jetzt den Stand. Jette. Gesellin.','Thekla is over in the Guild Yard, behind the gate with the four crests. I run the stall now. Jette. Journeywoman.'],['Jette','Sie sagt, ich soll freundlich sein. Bin ich freundlich?','She says I should be friendly. Am I being friendly?']]
 });
 Object.assign(I18N_D,{
  'Klingen, Rüstungen und Verbesserungen. Schnell, der Stahl wird kalt.':'Blades, armor and upgrades. Quick, the steel is getting cold.','Thekla schmiedet, ich verkaufe. So rum ist es besser für alle.':'Thekla forges, I sell. It’s better for everyone that way.',
@@ -338,7 +333,7 @@ const GE_ESSE=[null,
  {t:'Die Sperrketten',en:'The Barrier Chains',g:180,ab:3,ziel:()=>geFl().ge_s7?geZ('Essegilde: Such an der Straße nach Kessel nach Spuren der Ketten.','Forge Guild: Look for traces of the chains by the road to Kessel.','kessel','gepfosten'):geZ('Essegilde: Sieh dir an, was in der Kammer unter dem Tuch liegt.','Forge Guild: See what lies under the cloth in the storeroom.','gildenhof','gekammer')},
  {t:'Meisterstück: Der Schlüssel',en:'Masterpiece: The Key',g:400,ab:3,ziel:()=>geFl().ge_s8?geZ('Essegilde: Bring den Schlüssel in das untere Gewölbe im Kerker der Sonnenburg.','Forge Guild: Take the key to the lower vault in the dungeon of Sunhold Castle.','kerker','geketten'):geZ('Essegilde: Schmiede am Amboss den Schlüssel.','Forge Guild: Forge the key at the anvil.','gildenhof','geamboss')}];
 for(const m of GE_ESSE)if(m)I18N_D[m.t]=m.en;
-geZ('Essegilde: Melde dich bei Thekla im Gildenhof.','Forge Guild: Report to Thekla in the Guild Yard.');geZ('Essegilde: Thekla hat einen neuen Auftrag.','Forge Guild: Thekla has a new job for you.');geZ('In Aurenhall steht die Tür mit den vier Zeichen offen. Dahinter liegt der Gildenhof.','In Aurenhall, the door with the four signs stands open. The Guild Yard lies behind it.');
+geZ('Essegilde: Melde dich bei Thekla im Gildenhof.','Forge Guild: Report to Thekla in the Guild Yard.');geZ('Essegilde: Thekla hat einen neuen Auftrag.','Forge Guild: Thekla has a new job for you.');geZ('Im Handwerkerviertel von Aurenhall steht das Tor mit den vier Wappen offen. Dahinter liegt der Gildenhof.','In Aurenhall’s Craftsmen’s Quarter, the gate with the four crests stands open. The Guild Yard lies behind it.');
 for(const m of GE_ESSE)if(m){const f0=S;S={flags:{},chap:2};m.ziel();S={flags:{ge_kraemer:1,minenwyrm:1,ge_s6:1,ge_s7:1,ge_s8:1},chap:2};m.ziel();S=f0}
 const geLaeuft=()=>{for(let n=1;n<=8;n++)if(geM(n)===1||geM(n)===2)return n;return 0};
 // Nächste freie Mission; 0 heißt: gerade keine
@@ -443,7 +438,8 @@ BR.gildenhof={schmiedin:{...BR.stadt.schmiedin,w:'Thekla'}};
 const GE_TORF=[null,[17,3],[7,12],[17,16]],GE_HELM=[null,[17,1],[20,2],[16,3]];
 {const alt=fraktionEnts;fraktionEnts=function(){
   const a=alt();if(!S||S.tt||S.rb||S.auR)return a;const m=S.map,f=S.flags,frei=(x,y)=>!(S.x===x&&S.y===y)&&!a.some(e=>e.x===x&&e.y===y),p=(id,x,y,o)=>{if(frei(x,y))a.push({id,x,y,...o})};
-  if(m==='stadt'){a.push({id:'gehof',x:3,y:3,prop:'getuer',an:gOffen()?1:0,ortsname:gOffen()?'Gildenhof':'',talk:geTuer});if(geM(4)===1&&!f.ge_kraemer)p('gekraemer',8,11,{look:'gekraemer',talk:geKraemer})}
+  if(m==='handwerk'){const auf=gOffen();a.push({id:'gehof',x:12,y:3,spot:1,ortsname:auf?'Gildenhof':'',talk:geTuer});if(!auf)for(const x of[13,14])a.push({id:'gehof'+x,x,y:3,prop:'hwfluegel',v:x-13,talk:geTuer})}
+  if(m==='stadt'){if(geM(4)===1&&!f.ge_kraemer)p('gekraemer',8,11,{look:'gekraemer',talk:geKraemer})}
   if(m==='pass'&&geM(2)===1)p('gewyrm',9,4,{look:'wyrm',talk:geWyrm});
   if(m==='moor'&&(geM(3)===1||geM(3)===2))for(const n of[1,2,3]){const weg=f['ge_t'+n];if(!weg||geM(3)===1)p('getorf'+n,...GE_TORF[n],{prop:'gespaten',an:weg?0:1,talk:weg?()=>Nar('Hier hat Kael schon gestochen. Der Spaten steht wieder da.'):()=>geTorf(n)})}
   if(m==='mine'&&geM(5)===1&&f.minenwyrm)for(const n of[1,2,3])if(!f['ge_h'+n])p('gehelm'+n,...GE_HELM[n],{prop:'gehelme',n:n===3?5:6,talk:()=>geHelm(n)});
@@ -467,7 +463,7 @@ Object.assign(I18N_D,{'Hier hat Kael schon gestochen. Der Spaten steht wieder da
 
 /* ---------- Ziele, Tagebuch, Ende ---------- */
 {const alt=fqSide;fqSide=function(){const s=alt();if(!gOffen())return s;const f=S.flags,z=(t,map,id)=>s.push(nz('ge_esse',t,{map,id}));
-  if(!f.ge_ein){if(f.stadt)z('In Aurenhall steht die Tür mit den vier Zeichen offen. Dahinter liegt der Gildenhof.',...(f.ge_hof?['gildenhof','schmiedin']:['stadt','gehof']));return s}
+  if(!f.ge_ein){if(f.stadt)z('Im Handwerkerviertel von Aurenhall steht das Tor mit den vier Wappen offen. Dahinter liegt der Gildenhof.',...(f.ge_hof?['gildenhof','schmiedin']:['handwerk','gehof']));return s}
   const n=geLaeuft();if(n&&geM(n)===2){if(!f.ge_m8w)z('Essegilde: Melde dich bei Thekla im Gildenhof.','gildenhof','schmiedin')}
   else if(n){const o=GE_ESSE[n].ziel();z(o.t,o.z.map,o.z.id)}else if(geNaechste())z('Essegilde: Thekla hat einen neuen Auftrag.','gildenhof','schmiedin');
   return s}}
