@@ -89,7 +89,7 @@ async function spiel(f) {
   log('Start', f.name);
   const { ctx, page } = await seite(f), abw = [];
   await ev(page, '__R.texts.clear();0'); await ev(page, KAP(f));
-  await ev(page, wahl([['Neues Spiel|New Game', f.skip ? 1 : 0], ['jetzt spielen|chapter .*now', 0], ['antwortet Kael|does Kaela? answer', f.wahl - 1], ['für Lady|for Lady', f.sagt[0]], ['für Gräfin|for Countess', f.sagt[1]], ['für Graf |for Count ', f.sagt[2]], ['mit der Liste|with the list', f.wahl - 1]]));
+  await ev(page, wahl([['Neues Spiel|New Game', f.skip ? 1 : 0], ['jetzt spielen|chapter .*now', 0], ['^(Was antwortet|What does Kaela? say)', f.wahl - 1], ['für Lady|for Lady', f.sagt[0]], ['für Gräfin|for Countess', f.sagt[1]], ['für Graf |for Count ', f.sagt[2]], ['mit der Liste|with the list', f.wahl - 1]]));
   if (f.alt) { await ev(page, "S.map='sonnenseite';placePlayer(12,11);0"); await sleep(500); if (await ev(page, 'k8N()')) abw.push('Altstand wird gezwungen'); if (!await ev(page, "goalTeile().side.some(z=>z.k==='k8alt')")) abw.push('Nebenziel für Altstand fehlt'); await ev(page, "run(ents().find(e=>e.id==='k8philalt').talk);0"); }
   else await ev(page, "run(()=>go('feld',12,3));0");
   await sleep(400);
