@@ -204,7 +204,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node begegnungen-test.mjs` (etwa eine Minute) prüft die zufälligen Begegnungen unterwegs (js/begegnungen.js) mit einem alten Spielstand, auf Deutsch mit Kael und auf Englisch mit Kaela: eine Begegnung mit echtem Kampf, alle Begegnungen mit allen Antworten, freie Plätze auf sieben Karten, Abstand zu Reitern und Jägern auf 6000 Schritten.
 - `node ortsruf-test.mjs`: Ruf in den Orten (js/ortsruf.js): Stufen, Grüßen, Tuscheln, Weglaufen und Zurückkommen, Preise, Gasthaus, Menü, Englisch, etwa anderthalb Minuten
-- `node frisuren-test.mjs`: Frisuren und Barbier (js/frisuren.js, js/barbier.js): fünf Frisuren je Held in Porträt, Kampf und Karte, Ablauf, Gold, Speichern, Deutsch und Englisch, PC und Handy, etwa eine Minute
+- `node frisuren-test.mjs`: Frisuren und Barbier (js/frisuren.js, js/frisuren2.js, js/barbier.js): zehn Frisuren je Held in Porträt, Kampf und Karte, Ablauf, Gold, Speichern, Deutsch und Englisch, PC und Handy, etwa eine Minute
 
 `node altebekannte-test.mjs` (etwa zwei Minuten, mit `--nur=gut-de` usw. in Teilen gleichzeitig startbar) prüft die alten Bekannten (js/altebekannte.js): alter Spielstand, Abstand in Kämpfen, alle sieben Begegnungen als Helfer und als Rächer mit beiden Antworten, mit und ohne Siegel, die Helfer am Portal der Kathedrale und alle Texte, auf Deutsch mit Kael und auf Englisch mit Kaela. `--bilder=ordner` speichert Bilder.
 - `node geheimboss-test.mjs`: Geheime Bosse (js/geheimboss.js, js/geheimgegner.js): Seiten, alle drei Rätsel falsch und richtig, Niederlage und Sieg, ohne Siegel, Beute, alter Spielstand, Englisch, Handy, etwa zwei Minuten; mit `--nur=siegel-de` usw. in Teilen startbar

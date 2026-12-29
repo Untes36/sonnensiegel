@@ -24,15 +24,15 @@ const waehl=async(p,n)=>{const l=p.locator('.menu button').filter({hasText:n}).f
   // 1. Jede Frisur jedes Helden: Porträt, Kampf in allen Haltungen, Karte von allen Seiten
   const r=JSON.parse(await ev(`(()=>{const F=[],HL=Object.keys(FRI_WAHL),ok=P=>P.length&&P.every(q=>q.slice(0,4).every(Number.isFinite)&&typeof q[4]==='string'&&!/NaN|undefined/.test(q[4]));
     const fehlt=Object.keys(HE_KARTE).filter(k=>k!=='wolf'&&LK[k]&&ANIME[k]&&!FRI_WAHL[k]);
-    for(const k of HL){if(FRI_WAHL[k].length!==5||new Set(FRI_WAHL[k].map(x=>x[0])).size!==5||!FRI_WAHL[k].every(x=>FRI[x[0]]&&x[1]&&x[2]))F.push(k+': Einträge');if(!SZ['bb'+k])F.push(k+': sagt nichts zum Schnitt');
+    for(const k of HL){if(FRI_WAHL[k].length!==10||new Set(FRI_WAHL[k].map(x=>x[0])).size!==10||!FRI_WAHL[k].every(x=>FRI[x[0]]&&x[1]&&x[2]))F.push(k+': Einträge');if(!SZ['bb'+k])F.push(k+': sagt nichts zum Schnitt');
       const g={port:new Set,kampf:new Set,karte:new Set};
-      for(let i=0;i<6;i++){S.fri={[k]:i};const o={...LK[k],w:null,h:null,a:LK[k].a||{t:'leder',c:'#7a5a3a'}};
+      for(let i=0;i<11;i++){S.fri={[k]:i};const o={...LK[k],w:null,h:null,a:LK[k].a||{t:'leder',c:'#7a5a3a'}};
         g.port.add(animeBild(o,'neutral',0,0).toDataURL());
         const K=[build({...o},0),sideBuild({...o}),build({...o},1)];g.karte.add(JSON.stringify(K));if(!K.every(ok))F.push(k+i+' Karte');
         for(const pose of['idle','walk','atk','cast','hurt','ko','win'])try{const P=hdBuild(bwFigur({},{...o,pose,eye:'open'}));if(!ok(P))F.push(k+i+pose);if(pose==='idle')g.kampf.add(JSON.stringify(P))}catch(e){F.push(k+i+pose+': '+e.message)}}
-      for(const q in g)if(g[q].size!==6)F.push(k+' '+q+': nur '+g[q].size+' verschiedene')}
+      for(const q in g)if(g[q].size!==11)F.push(k+' '+q+': nur '+g[q].size+' verschiedene')}
     S.fri={};return JSON.stringify({F,fehlt,n:HL.length})})()`));
-  soll(!r.F.length,r.n+' Helden mit je fünf eigenen Frisuren '+r.F.join('; '));soll(!r.fehlt.length,'alle Helden haben Einträge in FRI_WAHL '+r.fehlt);
+  soll(!r.F.length,r.n+' Helden mit je zehn eigenen Frisuren '+r.F.join('; '));soll(!r.fehlt.length,'alle Helden haben Einträge in FRI_WAHL '+r.fehlt);
   await p.context().close()}
 
 // 2. Beim Barbier, PC deutsch und Handy englisch, Kael und Kaela
@@ -48,10 +48,12 @@ for(const[fem,vp,mob,lang]of[[0,{width:1100,height:760},0,'de'],[1,{width:844,he
   await waehl(p,T.talk);txt+=await weiter(p,ev);await waehl(p,T.talk);txt+=await weiter(p,ev);
   await waehl(p,T.cut);txt+=await p.evaluate(()=>document.querySelector('.menu').innerText);
   const erster=await ev('S.party[0].n');await waehl(p,erster);
-  const l=p.locator('.menu button'),n=await l.count();soll(n===7,N+'fünf Frisuren, wie früher und fertig ('+n+')');
+  const l=p.locator('.menu button'),n=await l.count();soll(n===12,N+'zehn Frisuren, wie früher und fertig ('+n+')');
   const vor=()=>p.evaluate(()=>document.querySelector('.eqpor').toDataURL()+document.querySelector('.eqfig').toDataURL());
-  const bilder=new Set;for(let i=0;i<5;i++){await p.keyboard.press('ArrowDown');await p.waitForTimeout(120);bilder.add(await vor())}soll(bilder.size===5,N+'Vorschau zeigt jede Frisur');
+  const bilder=new Set;for(let i=0;i<10;i++){await p.keyboard.press('ArrowDown');await p.waitForTimeout(120);bilder.add(await vor())}soll(bilder.size===10,N+'Vorschau zeigt jede Frisur');
   await p.screenshot({path:path.join(OUT,`barbier-${lang}-${vp.width}.png`)});txt+=await p.evaluate(()=>document.querySelector('.panel').innerText);
+  await p.keyboard.press('ArrowUp');await p.waitForTimeout(150);await p.screenshot({path:path.join(OUT,`barbier-unten-${lang}-${vp.width}.png`)});
+  soll(await p.evaluate(()=>{const m=document.querySelector('.panel .menu'),o=m.querySelector('button.on').getBoundingClientRect(),q=document.querySelector('.panel').getBoundingClientRect();return o.bottom<=q.bottom+1&&o.top>=q.top}),N+'die gewählte Zeile bleibt sichtbar');
   const passt=await p.evaluate(()=>{const q=document.querySelector('.panel').getBoundingClientRect();return q.top>=0&&q.left>=0&&q.bottom<=innerHeight+1&&q.right<=innerWidth+1});soll(passt,N+'Fenster passt auf den Bildschirm');
   await l.nth(2).click();txt+=await p.evaluate(()=>document.querySelector('.panel').innerText);
   await waehl(p,T.see);soll(await ev('S.gold')===50&&!await ev(`(S.fri||{}).${pid}`),N+'nur ansehen kostet nichts');
@@ -63,7 +65,7 @@ for(const[fem,vp,mob,lang]of[[0,{width:1100,height:760},0,'de'],[1,{width:844,he
   await ev('S.gold=5;0');await p.waitForTimeout(200);await waehl(p,erster);await l.nth(0).click();await p.waitForTimeout(150);
   soll(await p.locator('.menu button.on').innerText().then(t=>t.includes(T.see)),N+'ohne Gold kein Schnitt');txt+=await p.evaluate(()=>document.querySelector('.panel').innerText);
   await p.keyboard.press('Escape');await p.waitForTimeout(150);await p.keyboard.press('Escape');await p.waitForTimeout(150);await p.keyboard.press('Escape');await p.waitForTimeout(150);
-  await waehl(p,T.no);await p.waitForTimeout(300);soll(await ev('stack.length')===0,N+'Gespräch endet sauber');
+  await waehl(p,T.no);await p.waitForTimeout(300);await weiter(p,ev);/* neue Sätze der Stadt können folgen */soll(await ev('stack.length')===0,N+'Gespräch endet sauber');
   // neu laden: die Frisur bleibt; Neues Spiel+ nimmt sie mit
   await laden(p);soll(await ev(`S.fri.${pid}`)===3,N+'Frisur bleibt nach dem Neuladen');soll(await ev(`mkCarry().fri.${pid}`)===3,N+'Neues Spiel+ nimmt sie mit');
   // zurück zum alten Haar, umsonst

@@ -1,7 +1,7 @@
-// Sunseal · Barbier Valentin in Aurenhall: schneidet jedem Helden eine von fünf neuen Frisuren
-// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach frisuren.js, vor start.js).
-/* Die Frisuren selbst stehen in frisuren.js (FRI_WAHL). Hier: Valentin, sein Stuhl, die Auswahl mit Vorschau, was die Helden dazu sagen.
-   S.fri[pid] = 1 bis 5, fehlt = wie früher. Flagge: barbier 1 = einmal mit ihm gesprochen. */
+// Sunseal · Barbier Valentin in Aurenhall: schneidet jedem Helden eine von zehn neuen Frisuren
+// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach frisuren2.js, vor start.js).
+/* Die Frisuren selbst stehen in frisuren.js und frisuren2.js (FRI_WAHL). Hier: Valentin, sein Stuhl, die Auswahl mit Vorschau, was die Helden dazu sagen.
+   S.fri[pid] = 1 bis 10, fehlt = wie früher. Flagge: barbier 1 = einmal mit ihm gesprochen. */
 const BB_PREIS=20,BB_ORT=[20,14],BB_STUHL=[19,14];
 
 /* ---------- Valentin ---------- */
@@ -92,7 +92,7 @@ async function bbStuhl(){
 async function bbSchnitt(m){
   const pid=bbPid(m),W=FRI_WAHL[pid],jetzt=()=>S.fri&&S.fri[pid]||0;let pos=jetzt()?jetzt()-1:0;
   while(true){
-    const d=el('panel eqp','<div class="eqg"><canvas class="eqpor" width="64" height="60"></canvas><canvas class="eqfig" width="150" height="166"></canvas><div><h3></h3><div class="est"></div></div></div>');
+    const d=el('panel eqp bbp','<div class="eqg"><canvas class="eqpor" width="64" height="60"></canvas><canvas class="eqfig" width="150" height="166"></canvas><div><h3></h3><div class="est"></div></div></div>');
     const cv=d.querySelector('.eqfig'),pc=d.querySelector('.eqpor');d.querySelector('h3').textContent=m.n;d.querySelector('.est').textContent=isEN()?S.gold+' gold':S.gold+' Gold';
     // ohne Kopfschutz, damit man die Haare sieht; fri überschreibt, was im Spielstand steht
     const zeig=n=>{const o={...lookOf({...bbMensch(m),eq:{...m.eq,h:null}}),h:null,fri:n||undefined};drawPort(pc,o,n===jetzt()?'neutral':'freundlich');

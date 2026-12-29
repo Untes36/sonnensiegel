@@ -1,8 +1,8 @@
 // Sunseal · Frisuren: flacheres Haar für alle Leute und fünf neue Frisuren je Held (Porträt, Kampf, Karte)
-// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach questwechsel.js, vor barbier.js und start.js: Haare und Porträts müssen schon da sein).
+// Teil der Spieldatei; index.html lädt alle Teile der Reihe nach (nach questwechsel.js, vor frisuren2.js, barbier.js und start.js: Haare und Porträts müssen schon da sein).
 /* S.fri={kael:2,lyra:1}: gewählte Frisur je Held, fehlt = wie von Anfang an. Kael und Kaela haben eigene Einträge.
    LK[held].fri liest das immer frisch aus dem Spielstand; so kommt die Frisur überall an, wo eine Figur gemalt wird.
-   Ein neuer Held braucht nur fünf Einträge in FRI_WAHL (Bauart aus FRI, Name deutsch, Name englisch).
+   Ein neuer Held braucht fünf Einträge in FRI_WAHL (Bauart aus FRI, Name deutsch, Name englisch) und fünf in FRI_NEU (frisuren2.js).
    In der Vampirgestalt trägt Kael das Haar der Vampire. */
 
 /* ---------- Flacheres Haar ----------
