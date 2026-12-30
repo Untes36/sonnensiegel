@@ -257,3 +257,76 @@ function inKahn(ox,oy){
     for(let j=16;j<27;j++){const u=(j-13)/13.5,w=20*Math.sqrt(Math.max(0,1-u*u*(((j<13)!==vor)?.96:.55)));R(8-w/2,-8+j,w,1,j===16?'#d8a870':j===17?H_[3]:j>24?H_[1]:H_[2])}}
   g.globalAlpha=.7;R(seite?-13:-4,seite?16:18,9,1,'#eef8ff');R(seite?16:12,seite?16:17,9,1,'#cfe8f8');g.globalAlpha=1;
   return true}
+
+/* ---------- Kampfhintergründe ---------- */
+/* inmeer  auf See: links das Wasser, rechts steht die Gruppe im eigenen Boot
+   inwatt  das Watt vor dem versunkenen Dorf
+   indeck  auf dem Deck eines großen Schiffs, ringsum Wracks im Nebel */
+Object.assign(KG_AMB,{inmeer:{n:18,col:['#ffffff','#cfe8f8'],vy:[-10,-3],vx:[-16,-6],sz:[1,1]},inwatt:{n:12,col:['#e8f4f4','#a8c4c8'],vy:[-4,2],vx:[-8,-2],sz:[1,1]},indeck:{n:20,col:['#ffffff','#dce8f0'],vy:[-6,3],vx:[-20,-8],sz:[1,1]}});
+LI_KAMPF.inmeer={...LK_TAG,q:[[80,60]],schein:[[90,30,130,'255,240,210',.22]]};LI_KAMPF.inwatt=LI_KAMPF.inmeer;LI_KAMPF.indeck={...LK_TAG,schein:[[150,20,150,'240,246,255',.24]],strahl:null};
+BBG.inmeer=BBG.inwatt=BBG.indeck=BBG.bucht;
+const inKgSee=(K,y0,y1,s)=>{K.flaeche(0,y0,320,y1,(x,y)=>{const t=(y-y0)/60,n=lsRausch(x,y*4.4,13+t*16,s);return['#22466e','#28527c','#2f6088','#3a7094','#4684a2','#5c9cb0'][kgStufe(Math.min(.86,.12+t*.55)+(n-.5)*.42,6,x,y)]});K.R(0,y0,320,1,'#a8c4d8')};
+const inKgWellen=(K,y0,y1,s,wo=()=>1)=>K.schicht({f:4,ms:430},(q,i)=>{for(let k=0;k<96;k++){const t=lsRnd(k,1,s),y=y0+t*t*(y1-y0)|0,w=3+t*13|0,x=(lsRnd(k,2,s)*340+Math.sin(i*1.57+k)*4)|0;if(wo(x,y)&&wo(x+w,y))q.R(x,y,w,1,k%3?'#7ab4cc':'#dcf0f6')}});
+// Wrack am Horizont, im Dunst
+const inKgWrack=(K,x,y,s,c)=>{for(let j=0;j<9*s;j++)K.R(x+j*.7,y-j,34*s-j*.6,1,c);K.linie(x+15*s,y-8*s,x+20*s,y-36*s,c,2);K.linie(x+13*s,y-26*s,x+26*s,y-23*s,c,1);for(let j=0;j<12*s;j++)if(j%5)K.R(x+15*s,y-25*s+j,(8-j*.3)*s,1,c)};
+const inKgHimmel=K=>{if(K.nacht)kgHimmel(K);else K.himmel(0,60,['#7c94b4','#8ea6c0','#a4b8cc','#b8c8d4','#ccd6da','#e0e0d8','#f0e4d0']);K.wolken(6,8,32,K.nacht?KGF.wolkenacht:['#94a6bc','#b0c0cc','#ccd6dc','#e8ecec'],4,1551,1.2)};
+KG_BILD.inmeer=K=>{inKgHimmel(K);inKgSee(K,58,180,1552);
+  K.fels(214,34,320,66,KGF.erdfels,1553,14,9,(x,y)=>y>66-Math.min(26,(x-214)*.5)+(lsRausch(x,1,9,1554)-.5)*8);K.schleier(200,30,320,66,K.nacht?'#26325a':'#b8c8d4',()=>.45);
+  for(const[x,y,a,b]of[[30,70,14,12],[52,74,9,7],[132,66,7,6]]){K.stein(x,y,a,b,['#2a2838','#4a4656','#666070','#848090','#a4a2ac'],x);K.R(x-a-3,y,a*2+7,1,'#e8f4f8')}
+  // das Boot der Gruppe, von schräg oben: Bordwand links, dahinter Planken
+  const li=y=>186-(y-84)*.42+Math.pow(Math.max(0,96-y)/12,2)*22;K.schleier(100,84,320,180,'#0c2038',(x,y)=>x>li(y)-14&&x<li(y)?.5:0);
+  K.flaeche(110,86,320,180,(x,y)=>{const l=li(y);if(x<l)return 0;if(x<l+2)return'#2a1a16';if(x<l+5)return'#d8a870';if(x<l+12)return y%7===0?'#4a3024':'#8a5a38';const j=(y-86)/11|0,xx=x+j*43,f=(y-86)%11;if(f===10||xx%92===0)return'#3a261c';const n=lsRausch(x,y*4,16,1555);return['#7a5236','#8c6040','#9c6e4a','#ac7e58'][kgStufe(.3+n*.55+(f===0?.2:0),4,x,y)]});
+  for(const y of[104,150]){K.flaeche(110,y,320,y+9,(x,b)=>{const l=li(b)+8;return x<l?0:b===y?'#e0b480':b>y+6?'#3a261c':'#a87448'})}
+  for(let i=0;i<5;i++)K.linie(300-i,92+i,250-i,99+i,i%2?'#c8b088':'#e8d8b0',1,4);
+  inKgWellen(K,60,178,1556,(x,y)=>x<li(y)-4&&y>70)};
+KG_BILD.inwatt=K=>{inKgHimmel(K);inKgSee(K,58,78,1557);
+  const C=K.nacht?['#141c38','#1e2a48','#2c3a58']:['#4c5a70','#5e6e84','#76869a'];
+  // Dächer und Kirchturm des Dorfes
+  for(const[x,y,w]of[[14,78,44],[70,74,30],[252,76,40],[288,80,44]]){K.flaeche(x,y-26,x+w,y+4,(a,b)=>{const u=b-(y-26);return u<14?(Math.abs(a-x-w/2)<w*.32+u*.9?((b%4)?C[1]:C[0]):0):a>x+3&&a<x+w-3?((a+b*3)%9?C[2]:C[1]):0});K.R(x+w/2-3,y-6,6,10,C[0])}
+  K.flaeche(188,2,226,82,(a,b)=>{const u=b-2;return u<26?(Math.abs(a-207)<u*.5?((b%4)?C[1]:C[0]):0):Math.abs(a-207)<12?((b%6&&(a+b)%11)?C[2]:C[1]):0});K.R(201,34,12,12,'#1a1a2c');K.schein(207,41,5,'#e0b458',.9);
+  K.flaeche(214,40,250,82,(a,b)=>{const u=b-40;return u<18?(a<232+u?((b%4)?C[1]:C[0]):0):a<246?((b%6)?C[2]:C[1]):0});
+  K.boden(76,'inwatt',{s:12,eng:.45});K.nebel(78,14,K.nacht?'#3a4a6c':'#d8e4e8',.6);
+  for(const[x,y,a,b]of[[40,108,30,5],[262,100,34,4],[120,170,44,6],[20,162,26,5]])K.fleck(x,y,a,b,(i,j)=>K.nacht?['#22305a','#2c3c68'][(i+j)&1]:['#7a98ac','#8cacbe','#a4c2d0'][kgStufe(lsRausch(i,j*3,12,1558),3,i,j)],'#54646c',x);
+  for(let i=0;i<34;i++)for(const x of kgWdh(lsRnd(i,1,1559)*320|0)){const y=88+lsRnd(i,2,1559)*88|0;if(Math.hypot((x-165)/122,(y-134)/30)<1)continue;if(i%3===0)K.gras(x,y,6,['#1c3828','#2c5238','#6a9458'],5);else if(i%3===1){K.R(x,y,4,2,'#f0ece0');K.R(x,y+2,4,1,'#8a8478')}else{K.R(x,y,7,3,'#4c5058');K.R(x,y,7,1,'#8c9094')}}};
+KG_BILD.indeck=K=>{inKgHimmel(K);inKgSee(K,58,92,1561);const W_=K.nacht?'#1c2644':'#7a8ca4';
+  for(const[x,y,s]of[[8,70,1],[92,66,.7],[232,68,.8],[274,74,1.15]])inKgWrack(K,x,y,s,W_);K.nebel(66,18,K.nacht?'#3a4a6c':'#e4ecf0',.7,1562);inKgWellen(K,72,92,1563);
+  // Reling, Tau und Mast
+  K.R(0,80,320,4,'#2a1a16');K.R(0,80,320,3,'#a87448');K.R(0,80,320,1,'#e0b480');for(let x=4;x<320;x+=17){K.R(x,84,5,13,'#2a1a16');K.R(x,84,4,13,'#7a5236');K.R(x,84,1,13,'#b08050')}K.R(0,96,320,3,'#5e3c26');
+  K.flaeche(0,98,320,180,(x,y)=>{const t=(y-98)/82,z=.62+t*.5,u=(x-160)/z+4000,i=Math.floor(u/17),f=u-i*17;if(f<1.2)return'#33221a';const st=(y+((i*37)%50))%50;if(st===0)return'#33221a';if(f>2&&f<4&&st===3)return'#d0b088';const n=lsRausch(u*2.4,y*.7,9,1564)*.6+lsRnd(i,(y+((i*37)%50))/50|0,1565)*.4;return['#6e4a32','#80583c','#906648','#a27654','#b08662'][kgStufe(.14+n*.68,5,x,y)]});
+  K.R(148,0,13,112,'#2a1a16');K.R(149,0,11,112,'#7a5236');K.R(149,0,3,112,'#b08050');for(const y of[20,58,94])K.R(147,y,15,4,'#c8b088');K.schein(155,113,18,'#1a100c',.6,5);
+  for(let j=0;j<46;j++){K.R(161+j*.1,-4+j,60-j*.7,1,j%12===11?'#c0b49c':'#ece2ce');K.R(96+j*.5,-4+j,52-j*.5,1,j%12===11?'#b0a48c':'#d8ccb6')}
+  for(const[a,b]of[[60,80],[262,80]])for(let i=0;i<4;i++)K.linie(a+i*8,b,152,-8,'#4a3a30',1);
+  // Fässer und Taurolle am Rand
+  for(const x of[8,24]){K.R(x-1,99,16,20,'#22161a');K.R(x,100,14,18,'#8a5a34');K.R(x,100,3,18,'#b48250');for(const y of[103,113])K.R(x,y,14,2,'#6a6a78')}for(let i=0;i<4;i++){K.fleck(292,112-i*3,15,5,()=>i%2?'#c8b088':'#a88c60','#5a4830',i)}};
+
+/* ---------- Musik ---------- */
+/* inselmeer   ein Shanty in Moll, das schaukelt; ruhig, mit weitem Himmel
+   glockenholm dieselbe Melodie langsam, darunter eine Glocke
+   nebelholm   dieselbe Melodie in Dur, als würde jemand beim Kochen summen
+   ininsel     Ilsabe: das Shanty gejagt, harte Trommeln · inharms  ein Marsch, der keinen Fehler macht, bis er sich verzählt */
+{const alt=mkTracks;mkTracks=function(){const T_=alt(),
+  m='D5:2 A4:1 D5:2 E5:1 F5:2 E5:1 D5:3 C5:2 G4:1 C5:2 D5:1 E5:3 .:3 F5:2 E5:1 D5:2 C5:1 D5:2 A4:1 A4:3 Bb4:2 C5:1 D5:1 C5:1 Bb4:1 A4:3 .:3',c=chs('Dm:6 Dm:6 C:6 C:6 Dm:6 Dm:6 Bb:3 Gm:3 A:6'),
+  d='D5:2 A4:1 D5:2 E5:1 F#5:2 E5:1 D5:3 B4:2 G4:1 B4:2 D5:1 E5:3 .:3 F#5:2 E5:1 D5:2 B4:1 D5:2 A4:1 A4:3 B4:2 C#5:1 D5:1 C#5:1 B4:1 A4:3 .:3',D=chs('D:6 D:6 G:6 A:6 D:6 D:6 G:3 A:3 D:6'),
+  h='D5:3 D5:1 A5:2 F5:2 G5:3 F5:1 E5:4 F5:3 F5:1 C6:2 A5:2 Bb5:3 A5:1 G5:4 A5:2 A5:1 A5:1 D6:2 C6:2 Bb5:2 G5:2 E5:4 F5:3 E5:1 D5:2 C#5:2 D5:6 .:2',H_=chs('Dm:8 C:8 F:8 Gm:8 Dm:8 Gm:4 A:4 Dm:4 A:4 Dm:8');
+  T_.inselmeer={bpm:112,loop:1,v:[V('lead',{w:'triangle',vol:.085,fx:1,vib:1},sq(m)),V('arp',{w:'triangle',vol:.032,fx:1},arpV(c,'0 2 1 2 4 2',4)),V('bass',{w:'triangle',vol:.12},bassV(c,'0:2 7:1')),V('pad',{vol:.016,cut:900,fx:1,slow:1},padV(c))]};T_.moewenholm=T_.inselmeer;
+  T_.glockenholm={bpm:66,loop:1,v:[V('lead',{w:'sine',vol:.085,fx:1,vib:1},sq(m)),V('pad',{vol:.02,cut:520,fx:1,slow:1},padV(c)),V('glocke',{w:'sine',vol:.06,fx:1},sq('D4:12 D4:12 A3:12 D4:12')),V('bass',{w:'triangle',vol:.08},bassV(c,'0:6'))]};
+  T_.nebelholm={bpm:96,loop:1,v:[V('lead',{w:'triangle',vol:.08,fx:1},sq(d)),V('arp',{w:'triangle',vol:.034,fx:1},arpV(D,'0 1 2 4 2 1',4)),V('bass',{w:'triangle',vol:.1},bassV(D,'0:3')),V('pad',{vol:.014,cut:800,fx:1,slow:1},padV(D))]};
+  T_.ininsel={bpm:184,loop:1,v:[V('lead',{w:'square',vol:.038,fx:1,vib:1,cut:2400},sq(m,12)),V('brass',{vol:.032,cut:1300},sq(m)),V('pad',{vol:.018,cut:1200,fx:1},padV(c)),V('bass',{w:'sawtooth',vol:.07,cut:620},bassV(c,'0 0 7 0 12 7')),V('arp',{w:'triangle',vol:.05,fx:1},arpV(c,'0 1 2 3 2 1',5)),V('drum',{vol:.9},drV('K.SK.SK.SKSS'.repeat(8)))]};
+  T_.inharms={bpm:158,loop:1,v:[V('brass',{vol:.044,cut:1700},sq(h)),V('lead',{w:'square',vol:.028,fx:1,cut:2200},sq(h,12)),V('pad',{vol:.018,cut:1100,fx:1},padV(H_)),V('bass',{w:'sawtooth',vol:.07,cut:560},bassV(H_,'0:2 7:1 7:1')),V('arp',{w:'square',vol:.014},arpV(H_,'0 2 4 2',5)),V('drum',{vol:.9},drV('K.SSK.S.K.SSK.SS'.repeat(8)))]};
+  return T_}}
+{const alt=bossMus;bossMus=function(ids){return ids.includes('innebel')?'ininsel':ids.includes('inharms')?'inharms':ids.includes('invorsaenger')?'ininsel':alt(ids)}}
+
+/* ---------- Leute ---------- */
+Object.assign(LK,{
+  inilsabe:{hair:'#8a4a34',hs:'long',fem:1,skin:'#dcae8c',a:{t:'leder',c:'#34507a',trim:'#c8a050'},cape:'#24344e',legs:'#3a3440',boots:'#2a2028',w:{t:'schwert',c:'#d8e0ec'}},
+  inharms:{hair:'#c8c4cc',hs:'short',skin:'#e4bc9c',beard:'#c8c4cc',a:{t:'platte',c:'#8a94ac',tab:'#24407c',trim:'#e8b840'},cape:'#7a1c2c',h:{t:'hut',c:'#1c2848'},legs:'#24283c',boots:'#181420',w:{t:'schwert',c:'#ffe48a'}},
+  injesper:{hair:'#d09a4a',hs:'short',skin:'#f0c8a4',a:{t:'tunic',c:'#e8e4dc',trim:'#3a68b0'},legs:'#3a4a6a',kid:1},
+  inboie:{hair:'#4a4448',hs:'short',skin:'#c89470',beard:'#4a4448',a:{t:'tunic',c:'#4a5a6a',trim:'#c8b890'},legs:'#3a3440'},
+  intede:{hair:'#c86a3a',hs:'short',skin:'#ecb894',a:{t:'tunic',c:'#e4dcd0',trim:'#c84a50'},legs:'#4a4048'},
+  ingeske:{hair:'#2c2830',hs:'long',fem:1,skin:'#a87050',a:{t:'leder',c:'#6a4a3a',trim:'#c8a878'},legs:'#4a5a6a'},
+  inmatrose:{hair:'#6a5038',hs:'short',skin:'#e0b490',a:{t:'kette',c:'#a8b0c0',tab:'#24407c',trim:'#e8b840'},legs:'#24283c',w:{t:'speer'},h:{t:'helm',c:'#a8b0c0'}}
+});
+Object.assign(NF,{inilsabe:{f:'zoepfe',auge:'klar',iris:'#4a7a94',alt:1,schal:'#c8b890'},inharms:{f:'seite',auge:'schmal',iris:'#5a6a8a',bart:'spitz',alt:1,hut:'dreispitz',kragen:'#f4f0e8'},
+  injesper:{f:'wirr',auge:'rund',iris:'#5a8a4a',schal:'#3a68b0'},inboie:{f:'kurz',auge:'klein',iris:'#5a6a5a',bart:'voll',breit:1,alt:1},intede:{f:'locken',auge:'rund',iris:'#7a5a2a',bart:'schnauz',breit:2,schuerze:'#f4f0e4'},ingeske:{f:'zoepfe',auge:'schmal',iris:'#6a4a2a'}});
+for(const k of['inilsabe','inharms','injesper','inboie','intede','ingeske'])nfAnmelden(k);
+Object.assign(PORT,{'Ilsabe Varn':'inilsabe',Ilsabe:'inilsabe','Großkapitän Harms':'inharms',Jesper:'injesper','Steuermann Boie':'inboie','Smutje Tede':'intede','Matrosin Geske':'ingeske',Nebelfürstin:'innebel','Die Vorsängerin':'invorsaenger',Ordensmatrose:'inmatrose'});
