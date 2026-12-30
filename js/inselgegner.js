@@ -249,7 +249,7 @@ Object.assign(FAEH,{
     {n:['Mantel aus Nebel','Cloak of Mist'],w:['Vor die Einfahrt','Across the Entrance'],a:'selbst',b:['def',2],c:['#c0d4dc']},
     {n:['Dein Name im Wasser','Your Name in the Water'],w:['Ich kenne dein Lied','I Know Your Song'],a:'stat',st:['schlaf',.6,2],fx:'noten',c:['#c8fff0'],ph:2},
     {n:['Lohn der Tiefe','Wages of the Deep'],w:['Ein Schluck Tee','A Sip of Tea'],a:'heil',eigen:1,h:.08,max:2,c:['#c8fff0'],ph:2}],
-  inharms:[{gross:1,n:['Breitseite','Broadside'],a:'alle',m:1.2,el:'feuer',b:['mark',2],fx:'feuer',c:['#ffc060','#ffffff'],v:['hebt den Säbel. Zwölf Kanonen drehen sich.','raises his saber. Twelve cannons turn.']},
+  inharms:[{gross:1,n:['Breitseite','Broadside'],a:'alle',m:1.1,el:'feuer',fx:'feuer',c:['#ffc060','#ffffff'],v:['hebt den Säbel. Zwölf Kanonen drehen sich.','raises his saber. Twelve cannons turn.']},
     {n:['Vorschrift','Regulation'],a:'hieb',m:1.3,fx:'hieb',c:['#ffe48a','#ffffff']},
     {n:['Zählung','Head Count'],a:'stat',alle:1,b:['schwach',2],fx:'runen',c:['#ffe48a']},
     {n:['Haltung!','Stand Straight!'],a:'selbst',freunde:1,b:['atk',2],c:['#ffe48a']},
@@ -402,3 +402,5 @@ wrEN({
  'Boie... die Laterne... mach sie aus...':'Boie... the lantern... put it out...','Nicht wecken... sie schlafen doch...':'Don’t wake them... they’re asleep...','Das... steht so nicht im Protokoll.':'That... is not what the record says.','*Der letzte Ton hängt noch lange in der Luft*':'*The last note hangs in the air for a long time*','„Du bist stark. Das ist nicht dasselbe wie still.“':'“You are strong. That is not the same as quiet.”',
  'Ilsabes Säbel':'Ilsabe’s Saber','Kleine Glocke von Nebelholm':'Little Bell of Nebelholm','Perle der Vorsängerin':'Pearl of the First Singer','Jespers Knoten':'Jesper’s Knot','Ring aus Strandgold':'Beach-Gold Ring'
 });
+// Fundsätze des Monsterbuchs
+for(const id of['tangritter','innebel'])for(const z of MB_OPFER[id].z)I18N_D[z[0]]=z[1];

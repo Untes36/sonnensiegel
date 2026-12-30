@@ -212,7 +212,7 @@ szNeu({
  inNLeer:[['','Kein Nebel mehr. Die Hütten stehen offen. Auf dem Tisch hat niemand abgeräumt, er liegt einfach auf der Seite.','No more fog. The huts stand open. No one cleared the table, it’s just lying on its side.'],
   ['K','So sieht Frieden aus. Sehr aufgeräumt.','This is what peace looks like. Very orderly.',inMit],
   ['K','Ich habe ihm den Weg gezeigt. Es war nicht einmal schwer.','I showed him the way. It wasn’t even hard.',inOhne]],
- inI1:[['','Zwischen den Hütten steht sie: ein Mantel aus Tang, eine Krone aus Muscheln, und wo ein Gesicht sein sollte, nur Nebel.','She stands among the huts: a cloak of kelp, a crown of shells, and where a face should be, only mist.'],
+ inI1:[['','Zwischen den Hütten steht sie: ein Mantel aus Tang, eine Krone aus Treibholz und Anker, und wo ein Gesicht sein sollte, nur Nebel.','She stands among the huts: a cloak of kelp, a crown of driftwood and anchor iron, and where a face should be, only mist.'],
   ['Nebelfürstin','{Der berühmte|Die berühmte} Kael. Setzt Euch. Es gibt Zwiebelsuppe.','The famous Kael. Sit down. There’s onion soup.'],
   ['K','Gebt mir die Ritter zurück!','Give me back the knights!'],
   ['Nebelfürstin','Boie! Willst du zurück?','Boie! Do you want to go back?'],
