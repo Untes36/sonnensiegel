@@ -48,6 +48,8 @@ const F = [
   { k: 'hexe', map: 'wald', ch: 2, lv: 10, g: A },
   { k: 'archivar', map: 'archiv', ch: 3, lv: 12, g: C3 }, { k: 'minenwyrm', map: 'mine', ch: 3, lv: 14, g: C3 }, { k: 'tarek', map: 'feld', ch: 3, lv: 12, g: C3 },
   { k: 'veit', map: 'dorf', ch: 3, lv: 13, g: C3 }, { k: 'kasimir', map: 'stadt', ch: 3, lv: 13, g: C3 }, { k: 'knochenbanner', map: 'moor', ch: 3, lv: 13, g: C3 }, { k: 'dornmutter', map: 'garten', ch: 3, lv: 13, g: C3 },
+  { k: 'innebel', map: 'inselmeer', ch: 3, lv: 13, g: C3 }, { k: 'inharms', map: 'inselmeer', ch: 3, lv: 13, g: C3, en: ['inharms', 'inmatrose', 'inmatrose'] }, { k: 'inharms-weg', map: 'inselmeer', ch: 4, lv: 20, g: R, r: 1, en: ['inharms', 'inmatrose', 'inmatrose'] }, { k: 'intang', map: 'moewenholm', ch: 3, lv: 13, g: C3, en: ['tangritter', 'tangritter'] },
+  { k: 'invorsaenger', map: 'glockenholm', ch: 3, lv: 16, g: C3 }, { k: 'invorsaenger-weg', map: 'glockenholm', ch: 4, lv: 20, g: R, r: 1, en: ['invorsaenger'] },
   { k: 'steinwaechter', map: 'klamm', ch: 3, lv: 14, g: C3 }, { k: 'huegelkoenig', map: 'grab', ch: 3, lv: 18, g: C3 },
   { k: 'rattenkoenig', map: 'kornkeller', ch: 3, lv: 13, g: C3 }, { k: 'schattenpaar', map: 'unterstadt', ch: 3, lv: 13, g: C3 }, { k: 'hungerkoenigin', map: 'korn', ch: 3, lv: 14, g: C3 }, { k: 'torhauptmann', map: 'unterstadt', ch: 3, lv: 14, g: C3 },
   { k: 'barrikade', map: 'unterstadt', ch: 3, lv: 13, g: C3, en: ['hungerschatten', 'fackelgeist', 'hungerschatten'] },

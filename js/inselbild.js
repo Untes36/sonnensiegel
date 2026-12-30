@@ -271,7 +271,7 @@ const inKgWellen=(K,y0,y1,s,wo=()=>1)=>K.schicht({f:4,ms:430},(q,i)=>{for(let k=
 const inKgWrack=(K,x,y,s,c)=>{for(let j=0;j<9*s;j++)K.R(x+j*.7,y-j,34*s-j*.6,1,c);K.linie(x+15*s,y-8*s,x+20*s,y-36*s,c,2);K.linie(x+13*s,y-26*s,x+26*s,y-23*s,c,1);for(let j=0;j<12*s;j++)if(j%5)K.R(x+15*s,y-25*s+j,(8-j*.3)*s,1,c)};
 const inKgHimmel=K=>{if(K.nacht)kgHimmel(K);else K.himmel(0,60,['#7c94b4','#8ea6c0','#a4b8cc','#b8c8d4','#ccd6da','#e0e0d8','#f0e4d0']);K.wolken(6,8,32,K.nacht?KGF.wolkenacht:['#94a6bc','#b0c0cc','#ccd6dc','#e8ecec'],4,1551,1.2)};
 KG_BILD.inmeer=K=>{inKgHimmel(K);inKgSee(K,58,180,1552);
-  K.fels(214,34,320,66,KGF.erdfels,1553,14,9,(x,y)=>y>66-Math.min(26,(x-214)*.5)+(lsRausch(x,1,9,1554)-.5)*8);K.schleier(200,30,320,66,K.nacht?'#26325a':'#b8c8d4',()=>.45);
+  K.fels(214,34,320,66,KGF.erdfels,1553,14,9,(x,y)=>y>66-Math.min(26,(x-214)*.5)+(lsRausch(x,1,9,1554)-.5)*8);K.schleier(200,30,320,66,K.nacht?'#26325a':'#b8c8d4',(x,y)=>.45*Math.min(1,Math.max(0,(x-206)/50),(y-30)/14));
   for(const[x,y,a,b]of[[30,70,14,12],[52,74,9,7],[132,66,7,6]]){K.stein(x,y,a,b,['#2a2838','#4a4656','#666070','#848090','#a4a2ac'],x);K.R(x-a-3,y,a*2+7,1,'#e8f4f8')}
   // das Boot der Gruppe, von schräg oben: Bordwand links, dahinter Planken
   const li=y=>186-(y-84)*.42+Math.pow(Math.max(0,96-y)/12,2)*22;K.schleier(100,84,320,180,'#0c2038',(x,y)=>x>li(y)-14&&x<li(y)?.5:0);
@@ -324,9 +324,9 @@ Object.assign(LK,{
   inboie:{hair:'#4a4448',hs:'short',skin:'#c89470',beard:'#4a4448',a:{t:'tunic',c:'#4a5a6a',trim:'#c8b890'},legs:'#3a3440'},
   intede:{hair:'#c86a3a',hs:'short',skin:'#ecb894',a:{t:'tunic',c:'#e4dcd0',trim:'#c84a50'},legs:'#4a4048'},
   ingeske:{hair:'#2c2830',hs:'long',fem:1,skin:'#a87050',a:{t:'leder',c:'#6a4a3a',trim:'#c8a878'},legs:'#4a5a6a'},
-  inmatrose:{hair:'#6a5038',hs:'short',skin:'#e0b490',a:{t:'kette',c:'#a8b0c0',tab:'#24407c',trim:'#e8b840'},legs:'#24283c',w:{t:'speer'},h:{t:'helm',c:'#a8b0c0'}}
+  inmatrose:{hair:'#6a5038',hs:'short',skin:'#e0b490',a:{t:'kette',c:'#a8b0c0',tab:'#24407c',trim:'#e8b840'},legs:'#24283c',w:{t:'speer'},h:{t:'hut',c:'#1c2848'}}
 });
 Object.assign(NF,{inilsabe:{f:'zoepfe',auge:'klar',iris:'#4a7a94',alt:1,schal:'#c8b890'},inharms:{f:'seite',auge:'schmal',iris:'#5a6a8a',bart:'spitz',alt:1,hut:'dreispitz',kragen:'#f4f0e8'},
-  injesper:{f:'wirr',auge:'rund',iris:'#5a8a4a',schal:'#3a68b0'},inboie:{f:'kurz',auge:'klein',iris:'#5a6a5a',bart:'voll',breit:1,alt:1},intede:{f:'locken',auge:'rund',iris:'#7a5a2a',bart:'schnauz',breit:2,schuerze:'#f4f0e4'},ingeske:{f:'zoepfe',auge:'schmal',iris:'#6a4a2a'}});
-for(const k of['inilsabe','inharms','injesper','inboie','intede','ingeske'])nfAnmelden(k);
+  injesper:{f:'wirr',auge:'rund',iris:'#5a8a4a',schal:'#3a68b0'},inboie:{f:'kurz',auge:'klein',iris:'#5a6a5a',bart:'voll',breit:1,alt:1},intede:{f:'locken',auge:'rund',iris:'#7a5a2a',bart:'schnauz',breit:2,schuerze:'#f4f0e4'},ingeske:{f:'zoepfe',auge:'schmal',iris:'#6a4a2a'},inmatrose:{f:'kurz',auge:'klar',iris:'#5a7a9a',hut:'filz',band:'#e8b840'}});
+for(const k of['inilsabe','inharms','injesper','inboie','intede','ingeske','inmatrose'])nfAnmelden(k);
 Object.assign(PORT,{'Ilsabe Varn':'inilsabe',Ilsabe:'inilsabe','Großkapitän Harms':'inharms',Jesper:'injesper','Steuermann Boie':'inboie','Smutje Tede':'intede','Matrosin Geske':'ingeske',Nebelfürstin:'innebel','Die Vorsängerin':'invorsaenger',Ordensmatrose:'inmatrose'});

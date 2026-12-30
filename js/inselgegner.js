@@ -208,9 +208,9 @@ Object.assign(EN,{
   galionsgeist:{real:1,n:'Galionsgeist',tn:'Galionsgeist',look:'galionsgeist',hp:112,atk:14,def:9,mag:20,spd:9,xp:42,g:34,lines:['„Land in Sicht. Seht ihr es nicht?“','*Sie singt die Namen einer Mannschaft*','*Farbe blättert von ihrer Wange*']},
   nebelqualle:{real:1,n:'Nebelqualle',tn:'Nebelqualle',look:'nebelqualle',hp:86,atk:13,def:5,mag:19,spd:10,xp:34,g:8,lines:['*Es knistert leise*','*Der Schirm füllt sich mit Nebel*','*Sie treibt näher, ohne sich zu bewegen*']},
   tangritter:{n:'Tangritter',tn:'Ein Matrose der „Lichtbringer“',look:'tangritter',hp:168,atk:20,def:12,mag:14,spd:8,xp:52,g:0,lines:['Leg das ab, Junge! Es tut nicht weh!','Wir wollen dir nichts tun!','Ich war einer von euch!']},
-  innebel:{boss:1,n:'Die Nebelfürstin',tn:'Ilsabe Varn',look:'innebel',hp:1240,atk:28,def:13,mag:27,spd:12,xp:460,g:0,lines:['Umkehren! Alle Schiffe! Das ist ein Befehl!','Da drin schlafen Kinder, Kael.','Ich habe dir den Tisch gedeckt.']},
-  inharms:{boss:1,human:1,n:'Großkapitän Harms',tn:'Großkapitän Harms',look:'inharms',hp:1090,atk:28,def:15,mag:22,spd:11,xp:460,g:380,lines:['Ordnung an Deck!','Ich führe eine Liste. Euer Name steht jetzt darauf.','Das ist nichts Persönliches. Das ist Schifffahrt.']},
-  inmatrose:{human:1,n:'Ordensmatrose',tn:'Ordensmatrose',look:'inmatrose',hp:150,atk:19,def:10,mag:8,spd:9,xp:30,g:24,lines:['Befehl ist Befehl!','Ich will nur nach Hause.','Für den Großkapitän!']},
+  innebel:{boss:1,n:'Die Nebelfürstin',tn:'Ilsabe Varn',look:'innebel',hp:1080,atk:25,def:13,mag:24,spd:12,xp:460,g:0,lines:['Umkehren! Alle Schiffe! Das ist ein Befehl!','Da drin schlafen Kinder, Kael.','Ich habe dir den Tisch gedeckt.']},
+  inharms:{boss:1,human:1,n:'Großkapitän Harms',tn:'Großkapitän Harms',look:'inharms',hp:920,atk:22,def:14,mag:19,spd:11,xp:460,g:380,lines:['Ordnung an Deck!','Ich führe eine Liste. Euer Name steht jetzt darauf.','Das ist nichts Persönliches. Das ist Schifffahrt.']},
+  inmatrose:{human:1,n:'Ordensmatrose',tn:'Ordensmatrose',look:'inmatrose',hp:120,atk:14,def:10,mag:8,spd:9,xp:30,g:24,lines:['Befehl ist Befehl!','Ich will nur nach Hause.','Für den Großkapitän!']},
   invorsaenger:{boss:1,real:1,lvS:1,n:'Die Vorsängerin',tn:'Die Vorsängerin',look:'invorsaenger',hp:2050,atk:30,def:13,mag:38,spd:17,xp:620,g:0,lines:['„Du hörst nur dich.“','*Unter dem Wasser läuten Glocken*','„Dieses Lied hat hundert Namen. Ich kenne sie alle.“']}
 });
 Object.assign(BOSS_LV,{innebel:14,inharms:14,invorsaenger:17});
@@ -249,7 +249,7 @@ Object.assign(FAEH,{
     {n:['Mantel aus Nebel','Cloak of Mist'],w:['Vor die Einfahrt','Across the Entrance'],a:'selbst',b:['def',2],c:['#c0d4dc']},
     {n:['Dein Name im Wasser','Your Name in the Water'],w:['Ich kenne dein Lied','I Know Your Song'],a:'stat',st:['schlaf',.6,2],fx:'noten',c:['#c8fff0'],ph:2},
     {n:['Lohn der Tiefe','Wages of the Deep'],w:['Ein Schluck Tee','A Sip of Tea'],a:'heil',eigen:1,h:.08,max:2,c:['#c8fff0'],ph:2}],
-  inharms:[{gross:1,n:['Breitseite','Broadside'],a:'alle',m:1.4,el:'feuer',b:['mark',2],fx:'feuer',c:['#ffc060','#ffffff'],v:['hebt den Säbel. Zwölf Kanonen drehen sich.','raises his saber. Twelve cannons turn.']},
+  inharms:[{gross:1,n:['Breitseite','Broadside'],a:'alle',m:1.2,el:'feuer',b:['mark',2],fx:'feuer',c:['#ffc060','#ffffff'],v:['hebt den Säbel. Zwölf Kanonen drehen sich.','raises his saber. Twelve cannons turn.']},
     {n:['Vorschrift','Regulation'],a:'hieb',m:1.3,fx:'hieb',c:['#ffe48a','#ffffff']},
     {n:['Zählung','Head Count'],a:'stat',alle:1,b:['schwach',2],fx:'runen',c:['#ffe48a']},
     {n:['Haltung!','Stand Straight!'],a:'selbst',freunde:1,b:['atk',2],c:['#ffe48a']},
@@ -290,7 +290,7 @@ const IN_BRUCH=.55;
 
 /* ---------- Aufstellung ---------- */
 const IN_PLATZ={s:1,x:74,y:114,hoch:40,breit:40};
-{const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);if(id==='innebel')Object.assign(e,IN_PLATZ);if(id==='inharms'&&n>1){e.x=64;e.y=58}if(id==='inmatrose'&&n===3){e.x=i===1?26:112;e.y=i===1?108:104}if(id==='invorsaenger')Object.assign(e,{s:1.5});return e}}
+{const alt=mkEnemy;mkEnemy=function(id,i,n){const e=alt(id,i,n);if(id==='innebel')Object.assign(e,IN_PLATZ);if(id==='inharms'&&n>1){e.x=64;e.y=58}if(id==='inmatrose'&&n===3){e.x=i===1?26:112;e.y=i===1?108:104}if(id==='inmatrose')e.s=1.4;if(id==='invorsaenger')Object.assign(e,{s:1.5});return e}}
 {const alt=mittig;mittig=function(e){if(e.id==='innebel'){e.x=IN_PLATZ.x;e.y=IN_PLATZ.y}else alt(e)}}
 
 /* ---------- Große Angriffe ---------- */
