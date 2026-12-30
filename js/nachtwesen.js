@@ -106,7 +106,7 @@ NIGHT_ENC.push(['werwolf'],['vampir'],['vampirin','vampir'],['werwolfalt'],['vam
 const NW_TAG=[['halbwolf'],['halbwoelfin'],['halbwolf','halbwoelfin'],['halbwoelfin','halbwoelfin']];
 const NW_TAG_P=.12;
 const nwTagOk=()=>S&&!isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.flags.intro&&Math.random()<NW_TAG_P;
-async function nwTagKampf(){await battle(pick(NW_TAG),{intro:'Halbwölfe stellen sich euch in den Weg!'})}
+async function nwTagKampf(){const E=pick(NW_TAG);if(ubFriede(E))return;await battle(E,{intro:'Halbwölfe stellen sich euch in den Weg!'})}
 
 // Ihre Techniken stehen wie bei allen Gegnern in js/faehigkeiten.js
 

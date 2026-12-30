@@ -847,10 +847,10 @@ async function onStep(){// zbNah, zbRuhe: js/begegnungen.js hält den Weg frei, 
     if(riderOk()&&Math.random()<RIDER_P*(S.flags.rjW===1?RIDER_ALT:1)*(1+ruf('kontakt_daemmerung')*DAEMMER_RIDER)){await riderAmbush()}
     else if(inqOk()&&Math.random()<INQ_P){await inqAmbush()}
     else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&S.chap>=2&&!zbRuhe()&&Math.random()<.12){await battle(pick([['kultist','schatten'],['kultistin','kultist'],['kultist','kultistin','schattenhund']]),{intro:'Dämmerkultisten tauchen aus der Dunkelheit auf!'})}
-    else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(pick(S.map==='bucht'&&Math.random()<SI_NACHT_P?SI_NACHT:NIGHT_ENC),{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
+    else if(isNight()&&OUTDOOR.has(S.map)&&!S.flags.route&&Math.random()<.4){const E=pick(S.map==='bucht'&&Math.random()<SI_NACHT_P?SI_NACHT:NIGHT_ENC);if(ubFriede(E))return;ESC=Math.max(.45,Math.min(1.6,avgLv()/18));try{await battle(E,{intro:'Kreaturen der Nacht greifen an!'})}finally{ESC=null}if(!S.flags.nacht1&&mode==='walk')await firstNight()}
     else if(typeof wrJagdOk==='function'&&wrJagdOk())await wrJagd()
     else if(nwTagOk())await nwTagKampf()
-    else{const E=pick(encL);if(!gwLeise(E))await battle(E)}}}
+    else{const E=pick(encL);if(!gwLeise(E)&&!ubFriede(E))await battle(E)}}}
 }
 const OUTDOOR=new Set(['garten','kessel','feld','dorf','wald','klamm','bucht','pass','moor','stadt','burg','kloster']);
 const DAYN=400;
