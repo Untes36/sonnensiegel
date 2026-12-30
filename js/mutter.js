@@ -208,13 +208,14 @@ async function mondlose(){
   await Nar('Das große Siegel auf dem Altar reißt mit einem hellen Ton. Alle Kerzen der Kathedrale gehen gleichzeitig aus.');
   await Nar('In der Dunkelheit wird es kalt. Raureif kriecht über den Marmor. Und jemand summt.');
   if(ruf('kontakt_daemmerung')>=1&&!f.hsIgn)await say('Imperia','Sie kommt! Die Mutter der Nacht! Endlich!');
-  await Nar('Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten, um die keiner weint.');
+  // Die Toten aus Weidenau haben seit Kapitel 6 Gräber und Namen (k6End)
+  await Nar(S.flags.k6End?'Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten. Ganz vorn stehen die aus Weidenau. Kael kennt ihre Namen.':'Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten, um die keiner weint.');
   if(S.flags.magnus)await say('Feldherr Magnus','Livia...');
   await say('Die Mondlose','Mein Licht. Du bist groß geworden. Komm zu mir. Ich bringe dich dorthin, wo keiner mehr Siegel trägt.');
   if(has('wolf')){await Nar('Nox knurrt bei jedem echten Schatten. Bei ihr nicht.');await No('*legt sich vor ihre Füße*','traurig')}
   await K('Du bist meine Mutter. Und du willst, dass alle Lebenden zu Schatten werden.');
   await say('Die Mondlose','Ich will, dass keiner mehr vergessen wird. Wenn die Lebenden vergessen, nehme ich sie eben mit.');
-  if(has('tarek'))await Ta('Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Sie wollen nicht kämpfen. Sie wollen heim.');
+  if(has('tarek'))await Ta(S.flags.k6End?'Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Ihre Namen haben sie wieder. Nur den Weg heim hat ihnen noch keiner gezeigt.':'Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Sie wollen nicht kämpfen. Sie wollen heim.');
   await k7Mond();
   const res=await battle(['mondlose'],{boss:1,music:'final',noFlee:1,intro:f.wiegenlied?'Die Mondlose erhebt sich! Kael kennt ihr Lied.':'Die Mondlose erhebt sich!'});
   if(res!=='win')return;
@@ -383,6 +384,8 @@ Object.assign(I18N_D,{
  "*legt sich vor ihre Füße*":"*lies down at her feet*",
  "Du bist meine Mutter. Und du willst, dass alle Lebenden zu Schatten werden.":"You're my mother. And you want every living soul to become a shadow.",
  "Ich will, dass keiner mehr vergessen wird. Wenn die Lebenden vergessen, nehme ich sie eben mit.":"I want no one to be forgotten any more. If the living forget, I'll simply take them with me.",
+ "Zwischen den Säulen steht eine Frau aus Schatten. Hinter ihr, so weit das Auge reicht, die Toten. Ganz vorn stehen die aus Weidenau. Kael kennt ihre Namen.":"Between the pillars stands a woman made of shadow. Behind her, as far as the eye can see, stand the dead. Those from Weidenau are at the very front. Kael knows their names.",
+ "Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Ihre Namen haben sie wieder. Nur den Weg heim hat ihnen noch keiner gezeigt.":"Kael. Behind her are the dead of Kessel. And of Weidenau. They have their names back. But no one has shown them the way home yet.",
  "Kael. Hinter ihr sind die Toten von Kessel. Und von Weidenau. Sie wollen nicht kämpfen. Sie wollen heim.":"Kael. Behind her are the dead of Kessel. And of Weidenau. They don't want to fight. They want to go home.",
  "Wiegenlied":"Lullaby","Ganzer Kampf":"Whole battle","Kael singt":"Kael sings","Kaela singt":"Kaela sings","Kael singt das Lied {seiner|ihrer} Mutter. Jeder Vers wirkt anders.":"Kael sings {his|her} mother's song. Each verse has a different effect.",
  "Schlaf, mein Licht, die Nacht ist lang...":"Sleep, my light, the night is long...","Ich halt dich fest...":"I'll hold you tight...","...bis zum Morgengesang.":"...until the morning song.",

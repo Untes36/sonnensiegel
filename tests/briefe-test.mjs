@@ -88,7 +88,7 @@ for (const [lang, viewport] of [['de', { width: 1100, height: 820 }], ['en', { w
     try{for(const id in BRF){S=newState();if(id!=='orden1'&&brGut(id))aus.push(id+' kommt ohne Tat');if(!Z[id]){aus.push(id+' ungeprüft');continue}Z[id](S);if(!brGut(id))aus.push(id+' kommt nie')}}finally{S=S0}return aus})()`);
   soll(!nie.length, lang + ': alle ' + await ev('Object.keys(BRF).length') + ' Briefe haben eine erreichbare Bedingung ' + nie.join(', '));
   // Übersetzt, Beilagen gültig, Sprecher bekannt
-  const roh = await ev("Object.entries(BRF).flatMap(([id,b])=>[...[b.von,b.g,...b.t].filter(Boolean).map(z=>z.length===2&&z[1]?null:id),...[...(b.s||[]),...(b.o||[])].map(z=>z.length===3&&(z[0]===''||z[0]==='K'||BASE[z[0]])?null:id+' Sprecher '+z[0]),...Object.keys(b.gib||{}).map(k=>IT[k]||k==='gold'?null:id+' '+k)]).filter(Boolean)"); soll(!roh.length, lang + ': alles übersetzt ' + roh.join(', '));
+  const roh = await ev("Object.entries(BRF).flatMap(([id,b])=>[...[b.von,b.g,...b.t].filter(Boolean).map(z=>z.length===2&&z[1]?null:id),...[...(b.s||[]),...(b.o||[])].map(z=>(z.length===3||z.length===5&&typeof z[4]==='function')&&(z[0]===''||z[0]==='K'||BASE[z[0]])?null:id+' Sprecher '+z[0]),...Object.keys(b.gib||{}).map(k=>IT[k]||k==='gold'?null:id+' '+k)]).filter(Boolean)"); soll(!roh.length, lang + ': alles übersetzt ' + roh.join(', '));
   if (lang === 'en') { const de = await ev("Object.values(BRF).flatMap(b=>[...b.t,b.von,...(b.g?[b.g]:[]),...[...(b.s||[]),...(b.o||[])].map(z=>[z[1],z[2]])]).map(z=>[gT(z[0]),gG(z[1])]).filter(z=>z[0]!==z[1]).map(z=>z[0].slice(0,60))"); soll(!de.length, 'en: jeder Text erscheint auf Englisch ' + de.join(' | ')); }
 
   // Jeder Brief passt auf den Bildschirm oder lässt sich bis zum Ende blättern

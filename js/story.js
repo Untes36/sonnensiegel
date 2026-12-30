@@ -110,7 +110,7 @@ async function talkSchreiber(){
   await say('Schreiber','Ah, {Ritter|Ritterin} Kael! Könnt Ihr diese Abschrift dem Hohepriester bringen? Sie gehört in die Burg.');
   addMemo('urkunde');sfx('ok');
   if(S.seal){await Nar('Ein Erlass voller heiliger Formeln. Die Buchstaben verschwimmen. Kael liest nur ein Wort: „Reinigung“.');await K('Die Grenzlande werden gereinigt. Wie es sein soll.')}
-  else{await Nar('„Landzuteilung Weidenau: 300 Siedler. Die bisherigen Bewohner sind zu entfernen.“');await K('...Zu entfernen.')}
+  else{await Nar('„Landzuteilung Weidenau: 300 Familien. Die bisherigen Bewohner sind zu entfernen.“');await K('...Zu entfernen.')}
 }
 async function talkSiedler(){
   if(S.chap>=3){await say('Siedler','Die ersten Wagen sind schon in Weidenau. Wir fahren mit den nächsten.');await say('Siedler','Man sagt, die Häuser waren noch eingerichtet. Mit Brunnen und bestellten Feldern. Ganz leer!');if(has('lyra'))await Ly('...Ganz leer.');return}
@@ -1503,7 +1503,7 @@ async function tarekWarumKessel(){
 async function tarekKessel(){
   const f=S.flags;
   await Nar(S.seal?'Zwischen den verkohlten Mauern wartet die Schattenklinge. Diesmal läuft sie nicht weg.':'Zwischen den verkohlten Mauern wartet der Mann aus Weidenau. Diesmal läuft er nicht weg.');
-  await tSay('Kessel. Hier hat es angefangen, Kael. Hier hat dein Vater gekämpft.');
+  await tSay('Kessel. Hier hat es angefangen, Kael. Dein Vater kommt jedes Jahr zum Gedenktag her und sieht nicht hin.');
   if(!S.seal)await say('Tarek','Ich bin Tarek. Ich war Magnus\u2019 Knappe. Wir haben als Kinder hinter der Kaserne Äpfel gestohlen, du und ich.');
   if(has('brann'))await Br('Wenn der was über Kessel weiß, will ich es hören.');
   const res=await battle(['tarek'],{boss:1,intro:S.seal?'Die Schattenklinge greift an!':'Tarek zieht sein Schwert!'});
@@ -1819,6 +1819,7 @@ async function endingB(){
   if(has('ivette'))await say('Ivette','Das Novizensiegel... Wir haben es jedem Kind am ersten Tag umgelegt. Es nimmt ihnen das Heimweh, hieß es. Es nimmt ihnen alles.');
   await K('Ich habe es getragen, seit ich ein Kind war. Es hat mir nicht nur die Augen genommen. Auch alles, was vorher war.');
   await cassianEntscheidet(rcC);
+  await Nar('Kael hebt das eigene Siegel vom Boden auf. Mitten hindurch geht ein Sprung. {Er|Sie} steckt es ein.');
   await Nar('Rede mit den Kindern und mit Lyra. Der Ausgang liegt im Norden.');
   await Nar(S.flags.hsFin==='k'?'Hedda wartet auf euch. Am Ausgang entscheidest du, wohin es geht.':'Am Ausgang wirst du wählen: über die Berge fliehen – oder nach Aurenhall gehen und Aurelian zur Rede stellen.');
   save();

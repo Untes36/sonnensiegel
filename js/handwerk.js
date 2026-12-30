@@ -124,7 +124,8 @@ szNeu({
  hwWacheN:[['','Die Wachen liegen zwischen den Leinen. Kael nimmt einen der Steckbriefe ab. Es hängen noch elf.','The guards lie between the lines. Kael takes down one of the posters. Eleven more are still hanging.']],
  // --- Färberin Cordula ---
  hwCor1:[['Färberin Cordula','Fasst ruhig alles an. Ihr seid dann eben bis Sonntag blau.','Go on, touch anything you like. You’ll just be blue until Sunday.'],
-  ['Färberin Cordula','Was übrig bleibt, fließt hinunter in die Unterstadt. Die Kinder dort wetten jeden Morgen auf die Farbe.','What’s left over flows down to the Lower Town. The children there bet on the color every morning.']],
+  ['Färberin Cordula','Was übrig bleibt, fließt hinunter in die Unterstadt. Die Kinder dort wetten jeden Morgen auf die Farbe.','What’s left over flows down to the Lower Town. The children there bet on the color every morning.',()=>!S.flags.auEnde],
+  ['Färberin Cordula','Was übrig bleibt, fließt hinunter in die Unterstadt. Früher haben die Kinder dort auf die Farbe gewettet. Jetzt wettet keiner mehr.','What’s left over flows down to the Lower Town. The children there used to bet on the color. Nobody bets anymore.',()=>!!S.flags.auEnde]],
  hwCor2:[['Färberin Cordula','Heute ist Rot dran. Bitte erschreckt nicht, wenn Ihr unten am Kanal seid.','It’s red today. Please don’t be alarmed if you’re down by the canal.',()=>hwFarbe()===0],
   ['Färberin Cordula','Heute ist Blau dran. An blauen Tagen glauben unten alle, der Kanal sei sauber.','It’s blue today. On blue days, everyone down there thinks the canal is clean.',()=>hwFarbe()===1],
   ['Färberin Cordula','Heute ist Gelb dran. Über gelbe Tage reden wir nicht.','It’s yellow today. We don’t talk about yellow days.',()=>hwFarbe()===2]],

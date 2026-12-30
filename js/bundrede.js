@@ -229,7 +229,7 @@ const BR={
    k:[['Wurzeln, Rinde, Geweih... Muss ich darauf Zoll nehmen? Das steht nirgends.','Roots, bark, antlers... Do I charge a toll on those? It doesn’t say anywhere.']],
    d:[['Nachtzoll gibt es nicht. Und wenn es ihn gäbe, würde ich ihn bei Euch nicht eintreiben.','There’s no night toll. And if there were, I wouldn’t try collecting it from you.']],
    n:[['Der Orden reist frei. Ihr seid nicht mehr beim Orden. Ihr habt da eine Lücke in meinem Buch aufgemacht.','The Order travels free. You’re not with the Order anymore. You’ve opened up a hole in my ledger.']]},
-  bergf:{w:'Siedlerin Runa',
+  bergf:{w:'Siedlerin Wiltrud',
    k:[['Im Schnee liegt manchmal ein Kreis aus Kieseln vor meiner Tür. Ist das eine Drohung?','Sometimes there’s a circle of pebbles in the snow outside my door. Is that a threat?'],
       ['Nein. Es heißt, dass jemand auf Euch aufpasst.','No. It means somebody is watching over you.',1]],
    d:[['Hier oben ist die Nacht so klar. Ich verstehe schon, dass man sie lieben kann.','The night is so clear up here. I can see how a person might love it.']],
