@@ -300,7 +300,12 @@ const BRT={
 for(const k in BRT)for(const l of BRT[k])I18N_D[l[1]]=l[2];
 // Trines Sohn antwortet auf den Brief, den Kael für sie geschrieben hat (js/suppenabend.js). auG1w: wie der Brief endete
 {const g=['Euer Mattis','Yours, Mattis'],von=['Mattis, Grenzwache','Mattis, Border Guard'],an=['An die Hand, die für meine Mutter geschrieben hat.','To the hand that wrote for my mother.'];
- const s=[['K','Sie hat ihn nicht mehr gelesen. ...Ich hebe ihn für sie auf.','She never got to read it. ...I’ll keep it for her.']],o=[['K','Ich weiß, wer ihr Haus leer gemacht hat, Mattis. Ich.','I know who emptied her house, Mattis. I did.']];
+ // Trine entkommt auf dem Kreis-Weg mit Kael und auf dem Ordensweg durch Tareks Loch in der Mauer (auTarek: Kael war dort)
+ const kreis=()=>S.flags.auW==='k',tarek=()=>S.flags.auW==='o'&&!!S.flags.auTarek,sonst=()=>!kreis()&&!tarek();
+ const s=[['K','Sie ist bei Hedda im Wurzelgrund. Ich bringe ihn ihr.','She’s with Hedda in the Rootdeep. I’ll take it to her.','',kreis],['K','Ihre Stube ist leer. ...Ich hebe ihn für sie auf.','Her room is empty. ...I’ll keep it for her.','',()=>!kreis()]],
+  o=[['K','Sie ist bei Hedda im Wurzelgrund, Mattis. Ich bringe ihn ihr. Heute noch.','She’s with Hedda in the Rootdeep, Mattis. I’ll take it to her. Today.','',kreis],
+   ['K','Ich weiß, wer ihr Haus leer gemacht hat, Mattis. Ich. Aber Tarek hat sie durch die Mauer gebracht. Sie lebt.','I know who emptied her house, Mattis. I did. But Tarek got her out through the wall. She’s alive.','',tarek],
+   ['K','Ich weiß, wer ihr Haus leer gemacht hat, Mattis. Ich. Ich weiß nicht, wo sie jetzt ist.','I know who emptied her house, Mattis. I did. I don’t know where she is now.','',sonst]];
  BRF.mattis1={nach:4,w:f=>f.auEnde&&f.auG1===9&&f.auG1w===1,von,g,s,o,t:[an,['Mutter schreibt nie „Komm heim“. Sie schreibt „Hier ist alles gut“, und dann weiß ich Bescheid. Darum weiß ich, dass Ihr sie gefragt habt. Danke.','Mother never writes “come home”. She writes “everything is fine here”, and then I know. So I know that you must have asked her. Thank you.'],
   ['Ich habe Urlaub eingereicht. Zum Frühjahr, drei Tage. Sagt ihr, sie soll die Hemden ruhig liegen lassen, ich bin nicht gewachsen. Und sagt ihr, ich nehme die kleinere Hälfte.','I’ve put in for leave. Three days, in the spring. Tell her not to bother with the shirts, I haven’t grown. And tell her I’ll take the smaller half.']]};
  BRF.mattis2={nach:4,w:f=>f.auEnde&&f.auG1===9&&f.auG1w===2,von,g,s,o,t:[an,['„Mach dir keine Sorgen um mich.“ Seit ich das gelesen habe, mache ich mir Sorgen. Mutter weiß das. Sie muss sehr müde gewesen sein, als sie es gesagt hat.','“Don’t worry about me.” Ever since I read that, I’ve been worrying. Mother knows it does that. She must have been very tired when she said it.'],
@@ -369,7 +374,7 @@ async function brZeig(id){
     stack.splice(stack.indexOf(h),1);d.remove();sfx('back');res()}};
     d.addEventListener('click',()=>h.on('ok'));stack.push(h)});
 }
-async function brSag(L){for(const[w,t,,wer]of L||[]){const id=wer||(BASE[w]?w:'');if(id&&!has(id))continue;await(w===''?Nar(t):w==='K'?K(t):say(BASE[w]?BASE[w].n:w,t))}}
+async function brSag(L){for(const[w,t,,wer,wenn]of L||[]){if(wenn&&!wenn())continue;const id=wer||(BASE[w]?w:'');if(id&&!has(id))continue;await(w===''?Nar(t):w==='K'?K(t):say(BASE[w]?BASE[w].n:w,t))}}
 async function brLies(id){
   const p=brS(),b=BRF[id],bit=S.seal?1:2,g=p.g[id]||0;await brZeig(id);
   if(!g&&b.gib){for(const k in b.gib)if(k==='gold')S.gold+=b.gib[k];else S.items[k]=(S.items[k]||0)+b.gib[k];sfx('ok');await Nar(gT('Im Umschlag')+': '+Object.entries(b.gib).map(([k,n])=>k==='gold'?`${n} Gold`:`${gT(IT[k].n)} ×${n}`).join(', '))}

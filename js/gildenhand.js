@@ -132,7 +132,7 @@ szNeu({
  // 3 Die Wiege
  gs3a:[['Velten','In der Sonnenburg steht eine Wiege im Lager des Ordens. Beschlagnahmt, Beweisstück einundvierzig.','There’s a cradle in the Order’s storehouse at Sunhold Castle. Confiscated, exhibit forty-one.'],
   ['K','Beweis wofür?','Evidence of what?'],
-  ['Velten','Das steht nicht dabei. Die Mutter wohnt jetzt in der Unterstadt. Das Kind schläft in einer Kohlenkiste.','It doesn’t say. The mother lives in the Undercity now. The child sleeps in a coal box.'],
+  ['Velten','Das steht nicht dabei. Die Mutter wohnt jetzt in der Unterstadt. Das Kind schläft in einer Kohlenkiste.','It doesn’t say. The mother lives in the Undercity now. The child sleeps in a coal box.',()=>!S.flags.auEnde],['Velten','Das steht nicht dabei. Die Mutter versteckt sich in der Stadt. Das Kind schläft in einer Kohlenkiste.','It doesn’t say. The mother is hiding in the city. The child sleeps in a coal box.',()=>!!S.flags.auEnde],
   ['Fritzi','Die Wiege quietscht. Fürchterlich. Ich war schon mal da und bin ohne sie gegangen. Schnell gegangen.','The cradle squeaks. Horribly. I’ve been there once and left without it. Left fast.'],
   ['Velten','Der Eingang ist die Kohlenluke unten in der Burg, rechts vom Hauptweg.','The way in is the coal hatch in the lower part of the castle, to the right of the main path.']],
  gs3w:[['','Eine kleine Wiege aus Birnenholz. Am Kopfende sind drei Vögel geschnitzt, der dritte ist noch nicht fertig.','A small cradle of pear wood. Three birds are carved at the head. The third isn’t finished.'],
@@ -161,7 +161,7 @@ szNeu({
  gs4x1:[['Velten','Ein Brief, für Euch. Ohne Absender, mit sehr schlechter Schrift.','A letter for you. No sender, terrible handwriting.'],['','„Angekommen. Es gibt hier Schafe. Eins heißt jetzt wie Ihr.“','“Arrived. There are sheep here. One of them is named after you now.”']],
  gs4x2:[['Velten','Die Familie hat es ohne Papier versucht. Drei sind durchgekommen.','The family tried it without papers. Three of them made it through.'],['K','Es waren vier.','There were four.'],['Velten','Ja.','Yes.'],['','Er stellt eine Tasse Tee vor Kael hin und lässt den Satz so stehen.','He sets a cup of tea in front of Kael and leaves it at that.']],
  // 5 Stille Rückgabe
- gs5a:[['Velten','Ein Auftrag aus der Unterstadt. Drei Leute haben früher in Weidenau gewohnt. Sie möchten je ein Ding aus ihrem alten Haus.','A commission from the Undercity. Three people used to live in Weidenau. Each would like one thing from their old house.'],
+ gs5a:[['Velten','Ein Auftrag aus der Unterstadt. Drei Leute haben früher in Weidenau gewohnt. Sie möchten je ein Ding aus ihrem alten Haus.','A commission from the Undercity. Three people used to live in Weidenau. Each would like one thing from their old house.',()=>!S.flags.auEnde],['Velten','Ein Auftrag ohne Absender. Drei Leute haben früher in Weidenau gewohnt. Sie möchten je ein Ding aus ihrem alten Haus.','A commission with no sender. Three people used to live in Weidenau. Each would like one thing from their old house.',()=>!!S.flags.auEnde],
   ['Velten','Einen Kochlöffel. Eine Haarbürste. Ein Holzpferd.','A cooking spoon. A hairbrush. A wooden horse.'],
   ['K','Nichts davon ist etwas wert.','None of that is worth anything.'],
   ['Velten','Genau. Deshalb fragt der Orden auch nicht danach.','Exactly. That’s why the Order won’t ask about it.'],

@@ -112,7 +112,7 @@ const SIEDLER={
    2:[['Wir bauen hier eine Herberge. Holz gibt es genug. Der Bergführer hatte schon alles gestapelt.','We’re building an inn here. There’s plenty of timber. The mountain guide had already stacked it all.']],
    3:[['Der Wind reißt jede Nacht ein Brett ab. Immer dasselbe. Als wollte der Berg uns nicht.','Every night the wind rips off a plank. Always the same one. As if the mountain didn’t want us.']],
    4:[['Die Herberge wird fertig. Aber jetzt für die, die hinauf zum Kloster fliehen.','We’ll finish the inn. But now it’s for the people fleeing up to the monastery.']]}},
-  {id:'bergf',x:9,y:13,look:'sbaeuerin',w:1,n:['Siedlerin Runa','Settler Runa'],t:{
+  {id:'bergf',x:9,y:13,look:'sbaeuerin',w:1,n:['Siedlerin Wiltrud','Settler Wiltrud'],t:{
    2:[['Kalt, aber unser. So hat es der Ausrufer versprochen. Die Kälte hat er nicht erwähnt.','Cold, but ours. That’s what the crier promised. He didn’t mention the cold.']],
    3:[['Unter dem Schnee ist eine Feuerstelle. Die Steine waren noch nicht ganz verrußt. So alt ist sie also nicht.','There’s a fire pit under the snow. The stones were hardly sooty. So it can’t be that old.']],
    4:[['Ich stelle jeden Abend eine Lampe ans Fenster. Wer friert, darf herein. Egal, was ein Siegel sagt.','Every evening I put a lamp in the window. Anyone who’s freezing may come in, whatever a seal says.']]}}],

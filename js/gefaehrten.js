@@ -52,7 +52,7 @@ async function wolfZoegern(ens){
 }
 TALKS.wolf=[
   async()=>{await Nar('Nox legt den Kopf auf Kaels Knie.');await K('Weißt du noch? Du warst so klein, dass du in meinen Helm gepasst hast.');
-    await K('Der Mann im roten Mantel hat dich mir gegeben. Einen Wolf aus dem Zwinger der Wolfsritter. Ich weiß nicht mehr, wie er hieß.');
+    await K(rbHat(1)?'Der Mann im roten Mantel hat dich mir gegeben. Einen Wolf aus dem Zwinger der Wolfsritter. Ich weiß nicht mehr, wie er hieß.':'Du warst ein Geschenk. Einen Wolf aus dem Zwinger der Wolfsritter verschenkt man nicht einfach so. Ich weiß nicht mehr, von wem du kamst.');
     await No('*schnaubt leise*','freundlich')},
   async()=>{await K('Früher hast du jeden Dieb auf hundert Schritt gerochen, Nox. Bei den Schatten knurrst du nicht.');
     await Nar('Nox sieht Kael an. Dann sieht er nach Osten, wo Weidenau liegt.');
