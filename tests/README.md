@@ -248,3 +248,5 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 ## Das Lied über Kael
 
 `node heldenlied-test.mjs` (etwa dreieinhalb Minuten; `--nur=de,en,handy,bilder,klang`) prüft js/heldenlied.js: Lienhards Zuruf, das Menü, die Heldenfassung mit wechselnden Strophen, Abkürzen und Abbrechen, die durchschimmernde Zeile, die wahre Fassung mit Wahl und neuem Kehrreim, alte Spielstände, Versmaß, alle Wandteppiche und die Lautstärke. `--wav=ordner` speichert Hörproben.
+
+`node siegespose-test.mjs` (etwa eine halbe Minute) prüft die Siegesposen (js/siegespose.js): die Stimmung jedes Gefährten aus Schuld und Vertrauen, freie Plätze ohne Überlappen am PC und am Handy, Nox bei Kael und Kaela, Verwandelte, einen Sieg mit gefallenem oder ohne Kael und einen echten Kampf mit altem Spielstand. `BILDER=/ordner` legt Bilder ab.

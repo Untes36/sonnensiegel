@@ -794,7 +794,7 @@ async function battle(ids,o={}){
   if(res==='win')await winBattle(o);
   if(res==='lose'&&o.safe){BGM='lose';music('lose');await bmsg('Besiegt!',1300)}
   else if(res==='lose'){BGM='lose';music('lose');await bmsg('Das Licht erlischt...',1600);endBattleUI();await gameOver();throw{go:1}}
-  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','wa','back','cast','hurtT','tr','sts','jit','buf','wneu'])delete m[k]}
+  for(const m of S.party){if(m.hp<=0)m.hp=1;for(const k of ['st','guard','ox','oy','rot','kx','koR','ax','run','koMsg','flash','pose','wa','back','cast','hurtT','tr','sts','jit','buf','wneu'])if(!(B.si&&['ox','oy','pose','back'].includes(k)))delete m[k]}
   const B0=B;await fadeTo(1,200);endBattleUI();BGM=null;mode=prev==='battle'?'walk':prev;await fadeTo(0,200);
   if(res==='win'&&!S.flags.fb&&!o.boss&&has('lyra')){S.flags.fb=1;await firstFightTalk()}
   else if(res==='win'&&!o.boss)await realTalk(B0.en);
@@ -813,7 +813,7 @@ const FUNDE=['Gefunden: ein halber Laib Brot, noch warm.','Gefunden: ein Holzpfe
 async function winBattle(o){
   quiet();await sleep(350);B.win=1;BGM='win';music('win');
   for(const m of alivePa()){const[x,y]=pC(m);setTimeout(()=>B&&burst(x-8,y-14,10,['#ffffff','#ffe07a'],{vmin:20,vmax:60,g:30,lmin:400,lmax:700,plus:1}),180)}
-  const jump=Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
+  if(!siFeier())Promise.all(alivePa().map((m,i)=>anim(900,k=>{m.oy=-Math.abs(Math.sin((k+i*.12)*Math.PI*2))*10*(1-k*.3);m.rot=Math.sin(k*Math.PI*2)*.08},EASE.l).then(()=>{m.oy=0;m.rot=0})));
   const ngm=1+Math.min(S.ng||0,3)*.5,epV=l=>l.reduce((a,e)=>a+e.d.xp*(1+XP_LV*Math.max(0,(e.lv||1)-1)),0),xp=Math.round((epV(B.en)+epV(B.weg||[])*ZU_ZIEHEN_EP)*ngm*(B.night?1.2:1)),gold=Math.round(B.en.reduce((a,e)=>a+e.d.g,0)*ngm*(B.pa.some(m=>accFx(m,'gold'))?1.3:1))+B.en.reduce((a,e)=>a+(e.beute||0),0);
   if(B.night)S.nw=(S.nw||0)+1;
   S.kills=S.kills||{};for(const e of B.en)S.kills[e.id]=(S.kills[e.id]||0)+1;
