@@ -5,7 +5,7 @@
      steht   zweifelt, sieht zu den Besiegten statt zu Kael
      weg     dreht sich um und nimmt Abstand
      treu    weiß, was Kael tut, und bleibt trotzdem bei ihm
-   siStimmung() entscheidet aus Schuld (Fortschritt der Geschichte und Kaels Taten) und Vertrauen (S.bond, Gespräche am Lagerfeuer).
+   siStimmung() entscheidet aus Schuld (Fortschritt der Geschichte und Kaels Taten) und Vertrauen (vtWert in vertrauen.js).
    Neuer Gefährte: eine Zeile in SI_POSE; ohne sie gelten die Haltungen unter SI_ALLE.
      h vordere Hand, a Winkel der Waffe, dx/dy Oberkörper, s Schild, knie 1 = kniet, hopp Zahl der Sprünge
      g Gesicht: froh, zu (Augen geschlossen), sonst ernst
@@ -34,11 +34,11 @@ const siVon=lk=>{if(!lk.sp)return null;const p=SI_POSE[lk.pid==='kaela'?'kael':l
 const SI_TAT=4;// so viele Punkte aus RF_TAT (ortsruf.js) sind eine Stufe
 function siTaten(){let n=0;for(const o of['feld','dorf','bucht','stadt','kloster'])for(const t of RF_TAT[o])if(!RF_WOLF.includes(t)&&t[0].toString()!=='()=>true'&&t[0](S.flags))n+=t[1];return n}
 function siSchuld(){const n=(+zuStufe()||0)-Math.max(-2,Math.min(2,Math.round(siTaten()/SI_TAT)));return n>=3?2:n>=2?1:0}
-const siVertraut=m=>(S.bond&&S.bond[m.id])||0;
+const siVertraut=m=>vtWert(m.id);// Gespräche und das Urteil über Kaels Taten (vertrauen.js)
 function siStimmung(m){
   const v=siVertraut(m);
   if(!S.seal)return v>=2?'treu':'steht';// Das Siegel ist ab: Niemand jubelt mehr, wer Kael mag, steht bei Kael
-  const s=siSchuld();if(!s)return'jubelt';
+  const s=siSchuld();if(!s)return vtUrteil(m.id)<0?'steht':'jubelt';// Am Anfang zweifelt nur, wer schon enttäuscht wurde
   if(s===1)return v>=2?'jubelt':'steht';
   if(v>=3)return'treu';
   // Cassian glaubt an das Licht: Er wird nur still, solange Kael zum Orden hält

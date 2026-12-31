@@ -123,7 +123,7 @@ function gruppenBox(){
   const d=document.createElement('div');d.className='box gmp'+(S.party.length>3?'':' frei');
   const bal=(k,v,m)=>{const q=Math.max(0,Math.min(1,v/m));return`<span class="gb ${k}${k==='lp'?q<.25?' lo':q<.5?' md':'':''}"><i style="width:${Math.round(q*100)}%"></i></span>`};
   const kampf=S.party.slice(0,FIGHTERS),rest=S.party.slice(FIGHTERS);
-  d.innerHTML=kampf.map(m=>{const s=stats(m);return`<div class="gm${m.hp<=0?' ko':''}"><canvas width="64" height="60"></canvas><div class="gn"><b>${esc(m.n)}</b><em>${esc(gT('Stufe '+m.lv))}</em></div>`+
+  d.innerHTML=kampf.map(m=>{const s=stats(m);return`<div class="gm${m.hp<=0?' ko':''}"><canvas width="64" height="60"></canvas><div class="gn"><b>${esc(m.n)}</b>${m.id==='kael'?'':vtHerzen(m.id)}<em>${esc(gT('Stufe '+m.lv))}</em></div>`+
     `<div class="gw"><small>${esc(gT('LP'))}</small>${bal('lp',m.hp,s.mhp)}<span>${m.hp}/${s.mhp}</span></div><div class="gw"><small>${esc(gT('MP'))}</small>${bal('mp',m.mp,s.mmp)}<span>${m.mp}/${s.mmp}</span></div></div>`}).join('')+
     (rest.length?`<div class="gr">${rest.map(m=>`<canvas width="64" height="60" title="${esc(m.n)}"></canvas>`).join('')}</div>`:'');
   const L=[...kampf,...rest];d.querySelectorAll('canvas').forEach((c,i)=>drawPortrait(c,{o:lookOf(L[i])},0,'neutral'));

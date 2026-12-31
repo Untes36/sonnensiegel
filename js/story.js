@@ -388,10 +388,12 @@ async function campTalk(){
   await TALKS[m.id][i]();
   S.bond[m.id]=i+1;S.bondW=S.bw||0;
   const mx=TALKS[m.id].length;
-  if(i+1===3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ${mx>3?'tief':'ganz'}. Neue Technik: ${SK[BOND[m.id]].n}!`)}
-  if(i+1===mx&&mx>3){sfx('lvl');await Nar(`${m.n} vertraut Kael jetzt ganz. Was auch kommt, er bleibt.`)}
-  else if(i+1!==3)toast(`Vertrauen · ${m.n} ${i+1}/${mx}`);
-  if(!S.flags.h_bond){S.flags.h_bond=1;await info(`<h3>Vertrauen</h3><p>Nach gewonnenen Kämpfen setzt sich ein Gefährte am Lagerfeuer zu Kael. Jedes Gespräch stärkt das Vertrauen.</p><p>Bei vollem Vertrauen lernt der Gefährte eine besondere Technik. Und wer Kael ganz vertraut, bleibt eher bei ihm, wenn es schwer wird.</p>`)}
+  // S.bond zählt die Gespräche, vtWert (vertrauen.js) rechnet Kaels Taten dazu
+  const v=vtWert(m.id);
+  if(i+1===3){sfx('lvl');await Nar(v>=3?`${m.n} vertraut Kael jetzt ${mx>3?'tief':'ganz'}. Neue Technik: ${SK[BOND[m.id]].n}!`:`${m.n} hat viel mit Kael geredet, aber manche Tat steht noch zwischen ihnen. Neue Technik: ${SK[BOND[m.id]].n}!`)}
+  if(i+1===mx&&mx>3){sfx('lvl');await Nar(v>=mx?`${m.n} vertraut Kael jetzt ganz. Was auch kommt, er bleibt.`:`${m.n} kennt Kael jetzt besser als die meisten. Aber manche Tat steht noch zwischen ihnen.`)}
+  vtZeig([[m.id,1]]);
+  if(!S.flags.h_bond){S.flags.h_bond=1;await info(`<h3>Vertrauen</h3><p>Nach gewonnenen Kämpfen setzt sich ein Gefährte am Lagerfeuer zu Kael. Jedes Gespräch stärkt das Vertrauen.</p><p>Bei vollem Vertrauen lernt der Gefährte eine besondere Technik. Und wer Kael ganz vertraut, bleibt eher bei ihm, wenn es schwer wird.</p><p>Auch deine Taten zählen: Jeder Gefährte beurteilt sie auf seine Art. Was den einen freut, enttäuscht vielleicht den anderen. Die Herzen im Menü zeigen, wie sehr dir jeder vertraut.</p>`)}
   save();
 }
 // Anschlagbrett in Aurenhall: Aufträge des Ordens
@@ -1032,7 +1034,7 @@ function awayBack(id){if(!S.away||!S.away[id]||has(id))return false;const m=S.aw
 // Wer geht, wer kommt zurück
 async function bundFolgen(){
   const b=bund();
-  const cGeht=b==='daemmerung'||(b==='kreis'&&((S.bond&&S.bond.cassian)||0)<CASSIAN_VERTRAUEN);
+  const cGeht=b==='daemmerung'||(b==='kreis'&&!vtCassian());
   if(cGeht&&has('cassian')){
     await say('Cassian',b==='kreis'?'Der Alte Kreis? Kael, das sind Ketzer. Ich kann nicht mit Euch gehen. Nicht dorthin.':'Die Dämmerung? Die rufen die Schatten, die wir jagen! Nein. Hier trennen sich unsere Wege.');
     await say('Cassian','Wenn Ihr zurückfindet, warte ich in der Sonnenburg.');awayLeave('cassian');await Nar('Cassian geht.')}
@@ -1743,7 +1745,7 @@ const CASSIAN_RISSE=13;
 const CASSIAN_VERTRAUEN=4;
 async function cassianEntscheidet(rc){
   if(!has('cassian'))return;
-  const risse=rc+ruf('ruf_kreis')*2>=CASSIAN_RISSE,vertrauen=((S.bond&&S.bond.cassian)||0)>=CASSIAN_VERTRAUEN;
+  const risse=rc+ruf('ruf_kreis')*2>=CASSIAN_RISSE,vertrauen=vtCassian();
   if(risse||vertrauen){S.flags.cassianTreue=2;
     if(!risse){await say('Cassian','Ich verstehe es nicht, Kael. Ich sehe nur Schatten, wo Ihr Kinder seht.');
       await say('Cassian','Aber am Feuer habt Ihr mir die Schulter gehalten, als ich nicht mehr konnte. Ich vertraue Euch mehr als meinem Siegel.');
@@ -2258,7 +2260,7 @@ async function equipMember(m){
   }
 }
 function statusHTML(){
-  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p>${gnZeile(m)}${vwZeile(m)}</div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
+  return`<h3>${esc(chapName(S))}</h3><p>Sonnensiegel: ${S.seal?'angelegt':'abgelegt'}${S.seal&&riss()?` · Risse: ${Math.min(riss(),RISS_N)}/${RISS_N}`:''}</p>`+S.party.map(m=>{const s=stats(m);return`<div class="stm">${portImg(lookOf(m))}<h3>${esc(m.n)} · Stufe ${m.lv}</h3>${m.id==='kael'?`<p>${esc(bundZeile(S))}</p>${vpZeile()?`<p>${esc(vpZeile())}</p>`:''}`:''}${vtZeile(m)}${elZeile(m)}<p>${['w','a','h','r'].filter(k=>k!=='r'||m.eq.r).map(k=>esc(eqN(m.eq[k],m))).join(' · ')}</p>${gnZeile(m)}${vwZeile(m)}</div><div class="row"><span>LP ${m.hp}/${s.mhp}</span><span>MP ${m.mp}/${s.mmp}</span><span>Angriff ${s.atk}</span><span>Abwehr ${s.def}</span><span>Magie ${s.mag}</span><span>Tempo ${s.spd}</span><span>Nächste Stufe: ${nextXp(m.lv)-m.xp} EP</span></div>`}).join('');
 }
 async function itemMenu(){
   while(true){

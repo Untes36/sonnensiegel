@@ -258,7 +258,7 @@ const rsReicht=(g,o)=>S.gold>=g&&Object.entries(o||{}).every(([q,n])=>((S.mat||{
 function rsFehlt(m,st){
   const r=geRang('esse');if(st===2&&r<4)return'Die vollendete Form braucht den Rang Altgeselle.';if(st===3&&geMeister()!=='esse')return'Den Namen darf nur ein Meister schlagen.';
   if(st===2){if(RS[m.id].wenn&&!RS[m.id].wenn())return'Hier muss ein bestimmtes Stück Metall hinein. Du findest es im Kerker der Sonnenburg.';
-    if(m.id!=='kael'&&((S.bond||{})[m.id]||0)<RS_BUND)return`${m.n} muss Kael erst mehr vertrauen. Redet am Lagerfeuer.`}
+    if(m.id!=='kael'&&Math.max((S.bond||{})[m.id]||0,vtWert(m.id))<RS_BUND)return`${m.n} muss Kael erst mehr vertrauen. Redet am Lagerfeuer.`}
   return''}
 function rsTafel(m,id,st,zeile){
   RS_VOR=RS[m.id]&&id==='rs_'+m.id?{[m.id]:st}:{};

@@ -585,3 +585,8 @@ body.handy #leiste.karten{grid-template-columns:repeat(4,1fr);grid-auto-rows:aut
 .fekino{left:50%;top:3%;transform:translateX(-50%);width:74%;padding:.4em .5em;animation:none}.fekino canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:.3em}.fekino p{margin:.35em 0 0;text-align:center;font-weight:800;white-space:pre-wrap}
 body.pc .fekino{width:calc(var(--q)*74)}
 #ui.fefeuer .dlg.narr,#ui:has(.fekino) .dlg.narr{top:auto;bottom:4%}
+/* Vertrauen: Herzen im Gruppenmenü, im Status und in der Leiste bei einer Änderung (js/vertrauen.js) */
+.vth{display:inline-flex;gap:.08em;vertical-align:-.08em;flex:none}.vth img{width:.8em;height:.8em;image-rendering:pixelated}.vth img.leer{filter:grayscale(1) brightness(.55);opacity:.55}
+.gn .vth{margin-left:auto;font-size:.86em}
+.vtz{display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .9em;max-width:92%;white-space:normal;font-size:.86em}.vtr{display:flex;flex-wrap:wrap;gap:0 .9em;margin-top:.2em;font-size:.8em;font-weight:700}.vtz1{white-space:nowrap}.vtz1 i,.uw b>i{font-style:normal;font-size:.8em;margin-left:.3em}.vtz1 i.gut,.uw b>i.gut{color:#8ae08a}.vtz1 i.arg,.uw b>i.arg{color:#ff8a7a}
+.panel .vts{margin:.2em 0}.panel .vtq{clear:both;margin:.1em 0;line-height:1.3;font-size:.86em;opacity:.92;padding-left:1.1em;position:relative}.vtq::before{position:absolute;left:0;font-weight:800}.vtq.gut::before{content:'+';color:#8ae08a}.vtq.arg::before{content:'–';color:#ff8a7a}

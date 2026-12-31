@@ -217,7 +217,7 @@ Object.assign(I18N_D,{'Der Knoten':'The Knot','Grenzweg, an der Hecke vor dem Wa
 /* ---------- Wenn Kaels Siegel fällt ---------- */
 async function haselEntscheidet(rc){
   if(!haMit()||haOffen())return;await sz('haEnde');
-  if(((S.bond&&S.bond.hasel)||0)>=HA_VERTRAUEN||rc+ruf('ruf_kreis')*2>=HA_RISSE){S.flags.haselTreu=2;return sz('haTreu')}
+  if(vtWert('hasel')>=HA_VERTRAUEN||rc+ruf('ruf_kreis')*2>=HA_RISSE){S.flags.haselTreu=2;return sz('haTreu')}
   S.flags.haselTreu=0;await sz('haFort');
   S.haselM=JSON.parse(JSON.stringify(S.party.find(m=>m.id==='hasel')));S.party=S.party.filter(m=>m.id!=='hasel')}
 {const alt=cassianEntscheidet;cassianEntscheidet=async function(rc){await alt(rc);await haselEntscheidet(rc)}}

@@ -596,7 +596,7 @@ function ents0(){
         {id:'em1',x:11,y:3,emblem:'orden'},{id:'em2',x:14,y:3,emblem:'orden'},
         !f.koenig&&!f.intro&&{id:'severus',x:15,y:5,look:'severus'},
         f.jost&&!f.cassian&&!f.route&&!f.endB&&{id:'cassian',x:16,y:7,lk:lookOf(mkMember('cassian')),talk:()=>cassianJoin(1)},
-        S.away&&S.away.cassian&&bund()!=='daemmerung'&&!(bund()==='kreis'&&((S.bond&&S.bond.cassian)||0)<CASSIAN_VERTRAUEN)&&{id:'cassianW',x:16,y:7,lk:lookOf(S.away.cassian),talk:async()=>{await say('Cassian','Ihr seid zurück. Dann reite ich wieder mit Euch, Kael.');awayBack('cassian');save()}},
+        S.away&&S.away.cassian&&bund()!=='daemmerung'&&!(bund()==='kreis'&&!vtCassian())&&{id:'cassianW',x:16,y:7,lk:lookOf(S.away.cassian),talk:async()=>{await say('Cassian','Ihr seid zurück. Dann reite ich wieder mit Euch, Kael.');awayBack('cassian');save()}},
         {id:'aurel',x:13,y:5,look:'aurel',talk:talkAurel},
         {id:'shop',x:3,y:5,look:'haendlerin',talk:()=>shop('Händlerin','Tränke und Federn für die Helden des Ordens!')},
         {id:'wirt',x:22,y:5,look:'wirt',talk:inn},
