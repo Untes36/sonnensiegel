@@ -211,7 +211,9 @@ function heGesicht(M,o,pose,es){
   else if(es==='hurt'){M.p(6,7,K);M.p(9,8,K,2,1);M.p(11,7,K);M.p(10,7,s[2])}
   else if(es==='happy'){M.p(6,7,K);M.p(9,8,K);M.p(10,7,K);M.p(11,8,K)}
   else{const f=es==='focus';
-    M.p(6,6,K);M.p(9,6,K,2,1);M.p(11,fem?6:7,K);if(fem&&!HA.ruest)M.p(12,5,K);
+    if(fem&&o.fein&&!br){ // feine Kampffigur: Lid in Haarfarbe statt eines dunklen Balkens, nur der Augenwinkel bleibt dunkel
+      const li=gbMix(o.skin,gbMix(o.hair,K,.5),.55);M.p(6,6,li);M.p(9,6,li,2,1);M.p(11,7,gbMix(o.skin,K,.75))}
+    else{M.p(6,6,K);M.p(9,6,K,2,1);M.p(11,fem?6:7,K);if(fem&&!HA.ruest)M.p(12,5,K)}
     if(!f){M.p(6,7,'IRI');M.p(6,8,'EYE');M.p(9,7,'HL');M.p(10,7,'IRI');M.p(9,8,HA.ruest?'#9ae8ee':'IRI');M.p(10,8,'EYE')}
     else{M.p(6,7,'IRI');M.p(9,7,K,2,1);M.p(9,8,'IRI');M.p(10,8,'EYE')}
     if(!f&&!br)M.p(11,8,'#f4ece8')}
