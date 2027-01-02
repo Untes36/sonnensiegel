@@ -252,3 +252,7 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 `node siegespose-test.mjs` (etwa eine halbe Minute) prüft die Siegesposen (js/siegespose.js): die Stimmung jedes Gefährten aus Schuld und Vertrauen, freie Plätze ohne Überlappen am PC und am Handy, Nox bei Kael und Kaela, Verwandelte, einen Sieg mit gefallenem oder ohne Kael und einen echten Kampf mit altem Spielstand. `BILDER=/ordner` legt Bilder ab.
 
 `node vertrauen-test.mjs` (etwa eine halbe Minute) prüft das Vertrauen (js/vertrauen.js): wie jeder Gefährte über Kaels Taten urteilt, alte Spielstände, Gespräche am Lagerfeuer, ob Cassian und Hasel bleiben, den Hinweis unterwegs, die Herzen im Menü am PC und am Handy und das Speichern. `BILDER=/ordner` legt Bilder ab.
+
+## Wandel
+
+`node wandel-test.mjs` (etwa 30 Sekunden) prüft, wie Kaels Taten und Risse Schatten, Blick und Siegel verändern (`js/wandel.js`): Stufen, alte Spielstände, alle Gestalten, mit und ohne Lichtstufe, PC und Handy.

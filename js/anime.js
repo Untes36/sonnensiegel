@@ -78,11 +78,11 @@ function aGesicht(M,o,G){
     const ix=X(1)+2+G.bx,iy=cy+(mann?2:1)+G.by,rx=mann?18.5:21,ry=mann?22.5:26.5;x.save();x.translate(ix,iy);x.scale(rx/ry,1);
     x.beginPath();x.arc(0,0,ry,0,7);x.fillStyle=lin(0,-ry,0,ry,[[0,ac[0]],[.38,ac[1]],[.7,ac[2]],[1,ac[3]]]);x.fill();
     for(let i=0;i<46;i++){const a=i/46*6.283,r0=9+rnd()*4,r1=ry-4-rnd()*7;x.beginPath();x.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);x.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);x.strokeStyle=i%2?aRgb(ac[3],.42):aRgb(ac[0],.42);x.lineWidth=1.3;x.stroke()}
-    x.beginPath();x.arc(0,0,ry-1.4,0,7);x.strokeStyle=aMix(ac[0],'#000000',.3);x.lineWidth=3;x.stroke();x.beginPath();x.arc(0,-1,(mann?8.4:10)*(1-.2*G.w),0,7);x.fillStyle='#0a0c18';x.fill();
+    x.beginPath();x.arc(0,0,ry-1.4,0,7);x.strokeStyle=aMix(ac[0],'#000000',.3);x.lineWidth=3;x.stroke();x.beginPath();x.arc(0,-1,(mann?8.4:10)*(1-.2*G.w)*(1-.09*(o.kalt||0)),0,7);x.fillStyle='#0a0c18';x.fill();
     x.beginPath();x.ellipse(0,ry*.62,14,7,0,0,7);x.fillStyle=aRgb(ac[3],.45);x.fill();x.restore();
     path(cr(ob).concat(cr(ob.map(([a,b])=>[a,b+(mann?8:11)])).reverse()),1);x.fillStyle='rgba(30,16,50,.42)';x.fill();
     // Glanzlichter bleiben beim Blick zur Seite fast stehen
-    const lx=X(1)+2+G.bx*.55,ly=cy+(mann?2:1)+G.by*.55;x.fillStyle='#fff';x.beginPath();x.ellipse(lx-7,ly-(mann?5:7),mann?4.4:5.6,mann?5:6.8,-.3,0,7);x.fill();x.beginPath();x.arc(lx+8,ly+(mann?8:11),mann?2.3:3,0,7);x.fill();
+    const lx=X(1)+2+G.bx*.55,ly=cy+(mann?2:1)+G.by*.55;x.fillStyle=`rgba(255,255,255,${1-.19*(o.kalt||0)})`;x.beginPath();x.ellipse(lx-7,ly-(mann?5:7),mann?4.4:5.6,mann?5:6.8,-.3,0,7);x.fill();x.beginPath();x.arc(lx+8,ly+(mann?8:11),mann?2.3:3,0,7);x.fill();
     if(G.t>.02){x.fillStyle=`rgba(225,250,255,${.85*G.t})`;x.beginPath();x.ellipse(ix-G.bx,z(cy+24*u0,cy+15,zu),19,5.4*G.t,0,0,7);x.fill()}x.restore();
     ink(ob,mann?6.4:7.6,LI,1,t=>.42+t*.75-Math.max(0,t-.86)*4);ink([...un].reverse(),2.2+heb*1.2,HL,.8);
     if(!mann)for(const[a,v,da,dh]of[[22,24,10,11],[31,14,12,9],[37,5,12,5]]){const y=z(z(O(v),cy+9,zu),cy+4,L)+k*.5,d=dh*(1-zu*.4);ink([[X(a),y],[X(a+da*.6),y+d*.4],[X(a+da),y+d]],4.4,LI,1,spitz)}
@@ -572,7 +572,7 @@ function animeTeil(c,F,n,G,S){
     // Körper; Kinder sind schmaler
     x.save();if(F.kind){x.translate(334,0);x.scale(.76,1);x.translate(-334,0)}
     aHals(M,F.haut,F.kind?0:F.mann);los(3,()=>{if(F.kleid)F.kleid(M,F);else{const a={...F.a,mann:F.mann};if(a.t==='robe'&&!a.trim)a.trim=aMix(a.c,'#1a1034',.4);(aKleid[a.t]||aKleid.tunic)(M,a)}});
-    los(4,()=>{if(!F.kleid)aZier(M,F.a);if(F.fell&&!F.a.k&&!F.kleid)for(const s of[-1,1])aPelz(M,334+s*92,522,s,F.fell,150,2);if(F.schmuck)F.schmuck(M,F);aBeiwerk(M,F.N,F);if(F.scarf)aTuch(M,F.scarf,F.mann);if(F.bseal&&F.siegelrest)F.siegelrest(M);if(F.X.kleid)F.X.kleid(M);if(F.seal)aSiegel(M,334,584,F.id==='kaela'?20:22)});x.restore()}
+    los(4,()=>{if(!F.kleid)aZier(M,F.a);if(F.fell&&!F.a.k&&!F.kleid)for(const s of[-1,1])aPelz(M,334+s*92,522,s,F.fell,150,2);if(F.schmuck)F.schmuck(M,F);aBeiwerk(M,F.N,F);if(F.scarf)aTuch(M,F.scarf,F.mann);if(F.bseal&&F.siegelrest)F.siegelrest(M);if(F.X.kleid)F.X.kleid(M);if(F.seal){const r=F.id==='kaela'?20:22;aSiegel(M,334,584,r);wdSprung(M,334,584,r,F.sprung)}});x.restore()}
   if(n===3){aLegen(M,S[0]);aHaltung(M,G,330,452);kopf(()=>{const f={...F,nach:M=>{if(F.X.haut)F.X.haut(M);if(F.nach)F.nach(M)}};
     if(F.X.haut){const v=F.vor;f.nach=F.nach;f.vor=M=>{if(v)v(M);F.X.haut(M)}}
     los(5,()=>aGesicht(M,f,G));if(F.X.mund||F.wolfX)(F.X.mund||A_EXTRA.vampir.mund)(M,Math.min(1,G.auf*1.6))});
@@ -588,7 +588,7 @@ function animeTeil(c,F,n,G,S){
 /* ---------- Einbau: fertige Bilder merken und in die Porträtfelder setzen ---------- */
 const A_BREITE=448,A_HOEHE=420,A_BILD=new Map();
 // Nur was man im Porträt sieht, gehört in den Schlüssel (Waffe, Beine und Bewegung nicht)
-const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.fri,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,o.vampX?1:0,o.rp,...r]);
+const aSchluessel=(o,r)=>JSON.stringify([o.pid||o.fid||o.nf,o.hair,o.fri,o.beard,o.skin,o.a,o.h,o.cape,o.scarf,o.seal?1:0,o.bseal,o.wolfX&&[o.wolfX.fell,o.wolfX.iris],o.wolfH,o.vampX?1:0,o.rp,o.wd,...r]);
 function animeBild(o,ex='neutral',talk,blink,schatten){
   const tier=o.pid||o.fid,key=aSchluessel(o,[ex,talk?1:0,blink?1:0,schatten?1:0]);let c=A_BILD.get(key);
   if(c){A_BILD.delete(key);A_BILD.set(key,c);return c}

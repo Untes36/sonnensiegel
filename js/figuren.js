@@ -798,10 +798,10 @@ function fig(o,x,y,s,opt={}){
   let seal=opt.nurPuls&&P.find(p=>p[4]==='SEAL')||null;
   if(!opt.nurPuls)for(const p of P){
     const c=p[4];
-    if(c==='EYE'){c2.fillStyle=sh?'#ff3a5c':o.seal&&o.pid!=='kaela'?'#8a5208':'#1c1424';R(p[0],p[1],p[2],p[3]);continue}
-    if(c==='SEAL'){c2.fillStyle=opt.tint||'#e8a820';R(p[0],p[1],p[2],p[3]);c2.fillStyle=opt.tint||'#fff6c0';R(p[0]+(p[2]>2?1:0),p[1]+(p[3]>2?1:0),1,1);seal=p;continue}
+    if(c==='EYE'){c2.fillStyle=sh?'#ff3a5c':o.seal&&o.pid!=='kaela'?o.wd?wdPupille(o,'#8a5208'):'#8a5208':'#1c1424';R(p[0],p[1],p[2],p[3]);continue}
+    if(c==='SEAL'){c2.fillStyle=opt.tint||'#e8a820';R(p[0],p[1],p[2],p[3]);c2.fillStyle=opt.tint||'#fff6c0';R(p[0]+(p[2]>2?1:0),p[1]+(p[3]>2?1:0),1,1);if(o.wd&&!opt.tint)wdKerben(o,p,(x,y,w,h,c)=>{c2.fillStyle=c;R(x,y,w,h)});seal=p;continue}
     if(c==='HL'){c2.fillStyle=sh?'#ffd0dc':'#ffffff';R(p[0],p[1],p[2],p[3]);continue}
-    if(c==='IRI'){c2.fillStyle=sh?'#ff3a5c':o.seal&&o.pid!=='kaela'?'#d08a18':(PFACE[o.pid||o.nf]||{}).iris||'#3a4a8a';R(p[0],p[1],p[2],p[3]);continue}
+    if(c==='IRI'){c2.fillStyle=sh?'#ff3a5c':wdIris(o);R(p[0],p[1],p[2],p[3]);continue}
     c2.fillStyle=opt.tint||(sh?shade(c):c);R(p[0],p[1],p[2],p[3]);
     if(p[5]&&!opt.tint&&p[2]>1&&p[3]>1){
       if(!sh){c2.fillStyle=adj(c,1.16);R(p[0],p[1],1,p[3]);if(hd||p[2]>2&&p[3]>2){c2.fillStyle=adj(c,1.1);R(p[0],p[1],p[2],1)}}
@@ -812,7 +812,7 @@ function fig(o,x,y,s,opt={}){
   if(!sh&&!opt.tint&&!opt.still)for(const v of[o.w,o.a,o.h])if(v&&v.glow){ // epische Ausrüstung: leuchtende Stellen pulsieren
     const n=parseInt(v.glow.slice(1),16),pu=.5+.5*Math.sin(now/300+x*.05);c2.fillStyle=`rgba(${n>>16},${(n>>8)&255},${n&255},${(.1+.2*pu).toFixed(3)})`;
     for(const p of P)if(p[4]===v.glow){R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}}
-  if(seal&&!opt.tint&&!opt.still){const pu=.5+.5*Math.sin(now/260);c2.fillStyle=`rgba(255,214,110,${.18+.3*pu})`;R(seal[0]-1,seal[1]-1,seal[2]+2,seal[3]+2);if(hd){c2.fillStyle=`rgba(255,214,110,${.1*pu})`;R(seal[0]-3,seal[1]-3,seal[2]+6,seal[3]+6)}}
+  if(seal&&!opt.tint&&!opt.still){let pu=.5+.5*Math.sin(now/260);if(o.wd)pu=wdPuls(o,pu);c2.fillStyle=`rgba(255,214,110,${.18+.3*pu})`;R(seal[0]-1,seal[1]-1,seal[2]+2,seal[3]+2);if(hd){c2.fillStyle=`rgba(255,214,110,${.1*pu})`;R(seal[0]-3,seal[1]-3,seal[2]+6,seal[3]+6)}}
   if(sh){
     if(!o.dog){c2.fillStyle=opt.tint||'#5b2a80';for(const h of horns)R(...h)}
     c2.fillStyle='rgba(255,58,92,.35)';

@@ -221,10 +221,10 @@ function bwPixel(o,P,opt){
   for(const q of hr){R(q[0]-1,q[1],q[2]+2,q[3],dunkel);R(q[0],q[1]-1,q[2],q[3]+2,dunkel)}
   const T=ti&&bwZahl(ti),se=o.seal&&o.pid!=='kaela';
   for(const[x,y,pw,ph,c,s]of P){
-    if(c==='EYE'){R(x,y,pw,ph,bwZahl(sh?'#ff3a5c':se?'#8a5208':'#1c1424'));continue}
-    if(c==='SEAL'){R(x,y,pw,ph,T||bwZahl('#e8a820'));R(x+(pw>2?1:0),y+(ph>2?1:0),1,1,T||bwZahl('#fff6c0'));continue}
+    if(c==='EYE'){R(x,y,pw,ph,bwZahl(sh?'#ff3a5c':se?o.wd?wdPupille(o,'#8a5208'):'#8a5208':'#1c1424'));continue}
+    if(c==='SEAL'){R(x,y,pw,ph,T||bwZahl('#e8a820'));R(x+(pw>2?1:0),y+(ph>2?1:0),1,1,T||bwZahl('#fff6c0'));if(o.wd&&!T)wdKerben(o,[x,y,pw,ph],(a,b,w,h,c)=>R(a,b,w,h,bwZahl(c)));continue}
     if(c==='HL'){R(x,y,pw,ph,bwZahl(sh?'#ffd0dc':'#ffffff'));continue}
-    if(c==='IRI'){R(x,y,pw,ph,bwZahl(sh?'#ff3a5c':se?'#d08a18':(PFACE[o.pid||o.nf]||{}).iris||'#3a4a8a'));continue}
+    if(c==='IRI'){R(x,y,pw,ph,bwZahl(sh?'#ff3a5c':wdIris(o)));continue}
     R(x,y,pw,ph,T||bwZahl(sh?shade(c):c));
     if(s&&!T&&pw>1&&ph>1){R(x,y,1,ph,bwZahl(sh?'#6c3399':adj(c,1.16)));R(x,y,pw,1,bwZahl(sh?'#5a2a84':adj(c,1.1)));const d=bwZahl(sh?SH[0]:adj(c,.74));R(x+pw-1,y,1,ph,d);R(x,y+ph-1,pw,1,d)}}
   if(sh){for(const q of hr)R(...q,T||bwZahl('#5b2a80'));for(const p of P)if(p[4]==='EYE'){S_(p[0]-1,p[1],p[2]+2,p[3],255,58,92,.35);S_(p[0]-2,p[1]-1,p[2]+4,p[3]+2,255,58,92,.18)}}

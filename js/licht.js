@@ -117,9 +117,10 @@ function liRichtung(x,y){
   const s=p.s,b=LI.ab*(p.immerAbend?0:1),q=LI_ABEND;return{kx:s[0]+(q.s[0]-s[0])*b,ky:s[1],a:s[2]*tag,seite:1,rgb:LI.na>.4&&!p.mond?'170,194,255':b>.5?q.kante[0]:p.kante[0],k:p.kante[1]*tag}}
 // Ersatz für fig() auf der Karte: Schatten, Figur, Lichtkante
 function figLicht(lk,x,y,s,opt){
-  if(!lichtAn()||!LI.p)return fig(lk,x,y,s,opt);
+  if(!lichtAn()||!LI.p){if(opt.ich&&!hzLast('S'))wdOhneLicht(lk,x,y,s,opt,y+24*s);return fig(lk,x,y,s,opt)}
   const al=opt.alpha==null?1:opt.alpha,fy=y+(opt.hd?32:24)*s,r=liRichtung(x+8,fy),b=liUmriss(lk,s,opt,r.seite,r.rgb);wsMerken(b,x,y,opt.shadow?.5:al);
-  if(!opt.ich||!hzLast('S'))liSchatten(b,x,y,r.kx,r.ky,r.a*al);fig(lk,x,y,s,opt);
+  // Kaels Schatten wird mit der Zeit fremd (wandel.js)
+  if(!opt.ich||!hzLast('S')&&!wdSchatten(b,x,y,y+b.y+b.h,r.kx,r.ky,r.a*al,lk,s,opt))liSchatten(b,x,y,r.kx,r.ky,r.a*al);fig(lk,x,y,s,opt);
   if(!b.leer&&!opt.shadow){g.globalAlpha=r.k*al*.8;g.drawImage(b.r,x+b.x,y+b.y);g.globalAlpha=1}}
 // Dinge auf der Karte. Ihr Umriss wird zu Beginn eines Bildes einmal abgenommen (liVorab), bevor etwas zu sehen ist.
 const LI_KLOTZ={sign:[2,12,14],board:[0,16,16],chest:[2,12,10],lantern:[4,8,16],brazier:[2,12,9],dummy:[4,9,22]};
@@ -277,10 +278,10 @@ function liAbendsonne(p){
   g.globalAlpha=1}
 // Ersatz für drawActor im Kampf: Schatten weg vom Licht, Figur, Lichtkante
 function actorLicht(lk,x,y,s,opt,rot,boden){
-  const p=LI.kampf;if(!p||rot)return drawActor(lk,x,y,s,opt,rot);
+  const p=LI.kampf;if(!p||rot){if(!rot&&opt.ich)wdOhneLicht(lk,Math.round(x),Math.round(y),s,opt,boden==null?y+32*s:boden);return drawActor(lk,x,y,s,opt,rot)}
   x=Math.round(x);y=Math.round(y);const mx=x+12*s,fy=boden==null?y+32*s:boden,q=p.q.reduce((a,b)=>Math.abs(b[0]-mx)<Math.abs(a[0]-mx)?b:a),seite=q[0]<mx?-1:1,b=liUmriss(lk,s,opt,seite,p.k[0]),al=opt.alpha==null?1:opt.alpha;
   if(!b.leer){const f=Math.min(1,56/b.h),kx=-Math.max(-1,Math.min(1,(mx-q[0])/150))*.8*f,ky=.4*f,hoch=Math.max(0,fy-(y+32*s));// wer springt, dessen Schatten bleibt am Boden
-    g.save();g.beginPath();g.rect(-60,0,W+120,180);g.clip();g.globalAlpha=p.s[0]*al*Math.max(.35,1-hoch/60)*(weKampf(kgOrt())?1-WE.grau*.6:1);const F=Math.min(fy,y+b.y+b.h+hoch)-1;g.transform(1,0,kx,-ky,x+b.x-kx*b.h,F+ky*b.h);liSil(b);g.restore()}
+    g.save();g.beginPath();g.rect(-60,0,W+120,180);g.clip();g.globalAlpha=p.s[0]*al*Math.max(.35,1-hoch/60)*(weKampf(kgOrt())?1-WE.grau*.6:1);const F=Math.min(fy,y+b.y+b.h+hoch)-1;if(!opt.ich||!wdSchatten(b,x,y,F+1,kx,ky,g.globalAlpha,lk,s,opt)){g.transform(1,0,kx,-ky,x+b.x-kx*b.h,F+ky*b.h);liSil(b)}g.restore()}
   drawActor(lk,x,y,s,opt,rot);
   if(!b.leer&&!opt.tint&&!opt.shadow){g.globalAlpha=p.k[1]*al*.72;g.drawImage(b.r,x+b.x,y+b.y);g.globalAlpha=1}}
 // Vor den Figuren: ein Hauch vom Farbton, damit sie zum Ort gehören
