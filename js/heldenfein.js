@@ -23,7 +23,7 @@ function hfPinsel(M){
   F.v=(pt,ra,o)=>M.v(pt.map(([x,y])=>hfP(x,y)),ra,hfO(o));
   F.k=(x,y,a,b,ra,o)=>{const s=hfS(y);M.k(...hfP(x,y),a*s,b*(s>1?1+(s-1)*1.4:1),ra,hfO(o))};
   F.ln=(a,b,c,d,f,t)=>M.ln(...hfP(a,b),...hfP(c,d),f,t);
-  F.p=(x,y,c,w=1,h=1)=>{x=Math.round(x);y=Math.round(y);if(y<11){M.p(x,y-12,c,w,h);return}
+  F.p=(x,y,c,w=1,h=1)=>{x=Math.round(x);y=Math.round(y);if(y<11||F.kopf&&y<14){M.p(x,y-12,c,w,h);return}
     const[a,b]=hfP(x,y),W=w<2?1:Math.round(w*hfS(y)),H_=h<2?1:Math.round(hfY(y+h)-hfY(y));M.p(a,y>30?31-(h>1?H_-1:0):b,c,W,H_)};
   return F}
 // Wölfe: überall gleich vergrößert, Linien, Fell und Lichtpunkte bleiben einen Punkt stark
@@ -39,6 +39,8 @@ function hfWolfPinsel(M,k){
   if(!HF||L!==HF.P)return alt(L,ux,uy);
   if(HF.wolf){const M=alt(L,ux*HF.wolf,uy*HF.wolf),F=hfWolfPinsel(M,HF.wolf);F.leeren=()=>M.leeren();return F}
   const M=alt(L,hfDX(ux),hfDY(uy)),F=hfPinsel(M);F.leeren=()=>{HF.roh++;M.leeren();HF.roh--};return F}}
+// Das Kinn gehört zum Kopf und wird nicht verbreitert, sonst reißen zwischen einzelnen Punkten Lücken auf (dunkle Striche unter dem Mund)
+{const alt=heGesicht;heGesicht=function(M,...r){if(!M.neu)return alt(M,...r);M.kopf=1;try{return alt(M,...r)}finally{M.kopf=0}}}
 // Liste, die Kästchen aus dem alten Raster beim Ablegen umrechnet
 function hfListe(){const L=[],druck=Array.prototype.push,vorn=Array.prototype.unshift,um=e=>{
     if(HF.roh||e.hf)return e;const[u,v]=L.ho||[0,0],x=e[0]-u,y=e[1]-v,m=y+e[3]/2,s=hfS(m),a=Math.round(12+(x-12)*s),b=Math.round(y<12?y-12:hfY(y)),r=[...e];
