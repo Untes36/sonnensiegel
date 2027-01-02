@@ -66,7 +66,7 @@ async function regeln() {
 }
 async function spiel(geraet, name, licht, fem) {
   const p = await seite(geraet); await p.ev(`OPT.licht=${licht};S.fem=${fem};wdStand=()=>({b:4,r:22,s:4});S.map='burg';S.clk=20;placePlayer(12,12);S.dir=2;0`); await p.page.waitForTimeout(4500); await bild(p, name + '-karte');
-  soll(await p.ev('wdRegung(4)') > 0, name + ': Schatten regt sich nicht'); await p.page.keyboard.press('ArrowLeft'); await p.page.waitForTimeout(150); soll(await p.ev('wdRegung(4)') === 0, name + ': Schatten ertappt');
+  soll(await p.ev('wdRegung(4)') > 0, name + ': Schatten regt sich nicht'); const x0 = await p.ev('P.px'); await p.page.keyboard.down('ArrowLeft'); await p.page.waitForTimeout(250); await p.page.keyboard.up('ArrowLeft'); soll(await p.ev('P.px') !== x0, name + ': Kael läuft nicht'); soll(await p.ev('wdRegung(4)') === 0, name + ': Schatten ertappt');
   const ms = await p.ev("(()=>{const t=performance.now();for(let i=0;i<40;i++)draw();return(performance.now()-t)/40})()"), ohne = await p.ev("(()=>{const a=wdStand;wdStand=()=>WD_NICHTS;const t=performance.now();for(let i=0;i<40;i++)draw();const m=(performance.now()-t)/40;wdStand=a;return m})()"); console.log(name, 'Bild', ms.toFixed(1), 'ms, ohne Wandel', ohne.toFixed(1)); soll(ms < ohne + 6, name + ': zu langsam');
   await p.ev("busy=false;stack.length=0;UI.innerHTML='';battle(['bandit'],{}).catch(()=>0);0"); soll(await warte(p, "!!B&&!!document.querySelector('.cmd,.panel,button')", 9000), name + ': kein Kampf'); await p.page.waitForTimeout(4500); await bild(p, name + '-kampf');
   await p.ev("B.pa[0].hp=0;0"); await p.page.waitForTimeout(600); await p.ev("B.pa[0].hp=20;B.pa[0].wolfG=1;0"); await p.page.waitForTimeout(600);

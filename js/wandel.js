@@ -68,12 +68,12 @@ function wdSprung(M,a,b,r,n){
 const WD_Q=3,WD_PHASEN=6;
 // Aus dem Umriss b einer Figur wird der Schatten: größer, mit Hörnern, Fetzen und Krallen. gw = Grundbreite der Figur, k = wie weit er sich gerade regt (0 bis WD_PHASEN)
 // kf = Anteil des Kopfes: Bei den feinen Figuren im Kampf (heldenfein.js) ist der Körper länger, Schultern und Augen sitzen anteilig höher
-function wdBild(b,st,gw,k,kf=1){
-  const key=st+'|'+k+'|'+kf,alt=(b.wd=b.wd||{})[key];if(alt)return alt;
+function wdBild(b,st,gw,k,kf=1,vor=0){
+  const key=st+'|'+k+'|'+kf+'|'+vor,alt=(b.wd=b.wd||{})[key];if(alt)return alt;
   const u=gw/16,rx=Math.ceil(13*u),oben=Math.ceil(b.h*.3+10*u),w=b.w+rx*2,h=b.h+oben+2,[c,t]=liLein(w*WD_Q,h*WD_Q),z=k/WD_PHASEN;
   t.scale(WD_Q,WD_Q);t.translate(rx,oben);
   // Kopf suchen: oberste Zeile rund um die Mitte der Figur. Waffen und Haarspitzen daneben zählen nicht.
-  const d=b.s.getContext('2d').getImageData(0,0,b.w,b.h).data,mx=wdGrenze(gw/2-b.x,2,b.w-2);let top=b.h;
+  const d=b.s.getContext('2d').getImageData(0,0,b.w,b.h).data,mx=wdGrenze(gw/2+vor-b.x,2,b.w-2);let top=b.h;
   {const l=[];for(let x=Math.max(0,Math.round(mx-2*u));x<Math.min(b.w,mx+2*u);x++)for(let y=0;y<b.h;y++)if(d[(y*b.w+x)*4+3]){l.push(y);break}l.sort((p,q)=>p-q);top=l[l.length>>1]??0}
   const H=1+[0,.02,.12,.19,.26][st]+z*.06,Y=y=>b.h-(b.h-y)*H,S_=1+(st>2?.1:0);
   t.imageSmoothingEnabled=true;t.fillStyle='#000';
@@ -99,6 +99,8 @@ function wdRegung(st,kampf){
 function wdSpaet(b,st,kampf){
   const l=WD.l[kampf?'kampf':'karte'],z=l[l.length-1];if(z&&(now-z[1]>500||z[1]>now))l.length=0;if(!l.length||l[l.length-1][0]!==b)l.push([b,now]);else if(l.length===1)l[0][1]=now;
   const t=now-60-st*35;let r=null;for(const e of l)if(e[1]<=t)r=e;while(l.length>1&&l[1][1]<=t)l.shift();return r?r[0]:l[0][0]}
+// Gebeugt oder in der Hocke sitzt der Kopf weiter vorn: P.ho sagt am Ende, wohin er gerückt ist
+const wdKopf=(lk,opt)=>{const h=hdBuild(lk).ho;return h?Math.round(h[0])*(opt.flip?-1:1):0};
 /* Malt Kaels Schatten und meldet true. false = alles wie sonst (Stufe 0).
    b Umriss, (x,y) Platz der Figur, fuss Bodenhöhe, kx/ky Richtung je Pixel Höhe, a Stärke; lk, s, opt wie bei fig() */
 function wdSchatten(b,x,y,fuss,kx,ky,a,lk,s,opt){
@@ -109,7 +111,7 @@ function wdSchatten(b,x,y,fuss,kx,ky,a,lk,s,opt){
   // Ab Stufe 2 ist er auch da, wo kein Licht fällt, und mittags nicht kürzer
   if(st>1){if(Math.hypot(kx,ky)<.08)kx=-.4;const min=(kampf?.44:.5)+st*.05;if(Math.abs(ky)<min)ky=ky<0?-min:min;kx=wdGrenze(kx,-.55,.55);a=Math.max(a,.3+st*.035)}
   else if(a<.02)return true;
-  const k=wdRegung(st,kampf),q=wdBild(b,st,gw,k,lk.fein?.72:1);
+  const k=wdRegung(st,kampf),q=wdBild(b,st,gw,k,lk.fein?.72:1,kampf?wdKopf(lk,opt):0);
   g.save();g.globalAlpha=Math.min(.6,a);g.transform(1,0,kx,-ky,x+b.x-kx*b.h,fuss-1+ky*b.h);g.imageSmoothingEnabled=true;
   g.drawImage(q.c,-q.rx,-q.oben,q.w,q.h);
   if(st>3){const z=now%5200,auf=z>5050?0:k>1||kampf?1:.45;// rote Augen, sie blinzeln nicht im gleichen Takt wie Kael

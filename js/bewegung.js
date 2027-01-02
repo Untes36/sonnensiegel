@@ -69,7 +69,7 @@ const BW_MAHD=[[10,13.4,14.6],[-34,12.6,9.4],[-66,8.4,6],[-100,4,7],[-128,1.4,10
 function bwMahd(a){const l=BW_MAHD;if(a>=l[0][0])return l[0].slice(1);for(let i=1;i<l.length;i++)if(a>=l[i][0]){const k=(l[i-1][0]-a)/(l[i-1][0]-l[i][0]);return[l[i-1][1]+(l[i][1]-l[i-1][1])*k,l[i-1][2]+(l[i][2]-l[i-1][2])*k]}return l[l.length-1].slice(1)}
 // Übergang: k 0..1. Der Hieb zieht die Klinge über den Kopf nach vorn
 function bwUeber(a,b,k,hieb,lk){
-  const m={};for(const q of['h','lg','dx','dy','z','w','o'])m[q]=bwMix(a[q],b[q],k);m.ph=b.ph;if(b.s)m.s=a.s?bwMix(a.s,b.s,k):b.s;
+  const m={};for(const q of['h','lg','dx','dy','z','w','o'])m[q]=bwMix(a[q],b[q],k);m.ph=b.ph;if(a.k||b.k)m.k=bwMix(a.k||[0,0],b.k||[0,0],k);if(b.at)m.at=1;if(b.s)m.s=a.s?bwMix(a.s,b.s,k):b.s;
   let d=b.a-a.a;const se=lk.w&&lk.w.t==='sense';
   if(se);else if(hieb){while(d>0)d-=360}else d=((d%360)+540)%360-180;
   m.a=a.a+d*k;
@@ -78,7 +78,7 @@ function bwUeber(a,b,k,hieb,lk){
   else if(hieb){const u=1-k;m.h=[u*u*a.h[0]+2*u*k*3.6+k*k*b.h[0],u*u*a.h[1]+2*u*k*-1+k*k*b.h[1]]}
   return m}
 const bwStufe=(v,se)=>{let a=v.a;while(a>180)a-=360;while(a<=-180)a+=360;
-  return{h:v.h.map(q=>bwRund(q,.5)),a:bwRund(a,3),dx:Math.round(v.dx),dy:Math.round(v.dy),z:bwRund(v.z,.2),w:bwRund(v.w,.3),o:bwRund(v.o,.25),lg:v.lg.map(l=>l.map(q=>bwRund(q,.5))),ph:(Math.round(v.ph/(Math.PI/6))%12+12)%12,...(se&&v.a>-48?{hinten:1}:{}),...(v.s?{s:[bwRund(v.s[0],.5),bwRund(v.s[1],.5),bwRund(v.s[2],4),bwRund(v.s[3],.1)]}:{})}};
+  return{h:v.h.map(q=>bwRund(q,.5)),a:bwRund(a,3),dx:Math.round(v.dx),dy:Math.round(v.dy),z:bwRund(v.z,.2),w:bwRund(v.w,.3),o:bwRund(v.o,.25),lg:v.lg.map(l=>l.map(q=>bwRund(q,.5))),ph:(Math.round(v.ph/(Math.PI/6))%12+12)%12,...(se&&v.a>-48?{hinten:1}:{}),...(v.k&&(Math.round(v.k[0])||Math.round(v.k[1]))?{k:v.k.map(q=>Math.round(q)||0)}:{}),...(v.at?{at:1}:{}),...(v.s?{s:[bwRund(v.s[0],.5),bwRund(v.s[1],.5),bwRund(v.s[2],4),bwRund(v.s[3],.1)]}:{})}};
 // Zustand je Figur: letzte Haltung, von wo überblendet wird
 function bwTakt(m,pose,ziel,ueber,lk){
   const f=spdF();let s=m.bwS;
