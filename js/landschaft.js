@@ -127,6 +127,7 @@ function lsMalen(key,rows,rand){
         const q=s+n*(LS_ART[m].nass?0:LS_ART[m].h===1?-.35:LS_ART[m].h===2?.3:.5)+(LS_ART[m].nass?-.06:LS_ART[m].hoch?.02:0)+(beet&&m===A.gras?.13:0)+m*1e-4;if(q>bw){bw=q;best=m}}
       Z[i]=best}}
   /* 3. Farben */
+  const plan=bodenPlan(key,Z,w,h,mw,mh,at,rand);// eigene Böden der Gegend (boden.js)
   const c=document.createElement('canvas');c.width=w;c.height=h;const t=c.getContext('2d'),D=t.createImageData(w,h),P=new Uint32Array(D.data.buffer);
   const nassFelder=new Set(),schaum=document.createElement('canvas');let schaumDa=false;schaum.width=w;schaum.height=h;const st=schaum.getContext('2d'),SD=st.createImageData(w,h),SP=new Uint32Array(SD.data.buffer);
   // Abstand zur Unterkante für die Felswände
@@ -156,7 +157,7 @@ function lsMalen(key,rows,rand){
       const sn=n+(lsRausch(x,y,9,211)-.5)*26;
       if((sn>112&&sn<120&&!moor)||(see&&sn>138&&sn<145&&lsRnd(x>>2,y,212)>.3)){SP[i]=see?0xd8fff8f0:0xa0fff0dc;schaumDa=true}
       continue}
-    let f=a.farbe(x,y);
+    let f=plan?plan.farbe(i,x,y,m,a):a.farbe(x,y);
     const o1=y>0?Z[i-w]:m,o2=y>1?Z[i-2*w]:m,o3=y>2?Z[i-3*w]:m,un=y<h-1?Z[i+w]:m,li=x>0?Z[i-1]:m,re=x<w-1?Z[i+1]:m;
     const H=q=>q?LS_ART[q].h:-1,hi=q=>q&&LS_ART[q].hoch;
     // Schatten unter Felsen und unter der Graskante
@@ -175,7 +176,7 @@ function lsMalen(key,rows,rand){
   // Beete auf dem Pflaster bekommen eine Steinkante
   if(stadt)for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(Z[i]!==A.stein||N[i]>20)continue;
     let g=0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(Z[i+a+b*w]===A.gras)g=1;if(g)P[i]=lsC((x+y)%7===0?'#8a8576':'#dcd6c8');else if(Z[i-w]===A.stein&&y>2&&Z[i-2*w]===A.gras)P[i]=lsC('#857f72')}
-  naturBoden(P,Z,w,h,mw,mh,at);
+  if(plan)plan.fertig(P);naturBoden(P,Z,w,h,mw,mh,at);
   t.putImageData(D,0,0);st.putImageData(SD,0,0);
   /* 4. Feste Kacheln und Kleinkram */
   const R=(x,y,a,b,q)=>{t.fillStyle=q;t.fillRect(x,y,a,b)};
@@ -186,7 +187,7 @@ function lsMalen(key,rows,rand){
     else if(ch==='r')lsStein(R,X,Y,rr(1),B[y*mw+x]===A.schnee);
     else if(ch==='S'){t.drawImage(tileImg(ch,v),X,Y)}
     // Kurzes Gras und Kiesel; hohes Gras, Blumen und Schilf bewegen sich (natur.js)
-    if('.,q'.includes(ch))for(let k=0;k<3;k++){const a=X+1+(rr(k+2)*11|0),b=Y+2+(rr(k+6)*10|0),z=rr(k+10);
+    if('.,q'.includes(ch)&&!(plan&&ch==='.'))for(let k=0;k<3;k++){const a=X+1+(rr(k+2)*11|0),b=Y+2+(rr(k+6)*10|0),z=rr(k+10);
       if(ch==='.'&&z<.5&&nur(a-1,b-1,6,5,A.gras)){R(a,b+1,1,2,'#3a6e2e');R(a+1,b,1,3,'#6ab352');R(a+2,b+1,1,2,'#5a9e46');if(z<.2){R(a+3,b,1,3,'#74bc5a');R(a+4,b+2,1,1,'#3a6e2e')}}
       else if(ch==='.'&&z>.93&&nur(a,b,3,3,A.gras)){R(a,b,2,1,'#b0acb4');R(a,b+1,3,1,'#7c7884')}
       else if(ch===','&&z<.3&&nur(a,b,4,3,A.weg)){R(a,b,2,1,'#d8bc90');R(a,b+1,3,1,'#8a6a42')}}
@@ -201,7 +202,7 @@ function lsMalen(key,rows,rand){
   for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y),X=x*16,Y=y*16;if(ch==='p')lsSteg(R,X,Y,at(x+1,y)!=='p',(x+y)%2);else if(ch==='b')lsBoot(R,X,Y)}
   for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y);
     if((ch==='J'||ch==='G')&&key!=='grab'&&[[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1]].every(([a,b])=>at(x+a,y+b)===ch)){const z=lsRnd(x,y,261);if(ch==='J'){if(z<.62)lsDorn(R,x*16+(z*20|0)-4,y*16+(z*50|0)%7-2,z)}else if(z<.42)lsZacke(R,x*16+(z*20|0)-3,y*16,z)}}
-  const natur=naturPflanzen(key,rows,at,art,nur,A,R,stadt,see);
+  const natur=naturPflanzen(key,rows,at,art,nur,A,R,stadt,see,plan);
   const L={rows,c,w,h,nass:nassFelder,schaum:schaumDa?schaum:null,wasser:lsWelle(lsWasserArt(key)),mw,B,natur};
   if(LS_NACH[key]&&!rand)LS_NACH[key](t,L,R);
   L.key=key;if(nassFelder.size&&!rand)wsKarte(L,Z,P,stadt,see);

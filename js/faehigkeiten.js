@@ -301,7 +301,7 @@ function planBild(e,x,y){
 // Zeichen am Helden, dem der Angriff gilt
 function planMarke(m,x,y){
   if(m.hp<=0||B.lbk||!B.en.some(e=>e.plan&&e.hp>0&&(e.plan.f.a==='alle'||e.plan.t===m)))return;
-  const k=Math.floor(now/220)%2,X=Math.round(x+11),Y=Math.round(y-13-k);
+  const k=Math.floor(now/220)%2,X=Math.round(x+11),Y=Math.round(y-25-k);
   g.fillStyle='#1a0c14';g.fillRect(X-1,Y-1,4,10);g.fillStyle='#ff5a4a';g.fillRect(X,Y,2,5);g.fillRect(X,Y+6,2,2);
 }
 const planText=()=>{const e=B&&B.en.find(x=>x.plan&&x.hp>0);return e?`Achtung: ${eName(e)} bereitet „${fName(e,e.plan.f)}“ vor. ${e.plan.f.el?`Element: ${tr(ELN[e.plan.f.el])}. `:''}Ziel: ${planZiel(e.plan)}`:''};

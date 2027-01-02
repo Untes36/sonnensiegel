@@ -49,7 +49,9 @@ function wgKlauen(A,M,q,pose,fr,bw){
   for(const[k,l]of[[0,3],[.4,2.6]]){const a=ex+(x-ex)*k,b=ey+(y-ey)*k;M.s([[a+u,b+v,1.4],[a-v*s*1.6-u,b+u*s*1.6-v,1],[a-v*s*l-u*1.8,b+u*s*l-v*1.8,.5]],q.l,{rand:1,h:.5,bis:q.s})}
   M.s([[ex,ey,1.9],[(ex+x)/2,(ey+y)/2,1.8],[x,y,1.7]],q.m,{rand:1,h:.6,bis:q.o});M.k(x,y,2.1,1.9,q.m,{rand:1,h:.62});
   M.s([[ex-.4,ey-1,.6],[(ex+x)/2,(ey+y)/2-1.2,.5]],q.s[3]);M.leeren();
-  const X=Math.round(x),Y=Math.round(y);for(const k of WG_KRALLE[art])k.forEach(([a,b],i)=>A(X+a,Y+b,1,1,i===0?'#b8a888':i<k.length-1?'#efe6d2':'#ffffff',2));
+  const X=Math.round(x),Y=Math.round(y);
+  if(M.neu){const[u_,v_]=hfP(x,y);for(const k of WG_KRALLE[art])k.forEach(([a,b],i)=>{if(i)M.neu.ln(u_+k[i-1][0]*1.25,v_+k[i-1][1]*1.25,u_+a*1.25,v_+b*1.25,i<k.length-1?'#efe6d2':'#ffffff')});M.leeren()}
+  else for(const k of WG_KRALLE[art])k.forEach(([a,b],i)=>A(X+a,Y+b,1,1,i===0?'#b8a888':i<k.length-1?'#efe6d2':'#ffffff',2));
   // Hinterläufe: Fell am Schienbein, breite Pfoten mit drei kleinen Krallen
   if(pose==='kneel'||pose==='ko')return;
   (bw?bw.lg:LEGS[pose==='run'?'run'+fr:pose==='hurt'?'wind':pose]||LEGS.idle).forEach((L,i)=>{const hb=L[5]||0;const F=i?q.m:q.o,a=L[4];

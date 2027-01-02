@@ -2233,7 +2233,7 @@ function drawPrev(c,m){
   const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
   x.fillStyle='#16246e';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22358f';x.fillRect(0,c.height-14,c.width,14);
   const l=lookOf(m);if(l.w&&l.w.t==='sense')l.wa=SE_ZEIGEN;
-  fig({...l,pose:'idle',eye:'open'},c.width-72-20,c.height-32*3-5,3,{ctx:x,hd:1});
+  fig({...hfFein(l),pose:'idle',eye:'open'},c.width-72-16,c.height-32*3-5,3,{ctx:x,hd:1});
 }
 async function equipMember(m){
   const slots=['w','a','h','r'];let pos=0;

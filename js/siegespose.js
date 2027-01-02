@@ -63,7 +63,7 @@ for(const k of['jubelt','steht','weg','treu','nox','still'])BW_DAUER['sp_'+k]=24
 {const alt=lookOf;lookOf=function(m){const l=alt(m);return m&&m.sp?{...l,sp:m.sp}:l}}
 
 /* ---------- Ablauf ---------- */
-const SI_MITTE=[158,78];// Kaels Platz im Bild
+const SI_MITTE=[158,92];// Kaels Platz im Bild
 const SI_PLATZ={jubelt:[[30,-14],[48,14],[27,36]],treu:[[23,2],[17,33],[45,18]]};// Plätze neben Kael, der Reihe nach vergeben
 const siRuht=m=>m.id==='wolf'?'idle':'sp_'+m.sp;
 // Ein Weg von der jetzigen Stelle nach [x,y] im Bild

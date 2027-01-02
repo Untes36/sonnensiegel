@@ -34,7 +34,7 @@ async function seite(geraet) {
 // Jeder Held in jeder Rüstung und mit jeder Waffe: verletzt anders gemalt als gesund, gültige Striche, nichts im Boden, wenige verschiedene Bilder
 async function figuren(p) {
   const r = JSON.parse(await p.ev(`(()=>{const F=[],s0=S;S=newState();S.seal=true;let n=0;const d0=draw;draw=()=>{};
-    const pruef=(id,m,lk)=>{const bau=(pose,w)=>{const k={};now+=5000;BW.zeit=0;return hdBuild(bwFigur(k,{...lk,pose,eye:'open',...(w?{wund:w}:{})}))};n++;
+    const pruef=(id,m,lk)=>{lk=hfFein(lk);const bau=(pose,w)=>{const k={};now+=5000;BW.zeit=0;return hdBuild(bwFigur(k,{...lk,pose,eye:'open',...(w?{wund:w}:{})}))};n++;
       try{const a=JSON.stringify(bau('idle',0)),b=JSON.stringify(bau('idle',1)),P=bau('matt',2),c=JSON.stringify(P);if(a===b)F.push(id+': Stufe 1 ohne Risse');if(c===b||c===a)F.push(id+': Stufe 2 wie gesund');
         if(P.some(q=>!Number.isInteger(q[0])||!Number.isInteger(q[1])||typeof q[4]!=='string'))F.push(id+': ungültige Striche '+JSON.stringify(P.find(q=>!Number.isInteger(q[0])||!Number.isInteger(q[1])||typeof q[4]!=='string')));
         if(bwArt(lk)==='mensch'&&!lk.vampX&&!lk.wolfX){if(P.some(q=>q[1]>32))F.push(id+': steckt im Boden');if(!P.some(q=>q[4]==='EYE'||q[4]==='IRI'))F.push(id+': Auge fehlt')}

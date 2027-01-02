@@ -186,7 +186,7 @@ function kuGlocke(x,y,s,w,a){g.save();g.translate(x,y-44*s);g.rotate(w);g.scale(
   for(const Y of[12,33]){g.fillStyle='#7a4408';g.fillRect(-15-(Y>20?3:0),Y,30+(Y>20?6:0),1.6)}g.save();g.translate(0,22);g.scale(.62,.62);tkSonnenwappen('#fff0a0','#a86414')();g.restore();
   g.strokeStyle='#4a2806';g.lineWidth=2.6;g.beginPath();g.arc(0,-6,4,0,7);g.stroke();g.restore()}
 // Schattengestalt eines Helden, blickt nach rechts, wenn um=1
-function kuDoppel(u,x,y,pose,um,a,tint,rot=0){drawActor({...lookOf(u),pose,fr:0,eye:'open',seal:false,...(pose==='strike'&&seHaelt(u)?{wa:SE_SCHWUNG[4]}:{})},x-12,y-32,1,{hd:1,flip:!!um,tint,alpha:a},rot)}
+function kuDoppel(u,x,y,pose,um,a,tint,rot=0){drawActor({...hfFein(lookOf(u)),pose,fr:0,eye:'open',seal:false,...(pose==='strike'&&seHaelt(u)?{wa:SE_SCHWUNG[4]}:{})},x-12,y-32,1,{hd:1,flip:!!um,tint,alpha:a},rot)}
 // Splitter des zerbrochenen Siegels
 function kuScherbe(x,y,w,s,a){g.save();g.translate(x,y);g.rotate(w);g.scale(s,s);g.globalAlpha=a;ulVieleck([[-7,-4],[8,-1],[-3,6]],'#6a4408');ulVieleck([[-5.4,-3],[5.8,-.8],[-2.6,4.4]],'#e8b030');ulVieleck([[-5.4,-3],[5.8,-.8],[-3.6,.6]],'#fff0a0');g.restore()}
 const KU_WEISSFEUER=['#e8a040','#fff0b0','#ffffff'];

@@ -100,8 +100,9 @@ function naturBoden(P,Z,w,h,mw,mh,at){
   if(!da)return;const G=LS_NR.gras,q=(i,j)=>D[Math.max(0,Math.min(mh-1,j))*mw+Math.max(0,Math.min(mw-1,i))];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(Z[i]!==G)continue;const X=x/16-.5,Y=y/16-.5,a=Math.floor(X),b=Math.floor(Y),u=X-a,v=Y-b,d=(q(a,b)*(1-u)+q(a+1,b)*u)*(1-v)+(q(a,b+1)*(1-u)+q(a+1,b+1)*u)*v+(lsRnd(x,y,751)-.5)*.12;
     if(d>.12)P[i]=lsHell(P[i],1-Math.min(.62,d*.75))}}
-function naturPflanzen(key,rows,at,art,nur,A,R,stadt,see){
+function naturPflanzen(key,rows,at,art,nur,A,R,stadt,see,plan){
   const mh=rows.length,mw=rows[0].length,baum=[],halm=[],W0=ntWald(key),moor=/moor/.test(key),wald=/wald|garten/.test(key),kurz=key==='rastplatz';// kurz = zertretenes Gras rund um die Zelte
+  const BH=bodenHalm(key),hn=n=>BH?BH.name(n):n,BL=BH&&BH.blueten||NH_BLUETE;
   const hin=(name,v,x,y,o)=>halm.push({z:nhNr(name,v),x,y,k:y-15,b:0,g:0,...o});
   for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){const ch=at(x,y),X=x*16,Y=y*16,r=k=>lsRnd(x*3+k,y*7+k*5,761);
     if(ch==='T'||ch==='Y'||ch==='Z'){
@@ -114,13 +115,13 @@ function naturPflanzen(key,rows,at,art,nur,A,R,stadt,see){
       baum.push({q:[q[0],q[1],b,h,1+(r(6)*2|0)],x:cx,y:fy,k:Y});R(cx-(b*.36|0),fy-1,b*.72|0,3,'rgba(10,24,12,.34)');R(cx-(b*.24|0),fy+2,b*.48|0,1,'rgba(10,24,12,.24)');
       if(ch==='T'&&!un&&q[0]!=='brand'&&art(x,y)===A.gras&&r(7)<.6)hin('farn',r(8)*3|0,X+2+(r(9)*12|0),Y+16+(r(10)*2|0));
       continue}
-    if(ch==='F')for(let k=0;k<6;k++){const a=X+3+(k%3)*5+(r(k+40)*3|0),b=Y+7+(k>2?7:0)+(r(k+50)*4|0);if(nur(a-1,b-1,3,2,A.gras))hin('blume'+NH_BLUETE[r(k+60)*5|0],0,a,b,{fein:1})}
+    if(ch==='F')for(let k=0;k<6;k++){const a=X+3+(k%3)*5+(r(k+40)*3|0),b=Y+7+(k>2?7:0)+(r(k+50)*4|0);if(nur(a-1,b-1,3,2,A.gras))hin('blume'+BL[r(k+60)*BL.length|0],0,a,b,{fein:1})}
     const nah=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>art(x+a,y+b)===A.wasser);
     if((ch==='q'||ch==='.'&&!see)&&nah&&!stadt){if(r(20)<.45){const a=X+6+(r(21)*5|0),b=Y+11+(r(22)*4|0);if(nur(a-3,b,7,1,A.schlamm)||nur(a-3,b,7,1,A.gras))hin('schilf',r(23)*3|0,a,b)}continue}
     if(ch==='1'){for(let j=0;j<2;j++)for(let i=0;i<2;i++)hin('korn',r(i+j*2+30)*4|0,X+4+i*8,Y+7+j*8,{korn:1});continue}
     if((ch==='.'||ch==='F')&&!stadt||ch==='q'&&moor){// Wiesen: hohes Gras wächst in Flecken, an Wegen und in Dörfern spärlicher
       const di=lsRausch(X,Y,58,771),n=di>.6?3:di>.46?2:di>.34?1:0,hoch=di>.56&&!moor&&!kurz,G=ch==='q'?A.schlamm:A.gras;
-      for(let k=0;k<n;k++){if(r(k+70)>(kurz?.22:wald?.6:.78))continue;const a=X+2+(r(k+73)*12|0),b=Y+4+k*4+(r(k+76)*5|0);if(nur(a-4,b-2,9,3,G))hin(moor?'moor':hoch?'wiese':'gras',r(k+79)*(moor?4:hoch?5:6)|0,a,b)}}}
+      for(let k=0;k<n;k++){if(r(k+70)>(kurz?.22:wald?.6:.78))continue;const a=X+2+(r(k+73)*12|0),b=Y+4+k*4+(r(k+76)*5|0);if(plan&&(plan.kahl(a,b)||r(k+82)>BH.dicht*(plan.licht(a,b)?.3:1)))continue;if(nur(a-4,b-2,9,3,G))hin(moor?'moor':hn(hoch?'wiese':'gras'),r(k+79)*(moor?4:hoch?5:6)|0,a,b)}}}
   baum.sort((a,b)=>a.k-b.k||a.y-b.y);halm.sort((a,b)=>a.k-b.k);
   // Eine Liste, sortiert nach Tiefe
   const alle=[...baum,...halm].sort((a,b)=>a.k-b.k||a.y-b.y);return{baum,halm,alle}}
