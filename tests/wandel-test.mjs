@@ -52,8 +52,8 @@ async function regeln() {
   for (const k of ['ab', 'rb', 'tt']) soll(String(r[k]) === '0,0,0', k + ': ' + r[k]);
   // Schatten auf jeder Stufe, in jeder Rüstung und Gestalt, auf der Karte und im Kampf
   const s = await js(p, `const o=[],alt=wdStand,K=S.party[0];for(const fem of[0,1]){S.fem=fem;for(const ge of['','wolfG','vampG']){if(ge)K[ge]=1;for(let st=0;st<5;st++){wdStand=()=>({b:st,r:st*5,s:st});const l={...lookOf(K),eye:'open'};
-      for(const hd of[0,1]){WD.l.karte=[];WD.l.kampf=[];const q=hd?{hd:1}:{},b=liUmriss(l,1,q,1,'255,214,150'),ok=wdSchatten(b,100,100,130,.3,.3,.3,l,1,q);if(ok!==st>0)o.push([fem,ge,st,hd]);
-        if(st>1){const w=wdBild(b,st,hd?24:16,3),d=w.c.getContext('2d').getImageData(0,0,w.c.width,w.oben*3).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>99)n++;if(n<20)o.push(['ohne Hörner',fem,ge,st,hd])}}
+      const l0=l;for(const hd of[0,1]){const l=hd?hfFein(l0):l0;WD.l.karte=[];WD.l.kampf=[];const q=hd?{hd:1}:{},b=liUmriss(l,1,q,1,'255,214,150'),ok=wdSchatten(b,100,100,130,.3,.3,.3,l,1,q);if(ok!==st>0)o.push([fem,ge,st,hd]);
+        if(st>1){const w=wdBild(b,st,hd?24:16,3,hd?.72:1),d=w.c.getContext('2d').getImageData(0,0,w.c.width,w.oben*3).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>99)n++;if(n<20)o.push(['ohne Hörner',fem,ge,st,hd])}}
       if(!animeBild(l))o.push('Porträt')}delete K[ge]}}wdStand=alt;S.fem=0;return o`);
   soll(!s.length, 'Schatten: ' + JSON.stringify(s));
   // Versetzter Schatten (Pfandhaus): Es gibt auch keinen fremden

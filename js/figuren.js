@@ -812,7 +812,7 @@ function fig(o,x,y,s,opt={}){
   if(!sh&&!opt.tint&&!opt.still)for(const v of[o.w,o.a,o.h])if(v&&v.glow){ // epische Ausrüstung: leuchtende Stellen pulsieren
     const n=parseInt(v.glow.slice(1),16),pu=.5+.5*Math.sin(now/300+x*.05);c2.fillStyle=`rgba(${n>>16},${(n>>8)&255},${n&255},${(.1+.2*pu).toFixed(3)})`;
     for(const p of P)if(p[4]===v.glow){R(p[0]-1,p[1],p[2]+2,p[3]);R(p[0],p[1]-1,p[2],p[3]+2)}}
-  if(seal&&!opt.tint&&!opt.still){let pu=.5+.5*Math.sin(now/260);if(o.wd)pu=wdPuls(o,pu);c2.fillStyle=`rgba(255,214,110,${.18+.3*pu})`;R(seal[0]-1,seal[1]-1,seal[2]+2,seal[3]+2);if(hd){c2.fillStyle=`rgba(255,214,110,${.1*pu})`;R(seal[0]-3,seal[1]-3,seal[2]+6,seal[3]+6)}}
+  if(seal&&!opt.tint&&!opt.still){let pu=.5+.5*Math.sin(now/260);if(o.wd)pu=wdPuls(o,pu);c2.fillStyle=`rgba(255,214,110,${.18+.3*pu})`;R(seal[0]-1,seal[1]-1,seal[2]+2,seal[3]+2);if(hd){c2.fillStyle=`rgba(255,214,110,${.1*pu})`;if(o.fein){R(seal[0]-2,seal[1]-1,seal[2]+4,seal[3]+2);R(seal[0]-1,seal[1]-2,seal[2]+2,seal[3]+4)}else R(seal[0]-3,seal[1]-3,seal[2]+6,seal[3]+6)}}
   if(sh){
     if(!o.dog){c2.fillStyle=opt.tint||'#5b2a80';for(const h of horns)R(...h)}
     c2.fillStyle='rgba(255,58,92,.35)';

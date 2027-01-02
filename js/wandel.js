@@ -67,8 +67,9 @@ function wdSprung(M,a,b,r,n){
 /* ---------- Der fremde Schatten ---------- */
 const WD_Q=3,WD_PHASEN=6;
 // Aus dem Umriss b einer Figur wird der Schatten: größer, mit Hörnern, Fetzen und Krallen. gw = Grundbreite der Figur, k = wie weit er sich gerade regt (0 bis WD_PHASEN)
-function wdBild(b,st,gw,k){
-  const key=st+'|'+k,alt=(b.wd=b.wd||{})[key];if(alt)return alt;
+// kf = Anteil des Kopfes: Bei den feinen Figuren im Kampf (heldenfein.js) ist der Körper länger, Schultern und Augen sitzen anteilig höher
+function wdBild(b,st,gw,k,kf=1){
+  const key=st+'|'+k+'|'+kf,alt=(b.wd=b.wd||{})[key];if(alt)return alt;
   const u=gw/16,rx=Math.ceil(13*u),oben=Math.ceil(b.h*.3+10*u),w=b.w+rx*2,h=b.h+oben+2,[c,t]=liLein(w*WD_Q,h*WD_Q),z=k/WD_PHASEN;
   t.scale(WD_Q,WD_Q);t.translate(rx,oben);
   // Kopf suchen: oberste Zeile rund um die Mitte der Figur. Waffen und Haarspitzen daneben zählen nicht.
@@ -81,14 +82,14 @@ function wdBild(b,st,gw,k){
     const kopf=Y(top),lang=(3.4+st*1.5)*u+z*1.5*u,nei=(st>2?z*1.6*u:0),horn=s=>{const a=mx+s*2.2*u,y=kopf+2.4*u,sx=a+s*lang*.62+nei,sy=y-lang*.45;t.beginPath();t.moveTo(a-s*1.5*u,y);t.quadraticCurveTo(sx-s*.5*u,sy+.4*u,mx+s*(2.5*u+lang*.34)+nei,y-lang*1.25);t.quadraticCurveTo(sx+s*1.5*u,sy,a+s*1.5*u,y+1.4*u);t.closePath();t.fill()};
     horn(-1);horn(1);
     // Fetzen an beiden Seiten, unten breiter
-    const weit=(st*.6+.6)*u;for(const s of[-1,1]){t.beginPath();t.moveTo(mx+s*2*u,Y(b.h*.45));for(let i=0;i<4;i++){const y=Y(b.h*(.62+i*.11));t.lineTo(mx+s*(3.6*u+weit*(.4+i*.3)),y);t.lineTo(mx+s*(2.8*u+weit*i*.2),y-1.1*u)}t.lineTo(mx,b.h-1);t.closePath();t.fill()}}
+    const weit=(st*.6+.6)*u;for(const s of[-1,1]){t.beginPath();t.moveTo(mx+s*2*u,Y(b.h*.45*kf));for(let i=0;i<4;i++){const y=Y(b.h*(.62+i*.11));t.lineTo(mx+s*(3.6*u+weit*(.4+i*.3)),y);t.lineTo(mx+s*(2.8*u+weit*i*.2),y-1.1*u)}t.lineTo(mx,b.h-1);t.closePath();t.fill()}}
   if(st>2){
     // Arme mit Krallen: hängen herab und heben sich, wenn Kael lange stillsteht
-    const sy=Y(b.h*.47),L=(7.6+st*.8)*u;t.lineCap='round';t.strokeStyle='#000';
+    const sy=Y(b.h*.47*kf),L=(7.6+st*.8)*u;t.lineCap='round';t.strokeStyle='#000';
     for(const s of[-1,1]){const w0=(s>0?1.15-z*2:1.2-z*.5),ex=mx+s*(3*u+Math.cos(w0)*L*.55),ey=sy+Math.sin(w0)*L*.5,w1=w0-(s>0?z*.5:.1),hx=ex+s*Math.cos(w1)*L*.55,hy=ey+Math.sin(w1)*L*.55;
       t.lineWidth=2.2*u;t.beginPath();t.moveTo(mx+s*2*u,sy);t.lineTo(ex,ey);t.lineTo(hx,hy);t.stroke();
       t.lineWidth=1*u;for(const f of[-.5,0,.5]){t.beginPath();t.moveTo(hx,hy);t.lineTo(hx+s*Math.cos(w1+f)*3*u,hy+Math.sin(w1+f)*3*u);t.stroke()}}}
-  return b.wd[key]={c,w,h,rx,oben,mx,auge:Y(top+(b.h-top)*.25),u}}
+  return b.wd[key]={c,w,h,rx,oben,mx,auge:Y(top+(b.h-top)*.25*kf),u}}
 // Kael steht: Nach einer Weile regt sich der Schatten von selbst. Sobald Kael läuft, ist nichts gewesen.
 function wdRegung(st,kampf){
   const t=now;if(kampf){const q=(t%7600)/7600;return st>2&&q>.55?Math.round(Math.sin((q-.55)/.45*Math.PI)*WD_PHASEN*.8):0}
@@ -108,7 +109,7 @@ function wdSchatten(b,x,y,fuss,kx,ky,a,lk,s,opt){
   // Ab Stufe 2 ist er auch da, wo kein Licht fällt, und mittags nicht kürzer
   if(st>1){if(Math.hypot(kx,ky)<.08)kx=-.4;const min=(kampf?.44:.5)+st*.05;if(Math.abs(ky)<min)ky=ky<0?-min:min;kx=wdGrenze(kx,-.55,.55);a=Math.max(a,.3+st*.035)}
   else if(a<.02)return true;
-  const k=wdRegung(st,kampf),q=wdBild(b,st,gw,k);
+  const k=wdRegung(st,kampf),q=wdBild(b,st,gw,k,lk.fein?.72:1);
   g.save();g.globalAlpha=Math.min(.6,a);g.transform(1,0,kx,-ky,x+b.x-kx*b.h,fuss-1+ky*b.h);g.imageSmoothingEnabled=true;
   g.drawImage(q.c,-q.rx,-q.oben,q.w,q.h);
   if(st>3){const z=now%5200,auf=z>5050?0:k>1||kampf?1:.45;// rote Augen, sie blinzeln nicht im gleichen Takt wie Kael

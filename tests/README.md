@@ -253,6 +253,8 @@ Die Teile `hand`, `faehrte` und `handel` (je `-de`, `-en`, `-en3`) spielen die a
 
 `node vertrauen-test.mjs` (etwa eine halbe Minute) prüft das Vertrauen (js/vertrauen.js): wie jeder Gefährte über Kaels Taten urteilt, alte Spielstände, Gespräche am Lagerfeuer, ob Cassian und Hasel bleiben, den Hinweis unterwegs, die Herzen im Menü am PC und am Handy und das Speichern. `BILDER=/ordner` legt Bilder ab.
 
+`node boden-test.mjs` (etwa 20 Sekunden) prüft die Böden der Gegenden (js/boden.js): alte Spielstände, jede Gegend mit mindestens zwei zusätzlichen Böden, Trampelpfade nur über begehbare Felder, Malzeit je Karte, Handy und Breitbild.
+
 ## Wandel
 
 `node wandel-test.mjs` (etwa 30 Sekunden) prüft, wie Kaels Taten und Risse Schatten, Blick und Siegel verändern (`js/wandel.js`): Stufen, alte Spielstände, alle Gestalten, mit und ohne Lichtstufe, PC und Handy.
