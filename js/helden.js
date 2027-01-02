@@ -257,7 +257,9 @@ function heUmhang(M,cr,b,kneel,gold){
 HELD.kampf=function(o,P,pose,fr,sw){
   const HA=HELD.haar[heId(o)],bw=o.bw,PZ=HA.panzer,PS=bw||o.wa||(o.sch&&KS_POSE[pose])||(o.w&&o.w.t==='sense'&&SE_POSE[pose])||POSE[pose]||{},UX=PS.dx||0,ar=o.a||{t:'tunic',c:'#777777'},hv=o.h,wv=o.w;
   const plate=ar.t==='platte',robe=ar.t==='robe',kneel=pose==='kneel',UY=robe&&kneel?2:(PS.dy||0);
-  P.ho=[UX,UY];
+  // Kopf gegenüber dem Körper (verletzt: er hängt nach vorn, js/verletzt.js); matt = gebeugter Stand
+  const[KX,KY]=PS.k||[0,0],HX=UX+KX,HY=UY+KY,matt=pose==='matt';
+  P.ho=[HX,HY];
   const A=(x,y,w,h,c,s)=>P.push([x+UX,y+UY,w,h,c,s]);
   const c=ar.c||'#777777',r=heRamp(c),sk=heHaut(o.skin),hr=heHaar(o.hair),gold=heRamp('#e0a92c','#4a2010','#fffbe0'),leder=heRamp('#6a4426','#1a0c14');
   const cape=ar.cape||o.cape||(ar.gold?'#e0a92c':null),tr=ar.trim?heRamp(ar.trim):heRamp(gbMix(c,'#1a1034',.4));
@@ -265,12 +267,12 @@ HELD.kampf=function(o,P,pose,fr,sw){
   const bar=ar.t==='leder'||ar.bare,armC=HA.ruest?HA.ruest.stoff(ar).arm:PZ?PZ.stoff(ar):bar?sk:r,schnell=pose==='run'||pose==='strike',z=bw?bw.z:schnell?2.2:pose==='wind'?.8:0,w=bw?bw.w:schnell?fr:sw;
   const M=heBlatt(P,UX,UY),kap=hv&&hv.t==='kapuze',cap=hv&&['helm','kapuze','mitra'].includes(hv.t),wh=hv&&hv.t==='hut'&&!hv.k&&!HA.hut;
   // q: 0 hängender Stoff bis 1 wehender Stoff, ph: Welle
-  const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell:schnell&&!bw,kneel,H:PS.h,q:bw?Math.max(0,Math.min(1,z/2.2)):schnell?1:0,ph:bw?bw.ph*Math.PI/6:null};
+  const HC={A,h:hr,w,z,o,s:sk,r,gold,schnell:schnell&&!bw,kneel:kneel||matt,H:PS.h,q:bw?Math.max(0,Math.min(1,z/2.2)):schnell?1:0,ph:bw?bw.ph*Math.PI/6:null};
   /* hinter dem Körper */
-  if(kap)M.k(14.4,8,6,8.6,(o.nf?heTuch:heRamp)(hv.c),{h:.36});
-  HA.hinten(M,HC);
+  M.ruck(HX,HY);if(kap)M.k(14.4,8,6,8.6,(o.nf?heTuch:heRamp)(hv.c),{h:.36});
+  HA.hinten(M,HC);M.ruck(UX,UY);if(o.wund)M.leeren();const vU=P.length;
   if(HA.ruest)HA.ruest.hinten(M,HC,ar,cape);
-  else if(cape&&bw)heUmhang(M,heRamp(cape),bw,kneel,o.hero||ar.gold?gold:null);
+  else if(cape&&bw)heUmhang(M,heRamp(cape),bw,kneel||matt,o.hero||ar.gold?gold:null);
   else if(cape){const cr=heRamp(cape),fl=w;
     const pt=schnell?[[12,13],[18,13],[22,17],[26,20+fl],[29,24-fl],[25,26+fl],[20,26],[14,22]]:kneel?[[12,13],[18,13.4],[20.6,20],[23+fl,27],[21+fl,28],[14,27]]:[[12,13],[18,13.4],[20.4,20],[22.4+fl,28.6],[21+fl,30.6],[18+fl,29.6],[15+fl,30.4],[13,24]];
     M.v(pt,cr,{h:.54,tx:schnell?(x,y)=>Math.sin(y*1.5-x*.5)*.15:(x,y)=>Math.sin((x-y*.18)*1.45)*.17});
@@ -281,7 +283,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
       M.s(l([[15.4,12.6,1.5],[17.8,15,1.4],[18.4,19,1.3],[18,21.6,.9]],[[15,12.6,1.6],[19,11.4,1.5],[23,10.6,1.3],[26.4,11,.7]]),sr,{rand:1,h:.56})}
     else if(z)M.s([[15,12.6,1.6],[19,11.4,1.5],[23,10.4+fr,1.3],[26.4,11.4-fr,.6]],sr,{rand:1,h:.56}),M.s([[15,13.4,1.2],[19,13.4,1.2],[23.4,14+fr,.6]],sr,{rand:1,h:.44});
     else{M.s([[15.4,12.6,1.5],[17.8,15,1.4],[18.4+w*.5,19,1.3],[18+w,21.6,1]],sr,{rand:1,h:.54});M.p(17+w,22,gold[4],3,1)}}
-  M.leeren();ERD(ar,'h',A,ar);
+  M.leeren();if(o.wund&&(cape||HA.ruest))vwUmhang(P,vU,o);ERD(ar,'h',A,ar);
   if(ar.shield&&!o.sch){const s=heRamp(ar.shield);M.v([[14,14],[21,14],[21.4,21],[18,26],[14.4,22]],s,{h:.62});M.ln(17.6,15,17.6,24,gold[4]);M.ln(15,18.4,20.6,18.4,gold[3]);M.k(17.6,18.4,1.5,1.5,gold)}
   /* Beine */
   M.ruck(0,0);
@@ -304,7 +306,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
   if(HA.ruest)HA.ruest.leib(M,HC,ar,cape);
   else if(PZ)PZ.leib(M,HC,ar);
   else switch(ar.t){
-    case 'robe':{const sa=heRamp(ar.sash||gbMix(ar.trim||c,'#1a1034',.18)),bo=bw?HC.q*2.4:schnell?2:0,un=kneel?29:32;
+    case 'robe':{const sa=heRamp(ar.sash||gbMix(ar.trim||c,'#1a1034',.18)),bo=bw?HC.q*2.4:schnell?2:0,un=kneel?29:matt?32-UY:32;
       M.v([[9,13.6],[16,13.6],[17.4,18],[17.6,22],[19.4+bo+w*.4,un],[5.8,un],[8.2,22],[8.4,17]],r,{h:.64,vy:.2,vx:.3,tx:(x,y)=>y<21?0:Math.sin((x-(y-21)*.12*(x-12))*1.35)*.16});
       M.ln(6,un-2,19+bo,un-2,tr[3]);M.ln(6,un-1,19+bo,un-1,tr[1]);for(let x=7;x<18+bo;x+=3)M.p(x,un-2,tr[5]);
       M.ln(10,14,10,21,tr[4]);M.ln(11,14,11,21,tr[2]);M.ln(9.6,22,8.8,un-3,tr[4]);M.ln(10.6,22,9.8,un-3,tr[2]);
@@ -336,7 +338,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
     default:M.v(rumpf,r,{h:.6});M.v([[9,22],[17,22],[17.4,25.4],[8.4,25.4]],r,{h:.46});guert();
   }
   if(HA.leib)HA.leib(M,HC);
-  M.leeren();ERD(ar,'b',A,ar);
+  M.leeren();if(o.wund)vwLeib(P,o,UX,UY,bw,kneel||robe);ERD(ar,'b',A,ar);
   if(o.pid==='serana'&&ar.t==='leder'&&!ar.k){M.ln(13,23,14,26,'#d8dce6');M.p(13,22,gold[4])}
   if(cape&&!HA.ruest){M.k(15,14,1.4,1.3,gold,{rand:1,h:.64});M.p(14,13,gold[6])}
   // Hals und Halstuch
@@ -348,6 +350,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
   if(o.bseal){M.ln(10,14,12,18,'#5a3a2a');M.ln(15,14,13,18,'#5a3a2a');M.k(12.4,19.4,1.8,1.8,gold,{h:.6});M.p(13,18,'#4a2a10');M.p(12,20,'#4a2a10')}
   /* Kopf */
   const es=!o.eye||o.eye==='open'?(pose==='victory'?'happy':pose==='cast'?'focus':'open'):o.eye;
+  M.ruck(HX,HY);HC.A=(x,y,w,h,c,s)=>P.push([x+HX,y+HY,w,h,c,s]);
   heGesicht(M,o,pose,es);
   M.schutz((x,y)=>x>5&&x<13&&y>(HA.fem?5:4)&&y<14);
   if(hv&&HA.hut)HA.hut(M,hv,HC,()=>M.schutz());
@@ -360,8 +363,8 @@ HELD.kampf=function(o,P,pose,fr,sw){
   if(HA.kopf)HA.kopf(M,HC);
   M.leeren();
   if(hv&&kap&&!HA.hut)smOhren(M,hv);
-  if(hv&&!wh&&!kap&&!HA.hut&&!smKopf(M,hv,o))heHut(P,hv,UX,UY);
-  M.leeren();
+  if(hv&&!wh&&!kap&&!HA.hut&&!smKopf(M,hv,o))heHut(P,hv,HX,HY);
+  M.leeren();M.ruck(UX,UY);HC.A=A;
   /* Schild am hinteren Arm, vor dem Leib (schwertschild.js) */
   if(o.sch&&PS.s){ksSchild(M,o.sch,PS.s);M.leeren()}
   /* Schulter, vorderer Arm, Waffe */
@@ -381,7 +384,7 @@ HELD.kampf=function(o,P,pose,fr,sw){
     if(HA.ruest||PZ)(HA.ruest||PZ).stulpe(M,HC,ar,[ex,ey],[hx,hy]);else{const q=plate?r:heRamp(o.pid==='serana'?'#3a2a48':o.pid==='cassian'?'#7a8090':'#6a4426'),a1=ex+(hx-ex)*.35,b1=ey+(hy-ey)*.35,a2=ex+(hx-ex)*.85,b2=ey+(hy-ey)*.85;
     M.s([[a1,b1,1.8],[a2,b2,1.6]],q,{h:.6});if(o.hero)M.p(a1,b1-1,gold[4],1,3);else M.p(a2,b2-1,q[5],1,2);
     if(plate)M.k(ex,ey,1.7,1.6,r,{rand:1,h:.64})}}
-  if(HA.ruest||PZ)(HA.ruest||PZ).schulter(M,HC,ar);else schulter();M.leeren();ERD(ar,'s',A,ar);zeichen();
+  if(HA.ruest||PZ)(HA.ruest||PZ).schulter(M,HC,ar);else schulter();M.leeren();if(o.wund)vwArm(P,o,UX,UY,[sx,sy],[ex,ey],[hx,hy]);ERD(ar,'s',A,ar);zeichen();
   M.k(hx,hy,1.7,1.6,plate?heRamp(gbMix(c,'#1a1034',.25)):sk,{rand:1,h:.6});M.leeren();
   if(wv){const W=[];
     if(!H&&o.pid==='cassian'&&wv.t==='speer'){hdWeapon((x,y,ww,h,cc,s)=>W.push([x,y,ww,h,cc,s]),wv);P.push(...rotWeapon(W,-24,[hx+UX,hy+UY]))}
