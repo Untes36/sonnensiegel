@@ -305,7 +305,7 @@ function zuTick(dt){
 {const alt=uwTick;uwTick=function(dt){alt(dt);zuTick(dt)}}
 // Kleines Zeichen über dem, der gerade spricht
 {const alt=wkZeichnen;wkZeichnen=function(){alt();const m=ZU.wer;if(!m||!ZU.offen||B.lbk||kaNah()||m.ox||m.oy)return;const i=B.pa.indexOf(m);if(i<0)return;
-  const[px,py]=pPos(i),x=Math.round(px+12+(m.ax||0)),y=Math.round(py-9);
+  const[px,py]=pPos(i),x=Math.round(px+12+(m.ax||0)),y=Math.round(py-20);
   g.fillStyle='#101a50';g.fillRect(x-7,y-5,14,8);g.fillRect(x-6,y-6,12,10);g.fillRect(x-2,y+4,4,2);g.fillStyle='#f6f1e4';g.fillRect(x-6,y-5,12,8);g.fillRect(x-1,y+3,2,2);
   const k=Math.floor(now/220)%4;g.fillStyle='#24348c';for(let j=0;j<3;j++)g.fillRect(x-4+j*3,y-2-(k===j?1:0),2,2)}}
 

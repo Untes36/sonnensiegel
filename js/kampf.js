@@ -85,7 +85,7 @@ function enLv(id){
 // Bis zu vier Helden kämpfen
 const FIGHTERS=4;
 // Die Reihe steht schräg und so weit auseinander, dass niemand den anderen verdeckt
-function pPos(i){const n=B.pa.length;return[(n===4?196:n===3?208:226)+i*(n===4?25:n===3?28:26),(n===1?70:n===2?62:58)+i*(n===2?38:n===4?22:30)]}
+function pPos(i){const n=B.pa.length;return[(n===4?189:n===3?208:226)+i*(n===4?23:n===3?28:26),(n===1?92:n===2?80:n===3?74:67)+i*(n===2?38:n===4?19:26)]}
 function bmsg(t,ms=1000){t=gT(t);
   if(!B)return Promise.resolve();
   B.msgEl.textContent=t;B.msgEl.style.visibility='visible';
@@ -125,7 +125,7 @@ function shake(mag,ms){if(B)B.shk={t0:T0(),ms,mag}}
 // hoch und breit haben nur die Wächter (js/waechterkampf.js): sie sind viel größer als ihr Grundmaß
 const eC=e=>[e.x+e.s*12,e.y+e.s*18-(e.hoch||0)];
 const eF=e=>[e.x+e.s*12,e.y+e.s*32];
-function pC(m){const i=B.pa.indexOf(m),[x,y]=pPos(i);return[x+12+(m.ox||0),y+16+(m.oy||0)]}
+function pC(m){const i=B.pa.indexOf(m),[x,y]=pPos(i);return[x+12+(m.ox||0),y+14+(m.oy||0)]}// Mitte des Körpers: Die Figuren sind 46 Punkte hoch
 function pF(m){const i=B.pa.indexOf(m),[x,y]=pPos(i);return[x+12,y+32]}
 function fxSlash(x,y,col,big){
   const L=big?26:18;

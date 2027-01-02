@@ -148,7 +148,7 @@ const HELD_KAELA0=HELD.haar.kaela;
   try{return alt({...o,a:{t:'vampir',c:'#33263e',trim:o.a&&o.a.trim||'#e0a92c'},cape:'#1c0a16',legs:k==='kaela'?'#2a1c30':'#241a2c',boots:'#1c1020'},P,pose,fr,sw)}finally{HELD.haar[k]=a}}}
 {const alt=hdMake;hdMake=function(o){
   const P=alt(o);if(!o.vampX||o.mon||o.wolf||o.child)return P;
-  const[ux,uy]=P.ho||[0,0],L=[],M=heBlatt(L,ux,uy);vpFluegelpaar(M,o.pose||'idle',o.vampX.fl||0,o.bw);M.leeren();P.unshift(...L);
+  const[ux,uy]=P.ho||[0,0],L=o.fein&&P.hfx?hfNach(P,1):[],M=heBlatt(L,ux,uy);vpFluegelpaar(M,o.pose||'idle',o.vampX.fl||0,o.bw);M.leeren();P.unshift(...L);
   for(const p of P)if(p[4]==='IRI')p[4]='#ff2440';else if(p[4]==='EYE')p[4]='#4a0414';else if(p[4]==='#9ae8ee')p[4]='#ffb0bc';
   return P}}
 
